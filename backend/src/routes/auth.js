@@ -9,6 +9,7 @@ const r=Router();
 
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
 const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
+function env(name,def=''){return process.env[name]||def}
 
 r.post('/register',[
   body('email').isEmail().normalizeEmail(),
@@ -95,16 +96,13 @@ r.post('/telegram',async(req,res)=>{
   }catch(e){res.status(500).json({error:e.message})}
 });
 
-const SMTP_HOST=process.env.SMTP_HOST||'smtp.gmail.com';
-const SMTP_PORT=parseInt(process.env.SMTP_PORT||'587');
-const SMTP_USER=process.env.SMTP_USER||'';
-const SMTP_PASS=process.env.SMTP_PASS||'';
-
 async function sendEmail(to,subject,html){
-  if(!SMTP_USER||!SMTP_PASS) return false;
+  const smtpUser=env('SMTP_USER'),smtpPass=env('SMTP_PASS');
+  if(!smtpUser||!smtpPass) return false;
   const nodemailer=(await import('nodemailer')).default;
-  const t=nodemailer.createTransport({host:SMTP_HOST,port:SMTP_PORT,secure:SMTP_PORT===465,auth:{user:SMTP_USER,pass:SMTP_PASS}});
-  await t.sendMail({from:`"English A2→B2" <${SMTP_USER}>`,to,subject,html});
+  const host=env('SMTP_HOST','smtp.gmail.com'),port=parseInt(env('SMTP_PORT','587'));
+  const t=nodemailer.createTransport({host,port,secure:port===465,auth:{user:smtpUser,pass:smtpPass}});
+  await t.sendMail({from:`"English A2→B2" <${smtpUser}>`,to,subject,html});
   return true;
 }
 
