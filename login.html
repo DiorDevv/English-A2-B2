@@ -115,7 +115,7 @@ async function handleLogin(e){
         const d=await res.json();
         if(!res.ok) throw new Error(d.error);
         if(!d.smtpConfigured){showErr('⚠️ Email sozlanmagan. Admin bilan bog\'laning.');btn.disabled=false;btn.textContent='Kod olish';return}
-        codeSent=true;btn.textContent='Tasdiqlash';
+        codeSent=true;btn.textContent='Tasdiqlash';btn.disabled=false;
         document.getElementById('otpCode').focus();
         document.getElementById('email').readOnly=true;
         showErr('✅ Kod emailga yuborildi',true);
