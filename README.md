@@ -159,27 +159,49 @@ docker compose up -d
 
 ---
 
-## 🌐 Deployment (Railway)
+## 🌐 Deployment (Render — tavsiya)
 
-1. GitHub repo yarating, push qiling (`.env` kirmaydi — `.gitignore` bor)
-2. [Railway.app](https://railway.app) → New Project → Deploy from GitHub
-3. **Add PostgreSQL** → avtomat `DATABASE_URL` beradi
-4. **Environment variables** (Settings → Variables):
+**0$ — karta kerak emas, 10 user bemalol sigʻadi.**
+
+### Blueprint orqali (auto-deploy, 2 daqiqa)
+
+1. GitHub repo yarating, push qiling
+2. [Render.com](https://render.com) → GitHub login → **New Blueprint**
+3. Repo'ni tanlang → `render.yaml` ni avtomat topadi
+4. **Blueprint Name** → `english-a2-b2`
+5. **Create Blueprint** → Render avtomat hamma narsani yaratadi:
+   - PostgreSQL database
+   - Web service (Docker)
+   - `JWT_SECRET` avtomat generatsiya qilinadi
+6. Waiting... **Done!** URL ochiladi
+
+### Qo'lda (render.yaml bo'lmasa)
+
+1. **Dashboard** → **New +** → **Web Service**
+2. Connect GitHub repo → **Dockerfile** (yo'l: `Dockerfile.render`)
+3. **Name**: `english-api`, **Plan**: Free
+4. Environment variables:
 
 ```
-POSTGRES_PASSWORD=...
-JWT_SECRET=...(kamida 32 belgi)...
 PORT=3001
+JWT_SECRET=...(kamida 32 belgi)...
 ```
 
-5. Web service portni `8081` dan `80` ga oʻzgartiring (Settings → Public Networking)
+5. **New +** → **PostgreSQL** → Free plan → Create
+6. PostgreSQL Dashboard → **Connections** → `Internal Database URL` ni copy
+7. Web Service → **Environment** → `DATABASE_URL` ga pastga `Internal Database URL` ni qo'ying
+8. **Manual Deploy** → **Deploy latest commit**
 
-### Yoki VPS
+### Yoki VPS / Railway
 
 ```bash
+# VPS
 cp .env.example .env
-nano .env          # secretlarni yozing
+nano .env
 docker compose up -d
+
+# Railway (karta kerak, trial tugagan bo'lsa)
+# railway.com → New Project → Deploy from GitHub → Add PostgreSQL
 ```
 
 ---
