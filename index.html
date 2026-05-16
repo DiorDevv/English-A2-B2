@@ -145,6 +145,19 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <script src="js/dashboard.js?v=4"></script>
 <script>
 if(!localStorage.getItem('token')){window.location='/login.html'}
+
+const _user=gu();
+if(_user){
+  const nb=document.getElementById('userBadge'),un=document.getElementById('userName'),lb=document.getElementById('logoutBtn');
+  if(nb)nb.style.display='inline';
+  if(un)un.textContent=_user.name||_user.email;
+  if(lb)lb.style.display='inline-flex';
+}
+
+function handleLogout(){
+  cu();
+  window.location='/login.html';
+}
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script>
 </body>
