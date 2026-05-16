@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirish | English A2→B2</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#08090C;color:#EEEBE3;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 10% -8%,rgba(201,169,110,.08) 0%,transparent 60%),radial-gradient(ellipse 45% 30% at 90% 110%,rgba(155,143,232,.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+.auth{position:relative;z-index:1;width:100%;max-width:400px;animation:fadeUp .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.auth-card{background:linear-gradient(135deg,rgba(201,169,110,.04),rgba(155,143,232,.03));border:1px solid rgba(201,169,110,.1);border-radius:20px;padding:2.5rem 2rem;position:relative;overflow:hidden}
+.auth-card::before{content:'';position:absolute;top:-40%;right:-20%;width:250px;height:250px;border-radius:50%;background:radial-gradient(rgba(201,169,110,.06),transparent 70%);pointer-events:none}
+.auth-logo{text-align:center;margin-bottom:2rem}
+.auth-logo h1{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#F0EDE6 0%,#E8C98A 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.auth-logo p{font-size:12px;color:#605A53;margin-top:4px}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#605A53;margin-bottom:6px}
+.form-group input{width:100%;background:#0E1015;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px 14px;color:#EEEBE3;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .25s}
+.form-group input:focus{border-color:rgba(201,169,110,.3)}
+.auth-btn{width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#A67C42,#C9A96E);color:#08090C;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .25s;margin-top:.5rem}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,169,110,.2)}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.auth-error{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.15);border-radius:10px;padding:10px 14px;font-size:13px;color:#F87171;margin-bottom:1rem;display:none}
+.auth-error.show{display:block}
+.auth-link{text-align:center;margin-top:1.2rem;font-size:13px;color:#605A53}
+.auth-link a{color:#C9A96E;text-decoration:none;font-weight:500}
+.auth-link a:hover{text-decoration:underline}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:1.2rem 0;color:#605A53;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05)}
+@media(max-width:480px){body{padding:.5rem}.auth-card{padding:1.5rem 1.2rem;border-radius:16px}.auth-logo h1{font-size:1.2rem}.form-group input{padding:10px 12px;font-size:13px}.auth-btn{padding:10px;font-size:13px}.auth-link{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>English A2 → B2</h1>
+      <p>Kursni boshlash</p>
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="text" id="email" placeholder="email@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group" id="otpGroup">
+        <label>Kod</label>
+        <input type="text" id="otpCode" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" style="font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:8px;text-align:center">
+      </div>
+      <div class="form-group" id="pwGroup" style="display:none">
+        <label>Parol</label>
+        <input type="password" id="password" placeholder="••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="auth-btn" id="loginBtn">Kod olish</button>
+    </form>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:1.2rem">
+      <div id="gSignIn" style="width:100%"></div>
+    </div>
+    <div class="auth-link" style="display:flex;flex-direction:column;gap:8px;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.04)">
+      <button id="modeToggle" onclick="toggleMode()" style="background:none;border:none;color:#605A53;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;transition:color .2s" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#605A53'">🔑 Parol bilan kirish</button>
+      <span style="font-size:12px;color:#605A53">Hisobingiz yo'qmi? <a href="register.html" style="color:#C9A96E;text-decoration:none;font-weight:500">Ro'yxatdan o'tish</a></span>
+    </div>
+  </div>
+</div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="js/api.js"></script>
+<script>
+const GOOGLE_CLIENT_ID='';
+let otpMode=true,codeSent=false;
+
+function toggleMode(){
+  otpMode=!otpMode;codeSent=false;
+  document.getElementById('pwGroup').style.display=otpMode?'none':'block';
+  document.getElementById('otpGroup').style.display=otpMode?'block':'none';
+  document.getElementById('loginBtn').textContent=otpMode?'Kod olish':'Kirish';
+  document.getElementById('modeToggle').textContent=otpMode?'🔑 Parol bilan kirish':'📧 Email orqali kirish';
+  document.getElementById('password').required=!otpMode;
+  document.getElementById('email').readOnly=false;document.getElementById('otpCode').value='';
+  clrErr();
+}
+
+function clrErr(){
+  const e=document.getElementById('authError');
+  e.classList.remove('show');e.style.background='';e.style.border='';e.style.color='';
+}
+
+function showErr(msg,ok=false){
+  const e=document.getElementById('authError');
+  e.textContent=msg;e.classList.add('show');
+  if(ok){e.style.background='rgba(45,212,176,.08)';e.style.border='1px solid rgba(45,212,176,.15)';e.style.color='#2DD4B0'}
+}
+
+function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+
+async function handleLogin(e){
+  e.preventDefault();
+  const btn=document.getElementById('loginBtn');
+  const email=document.getElementById('email').value.trim();
+  if(!isValidEmail(email)){showErr('Email noto\'g\'ri (@ bilan kiriting)');return}
+  btn.disabled=true;clrErr();
+  try{
+    if(otpMode){
+      if(codeSent){
+        const code=document.getElementById('otpCode').value;
+        if(code.length!==6){showErr('6 xonali kodni to\'liq kiriting');btn.disabled=false;return}
+        btn.textContent='Kod tekshirilmoqda...';
+        await sl('/auth/verify-otp',{email,code});
+      }else{
+        btn.textContent='Kod yuborilmoqda...';
+        const res=await fetch(API+'/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+        const d=await res.json();
+        if(!res.ok) throw new Error(d.error);
+        if(!d.smtpConfigured){showErr('⚠️ Email sozlanmagan. Admin bilan bog\'laning.');btn.disabled=false;btn.textContent='Kod olish';return}
+        codeSent=true;btn.textContent='Tasdiqlash';
+        document.getElementById('otpCode').focus();
+        document.getElementById('email').readOnly=true;
+        showErr('✅ Kod emailga yuborildi',true);
+      }
+    }else{
+      btn.textContent='Kirish...';
+      const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:document.getElementById('password').value})});
+      const d=await res.json();
+      if(!res.ok) throw new Error(d.error);
+      st(d.token);su(d.user);window.location='/';
+    }
+  }catch(e){
+    showErr(e.message||'Xatolik yuz berdi');
+    btn.disabled=false;
+    btn.textContent=otpMode?codeSent?'Tasdiqlash':'Kod olish':'Kirish';
+  }
+}
+
+document.getElementById('otpCode').addEventListener('input',function(){
+  if(this.value.length===6) document.getElementById('loginBtn').click();
+});
+
+if(gt()){window.location='/'}else{document.getElementById('gSignIn').style.display=GOOGLE_CLIENT_ID?'block':'none';if(GOOGLE_CLIENT_ID){
+  const gi=document.getElementById('gSignIn');
+  const ci=setInterval(()=>{
+    if(typeof google!=='undefined'&&google.accounts&&google.accounts.id){
+      clearInterval(ci);
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin});
+      google.accounts.id.renderButton(gi,{theme:'outline',size:'large',width:'100%',shape:'pill',text:'signin_with',locale:'uz'});
+    }
+  },300);
+}}
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>

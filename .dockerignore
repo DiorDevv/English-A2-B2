@@ -1,0 +1,7 @@
+.git
+.gitignore
+.env
+*.md
+english_improved.html
+node_modules
+.DS_Store

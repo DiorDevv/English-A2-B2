@@ -1,0 +1,1 @@
+{"name":"english-api","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node src/server.js","dev":"node --watch src/server.js"},"dependencies":{"express":"^4.21","pg":"^8.13","bcryptjs":"^2.4","jsonwebtoken":"^9.0","cors":"^2.8","express-validator":"^7.2","dotenv":"^16.4","google-auth-library":"^9.14","nodemailer":"^6.9"}}

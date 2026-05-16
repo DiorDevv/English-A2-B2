@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2-oy: Qurilish | English A2→B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<script>
+if(!localStorage.getItem('token')){window.location='/login.html'}
+</script>
+
+<div id="home">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="home-hero">
+  <div class="eyebrow">◆ 2-oy: Qurilish</div>
+  <h1>B1 darajasiga<br>4 ta muhim dars</h1>
+  <p>Present Perfect, Passive Voice va Conditionals — grammatikaning o'rta darajasi.</p>
+  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+    <a href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);padding:6px 14px;border-radius:8px;border:1px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif">← Bosh sahifa</a>
+    <button id="dashboardBtn" onclick="showDashboard()" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gold);padding:6px 14px;border-radius:8px;border:1px solid rgba(201,169,110,.25);background:rgba(201,169,110,.06);font-family:'DM Sans',sans-serif;cursor:pointer">📊 Statistika</button>
+    <a href="month1.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);padding:6px 14px;border-radius:8px;border:1px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif">← 1-oy</a>
+    <a href="month3.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--coral);padding:6px 14px;border-radius:8px;border:1px solid rgba(240,122,90,.25);background:rgba(240,122,90,.06);font-family:'DM Sans',sans-serif">3-oyga o'tish →</a>
+  </div>
+</div>
+<div id="lesson-cards-container"></div>
+</div>
+
+<div id="lesson">
+<div class="lesson-top">
+  <div class="progress-bar"><div class="progress-fill" id="lessonProgress" style="width:0%"></div></div>
+  <div class="lesson-nav">
+    <button class="back-btn" onclick="goHome()">← Barcha darslar</button>
+    <span class="lesson-breadcrumb" id="breadcrumb"></span>
+    <span class="lesson-counter" id="lessonCounter"></span>
+    <div class="prev-next">
+      <button class="pn-btn" id="prevBtn" onclick="prevLesson()">← Oldingi</button>
+      <button class="pn-btn" id="nextBtn" onclick="nextLesson()">Keyingi →</button>
+    </div>
+  </div>
+</div>
+<div class="lesson-header" id="lessonHeader"></div>
+<div class="objectives" id="lessonObjectives"></div>
+<div class="tabs" id="lessonTabs">
+  <button class="tab active" onclick="switchTab('theory',this)">📖 Nazariya</button>
+  <button class="tab" onclick="switchTab('examples',this)">💡 Misollar</button>
+  <button class="tab" onclick="switchTab('exercises',this)">✏️ Mashqlar</button>
+  <button class="tab" onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
+  <button class="tab" onclick="switchTab('quiz',this)">🎯 Test</button>
+</div>
+<div class="panel active" id="panel-theory"></div>
+<div class="panel" id="panel-examples"></div>
+<div class="panel" id="panel-exercises"></div>
+<div class="panel" id="panel-ai"></div>
+<div class="panel" id="panel-quiz"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/lessons-data.js?v=3"></script>
+<script src="js/lessons-month2.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/grammar-checker.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/goals.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script>
+<script>initApp();</script>
+</body>
+</html>

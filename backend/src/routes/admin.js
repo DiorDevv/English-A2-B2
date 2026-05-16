@@ -1,0 +1,200 @@
+import {Router} from 'express';
+import pool from '../db/pool.js';
+import bcrypt from 'bcryptjs';
+import {auth,adminOnly} from '../middleware/auth.js';
+import {ALL_LESSONS} from '../config/lessons.js';
+const r=Router();
+r.use(auth,adminOnly);
+
+r.get('/stats',async(req,res)=>{
+  try{
+    const total=await pool.query('SELECT COUNT(*) FROM users');
+    const active=await pool.query("SELECT COUNT(DISTINCT user_id) FROM activity_log WHERE date=CURRENT_DATE");
+    const lessons=await pool.query('SELECT COUNT(*) FROM lesson_progress WHERE completed=true');
+    const speaking=await pool.query('SELECT COUNT(*) FROM speaking_history');
+    const weekly=await pool.query(`SELECT date,COUNT(DISTINCT user_id) as users,COUNT(*) as actions
+      FROM activity_log WHERE date >= CURRENT_DATE - INTERVAL '6 days'
+      GROUP BY date ORDER BY date`);
+    const recent=await pool.query(`SELECT u.name,u.email,lp.lesson_id,lp.updated_at FROM lesson_progress lp
+      JOIN users u ON u.id=lp.user_id WHERE lp.completed=true ORDER BY lp.updated_at DESC LIMIT 10`);
+    const weekDays=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toISOString().split('T')[0]});
+    const daily=weekDays.map(d=>{
+      const f=weekly.rows.find(r=>r.date.toISOString().split('T')[0]===d);
+      return{date:d,users:f?parseInt(f.users):0,actions:f?parseInt(f.actions):0};
+    });
+    const dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
+    res.json({
+      totalUsers:parseInt(total.rows[0].count),
+      activeToday:parseInt(active.rows[0].count),
+      totalLessonsDone:parseInt(lessons.rows[0].count),
+      totalSpeaking:parseInt(speaking.rows[0].count),
+      dailyActivity:daily.map(d=>({label:dn[new Date(d.date).getDay()],users:d.users,actions:d.actions})),
+      recentActivity:recent.rows
+    });
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.get('/users',async(req,res)=>{
+  try{
+    const {search,role,level,page=1,limit=20,sort='created_at',dir='desc'}=req.query;
+    const offset=(Math.max(1,parseInt(page))-1)*parseInt(limit);
+    const where=[];const vals=[];let idx=1;
+    if(search){where.push(`(u.name ILIKE $${idx} OR u.email ILIKE $${idx})`);vals.push(`%${search}%`);idx++}
+    if(role){where.push(`u.role=$${idx}`);vals.push(role);idx++}
+    if(level){where.push(`u.level=$${idx}`);vals.push(level);idx++}
+    const w=where.length?'WHERE '+where.join(' AND '):'';
+    const allowSort={id:'u.id',email:'u.email',name:'u.name',role:'u.role',level:'u.level',created_at:'u.created_at',activity_count:'activity_count',done_count:'done_count',last_active:'last_active'};
+    const sc=allowSort[sort];
+    if(!sc) return res.status(400).json({error:'Invalid sort field'});
+    const d=dir==='asc'?'ASC':'DESC';
+    const cnt=await pool.query(`SELECT COUNT(*) FROM users u ${w}`,vals);
+    const q=await pool.query(`SELECT u.id,u.email,u.name,u.role,u.level,u.created_at,
+      (SELECT COUNT(*) FROM lesson_progress WHERE user_id=u.id AND completed=true) as done_count,
+      (SELECT COUNT(*) FROM activity_log WHERE user_id=u.id) as activity_count,
+      (SELECT MAX(updated_at) FROM lesson_progress WHERE user_id=u.id) as last_active
+      FROM users u ${w} ORDER BY ${sc} ${d} LIMIT $${idx} OFFSET $${idx+1}`,[...vals,parseInt(limit),offset]);
+    res.json({users:q.rows,total:parseInt(cnt.rows[0].count),page:parseInt(page),limit:parseInt(limit)});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.get('/users/export',async(req,res)=>{
+  try{
+    const q=await pool.query(`SELECT u.id,u.email,u.name,u.role,u.level,u.created_at,
+      (SELECT COUNT(*) FROM lesson_progress WHERE user_id=u.id AND completed=true) as done_count,
+      (SELECT COUNT(*) FROM speaking_history WHERE user_id=u.id) as speaking_count,
+      (SELECT COUNT(*) FROM activity_log WHERE user_id=u.id) as activity_count
+      FROM users u ORDER BY u.created_at DESC`);
+    const escCsv=s=>String(s).replace(/"/g,'""').replace(/^[=\-+@]/,'\'$&');
+    const h='ID,Email,Name,Role,Level,Done Lessons,Speaking,Activities,Registered\n';
+    const rows=q.rows.map(r=>`${r.id},"${escCsv(r.email)}","${escCsv(r.name)}","${escCsv(r.role)}","${escCsv(r.level)}",${r.done_count},${r.speaking_count},${r.activity_count},"${(r.created_at||'').toISOString?.()||r.created_at}"`).join('\n');
+    res.setHeader('Content-Type','text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition','attachment; filename=users.csv');
+    res.status(200).send('\uFEFF'+h+rows);
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.get('/users/:id',async(req,res)=>{
+  try{
+    const user=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[req.params.id]);
+    if(!user.rows[0]) return res.status(404).json({error:'User topilmadi'});
+    const progress=await pool.query('SELECT progress_data FROM user_progress WHERE user_id=$1',[req.params.id]);
+    const lessons=await pool.query('SELECT lesson_id,completed,quiz_score,updated_at FROM lesson_progress WHERE user_id=$1 ORDER BY lesson_id',[req.params.id]);
+    const activity=await pool.query('SELECT type,date,lesson_id,created_at FROM activity_log WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50',[req.params.id]);
+    const speaking=await pool.query('SELECT lesson_id,transcript,duration,words,score,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 20',[req.params.id]);
+    res.json({
+      user:user.rows[0],
+      progress:progress.rows[0]?.progress_data||null,
+      lessons:lessons.rows,
+      activity:activity.rows,
+      speaking:speaking.rows
+    });
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/users',async(req,res)=>{
+  try{
+    const {email,password,name,role,level}=req.body;
+    if(!email||!password) return res.status(400).json({error:'Email va parol majburiy'});
+    if(password.length<4) return res.status(400).json({error:'Parol kamida 4 belgi'});
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});
+    if(name&&name.length>100) return res.status(400).json({error:'Ism juda uzun'});
+    if(role&&!['user','admin'].includes(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});
+    if(level&&!['A2','B1','B2'].includes(level)) return res.status(400).json({error:'Noto\'g\'ri level'});
+    const hash=await bcrypt.hash(password,10);
+    const u=await pool.query(
+      'INSERT INTO users(email,password,name,role,level) VALUES($1,$2,$3,$4,$5) RETURNING id,email,name,role,level,created_at',
+      [email,hash,name||'Student',role||'user',level||'A2']
+    );
+    res.json({user:u.rows[0]});
+  }catch(e){
+    if(e.code==='23505') return res.status(400).json({error:'Bu email allaqachon band'});
+    res.status(500).json({error:e.message});
+  }
+});
+
+r.put('/users/:id',async(req,res)=>{
+  try{
+    const {name,email,role,level,password}=req.body;
+    const fields=[];const vals=[];let idx=1;
+    if(name){if(name.length>100) return res.status(400).json({error:'Ism juda uzun'});fields.push(`name=$${idx++}`);vals.push(name);}
+    if(email){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});fields.push(`email=$${idx++}`);vals.push(email);}
+    if(role){if(!['user','admin'].includes(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});fields.push(`role=$${idx++}`);vals.push(role);}
+    if(level){if(!['A2','B1','B2'].includes(level)) return res.status(400).json({error:'Noto\'g\'ri level'});fields.push(`level=$${idx++}`);vals.push(level);}
+    if(password){if(password.length<4) return res.status(400).json({error:'Parol kamida 4 belgi'});const h=await bcrypt.hash(password,10);fields.push(`password=$${idx++}`);vals.push(h);}
+    if(fields.length===0) return res.status(400).json({error:'Hech qanday o\'zgarish kiritilmadi'});
+    fields.push(`updated_at=NOW()`);
+    vals.push(req.params.id);
+    const u=await pool.query(`UPDATE users SET ${fields.join(',')} WHERE id=$${idx} RETURNING id,email,name,role,level`,vals);
+    if(!u.rows[0]) return res.status(404).json({error:'User topilmadi'});
+    res.json({user:u.rows[0]});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.delete('/users/:id',async(req,res)=>{
+  try{
+    const id=parseInt(req.params.id);
+    if(id===req.user.id) return res.status(400).json({error:'O\'zingizni o\'chira olmaysiz'});
+    const u=await pool.query('DELETE FROM users WHERE id=$1 RETURNING id,name,email',[id]);
+    if(!u.rows[0]) return res.status(404).json({error:'User topilmadi'});
+    res.json({deleted:u.rows[0]});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.put('/users/:id/reset-progress',async(req,res)=>{
+  try{
+    await pool.query('DELETE FROM lesson_progress WHERE user_id=$1',[req.params.id]);
+    await pool.query('DELETE FROM activity_log WHERE user_id=$1',[req.params.id]);
+    await pool.query('DELETE FROM speaking_history WHERE user_id=$1',[req.params.id]);
+    await pool.query('DELETE FROM user_progress WHERE user_id=$1',[req.params.id]);
+    res.json({reset:true});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/users/bulk/delete',async(req,res)=>{
+  try{
+    const {ids}=req.body;
+    if(!ids||!Array.isArray(ids)||ids.length===0) return res.status(400).json({error:'IDs required'});
+    const safe=ids.map(Number).filter(id=>id&&id!==req.user.id);
+    if(safe.length===0) return res.json({deleted:[]});
+    await pool.query(`DELETE FROM users WHERE id=ANY($1)`,[safe]);
+    res.json({deleted:safe});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/users/bulk/reset-progress',async(req,res)=>{
+  try{
+    const {ids}=req.body;
+    if(!ids||!Array.isArray(ids)||ids.length===0) return res.status(400).json({error:'IDs required'});
+    const safe=ids.map(Number).filter(Boolean);
+    await pool.query('DELETE FROM lesson_progress WHERE user_id=ANY($1)',[safe]);
+    await pool.query('DELETE FROM activity_log WHERE user_id=ANY($1)',[safe]);
+    await pool.query('DELETE FROM speaking_history WHERE user_id=ANY($1)',[safe]);
+    await pool.query('DELETE FROM user_progress WHERE user_id=ANY($1)',[safe]);
+    res.json({reset:safe});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.get('/analytics',async(req,res)=>{
+  try{
+    const total=await pool.query('SELECT COUNT(*) FROM users');
+    const tc=parseInt(total.rows[0].count)||1;
+    const dc=await pool.query('SELECT lesson_id,COUNT(*) as cnt FROM lesson_progress WHERE completed=true GROUP BY lesson_id');
+    const cm={};dc.rows.forEach(r=>cm[r.lesson_id]=parseInt(r.cnt));
+    const lessonStats=ALL_LESSONS.map(l=>({...l,completed:cm[l.id]||0,totalUsers:tc,rate:Math.round(((cm[l.id]||0)/tc)*100)}));
+
+    const trend=await pool.query(`SELECT date,COUNT(DISTINCT user_id) as users,COUNT(*) as actions
+      FROM activity_log WHERE date >= CURRENT_DATE - INTERVAL '29 days'
+      GROUP BY date ORDER BY date`);
+    const trendDays=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return d.toISOString().split('T')[0]});
+    const dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
+    const fullTrend=trendDays.map(d=>{
+      const f=trend.rows.find(r=>r.date.toISOString().split('T')[0]===d);
+      return{date:d,label:dn[new Date(d).getDay()],users:f?parseInt(f.users):0,actions:f?parseInt(f.actions):0};
+    });
+
+    const lev=await pool.query('SELECT level,COUNT(*) as cnt FROM users GROUP BY level ORDER BY level');
+    res.json({lessonStats,totalUsers:tc,trend30:fullTrend,levelDist:lev.rows});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+export default r;

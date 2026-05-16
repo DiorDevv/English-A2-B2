@@ -1,0 +1,169 @@
+import {Router} from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import {body,validationResult} from 'express-validator';
+import pool from '../db/pool.js';
+import {SECRET} from '../middleware/auth.js';
+const r=Router();
+
+const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
+const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
+
+r.post('/register',[
+  body('email').isEmail().normalizeEmail(),
+  body('password').isLength({min:4}),
+  body('name').trim().notEmpty()
+],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri',details:err.array()});
+    const {email,password,name}=req.body;
+    const ex=await pool.query('SELECT id FROM users WHERE email=$1',[email]);
+    if(ex.rows.length) return res.status(409).json({error:'Bu email band'});
+    const hash=await bcrypt.hash(password,10);
+    const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    res.json({user:u.rows[0],token});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/login',[
+  body('email').isEmail().normalizeEmail(),
+  body('password').notEmpty()
+],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
+    const {email,password}=req.body;
+    const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    if(!u.rows.length) return res.status(401).json({error:'Email yoki parol xato'});
+    if(!await bcrypt.compare(password,u.rows[0].password)) return res.status(401).json({error:'Email yoki parol xato'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const {password:_,...user}=u.rows[0];
+    res.json({user,token});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/google',async(req,res)=>{
+  try{
+    const {credential}=req.body;
+    if(!credential||!GOOGLE_CLIENT_ID) return res.status(400).json({error:'Google login not configured'});
+    let googleUser;
+    try{
+      const {OAuth2Client}=await import('google-auth-library');
+      const client=new OAuth2Client(GOOGLE_CLIENT_ID);
+      const ticket=await client.verifyIdToken({idToken:credential,audience:GOOGLE_CLIENT_ID});
+      googleUser=ticket.getPayload();
+    }catch(e){return res.status(401).json({error:'Google token yaroqsiz'})}
+    const {sub:googleId,email,name,picture}=googleUser;
+    let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    if(u.rows.length){
+      u=await pool.query('UPDATE users SET google_id=$1,updated_at=NOW() WHERE id=$2 RETURNING id,email,name,role,level,created_at',[googleId,u.rows[0].id]);
+    }else{
+      const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
+      u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
+    }
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    res.json({user:u.rows[0],token});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/telegram',async(req,res)=>{
+  try{
+    const {id,first_name,username,photo_url,auth_date,hash}=req.body;
+    if(!id||!hash||!TELEGRAM_BOT_TOKEN) return res.status(400).json({error:'Telegram login not configured'});
+    const dataCheckArr=[`id=${id}`,`first_name=${first_name||''}`,`username=${username||''}`,`photo_url=${photo_url||''}`,`auth_date=${auth_date}`].sort().join('\n');
+    const secretKey=crypto.createHash('sha256').update(TELEGRAM_BOT_TOKEN).digest();
+    const computedHash=crypto.createHmac('sha256',secretKey).update(dataCheckArr).digest('hex');
+    if(computedHash!==hash) return res.status(401).json({error:'Telegram ma\'lumotlari yaroqsiz'});
+    const now=Math.floor(Date.now()/1000);
+    if(now-parseInt(auth_date)>86400) return res.status(401).json({error:'Telegram login expired'});
+    const telegramId=id.toString();
+    const email=`tg_${telegramId}@telegram.uz`;
+    const displayName=first_name||username||'Telegram User';
+    let u=await pool.query('SELECT * FROM users WHERE telegram_id=$1',[telegramId]);
+    if(!u.rows.length) u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    if(u.rows.length){
+      u=await pool.query('UPDATE users SET telegram_id=$1,updated_at=NOW() WHERE id=$2 RETURNING id,email,name,role,level,created_at',[telegramId,u.rows[0].id]);
+    }else{
+      const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
+      u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
+    }
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    res.json({user:u.rows[0],token});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+const SMTP_HOST=process.env.SMTP_HOST||'smtp.gmail.com';
+const SMTP_PORT=parseInt(process.env.SMTP_PORT||'587');
+const SMTP_USER=process.env.SMTP_USER||'';
+const SMTP_PASS=process.env.SMTP_PASS||'';
+
+async function sendEmail(to,subject,html){
+  if(!SMTP_USER||!SMTP_PASS) return false;
+  const nodemailer=(await import('nodemailer')).default;
+  const t=nodemailer.createTransport({host:SMTP_HOST,port:SMTP_PORT,secure:SMTP_PORT===465,auth:{user:SMTP_USER,pass:SMTP_PASS}});
+  await t.sendMail({from:`"English A2→B2" <${SMTP_USER}>`,to,subject,html});
+  return true;
+}
+
+r.post('/send-otp',[body('email').isEmail().normalizeEmail()],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Email noto\'g\'ri'});
+    const {email}=req.body;
+    await pool.query("DELETE FROM otp_codes WHERE email=$1 AND used=false AND expires_at<NOW()",[email]);
+    const existing=await pool.query("SELECT COUNT(*) FROM otp_codes WHERE email=$1 AND used=false AND expires_at>NOW()",[email]);
+    if(parseInt(existing.rows[0].count)>=3) return res.status(429).json({error:'Kod cheklovi: 3 daqiqa kuting'});
+    const code=String(Math.floor(100000+Math.random()*900000));
+    const expires=new Date(Date.now()+5*60*1000);
+    await pool.query('INSERT INTO otp_codes(email,code,expires_at) VALUES($1,$2,$3)',[email,code,expires]);
+    const sent=await sendEmail(email,'🔐 English A2→B2 — Kirish kodi',`
+      <div style="font-family:sans-serif;max-width:480px;margin:0 auto;background:#0F172A;padding:2rem;border-radius:16px;color:#E2E8F0">
+        <h2 style="color:#C9A96E;margin:0 0 1rem">English A2→B2</h2>
+        <p style="color:#94A3B8;margin:0 0 1.5rem">Kirish uchun quyidagi koddan foydalaning:</p>
+        <div style="background:#1E293B;border-radius:12px;padding:1.5rem;text-align:center;font-size:2rem;font-weight:700;letter-spacing:8px;color:#E8C98A;font-family:monospace">${code}</div>
+        <p style="color:#64748B;font-size:12px;margin-top:1.5rem">Kod 5 daqiqa ichida amal qiladi.</p>
+      </div>
+    `);
+    res.json({sent:true,email,smtpConfigured:sent});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLength({min:6,max:6})],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
+    const {email,code}=req.body;
+    const otp=await pool.query('SELECT * FROM otp_codes WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() ORDER BY id DESC LIMIT 1',[email,code]);
+    if(!otp.rows.length) return res.status(401).json({error:'Kod xato yoki muddati o\'tgan'});
+    await pool.query('UPDATE otp_codes SET used=true WHERE id=$1',[otp.rows[0].id]);
+    let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    if(!u.rows.length){
+      const name=email.split('@')[0];
+      const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
+      u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
+    }
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const {password:_,...user}=u.rows[0];
+    res.json({user,token});
+  }catch(e){res.status(500).json({error:e.message})}
+});
+
+r.post('/logout',(req,res)=>{
+  res.json({ok:true});
+});
+
+r.get('/me',async(req,res)=>{
+  const h=req.headers.authorization;
+  if(!h||!h.startsWith('Bearer ')) return res.json({user:null});
+  try{
+    const d=jwt.verify(h.split(' ')[1],SECRET);
+    const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[d.id]);
+    if(!u.rows.length) return res.json({user:null});
+    res.json({user:u.rows[0]});
+  }catch{res.json({user:null})}
+});
+
+export default r;
