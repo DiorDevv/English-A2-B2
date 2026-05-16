@@ -119,7 +119,7 @@ function _showWritingSelfEval(entry) {
       <div style="font-size:13px;color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${entry.text}</div>
       <div style="margin-bottom:.5rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">⭐ Baho: 1-10</div>
-        <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.toggle('selected',b.dataset.s==='${s}'));this.dataset.s='${s}'" class="ws-score" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
+          <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
       </div>
       <div style="margin-bottom:.5rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">✅ Tekshirish</div>

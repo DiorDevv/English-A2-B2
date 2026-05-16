@@ -149,7 +149,6 @@ async function ld(){
   try{
     const [s,a]=await Promise.all([af('/admin/stats'),af('/admin/analytics')]);
     if(!s)return;
-    rU(s);rAn(a);
     document.getElementById('c').innerHTML=`
       <div class="st">${[
         {n:s.totalUsers,l:'Foydalanuvchilar',c:'#818CF8',e:'👥'},
@@ -162,7 +161,7 @@ async function ld(){
       <div id="an" ${ST.tb!=='an'?'style="display:none"':''}><div id="al"></div></div>`;
     rU(s);rAn(a);
   }catch(e){
-    document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Xatolik: '+e.message+'</div>';
+    document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Xatolik: '+esc(e.message)+'</div>';
   }
 }
 
@@ -180,7 +179,7 @@ async function rU(s){
     ul.innerHTML=`
       <div class="sh">
         <div class="sr">
-          <input id="si" placeholder="🔍 Ism yoki email..." value="${ST.sr}" oninput="ds(event)">
+          <input id="si" placeholder="🔍 Ism yoki email..." value="${escAttr(ST.sr)}" oninput="ds(event)">
           <select id="rf" onchange="ST.rl=this.value;ST.pg=1;rU()"><option value="">Barcha rollar</option><option ${ST.rl==='user'?'selected':''} value="user">User</option><option ${ST.rl==='admin'?'selected':''} value="admin">Admin</option></select>
           <select id="lf" onchange="ST.lv=this.value;ST.pg=1;rU()"><option value="">Barcha level</option><option ${ST.lv==='A2'?'selected':''} value="A2">A2</option><option ${ST.lv==='B1'?'selected':''} value="B1">B1</option><option ${ST.lv==='B2'?'selected':''} value="B2">B2</option></select>
           <button class="btn btn-p btn-sm" onclick="cu()">+ Yangi</button>
@@ -290,7 +289,7 @@ async function du(id){
       <button class="btn btn-g btn-sm" onclick="ld()" style="margin-bottom:1rem">← Orqaga</button>
       <div class="c3d" style="margin-bottom:1rem">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
-          <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p2),var(--p));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3)">${esc(u.name.charAt(0).toUpperCase())}</div>
+          <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p2),var(--p));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3)">${esc((u.name||'?').charAt(0).toUpperCase())}</div>
           <div><div style="font-weight:600;font-size:16px">${esc(u.name)}</div><div style="font-size:12px;color:var(--t3)">${esc(u.email)} · <span class="bg bg-${esc(u.role)}">${esc(u.role)}</span> · <span style="display:inline-block;padding:1px 8px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(u.level||'A2')}</span></div></div>
         </div>
         <div class="ug">
