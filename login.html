@@ -47,21 +47,21 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
         <label>Email</label>
         <input type="text" id="email" placeholder="email@example.com" required autocomplete="email">
       </div>
-      <div class="form-group" id="otpGroup">
+      <div class="form-group" id="otpGroup" style="display:none">
         <label>Kod</label>
         <input type="text" id="otpCode" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" style="font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:8px;text-align:center">
       </div>
-      <div class="form-group" id="pwGroup" style="display:none">
+      <div class="form-group" id="pwGroup">
         <label>Parol</label>
         <input type="password" id="password" placeholder="••••••" autocomplete="current-password">
       </div>
-      <button type="submit" class="auth-btn" id="loginBtn">Kod olish</button>
+      <button type="submit" class="auth-btn" id="loginBtn">Kirish</button>
     </form>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:1.2rem">
       <div id="gSignIn" style="width:100%"></div>
     </div>
     <div class="auth-link" style="display:flex;flex-direction:column;gap:8px;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.04)">
-      <button id="modeToggle" onclick="toggleMode()" style="background:none;border:none;color:#605A53;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;transition:color .2s" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#605A53'">🔑 Parol bilan kirish</button>
+      <button id="modeToggle" onclick="toggleMode()" style="background:none;border:none;color:#605A53;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:underline;transition:color .2s" onmouseover="this.style.color='#C9A96E'" onmouseout="this.style.color='#605A53'">📧 Kod bilan kirish</button>
       <span style="font-size:12px;color:#605A53">Hisobingiz yo'qmi? <a href="register.html" style="color:#C9A96E;text-decoration:none;font-weight:500">Ro'yxatdan o'tish</a></span>
     </div>
   </div>
@@ -70,14 +70,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <script src="js/api.js"></script>
 <script>
 const GOOGLE_CLIENT_ID='';
-let otpMode=true,codeSent=false;
+let otpMode=false,codeSent=false;
 
 function toggleMode(){
   otpMode=!otpMode;codeSent=false;
   document.getElementById('pwGroup').style.display=otpMode?'none':'block';
   document.getElementById('otpGroup').style.display=otpMode?'block':'none';
   document.getElementById('loginBtn').textContent=otpMode?'Kod olish':'Kirish';
-  document.getElementById('modeToggle').textContent=otpMode?'🔑 Parol bilan kirish':'📧 Email orqali kirish';
+  document.getElementById('modeToggle').textContent=otpMode?'🔑 Parol bilan kirish':'📧 Kod bilan kirish';
   document.getElementById('password').required=!otpMode;
   document.getElementById('email').readOnly=false;document.getElementById('otpCode').value='';
   clrErr();
