@@ -11,6 +11,28 @@
 <body>
 <script>
 if(!localStorage.getItem('token')){window.location='/login.html'}
+function gu(){try{return JSON.parse(localStorage.getItem('user'))}catch{return null}}
+function cu(){localStorage.removeItem('token');localStorage.removeItem('user');localStorage.removeItem('cl');localStorage.removeItem('done');localStorage.removeItem('appStats');localStorage.removeItem('speakHistory')}
+function handleLogout(){cu();window.location='/login.html'}
+</script>
+
+<div class="top-bar" style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.04);background:rgba(8,9,12,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,#F0EDE6,#E8C98A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em">English A2→B2</span>
+    <span id="userBadge" style="font-size:11px;color:#605A53;display:none">• <span id="userName"></span></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button id="logoutBtn" onclick="handleLogout()" style="display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.25);color:#F87171;padding:5px 16px;border-radius:20px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;font-weight:500" onmouseover="this.style.background='rgba(248,113,113,.2)';this.style.borderColor='rgba(248,113,113,.4)'" onmouseout="this.style.background='rgba(248,113,113,.12)';this.style.borderColor='rgba(248,113,113,.25)'">🚪 Chiqish</button>
+  </div>
+</div>
+<script>
+const _u=gu();
+if(_u){
+  const nb=document.getElementById('userBadge'),un=document.getElementById('userName'),lb=document.getElementById('logoutBtn');
+  if(nb)nb.style.display='inline';
+  if(un)un.textContent=_u.name||_u.email;
+  if(lb)lb.style.display='inline-flex';
+}
 </script>
 
 <div id="home">
