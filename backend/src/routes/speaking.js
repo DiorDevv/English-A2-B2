@@ -6,9 +6,8 @@ import pool from '../db/pool.js';
 import {auth} from '../middleware/auth.js';
 const r=Router();
 r.use(auth);
-const __dirname=path.dirname(fileURLToPath(import.meta.url));
-const AUDIO_DIR=path.join(__dirname,'../../audio');
-if(!fs.existsSync(AUDIO_DIR)) fs.mkdirSync(AUDIO_DIR,{recursive:true});
+const AUDIO_DIR=process.env.VERCEL ? '/tmp/audio' : path.join(path.dirname(fileURLToPath(import.meta.url)),'../../audio');
+if(!fs.existsSync(AUDIO_DIR)) try{fs.mkdirSync(AUDIO_DIR,{recursive:true})}catch(e){console.error('Audio dir:',e.message)}
 
 r.post('/upload',async(req,res)=>{
   try{
