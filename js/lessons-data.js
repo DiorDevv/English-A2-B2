@@ -68,8 +68,15 @@ theory:`
 <div class="section-label">🚫 State Verbs — Davom etish shaklida ISHLATILMAYDI</div>
 <div class="warning-box">
   <div class="warning-icon">⚠️</div>
-  <div class="warning-text">Ba'zi fe'llar <strong>State Verbs</strong> (holat fe'llari) deyiladi va ular hech qachon <strong>-ing</strong> bilan ishlatilmaydi. Bu fe'llar doimo Present Simple bilan qo'llanadi.<br><br>
-  <strong>Ko'p uchraydigan state verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, look (seem), sound, smell, taste, feel (think)</div>
+  <div class="warning-text">Ba'zi fe'llar <strong>State Verbs</strong> (holat fe'llari) deyiladi va ular odatda <strong>-ing</strong> bilan ishlatilmaydi. Bu fe'llar doimo Present Simple bilan qo'llanadi.<br><br>
+  <strong>Ko'p uchraydigan state verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, look (seem), sound, smell, taste, feel (think)<br><br>
+  <strong>⚠️ Ba'zi state verbs -ing shaklida ma'no o'zgarishi bilan ishlatilishi mumkin:</strong><br>
+  • <strong>have:</strong> "I have a car" (egalik) vs "I'm having dinner" (yemoq)<br>
+  • <strong>see:</strong> "I see the problem" (tushunish) vs "I'm seeing the doctor" (uchrashmoq)<br>
+  • <strong>think:</strong> "I think it's true" (ishonish) vs "I'm thinking about you" (o'ylamoq)<br>
+  • <strong>feel:</strong> "I feel we should go" (fikr) vs "I'm feeling better" (his qilish)<br>
+  • <strong>taste:</strong> "The soup tastes good" (ta'mi bor) vs "The chef is tasting the soup" (tatib ko'rmoqda)<br>
+  B1+ darajasida bu farqni bilish muhim!</div>
 </div>
 
 <div class="section-label">📅 Signal so'zlar</div>
@@ -96,7 +103,7 @@ commonMistakes:[
   {mistake:"She doesn't likes coffee.", correction:"She doesn't like coffee.", explanation:"doesn't dan keyin fe'l asl shaklda (like) ishlatiladi, -s qo'shilmaydi."},
   {mistake:"Does he goes to school?", correction:"Does he go to school?", explanation:"Does bilan so'roqda fe'l asl shaklda bo'lishi kerak (go, goes emas)."}
 ],
-tips:["always, usually, often kabi signal so'zlarini eslab qoling","He/She/It bilan fe'lga -s/-es/-ies qo'shilishini unutmang","State verbs (know, like, want) -ing shaklida ishlatilmaydi"],
+tips:["always, usually, often kabi signal so'zlarini eslab qoling","He/She/It bilan fe'lga -s/-es/-ies qo'shilishini unutmang","State verbs (know, like, want) odatda -ing shaklida ishlatilmaydi","Ba'zi state verbs ma'no o'zgarishi bilan -ing da ishlatiladi: have→having dinner, see→seeing the doctor"],
 formulas:[
   {label:"Tasdiq", text:"I/You/We/They + V1 | He/She/It + V1+s/es"},
   {label:"Inkor", text:"I/You/We/They + don't + V1 | He/She/It + doesn't + V1"},
@@ -274,9 +281,15 @@ theory:`
   <div class="warning-text"><strong>State Verbs Present Continuous bilan ISHLATILMAYDI!</strong><br>
   ❌ I am knowing → ✅ I know<br>
   ❌ She is believing him → ✅ She believes him<br>
-  ❌ He is having a car → ✅ He has a car<br>
+  ❌ He is having a car → ✅ He has a car (lekin: He is having lunch ✅ — "yemoq" ma'nosida)<br>
   ❌ I am needing help → ✅ I need help<br><br>
-  <strong>State verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (= possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain</div>
+  <strong>State verbs (odatda -ingsiz):</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (= possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain<br><br>
+  <strong>⚠️ Istisno:</strong> Ba'zi state verbs ma'no o'zgarishi bilan -ing shaklida ishlatiladi:<br>
+  • <strong>have</strong> — "I'm having dinner" (yemoq), "I'm having fun" (vaqt o'tkazish)<br>
+  • <strong>see</strong> — "I'm seeing the doctor" (uchrashmoq)<br>
+  • <strong>think</strong> — "I'm thinking about you" (o'ylamoq)<br>
+  • <strong>feel</strong> — "I'm feeling better" (jismoniy his)<br>
+  • <strong>taste</strong> — "She's tasting the soup" (tatib ko'rmoqda)</div>
 </div>
 
 <div class="signal-grid">
@@ -457,7 +470,7 @@ theory:`
   <tr><td>Qisqa, CVC (consonant-vowel-consonant)</td><td>oxirgi undosh ikkilanadi</td><td>stop→stopped, plan→planned, drop→dropped</td></tr>
 </table>
 
-<div class="section-label">🔀 Ko'p ishlatiladigan Irregular (tartibsiz) fe'llar</div>
+<div class="section-label">🔀 Eng ko'p ishlatiladigan 50 ta Irregular (tartibsiz) fe'l</div>
 <table class="structure-table">
   <tr><th>Asl shakl</th><th>Past Simple</th><th>Ma'nosi</th><th>Misol</th></tr>
   <tr><td>go</td><td>went</td><td>bormoq</td><td>I went to school.</td></tr>
@@ -478,6 +491,46 @@ theory:`
   <tr><td>read</td><td>read</td><td>o'qimoq</td><td>I read that book.</td></tr>
   <tr><td>buy</td><td>bought</td><td>sotib olmoq</td><td>They bought a car.</td></tr>
   <tr><td>tell</td><td>told</td><td>aytib bermoq</td><td>He told me the truth.</td></tr>
+  <tr><td>speak</td><td>spoke</td><td>gapirmoq</td><td>She spoke English well.</td></tr>
+  <tr><td>find</td><td>found</td><td>topmoq</td><td>I found my keys.</td></tr>
+  <tr><td>begin</td><td>began</td><td>boshlanmoq</td><td>The show began at 8.</td></tr>
+  <tr><td>break</td><td>broke</td><td>sinmoq</td><td>He broke his phone.</td></tr>
+  <tr><td>bring</td><td>brought</td><td>olib kelmoq</td><td>She brought cake.</td></tr>
+  <tr><td>build</td><td>built</td><td>qurmoq</td><td>They built a house.</td></tr>
+  <tr><td>catch</td><td>caught</td><td>tushmoq (ushlamoq)</td><td>I caught a cold.</td></tr>
+  <tr><td>choose</td><td>chose</td><td>tanlamoq</td><td>She chose the red one.</td></tr>
+  <tr><td>draw</td><td>drew</td><td>chizmoq</td><td>He drew a picture.</td></tr>
+  <tr><td>drive</td><td>drove</td><td>haydamoq</td><td>I drove to work.</td></tr>
+  <tr><td>fall</td><td>fell</td><td>yiqilmoq</td><td>She fell off the bike.</td></tr>
+  <tr><td>fly</td><td>flew</td><td>uchmoq</td><td>We flew to London.</td></tr>
+  <tr><td>forget</td><td>forgot</td><td>unutmoq</td><td>I forgot the name.</td></tr>
+  <tr><td>grow</td><td>grew</td><td>o'smoq</td><td>She grew up here.</td></tr>
+  <tr><td>hide</td><td>hid</td><td>yashirmoq</td><td>He hid the gift.</td></tr>
+  <tr><td>hit</td><td>hit</td><td>urmoq</td><td>He hit the ball.</td></tr>
+  <tr><td>keep</td><td>kept</td><td>saqlamoq</td><td>I kept the receipt.</td></tr>
+  <tr><td>lead</td><td>led</td><td>boshqarmoq</td><td>She led the team.</td></tr>
+  <tr><td>learn</td><td>learnt/learned</td><td>o'rganmoq</td><td>I learnt a lot.</td></tr>
+  <tr><td>lend</td><td>lent</td><td>qarz bermoq</td><td>He lent me money.</td></tr>
+  <tr><td>lose</td><td>lost</td><td>yo'qotmoq</td><td>I lost my wallet.</td></tr>
+  <tr><td>mean</td><td>meant</td><td>ma'no bildirmoq</td><td>She meant well.</td></tr>
+  <tr><td>meet</td><td>met</td><td>uchrashmoq</td><td>We met at work.</td></tr>
+  <tr><td>pay</td><td>paid</td><td>to'lamoq</td><td>I paid the bill.</td></tr>
+  <tr><td>put</td><td>put</td><td>qo'ymoq</td><td>She put it there.</td></tr>
+  <tr><td>run</td><td>ran</td><td>yugurmoq</td><td>He ran fast.</td></tr>
+  <tr><td>sell</td><td>sold</td><td>sotmoq</td><td>They sold the car.</td></tr>
+  <tr><td>send</td><td>sent</td><td>yubormoq</td><td>I sent a message.</td></tr>
+  <tr><td>show</td><td>showed</td><td>ko'rsatmoq</td><td>She showed the way.</td></tr>
+  <tr><td>sing</td><td>sang</td><td>qo'shiq aytmoq</td><td>He sang a song.</td></tr>
+  <tr><td>sit</td><td>sat</td><td>o'tirmoq</td><td>I sat down.</td></tr>
+  <tr><td>sleep</td><td>slept</td><td>uxlamoq</td><td>She slept well.</td></tr>
+  <tr><td>spend</td><td>spent</td><td>sarflamoq</td><td>We spent a week there.</td></tr>
+  <tr><td>stand</td><td>stood</td><td>turmoq</td><td>He stood up.</td></tr>
+  <tr><td>swim</td><td>swam</td><td>suzmoq</td><td>I swam in the lake.</td></tr>
+  <tr><td>teach</td><td>taught</td><td>o'rgatmoq</td><td>She taught history.</td></tr>
+  <tr><td>throw</td><td>threw</td><td>otmoq</td><td>He threw the ball.</td></tr>
+  <tr><td>understand</td><td>understood</td><td>tushunmoq</td><td>I understood it.</td></tr>
+  <tr><td>wear</td><td>wore</td><td>kiymoq</td><td>She wore a dress.</td></tr>
+  <tr><td>win</td><td>won</td><td>yutmoq</td><td>We won the game.</td></tr>
 </table>
 
 <div class="signal-grid">
@@ -686,6 +739,17 @@ exercises:[
       {q:"___ you ___ (study) all evening?", a:"Were/studying"},
       {q:"While she ___ (run), it started to rain.", a:"was running"},
     ]
+  },
+  {
+    title:"when yoki while?",
+    desc:"To'g'ri bog'lovchini yozing: when yoki while.",
+    questions:[
+      {q:"I was walking home ___ I saw an accident.", a:"when"},
+      {q:"___ she was cooking, she cut her finger.", a:"While"},
+      {q:"He was playing football ___ it started snowing.", a:"when"},
+      {q:"___ I was waiting for the bus, I met an old friend.", a:"While"},
+      {q:"They were having dinner ___ the guests arrived.", a:"when"},
+    ]
   }
 ],
 quiz:[
@@ -694,6 +758,9 @@ quiz:[
   {q:"'While I ___ driving, she ___.' To'g'ri variant:",opts:["was / slept","was / was sleeping","were / was sleeping","am / was sleeping"],a:1},
   {q:"PC + PS qo'llanishi qaysi gapda to'g'ri?",opts:["I slept when the phone rang","I was sleeping when the phone rang","I sleeping when the phone rang","I was sleep when the phone rang"],a:1},
   {q:"'What were you doing yesterday at 8?' — to'g'ri javob:",opts:["I was studying","I studied","I am studying","I studying"],a:0},
+  {q:"'Was' qaysi shaxslar bilan ishlatiladi?",opts:["I, You, We, They","I, He, She, It","You, We, They","He, She, It, You"],a:1},
+  {q:"'We ___ watching TV when the lights went out.' To'g'ri:",opts:["was","were","are","is"],a:1},
+  {q:"Past Continuous bilan 'while' nima uchun ishlatiladi?",opts:["Qisqa harakat uchun","Ikki parallel davomiy harakatni birlashtirish","Faqat natija uchun","Faqat so'roqda"],a:1},
 ],
 vocabulary:[
   {word:"meanwhile",pos:"adv",def:"shu paytda, bir vaqtda",ex:"She was cooking. Meanwhile, he was setting the table."},
@@ -744,13 +811,13 @@ objectives:[
 ],
 theory:`
 <div class="theory-intro">
-  Ingliz tilida kelasi zamoni ifodalashning bir necha usuli bor. Eng asosiy ikkitasi — <strong>will</strong> va <strong>going to</strong>. Ko'p o'quvchilar bularni aralashtirib yuboradi. Ularning farqini bilish B1 darajasi uchun juda muhim.
+  Ingliz tilida kelasi zamoni ifodalashning bir necha usuli bor. Eng asosiy ikkitasi — <strong>will</strong> va <strong>going to</strong>. Ko'p o'quvchilar ularni aralashtirib yuboradi. Ularning farqini bilish B1 darajasi uchun juda muhim.
 </div>
 <div class="use-cards">
   <div class="use-card">
     <div class="use-num">WILL</div>
     <div class="use-title">Spontan qaror (o'sha zahoti)</div>
-    <div class="use-desc">Gaplashayotgan paytda qabul qilingan qaror — oldindan planlanmagan.</div>
+    <div class="use-desc">Gaplashayotgan paytda qabul qilingan qaror — oldindan rejalashtirilmagan.</div>
     <span class="ex-sentence">A: The phone is ringing! B: I'll get it! (hozir qabul qilindi)</span>
     <span class="ex-sentence">I'll have the chicken, please. (restoranda)</span>
   </div>
@@ -822,6 +889,17 @@ exercises:[
       {q:"I think the meeting ___ (will/going to) last two hours.", a:"will"},
       {q:"We ___ (will/going to) visit Paris next summer — we've bought the tickets!", a:"are going to"},
     ]
+  },
+  {
+    title:"Qisqa javob yozing",
+    desc:"will yoki going to dan foydalaning.",
+    questions:[
+      {q:"(Telefon jiringlayapti) A: I'll get it! — Bu nima turdagi qaror?", a:"spontaneous / spontan"},
+      {q:"(Reja: 2026 da Londonga ko'chish — chipta sotib olingan) I ___ to London in 2026.", a:"am going to move"},
+      {q:"(Bashorat: dalilsiz) I think it ___ snow tomorrow.", a:"will"},
+      {q:"(Va'da) I ___ always love you.", a:"will"},
+      {q:"(Bashorat: ko'k bulutlar) Look! It ___ rain.", a:"is going to"},
+    ]
   }
 ],
 quiz:[
@@ -830,6 +908,9 @@ quiz:[
   {q:"'It's going to rain.' — bu bashorat qanday?",opts:["Dalilsiz bashorat","Aniq dalilga asoslangan bashorat","Spontan qaror","Va'da"],a:1},
   {q:"'won't' to'liq shakli:",opts:["will not","would not","was not","were not"],a:0},
   {q:"'Are you going to eat that?' — bu nima?",opts:["Going to so'rovi","Will so'rovi","Past Simple","Present Simple"],a:0},
+  {q:"'I'll help you!' — bu qanday qaror?",opts:["Oldindan rejalashtirilgan","Spontan, hozir qabul qilingan","Kelasi zamon qoidasi","Aniq dalil"],a:1},
+  {q:"'going to' bashoratlarida nima muhim?",opts:["Hech qanday dalil yo'q","Ko'rinadigan aniq dalil bor","Faqat va'dalar","Spontan qaror"],a:1},
+  {q:"'will' bilan bashorat: qanday?",opts:["Aniq dalil bor","Faqat shaxsiy fikr, dalilsiz","Reja tuzilgan","Majburiyat"],a:1},
 ],
 vocabulary:[
   {word:"spontaneous",pos:"adj",def:"o'z-o'zidan, rejasiz",ex:"It was a spontaneous decision — I didn't plan it."},
@@ -889,7 +970,7 @@ theory:`
   <tr><td>could</td><td>O'tmishdagi qobiliyat, muloyim so'rov</td><td>I could swim at age 5. / Could you help me?</td></tr>
   <tr><td>must</td><td>Kuchli zaruriyat (ichki), mantiqiy xulosa</td><td>You must wear a seatbelt. / She must be tired.</td></tr>
   <tr><td>mustn't</td><td>Qat'iy taqiq</td><td>You mustn't smoke here.</td></tr>
-  <tr><td>have to</td><td>Tashqi zaruriyat (qoida, burchak)</td><td>I have to finish this report by Friday.</td></tr>
+  <tr><td>have to</td><td>Tashqi zaruriyat (qoida, burch)</td><td>I have to finish this report by Friday.</td></tr>
   <tr><td>don't have to</td><td>Majburyat yo'qligi</td><td>You don't have to come if you're busy.</td></tr>
   <tr><td>should</td><td>Maslahat, to'g'ri ish</td><td>You should see a doctor.</td></tr>
   <tr><td>shouldn't</td><td>Maslahat (qilmaslik)</td><td>You shouldn't eat so much sugar.</td></tr>
@@ -946,6 +1027,17 @@ exercises:[
       {q:"___ (Can/Should) I use your pen for a minute?", a:"Can"},
       {q:"She ___ (should/have to) rest — the doctor said so.", a:"has to"},
     ]
+  },
+  {
+    title:"Xatoni tuzating",
+    desc:"Har bir gapdagi bitta xatoni toping va tuzating.",
+    questions:[
+      {q:"She can speaks three languages. → She can ___ three languages.", a:"speak"},
+      {q:"You must to wear a uniform. → You ___ wear a uniform.", a:"must"},
+      {q:"He doesn't can swim. → He ___ swim.", a:"can't"},
+      {q:"We should to go now. → We ___ go now.", a:"should"},
+      {q:"You mustn't to smoke here. → You ___ smoke here.", a:"mustn't"},
+    ]
   }
 ],
 quiz:[
@@ -954,6 +1046,9 @@ quiz:[
   {q:"Maslahat berish uchun ishlatiladi:",opts:["must","can","should","might"],a:2},
   {q:"'You mustn't park here.' — ma'nosi:",opts:["Bu yerda to'xtash majburiy emas","Bu yerda to'xtash taqiqlangan","Bu yerda to'xtash mumkin","Bu yerda to'xtash kerak"],a:1},
   {q:"Qaysi jumlada modal to'g'ri ishlatilgan?",opts:["She cans swim","You musts hurry","I might be late","He shoulds eat less"],a:2},
+  {q:"'must' va 'have to' farqi nima?",opts:["Farqi yo'q","must=ichki, have to=tashqi zaruriyat","must so'roq, have to tasdiq","must kelasi zamon"],a:1},
+  {q:"'May I come in?' — bu nima?",opts:["Majburiyat","Ruxsat so'rovi","Taqiq","Maslahat"],a:1},
+  {q:"O'tmishdagi qobiliyat uchun qaysi modal ishlatiladi?",opts:["can","must","could","should"],a:2},
 ],
 vocabulary:[
   {word:"obligation",pos:"n",def:"majburiyat, burch",ex:"There's no obligation to buy — just look around."},
@@ -1253,6 +1348,17 @@ exercises:[
       {q:"When ___ (he/start) working here? — In 2015.", a:"did he start"},
       {q:"I'm hungry — I ___ (not/eat) anything all day.", a:"haven't eaten"},
     ]
+  },
+  {
+    title:"Xatoni toping va tuzating",
+    desc:"Har bir gapda zamon xatosi bor. Uni to'g'rilang.",
+    questions:[
+      {q:"I have visited Paris last year. → I ___ Paris last year.", a:"visited"},
+      {q:"She didn't finish her homework yet. → She ___ her homework yet.", a:"hasn't finished"},
+      {q:"We have seen this movie yesterday. → We ___ this movie yesterday.", a:"saw"},
+      {q:"He has went to the market. → He ___ to the market.", a:"has gone"},
+      {q:"I didn't eat sushi ever. → I ___ sushi.", a:"have never eaten"},
+    ]
   }
 ],
 quiz:[
@@ -1261,6 +1367,9 @@ quiz:[
   {q:"'I've never been abroad.' — bu nima ma'noni bildiradi?",opts:["Aniq bir vaqtda chet elga bormagan","Hayotida hech qachon chet elga bormagan","Kecha chet elga bormagan","Hozir chet elda emas"],a:1},
   {q:"Qaysi gapda PP to'g'ri ishlatilgan?",opts:["I have seen him last week","I have seen him recently","I have saw him","I have see him yesterday"],a:1},
   {q:"'Did you finish the report?' — bu qaysi vaqtni nazarda tutadi?",opts:["Aniq bir o'tgan vaqt","Hozirgi vaqt","Kelajak","Noaniq vaqt"],a:0},
+  {q:"PP signal so'zlari qaysilar?",opts:["yesterday, last week, ago","just, ever, never, already, yet","tomorrow, next week","now, at the moment"],a:1},
+  {q:"PS signal so'zi qatnashgan gap qaysi?",opts:["I have been to London","I went to London last year","She has never gone skiing","He has just left"],a:1},
+  {q:"'She has broken her leg.' — nima ma'noda ishlatilgan?",opts:["O'tmishda sodir bo'lgan, natijasi hozir ko'rinadi","Aniq vaqtda sodir bo'lgan","Odat","Kelajak rejasi"],a:0},
 ],
 vocabulary:[
   {word:"recently",pos:"adv",def:"yaqinda, so'nggi paytda",ex:"Have you seen her recently?"},
@@ -1402,6 +1511,17 @@ exercises:[
       {q:"They have cancelled the meeting. → The meeting ___.", a:"has been cancelled"},
       {q:"A famous architect designed this building. → This building ___ by a famous architect.", a:"was designed"},
     ]
+  },
+  {
+    title:"Passive yoki Active?",
+    desc:"Gapning shakliga qarab to'g'ri variantni yozing.",
+    questions:[
+      {q:"The museum ___ (visit) by thousands of tourists every year.", a:"is visited"},
+      {q:"The children ___ (feed) the animals at the zoo yesterday.", a:"fed"},
+      {q:"This letter ___ (must/sign) by the manager.", a:"must be signed"},
+      {q:"Someone ___ (break) the window last night.", a:"broke"},
+      {q:"The window ___ (break) by a strong wind last night.", a:"was broken"},
+    ]
   }
 ],
 quiz:[
@@ -1410,6 +1530,9 @@ quiz:[
   {q:"Passive gapda by + ??? ishlatiladi:",opts:["harakat (fe'l)","kim qildi (agent)","narsa","vaqt"],a:1},
   {q:"'English ___ all over the world.' To'g'ri passive:",opts:["speaks","is spoken","spoke","was speaking"],a:1},
   {q:"Active: 'They are repairing the road.' → Passive:",opts:["The road was repaired","The road is being repaired","The road has been repaired","The road will be repaired"],a:1},
+  {q:"Future Passive formulasi qanday?",opts:["will + V","will be + V3","will have + V3","is + V-ing"],a:1},
+  {q:"Passive qachon ishlatiladi?",opts:["Agent muhim bo'lganda","Agent noma'lum yoki ahamiyatsiz bo'lganda","Har doim Active'dan yaxshiroq","Doim hozirgi zamonda"],a:1},
+  {q:"'The book was written by an Uzbek author.' — kim agent?",opts:["The book","Uzbek author","was written","the"],a:1},
 ],
 vocabulary:[
   {word:"design",pos:"v",def:"loyihalanmoq, ishlab chiqilmoq",ex:"The car was designed by Italian engineers."},
@@ -1547,6 +1670,17 @@ exercises:[
       {q:"She would travel more if she ___ (have) more money. [Type 2]", a:"had"},
       {q:"If you touch fire, it ___ (burn) you. [Zero]", a:"burns"},
     ]
+  },
+  {
+    title:"Qaysi conditional?",
+    desc:"Kontekstga mos conditional turini yozing: Zero / Type 1 / Type 2.",
+    questions:[
+      {q:"If I met the President, I'd ask for better education. → ___", a:"Type 2"},
+      {q:"When the sun sets, it gets dark. → ___", a:"Zero"},
+      {q:"If she studies hard, she will pass the exam. → ___", a:"Type 1"},
+      {q:"If I were you, I would accept the offer. → ___", a:"Type 2"},
+      {q:"If you freeze water, it turns into ice. → ___", a:"Zero"},
+    ]
   }
 ],
 quiz:[
@@ -1555,6 +1689,9 @@ quiz:[
   {q:"'If you heat ice, it ___.' (Zero Conditional)",opts:["will melt","melts","would melt","melted"],a:1},
   {q:"Type 2 da nima uchun 'were' ishlatiladi?",opts:["Qoidaga ko'ra — were barcha shaxslar uchun","Faqat you uchun","Faqat he/she uchun","Grammatik xato"],a:0},
   {q:"'If it rains, we ___ cancel the match.' (Type 1)",opts:["would","will","would have","had"],a:1},
+  {q:"Type 1 qanday vaziyatni ifodalaydi?",opts:["Xayoliy vaziyat","Mumkin bo'lgan haqiqiy kelajak","Doimiy haqiqat","O'tmishdagi pushaymon"],a:1},
+  {q:"Zero Conditional qanday vaziyatni ifodalaydi?",opts:["Mumkin bo'lgan kelajak","Xayoliy vaziyat","Doimiy ilmiy haqiqat","O'tmishdagi natija"],a:2},
+  {q:"Type 2 da if qismida qaysi zamon ishlatiladi?",opts:["Present Simple","Past Simple","Present Perfect","Past Perfect"],a:1},
 ],
 vocabulary:[
   {word:"condition",pos:"n",def:"shart, holat",ex:"One condition for the visa is a valid passport."},
@@ -1675,6 +1812,17 @@ exercises:[
       {q:"He earned a lot, ___ he spent everything. [yet/despite]", a:"yet"},
       {q:"___ being expensive, the restaurant is always full. [despite/although]", a:"Despite"},
     ]
+  },
+  {
+    title:"Qaysi bog'lovchi?",
+    desc:"Har bir gapdagi xatoni tuzating.",
+    questions:[
+      {q:"Despite she was ill, she went to work. → ___ she was ill, she went to work.", a:"Although / Even though"},
+      {q:"I was tired. However I continued. → I was tired. ___, I continued.", a:"However"},
+      {q:"He loves sports whereas his brother hates them → not a mistake (correct). Write ___ if correct.", a:"correct"},
+      {q:"In spite of the rain was heavy, we went out. → ___ the heavy rain, we went out.", a:"In spite of"},
+      {q:"I like tea but my sister likes coffee. → I like tea, ___ my sister likes coffee.", a:"whereas / while"},
+    ]
   }
 ],
 quiz:[
@@ -1683,6 +1831,9 @@ quiz:[
   {q:"'However' qayerdan boshlanadi?",opts:["Gapning o'rtasida","Yangi gap boshida, vergul bilan","Gapning oxirida","Fe'ldan keyin"],a:1},
   {q:"Qaysi gap to'g'ri?",opts:["Despite she was late, she came","Despite being late, she came","Despite of she was late","Despite of the late"],a:1},
   {q:"'Whereas' qanday ishlatiladi?",opts:["Ikki teng, ziddiyatli fikrni birlashtiradi","Sababni bildiradi","Natijani bildiradi","Qo'shimcha ma'lumot beradi"],a:0},
+  {q:"'Despite + -ing' qanday tarjima qilinadi?",opts:["...bo'lgani uchun","...bo'lishiga qaramay","...bo'lsa ham","...bo'lganda"],a:1},
+  {q:"'Even though' va 'although' farqi?",opts:["Farqi yo'q, lekin even though kuchliroq","Even though faqat rasmiy","Although faqat informal","Even though ziddiyat bildirmaydi"],a:0},
+  {q:"'But' va 'however' farqi qanday?",opts:["Farqi yo'q","But ikki gapni birlashtiradi, however yangi gap boshlaydi","But faqat rasmiy","However faqat yozma nutqda"],a:1},
 ],
 vocabulary:[
   {word:"contrast",pos:"n/v",def:"ziddiyat, farq",ex:"In contrast, the second candidate was very experienced."},
@@ -1809,6 +1960,17 @@ exercises:[
       {q:"___ the snow, the match was cancelled. [Due to/Because]", a:"Due to"},
       {q:"The results were poor. ___, more training is needed. [However/Consequently]", a:"Consequently"},
     ]
+  },
+  {
+    title:"Sabab yoki natija?",
+    desc:"Gaplarni sabab-natija bog'lovchilari bilan to'ldiring.",
+    questions:[
+      {q:"He missed the bus. ___, he was late for work. [Therefore/However]", a:"Therefore"},
+      {q:"The match was cancelled ___ heavy rain. [because/because of]", a:"because of"},
+      {q:"___ she studied hard, she passed easily. [Because/Despite]", a:"Because"},
+      {q:"The company lost money. ___, it closed down. [Consequently/However]", a:"Consequently"},
+      {q:"___ the price was high, many people bought it. [Although/Because]", a:"Although"},
+    ]
   }
 ],
 quiz:[
@@ -1817,6 +1979,9 @@ quiz:[
   {q:"'furthermore' nima ma'noni bildiradi?",opts:["Ziddiyat","Qo'shimcha ma'lumot","Sabab","Natija"],a:1},
   {q:"'Not only did she win, but she also broke the record.' — Bu qanday?",opts:["Oddiy qo'shimcha","Not only...but also — emphatic addition","Ziddiyat","Sabab"],a:1},
   {q:"'due to' qachon ishlatiladi?",opts:["Informal gaplarda","Rasmiy gaplarda, noun + sabab","Natija bildirish uchun","Ziddiyat uchun"],a:1},
+  {q:"'since' bilan qaysi so'z o'xshash?",opts:["but","however","because","so"],a:2},
+  {q:"'so' va 'therefore' farqi?",opts:["Farqi yo'q","so informal, therefore formal","so formal, therefore informal","so faqat yozma nutqda"],a:1},
+  {q:"'consequently' ma'nosi:",opts:["Bundan tashqari","Natijada, shuning uchun","Qaramasdan","Aksincha"],a:1},
 ],
 vocabulary:[
   {word:"consequently",pos:"adv",def:"natijada, shuning uchun",ex:"He ignored the advice. Consequently, the project failed."},
@@ -1948,6 +2113,17 @@ exercises:[
       {q:"'You must rest.' → The doctor told me I ___ rest.", a:"had to"},
       {q:"'Don't smoke here.' → She told us not ___ there.", a:"to smoke"},
     ]
+  },
+  {
+    title:"Reported Speech — So'roq va Buyruq",
+    desc:"Quyidagi gaplarni bilvositaga o'tkazing.",
+    questions:[
+      {q:"'Are you happy?' → She asked if I ___ happy.", a:"was"},
+      {q:"'Where do you live?' → He asked where I ___.", a:"lived"},
+      {q:"'Close the door!' → She ordered me ___ the door.", a:"to close"},
+      {q:"'Don't be late!' → He warned us ___ be late.", a:"not to"},
+      {q:"'I have finished my work.' → She said she ___ her work.", a:"had finished"},
+    ]
   }
 ],
 quiz:[
@@ -1956,6 +2132,9 @@ quiz:[
   {q:"'say' va 'tell' farqi:",opts:["Farq yo'q","tell + object kerak (tell me), say + object shart emas","say + object kerak, tell emas","Ikkalasi bir xil"],a:1},
   {q:"'I am tired.' → She said she ___ tired.",opts:["is","has been","was","were"],a:2},
   {q:"Backshift: 'will' → ?",opts:["shall","would","could","should"],a:1},
+  {q:"Buyruqni Reported ga o'tkazish:",opts:["say + to V","told + object + to V","ask + that + clause","say + that + V"],a:1},
+  {q:"'this' Reported da qaysiga o'zgaradi?",opts:["that","these","here","it"],a:0},
+  {q:"'now' Reported da qaysiga o'zgaradi?",opts:["then","now","today","soon"],a:0},
 ],
 vocabulary:[
   {word:"claim",pos:"v",def:"da'vo qilmoq, ta'kidlamoq",ex:"He claimed he had never seen her before."},
@@ -2082,6 +2261,17 @@ exercises:[
       {q:"I need the report ___ was sent yesterday.", a:"that / which"},
       {q:"My brother, ___ is a doctor, lives in Spain.", a:"who"},
     ]
+  },
+  {
+    title:"Defining yoki Non-defining?",
+    desc:"Vergul kerakmi yoki yo'qmi? To'g'ri variantni yozing.",
+    questions:[
+      {q:"The teacher ___ (who/that) teaches math is very kind. [defining]", a:"who / that"},
+      {q:"My mother, ___ (who/that) is a nurse, works at the hospital. [vergul kerak, that emas]", a:"who"},
+      {q:"The house ___ (where/which) I grew up is now a museum.", a:"where"},
+      {q:"The book, ___ (which/that) I bought yesterday, is great. [non-defining]", a:"which"},
+      {q:"The man ___ (who/whose) car was stolen reported it to police.", a:"whose"},
+    ]
   }
 ],
 quiz:[
@@ -2090,6 +2280,9 @@ quiz:[
   {q:"'The boy ___ bike was stolen...' To'g'ri variant:",opts:["who","which","whose","that"],a:2},
   {q:"'The city where I grew up...' — 'where' bu yerda:",opts:["Joyni aniqlab beradi","Vaqtni bildiradi","Odamni bildiradi","Egalikni bildiradi"],a:0},
   {q:"Defining da relative pronoun tushirilsa bo'ladimi?",opts:["Yo'q, hech qachon","Ha, agar u ob'ekt bo'lsa","Ha, har doim","Faqat whose da"],a:1},
+  {q:"'that' qachon ishlatilmaydi?",opts:["Defining da","Non-defining da","Odamlar uchun","Narsalar uchun"],a:1},
+  {q:"'whom' nima uchun ishlatiladi?",opts:["Egalik uchun","Ob'ekt sifatida (rasmiy odam)","Joy uchun","Vaqt uchun"],a:1},
+  {q:"Relative clause dan keyin vergul qo'yilishini nima belgilaydi?",opts:["Gap uzunligi","Defining yoki non-defining ekani","Fe'l turi","Olmosh turi"],a:1},
 ],
 vocabulary:[
   {word:"define",pos:"v",def:"ta'riflash, aniq belgilash",ex:"Can you define what you mean by 'success'?"},
@@ -2206,6 +2399,19 @@ exercises:[
       {q:"If I ___ (study), I ___ (pass) the test.", a:"had studied / would have passed"},
       {q:"She ___ (not/miss) the train if she ___ (leave) earlier.", a:"wouldn't have missed / had left"},
       {q:"If we ___ (take) a taxi, we ___ (arrive) on time.", a:"had taken / would have arrived"},
+      {q:"He ___ (not/fall) if you ___ (catch) him.", a:"wouldn't have fallen / had caught"},
+      {q:"If she ___ (not/be) late, she ___ (see) the beginning.", a:"hadn't been / would have seen"},
+      {q:"They ___ (win) if they ___ (train) harder.", a:"would have won / had trained"},
+    ]
+  },
+  {
+    title:"Mixed Conditional",
+    desc:"O'tgan shart → hozirgi natija. To'g'ri shaklni yozing.",
+    questions:[
+      {q:"If I ___ (study) medicine, I ___ (be) a doctor now.", a:"had studied / would be"},
+      {q:"She ___ (not/be) fluent today if she ___ (not/practice) every day.", a:"wouldn't be / hadn't practiced"},
+      {q:"If they ___ (invest) earlier, they ___ (have) more money now.", a:"had invested / would have"},
+      {q:"I ___ (not/live) here if I ___ (not/get) that job.", a:"wouldn't live / hadn't got"},
     ]
   }
 ],
@@ -2214,6 +2420,10 @@ quiz:[
   {q:"'If I had known, I ___ told you.' To'g'ri variant:",opts:["will have","would have","had","would"],a:1},
   {q:"Mixed Conditional (past→present) misoli:",opts:["If I had money, I would travel","If I had studied, I would have passed","If I had chosen differently, I would be happier now","If it rains, I'll stay home"],a:2},
   {q:"'would have + PP' formulasi qaysi conditional uchun?",opts:["Type 1","Type 2","Type 3","Zero"],a:2},
+  {q:"Type 3 da if qismida qanday xato ko'p uchraydi?",opts:["would ishlatish","had ishlatish","have ishlatish","was ishlatish"],a:0},
+  {q:"Mixed conditional qanday ma'noni beradi?",opts:["O'tmish shart → hozirgi natija","O'tmish shart → o'tmish natija","Hozirgi shart → kelajak natija","Hozirgi shart → hozirgi natija"],a:0},
+  {q:"'If only I had studied harder.' — bu qanday ma'noda?",opts:["Pushaymonlik — o'qimaganga","Kelajakdagi niyat","Reja","Odat"],a:0},
+  {q:"'I wish I had taken that job.' — qanday ma'noda?",opts:["Ishni oldi","Ishni olmaganiga pushaymon","Hali o'ylayapti","Ishni rejalashtirgan"],a:1},
 ],
 vocabulary:[
   {word:"regret",pos:"n/v",def:"pushaymonlik / afsuslanmoq",ex:"I regret not taking that opportunity."},
@@ -2344,6 +2554,17 @@ exercises:[
       {q:"You ___ (could/should) have taken the shortcut — it was faster!", a:"could have"},
       {q:"They ___ (might/must) have cancelled — we haven't heard anything.", a:"might have"},
     ]
+  },
+  {
+    title:"Inversiya bilan gap tuzing",
+    desc:"Berilgan gaplarni inversiya bilan qayta yozing.",
+    questions:[
+      {q:"I have never seen such beauty. → ___ have I seen such beauty.", a:"Never"},
+      {q:"She not only won but also set a record. → Not only ___ she win but also set a record.", a:"did"},
+      {q:"We rarely find such talent. → Rarely ___ we find such talent.", a:"do"},
+      {q:"If I had known, I would have come. → ___ I known, I would have come.", a:"Had"},
+      {q:"I seldom eat out. → Seldom ___ I eat out.", a:"do"},
+    ]
   }
 ],
 quiz:[
@@ -2352,6 +2573,9 @@ quiz:[
   {q:"'Not only did she pass, but she also...' — bu:",opts:["Ziddiyat","Sabab","Emphatic addition (inversiya)","So'roq"],a:2},
   {q:"'Had I known...' bu nimaning qisqartirilgani?",opts:["If I had known","I had known","I knew","If I knew"],a:0},
   {q:"IELTS Speaking da vaqt olish uchun:",opts:["I don't know","That's a really interesting question...","Yes","No"],a:1},
+  {q:"'must have + PP' qanday ma'noda?",opts:["Majburiyat","Dalilga asoslangan mantiqiy xulosa","Ehtimollik","Taklif"],a:1},
+  {q:"'could have + PP' qanday ma'noda?",opts:["O'tmishda foydalanilmagan imkoniyat","Majburiyat","Taqiq","Ehtimollik"],a:0},
+  {q:"IELTS Speakingda 'In my opinion...' dan keyin nima deyish mumkin?",opts:["And that's it","From my perspective, ...","Yes or no","I don't know"],a:1},
 ],
 vocabulary:[
   {word:"dedication",pos:"n",def:"fidoyilik, bag'ishlanish",ex:"Rarely do we find such dedication."},

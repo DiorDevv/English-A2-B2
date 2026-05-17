@@ -1,6 +1,6 @@
 const GRAMMAR_RULES = [
   { pattern: /\b(he|she|it)\s+(don't|doesn't)\s+\w+[s]/i, fix: (m) => m[0].replace(/don't|doesn't/i, "doesn't").replace(/(\w+)s$/, '$1'), msg: 'doesn\'t dan keyin fe\'l asl shaklda (-s qo\'shilmaydi): "he doesn\'t go"' },
-  { pattern: /\b(he|she|it)\s+(?!is|was|has|had|doesn't|does\snot)(\w+)(?:ed|ing)\s/i, fix: null, msg: 'He/She/It bilan Present Simple da fe\'l -s/-es qo\'shimchasi oladi: "he works"' },
+  { pattern: /\b(he|she|it)\s+(?!is|was|has|had|doesn't|does\snot|wants|needs|likes|knows|thinks|works|plays|goes|does|has)\w+ing\s/i, fix: null, msg: 'He/She/It bilan Present Continuous da "is/am/are" kerak: "he is working"' },
   { pattern: /\b(he|she|it)\s+do\s+not\s/i, fix: (m) => m[0].replace(/\bdo\s+not\b/i, 'does not'), msg: '"He does not" bo\'lishi kerak, "He do not" emas' },
   { pattern: /\b(he|she|it)\s+don't\s/i, fix: (m) => m[0].replace(/\bdon't\b/i, "doesn't"), msg: '"He doesn\'t" bo\'lishi kerak (3-shaxs birlik)' },
   { pattern: /\bi\s+is\s/i, fix: (m) => m[0].replace(/\bi\s+is\b/i, 'I am'), msg: '"I am" bo\'lishi kerak, "I is" emas' },
@@ -12,7 +12,7 @@ const GRAMMAR_RULES = [
   { pattern: /\bmany\s+\w+\s+is\b/i, fix: null, msg: '"Many" dan keyin ko\'plik keladi: "many people are"' },
   { pattern: /\bmuch\s+\w+\s+are\b/i, fix: null, msg: '"Much" dan keyin birlik keladi: "much water is"' },
   { pattern: /\b(i|you|we|they)\s+has\s/i, fix: (m) => m[0].replace(/\b(i|you|we|they)\s+has\b/i, '$1 have'), msg: 'I/You/We/They bilan "have" ishlatiladi' },
-  { pattern: /\b(he|she|it)\s+have\s(?!\w+ed\b|\w+en\b)/i, fix: (m) => m[0].replace(/\bhave\b/i, 'has').replace(/(he|she|it)\s+has\s+(\w+ed|\w+en)/i, (_,p,v) => p + ' has ' + v.replace(/^\w+ed$/, v)), msg: 'He/She/It bilan "has" ishlatiladi' },
+  { pattern: /\b(he|she|it)\s+have\s+\w+/i, fix: (m) => m[0].replace(/\bhave\b/i, 'has'), msg: 'He/She/It bilan "has" ishlatiladi: "he has ___"' },
   { pattern: /\b(he|she|it)\s+don't\s+have\s/i, fix: (m) => m[0].replace(/\bdon't\b/i, "doesn't"), msg: '"He doesn\'t have" bo\'lishi kerak' },
   { pattern: /\b(i|you|we|they)\s+doesn't\s/i, fix: (m) => m[0].replace(/\bdoesn't\b/i, "don't"), msg: 'I/You/We/They bilan "don\'t" ishlatiladi' },
   { pattern: /\bmore\s+\w+\s+then\s/i, fix: (m) => m[0].replace(/\bthen\b/i, 'than'), msg: 'Taqqoslashda "than" ishlatiladi (then = keyin)' },
