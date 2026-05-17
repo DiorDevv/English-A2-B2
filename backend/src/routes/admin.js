@@ -6,6 +6,11 @@ import {ALL_LESSONS} from '../config/lessons.js';
 const r=Router();
 r.use(auth,adminOnly);
 
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function validateEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function validateRole(r){return ['user','admin'].includes(r)}
+function validateLevel(l){return ['A2','B1','B2'].includes(l)}
+
 r.get('/stats',async(req,res)=>{
   try{
     const total=await pool.query('SELECT COUNT(*) FROM users');
@@ -75,18 +80,27 @@ r.get('/users/export',async(req,res)=>{
 
 r.get('/users/:id',async(req,res)=>{
   try{
-    const user=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[req.params.id]);
+    const id=parseInt(req.params.id);
+    if(!id) return res.status(400).json({error:'Noto\'g\'ri ID'});
+    const user=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[id]);
     if(!user.rows[0]) return res.status(404).json({error:'User topilmadi'});
-    const progress=await pool.query('SELECT progress_data FROM user_progress WHERE user_id=$1',[req.params.id]);
-    const lessons=await pool.query('SELECT lesson_id,completed,quiz_score,updated_at FROM lesson_progress WHERE user_id=$1 ORDER BY lesson_id',[req.params.id]);
-    const activity=await pool.query('SELECT type,date,lesson_id,created_at FROM activity_log WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50',[req.params.id]);
-    const speaking=await pool.query('SELECT lesson_id,transcript,duration,words,score,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 20',[req.params.id]);
+    const progress=await pool.query('SELECT progress_data FROM user_progress WHERE user_id=$1',[id]);
+    const lessons=await pool.query('SELECT lesson_id,completed,quiz_score,updated_at FROM lesson_progress WHERE user_id=$1 ORDER BY lesson_id',[id]);
+    const {type,search,alimit=50}=req.query;
+    const avals=[id];let aIdx=2;
+    let aWhere='user_id=$1';
+    if(type&&['lesson','quiz','speaking','login'].includes(type)){aWhere+=` AND type=$${aIdx++}`;avals.push(type)}
+    if(search){aWhere+=` AND (type::text ILIKE $${aIdx} OR lesson_id::text ILIKE $${aIdx})`;avals.push(`%${search}%`);aIdx++}
+    const activity=await pool.query(`SELECT type,date,lesson_id,created_at FROM activity_log WHERE ${aWhere} ORDER BY created_at DESC LIMIT $${aIdx}`,[...avals,parseInt(alimit)]);
+    const speaking=await pool.query(`SELECT lesson_id,transcript,duration,words,score,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50`,[id]);
+    const speakingStats=await pool.query('SELECT COUNT(*) as total,ROUND(AVG(score)) as avg_score,COALESCE(SUM(words),0) as total_words FROM speaking_history WHERE user_id=$1 AND score IS NOT NULL',[id]);
     res.json({
       user:user.rows[0],
       progress:progress.rows[0]?.progress_data||null,
       lessons:lessons.rows,
       activity:activity.rows,
-      speaking:speaking.rows
+      speaking:speaking.rows,
+      speakingStats:speakingStats.rows[0]
     });
   }catch(e){res.status(500).json({error:e.message})}
 });
@@ -96,10 +110,10 @@ r.post('/users',async(req,res)=>{
     const {email,password,name,role,level}=req.body;
     if(!email||!password) return res.status(400).json({error:'Email va parol majburiy'});
     if(password.length<4) return res.status(400).json({error:'Parol kamida 4 belgi'});
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});
+    if(!validateEmail(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});
     if(name&&name.length>100) return res.status(400).json({error:'Ism juda uzun'});
-    if(role&&!['user','admin'].includes(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});
-    if(level&&!['A2','B1','B2'].includes(level)) return res.status(400).json({error:'Noto\'g\'ri level'});
+    if(role&&!validateRole(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});
+    if(level&&!validateLevel(level)) return res.status(400).json({error:'Noto\'g\'ri level'});
     const hash=await bcrypt.hash(password,10);
     const u=await pool.query(
       'INSERT INTO users(email,password,name,role,level) VALUES($1,$2,$3,$4,$5) RETURNING id,email,name,role,level,created_at',
@@ -117,9 +131,9 @@ r.put('/users/:id',async(req,res)=>{
     const {name,email,role,level,password}=req.body;
     const fields=[];const vals=[];let idx=1;
     if(name){if(name.length>100) return res.status(400).json({error:'Ism juda uzun'});fields.push(`name=$${idx++}`);vals.push(name);}
-    if(email){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});fields.push(`email=$${idx++}`);vals.push(email);}
-    if(role){if(!['user','admin'].includes(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});fields.push(`role=$${idx++}`);vals.push(role);}
-    if(level){if(!['A2','B1','B2'].includes(level)) return res.status(400).json({error:'Noto\'g\'ri level'});fields.push(`level=$${idx++}`);vals.push(level);}
+    if(email){if(!validateEmail(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});fields.push(`email=$${idx++}`);vals.push(email);}
+    if(role){if(!validateRole(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});fields.push(`role=$${idx++}`);vals.push(role);}
+    if(level){if(!validateLevel(level)) return res.status(400).json({error:'Noto\'g\'ri level'});fields.push(`level=$${idx++}`);vals.push(level);}
     if(password){if(password.length<4) return res.status(400).json({error:'Parol kamida 4 belgi'});const h=await bcrypt.hash(password,10);fields.push(`password=$${idx++}`);vals.push(h);}
     if(fields.length===0) return res.status(400).json({error:'Hech qanday o\'zgarish kiritilmadi'});
     fields.push(`updated_at=NOW()`);
@@ -142,11 +156,19 @@ r.delete('/users/:id',async(req,res)=>{
 
 r.put('/users/:id/reset-progress',async(req,res)=>{
   try{
-    await pool.query('DELETE FROM lesson_progress WHERE user_id=$1',[req.params.id]);
-    await pool.query('DELETE FROM activity_log WHERE user_id=$1',[req.params.id]);
-    await pool.query('DELETE FROM speaking_history WHERE user_id=$1',[req.params.id]);
-    await pool.query('DELETE FROM user_progress WHERE user_id=$1',[req.params.id]);
-    res.json({reset:true});
+    const id=parseInt(req.params.id);
+    if(!id) return res.status(400).json({error:'Noto\'g\'ri ID'});
+    const client=await pool.connect();
+    try{
+      await client.query('BEGIN');
+      await client.query('DELETE FROM lesson_progress WHERE user_id=$1',[id]);
+      await client.query('DELETE FROM activity_log WHERE user_id=$1',[id]);
+      await client.query('DELETE FROM speaking_history WHERE user_id=$1',[id]);
+      await client.query('DELETE FROM user_progress WHERE user_id=$1',[id]);
+      await client.query('COMMIT');
+      res.json({reset:true});
+    }catch(e){await client.query('ROLLBACK');throw e}
+    finally{client.release()}
   }catch(e){res.status(500).json({error:e.message})}
 });
 
@@ -156,8 +178,18 @@ r.post('/users/bulk/delete',async(req,res)=>{
     if(!ids||!Array.isArray(ids)||ids.length===0) return res.status(400).json({error:'IDs required'});
     const safe=ids.map(Number).filter(id=>id&&id!==req.user.id);
     if(safe.length===0) return res.json({deleted:[]});
-    await pool.query(`DELETE FROM users WHERE id=ANY($1)`,[safe]);
-    res.json({deleted:safe});
+    const client=await pool.connect();
+    try{
+      await client.query('BEGIN');
+      await client.query('DELETE FROM lesson_progress WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM activity_log WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM speaking_history WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM user_progress WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM users WHERE id=ANY($1)',[safe]);
+      await client.query('COMMIT');
+      res.json({deleted:safe});
+    }catch(e){await client.query('ROLLBACK');throw e}
+    finally{client.release()}
   }catch(e){res.status(500).json({error:e.message})}
 });
 
@@ -166,11 +198,18 @@ r.post('/users/bulk/reset-progress',async(req,res)=>{
     const {ids}=req.body;
     if(!ids||!Array.isArray(ids)||ids.length===0) return res.status(400).json({error:'IDs required'});
     const safe=ids.map(Number).filter(Boolean);
-    await pool.query('DELETE FROM lesson_progress WHERE user_id=ANY($1)',[safe]);
-    await pool.query('DELETE FROM activity_log WHERE user_id=ANY($1)',[safe]);
-    await pool.query('DELETE FROM speaking_history WHERE user_id=ANY($1)',[safe]);
-    await pool.query('DELETE FROM user_progress WHERE user_id=ANY($1)',[safe]);
-    res.json({reset:safe});
+    if(safe.length===0) return res.json({reset:[]});
+    const client=await pool.connect();
+    try{
+      await client.query('BEGIN');
+      await client.query('DELETE FROM lesson_progress WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM activity_log WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM speaking_history WHERE user_id=ANY($1)',[safe]);
+      await client.query('DELETE FROM user_progress WHERE user_id=ANY($1)',[safe]);
+      await client.query('COMMIT');
+      res.json({reset:safe});
+    }catch(e){await client.query('ROLLBACK');throw e}
+    finally{client.release()}
   }catch(e){res.status(500).json({error:e.message})}
 });
 
