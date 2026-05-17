@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import path from 'path';
 import fs from 'fs';
 import {fileURLToPath} from 'url';
@@ -12,8 +14,22 @@ import speakingRoutes from './routes/speaking.js';
 const app=express();
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 
-app.use(cors({origin:true,credentials:true}));
-app.use(express.json({limit:'10mb'}));
+const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||[];
+app.use(helmet());
+app.use(cors({
+  origin: ALLOWED_ORIGINS.length
+    ? (origin,cb)=>cb(null,!origin||ALLOWED_ORIGINS.includes(origin))
+    : true,
+  credentials:true
+}));
+app.use(express.json({limit:'5mb'}));
+
+app.use('/api/',rateLimit({windowMs:60*1000,max:100,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+app.use('/api/auth/login',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+app.use('/api/auth/send-otp',rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
+app.use('/api/auth/verify-otp',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+app.use('/api/speaking/upload',rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+
 app.use('/audio',express.static(path.join(__dirname,'../audio')));
 
 const publicDir=path.join(__dirname,'../public');
@@ -25,7 +41,13 @@ app.use('/api/admin',adminRoutes);
 app.use('/api/ai',aiRoutes);
 app.use('/api/speaking',speakingRoutes);
 
-app.get('/api/health',(req,res)=>res.json({status:'ok'}));
+app.get('/api/health',async(req,res)=>{
+  try{
+    const {default:pool}=await import('./db/pool.js');
+    await pool.query('SELECT 1');
+    res.json({status:'ok',db:'connected'});
+  }catch{res.status(503).json({status:'error',db:'disconnected'})}
+});
 
 app.use((err,req,res,next)=>{
   console.error('Error:',err);

@@ -100,14 +100,12 @@ function recordScore(id,score){
 function getStreak(){
   const s=getStats();
   if(!s.activity)return 0;
-  const dates=Object.keys(s.activity).map(d=>d.split('T')[0]).sort().reverse();
   let streak=0;const today=new Date();
-  for(let i=0;i<dates.length;i++){
-    const d=new Date(dates[i]+'T00:00:00');
-    const expected=new Date(today);
-    expected.setDate(expected.getDate()-streak);
-    const diff=Math.round((expected-d)/86400000);
-    if(diff===0)streak++;else break;
+  for(let i=0;;i++){
+    const d=new Date(today);
+    d.setDate(d.getDate()-i);
+    const key=d.toISOString().split('T')[0];
+    if(s.activity[key])streak++;else break;
   }
   return streak;
 }
@@ -378,8 +376,10 @@ function renderAI(){
   if(aiMode==='chat'){
     const inp=document.getElementById('chatInput');
     if(inp){
-      inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
-      inp.addEventListener('input',()=>{const c=document.getElementById('charCount');if(c)c.textContent=inp.value.length+' harf';});
+      inp.replaceWith(inp.cloneNode(true));
+      const newInp=document.getElementById('chatInput');
+      newInp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+      newInp.addEventListener('input',()=>{const c=document.getElementById('charCount');if(c)c.textContent=newInp.value.length+' harf';});
     }
     const area=document.getElementById('chatArea');
     if(area&&chatHistory.length){
@@ -450,17 +450,17 @@ function renderSpeakingMode(l){
           <button class="speak-2-btn" onclick="qzShowReview()" title="Xatolar">🎯 Xatolar</button>
         </div>
       </div>
-      ${audioUrl?`<div class="speak-playback"><audio controls src="${audioUrl}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button></div>`:''}
+      ${audioUrl?`<div class="speak-playback"><audio controls src="${esc(audioUrl)}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button></div>`:''}
     </div>
     <div class="qp-category" style="margin-top:.5rem">🗣️ Mavzular</div>
     <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:.5rem">
-      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:13px" onclick="startSpeakWithTopic('${t.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">${i+1}. ${t}</button>`).join('')}
+      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:13px" onclick="startSpeakWithTopic(${JSON.stringify(t).replace(/"/g,'&quot;').replace(/'/g,'&#39;')})">${i+1}. ${esc(t)}</button>`).join('')}
     </div>
     ${history.length>0?`<div class="qp-category" style="margin-top:.5rem">📋 Speaking tarixi</div>
-    <div class="speak-history-list">${history.slice(-5).reverse().map(h=>`
-      <div class="speak-history-item" onclick="viewSpeakHistory('${h.id}')">
-        <span>${h.topic.substring(0,30)}...</span>
-        <span style="color:var(--text3);font-size:11px">${h.date} · ${h.duration}s · ${h.words} so'z</span>
+    <div class="speak-history-list">    ${history.slice(-5).reverse().map(h=>`
+      <div class="speak-history-item" onclick="viewSpeakHistory('${esc(h.id)}')">
+        <span>${esc(h.topic.substring(0,30))}...</span>
+        <span style="color:var(--text3);font-size:11px">${esc(h.date)} · ${esc(String(h.duration))}s · ${esc(String(h.words))} so'z</span>
         <span>${h.score?`<span class="speak-score-badge">${h.score}/10</span>`:''}</span>
       </div>`).join('')}</div>`:''}
     <div class="qp-category" style="margin-top:.5rem">💡 Maslahat</div>
@@ -757,18 +757,19 @@ function viewSpeakHistory(id){
   const history=getSpeakHistory();
   const h=history.find(x=>x.id===id);
   if(!h) return;
+  const eid=esc(h.id),etr=esc(h.transcript),escId=JSON.stringify(h.id),escTr=JSON.stringify(h.transcript);
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:70vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
         <span style="font-size:13px;font-weight:600;color:var(--text)">📋 Speaking natijasi</span>
         <button class="toolbar-btn" onclick="this.closest('#historyModal')?.remove()">✕ Yopish</button>
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${h.date} · ${h.duration}s · ${h.words} so'z · ${h.lessonTitle}</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">"${h.transcript}"</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${esc(h.date)} · ${esc(String(h.duration))}s · ${esc(String(h.words))} so'z · ${esc(h.lessonTitle||'')}</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">"${etr}"</div>
       <div style="display:flex;gap:6px">
-        ${h.score?`<span style="display:flex;align-items:center;gap:4px;background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:#2DD4B0">⭐ ${h.score}/10</span>`:`<select id="selfScore" class="ex-input" style="font-size:11px;padding:4px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);cursor:pointer" onchange="setSpeakScore('${h.id}',this.value)"><option value="">⭐ Baho qo'yish</option>${[1,2,3,4,5,6,7,8,9,10].map(s=>`<option value="${s}">${s}/10</option>`).join('')}</select>`}
-        <button class="check-btn" style="font-size:12px;padding:6px 16px" onclick="this.closest('#historyModal')?.remove();sendQuickPrompt('Men gapirgan gapni tahlil qiling va baho bering: "'+h.transcript+'"')">🔍 Tahlil qilish</button>
-        <button class="check-btn" style="font-size:12px;padding:6px 16px;background:transparent;color:var(--text3);border:1px solid var(--border2)" onclick="deleteSpeakHistory('${h.id}');this.closest('#historyModal')?.remove()">🗑 O'chirish</button>
+        ${h.score?`<span style="display:flex;align-items:center;gap:4px;background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:#2DD4B0">⭐ ${h.score}/10</span>`:`<select id="selfScore" class="ex-input" style="font-size:11px;padding:4px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);cursor:pointer" onchange="setSpeakScoreSafe(${escId},this.value)"><option value="">⭐ Baho qo'yish</option>${[1,2,3,4,5,6,7,8,9,10].map(s=>`<option value="${s}">${s}/10</option>`).join('')}</select>`}
+        <button class="check-btn" style="font-size:12px;padding:6px 16px" onclick="var tr=${escTr};this.closest('#historyModal')?.remove();sendQuickPrompt('Men gapirgan gapni tahlil qiling va baho bering: \"'+tr+'\"')">🔍 Tahlil qilish</button>
+        <button class="check-btn" style="font-size:12px;padding:6px 16px;background:transparent;color:var(--text3);border:1px solid var(--border2)" onclick="deleteSpeakHistory(${escId});this.closest('#historyModal')?.remove()">🗑 O'chirish</button>
       </div>
     </div>`;
   const modal=document.createElement('div');
@@ -790,6 +791,8 @@ function setSpeakScore(id,score){
   const sid=entry?.serverId||id;
   if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{});
 }
+
+function setSpeakScoreSafe(idJson,score){setSpeakScore(JSON.parse(idJson),score)}
 
 function deleteSpeakHistory(id){
   const h=getSpeakHistory().filter(x=>x.id!==id);
@@ -815,7 +818,7 @@ function showSelfEval(transcript,duration,words,historyId){
       </div>
       <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${duration}s · ${words} so'z</div>
       <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">"${esc(transcript)}"</div>
-      ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${audioUrl}" style="width:100%"></audio></div>`:''}
+      ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${esc(audioUrl)}" style="width:100%"></audio></div>`:''}
       <div style="margin-bottom:1rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">⭐ Umumiy baho</div>
         <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
@@ -1044,6 +1047,13 @@ function syncNow(){
 }
 // Periodic auto-save every 10s if dirty
 setInterval(()=>{if(_dirty&&!_syncing)syncNow()},10000);
+// Cross-tab sync
+window.addEventListener('storage',e=>{
+  if(e.key==='done'||e.key==='appStats'||e.key==='speakHistory'){
+    updateProgress?.();
+    if(typeof renderLessonHeader==='function')renderLessonHeader();
+  }
+});
 
 async function sp(){
   _st=null;

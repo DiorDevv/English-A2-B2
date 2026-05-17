@@ -1,5 +1,6 @@
 import pool from './pool.js';
 import bcrypt from 'bcryptjs';
+
 const sql=`
 CREATE TABLE IF NOT EXISTS users(
   id SERIAL PRIMARY KEY,
@@ -8,6 +9,8 @@ CREATE TABLE IF NOT EXISTS users(
   name VARCHAR(255) DEFAULT 'Student',
   role VARCHAR(20) DEFAULT 'user',
   level VARCHAR(10) DEFAULT 'A2',
+  google_id VARCHAR(255) DEFAULT NULL,
+  telegram_id VARCHAR(255) DEFAULT NULL,
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
 );
@@ -37,11 +40,9 @@ CREATE TABLE IF NOT EXISTS speaking_history(
   duration INTEGER DEFAULT 0,
   words INTEGER DEFAULT 0,
   score INTEGER,
+  audio_url VARCHAR(500) DEFAULT NULL,
   created_at TIMESTAMP DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress(user_id);
-CREATE INDEX IF NOT EXISTS idx_activity_user ON activity_log(user_id,date);
-CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE TABLE IF NOT EXISTS user_progress(
   id SERIAL PRIMARY KEY,
   user_id INTEGER UNIQUE REFERENCES users(id) ON DELETE CASCADE,
@@ -49,8 +50,6 @@ CREATE TABLE IF NOT EXISTS user_progress(
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
 );
-`;
-const otpSql=`
 CREATE TABLE IF NOT EXISTS otp_codes(
   id SERIAL PRIMARY KEY,
   email VARCHAR(255) NOT NULL,
@@ -59,21 +58,28 @@ CREATE TABLE IF NOT EXISTS otp_codes(
   used BOOLEAN DEFAULT false,
   created_at TIMESTAMP DEFAULT NOW()
 );
+CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress(user_id);
+CREATE INDEX IF NOT EXISTS idx_activity_user ON activity_log(user_id,date);
+CREATE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,0),date);
+CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
+CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
 `;
+
 export async function migrate(){
   try{
     await pool.query(sql);
-    await pool.query(otpSql);
-    await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) DEFAULT NULL").catch(()=>{});
-    await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS telegram_id VARCHAR(255) DEFAULT NULL").catch(()=>{});
-    await pool.query("ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS audio_url VARCHAR(500) DEFAULT NULL").catch(()=>{});
     console.log('Migration completed');
-    const exists=await pool.query("SELECT id FROM users WHERE email='admin@english.uz'");
-    if(exists.rows.length===0){
-      const hash=await bcrypt.hash('admin123',10);
-      await pool.query("INSERT INTO users(email,password,name,role) VALUES('admin@english.uz',$1,'Admin','admin')",[hash]);
-      console.log('Admin user created: admin@english.uz / admin123');
+
+    const ADMIN_EMAIL=process.env.ADMIN_EMAIL;
+    const ADMIN_PASSWORD=process.env.ADMIN_PASSWORD;
+    if(ADMIN_EMAIL&&ADMIN_PASSWORD){
+      const exists=await pool.query("SELECT id FROM users WHERE email=$1",[ADMIN_EMAIL]);
+      if(exists.rows.length===0){
+        const hash=await bcrypt.hash(ADMIN_PASSWORD,10);
+        await pool.query("INSERT INTO users(email,password,name,role) VALUES($1,$2,'Admin','admin')",[ADMIN_EMAIL,hash]);
+        console.log('Admin user created from env');
+      }
     }
   }catch(e){console.error('Migration error:',e.message)}
 }

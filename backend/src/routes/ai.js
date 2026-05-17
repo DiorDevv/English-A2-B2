@@ -26,7 +26,7 @@ r.post('/chat',async(req,res)=>{
     const d=await resp.json();
     if(!resp.ok) return res.status(resp.status).json({error:d.error?.message||'AI xatolik'});
     res.json(d);
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){console.error('AI error:',e);res.status(500).json({error:'Server xatoligi'})}
 });
 
 export default r;

@@ -11,22 +11,27 @@ const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
 const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
 function env(name,def=''){return process.env[name]||def}
 
+const JWT_EXPIRY='24h';
+
 r.post('/register',[
   body('email').isEmail().normalizeEmail(),
-  body('password').isLength({min:4}),
+  body('password').isLength({min:8}).matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/),
   body('name').trim().notEmpty()
 ],async(req,res)=>{
   try{
     const err=validationResult(req);
-    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri',details:err.array()});
+    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri. Parol: 8+ belgi, kichik/katta harf va raqam'});
     const {email,password,name}=req.body;
     const ex=await pool.query('SELECT id FROM users WHERE email=$1',[email]);
-    if(ex.rows.length) return res.status(409).json({error:'Bu email band'});
+    if(ex.rows.length) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const hash=await bcrypt.hash(password,10);
     const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
     res.json({user:u.rows[0],token});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Register error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
 r.post('/login',[
@@ -38,12 +43,15 @@ r.post('/login',[
     if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const {email,password}=req.body;
     const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
-    if(!u.rows.length) return res.status(401).json({error:'Email yoki parol xato'});
-    if(!await bcrypt.compare(password,u.rows[0].password)) return res.status(401).json({error:'Email yoki parol xato'});
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
+      return res.status(401).json({error:'Email yoki parol xato'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Login error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
 r.post('/google',async(req,res)=>{
@@ -65,9 +73,12 @@ r.post('/google',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
     res.json({user:u.rows[0],token});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Google login error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
 r.post('/telegram',async(req,res)=>{
@@ -91,9 +102,12 @@ r.post('/telegram',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
     res.json({user:u.rows[0],token});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Telegram login error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
 async function sendEmail(to,subject,html){
@@ -126,7 +140,10 @@ r.post('/send-otp',[body('email').isEmail().normalizeEmail()],async(req,res)=>{
       </div>
     `);
     res.json({sent:true,email,smtpConfigured:sent});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Send OTP error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
 r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLength({min:6,max:6})],async(req,res)=>{
@@ -143,15 +160,16 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:'30d'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
-  }catch(e){res.status(500).json({error:e.message})}
+  }catch(e){
+    console.error('Verify OTP error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
 });
 
-r.post('/logout',(req,res)=>{
-  res.json({ok:true});
-});
+r.post('/logout',(req,res)=>{res.json({ok:true});});
 
 r.get('/me',async(req,res)=>{
   const h=req.headers.authorization;
