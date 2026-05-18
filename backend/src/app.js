@@ -1,6 +1,5 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
 import fs from 'fs';
@@ -15,7 +14,15 @@ const app=express();
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 
 const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||[];
-app.use(helmet());
+
+app.use((req,res,next)=>{
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('X-XSS-Protection','0');
+  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  next();
+});
+
 app.use(cors({
   origin: ALLOWED_ORIGINS.length
     ? (origin,cb)=>cb(null,!origin||ALLOWED_ORIGINS.includes(origin))
