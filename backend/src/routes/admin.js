@@ -53,6 +53,7 @@ r.get('/users',async(req,res)=>{
     if(level){where.push(`u.level=$${idx}`);vals.push(level);idx++}
     const w=where.length?'WHERE '+where.join(' AND '):'';
     const allowSort={id:'u.id',email:'u.email',name:'u.name',role:'u.role',level:'u.level',created_at:'u.created_at',activity_count:'activity_count',done_count:'done_count',last_active:'last_active',last_seen:'last_seen'};
+    const sc=allowSort[sort];
     if(!sc) return res.status(400).json({error:'Invalid sort field'});
     const d=dir==='asc'?'ASC':'DESC';
     const cnt=await pool.query(`SELECT COUNT(*) FROM users u ${w}`,vals);
