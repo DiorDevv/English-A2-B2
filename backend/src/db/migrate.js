@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users(
   level VARCHAR(10) DEFAULT 'A2',
   google_id VARCHAR(255) DEFAULT NULL,
   telegram_id VARCHAR(255) DEFAULT NULL,
+  last_seen TIMESTAMP DEFAULT NULL,
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
 );
@@ -64,6 +65,7 @@ CREATE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COAL
 CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP DEFAULT NULL;
 `;
 
 export async function migrate(){

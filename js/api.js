@@ -41,6 +41,24 @@ async function af(path,opts={}){
   }catch(e){throw e}
 }
 
+let _heartbeatTimer=null;
+function startHeartbeat(){
+  if(_heartbeatTimer) return;
+  const tk=gt();
+  if(!tk) return;
+  const send=async()=>{
+    try{
+      const h={'Content-Type':'application/json','Authorization':'Bearer '+tk};
+      await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
+    }catch(e){}
+  };
+  send();
+  _heartbeatTimer=setInterval(send,60000);
+  window.addEventListener('beforeunload',()=>{
+    if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}
+  });
+}
+
 async function checkAuth(){
   const t=gt();
   if(!t){window.location='/login.html';return null}
@@ -77,3 +95,5 @@ async function handleTelegramLogin(tgUser){
     if(err){err.textContent=e.message;err.classList.add('show')}
   }
 }
+
+document.addEventListener('DOMContentLoaded',startHeartbeat);

@@ -169,6 +169,17 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
   }
 });
 
+r.post('/heartbeat',async(req,res)=>{
+  try{
+    const h=req.headers.authorization;
+    if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Unauthorized'});
+    const d=jwt.verify(h.split(' ')[1],SECRET);
+    await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[d.id]);
+    await pool.query("INSERT INTO activity_log(user_id,type,date) VALUES($1,'heartbeat',CURRENT_DATE) ON CONFLICT DO NOTHING",[d.id]);
+    res.json({ok:true});
+  }catch(e){res.status(401).json({error:'Unauthorized'})}
+});
+
 r.post('/logout',(req,res)=>{res.json({ok:true});});
 
 r.get('/me',async(req,res)=>{

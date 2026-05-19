@@ -179,6 +179,7 @@ async function ld(){
       <div class="st">${[
         {n:s.totalUsers,l:'Foydalanuvchilar',c:'#818CF8',e:'👥'},
         {n:s.activeToday,l:'Bugun faol',c:'#2DD4B0',e:'⚡'},
+        {n:s.onlineNow||0,l:'Hozir online',c:'#4ADE80',e:'🟢'},
         {n:s.totalLessonsDone,l:'Darslar',c:'#F0B429',e:'📚'},
         {n:s.totalSpeaking||0,l:'Speaking',c:'#A78BFA',e:'🎤'}
       ].map(x=>`<div class="c3d"><div style="font-size:1.6rem;font-weight:800;font-family:var(--ff-p);background:linear-gradient(135deg,${x.c},${x.c}cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2">${x.n}</div><div style="font-size:11px;color:var(--t3);margin-top:3px">${x.e} ${x.l}</div></div>`).join('')}</div>
@@ -238,15 +239,17 @@ async function rU(s){
         ${us.length?us.map(x=>{
           const ck=ST.sel.has(x.id);
           const fd=relTime(x.last_active);
+          const ls=x.last_seen?relTime(x.last_seen):'-';
           const en=escAttr(x.name||''),ee=escAttr(x.email),er=escAttr(x.role),el=escAttr(x.level||'A2');
+          const isOnline=x.last_seen&&(Date.now()-new Date(x.last_seen).getTime()<120000);
           return`<tr class="${ck?'sel':''}" data-id="${x.id}" onclick="du(${x.id})"><td onclick="event.stopPropagation()"><div class="cb ${ck?'ck':''}" onclick="ts(this,${x.id})"></div></td>
-          <td style="color:var(--t1);font-weight:500">${esc(x.name)}</td>
+          <td style="color:var(--t1);font-weight:500"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${isOnline?'#4ADE80':'var(--t4)'};${isOnline?'box-shadow:0 0 6px rgba(74,222,128,.6)':''};vertical-align:middle;margin-right:6px"></span>${esc(x.name)}</td>
           <td style="color:var(--t3);font-size:12px">${esc(x.email)}</td>
           <td><span class="bg bg-${esc(x.role)}">${esc(x.role)}</span></td>
           <td><span style="display:inline-block;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(x.level||'A2')}</span></td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.done_count>0?'var(--g)':'var(--t4)'}">${x.done_count}</td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.activity_count>0?'var(--t)':'var(--t4)'}">${x.activity_count}</td>
-          <td style="font-family:var(--ff-m);font-size:11px;color:var(--t4)" title="${x.last_active?new Date(x.last_active).toLocaleString('uz-UZ'):''}">${fd}</td>
+           <td style="font-family:var(--ff-m);font-size:11px" title="${x.last_seen?'Online: '+new Date(x.last_seen).toLocaleString('uz-UZ'):''} ${x.last_active?'Oxirgi faol: '+new Date(x.last_active).toLocaleString('uz-UZ'):''}">${isOnline?'<span style="color:#4ADE80;font-weight:600">● Online</span>':ls}</td>
           <td onclick="event.stopPropagation()"><button class="btn btn-g btn-sm" onclick="eu(${x.id},'${en}','${ee}','${er}','${el}')">✎</button><button class="btn btn-d btn-sm" onclick="cd(${x.id},'${en}')">🗑</button></td></tr>`
         }).join(''):`<tr><td colspan="9"><div class="empty"><div class="ei">📭</div>Foydalanuvchi topilmadi</div></td></tr>`}
       </table>
@@ -351,7 +354,7 @@ async function du(id){
       <div class="c3d" style="margin-bottom:1rem">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
           <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p2),var(--p));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3)">${esc((u.name||'?').charAt(0).toUpperCase())}</div>
-          <div><div style="font-weight:600;font-size:16px">${esc(u.name)}</div><div style="font-size:12px;color:var(--t3)">${esc(u.email)} · <span class="bg bg-${esc(u.role)}">${esc(u.role)}</span> · <span style="display:inline-block;padding:1px 8px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(u.level||'A2')}</span></div></div>
+          <div><div style="font-weight:600;font-size:16px">${esc(u.name)}${u.last_seen&&Date.now()-new Date(u.last_seen).getTime()<120000?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.6);margin-left:8px;vertical-align:middle"></span>':''}</div><div style="font-size:12px;color:var(--t3)">${esc(u.email)} · <span class="bg bg-${esc(u.role)}">${esc(u.role)}</span> · <span style="display:inline-block;padding:1px 8px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(u.level||'A2')}</span>${u.last_seen?' · <span style="font-size:11px;color:var(--t4)">Oxirgi tashrif: '+new Date(u.last_seen).toLocaleString('uz-UZ')+'</span>':''}</div></div>
         </div>
         <div class="ug">
           <div class="uc"><div class="l">Tugatilgan darslar</div><div class="v g">${dc}</div></div>
@@ -460,6 +463,19 @@ document.addEventListener('keydown',function(e){
 });
 
 ld();
+setInterval(()=>{
+  if(!document.querySelector('.mo')){
+    af('/admin/stats').then(s=>{
+      if(!s)return;
+      const cards=document.querySelectorAll('.st .c3d');
+      if(cards.length>=5){
+        cards[0].firstElementChild.textContent=s.totalUsers;
+        cards[1].firstElementChild.textContent=s.activeToday;
+        cards[4].firstElementChild.textContent=s.onlineNow||0;
+      }
+    }).catch(()=>{});
+  }
+},30000);
 </script>
 </body>
 </html>
