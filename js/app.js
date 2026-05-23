@@ -613,14 +613,26 @@ async function toggleSpeaking(){
   startMediaRecorder();
 }
 
+function getAudioMime(){
+  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/mp4;codecs=mp4a.40.2','audio/aac','audio/ogg;codecs=opus'];
+  for(const t of types){if(MediaRecorder.isTypeSupported(t)) return t}
+  return 'audio/webm';
+}
+function getAudioExt(mime){
+  if(mime.includes('mp4')) return '.mp4';
+  if(mime.includes('aac')) return '.aac';
+  if(mime.includes('ogg')) return '.ogg';
+  return '.webm';
+}
 function startMediaRecorder(){
-  if(!navigator.mediaDevices?.getUserMedia) return;
+  if(!navigator.mediaDevices?.getUserMedia){toast('Brauzeringiz mikrofonni qo\'llab-quvvatlamaydi','error');return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
     audioChunks=[];
-    mediaRecorder=new MediaRecorder(stream);
+    const mime=getAudioMime();
+    mediaRecorder=new MediaRecorder(stream,{mimeType:mime});
     mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
     mediaRecorder.onstop=()=>{
-      const blob=new Blob(audioChunks,{type:'audio/webm'});
+      const blob=new Blob(audioChunks,{type:mime});
       if(audioUrl) URL.revokeObjectURL(audioUrl);
       audioUrl=URL.createObjectURL(blob);
       stream.getTracks().forEach(t=>t.stop());
@@ -631,7 +643,7 @@ function startMediaRecorder(){
       const reader=new FileReader();
       reader.onload=function(){
         const base64=reader.result.split(',')[1];
-        af('/speaking/upload',{method:'POST',body:JSON.stringify({audio:base64,lessonId:currentLesson?.id,duration:speakSeconds,words:speakTranscript.trim().split(/\s+/).length,transcript:speakTranscript})}).then(resp=>{
+        af('/speaking/upload',{method:'POST',body:JSON.stringify({audio:base64,ext:getAudioExt(mime),lessonId:currentLesson?.id,duration:speakSeconds,words:speakTranscript.trim().split(/\s+/).length,transcript:speakTranscript})}).then(resp=>{
           if(resp?.id&&_lastSpeakId){
             const h=getSpeakHistory();
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
