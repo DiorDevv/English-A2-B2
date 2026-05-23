@@ -646,8 +646,7 @@ function startMediaRecorder(){
         const params=new URLSearchParams({
           lessonId:currentLesson?.id||'',
           duration:String(Math.round(speakSeconds||0)),
-          words:String(speakTranscript.trim().split(/\s+/).length||0),
-          token
+          words:String(speakTranscript.trim().split(/\s+/).length||0)
         });
         const url=API+'/speaking/upload-blob/'+ext.substring(1)+'?'+params;
         fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Xatolik');return d}).then(resp=>{

@@ -26,7 +26,7 @@ r.post('/register',[
     if(ex.rows.length) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const hash=await bcrypt.hash(password,10);
     const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Register error:',e);
@@ -73,7 +73,7 @@ r.post('/google',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Google login error:',e);
@@ -102,7 +102,7 @@ r.post('/telegram',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Telegram login error:',e);
@@ -128,7 +128,7 @@ r.post('/send-otp',[body('email').isEmail().normalizeEmail()],async(req,res)=>{
     await pool.query("DELETE FROM otp_codes WHERE email=$1 AND used=false AND expires_at<NOW()",[email]);
     const existing=await pool.query("SELECT COUNT(*) FROM otp_codes WHERE email=$1 AND used=false AND expires_at>NOW()",[email]);
     if(parseInt(existing.rows[0].count)>=3) return res.status(429).json({error:'Kod cheklovi: 3 daqiqa kuting'});
-    const code=String(Math.floor(100000+Math.random()*900000));
+    const code=String(crypto.randomInt(100000,999999));
     const expires=new Date(Date.now()+5*60*1000);
     await pool.query('INSERT INTO otp_codes(email,code,expires_at) VALUES($1,$2,$3)',[email,code,expires]);
     const sent=await sendEmail(email,'🔐 English A2→B2 — Kirish kodi',`
@@ -151,9 +151,8 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
     const err=validationResult(req);
     if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const {email,code}=req.body;
-    const otp=await pool.query('SELECT * FROM otp_codes WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() ORDER BY id DESC LIMIT 1',[email,code]);
+    const otp=await pool.query("UPDATE otp_codes SET used=true WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() RETURNING id,email",[email,code]);
     if(!otp.rows.length) return res.status(401).json({error:'Kod xato yoki muddati o\'tgan'});
-    await pool.query('UPDATE otp_codes SET used=true WHERE id=$1',[otp.rows[0].id]);
     let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
     if(!u.rows.length){
       const name=email.split('@')[0];
@@ -174,7 +173,7 @@ r.post('/heartbeat',async(req,res)=>{
     const h=req.headers.authorization;
     if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Unauthorized'});
     const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET);
+    const d=jwt.verify(token,SECRET,{algorithms:['HS256']});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.status(401).json({error:'Unauthorized'});
     await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[d.id]);
@@ -205,7 +204,7 @@ r.get('/me',async(req,res)=>{
   if(!h||!h.startsWith('Bearer ')) return res.json({user:null});
   try{
     const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET);
+    const d=jwt.verify(token,SECRET,{algorithms:['HS256']});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.json({user:null});
     const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[d.id]);

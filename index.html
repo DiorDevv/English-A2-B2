@@ -2,9 +2,13 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English A2→B2 | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>English A2→B2 | Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -14,10 +18,10 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--t3)}
-body{font-family:var(--ff-d);background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden;line-height:1.5;display:flex;flex-direction:column}
+body{font-family:var(--ff-d);background:var(--bg);color:var(--t);min-height:100vh;min-height:100dvh;overflow-x:hidden;line-height:1.5;display:flex;flex-direction:column}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 10% -8%,rgba(201,169,110,.08) 0%,transparent 60%),radial-gradient(ellipse 45% 30% at 90% 110%,rgba(155,143,232,.06) 0%,transparent 60%),radial-gradient(ellipse 35% 25% at 50% 50%,rgba(45,212,176,.02) 0%,transparent 50%);pointer-events:none;z-index:0}
 ::selection{background:rgba(201,169,110,.25);color:var(--t)}
-#root{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:1rem 1.5rem 2rem;min-height:100vh;flex:1}
+#root{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:1rem 1.5rem 2rem;min-height:100vh;min-height:100dvh;flex:1}
 @media(min-width:1200px){#root{padding:1.5rem 2.5rem 2rem}}
 .dash-init{display:flex;align-items:center;justify-content:center;min-height:60vh;color:var(--t3);font-size:14px;flex-direction:column;gap:12px}
 .dash-init .di-dot{width:10px;height:10px;background:var(--gold);border-radius:50%;animation:di-pulse 1s infinite;box-shadow:0 0 20px rgba(201,169,110,.3)}

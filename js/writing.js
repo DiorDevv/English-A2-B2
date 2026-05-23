@@ -116,7 +116,7 @@ function _showWritingSelfEval(entry) {
         <span style="font-size:12px;font-weight:600;color:var(--teal)">✍️ ${entry.prompt}</span>
         <span style="font-size:11px;color:var(--text3)">${entry.date} · ${entry.words} so'z · ${entry.sentences} gap</span>
       </div>
-      <div style="font-size:13px;color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${entry.text}</div>
+      <div style="font-size:13px;color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${esc(entry.text)}</div>
       <div style="margin-bottom:.5rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">⭐ Baho: 1-10</div>
           <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
@@ -158,7 +158,7 @@ function _renderWritingHistory() {
           <span style="color:var(--text2)">✍️ ${e.prompt}</span>
           <span style="font-size:10px;color:var(--text3)">${e.date} · ${e.words}w</span>
         </div>
-        <div style="font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.text.substring(0,80)}${e.text.length>80?'...':''}</div>
+        <div style="font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.text.substring(0,80))}${e.text.length>80?'...':''}</div>
         ${e.score ? `<div style="font-size:10px;color:var(--green);margin-top:2px">⭐ ${e.score}/10</div>` : '<div style="font-size:10px;color:var(--amber);margin-top:2px">⏳ Baholanmagan</div>'}
       </div>
     `).join('')}`;
@@ -174,7 +174,7 @@ function _showWritingDetail(id) {
         <button class="toolbar-btn" onclick="this.closest('#writingDetailModal')?.remove()">✕</button>
       </div>
       <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${e.date} · ${e.words} so'z · ${e.sentences} gap</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">${e.text}</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">${esc(e.text)}</div>
       ${e.score ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:var(--teal)">⭐ ${e.score}/10</span>${(e.checks||[]).map(c => `<span style="background:rgba(74,222,128,.08);padding:4px 10px;border-radius:6px;font-size:11px;color:var(--green)">✅ ${c}</span>`).join('')}</div>` : '<div style="color:var(--amber);font-size:12px">⏳ Hali baholanmagan</div>'}
       <button class="toolbar-btn" style="margin-top:.5rem;color:var(--red)" onclick="if(confirm('O\'chirilsinmi?')){const h=getWritingHistory().filter(x=>x.id!=='${e.id}');localStorage.setItem(getWritingKey(),JSON.stringify(h));this.closest('#writingDetailModal')?.remove();_renderWritingHistory();toast('O\'chirildi','warning')}">🗑 O'chirish</button>
     </div>`;

@@ -1,4 +1,4 @@
-const CACHE = 'english-v3';
+const CACHE = 'english-v4';
 const STATIC = [
   '/', '/login.html', '/register.html',
   '/admin.html',
@@ -8,7 +8,8 @@ const STATIC = [
   '/js/grammar-checker.js', '/js/writing.js', '/js/goals.js',
   '/js/lessons-data.js',
   '/js/lessons-month1.js', '/js/lessons-month2.js', '/js/lessons-month3.js', '/js/lessons-month4.js',
-  '/manifest.json', '/icon-192.png', '/icon-512.png'
+  '/manifest.json', '/icon-192.png', '/icon-512.png',
+  '/offline.html'
 ];
 
 self.addEventListener('install', e => {
@@ -37,6 +38,6 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(e.request, clone));
       }
       return res;
-    }))
+    }).catch(() => caches.match('/offline.html')))
   );
 });

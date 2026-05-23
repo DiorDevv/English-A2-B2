@@ -17,6 +17,8 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
     const totalChars=messages.reduce((s,m)=>s+(m.content?.length||0),0);
     if(totalChars>50000) return res.status(400).json({error:'Xabarlar hajmi juda katta'});
     const sanitizedMsg=messages.map(m=>({role:m.role,content:String(m.content||'').substring(0,4000)}));
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),30000);
     const resp=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',
       headers:{
@@ -24,6 +26,7 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
         'x-api-key':ANTHROPIC_KEY,
         'anthropic-version':'2023-06-01'
       },
+      signal:controller.signal,
       body:JSON.stringify({
         model:AI_MODEL,
         max_tokens:AI_MAX_TOKENS,
@@ -31,8 +34,9 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
         messages:sanitizedMsg
       })
     });
+    clearTimeout(timeout);
     const d=await resp.json();
-    if(!resp.ok) return res.status(resp.status).json({error:d.error?.message||'AI xatolik'});
+    if(!resp.ok) return res.status(500).json({error:'AI xatolik'});
     res.json(d);
   }catch(e){console.error('AI error:',e);res.status(500).json({error:'Server xatoligi'})}
 });
@@ -63,18 +67,22 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
       const d=await resp.json().catch(()=>({}));
       return res.status(resp.status).json({error:d.error?.message||'AI xatolik'});
     }
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),60000);
+    req.on('close',()=>{controller.abort();clearTimeout(timeout)});
     res.setHeader('Content-Type','text/event-stream');
     res.setHeader('Cache-Control','no-cache');
     res.setHeader('Connection','keep-alive');
-    resp.body.pipeTo(new WritableStream({
-      write(chunk){
-        res.write(chunk);
-      },
-      close(){
-        res.end();
-      }
-    }));
-  }catch(e){console.error('AI stream error:',e);res.status(500).json({error:'Server xatoligi'})}
+    try{
+      resp.body.pipeTo(new WritableStream({
+        write(chunk){res.write(chunk)},
+        close(){clearTimeout(timeout);res.end()}
+      }));
+    }catch(e){
+      clearTimeout(timeout);
+      if(!res.headersSent) res.status(500).json({error:'Server xatoligi'});
+    }
+  }catch(e){console.error('AI stream error:',e);if(!res.headersSent) res.status(500).json({error:'Server xatoligi'})}
 });
 
 export default r;

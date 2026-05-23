@@ -14,7 +14,7 @@ export async function auth(req,res,next){
   if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Token kerak'});
   try{
     const token=h.split(' ')[1];
-    const decoded=jwt.verify(token,SECRET);
+    const decoded=jwt.verify(token,SECRET,{algorithms:['HS256']});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.status(401).json({error:'Token bekor qilingan'});
     req.user=decoded;

@@ -1,6 +1,7 @@
 import express,{Router} from 'express';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import {fileURLToPath} from 'url';
 import pool from '../db/pool.js';
@@ -21,19 +22,19 @@ async function handleAudioUpload(req,res,buf,ext){
   const safeLessonId=lessonId?parseInt(lessonId):null;
   if(lessonId!==undefined&&lessonId!==null&&(isNaN(safeLessonId)||safeLessonId<1||safeLessonId>16))
     return res.status(400).json({error:'Noto\'g\'ri dars ID'});
-  const fileExt=(ext&&['.webm','.mp4','.aac','.ogg'].includes(ext))?ext:'.webm';
+  const fileExt=(ext&&['.webm','.mp4','.aac','.ogg','.m4a'].includes(ext))?ext:'.webm';
   const fn=`u${req.user.id}_l${safeLessonId||0}_${Date.now()}${fileExt}`;
   const filePath=path.join(AUDIO_DIR,fn);
   if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
   await fs.promises.writeFile(filePath,buf);
-  const token=req.headers.authorization?.split(' ')[1]||req.query.token||'';
-  const audioUrl='/api/speaking/audio/'+fn+'?token='+token;
+  const audioToken=crypto.randomUUID();
+  const audioUrl='/api/speaking/audio/'+fn;
   const h=await pool.query(
-    'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url) VALUES($1,$2,$3,$4,$5,0,$6) RETURNING id',
-    [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),audioUrl]
+    'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url,audio_token) VALUES($1,$2,$3,$4,$5,0,$6,$7) RETURNING id',
+    [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),audioUrl,audioToken]
   );
   await pool.query("INSERT INTO activity_log(user_id,type,lesson_id,date) VALUES($1,'speaking',$2,CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id,safeLessonId]);
-  res.json({id:h.rows[0].id,audioUrl});
+  res.json({id:h.rows[0].id,audioUrl,audioToken});
 }
 
 r.post('/upload',auth,async(req,res)=>{
@@ -48,7 +49,7 @@ r.post('/upload',auth,async(req,res)=>{
   }
 });
 
-r.post('/upload-blob/:ext',auth,express.raw({type:'*/*',limit:'4mb'}),async(req,res)=>{
+r.post('/upload-blob/:ext',auth,express.raw({type:'*/*',limit:'5mb'}),async(req,res)=>{
   try{
     const ext=req.params.ext;
     if(!['webm','mp4','aac','ogg','m4a'].includes(ext)) return res.status(400).json({error:'Noto\'g\'ri format'});
@@ -71,18 +72,31 @@ r.post('/score',auth,async(req,res)=>{
   }
 });
 
+async function resolveAudioUser(fn,token,audioToken){
+  if(token){
+    try{
+      const user=jwt.verify(token,SECRET,{algorithms:['HS256']});
+      const allowed=await pool.query('SELECT id FROM speaking_history WHERE audio_url LIKE $1 AND user_id=$2',[fn,user.id]);
+      if(allowed.rows.length) return user;
+    }catch{}
+  }
+  if(audioToken){
+    const allowed=await pool.query('SELECT user_id FROM speaking_history WHERE audio_token=$1 AND audio_url LIKE $2',[audioToken,fn]);
+    if(allowed.rows.length) return {id:allowed.rows[0].user_id};
+  }
+  return null;
+}
+
 r.get('/audio/:filename',async(req,res)=>{
   try{
     const fn=req.params.filename;
-    const token=req.query.token||req.headers.authorization?.split(' ')[1];
-    if(!token) return res.status(401).json({error:'Token kerak'});
-    let user;
-    try{user=jwt.verify(token,SECRET)}catch{return res.status(401).json({error:'Token yaroqsiz'})}
     const filePath=path.join(AUDIO_DIR,fn);
     if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
     if(!fs.existsSync(filePath)) return res.status(404).json({error:'Audio topilmadi'});
-    const allowed=await pool.query('SELECT id FROM speaking_history WHERE audio_url LIKE $1 AND user_id=$2',['%/audio/'+fn,user.id]);
-    if(!allowed.rows.length) return res.status(403).json({error:'Ruxsat yo\'q'});
+    const token=req.headers.authorization?.split(' ')[1];
+    const audioToken=req.query.at;
+    const user=await resolveAudioUser('%'+fn,token,audioToken);
+    if(!user) return res.status(403).json({error:'Ruxsat yo\'q'});
     res.sendFile(filePath);
   }catch(e){
     console.error('Audio serve error:',e);
@@ -93,7 +107,7 @@ r.get('/audio/:filename',async(req,res)=>{
 r.get('/',auth,async(req,res)=>{
   try{
     const {rows}=await pool.query(
-      'SELECT id,lesson_id,transcript,duration,words,score,feedback,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50',
+      'SELECT id,lesson_id,transcript,duration,words,score,feedback,audio_token,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50',
       [req.user.id]
     );
     res.json({history:rows});

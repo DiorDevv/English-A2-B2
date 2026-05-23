@@ -67,6 +67,7 @@ CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP DEFAULT NULL;
 ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS feedback TEXT DEFAULT NULL;
+ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS audio_token VARCHAR(64) DEFAULT NULL;
 CREATE TABLE IF NOT EXISTS token_blacklist(
   id SERIAL PRIMARY KEY,
   token_hash VARCHAR(64) NOT NULL,

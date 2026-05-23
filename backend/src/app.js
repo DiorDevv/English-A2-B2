@@ -14,7 +14,14 @@ import lessonRoutes from './routes/lessons.js';
 const app=express();
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 
-const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||[];
+const DEFAULT_ORIGINS=[
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:8080',
+  'https://openai-english.vercel.app',
+  'https://openaienglish.vercel.app'
+];
+const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||DEFAULT_ORIGINS;
 
 app.use((req,res,next)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -25,9 +32,7 @@ app.use((req,res,next)=>{
 });
 
 app.use(cors({
-  origin: ALLOWED_ORIGINS.length
-    ? (origin,cb)=>cb(null,!origin||ALLOWED_ORIGINS.includes(origin))
-    : true,
+  origin: (origin,cb)=>cb(null,!origin||ALLOWED_ORIGINS.includes(origin)),
   credentials:true
 }));
 app.use(express.json({limit:'5mb'}));

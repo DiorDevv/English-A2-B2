@@ -1,4 +1,4 @@
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;')}
 const API=window.location.origin+'/api';
 function gt(){return localStorage.getItem('token')}
 function st(t){localStorage.setItem('token',t)}
@@ -78,12 +78,14 @@ function handleLogout(){cu();window.location='/login.html'}
 let _heartbeatTimer=null;
 function startHeartbeat(){
   if(_heartbeatTimer) return;
-  const tk=gt();
-  if(!tk) return;
+  if(!gt()) return;
   const send=async()=>{
     try{
-      const h={'Content-Type':'application/json','Authorization':'Bearer '+tk};
-      await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
+      const t=gt();
+      if(!t) return;
+      const h={'Content-Type':'application/json','Authorization':'Bearer '+t};
+      const r=await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
+      if(r.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html'}
     }catch(e){}
   };
   send();

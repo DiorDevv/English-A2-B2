@@ -155,7 +155,7 @@ window._runGrammarCheck=function(){
   }
   let html='<div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">🔍 Topilgan xatolar ('+errors.length+'):</div>';
   errors.forEach((e,i)=>{
-    const highlight=text.substring(0,e.index)+'<span style="background:rgba(248,113,113,.2);color:var(--red);padding:0 2px;border-radius:3px">'+e.found+'</span>'+text.substring(e.index+e.found.length);
+    const highlight=esc(text.substring(0,e.index))+'<span style="background:rgba(248,113,113,.2);color:var(--red);padding:0 2px;border-radius:3px">'+esc(e.found)+'</span>'+esc(text.substring(e.index+e.found.length));
     html+=`<div style="background:var(--bg3);border:1px solid rgba(248,113,113,.15);border-radius:8px;padding:.6rem .8rem;margin-bottom:4px">
       <div style="font-size:11px;color:var(--red);margin-bottom:3px">${i+1}. ${e.message}</div>
       <div style="font-size:12px;color:var(--text2);background:var(--bg2);padding:4px 8px;border-radius:4px;margin-bottom:3px">${highlight}</div>

@@ -646,6 +646,10 @@ body::before{content:'';position:fixed;inset:0;background:
   .lc-chip{font-size:9px;padding:1px 6px}
   .month-section .month-head{border-radius:var(--radius)}
 }
+input,button,select,textarea,a{touch-action:manipulation}
+@media(max-width:768px){
+  .toolbar-btn,.speak-2-btn,.pn-btn,.back-btn,.msg-action-btn,.tts-btn,.qp-btn,.lp-step,.tab{border-radius:10px}
+}
 #grammarInput{transition:border-color .25s}
 #grammarInput:focus{border-color:rgba(201,169,110,.3)!important}
 .wc-check{width:16px;height:16px}
