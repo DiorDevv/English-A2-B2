@@ -637,12 +637,12 @@ function startMediaRecorder(){
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
             if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem('speakHistory',JSON.stringify(h));}
           }
-        }).catch(()=>{});
+        }).catch(()=>{toast('Audio yuklashda xatolik','error')});
       };
       if(blob.size>100) reader.readAsDataURL(blob);
     };
     mediaRecorder.start();
-  }).catch(()=>{});
+  }).catch(()=>{toast('Mikrofonga ulanishda xatolik','error')});
 }
 
 function stopMediaRecorder(){
@@ -789,7 +789,7 @@ function setSpeakScore(id,score){
   const token=localStorage.getItem('token');
   const entry=getSpeakHistory().find(x=>x.id===id);
   const sid=entry?.serverId||id;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{});
+  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{toast('Ball saqlashda xatolik','error')});
 }
 
 function setSpeakScoreSafe(idJson,score){setSpeakScore(JSON.parse(idJson),score)}
@@ -847,7 +847,7 @@ function submitSelfEval(historyId){
   const token=localStorage.getItem('token');
   const entry=getSpeakHistory().find(x=>x.id===historyId);
   const sid=entry?.serverId||historyId;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{});
+  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{toast('Baho saqlashda xatolik','error')});
   document.getElementById('evalModal')?.remove();
   toast('Baho saqlandi ⭐','success');
   renderAI();
@@ -981,7 +981,7 @@ async function sendMessage(){
         h[idx].score=score;
         localStorage.setItem('speakHistory',JSON.stringify(h));
         const sid=h[idx].serverId||_lastSpeakId;
-        af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{});
+        af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{toast('AI baholashda xatolik','error')});
       }
       _lastSpeakId=null;
     }

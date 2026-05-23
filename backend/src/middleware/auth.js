@@ -1,11 +1,24 @@
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import pool from '../db/pool.js';
 const SECRET=process.env.JWT_SECRET;
 if(!SECRET) throw new Error('JWT_SECRET environment variable is required');
-export function auth(req,res,next){
+
+function hashToken(token){
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+let _cleanupId=0;
+export async function auth(req,res,next){
   const h=req.headers.authorization;
   if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Token kerak'});
   try{
-    req.user=jwt.verify(h.split(' ')[1],SECRET);
+    const token=h.split(' ')[1];
+    const decoded=jwt.verify(token,SECRET);
+    const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
+    if(blacklisted.rows.length) return res.status(401).json({error:'Token bekor qilingan'});
+    req.user=decoded;
+    if(++_cleanupId%50===0) pool.query('DELETE FROM token_blacklist WHERE expires_at<NOW()').catch(()=>{});
     next();
   }catch{res.status(401).json({error:'Token yaroqsiz'})}
 }
@@ -13,4 +26,4 @@ export function adminOnly(req,res,next){
   if(req.user.role!=='admin') return res.status(403).json({error:'Admin huquqi kerak'});
   next();
 }
-export {SECRET};
+export {SECRET,hashToken};

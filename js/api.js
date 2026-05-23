@@ -4,16 +4,41 @@ function gt(){return localStorage.getItem('token')}
 function st(t){localStorage.setItem('token',t)}
 function cu(){localStorage.removeItem('token');localStorage.removeItem('user');localStorage.removeItem('cl');localStorage.removeItem('done');localStorage.removeItem('appStats');localStorage.removeItem('speakHistory')}
 function ct(){cu()}
-// Safe clear — only clear auth, keep user data (for 401 / session expiry)
 function ctSafe(){localStorage.removeItem('token');localStorage.removeItem('user')}
 function gu(){try{return JSON.parse(localStorage.getItem('user'))}catch{return null}}
 function su(u){localStorage.setItem('user',JSON.stringify(u))}
 function gcl(){try{return JSON.parse(localStorage.getItem('cl'))}catch{return null}}
 function scl(l){localStorage.setItem('cl',JSON.stringify(l))}
+
+function toast(msg,type='info',duration=3500){
+  let container=document.getElementById('toastContainer');
+  if(!container){
+    container=document.createElement('div');
+    container.id='toastContainer';
+    container.className='toast-container';
+    document.body.appendChild(container);
+  }
+  const icons={success:'✅',error:'⚠️',info:'💡',warning:'⚡'};
+  const t=document.createElement('div');
+  t.className='toast toast-'+type;
+  const iconSpan=t.appendChild(document.createElement('span'));
+  iconSpan.className='toast-icon';
+  iconSpan.textContent=icons[type]||'💡';
+  const textSpan=t.appendChild(document.createElement('span'));
+  textSpan.className='toast-text';
+  textSpan.textContent=msg;
+  const closeBtn=t.appendChild(document.createElement('button'));
+  closeBtn.className='toast-close';
+  closeBtn.textContent='✕';
+  closeBtn.onclick=()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)};
+  container.appendChild(t);
+  setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},duration);
+}
+
 async function flp(){
   const t=gt();if(!t)return;
   try{
-    const d=await af('/progress');
+    const d=await af('/progress',{},{silent:true});
     if(d&&d.progress){
       const p=d.progress;
       if(p.done&&p.done.length){
@@ -28,7 +53,7 @@ async function flp(){
   }catch(e){}
 }
 
-async function af(path,opts={}){
+async function af(path,opts={},extra={}){
   const h={'Content-Type':'application/json',...opts.headers};
   const t=gt();
   if(t)h['Authorization']='Bearer '+t;
@@ -38,8 +63,17 @@ async function af(path,opts={}){
     const d=await res.json();
     if(!res.ok) throw new Error(d.error||'Xatolik');
     return d;
-  }catch(e){throw e}
+  }catch(e){
+    if(!extra.silent&&typeof toast==='function')toast(e.message,'error');
+    throw e;
+  }
 }
+
+window.addEventListener('unhandledrejection',e=>{
+  if(e.reason&&typeof toast==='function')toast(e.reason.message||'Kutilmagan xatolik','error');
+});
+
+function handleLogout(){cu();window.location='/login.html'}
 
 let _heartbeatTimer=null;
 function startHeartbeat(){

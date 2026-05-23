@@ -4,14 +4,14 @@ import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import {body,validationResult} from 'express-validator';
 import pool from '../db/pool.js';
-import {SECRET} from '../middleware/auth.js';
+import {SECRET,hashToken} from '../middleware/auth.js';
 const r=Router();
 
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
 const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
 function env(name,def=''){return process.env[name]||def}
 
-const JWT_EXPIRY='24h';
+const JWT_EXPIRY=process.env.JWT_EXPIRY||'24h';
 
 r.post('/register',[
   body('email').isEmail().normalizeEmail(),
@@ -173,20 +173,41 @@ r.post('/heartbeat',async(req,res)=>{
   try{
     const h=req.headers.authorization;
     if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Unauthorized'});
-    const d=jwt.verify(h.split(' ')[1],SECRET);
+    const token=h.split(' ')[1];
+    const d=jwt.verify(token,SECRET);
+    const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
+    if(blacklisted.rows.length) return res.status(401).json({error:'Unauthorized'});
     await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[d.id]);
     await pool.query("INSERT INTO activity_log(user_id,type,date) VALUES($1,'heartbeat',CURRENT_DATE) ON CONFLICT DO NOTHING",[d.id]);
     res.json({ok:true});
   }catch(e){res.status(401).json({error:'Unauthorized'})}
 });
 
-r.post('/logout',(req,res)=>{res.json({ok:true});});
+r.post('/logout',async(req,res)=>{
+  try{
+    const h=req.headers.authorization;
+    if(h&&h.startsWith('Bearer ')){
+      const token=h.split(' ')[1];
+      const decoded=jwt.decode(token);
+      if(decoded&&decoded.exp){
+        const expiresAt=new Date(decoded.exp*1000);
+        if(expiresAt>new Date()){
+          await pool.query('INSERT INTO token_blacklist(token_hash,expires_at) VALUES($1,$2)',[hashToken(token),expiresAt]);
+        }
+      }
+    }
+    res.json({ok:true});
+  }catch{res.json({ok:true})}
+});
 
 r.get('/me',async(req,res)=>{
   const h=req.headers.authorization;
   if(!h||!h.startsWith('Bearer ')) return res.json({user:null});
   try{
-    const d=jwt.verify(h.split(' ')[1],SECRET);
+    const token=h.split(' ')[1];
+    const d=jwt.verify(token,SECRET);
+    const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
+    if(blacklisted.rows.length) return res.json({user:null});
     const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[d.id]);
     if(!u.rows.length) return res.json({user:null});
     res.json({user:u.rows[0]});

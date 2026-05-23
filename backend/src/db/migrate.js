@@ -66,6 +66,14 @@ CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP DEFAULT NULL;
+ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS feedback TEXT DEFAULT NULL;
+CREATE TABLE IF NOT EXISTS token_blacklist(
+  id SERIAL PRIMARY KEY,
+  token_hash VARCHAR(64) NOT NULL,
+  expires_at TIMESTAMP NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_token_blacklist_hash ON token_blacklist(token_hash);
 `;
 
 export async function migrate(){
@@ -83,5 +91,5 @@ export async function migrate(){
         console.log('Admin user created from env');
       }
     }
-  }catch(e){console.error('Migration error:',e.message)}
+  }catch(e){console.error('Migration error:',e.message);process.exit(1)}
 }

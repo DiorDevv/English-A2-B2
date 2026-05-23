@@ -9,6 +9,7 @@ import progressRoutes from './routes/progress.js';
 import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
+import lessonRoutes from './routes/lessons.js';
 
 const app=express();
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
@@ -37,8 +38,6 @@ app.use('/api/auth/send-otp',rateLimit({windowMs:15*60*1000,max:5,message:{error
 app.use('/api/auth/verify-otp',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
 app.use('/api/speaking/upload',rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
-app.use('/audio',express.static(path.join(__dirname,'../audio')));
-
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
 
@@ -47,6 +46,7 @@ app.use('/api/progress',progressRoutes);
 app.use('/api/admin',adminRoutes);
 app.use('/api/ai',aiRoutes);
 app.use('/api/speaking',speakingRoutes);
+app.use('/api/lessons',lessonRoutes);
 
 app.get('/api/health',async(req,res)=>{
   try{
