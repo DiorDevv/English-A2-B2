@@ -640,18 +640,24 @@ function startMediaRecorder(){
       if(pb){
         pb.innerHTML=`<audio controls src="${audioUrl}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button>`;
       }
-      const reader=new FileReader();
-      reader.onload=function(){
-        const base64=reader.result.split(',')[1];
-        af('/speaking/upload',{method:'POST',body:JSON.stringify({audio:base64,ext:getAudioExt(mime),lessonId:currentLesson?.id,duration:speakSeconds,words:speakTranscript.trim().split(/\s+/).length,transcript:speakTranscript})}).then(resp=>{
+      const ext=getAudioExt(mime);
+      const token=gt();
+      if(blob.size>100&&token){
+        const params=new URLSearchParams({
+          lessonId:currentLesson?.id||'',
+          duration:String(Math.round(speakSeconds||0)),
+          words:String(speakTranscript.trim().split(/\s+/).length||0),
+          token
+        });
+        const url=API+'/speaking/upload-blob/'+ext.substring(1)+'?'+params;
+        fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Xatolik');return d}).then(resp=>{
           if(resp?.id&&_lastSpeakId){
             const h=getSpeakHistory();
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
             if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem('speakHistory',JSON.stringify(h));}
           }
         }).catch(()=>{toast('Audio yuklashda xatolik','error')});
-      };
-      if(blob.size>100) reader.readAsDataURL(blob);
+      }
     };
     mediaRecorder.start();
   }).catch(()=>{toast('Mikrofonga ulanishda xatolik','error')});

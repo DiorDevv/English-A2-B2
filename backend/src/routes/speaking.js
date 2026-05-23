@@ -1,4 +1,4 @@
-import {Router} from 'express';
+import express,{Router} from 'express';
 import path from 'path';
 import fs from 'fs';
 import jwt from 'jsonwebtoken';
@@ -11,30 +11,50 @@ const AUDIO_DIR=process.env.VERCEL ? '/tmp/audio' : path.join(__dirname,'../../a
 if(!fs.existsSync(AUDIO_DIR)) try{fs.mkdirSync(AUDIO_DIR,{recursive:true})}catch(e){console.error('Audio dir:',e.message)}
 const MAX_AUDIO_BYTES=2*1024*1024;
 
+async function handleAudioUpload(req,res,buf,ext){
+  const lessonId=req.query.lessonId||req.body?.lessonId;
+  const duration=parseInt(req.query.duration||req.body?.duration)||0;
+  const words=parseInt(req.query.words||req.body?.words)||0;
+  const transcript=req.query.transcript||req.body?.transcript||req.headers['x-transcript']||'';
+  if(!buf||buf.length===0) return res.status(400).json({error:'Audio fayl kerak'});
+  if(buf.length>MAX_AUDIO_BYTES) return res.status(400).json({error:'Audio 2MB dan katta'});
+  const safeLessonId=lessonId?parseInt(lessonId):null;
+  if(lessonId!==undefined&&lessonId!==null&&(isNaN(safeLessonId)||safeLessonId<1||safeLessonId>16))
+    return res.status(400).json({error:'Noto\'g\'ri dars ID'});
+  const fileExt=(ext&&['.webm','.mp4','.aac','.ogg'].includes(ext))?ext:'.webm';
+  const fn=`u${req.user.id}_l${safeLessonId||0}_${Date.now()}${fileExt}`;
+  const filePath=path.join(AUDIO_DIR,fn);
+  if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
+  await fs.promises.writeFile(filePath,buf);
+  const token=req.headers.authorization?.split(' ')[1]||req.query.token||'';
+  const audioUrl='/api/speaking/audio/'+fn+'?token='+token;
+  const h=await pool.query(
+    'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url) VALUES($1,$2,$3,$4,$5,0,$6) RETURNING id',
+    [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),audioUrl]
+  );
+  await pool.query("INSERT INTO activity_log(user_id,type,lesson_id,date) VALUES($1,'speaking',$2,CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id,safeLessonId]);
+  res.json({id:h.rows[0].id,audioUrl});
+}
+
 r.post('/upload',auth,async(req,res)=>{
   try{
-    const {audio,lessonId,duration,words,transcript,ext}=req.body;
+    const {audio,ext}=req.body;
     if(!audio) return res.status(400).json({error:'Audio fayl kerak'});
-    const buf=Buffer.from(audio,'base64');
-    if(buf.length>MAX_AUDIO_BYTES) return res.status(400).json({error:'Audio 2MB dan katta'});
-    const safeLessonId=lessonId?parseInt(lessonId):null;
-    if(lessonId!==undefined&&lessonId!==null&&(isNaN(safeLessonId)||safeLessonId<1||safeLessonId>16))
-      return res.status(400).json({error:'Noto\'g\'ri dars ID'});
-    const fileExt=(ext&&['.webm','.mp4','.aac','.ogg'].includes(ext))?ext:'.webm';
-    const fn=`u${req.user.id}_l${safeLessonId||0}_${Date.now()}${fileExt}`;
-    const filePath=path.join(AUDIO_DIR,fn);
-    if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
-    await fs.promises.writeFile(filePath,buf);
-    const token=req.headers.authorization?.split(' ')[1]||'';
-    const audioUrl='/api/speaking/audio/'+fn+'?token='+token;
-    const h=await pool.query(
-      'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url) VALUES($1,$2,$3,$4,$5,0,$6) RETURNING id',
-      [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),audioUrl]
-    );
-    await pool.query("INSERT INTO activity_log(user_id,type,lesson_id,date) VALUES($1,'speaking',$2,CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id,safeLessonId]);
-    res.json({id:h.rows[0].id,audioUrl});
+    const buf=Buffer.from(String(audio).trim(),'base64');
+    await handleAudioUpload(req,res,buf,ext);
   }catch(e){
     console.error('Speaking upload error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
+});
+
+r.post('/upload-blob/:ext',auth,express.raw({type:'*/*',limit:'4mb'}),async(req,res)=>{
+  try{
+    const ext=req.params.ext;
+    if(!['webm','mp4','aac','ogg','m4a'].includes(ext)) return res.status(400).json({error:'Noto\'g\'ri format'});
+    await handleAudioUpload(req,res,req.body,'.'+ext);
+  }catch(e){
+    console.error('Speaking blob upload error:',e);
     res.status(500).json({error:'Server xatoligi'});
   }
 });
