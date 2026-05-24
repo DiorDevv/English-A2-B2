@@ -7,7 +7,6 @@ const STATIC = [
   '/js/api.js', '/js/app.js', '/js/dashboard.js',
   '/js/grammar-checker.js', '/js/writing.js', '/js/goals.js',
   '/js/lessons-data.js',
-  '/js/lessons-month1.js', '/js/lessons-month2.js', '/js/lessons-month3.js', '/js/lessons-month4.js',
   '/manifest.json', '/icon-192.png', '/icon-512.png',
   '/offline.html'
 ];
