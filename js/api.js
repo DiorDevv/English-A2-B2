@@ -2,15 +2,15 @@ const LS_PREFIX='eng_';
 window.P=LS_PREFIX;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;')}
 const API=window.location.origin+'/api';
-function gt(){return localStorage.getItem(LS_PREFIX+'token')}
-function st(t){localStorage.setItem(LS_PREFIX+'token',t)}
-function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)).forEach(k=>localStorage.removeItem(k))}
+function gt(){return localStorage.getItem(LS_PREFIX+'token')||localStorage.getItem('token')}
+function st(t){localStorage.setItem(LS_PREFIX+'token',t);localStorage.removeItem('token')}
+function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)||k==='token'||k==='user'||k==='done'||k==='appStats'||k==='speakHistory'||k==='cl').forEach(k=>localStorage.removeItem(k))}
 function ct(){cu()}
-function ctSafe(){localStorage.removeItem(LS_PREFIX+'token');localStorage.removeItem(LS_PREFIX+'user')}
-function gu(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'user'))}catch{return null}}
-function su(u){localStorage.setItem(LS_PREFIX+'user',JSON.stringify(u))}
-function gcl(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'cl'))}catch{return null}}
-function scl(l){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(l))}
+function ctSafe(){localStorage.removeItem(LS_PREFIX+'token');localStorage.removeItem(LS_PREFIX+'user');localStorage.removeItem('token');localStorage.removeItem('user')}
+function gu(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'user')||localStorage.getItem('user'))}catch{return null}}
+function su(u){localStorage.setItem(LS_PREFIX+'user',JSON.stringify(u));localStorage.removeItem('user')}
+function gcl(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'cl')||localStorage.getItem('cl'))}catch{return null}}
+function scl(l){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(l));localStorage.removeItem('cl')}
 
 function toast(msg,type='info',duration=3500){
   let container=document.getElementById('toastContainer');
@@ -44,13 +44,14 @@ async function flp(){
     if(d&&d.progress){
       const p=d.progress;
       if(p.done&&p.done.length){
-        const local=(()=>{try{return JSON.parse(localStorage.getItem(LS_PREFIX+'done')||'[]')}catch{return[]}})();
+        const local=(()=>{try{return JSON.parse(localStorage.getItem(LS_PREFIX+'done')||localStorage.getItem('done')||'[]')}catch{return[]}})();
         const merged=[...new Set([...local,...p.done])];
         localStorage.setItem(LS_PREFIX+'done',JSON.stringify(merged));
+        localStorage.removeItem('done');
       }
-      if(p.stats&&Object.keys(p.stats).length)localStorage.setItem(LS_PREFIX+'appStats',JSON.stringify(p.stats));
-      if(p.speakHistory&&p.speakHistory.length)localStorage.setItem(LS_PREFIX+'speakHistory',JSON.stringify(p.speakHistory));
-      if(p.currentLesson&&p.currentLesson.id)localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(p.currentLesson));
+      if(p.stats&&Object.keys(p.stats).length){localStorage.setItem(LS_PREFIX+'appStats',JSON.stringify(p.stats));localStorage.removeItem('appStats')}
+      if(p.speakHistory&&p.speakHistory.length){localStorage.setItem(LS_PREFIX+'speakHistory',JSON.stringify(p.speakHistory));localStorage.removeItem('speakHistory')}
+      if(p.currentLesson&&p.currentLesson.id){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(p.currentLesson));localStorage.removeItem('cl')}
     }
   }catch(e){console.error('syncProgress error:',e)}
 }

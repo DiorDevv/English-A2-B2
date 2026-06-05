@@ -47,11 +47,11 @@ const MONTH_PAGES={1:'month1.html',2:'month2.html',3:'month3.html',4:'month4.htm
 if(typeof window.ALL_LESSONS_DATA==='undefined')console.warn('[app.js] ALL_LESSONS_DATA not loaded — lessons-data.js may be missing');
 
 const LS=window.P||'eng_';
-function getDone(){try{return JSON.parse(localStorage.getItem(LS+'done')||'[]')}catch{return[]}}
-function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));recordActivity('lesson');}updateProgress();renderLessonHeader()}
+function getDone(){const d=localStorage.getItem(LS+'done')||localStorage.getItem('done');try{return JSON.parse(d||'[]')}catch{return[]}}
+function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader()}
 function isDone(id){return getDone().includes(id)}
-function getStats(){try{return JSON.parse(localStorage.getItem(LS+'appStats')||'{}')}catch{return{}}}
-function saveStats(s){localStorage.setItem(LS+'appStats',JSON.stringify(s))}
+function getStats(){const s=localStorage.getItem(LS+'appStats')||localStorage.getItem('appStats');try{return JSON.parse(s||'{}')}catch{return{}}}
+function saveStats(s){localStorage.setItem(LS+'appStats',JSON.stringify(s));localStorage.removeItem('appStats')}
 function recordActivity(type){
   const t=new Date().toISOString().split('T')[0];
   const s=getStats();
@@ -719,11 +719,11 @@ function startSpeakWithTopic(topic){
 }
 
 function getSpeakHistory(){
-  try{return JSON.parse(localStorage.getItem(LS+'speakHistory')||'[]')}catch{return[]}
+  const h=localStorage.getItem(LS+'speakHistory')||localStorage.getItem('speakHistory');try{return JSON.parse(h||'[]')}catch{return[]}
 }
 
 function saveSpeakHistory(transcript,duration,words,id){
-  const history=getSpeakHistory();
+  const history=getSpeakHistory();localStorage.removeItem('speakHistory')
   _lastSpeakId=id||Date.now().toString();
   history.push({
     id:_lastSpeakId,
