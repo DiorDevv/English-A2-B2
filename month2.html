@@ -15,9 +15,10 @@
 </head>
 <body>
 <script>
-if(!localStorage.getItem('token')){window.location='/login.html'}
-function gu(){try{return JSON.parse(localStorage.getItem('user'))}catch{return null}}
-function cu(){localStorage.removeItem('token');localStorage.removeItem('user');localStorage.removeItem('cl');localStorage.removeItem('done');localStorage.removeItem('appStats');localStorage.removeItem('speakHistory')}
+function gt(){return localStorage.getItem('eng_token')||localStorage.getItem('token')}
+if(!gt()){window.location='/login.html'}
+function gu(){try{return JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'))}catch{return null}}
+function cu(){localStorage.removeItem('eng_token');localStorage.removeItem('eng_user');localStorage.removeItem('eng_cl');localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');localStorage.removeItem('token');localStorage.removeItem('user')}
 function handleLogout(){cu();window.location='/login.html'}
 </script>
 

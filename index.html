@@ -148,7 +148,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <script src="js/goals.js"></script>
 <script src="js/dashboard.js?v=5"></script>
 <script>
-if(!localStorage.getItem('token')){window.location='/login.html'}
+if(!gt()){window.location='/login.html'}
 
 const _user=gu();
 if(_user){
