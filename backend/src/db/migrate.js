@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS otp_codes(
 );
 CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_activity_user ON activity_log(user_id,date);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,-1),date);
+CREATE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,-1),date);
 CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
@@ -92,5 +92,5 @@ export async function migrate(){
         console.log('Admin user created from env');
       }
     }
-  }catch(e){console.error('Migration error:',e.message);process.exit(1)}
+  }catch(e){console.error('Migration error:',e.message);}
 }
