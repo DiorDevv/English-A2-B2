@@ -12,8 +12,7 @@ let mediaRecorder=null,audioChunks=[],audioUrl=null;
 let speakTimer=null,speakSeconds=0,silenceTimer=null,speakWordCount=0;
 let speakStartTime=0,speakPaused=false;
 
-const esc=s=>window.esc?s.replace(/`/g,'&#96;'):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const toast=(msg,type,duration)=>typeof window.toast==='function'?window.toast(msg,type,duration):null;
+
 
 function celebrate(){
   const el=document.createElement('div');
@@ -417,22 +416,22 @@ function renderSpeakingMode(l){
           <button class="speak-2-btn" onclick="loadPronunciation()" title="Talaffuz">🔊 Pron</button>
           <button class="speak-2-btn" onclick="loadDialogue()" title="Dialogue">💬 Dialogue</button>
           <button class="speak-2-btn" onclick="loadListening()" title="Listening">👂 Listening</button>
-          <button class="speak-2-btn" onclick="typeof loadWriting==='function'?loadWriting():toast('Writing yuklanmadi','warning')" title="Writing">✍️ Writing</button>
-          <button class="speak-2-btn" onclick="typeof showGrammarCheck==='function'?showGrammarCheck():toast('Grammar checker yuklanmadi','warning')" title="Grammar">📝 Grammar</button>
+          <button class="speak-2-btn" onclick="typeof loadWriting==='function'?loadWriting():window.toast('Writing yuklanmadi','warning')" title="Writing">✍️ Writing</button>
+          <button class="speak-2-btn" onclick="typeof showGrammarCheck==='function'?showGrammarCheck():window.toast('Grammar checker yuklanmadi','warning')" title="Grammar">📝 Grammar</button>
           <button class="speak-2-btn" onclick="qzShowReview()" title="Xatolar">🎯 Xatolar</button>
         </div>
       </div>
-      ${audioUrl?`<div class="speak-playback"><audio controls src="${esc(audioUrl)}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button></div>`:''}
+      ${audioUrl?`<div class="speak-playback"><audio controls src="${window.esc(audioUrl)}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button></div>`:''}
     </div>
     <div class="qp-category" style="margin-top:.5rem">🗣️ Mavzular</div>
     <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:.5rem">
-      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:13px" onclick="startSpeakWithTopic(${JSON.stringify(t).replace(/"/g,'&quot;').replace(/'/g,'&#39;')})">${i+1}. ${esc(t)}</button>`).join('')}
+      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:13px" onclick="startSpeakWithTopic(${JSON.stringify(t).replace(/"/g,'&quot;').replace(/'/g,'&#39;')})">${i+1}. ${window.esc(t)}</button>`).join('')}
     </div>
     ${history.length>0?`<div class="qp-category" style="margin-top:.5rem">📋 Speaking tarixi</div>
     <div class="speak-history-list">    ${history.slice(-5).reverse().map(h=>`
-      <div class="speak-history-item" onclick="viewSpeakHistory('${esc(h.id)}')">
-        <span>${esc(h.topic.substring(0,30))}...</span>
-        <span style="color:var(--text3);font-size:11px">${esc(h.date)} · ${esc(String(h.duration))}s · ${esc(String(h.words))} so'z</span>
+      <div class="speak-history-item" onclick="viewSpeakHistory('${window.esc(h.id)}')">
+        <span>${window.esc(h.topic.substring(0,30))}...</span>
+        <span style="color:var(--text3);font-size:11px">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z</span>
         <span>${h.score?`<span class="speak-score-badge">${h.score}/10</span>`:''}</span>
       </div>`).join('')}</div>`:''}
     <div class="qp-category" style="margin-top:.5rem">💡 Maslahat</div>
@@ -597,7 +596,7 @@ function getAudioExt(mime){
   return '.webm';
 }
 function startMediaRecorder(){
-  if(!navigator.mediaDevices?.getUserMedia){toast('Brauzeringiz mikrofonni qo\'llab-quvvatlamaydi','error');return}
+  if(!navigator.mediaDevices?.getUserMedia){window.toast('Brauzeringiz mikrofonni qo\'llab-quvvatlamaydi','error');return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
     audioChunks=[];
     const mime=getAudioMime();
@@ -627,11 +626,11 @@ function startMediaRecorder(){
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
             if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
           }
-        }).catch(()=>{toast('Audio yuklashda xatolik','error')});
+        }).catch(()=>{window.toast('Audio yuklashda xatolik','error')});
       }
     };
     mediaRecorder.start();
-  }).catch(()=>{toast('Mikrofonga ulanishda xatolik','error')});
+  }).catch(()=>{window.toast('Mikrofonga ulanishda xatolik','error')});
 }
 
 function stopMediaRecorder(){
@@ -676,7 +675,7 @@ let shadowSentences=[],shadowIdx=0;
 function startShadowing(){
   const l=currentLesson;
   shadowSentences=l.examples?.filter(e=>e.en)||[];
-  if(!shadowSentences.length){toast('Bu darsda misollar yo\'q','warning');return;}
+  if(!shadowSentences.length){window.toast('Bu darsda misollar yo\'q','warning');return;}
   shadowIdx=0;
   const status=document.getElementById('speakStatus');
   if(status)status.textContent='🔊 Shadowing — tinglang va takrorlang';
@@ -684,7 +683,7 @@ function startShadowing(){
 }
 function showShadowCard(){
   const s=shadowSentences[shadowIdx];
-  if(!s){toast('Barcha jumlahar tugadi! 🎉','success');return;}
+  if(!s){window.toast('Barcha jumlahar tugadi! 🎉','success');return;}
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
@@ -746,14 +745,14 @@ function viewSpeakHistory(id){
   const history=getSpeakHistory();
   const h=history.find(x=>x.id===id);
   if(!h) return;
-  const eid=esc(h.id),etr=esc(h.transcript),escId=JSON.stringify(h.id),escTr=JSON.stringify(h.transcript);
+  const eid=window.esc(h.id),etr=window.esc(h.transcript),escId=JSON.stringify(h.id),escTr=JSON.stringify(h.transcript);
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:70vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
         <span style="font-size:13px;font-weight:600;color:var(--text)">📋 Speaking natijasi</span>
         <button class="toolbar-btn" onclick="this.closest('#historyModal')?.remove()">✕ Yopish</button>
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${esc(h.date)} · ${esc(String(h.duration))}s · ${esc(String(h.words))} so'z · ${esc(h.lessonTitle||'')}</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z · ${window.esc(h.lessonTitle||'')}</div>
       <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">"${etr}"</div>
       <div style="display:flex;gap:6px">
         ${h.score?`<span style="display:flex;align-items:center;gap:4px;background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:#2DD4B0">⭐ ${h.score}/10</span>`:`<select id="selfScore" class="ex-input" style="font-size:11px;padding:4px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);cursor:pointer" onchange="setSpeakScoreSafe(${escId},this.value)"><option value="">⭐ Baho qo'yish</option>${[1,2,3,4,5,6,7,8,9,10].map(s=>`<option value="${s}">${s}/10</option>`).join('')}</select>`}
@@ -778,7 +777,7 @@ function setSpeakScore(id,score){
   const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===id);
   const sid=entry?.serverId||id;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{toast('Ball saqlashda xatolik','error')});
+  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{window.toast('Ball saqlashda xatolik','error')});
 }
 
 function setSpeakScoreSafe(idJson,score){setSpeakScore(JSON.parse(idJson),score)}
@@ -806,8 +805,8 @@ function showSelfEval(transcript,duration,words,historyId){
         <button class="toolbar-btn" onclick="this.closest('#evalModal')?.remove()">✕</button>
       </div>
       <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${duration}s · ${words} so'z</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">"${esc(transcript)}"</div>
-      ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${esc(audioUrl)}" style="width:100%"></audio></div>`:''}
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">"${window.esc(transcript)}"</div>
+      ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${window.esc(audioUrl)}" style="width:100%"></audio></div>`:''}
       <div style="margin-bottom:1rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">⭐ Umumiy baho</div>
         <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
@@ -836,9 +835,9 @@ function submitSelfEval(historyId){
   const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===historyId);
   const sid=entry?.serverId||historyId;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{toast('Baho saqlashda xatolik','error')});
+  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{window.toast('Baho saqlashda xatolik','error')});
   document.getElementById('evalModal')?.remove();
-  toast('Baho saqlandi ⭐','success');
+  window.toast('Baho saqlandi ⭐','success');
   renderAI();
 }
 
@@ -970,13 +969,13 @@ async function sendMessage(){
         h[idx].score=score;
         localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
         const sid=h[idx].serverId||_lastSpeakId;
-        af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{toast('AI baholashda xatolik','error')});
+        af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{window.toast('AI baholashda xatolik','error')});
       }
       _lastSpeakId=null;
     }
   } catch(e){
     loadDiv.classList.remove('loading');
-    loadDiv.innerHTML='<div style="color:var(--red);font-size:13px">⚠️ '+esc(e.message||'Xatolik yuz berdi')+'</div>';
+    loadDiv.innerHTML='<div style="color:var(--red);font-size:13px">⚠️ '+window.esc(e.message||'Xatolik yuz berdi')+'</div>';
   }
   btn.disabled=false;
   area.scrollTop=area.scrollHeight;
@@ -1019,7 +1018,7 @@ function submitQuiz(){
   if(pct>=80){msg='Ajoyib! 🎉';clr='var(--green)'}
   else if(pct>=60){msg='Yaxshi. Yana mashq qiling 💪';clr='var(--amber)'}
   else{msg='Nazariyani qayta o\'qib chiqing 📖';clr='var(--coral)'}
-   sc.innerHTML=`<div class="qs-num" style="color:${clr}">${correct}/${l.quiz.length}</div><div class="qs-label" style="color:${clr}">${pct}% to'g'ri</div><div class="qs-msg">${msg}</div>${pct<80?`<button class="submit-quiz-btn" onclick="qzShowReview()" style="background:transparent;border:1px solid var(--border2);color:var(--text2);margin-right:6px">🎯 Xatolarni tahlil qilish (${wrongCount})</button>`:''}${pct>=80?`<button class="submit-quiz-btn" onclick="setDone(${l.id});celebrate();toast('Ajoyib! Dars tugatildi 🎉','success')" style="background:linear-gradient(135deg,var(--green),var(--teal))">✓ Darsni tugating 🎉</button>`:''}`;
+   sc.innerHTML=`<div class="qs-num" style="color:${clr}">${correct}/${l.quiz.length}</div><div class="qs-label" style="color:${clr}">${pct}% to'g'ri</div><div class="qs-msg">${msg}</div>${pct<80?`<button class="submit-quiz-btn" onclick="qzShowReview()" style="background:transparent;border:1px solid var(--border2);color:var(--text2);margin-right:6px">🎯 Xatolarni tahlil qilish (${wrongCount})</button>`:''}${pct>=80?`<button class="submit-quiz-btn" onclick="setDone(${l.id});celebrate();window.toast('Ajoyib! Dars tugatildi 🎉','success')" style="background:linear-gradient(135deg,var(--green),var(--teal))">✓ Darsni tugating 🎉</button>`:''}`;
   if(pct>=80){sc.classList.add('good');}
   else if(pct>=60) sc.classList.add('ok');
   else sc.classList.add('low');
@@ -1200,7 +1199,7 @@ function toggleDone(){
   else{done.push(id);localStorage.setItem(LS+'done',JSON.stringify(done));recordActivity('lesson');}
   updateProgress();renderLessonHeader();
   const btn=document.querySelector('.mark-done-btn');
-  if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';toast('Belgi olib tashlandi','warning');}}
+  if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}}
 }
 
 function initApp(){
@@ -1237,7 +1236,7 @@ function toggleVocabWord(lessonId,word){
   }catch(e){console.error('toggleVocabWord error:',e)}
 }
 function showVocabCards(){
-  const l=currentLesson;if(!l||!l.vocabulary||!l.vocabulary.length)return toast('Bu darsda so\'zlar yo\'q');
+  const l=currentLesson;if(!l||!l.vocabulary||!l.vocabulary.length)return window.toast('Bu darsda so\'zlar yo\'q');
   const key=getVocabKey(l.id);
   let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){console.error('showVocabCards state error:',e)}
   const vocab=l.vocabulary;
@@ -1327,12 +1326,12 @@ function srsDueCards(){
 }
 function srsReviewNow(){
   const due=srsDueCards();
-  if(!due.length){toast('Bugun barcha so\'zlar takrorlandi! 🎉','success');return}
+  if(!due.length){window.toast('Bugun barcha so\'zlar takrorlandi! 🎉','success');return}
   _srsIdx=0;_srsDue=due;srsShowCard();
 }
 let _srsIdx=0,_srsDue=[];
 function srsShowCard(){
-  const d=_srsDue;if(!d||_srsIdx>=d.length){toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
+  const d=_srsDue;if(!d||_srsIdx>=d.length){window.toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
   const c=d[_srsIdx];
   let def='',ex='',lt='';
   ALL_LESSONS.forEach(l=>{const ll=window.ALL_LESSONS_DATA?.find(x=>x.id===l.id);if(ll?.vocabulary)ll.vocabulary.forEach(v=>{if(v.word===c.word){def=v.def;ex=v.ex;lt=ll.title}})});
@@ -1369,7 +1368,7 @@ window._srsRate=function(rating,total){
   srsReview(c.lessonId,c.word,rating);
   if(typeof updateGoal==='function'){const g=getTodayGoals?.()||{srs:0};updateGoal('srs',(g.srs||0)+1)}
   _srsIdx++;
-  if(_srsIdx>=_srsDue.length){toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
+  if(_srsIdx>=_srsDue.length){window.toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
   srsShowCard();
 };
 
@@ -1413,7 +1412,7 @@ function loadPronunciation(){
 }
 function pronStartRecord(i){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){toast('SpeechRecognition qo\'llanmaydi','error');return}
+  if(!SR){window.toast('SpeechRecognition qo\'llanmaydi','error');return}
   const btn=document.getElementById('pronRecBtn'+i);
   if(btn?.classList.contains('recording')){if(window._pronRec){window._pronRec.stop();window._pronRec=null}btn.classList.remove('recording');btn.textContent='🎤 Yozish';return}
   const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;
@@ -1423,7 +1422,7 @@ function pronStartRecord(i){
     const t=e.results[0][0].transcript.toLowerCase().trim();
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
     const res=document.getElementById('pronResult'+i);
-    const st=esc(t);
+    const st=window.esc(t);
     if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)'}
     else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${st}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
     else{res.innerHTML=`❌ Eshitildi: "${st||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
@@ -1667,9 +1666,9 @@ window._listenSubmit=function(){
   window._listenDone=l.questions.map((q,qi)=>window._listenDone[qi]!==undefined?window._listenDone[qi]:-1);
   _showListening();
   const pct=Math.round(correct/l.questions.length*100);
-  if(pct>=80)toast(`🎉 Ajoyib! ${correct}/${l.questions.length} to'g'ri`,'success');
-  else if(pct>=60)toast(`👍 Yaxshi! ${correct}/${l.questions.length} to'g'ri`,'info');
-  else toast(`📖 Yana tinglab ko'ring. ${correct}/${l.questions.length} to'g'ri`,'warning');
+  if(pct>=80)window.toast(`🎉 Ajoyib! ${correct}/${l.questions.length} to'g'ri`,'success');
+  else if(pct>=60)window.toast(`👍 Yaxshi! ${correct}/${l.questions.length} to'g'ri`,'info');
+  else window.toast(`📖 Yana tinglab ko'ring. ${correct}/${l.questions.length} to'g'ri`,'warning');
 };
 
 // ── 5. SPEAKING PROGRESSION CURRICULUM ──
@@ -1691,10 +1690,10 @@ function qzGetDue(){
 }
 function qzShowReview(){
   const due=qzGetDue();
-  if(!due.length){toast('Xato qilingan savollar yo\'q! 🎉','success');return}
+  if(!due.length){window.toast('Xato qilingan savollar yo\'q! 🎉','success');return}
   let idx=0;
   function show(){
-    const c=due[idx];if(!c){document.getElementById('qzModal')?.remove();toast('Barcha xatolar ko\'rib chiqildi! 🎉','success');return}
+    const c=due[idx];if(!c){document.getElementById('qzModal')?.remove();window.toast('Barcha xatolar ko\'rib chiqildi! 🎉','success');return}
     const l=ALL_LESSONS.find(x=>x.id===c.lessonId);
     // find the quiz question
     let qtext='',qopts=[],qcorrect=-1;
