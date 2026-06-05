@@ -621,7 +621,7 @@ function startMediaRecorder(){
           words:String(speakTranscript.trim().split(/\s+/).length||0)
         });
         const url=API+'/speaking/upload-blob/'+ext.substring(1)+'?'+params;
-        fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Xatolik');return d}).then(resp=>{
+        fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{let d;try{d=await r.json()}catch{throw new Error('Server xatoligi')}if(!r.ok)throw new Error(d.error||'Server xatoligi');return d}).then(resp=>{
           if(resp?.id&&_lastSpeakId){
             const h=getSpeakHistory();
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
