@@ -84,8 +84,11 @@ async function resolveAudioUser(fn,token,audioToken){
     }catch{}
   }
   if(audioToken){
-    const allowed=await pool.query('SELECT user_id FROM speaking_history WHERE audio_token=$1 AND audio_url LIKE $2',[audioToken,fn]);
-    if(allowed.rows.length) return {id:allowed.rows[0].user_id};
+    const allowed=await pool.query('SELECT user_id,created_at FROM speaking_history WHERE audio_token=$1 AND audio_url LIKE $2',[audioToken,fn]);
+    if(allowed.rows.length){
+      const age=Date.now()-new Date(allowed.rows[0].created_at).getTime();
+      if(age<24*60*60*1000) return {id:allowed.rows[0].user_id};
+    }
   }
   return null;
 }

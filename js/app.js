@@ -1423,9 +1423,10 @@ function pronStartRecord(i){
     const t=e.results[0][0].transcript.toLowerCase().trim();
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
     const res=document.getElementById('pronResult'+i);
-    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${t}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${t})</span>`;res.style.color='var(--green)'}
-    else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${t}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
-    else{res.innerHTML=`❌ Eshitildi: "${t||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
+    const st=esc(t);
+    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)'}
+    else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${st}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
+    else{res.innerHTML=`❌ Eshitildi: "${st||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
     btn.classList.remove('recording');btn.textContent='🎤 Yozish';
   };
   rec.onerror=()=>{btn.classList.remove('recording');btn.textContent='🎤 Yozish';document.getElementById('pronResult'+i).textContent='⚠️ Xato, qayta urining'};

@@ -245,7 +245,7 @@ async function rU(s){
           const ck=ST.sel.has(x.id);
           const fd=relTime(x.last_active);
           const ls=x.last_seen?relTime(x.last_seen):'-';
-          const en=escAttr(x.name||''),ee=escAttr(x.email),er=escAttr(x.role),el=escAttr(x.level||'A2');
+          const en=encodeURIComponent(x.name||''),ee=encodeURIComponent(x.email),er=encodeURIComponent(x.role),el=encodeURIComponent(x.level||'A2');
           const isOnline=x.last_seen&&(Date.now()-new Date(x.last_seen).getTime()<120000);
           return`<tr class="${ck?'sel':''}" data-id="${x.id}" onclick="du(${x.id})"><td onclick="event.stopPropagation()"><div class="cb ${ck?'ck':''}" onclick="ts(this,${x.id})"></div></td>
           <td style="color:var(--t1);font-weight:500"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${isOnline?'#4ADE80':'var(--t4)'};${isOnline?'box-shadow:0 0 6px rgba(74,222,128,.6)':''};vertical-align:middle;margin-right:6px"></span>${esc(x.name)}</td>
@@ -254,7 +254,7 @@ async function rU(s){
           <td><span style="display:inline-block;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(x.level||'A2')}</span></td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.done_count>0?'var(--g)':'var(--t4)'}">${x.done_count}</td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.activity_count>0?'var(--t)':'var(--t4)'}">${x.activity_count}</td>
-           <td style="font-family:var(--ff-m);font-size:11px" title="${x.last_seen?'Online: '+new Date(x.last_seen).toLocaleString('uz-UZ'):''} ${x.last_active?'Oxirgi faol: '+new Date(x.last_active).toLocaleString('uz-UZ'):''}">${isOnline?'<span style="color:#4ADE80;font-weight:600">● Online</span>':ls}</td>
+           <td style="font-family:var(--ff-m);font-size:11px" title="${esc(x.last_seen?'Online: '+new Date(x.last_seen).toLocaleString('uz-UZ'):'')} ${esc(x.last_active?'Oxirgi faol: '+new Date(x.last_active).toLocaleString('uz-UZ'):'')}">${isOnline?'<span style="color:#4ADE80;font-weight:600">● Online</span>':ls}</td>
           <td onclick="event.stopPropagation()"><button class="btn btn-g btn-sm" onclick="eu(${x.id},'${en}','${ee}','${er}','${el}')">✎</button><button class="btn btn-d btn-sm" onclick="cd(${x.id},'${en}')">🗑</button></td></tr>`
         }).join(''):`<tr><td colspan="9"><div class="empty"><div class="ei">📭</div>Foydalanuvchi topilmadi</div></td></tr>`}
       </table>
@@ -346,7 +346,7 @@ async function du(id){
     const avgScore=ss&&ss.avg_score?parseInt(ss.avg_score):0;
     const totalWords=ss&&ss.total_words?parseInt(ss.total_words):0;
     const totalSpk=ss&&ss.total?parseInt(ss.total):0;
-    const en2=escAttr(u.name||''),ee2=escAttr(u.email),er2=escAttr(u.role),el2=escAttr(u.level||'A2');
+    const en2=encodeURIComponent(u.name||''),ee2=encodeURIComponent(u.email),er2=encodeURIComponent(u.role),el2=encodeURIComponent(u.level||'A2');
     const activityHTML=(list)=>list.length?list.map(ac=>`<div class="ai" style="animation:fadeIn .2s"><span class="at">${ac.type==='lesson'?'📚':ac.type==='quiz'?'🎯':ac.type==='speaking'?'🎤':'📝'} ${esc(ac.type)}</span><span style="color:var(--t4);font-size:11px">${relTime(ac.created_at)}</span></div>`).join(''):'<div class="empty"><div class="ei">📭</div>Faollik yo\'q</div>';
     const speakingHTML=(list)=>list.length?list.map(sp=>{
       const sc=sp.score?parseInt(sp.score):null;
@@ -411,7 +411,7 @@ async function cc(){
 }
 
 function eu(id,n,e,r,l){
-  const sn=escAttr(n),se=escAttr(e),sr=escAttr(r),sl=escAttr(l);
+  const sn=escAttr(decodeURIComponent(n)),se=escAttr(decodeURIComponent(e)),sr=escAttr(decodeURIComponent(r)),sl=escAttr(decodeURIComponent(l));
   om(`<div class="mh"><span>Tahrirlash</span><button onclick="cm()">✕</button></div>
     <div class="fg"><label>Ism</label><input id="n2" value="${sn}"></div>
     <div class="fg"><label>Email</label><input id="e2" type="email" value="${se}"></div>
@@ -431,8 +431,9 @@ async function ec(id){
 }
 
 function cd(id,n){
+  const dn=esc(decodeURIComponent(n));
   om(`<div class="mh"><span>O'chirish</span><button onclick="cm()">✕</button></div>
-    <p style="color:var(--t2);font-size:14px;margin-bottom:1rem"><strong>${esc(n)}</strong> ni o'chirish? Barcha ma'lumotlari o'chadi.</p>
+    <p style="color:var(--t2);font-size:14px;margin-bottom:1rem"><strong>${dn}</strong> ni o'chirish? Barcha ma'lumotlari o'chadi.</p>
     <div class="ma"><button class="btn btn-g" onclick="cm()">Bekor qilish</button><button class="btn btn-d" onclick="dc(${id})">O'chirish</button></div>`);
 }
 async function dc(id){try{await af('/admin/users/'+id,{method:'DELETE'});cm();ld();tt('O\'chirildi','s')}catch(e){tt(e.message)}}

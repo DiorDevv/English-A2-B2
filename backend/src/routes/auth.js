@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import {body,validationResult} from 'express-validator';
 import pool from '../db/pool.js';
-import {SECRET,hashToken} from '../middleware/auth.js';
+import {SECRET,hashToken,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
 const r=Router();
 
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
@@ -26,7 +26,7 @@ r.post('/register',[
     if(ex.rows.length) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const hash=await bcrypt.hash(password,10);
     const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Register error:',e);
@@ -45,7 +45,7 @@ r.post('/login',[
     const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
     if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
       return res.status(401).json({error:'Email yoki parol xato'});
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
   }catch(e){
@@ -73,7 +73,7 @@ r.post('/google',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Google login error:',e);
@@ -102,7 +102,7 @@ r.post('/telegram',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Telegram login error:',e);
@@ -159,7 +159,7 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
   }catch(e){
@@ -173,7 +173,7 @@ r.post('/heartbeat',async(req,res)=>{
     const h=req.headers.authorization;
     if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Unauthorized'});
     const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET,{algorithms:['HS256']});
+    const d=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.status(401).json({error:'Unauthorized'});
     await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[d.id]);
@@ -208,7 +208,7 @@ r.get('/me',async(req,res)=>{
   if(!h||!h.startsWith('Bearer ')) return res.json({user:null});
   try{
     const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET,{algorithms:['HS256']});
+    const d=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.json({user:null});
     const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[d.id]);

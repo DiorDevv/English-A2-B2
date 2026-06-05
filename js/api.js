@@ -63,11 +63,11 @@ async function af(path,opts={},extra={}){
   try{
     const res=await fetch(API+path,{...opts,headers:h});
     if(res.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html';return null}
-    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
+    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
     if(!res.ok) throw new Error(d.error||'Server xatoligi');
     return d;
   }catch(e){
-    if(!extra.silent&&typeof toast==='function')toast(e.message,'error',5000);
+    if(!extra.silent&&typeof toast==='function')toast(e.message&&e.message.length<200?e.message:'Xatolik yuz berdi','error',5000);
     throw e;
   }
 }
@@ -111,7 +111,7 @@ async function checkAuth(){
 
 async function sl(path,body){
   const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
+  const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
   if(!res.ok) throw new Error(d.error||'Server xatoligi');
   st(d.token);su(d.user);
   window.location='/';
