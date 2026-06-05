@@ -62,8 +62,7 @@ async function af(path,opts={},extra={}){
   try{
     const res=await fetch(API+path,{...opts,headers:h});
     if(res.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html';return null}
-    let d;
-    try{d=await res.json()}catch{const t=await res.text();throw new Error(t||'Server xatoligi')}
+    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
     if(!res.ok) throw new Error(d.error||'Server xatoligi');
     return d;
   }catch(e){
@@ -111,8 +110,7 @@ async function checkAuth(){
 
 async function sl(path,body){
   const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  let d;
-  try{d=await res.json()}catch{const t=await res.text();throw new Error(t||'Server xatoligi')}
+  const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
   if(!res.ok) throw new Error(d.error||'Server xatoligi');
   st(d.token);su(d.user);
   window.location='/';

@@ -89,7 +89,7 @@ async function handleRegister(e){
         password:document.getElementById('password').value
       })
     });
-    let d;try{d=await res.json()}catch{const t=await res.text();throw new Error(t||'Server xatoligi')}
+    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
     if(!res.ok) throw new Error(d.error||'Server xatoligi');
     st(d.token);su(d.user);
     window.location='/';
