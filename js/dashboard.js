@@ -135,7 +135,55 @@ async function rA(){
 
 }
 
+/* === Sidebar === */
+let sbOpen=false;
+function renderDashSidebar(){
+  if(document.getElementById('sidebarToggle'))return;
+  const u=gu();
+  const done=gD();
+  const s=gS();
+  let streak=0;
+  if(s.activity){
+    const t=new Date();
+    for(let i=0;;i++){
+      const d=new Date(t);d.setDate(d.getDate()-i);
+      const k=d.toISOString().split('T')[0];
+      if(s.activity[k])streak++;else break;
+    }
+  }
+  const sb=document.createElement('div');
+  sb.innerHTML=`
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').classList.toggle('open',sbOpen);document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''">☰</button>
+    <div class="sidebar-panel" id="sidebarPanel">
+      <div class="sidebar-header">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">${u?(u.name||u.email||'U')[0].toUpperCase():'U'}</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">${esc(u?.name||u?.email||'English Learner')}</div>
+            <div class="sidebar-user-level"><span>${done.length}/${ALL_L.length} dars</span><span>·</span><span>🔥 ${streak} kun</span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Navigatsiya</div>
+        <button class="sidebar-item" onclick="sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
+        <a class="sidebar-item" href="month1.html"><span class="sidebar-item-icon">📗</span>1-oy: Poydevor</a>
+        <a class="sidebar-item" href="month2.html"><span class="sidebar-item-icon">📗</span>2-oy: Qurilish</a>
+        <a class="sidebar-item" href="month3.html"><span class="sidebar-item-icon">📕</span>3-oy: Tezlashtirish</a>
+        <a class="sidebar-item" href="month4.html"><span class="sidebar-item-icon">📙</span>4-oy: Mastery</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-item" onclick="cu();window.location='/login.html'"><span>🚪</span>Chiqish</button>
+      </div>
+    </div>`;
+  document.body.prepend(sb);
+  document.addEventListener('click',function(e){if(e.target.closest('#sidebarOverlay')&&sbOpen){sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sbOpen){sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''}});
+}
+
 async function rD(){
+  renderDashSidebar();
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
   await flp();

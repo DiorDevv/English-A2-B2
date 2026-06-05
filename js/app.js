@@ -1202,7 +1202,91 @@ function toggleDone(){
   if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}}
 }
 
+/* === Sidebar === */
+let sidebarOpen=false;
+
+function renderSidebar(){
+  if(document.getElementById('sidebarToggle'))return;
+  const u=gu();
+  const done=getDone();
+  const s=getStats();
+  const streak=getStreak();
+  const speakCount=getSpeakHistory().length;
+  const sb=document.createElement('div');
+  sb.innerHTML=`
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar-panel" id="sidebarPanel">
+      <div class="sidebar-header">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">${u?(u.name||u.email||'U')[0].toUpperCase():'U'}</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">${window.esc(u?.name||u?.email||'English Learner')}</div>
+            <div class="sidebar-user-level"><span>${done.length}/${ALL_LESSONS.length} dars</span><span>·</span><span>🔥 ${streak} kun</span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Navigatsiya</div>
+        ${location.pathname!=='/index.html'&&location.pathname!=='/'?`<a class="sidebar-item" href="index.html"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</a>`:''}
+        <button class="sidebar-item" onclick="toggleSidebar();showDashboard()"><span class="sidebar-item-icon">📊</span>Statistika</button>
+        <button class="sidebar-item" onclick="toggleSidebar();scrollToMonth(1)"><span class="sidebar-item-icon">📚</span>Darslar</button>
+
+        <div class="sidebar-section-title">O'yinlar</div>
+        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)showVocabCards();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)srsReviewNow();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🧠</span>Spaced Repetition<span class="sidebar-count green">${srsDueCount()}</span></button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(typeof loadWriting==='function')loadWriting();else window.toast('Writing yuklanmadi','warning')"><span class="sidebar-item-icon">✍️</span>Writing</button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showGrammarCheck==='function')showGrammarCheck();else window.toast('Grammar yuklanmadi','warning')"><span class="sidebar-item-icon">📝</span>Grammar Check</button>
+
+        <div class="sidebar-section-title">Speaking</div>
+        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson){switchTab('ai',document.querySelectorAll('.tab')[3]);switchAIMode('speaking');renderAI();}else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🎤</span>Speaking mashg'ulot</button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('shadow');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('qa');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>
+
+        <div class="sidebar-section-title">2-oy</div>
+        ${[7,8,9,10].map(id=>{
+          const l=ALL_LESSONS.find(x=>x.id===id);
+          return l?`<button class="sidebar-item${isDone(id)?' active':''}" onclick="toggleSidebar();location='month2.html#lesson-${id}'"><span class="sidebar-item-icon">${l.icon||'📗'}</span>${l.title}<span class="sidebar-count${isDone(id)?' green':''}">${isDone(id)?'✓':''}</span></button>`:'';
+        }).join('')}
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-item" onclick="handleLogout()"><span>🚪</span>Chiqish</button>
+      </div>
+    </div>`;
+  document.body.prepend(sb);
+}
+
+function scrollToMonth(n){
+  const cards=document.getElementById('lesson-cards-container');
+  if(!cards)return;
+  const sec=cards.querySelectorAll('.month-section')[n-1];
+  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleSidebar(){
+  sidebarOpen=!sidebarOpen;
+  const panel=document.getElementById('sidebarPanel');
+  const overlay=document.getElementById('sidebarOverlay');
+  const toggle=document.getElementById('sidebarToggle');
+  if(!panel||!overlay||!toggle)return;
+  panel.classList.toggle('open',sidebarOpen);
+  overlay.classList.toggle('show',sidebarOpen);
+  toggle.classList.toggle('open',sidebarOpen);
+  toggle.textContent=sidebarOpen?'✕':'☰';
+  document.body.style.overflow=sidebarOpen?'hidden':'';
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('#sidebarOverlay');
+  if(t&&sidebarOpen)toggleSidebar();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&sidebarOpen)toggleSidebar();
+});
+
 function initApp(){
+  renderSidebar();
   fetchProgress().then(()=>renderHome()).catch(()=>renderHome());
   const hash=window.location.hash;
   if(hash&&hash.startsWith('#lesson-')){
