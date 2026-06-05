@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS activity_log(
   type VARCHAR(20) NOT NULL,
   lesson_id INTEGER,
   date DATE NOT NULL DEFAULT CURRENT_DATE,
-  created_at TIMESTAMP DEFAULT NOW()
+  created_at TIMESTAMP DEFAULT NOW(),
+  UNIQUE(user_id,type,COALESCE(lesson_id,0),date)
 );
 CREATE TABLE IF NOT EXISTS speaking_history(
   id SERIAL PRIMARY KEY,

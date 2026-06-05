@@ -45,7 +45,7 @@ r.post('/login',[
     const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
     if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
       return res.status(401).json({error:'Email yoki parol xato'});
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
   }catch(e){
@@ -159,7 +159,7 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY});
+    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256'});
     const {password:_,...user}=u.rows[0];
     res.json({user,token});
   }catch(e){
@@ -197,6 +197,10 @@ r.post('/logout',async(req,res)=>{
     }
     res.json({ok:true});
   }catch{res.json({ok:true})}
+});
+
+r.get('/config',(req,res)=>{
+  res.json({googleClientId:process.env.GOOGLE_CLIENT_ID||''});
 });
 
 r.get('/me',async(req,res)=>{

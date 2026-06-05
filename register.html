@@ -57,7 +57,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       </div>
       <div class="form-group">
         <label>Parol</label>
-        <input type="password" id="password" placeholder="Kamida 4 belgi" required minlength="4">
+        <input type="password" id="password" placeholder="Kamida 8 belgi" required minlength="8">
       </div>
       <button type="submit" class="auth-btn" id="regBtn">Ro'yxatdan o'tish →</button>
     </form>
@@ -73,7 +73,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="js/api.js"></script>
 <script>
-const GOOGLE_CLIENT_ID=''; // ← Google OAuth Client ID ni shu yerga yozing
+let GOOGLE_CLIENT_ID='';
 async function handleRegister(e){
   e.preventDefault();
   const btn=document.getElementById('regBtn');
@@ -99,9 +99,24 @@ async function handleRegister(e){
     btn.disabled=false;btn.textContent='Ro\'yxatdan o\'tish →';
   }
 }
+fetch(API+'/auth/config').then(r=>r.json()).then(d=>{GOOGLE_CLIENT_ID=d.googleClientId||'';if(GOOGLE_CLIENT_ID)initGoogle()}).catch(()=>{});
+function initGoogle(){
+  const gi=document.getElementById('gSignIn');
+  if(!gi)return;
+  gi.innerHTML='<div style="text-align:center;padding:8px;color:#605A53;font-size:12px">Google yuklanmoqda...</div>';
+  const ci=setInterval(()=>{
+    if(typeof google!=='undefined'&&google.accounts&&google.accounts.id){
+      clearInterval(ci);
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin});
+      google.accounts.id.renderButton(gi,{theme:'outline',size:'large',width:'100%',shape:'pill',text:'signup_with',locale:'uz'});
+    }
+  },300);
+}
 if(gt()){
   window.location='/';
 }else if(GOOGLE_CLIENT_ID){
+  initGoogle();
+}
   const gi=document.getElementById('gSignIn');
   if(gi) gi.innerHTML='<div style="text-align:center;padding:8px;color:#605A53;font-size:12px">Google yuklanmoqda...</div>';
   const ci=setInterval(()=>{

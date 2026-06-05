@@ -1,4 +1,5 @@
 import express from 'express';
+import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
@@ -23,16 +24,10 @@ const DEFAULT_ORIGINS=[
 ];
 const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||DEFAULT_ORIGINS;
 
-app.use((req,res,next)=>{
-  res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('X-Frame-Options','DENY');
-  res.setHeader('X-XSS-Protection','0');
-  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
-  next();
-});
+app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurityPolicy:false}));
 
 app.use(cors({
-  origin: (origin,cb)=>cb(null,!origin||ALLOWED_ORIGINS.includes(origin)),
+  origin: (origin,cb)=>cb(null,origin&&ALLOWED_ORIGINS.includes(origin)),
   credentials:true
 }));
 app.use(express.json({limit:'5mb'}));
@@ -42,6 +37,7 @@ app.use('/api/auth/login',rateLimit({windowMs:15*60*1000,max:10,message:{error:'
 app.use('/api/auth/send-otp',rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
 app.use('/api/auth/verify-otp',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
 app.use('/api/speaking/upload',rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+app.use('/api/admin',rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
@@ -60,6 +56,8 @@ app.get('/api/health',async(req,res)=>{
     res.json({status:'ok',db:'connected'});
   }catch{res.status(503).json({status:'error',db:'disconnected'})}
 });
+
+app.use('*',(req,res)=>res.status(404).json({error:'API endpoint topilmadi'}));
 
 app.use((err,req,res,next)=>{
   console.error('Error:',err);

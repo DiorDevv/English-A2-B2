@@ -16,7 +16,7 @@ async function handleAudioUpload(req,res,buf,ext){
   const lessonId=req.query.lessonId||req.body?.lessonId;
   const duration=parseInt(req.query.duration||req.body?.duration)||0;
   const words=parseInt(req.query.words||req.body?.words)||0;
-  const transcript=req.query.transcript||req.body?.transcript||req.headers['x-transcript']||'';
+  const transcript=String(req.query.transcript||req.body?.transcript||req.headers['x-transcript']||'').replace(/<[^>]*>/g,'').substring(0,2000);
   if(!buf||buf.length===0) return res.status(400).json({error:'Audio fayl kerak'});
   if(buf.length>MAX_AUDIO_BYTES) return res.status(400).json({error:'Audio 2MB dan katta'});
   const safeLessonId=lessonId?parseInt(lessonId):null;
@@ -40,8 +40,11 @@ async function handleAudioUpload(req,res,buf,ext){
 r.post('/upload',auth,async(req,res)=>{
   try{
     const {audio,ext}=req.body;
-    if(!audio) return res.status(400).json({error:'Audio fayl kerak'});
-    const buf=Buffer.from(String(audio).trim(),'base64');
+    if(!audio||typeof audio!=='string') return res.status(400).json({error:'Audio fayl kerak'});
+    const b64=String(audio).trim();
+    if(b64.length<50) return res.status(400).json({error:'Audio fayl juda kichik'});
+    const buf=Buffer.from(b64,'base64');
+    if(buf.length===0) return res.status(400).json({error:'Audio fayl bo\'sh'});
     await handleAudioUpload(req,res,buf,ext);
   }catch(e){
     console.error('Speaking upload error:',e);

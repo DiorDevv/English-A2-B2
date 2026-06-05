@@ -1,14 +1,16 @@
+const LS_PREFIX='eng_';
+window.P=LS_PREFIX;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;')}
 const API=window.location.origin+'/api';
-function gt(){return localStorage.getItem('token')}
-function st(t){localStorage.setItem('token',t)}
-function cu(){localStorage.removeItem('token');localStorage.removeItem('user');localStorage.removeItem('cl');localStorage.removeItem('done');localStorage.removeItem('appStats');localStorage.removeItem('speakHistory')}
+function gt(){return localStorage.getItem(LS_PREFIX+'token')}
+function st(t){localStorage.setItem(LS_PREFIX+'token',t)}
+function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)).forEach(k=>localStorage.removeItem(k))}
 function ct(){cu()}
-function ctSafe(){localStorage.removeItem('token');localStorage.removeItem('user')}
-function gu(){try{return JSON.parse(localStorage.getItem('user'))}catch{return null}}
-function su(u){localStorage.setItem('user',JSON.stringify(u))}
-function gcl(){try{return JSON.parse(localStorage.getItem('cl'))}catch{return null}}
-function scl(l){localStorage.setItem('cl',JSON.stringify(l))}
+function ctSafe(){localStorage.removeItem(LS_PREFIX+'token');localStorage.removeItem(LS_PREFIX+'user')}
+function gu(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'user'))}catch{return null}}
+function su(u){localStorage.setItem(LS_PREFIX+'user',JSON.stringify(u))}
+function gcl(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'cl'))}catch{return null}}
+function scl(l){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(l))}
 
 function toast(msg,type='info',duration=3500){
   let container=document.getElementById('toastContainer');
@@ -42,15 +44,15 @@ async function flp(){
     if(d&&d.progress){
       const p=d.progress;
       if(p.done&&p.done.length){
-        const local=(()=>{try{return JSON.parse(localStorage.getItem('done')||'[]')}catch{return[]}})();
+        const local=(()=>{try{return JSON.parse(localStorage.getItem(LS_PREFIX+'done')||'[]')}catch{return[]}})();
         const merged=[...new Set([...local,...p.done])];
-        localStorage.setItem('done',JSON.stringify(merged));
+        localStorage.setItem(LS_PREFIX+'done',JSON.stringify(merged));
       }
-      if(p.stats&&Object.keys(p.stats).length)localStorage.setItem('appStats',JSON.stringify(p.stats));
-      if(p.speakHistory&&p.speakHistory.length)localStorage.setItem('speakHistory',JSON.stringify(p.speakHistory));
-      if(p.currentLesson&&p.currentLesson.id)localStorage.setItem('cl',JSON.stringify(p.currentLesson));
+      if(p.stats&&Object.keys(p.stats).length)localStorage.setItem(LS_PREFIX+'appStats',JSON.stringify(p.stats));
+      if(p.speakHistory&&p.speakHistory.length)localStorage.setItem(LS_PREFIX+'speakHistory',JSON.stringify(p.speakHistory));
+      if(p.currentLesson&&p.currentLesson.id)localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(p.currentLesson));
     }
-  }catch(e){}
+  }catch(e){console.error('syncProgress error:',e)}
 }
 
 async function af(path,opts={},extra={}){
@@ -73,7 +75,7 @@ window.addEventListener('unhandledrejection',e=>{
   if(e.reason&&typeof toast==='function')toast(e.reason.message||'Kutilmagan xatolik','error');
 });
 
-function handleLogout(){cu();window.location='/login.html'}
+function handleLogout(){cu();if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}window.location='/login.html'}
 
 let _heartbeatTimer=null;
 function startHeartbeat(){
@@ -86,7 +88,7 @@ function startHeartbeat(){
       const h={'Content-Type':'application/json','Authorization':'Bearer '+t};
       const r=await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
       if(r.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html'}
-    }catch(e){}
+    }catch(e){console.error('Heartbeat error:',e)}
   };
   send();
   _heartbeatTimer=setInterval(send,60000);

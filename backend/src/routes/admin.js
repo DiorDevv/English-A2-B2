@@ -114,6 +114,7 @@ r.post('/users',async(req,res)=>{
     const {email,password,name,role,level}=req.body;
     if(!email||!password) return res.status(400).json({error:'Email va parol majburiy'});
     if(password.length<8) return res.status(400).json({error:'Parol kamida 8 belgi'});
+    if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/\d/.test(password)) return res.status(400).json({error:'Parol kichik/katta harf va raqamni o\'z ichiga olishi kerak'});
     if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)) return res.status(400).json({error:'Parol katta va kichik harflarni o\'z ichiga olishi kerak'});
     if(!validateEmail(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});
     if(name&&name.length>100) return res.status(400).json({error:'Ism juda uzun'});

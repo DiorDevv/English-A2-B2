@@ -1,10 +1,5 @@
 const colorMap={amber:'var(--amber)',coral:'var(--coral)',teal:'var(--teal)',purple:'var(--purple)'};
-const ALL_LESSONS=[
-  {id:1,title:"Present Simple",month:1,icon:"⏰",color:"amber"},{id:2,title:"Present Continuous",month:1,icon:"🔄",color:"amber"},{id:3,title:"Past Simple",month:1,icon:"📅",color:"amber"},{id:4,title:"Past Continuous",month:1,icon:"⏳",color:"amber"},{id:5,title:"Future (will/going to)",month:1,icon:"🔮",color:"amber"},{id:6,title:"Modal Verbs",month:1,icon:"🎯",color:"amber"},
-  {id:7,title:"Present Perfect",month:2,icon:"✅",color:"coral"},{id:8,title:"PP vs Past Simple",month:2,icon:"⚖️",color:"coral"},{id:9,title:"Passive Voice",month:2,icon:"🔄",color:"coral"},{id:10,title:"Conditionals 0,1,2",month:2,icon:"🔗",color:"coral"},
-  {id:11,title:"Linking Words — Contrast",month:3,icon:"🔗",color:"teal"},{id:12,title:"Linking Words — Cause",month:3,icon:"⚡",color:"teal"},{id:13,title:"Reported Speech",month:3,icon:"🗣️",color:"teal"},{id:14,title:"Relative Clauses",month:3,icon:"📎",color:"teal"},
-  {id:15,title:"Conditional Type 3 + Mixed",month:4,icon:"🚀",color:"purple"},{id:16,title:"Advanced Modals & B2 Review",month:4,icon:"🏆",color:"purple"}
-];
+const ALL_LESSONS=window.ALL_LESSONS_DATA||[];
 const tabLabels={
   theory:'📖 Nazariya',examples:'💡 Misollar',exercises:'✏️ Mashqlar',
   ai:'🤖 AI O\'qituvchi',quiz:'🎯 Test'
@@ -17,32 +12,8 @@ let mediaRecorder=null,audioChunks=[],audioUrl=null;
 let speakTimer=null,speakSeconds=0,silenceTimer=null,speakWordCount=0;
 let speakStartTime=0,speakPaused=false;
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-
-function toast(msg,type='info',duration=3500){
-  let container=document.getElementById('toastContainer');
-  if(!container){
-    container=document.createElement('div');
-    container.id='toastContainer';
-    container.className='toast-container';
-    document.body.appendChild(container);
-  }
-  const icons={success:'✅',error:'⚠️',info:'💡',warning:'⚡'};
-  const t=document.createElement('div');
-  t.className='toast toast-'+type;
-  const iconSpan=t.appendChild(document.createElement('span'));
-  iconSpan.className='toast-icon';
-  iconSpan.textContent=icons[type]||'💡';
-  const textSpan=t.appendChild(document.createElement('span'));
-  textSpan.className='toast-text';
-  textSpan.textContent=msg;
-  const closeBtn=t.appendChild(document.createElement('button'));
-  closeBtn.className='toast-close';
-  closeBtn.textContent='✕';
-  closeBtn.onclick=()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)};
-  container.appendChild(t);
-  setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},duration);
-}
+const esc=s=>window.esc?s.replace(/`/g,'&#96;'):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const toast=(msg,type,duration)=>typeof window.toast==='function'?window.toast(msg,type,duration):null;
 
 function celebrate(){
   const el=document.createElement('div');
@@ -75,11 +46,12 @@ const months=[
 const MONTH_PAGES={1:'month1.html',2:'month2.html',3:'month3.html',4:'month4.html'};
 if(typeof window.ALL_LESSONS_DATA==='undefined')console.warn('[app.js] ALL_LESSONS_DATA not loaded — lessons-data.js may be missing');
 
-function getDone(){try{return JSON.parse(localStorage.getItem('done')||'[]')}catch{return[]}}
-function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem('done',JSON.stringify(d));recordActivity('lesson');}updateProgress();renderLessonHeader()}
+const LS=window.P||'eng_';
+function getDone(){try{return JSON.parse(localStorage.getItem(LS+'done')||'[]')}catch{return[]}}
+function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));recordActivity('lesson');}updateProgress();renderLessonHeader()}
 function isDone(id){return getDone().includes(id)}
-function getStats(){try{return JSON.parse(localStorage.getItem('appStats')||'{}')}catch{return{}}}
-function saveStats(s){localStorage.setItem('appStats',JSON.stringify(s))}
+function getStats(){try{return JSON.parse(localStorage.getItem(LS+'appStats')||'{}')}catch{return{}}}
+function saveStats(s){localStorage.setItem(LS+'appStats',JSON.stringify(s))}
 function recordActivity(type){
   const t=new Date().toISOString().split('T')[0];
   const s=getStats();
@@ -653,7 +625,7 @@ function startMediaRecorder(){
           if(resp?.id&&_lastSpeakId){
             const h=getSpeakHistory();
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
-            if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem('speakHistory',JSON.stringify(h));}
+            if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
           }
         }).catch(()=>{toast('Audio yuklashda xatolik','error')});
       }
@@ -747,7 +719,7 @@ function startSpeakWithTopic(topic){
 }
 
 function getSpeakHistory(){
-  try{return JSON.parse(localStorage.getItem('speakHistory')||'[]')}catch{return[]}
+  try{return JSON.parse(localStorage.getItem(LS+'speakHistory')||'[]')}catch{return[]}
 }
 
 function saveSpeakHistory(transcript,duration,words,id){
@@ -766,7 +738,7 @@ function saveSpeakHistory(transcript,duration,words,id){
     status:'done'
   });
   if(history.length>50) history.splice(0,history.length-50);
-  localStorage.setItem('speakHistory',JSON.stringify(history));
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(history));
   recordActivity('speaking');
 }
 
@@ -800,10 +772,10 @@ function viewSpeakHistory(id){
 function setSpeakScore(id,score){
   if(!score) return;
   const h=getSpeakHistory().map(x=>x.id===id?{...x,score:parseInt(score)}:x);
-  localStorage.setItem('speakHistory',JSON.stringify(h));
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
   document.getElementById('historyModal')?.remove();
   viewSpeakHistory(id);
-  const token=localStorage.getItem('token');
+  const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===id);
   const sid=entry?.serverId||id;
   if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{toast('Ball saqlashda xatolik','error')});
@@ -813,7 +785,7 @@ function setSpeakScoreSafe(idJson,score){setSpeakScore(JSON.parse(idJson),score)
 
 function deleteSpeakHistory(id){
   const h=getSpeakHistory().filter(x=>x.id!==id);
-  localStorage.setItem('speakHistory',JSON.stringify(h));
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
   if(aiMode==='speaking') renderAI();
 }
 
@@ -860,8 +832,8 @@ function submitSelfEval(historyId){
   const score=scoreBtn?parseInt(scoreBtn.dataset.score):0;
   const checks=Array.from(document.querySelectorAll('.eval-check:checked')).map(c=>c.dataset.key);
   const h=getSpeakHistory().map(x=>x.id===historyId?{...x,score,checks,selfEval:true}:x);
-  localStorage.setItem('speakHistory',JSON.stringify(h));
-  const token=localStorage.getItem('token');
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
+  const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===historyId);
   const sid=entry?.serverId||historyId;
   if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{toast('Baho saqlashda xatolik','error')});
@@ -996,7 +968,7 @@ async function sendMessage(){
       const idx=h.findIndex(x=>x.id===_lastSpeakId);
       if(idx>=0){
         h[idx].score=score;
-        localStorage.setItem('speakHistory',JSON.stringify(h));
+        localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
         const sid=h[idx].serverId||_lastSpeakId;
         af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{toast('AI baholashda xatolik','error')});
       }
@@ -1062,11 +1034,9 @@ function syncNow(){
   _syncing=true;_dirty=false;
   sp().finally(()=>{_syncing=false;if(_dirty)syncNow()});
 }
-// Periodic auto-save every 10s if dirty
-setInterval(()=>{if(_dirty&&!_syncing)syncNow()},10000);
-// Cross-tab sync
+const _syncInterval=setInterval(()=>{if(_dirty&&!_syncing)syncNow()},10000);
 window.addEventListener('storage',e=>{
-  if(e.key==='done'||e.key==='appStats'||e.key==='speakHistory'){
+  if(e.key===LS+'done'||e.key===LS+'appStats'||e.key===LS+'speakHistory'){
     updateProgress?.();
     if(typeof renderLessonHeader==='function')renderLessonHeader();
   }
@@ -1076,7 +1046,7 @@ async function sp(){
   _st=null;
   const t=gt();
   if(!t)return;
-  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl()})})}catch(e){}
+  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl()})})}catch(e){console.error('Progress save error:',e)}
 }
 
 async function fetchProgress(){
@@ -1089,13 +1059,13 @@ async function fetchProgress(){
       if(p.done&&p.done.length){
         const local=getDone();
         const merged=[...new Set([...local,...p.done])];
-        localStorage.setItem('done',JSON.stringify(merged));
+        localStorage.setItem(LS+'done',JSON.stringify(merged));
       }
-      if(p.stats&&Object.keys(p.stats).length)localStorage.setItem('appStats',JSON.stringify(p.stats));
-      if(p.speakHistory&&p.speakHistory.length)localStorage.setItem('speakHistory',JSON.stringify(p.speakHistory));
-      if(p.currentLesson&&p.currentLesson.id)localStorage.setItem('cl',JSON.stringify(p.currentLesson));
+      if(p.stats&&Object.keys(p.stats).length)localStorage.setItem(LS+'appStats',JSON.stringify(p.stats));
+      if(p.speakHistory&&p.speakHistory.length)localStorage.setItem(LS+'speakHistory',JSON.stringify(p.speakHistory));
+      if(p.currentLesson&&p.currentLesson.id)localStorage.setItem(LS+'cl',JSON.stringify(p.currentLesson));
     }
-  }catch(e){}
+  }catch(e){console.error('fetchProgress error:',e)}
 }
 
 (function(){
@@ -1226,8 +1196,8 @@ function updateNavBtns(){
 function toggleDone(){
   if(!currentLesson)return;
   const id=currentLesson.id,done=getDone(),idx=done.indexOf(id);
-  if(idx>-1){done.splice(idx,1);localStorage.setItem('done',JSON.stringify(done));}
-  else{done.push(id);localStorage.setItem('done',JSON.stringify(done));recordActivity('lesson');}
+  if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
+  else{done.push(id);localStorage.setItem(LS+'done',JSON.stringify(done));recordActivity('lesson');}
   updateProgress();renderLessonHeader();
   const btn=document.querySelector('.mark-done-btn');
   if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';toast('Belgi olib tashlandi','warning');}}
@@ -1264,12 +1234,12 @@ function toggleVocabWord(lessonId,word){
     else{d[word]='known';srsReview(lessonId,word,4)}
     localStorage.setItem(key,JSON.stringify(d));
     renderTheory();
-  }catch{}
+  }catch(e){console.error('toggleVocabWord error:',e)}
 }
 function showVocabCards(){
   const l=currentLesson;if(!l||!l.vocabulary||!l.vocabulary.length)return toast('Bu darsda so\'zlar yo\'q');
   const key=getVocabKey(l.id);
-  let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+  let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){console.error('showVocabCards state error:',e)}
   const vocab=l.vocabulary;
   let idx=0,flipped=false;
   function renderCard(){

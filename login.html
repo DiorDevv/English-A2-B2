@@ -73,7 +73,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="js/api.js"></script>
 <script>
-const GOOGLE_CLIENT_ID='';
+let GOOGLE_CLIENT_ID='';
 let otpMode=false,codeSent=false;
 
 function toggleMode(){
@@ -142,16 +142,23 @@ document.getElementById('otpCode').addEventListener('input',function(){
   if(this.value.length===6) document.getElementById('loginBtn').click();
 });
 
-if(gt()){window.location='/'}else{document.getElementById('gSignIn').style.display=GOOGLE_CLIENT_ID?'block':'none';if(GOOGLE_CLIENT_ID){
-  const gi=document.getElementById('gSignIn');
-  const ci=setInterval(()=>{
-    if(typeof google!=='undefined'&&google.accounts&&google.accounts.id){
-      clearInterval(ci);
-      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin});
-      google.accounts.id.renderButton(gi,{theme:'outline',size:'large',width:'100%',shape:'pill',text:'signin_with',locale:'uz'});
+if(gt()){window.location='/'}else{
+  fetch(API+'/auth/config').then(r=>r.json()).then(cfg=>{
+    GOOGLE_CLIENT_ID=cfg.googleClientId||'';
+    const gs=document.getElementById('gSignIn');
+    if(gs)gs.style.display=GOOGLE_CLIENT_ID?'block':'none';
+    if(GOOGLE_CLIENT_ID){
+      const gi=document.getElementById('gSignIn');
+      const ci=setInterval(()=>{
+        if(typeof google!=='undefined'&&google.accounts&&google.accounts.id){
+          clearInterval(ci);
+          google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin});
+          google.accounts.id.renderButton(gi,{theme:'outline',size:'large',width:'100%',shape:'pill',text:'signin_with',locale:'uz'});
+        }
+      },300);
     }
-  },300);
-}}
+  }).catch(()=>{});
+}
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script>
 </body>

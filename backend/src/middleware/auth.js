@@ -8,7 +8,15 @@ function hashToken(token){
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
-let _cleanupId=0;
+let _cleanupInterval=null;
+function startCleanup(){
+  if(_cleanupInterval) return;
+  _cleanupInterval=setInterval(()=>{
+    pool.query('DELETE FROM token_blacklist WHERE expires_at<NOW()').catch(()=>{});
+  },5*60*1000);
+}
+startCleanup();
+
 export async function auth(req,res,next){
   const h=req.headers.authorization;
   if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Token kerak'});
@@ -18,7 +26,6 @@ export async function auth(req,res,next){
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.status(401).json({error:'Token bekor qilingan'});
     req.user=decoded;
-    if(++_cleanupId%50===0) pool.query('DELETE FROM token_blacklist WHERE expires_at<NOW()').catch(()=>{});
     next();
   }catch{res.status(401).json({error:'Token yaroqsiz'})}
 }
