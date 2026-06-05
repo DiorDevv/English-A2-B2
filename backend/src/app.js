@@ -13,6 +13,7 @@ import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
 
 const app=express();
+app.set('trust proxy', 1);
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 
 const DEFAULT_ORIGINS=[
