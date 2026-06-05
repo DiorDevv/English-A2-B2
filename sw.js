@@ -1,4 +1,4 @@
-const CACHE = 'english-v4';
+const CACHE = 'english-v5';
 const STATIC = [
   '/', '/login.html', '/register.html',
   '/admin.html',
