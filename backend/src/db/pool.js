@@ -2,9 +2,11 @@ import pkg from 'pg';
 const {Pool}=pkg;
 const DATABASE_URL=process.env.DATABASE_URL;
 if(!DATABASE_URL) throw new Error('DATABASE_URL environment variable is required');
+const isLocal = !DATABASE_URL.includes('://') || DATABASE_URL.includes('@localhost') || DATABASE_URL.includes('@db:') || DATABASE_URL.includes('@127.0.0.1') || DATABASE_URL.includes('@host.docker.internal');
+const ssl = process.env.DB_SSL === 'true' ? {rejectUnauthorized:false} : (isLocal ? false : {rejectUnauthorized:false});
 const pool=new Pool({
   connectionString:DATABASE_URL,
-  ssl: process.env.DB_SSL === 'false' ? false : {rejectUnauthorized:false},
+  ssl,
   max: 20,
   min: 2,
   idleTimeoutMillis: 30000,

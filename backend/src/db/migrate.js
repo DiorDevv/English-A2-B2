@@ -31,8 +31,7 @@ CREATE TABLE IF NOT EXISTS activity_log(
   type VARCHAR(20) NOT NULL,
   lesson_id INTEGER,
   date DATE NOT NULL DEFAULT CURRENT_DATE,
-  created_at TIMESTAMP DEFAULT NOW(),
-  UNIQUE(user_id,type,COALESCE(lesson_id,0),date)
+  created_at TIMESTAMP DEFAULT NOW()
 );
 CREATE TABLE IF NOT EXISTS speaking_history(
   id SERIAL PRIMARY KEY,
@@ -62,7 +61,7 @@ CREATE TABLE IF NOT EXISTS otp_codes(
 );
 CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_activity_user ON activity_log(user_id,date);
-CREATE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,0),date);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,-1),date);
 CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
