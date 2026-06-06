@@ -148,7 +148,7 @@ window._runGrammarCheck=function(){
   const text=document.getElementById('grammarInput').value.trim();
   const res=document.getElementById('grammarResult');
   if(!text){res.innerHTML='<div style="color:var(--text3);font-size:12px">Gap yozing...</div>';return}
-  if (typeof xpEngine !== 'undefined') xpEngine.award('grammarCheck', xpEngine.RULES.grammarCheck.amount, 'Grammar tekshirish');
+  if (typeof xpAward === 'function') xpAward('grammarCheck', 'Grammatika tekshirildi');
   const errors=grammarCheck(text);
   if(!errors.length){
     res.innerHTML='<div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.15);border-radius:10px;padding:.8rem;color:var(--green);font-size:13px">✅ Xato topilmadi! Grammatikangiz yaxshi.</div>';

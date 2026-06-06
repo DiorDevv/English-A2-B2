@@ -218,7 +218,7 @@ const xpEngine = (() => {
     srs: { amount: 1, source: 'srs', desc: 'SRS takrorlash', scalePerf: true },
     flashcard: { amount: 2, source: 'flashcard', desc: 'Flashcard o\'rganish' },
     aiChat: { amount: 1, source: 'chat', desc: 'AI bilan chat' },
-    writing: { amount: 2, source: 'writing', desc: 'Writing yozish' },
+    writing: { amount: 2, source: 'writing', desc: 'Writing yozish', scalePerf: true },
     writingScore: { amount: 3, source: 'writing_score', desc: 'Writing baholash', scalePerf: true },
     grammarCheck: { amount: 3, source: 'grammar', desc: 'Grammatikani tekshirish' },
     streak: { amount: 2, source: 'streak', desc: 'Streak bonusi' },
