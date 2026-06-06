@@ -1033,6 +1033,7 @@ function submitQuiz(){
   else sc.classList.add('low');
   recordActivity('quiz');
   recordScore(l.id,pct);
+  if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}
 }
 
 let _st=null,_syncing=false,_dirty=false;
@@ -1054,7 +1055,12 @@ async function sp(){
   _st=null;
   const t=gt();
   if(!t)return;
-  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl()})})}catch(e){console.error('Progress save error:',e)}
+  const n = typeof checkAchievements==='function'?checkAchievements().length:0;
+  if (n) {
+    window.toast('🏆 ' + n + ' ta yangi yutuq!', 'success', 4000);
+    celebrate();
+  }
+  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl(),xp:typeof getXP==='function'?getXP():undefined,achievements:typeof getAchievements==='function'?getAchievements():undefined})})}catch(e){console.error('Progress save error:',e)}
 }
 
 async function fetchProgress(){
@@ -1078,11 +1084,11 @@ async function fetchProgress(){
 
 (function(){
   const _sD=setDone;
-  setDone=function(id){_sD(id);markDirty()};
+  setDone=function(id){_sD(id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
   const _sS=saveStats;
   saveStats=function(s){_sS(s);markDirty()};
   const _sSH=saveSpeakHistory;
-  saveSpeakHistory=function(t,d,w){_sSH(t,d,w);markDirty()};
+  saveSpeakHistory=function(t,d,w,id){_sSH(t,d,w,id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
 })();
 
 let dashboardActive=false;
@@ -1251,6 +1257,8 @@ function renderSidebar(){
         </div>
 
         <button class="sidebar-item" onclick="toggleSidebar();showSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showAchievementsModal==='function')showAchievementsModal()"><span class="sidebar-item-icon">🏆</span>Yutuqlar <span style="margin-left:auto;font-size:10px;background:var(--bg4);padding:2px 8px;border-radius:8px;color:var(--gold)">${typeof getAchievementStats==='function'?getAchievementStats().earned+'/'+getAchievementStats().total:'0/0'}</span></button>
+        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showLeaderboardModal==='function')showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">⭐ ${typeof getXP==='function'?getXP():0}</span></button>
 
         <div class="sidebar-section-title">O'yinlar</div>
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)showVocabCards();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>
@@ -1479,6 +1487,7 @@ window._srsRate=function(rating,total){
   srsReview(c.lessonId,c.word,rating);
   if(typeof updateGoal==='function'){const g=getTodayGoals?.()||{srs:0};updateGoal('srs',(g.srs||0)+1)}
   _srsIdx++;
+  if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);if(typeof syncToServer==='function')syncToServer()}}
   if(_srsIdx>=_srsDue.length){window.toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
   srsShowCard();
 };

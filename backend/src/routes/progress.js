@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { done, stats, speakHistory, currentLesson } = req.body;
+    const { done, stats, speakHistory, currentLesson, xp, achievements } = req.body;
     const merged = {
       done: done || [],
       stats: stats || {},
@@ -55,6 +55,19 @@ router.post('/', async (req, res) => {
         client.release();
       }
     }
+    if (typeof xp === 'number' && xp >= 0) {
+      await pool.query('UPDATE users SET xp = $1 WHERE id = $2', [xp, req.user.id]);
+    }
+    if (achievements && Array.isArray(achievements) && achievements.length) {
+      for (const aid of achievements) {
+        await pool.query(
+          `INSERT INTO user_achievements (user_id, achievement_id)
+           VALUES ($1, $2)
+           ON CONFLICT (user_id, achievement_id) DO NOTHING`,
+          [req.user.id, aid]
+        );
+      }
+    }
     res.json({ saved: true });
   } catch (err) {
     console.error('Progress save error:', err);
@@ -78,6 +91,64 @@ router.post('/current-lesson', async (req, res) => {
     res.json({ saved: true });
   } catch (err) {
     console.error('Current lesson error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+router.get('/leaderboard', async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT u.id, u.name, u.level, u.xp,
+        COALESCE(lp.lessons_done, 0) AS lessons_done
+      FROM users u
+      LEFT JOIN (
+        SELECT user_id, COUNT(*)::int AS lessons_done
+        FROM lesson_progress
+        WHERE completed = true
+        GROUP BY user_id
+      ) lp ON lp.user_id = u.id
+      WHERE u.role = 'user'
+      ORDER BY u.xp DESC
+      LIMIT 50`
+    );
+    const myRank = req.user ? await pool.query(
+      `SELECT rank FROM (
+        SELECT id, ROW_NUMBER() OVER (ORDER BY xp DESC) AS rank
+        FROM users WHERE role = 'user'
+      ) r WHERE r.id = $1`,
+      [req.user.id]
+    ) : null;
+    res.json({
+      leaderboard: rows,
+      myRank: myRank?.rows[0]?.rank || null,
+      myXp: req.user ? (await pool.query('SELECT xp FROM users WHERE id = $1', [req.user.id])).rows[0]?.xp || 0 : 0
+    });
+  } catch (err) {
+    console.error('Leaderboard error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+router.post('/achievements', async (req, res) => {
+  try {
+    const { achievements } = req.body;
+    if (achievements && Array.isArray(achievements)) {
+      for (const aid of achievements) {
+        await pool.query(
+          `INSERT INTO user_achievements (user_id, achievement_id)
+           VALUES ($1, $2)
+           ON CONFLICT (user_id, achievement_id) DO NOTHING`,
+          [req.user.id, aid]
+        );
+      }
+    }
+    const { rows } = await pool.query(
+      'SELECT achievement_id FROM user_achievements WHERE user_id = $1',
+      [req.user.id]
+    );
+    res.json({ achievements: rows.map(r => r.achievement_id) });
+  } catch (err) {
+    console.error('Achievements error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });

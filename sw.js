@@ -1,10 +1,10 @@
-const CACHE = 'english-v7';
+const CACHE = 'english-v8';
 const STATIC = [
   '/', '/login.html', '/register.html',
   '/admin.html',
   '/month1.html', '/month2.html', '/month3.html', '/month4.html',
   '/css/style.css',
-  '/js/api.js', '/js/app.js', '/js/dashboard.js',
+  '/js/api.js', '/js/achievements.js', '/js/app.js', '/js/dashboard.js',
   '/js/grammar-checker.js', '/js/writing.js', '/js/goals.js',
   '/js/lessons-data.js',
   '/manifest.json', '/icon-192.png', '/icon-512.png',

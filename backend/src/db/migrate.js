@@ -66,6 +66,7 @@ CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP DEFAULT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS xp INTEGER DEFAULT 0;
 ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS feedback TEXT DEFAULT NULL;
 ALTER TABLE speaking_history ADD COLUMN IF NOT EXISTS audio_token VARCHAR(64) DEFAULT NULL;
 CREATE TABLE IF NOT EXISTS token_blacklist(
@@ -75,6 +76,13 @@ CREATE TABLE IF NOT EXISTS token_blacklist(
   created_at TIMESTAMP DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_token_blacklist_hash ON token_blacklist(token_hash);
+CREATE TABLE IF NOT EXISTS user_achievements(
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  achievement_id VARCHAR(50) NOT NULL,
+  unlocked_at TIMESTAMP DEFAULT NOW(),
+  UNIQUE(user_id,achievement_id)
+);
 `;
 
 export async function migrate(){
