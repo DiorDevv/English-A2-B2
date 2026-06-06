@@ -141,7 +141,8 @@ window._saveWritingEval = function(id) {
   localStorage.setItem(getWritingKey(), JSON.stringify(h));
   toast('Writing baholandi ⭐', 'success');
   if (typeof xpEngine !== 'undefined') {
-    xpEngine.award('writing', xpEngine.RULES.writing.amount, 'Writing yozildi');
+    const wrtPct = Math.min(100, score * 10);
+    xpEngine.award('writing', Math.round(xpEngine.RULES.writing.amount * Math.max(0, wrtPct) / 100), `Writing yozildi — ${score}/10`);
     if (score >= 8) xpEngine.award('writingScore', xpEngine.RULES.writingScore.amount, 'Yuqori writing baho: ' + score + '/10');
   }
   if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);if(typeof syncToServer==='function')syncToServer()}}
