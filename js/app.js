@@ -36,18 +36,18 @@ function celebrate(){
 }
 
 function getDate(){return new Date().toLocaleDateString('uz-UZ')}
-function xpAward(key, detail) {
+function xpAward(key, detail, pct) {
   if (typeof xpEngine === 'undefined' || !xpEngine.RULES[key]) return 0;
   const r = xpEngine.RULES[key];
   let amt = r.amount;
-  if (r.scale && arguments[2] !== undefined) {
-    const pct = arguments[2];
+  if (r.scale && pct !== undefined) {
     if (pct >= 100) amt = 15;
     else if (pct >= 80) amt = 10;
     else if (pct >= 60) amt = 6;
     else amt = 3;
   }
-  const awarded = xpEngine.award(r.source, amt, detail || r.desc);
+  const lid = (typeof currentLesson !== 'undefined' && currentLesson) ? currentLesson.id : null;
+  const awarded = lid ? xpEngine.awardOnce(lid, key, r.source, amt, detail || r.desc) : xpEngine.award(r.source, amt, detail || r.desc);
   if (awarded > 0) markDirty();
   return awarded;
 }
@@ -230,7 +230,9 @@ function switchTab(tab,btn){
 function renderTheory(){
   const l=currentLesson,panel=document.getElementById('panel-theory');
   if(!panel) return;
-  xpAward('theory', l.title + ' — nazariya');
+  if (typeof xpEngine !== 'undefined' && l) {
+    xpEngine.observeTheoryScroll(l.id);
+  }
   panel.innerHTML=`
     ${l.theory}
     ${l.commonMistakes?`
@@ -280,7 +282,9 @@ function sendWritingPrompt(p){
 function renderExamples(){
   const l=currentLesson,panel=document.getElementById('panel-examples');
   if(!panel) return;
-  xpAward('examples', l.title + ' — misollar');
+  if (typeof xpEngine !== 'undefined' && l) {
+    xpEngine.trackExampleAudio(l.id);
+  }
   panel.innerHTML=`
     <div class="section-label">💡 ${l.examples.length} ta amaliy misol</div>
     <div class="example-list">${l.examples.map((e,i)=>`
@@ -343,7 +347,7 @@ function checkExercise(ei){
   res.textContent=pct>=80?`🎉 Ajoyib! ${correct}/${ex.questions.length} to'g'ri (${pct}%) — Juda yaxshi!`:`${correct}/${ex.questions.length} to'g'ri (${pct}%) — Yana bir marta urinib ko'ring.`;
   const bonus = pct >= 80 ? xpEngine.RULES.exercise.bonus80 : (pct >= 60 ? xpEngine.RULES.exercise.bonus60 : 0);
   xpAward('exercise', ex.title);
-  if (bonus) xpEngine.award('exercise', bonus, `${ex.title} — bonus ${pct}%`);
+  if (bonus && currentLesson) xpEngine.awardOnce(currentLesson.id, 'exercise_bonus_' + ei, 'exercise', bonus, `${ex.title} — bonus ${pct}%`);
 }
 
 function renderAI(){
@@ -679,7 +683,7 @@ function loadDrill(type){
   const status=document.getElementById('speakStatus');
   const inp=document.getElementById('chatInput');
   const btn=document.querySelector('.speak-record-btn');
-  xpAward('drill', {repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[type] || type);
+  xpAward('drill', ({repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[type] || type));
   if(type==='repeat'){
     const text=l.examples[0]?.en||'I am learning English';
     speakText(text,null);
@@ -1060,7 +1064,7 @@ function submitQuiz(){
   recordScore(l.id,pct);
   const qXp = xpAward('quiz', l.title + ' — test', pct);
   if (pct >= 100) xpAward('quizPerfect', l.title + ' — mukammal test');
-  if (pct >= 80) { setDone(l.id); celebrate(); window.toast('Ajoyib! Dars tugatildi 🎉','success') }
+  if (pct >= 80 && !isDone(l.id)) { setDone(l.id); celebrate(); window.toast('Ajoyib! Dars tugatildi 🎉','success') }
   if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}
 }
 
@@ -1572,7 +1576,10 @@ function pronStartRecord(i){
   const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;
   window._pronRec=rec;
   btn.textContent='⏹ To\'xtatish';btn.classList.add('recording');
-  xpAward('pronunciation', 'Talaffuz mashqi ' + (i + 1));
+  const pronActivityId = 'pron_' + i;
+  if (currentLesson && !xpEngine.isClaimed(currentLesson.id, pronActivityId)) {
+    xpEngine.awardOnce(currentLesson.id, pronActivityId, xpEngine.RULES.pronunciation.source, xpEngine.RULES.pronunciation.amount, 'Talaffuz mashqi ' + (i + 1));
+  }
   rec.onresult=e=>{
     const t=e.results[0][0].transcript.toLowerCase().trim();
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};

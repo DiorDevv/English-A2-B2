@@ -3,6 +3,7 @@ const xpEngine = (() => {
     KEY: 'eng_xp',
     LOG_KEY: 'eng_xpLog',
     DAILY_KEY: 'eng_xpDaily',
+    CLAIM_KEY: 'eng_xpClaims',
     CAP: 150
   };
 
@@ -32,9 +33,8 @@ const xpEngine = (() => {
   function canEarn(source) {
     const d = getDaily();
     if (d.total >= X.CAP) return false;
-    const perSource = d.sources[source] || 0;
-    const limits = { chat: 10, flashcard: 30, theory: 5, examples: 5 };
-    if (limits[source] && perSource >= limits[source]) return false;
+    const limits = { chat: 10, flashcard: 30 };
+    if (limits[source] && (d.sources[source] || 0) >= limits[source]) return false;
     return true;
   }
 
@@ -103,11 +103,9 @@ const xpEngine = (() => {
     const nextIdx = LEVELS.indexOf(l) + 1;
     const next = LEVELS[nextIdx];
     return {
-      ...l,
-      index: LEVELS.indexOf(l),
+      ...l, index: LEVELS.indexOf(l),
       progress: next ? Math.min((v - l.min) / (next.min - l.min) * 100, 99.9) : 100,
-      nextTitle: next ? next.title : null,
-      nextMin: next ? next.min : null,
+      nextTitle: next ? next.title : null, nextMin: next ? next.min : null,
       xpToNext: next ? next.min - v : 0
     }
   }
@@ -123,27 +121,82 @@ const xpEngine = (() => {
 
   function getStats() {
     return {
-      total: getTotal(),
-      today: getTodayXP(),
-      weekly: getWeekly(),
-      level: getLevel(),
-      dailyCap: X.CAP,
-      dailyLeft: X.CAP - getTodayXP(),
+      total: getTotal(), today: getTodayXP(), weekly: getWeekly(),
+      level: getLevel(), dailyCap: X.CAP, dailyLeft: X.CAP - getTodayXP(),
       log: getLog().slice(-50).reverse()
     }
   }
 
   function getSources() {
-    const log = getLog();
-    const map = {};
+    const log = getLog(); const map = {};
     log.forEach(e => { map[e.source] = (map[e.source] || 0) + e.amount });
     return map;
   }
 
-  function ensureSync() {
-    const total = getTotal();
-    const cur = (() => { try { return parseInt(localStorage.getItem('eng_xp')) || 0 } catch { return 0 } })();
-    if (total !== cur) setTotal(total);
+  /* ── Per-Lesson Claim System ── */
+  function getClaims() { return ls(X.CLAIM_KEY) || {} }
+  function saveClaims(c) { localStorage.setItem(X.CLAIM_KEY, JSON.stringify(c)) }
+
+  function canClaim(lessonId, activityId) {
+    if (!lessonId) return true;
+    const claims = getClaims();
+    const key = lessonId + '_' + activityId;
+    return !claims[key];
+  }
+
+  function isClaimed(lessonId, activityId) {
+    return !canClaim(lessonId, activityId);
+  }
+
+  function markClaimed(lessonId, activityId) {
+    const claims = getClaims();
+    claims[lessonId + '_' + activityId] = 1;
+    saveClaims(claims);
+  }
+
+  function awardOnce(lessonId, activityId, source, amount, detail) {
+    if (!canClaim(lessonId, activityId)) return 0;
+    if (amount <= 0) return 0;
+    const result = award(source, amount, detail);
+    if (result > 0) markClaimed(lessonId, activityId);
+    return result;
+  }
+
+  /* ── Lesson-Scroll Detection for Theory ── */
+  let theoryScrollFired = {};
+  function observeTheoryScroll(lessonId) {
+    if (theoryScrollFired[lessonId]) return;
+    const panel = document.getElementById('panel-theory');
+    if (!panel) return;
+    let fired = false;
+    const handler = function() {
+      if (fired) return;
+      const scrollBottom = panel.scrollHeight - panel.scrollTop - panel.clientHeight;
+      if (scrollBottom < 60) {
+        fired = true;
+        theoryScrollFired[lessonId] = true;
+        awardOnce(lessonId, 'theory_scroll', 'theory', 2, 'Nazariya o\'qildi (scroll)');
+        panel.removeEventListener('scroll', handler);
+      }
+    };
+    panel.addEventListener('scroll', handler, { passive: true });
+    setTimeout(() => { if (!fired) { panel.removeEventListener('scroll', handler) } }, 60000);
+  }
+
+  /* ── Audio Click Tracking for Examples ── */
+  let examplesAudioFired = {};
+  function trackExampleAudio(lessonId) {
+    if (examplesAudioFired[lessonId]) return;
+    const handler = function(e) {
+      const btn = e.target.closest('[onclick*="speakText"]');
+      if (btn) {
+        examplesAudioFired[lessonId] = true;
+        awardOnce(lessonId, 'examples_audio', 'examples', 2, 'Misollar tinglandi');
+        document.removeEventListener('click', handler);
+      }
+    };
+    document.addEventListener('click', handler);
+    setTimeout(() => { document.removeEventListener('click', handler) }, 60000);
   }
 
   const RULES = {
@@ -173,16 +226,17 @@ const xpEngine = (() => {
 
   return {
     getTotal, getLevel, getWeekly, getTodayXP, getStats, getSources, getLog,
-    addTotal, award, RULES, LEVELS, getDaily, canEarn
+    addTotal, award, awardOnce, RULES, LEVELS, getDaily, canEarn,
+    canClaim, isClaimed, markClaimed,
+    observeTheoryScroll, trackExampleAudio
   }
 })();
 
 window.xpEngine = xpEngine;
 
-const oldGetXP = window.getXP;
 window.getXP = function() { return xpEngine.getTotal() };
 window.setXP = function(v) { xpEngine.addTotal(v - xpEngine.getTotal()) };
-window.addXP = function(a) { return xpEngine.award('manual', a, 'Qo\'lda qo\'shildi') || xpEngine.getTotal() };
+window.addXP = function(a) { xpEngine.addTotal(a); return xpEngine.getTotal() };
 
 (function checkStreakBonus() {
   try {

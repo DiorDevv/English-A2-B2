@@ -195,7 +195,7 @@ function renderDashSidebar(){
         <button class="sidebar-item" onclick="toggleDashSidebar();location.href='/'"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
         <button class="sidebar-item" onclick="toggleDashSidebar();showDashStats()"><span class="sidebar-item-icon">📊</span>Statistika</button>
         <button class="sidebar-item" onclick="toggleDashSidebar();showAchievementsModal()"><span class="sidebar-item-icon">🏆</span>Yutuqlar <span style="margin-left:auto;font-size:10px;background:var(--bg4);padding:2px 8px;border-radius:8px;color:var(--gold)">${getAchievementStats().earned}/${getAchievementStats().total}</span></button>
-        <button class="sidebar-item" onclick="toggleDashSidebar();showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">⭐ ${getXP()}</span></button>
+        <button class="sidebar-item" onclick="toggleDashSidebar();showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">${typeof xpEngine!=='undefined'?xpEngine.getLevel().icon+' '+(xpEngine.getLevel().title||'A2'):'🌱 A2'}</span></button>
 
         <button class="sidebar-item" id="dashDarslarToggle" onclick="toggleDashDarslar()">
           <span class="sidebar-item-icon">📚</span>Darslar
