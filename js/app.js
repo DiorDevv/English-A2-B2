@@ -45,7 +45,9 @@ function xpAward(key, detail, pct) {
     else if (pct >= 100) amt = 15;
     else if (pct >= 80) amt = 10;
     else if (pct >= 60) amt = 6;
-    else amt = 3;
+    else if (pct >= 40) amt = 3;
+    else if (pct >= 20) amt = 1;
+    else amt = 0;
   } else if (r.scalePerf && pct !== undefined) {
     amt = Math.round(r.amount * Math.max(0, Math.min(100, pct)) / 100);
   }
