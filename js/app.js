@@ -1243,11 +1243,13 @@ function renderSidebar(){
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('shadow');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('qa');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>
 
-        <div class="sidebar-section-title">2-oy</div>
-        ${[7,8,9,10].map(id=>{
-          const l=ALL_LESSONS.find(x=>x.id===id);
-          return l?`<button class="sidebar-item${isDone(id)?' active':''}" onclick="toggleSidebar();location='month2.html#lesson-${id}'"><span class="sidebar-item-icon">${l.icon||'📗'}</span>${l.title}<span class="sidebar-count${isDone(id)?' green':''}">${isDone(id)?'✓':''}</span></button>`:'';
-        }).join('')}
+        ${[{n:1,t:'1-oy: Poydevor',p:'month1.html',ids:[1,2,3,4,5,6]},{n:2,t:'2-oy: Qurilish',p:'month2.html',ids:[7,8,9,10]},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html',ids:[11,12,13,14]},{n:4,t:'4-oy: Mastery',p:'month4.html',ids:[15,16]}].map(m=>`
+          <div class="sidebar-section-title">${m.t}</div>
+          ${m.ids.map(id=>{
+            const l=ALL_LESSONS.find(x=>x.id===id);
+            return l?`<button class="sidebar-item${isDone(id)?' active':''}" onclick="toggleSidebar();location='${m.p}#lesson-${id}'"><span class="sidebar-item-icon">${l.icon||'📗'}</span>${l.title}<span class="sidebar-count${isDone(id)?' green':''}">${isDone(id)?'✓':''}</span></button>`:'';
+          }).join('')}
+        `).join('')}
       </nav>
       <div class="sidebar-footer">
         <button class="sidebar-footer-item" onclick="handleLogout()"><span>🚪</span>Chiqish</button>

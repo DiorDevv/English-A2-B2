@@ -137,6 +137,16 @@ async function rA(){
 
 /* === Sidebar === */
 let sbOpen=false;
+function toggleDashSidebar(){
+  sbOpen=!sbOpen;
+  const p=document.getElementById('sidebarPanel'),o=document.getElementById('sidebarOverlay'),t=document.getElementById('sidebarToggle');
+  if(!p||!o||!t)return;
+  p.classList.toggle('open',sbOpen);
+  o.classList.toggle('show',sbOpen);
+  t.classList.toggle('open',sbOpen);
+  t.textContent=sbOpen?'✕':'☰';
+  document.body.style.overflow=sbOpen?'hidden':'';
+}
 function renderDashSidebar(){
   if(document.getElementById('sidebarToggle'))return;
   const u=gu();
@@ -154,7 +164,7 @@ function renderDashSidebar(){
   const sb=document.createElement('div');
   sb.innerHTML=`
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <button class="sidebar-toggle" id="sidebarToggle" onclick="sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').classList.toggle('open',sbOpen);document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''">☰</button>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleDashSidebar()">☰</button>
     <div class="sidebar-panel" id="sidebarPanel">
       <div class="sidebar-header">
         <div class="sidebar-user">
@@ -167,7 +177,7 @@ function renderDashSidebar(){
       </div>
       <nav class="sidebar-nav">
         <div class="sidebar-section-title">Navigatsiya</div>
-        <button class="sidebar-item" onclick="sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
+        <button class="sidebar-item" onclick="toggleDashSidebar();location.href='/'"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
         <a class="sidebar-item" href="month1.html"><span class="sidebar-item-icon">📗</span>1-oy: Poydevor</a>
         <a class="sidebar-item" href="month2.html"><span class="sidebar-item-icon">📗</span>2-oy: Qurilish</a>
         <a class="sidebar-item" href="month3.html"><span class="sidebar-item-icon">📕</span>3-oy: Tezlashtirish</a>
@@ -178,8 +188,8 @@ function renderDashSidebar(){
       </div>
     </div>`;
   document.body.prepend(sb);
-  document.addEventListener('click',function(e){if(e.target.closest('#sidebarOverlay')&&sbOpen){sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''}});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sbOpen){sbOpen=!sbOpen;['sidebarPanel','sidebarOverlay','sidebarToggle'].forEach(function(id){document.getElementById(id).classList.toggle('open',sbOpen)});document.getElementById('sidebarToggle').textContent=sbOpen?'✕':'☰';document.body.style.overflow=sbOpen?'hidden':''}});
+  document.addEventListener('click',function(e){if(e.target.closest('#sidebarOverlay')&&sbOpen)toggleDashSidebar()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sbOpen)toggleDashSidebar()});
 }
 
 async function rD(){

@@ -670,9 +670,9 @@ input,button,select,textarea,a{touch-action:manipulation}
 #dashSpeakProgress{animation:panelIn .4s ease}
 
 /* === Sidebar === */
-.sidebar-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:900;width:32px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border2);border-left:none;border-radius:0 10px 10px 0;cursor:pointer;font-size:16px;color:var(--text3);transition:all var(--transition);user-select:none}
-.sidebar-toggle:hover{color:var(--gold);background:var(--bg4);width:36px}
-.sidebar-toggle.open{left:280px;background:var(--gold-d);color:#0C0D10;border-color:var(--gold);width:28px;height:28px;border-radius:50%;top:18px;transform:none;font-size:14px;z-index:1001}
+.sidebar-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:1001;width:36px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:2px solid var(--border2);border-left:none;border-radius:0 12px 12px 0;cursor:pointer;font-size:18px;color:var(--gold);transition:all var(--transition);user-select:none;box-shadow:4px 0 20px rgba(0,0,0,.4)}
+.sidebar-toggle:hover{color:var(--gold-l);background:var(--bg4);width:42px;border-color:var(--gold-d)}
+.sidebar-toggle.open{left:280px;background:var(--gold-d);color:#0C0D10;border-color:var(--gold);width:28px;height:28px;border-radius:50%;top:18px;transform:none;font-size:14px;z-index:1002;box-shadow:0 0 20px rgba(201,169,110,.3)}
 .sidebar-toggle.open:hover{background:var(--gold);transform:rotate(90deg)}
 .sidebar-overlay{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .sidebar-overlay.show{opacity:1;pointer-events:auto}
