@@ -295,6 +295,7 @@ function renderExamples(){
           <div class="ex-uz">${e.uz}</div>
           ${e.note?`<span class="ex-note">${e.note}</span>`:''}
         </div>
+        <button class="toolbar-btn ex-audio" style="align-self:center;font-size:11px;padding:4px 8px" onclick="speakText('${e.en.replace(/'/g,"\\'")}',null);event.stopPropagation()" title="Tinglash 🔊">🔊</button>
       </div>`).join('')}
     </div>`;
 }
