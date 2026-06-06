@@ -12,7 +12,7 @@ function hashToken(token){
 
 let _cleanupInterval=null;
 function startCleanup(){
-  if(_cleanupInterval) return;
+  if(_cleanupInterval||process.env.VERCEL) return;
   _cleanupInterval=setInterval(()=>{
     pool.query('DELETE FROM token_blacklist WHERE expires_at<NOW()').catch(()=>{});
   },5*60*1000);

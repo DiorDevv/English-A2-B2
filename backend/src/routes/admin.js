@@ -3,8 +3,14 @@ import pool from '../db/pool.js';
 import bcrypt from 'bcryptjs';
 import {auth,adminOnly} from '../middleware/auth.js';
 import {ALL_LESSONS} from '../config/lessons.js';
+import {migrate} from '../db/migrate.js';
 const r=Router();
 r.use(auth,adminOnly);
+
+r.post('/migrate',async(req,res)=>{
+  try{await migrate();res.json({ok:true,message:'Migratsiya bajarildi'})}
+  catch(e){console.error('Migration error:',e);res.status(500).json({error:'Migratsiya xatoligi'})}
+});
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function validateEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
@@ -115,7 +121,6 @@ r.post('/users',async(req,res)=>{
     if(!email||!password) return res.status(400).json({error:'Email va parol majburiy'});
     if(password.length<8) return res.status(400).json({error:'Parol kamida 8 belgi'});
     if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/\d/.test(password)) return res.status(400).json({error:'Parol kichik/katta harf va raqamni o\'z ichiga olishi kerak'});
-    if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)) return res.status(400).json({error:'Parol katta va kichik harflarni o\'z ichiga olishi kerak'});
     if(!validateEmail(email)) return res.status(400).json({error:'Noto\'g\'ri email format'});
     if(name&&name.length>100) return res.status(400).json({error:'Ism juda uzun'});
     if(role&&!validateRole(role)) return res.status(400).json({error:'Noto\'g\'ri rol'});

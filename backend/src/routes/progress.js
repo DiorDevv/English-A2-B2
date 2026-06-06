@@ -34,39 +34,27 @@ router.post('/', async (req, res) => {
        DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
       [req.user.id, JSON.stringify(merged)]
     );
-    if (done && Array.isArray(done)) {
-      const client = await pool.connect();
-      try {
-        await client.query('BEGIN');
-        for (const lessonId of done) {
-          await client.query(
-            `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
-             VALUES ($1, $2, true, NOW())
-             ON CONFLICT (user_id, lesson_id)
-             DO UPDATE SET completed = true, updated_at = NOW()`,
-            [req.user.id, lessonId]
-          );
-        }
-        await client.query('COMMIT');
-      } catch (e) {
-        await client.query('ROLLBACK');
-        throw e;
-      } finally {
-        client.release();
-      }
+    if (done && Array.isArray(done) && done.length) {
+      const values = done.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
+      await pool.query(
+        `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
+         VALUES ${values}
+         ON CONFLICT (user_id, lesson_id)
+         DO UPDATE SET completed = true, updated_at = NOW()`,
+        [req.user.id, ...done]
+      );
     }
     if (typeof xp === 'number' && xp >= 0) {
       await pool.query('UPDATE users SET xp = $1 WHERE id = $2', [xp, req.user.id]);
     }
     if (achievements && Array.isArray(achievements) && achievements.length) {
-      for (const aid of achievements) {
-        await pool.query(
-          `INSERT INTO user_achievements (user_id, achievement_id)
-           VALUES ($1, $2)
-           ON CONFLICT (user_id, achievement_id) DO NOTHING`,
-          [req.user.id, aid]
-        );
-      }
+      const values = achievements.map((_, i) => `($1, $${i + 2})`).join(',');
+      await pool.query(
+        `INSERT INTO user_achievements (user_id, achievement_id)
+         VALUES ${values}
+         ON CONFLICT (user_id, achievement_id) DO NOTHING`,
+        [req.user.id, ...achievements]
+      );
     }
     res.json({ saved: true });
   } catch (err) {

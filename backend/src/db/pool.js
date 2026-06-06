@@ -7,12 +7,12 @@ const ssl = isLocal ? false : (process.env.DB_SSL_REJECT_UNAUTHORIZED === 'false
 const pool=new Pool({
   connectionString:DATABASE_URL,
   ssl,
-  max: 20,
-  min: 2,
-  idleTimeoutMillis: 30000,
+  max: process.env.VERCEL ? 5 : 20,
+  min: process.env.VERCEL ? 0 : 2,
+  idleTimeoutMillis: process.env.VERCEL ? 5000 : 30000,
   connectionTimeoutMillis: 10000,
-  query_timeout: 30000,
-  statement_timeout: 30000,
+  query_timeout: process.env.VERCEL ? 8000 : 30000,
+  statement_timeout: process.env.VERCEL ? 8000 : 30000,
 });
 pool.on('error',e=>{
   console.error('DB pool error:',e.message);
