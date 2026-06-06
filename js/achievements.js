@@ -4,9 +4,7 @@ const ACH_KEY = 'eng_achievements';
 function getXP() { try { return parseInt(localStorage.getItem(XP_KEY)) || 0 } catch { return 0 } }
 function setXP(v) { localStorage.setItem(XP_KEY, String(v)) }
 function addXP(amount) {
-  const cur = getXP();
-  const n = cur + amount;
-  setXP(n);
+  const n = (xpEngine ? xpEngine.addTotal(amount) : (() => { const cur = getXP(); setXP(cur + amount); return cur + amount })());
   return n;
 }
 

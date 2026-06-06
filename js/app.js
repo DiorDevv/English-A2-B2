@@ -36,6 +36,21 @@ function celebrate(){
 }
 
 function getDate(){return new Date().toLocaleDateString('uz-UZ')}
+function xpAward(key, detail) {
+  if (typeof xpEngine === 'undefined' || !xpEngine.RULES[key]) return 0;
+  const r = xpEngine.RULES[key];
+  let amt = r.amount;
+  if (r.scale && arguments[2] !== undefined) {
+    const pct = arguments[2];
+    if (pct >= 100) amt = 15;
+    else if (pct >= 80) amt = 10;
+    else if (pct >= 60) amt = 6;
+    else amt = 3;
+  }
+  const awarded = xpEngine.award(r.source, amt, detail || r.desc);
+  if (awarded > 0) markDirty();
+  return awarded;
+}
 const months=[
   {n:1,cls:'mh-1',title:'Poydevor — Present, Past, Future, Modals',goal:'A2 → B1'},
   {n:2,cls:'mh-2',title:'Qurilish — Perfect, Passive, Conditionals',goal:'B1'},
@@ -215,6 +230,7 @@ function switchTab(tab,btn){
 function renderTheory(){
   const l=currentLesson,panel=document.getElementById('panel-theory');
   if(!panel) return;
+  xpAward('theory', l.title + ' — nazariya');
   panel.innerHTML=`
     ${l.theory}
     ${l.commonMistakes?`
@@ -264,6 +280,7 @@ function sendWritingPrompt(p){
 function renderExamples(){
   const l=currentLesson,panel=document.getElementById('panel-examples');
   if(!panel) return;
+  xpAward('examples', l.title + ' — misollar');
   panel.innerHTML=`
     <div class="section-label">💡 ${l.examples.length} ta amaliy misol</div>
     <div class="example-list">${l.examples.map((e,i)=>`
@@ -324,6 +341,9 @@ function checkExercise(ei){
   res.classList.remove('pass','fail');res.classList.add('show');
   res.classList.add(pct>=80?'pass':'fail');
   res.textContent=pct>=80?`🎉 Ajoyib! ${correct}/${ex.questions.length} to'g'ri (${pct}%) — Juda yaxshi!`:`${correct}/${ex.questions.length} to'g'ri (${pct}%) — Yana bir marta urinib ko'ring.`;
+  const bonus = pct >= 80 ? xpEngine.RULES.exercise.bonus80 : (pct >= 60 ? xpEngine.RULES.exercise.bonus60 : 0);
+  xpAward('exercise', ex.title);
+  if (bonus) xpEngine.award('exercise', bonus, `${ex.title} — bonus ${pct}%`);
 }
 
 function renderAI(){
@@ -659,6 +679,7 @@ function loadDrill(type){
   const status=document.getElementById('speakStatus');
   const inp=document.getElementById('chatInput');
   const btn=document.querySelector('.speak-record-btn');
+  xpAward('drill', {repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[type] || type);
   if(type==='repeat'){
     const text=l.examples[0]?.en||'I am learning English';
     speakText(text,null);
@@ -748,6 +769,7 @@ function saveSpeakHistory(transcript,duration,words,id){
   if(history.length>50) history.splice(0,history.length-50);
   localStorage.setItem(LS+'speakHistory',JSON.stringify(history));
   recordActivity('speaking');
+  xpAward('speaking', currentLesson?.title + ' — speaking');
 }
 
 function viewSpeakHistory(id){
@@ -847,6 +869,8 @@ function submitSelfEval(historyId){
   if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{window.toast('Baho saqlashda xatolik','error')});
   document.getElementById('evalModal')?.remove();
   window.toast('Baho saqlandi ⭐','success');
+  xpAward('speakingScore', 'Speaking baholash');
+  if (score >= 8) xpAward('speakingHigh', 'Yuqori speaking ball: ' + score + '/10');
   renderAI();
 }
 
@@ -948,6 +972,7 @@ async function sendMessage(){
   area.appendChild(loadDiv);
   area.scrollTop=area.scrollHeight;
   chatHistory.push({role:'user',content:text});
+  xpAward('aiChat', 'AI chat: savol yuborildi');
   const sys=(currentLesson.aiPrompt||`You are an English teacher assistant helping a student learn "${currentLesson.title}".`)+`\n\nFormatting:
 - Use **bold** for important terms
 - Use ✅ for correct, ❌ for wrong examples (one per line)  
@@ -1033,6 +1058,9 @@ function submitQuiz(){
   else sc.classList.add('low');
   recordActivity('quiz');
   recordScore(l.id,pct);
+  const qXp = xpAward('quiz', l.title + ' — test', pct);
+  if (pct >= 100) xpAward('quizPerfect', l.title + ' — mukammal test');
+  if (pct >= 80) { setDone(l.id); celebrate(); window.toast('Ajoyib! Dars tugatildi 🎉','success') }
   if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}
 }
 
@@ -1084,7 +1112,11 @@ async function fetchProgress(){
 
 (function(){
   const _sD=setDone;
-  setDone=function(id){_sD(id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
+  setDone=function(id){
+    const wasDone = isDone(id);
+    _sD(id);markDirty();
+    if (!wasDone) { xpAward('lessonDone', ALL_LESSONS.find(l=>l.id===id)?.title + ' — dars tugatildi') }
+    if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
   const _sS=saveStats;
   saveStats=function(s){_sS(s);markDirty()};
   const _sSH=saveSpeakHistory;
@@ -1403,6 +1435,7 @@ function showVocabCards(){
     window.__vocabFlipped=false;
     idx=window.__vocabIdx;flipped=false;state=window.__vocabState;
     renderCard();
+    if (action === 'known') { xpAward('flashcard', w + ' — o\'rganildi') }
     const lid=currentLesson?.id;
     if(lid&&w)srsReview(lid,w,action==='known'?4:2);
   };
@@ -1485,6 +1518,7 @@ function srsShowCard(){
 window._srsRate=function(rating,total){
   const c=_srsDue[_srsIdx];if(!c)return;
   srsReview(c.lessonId,c.word,rating);
+  xpAward('srs', c.word + ' — SRS takrorlash');
   if(typeof updateGoal==='function'){const g=getTodayGoals?.()||{srs:0};updateGoal('srs',(g.srs||0)+1)}
   _srsIdx++;
   if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);if(typeof syncToServer==='function')syncToServer()}}
@@ -1538,12 +1572,13 @@ function pronStartRecord(i){
   const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;
   window._pronRec=rec;
   btn.textContent='⏹ To\'xtatish';btn.classList.add('recording');
+  xpAward('pronunciation', 'Talaffuz mashqi ' + (i + 1));
   rec.onresult=e=>{
     const t=e.results[0][0].transcript.toLowerCase().trim();
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
     const res=document.getElementById('pronResult'+i);
     const st=window.esc(t);
-    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)'}
+    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)';xpAward('pronCorrect','To\'g\'ri talaffuz: '+pair.a)}
     else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${st}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
     else{res.innerHTML=`❌ Eshitildi: "${st||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
     btn.classList.remove('recording');btn.textContent='🎤 Yozish';
@@ -1622,8 +1657,9 @@ const DIALOGUES=[
   ]},
 ];
 function loadDialogue(){
+  xpAward('dialogue', 'Dialogue ochildi');
   const html=`
-    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y-auto" id="dialogueContainer">
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto" id="dialogueContainer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:8px">
         <span style="font-size:13px;font-weight:600">💬 Interactive Dialogue</span>
         <button class="toolbar-btn" onclick="document.getElementById('dialogueModal')?.remove()">✕</button>
@@ -1786,6 +1822,8 @@ window._listenSubmit=function(){
   window._listenDone=l.questions.map((q,qi)=>window._listenDone[qi]!==undefined?window._listenDone[qi]:-1);
   _showListening();
   const pct=Math.round(correct/l.questions.length*100);
+  xpAward('listening', l.title + ' — listening test');
+  if(pct>=80)xpAward('listeningHigh', l.title + ' — yuqori natija '+pct+'%');
   if(pct>=80)window.toast(`🎉 Ajoyib! ${correct}/${l.questions.length} to'g'ri`,'success');
   else if(pct>=60)window.toast(`👍 Yaxshi! ${correct}/${l.questions.length} to'g'ri`,'info');
   else window.toast(`📖 Yana tinglab ko'ring. ${correct}/${l.questions.length} to'g'ri`,'warning');
