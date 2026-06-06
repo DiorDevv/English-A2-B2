@@ -1,4 +1,4 @@
-const CACHE = 'english-v6';
+const CACHE = 'english-v7';
 const STATIC = [
   '/', '/login.html', '/register.html',
   '/admin.html',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.startsWith('/audio/')) return;
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request, {ignoreSearch: true}).then(r => r || fetch(e.request).then(res => {
+    caches.match(e.request).then(r => r || fetch(e.request).then(res => {
       if (res.ok && res.type === 'basic') {
         const clone = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
