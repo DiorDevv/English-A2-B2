@@ -6,18 +6,19 @@ function getTodayGoals() {
   const all = gl();
   const today = new Date().toISOString().split('T')[0];
   if (!all[today]) {
+    const s = (typeof gst === 'function' ? gst() : {});
     all[today] = {
       date: today,
       lessons: 0,
-      lessonsTarget: 1,
+      lessonsTarget: s.dailyLessonsTarget || 1,
       speaking: 0,
-      speakingTarget: 2,
+      speakingTarget: s.dailySpeakingTarget || 2,
       srs: 0,
-      srsTarget: 10,
+      srsTarget: s.dailySrsTarget || 10,
       quiz: 0,
-      quizTarget: 1,
+      quizTarget: s.dailyQuizTarget || 1,
       writing: 0,
-      writingTarget: 1,
+      writingTarget: s.dailyWritingTarget || 1,
       done: false
     };
     gs(all);

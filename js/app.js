@@ -489,6 +489,15 @@ function applyVoiceSettings(){
   if(pitch) window.__speakPitch=parseFloat(pitch.value);
 }
 
+window.applyTtsSettings=function(){
+  const s=window.gst?.();
+  if(!s)return;
+  if(typeof s.ttsVoiceIdx==='number')ttsVoiceIdx=s.ttsVoiceIdx;
+  if(typeof s.ttsRate==='number')window.__speakRate=s.ttsRate;
+  if(typeof s.ttsPitch==='number')window.__speakPitch=s.ttsPitch;
+  if(typeof s.autoRead==='boolean'){autoRead=s.autoRead;const b=document.getElementById('autoReadBtn');if(b)b.classList.toggle('active',autoRead)}
+};
+
 function startMicInput(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Chrome ishlatib ko\'ring.');return;}
@@ -1270,7 +1279,7 @@ function toggleDarslar(){
 }
 
 function showSettings(){
-  window.toast('⚙️ Sozlamalar tez orada','info');
+  if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
 
 function scrollToMonth(n){
@@ -1304,6 +1313,7 @@ document.addEventListener('keydown',e=>{
 
 function initApp(){
   renderSidebar();
+  if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
   fetchProgress().then(()=>renderHome()).catch(()=>renderHome());
   const hash=window.location.hash;
   if(hash&&hash.startsWith('#lesson-')){

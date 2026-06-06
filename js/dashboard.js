@@ -159,7 +159,7 @@ function showDashStats(){
   if(sec)sec.scrollIntoView({behavior:'smooth'});
 }
 function showDashSettings(){
-  window.toast('⚙️ Sozlamalar tez orada','info');
+  if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
 function renderDashSidebar(){
   if(document.getElementById('sidebarToggle'))return;

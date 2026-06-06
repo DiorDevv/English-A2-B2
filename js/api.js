@@ -135,4 +135,165 @@ async function handleTelegramLogin(tgUser){
   }
 }
 
+/* === Settings === */
+const SETTINGS_KEY=LS_PREFIX+'settings';
+
+function gst(){try{const d=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');return{...d}}catch{return{}}}
+function sst(s){localStorage.setItem(SETTINGS_KEY,JSON.stringify(s))}
+
+function getDefaultSettings(){
+  return{
+    name:'',level:'A2',
+    dailyLessonsTarget:1,dailySpeakingTarget:2,dailySrsTarget:10,dailyQuizTarget:1,dailyWritingTarget:1,
+    ttsRate:0.9,ttsPitch:1.0,autoRead:false
+  };
+}
+
+function showSettingsPanel(){
+  let modal=document.getElementById('settingsModal');
+  if(modal){modal.remove();return}
+  const s={...getDefaultSettings(),...gst()};
+  const u=gu();
+  const voices=window.speechSynthesis?.getVoices().filter(v=>v.lang.startsWith('en'))||[];
+  modal=document.createElement('div');
+  modal.id='settingsModal';
+  modal.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+  modal.innerHTML=`
+    <div style="max-width:580px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-xl,20px);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:panelIn .3s ease">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:var(--radius-xl,20px) var(--radius-xl,20px) 0 0">
+        <span style="font-size:15px;font-weight:600;color:var(--text)">⚙️ Sozlamalar</span>
+        <button class="toolbar-btn" onclick="document.getElementById('settingsModal').remove()" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">✕</button>
+      </div>
+      <div style="padding:1rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:1.2rem">
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📋 Hisob</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Ism</span>
+              <input id="sName" value="${esc(s.name||u?.name||'')}" placeholder="${esc(u?.name||'Ismingiz')}" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Daraja</span>
+              <select id="sLevel" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none;cursor:pointer">
+                ${['A2','B1','B2'].map(l=>`<option value="${l}"${(s.level||u?.level)===l?' selected':''}>${l}</option>`).join('')}
+              </select>
+            </div>
+            ${u?.email?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:70px">Email</span><span style="flex:1;font-size:12px;color:var(--text2)">${esc(u.email)}</span></div>`:''}
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🎯 Kundalik maqsadlar</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${[
+              {key:'dailyLessonsTarget',label:'📚 Darslar',min:0,max:10,val:s.dailyLessonsTarget},
+              {key:'dailySpeakingTarget',label:'🎤 Speaking',min:0,max:10,val:s.dailySpeakingTarget},
+              {key:'dailySrsTarget',label:'🧠 SRS',min:0,max:30,val:s.dailySrsTarget},
+              {key:'dailyQuizTarget',label:'🎯 Test',min:0,max:10,val:s.dailyQuizTarget},
+              {key:'dailyWritingTarget',label:'✍️ Writing',min:0,max:10,val:s.dailyWritingTarget},
+            ].map(i=>`
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:12px;color:var(--text2);min-width:70px">${i.label}</span>
+                <input type="range" id="s_${i.key}" min="${i.min}" max="${i.max}" step="1" value="${i.val}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_${i.key}').textContent=this.value">
+                <span style="font-size:12px;color:var(--text);font-weight:600;min-width:24px;text-align:right;font-family:var(--font-mono)" id="sv_${i.key}">${i.val}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🔊 Ovoz sozlamalari</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Ovoz</span>
+              <select id="sTtsVoice" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none;cursor:pointer">
+                ${voices.length?voices.map((v,i)=>`<option value="${i}"${s.ttsVoiceIdx===i?' selected':''}>${v.name} (${v.lang})</option>`).join(''):'<option value="0">Default</option>'}
+              </select>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Tezlik</span>
+              <input type="range" id="sTtsRate" min="3" max="20" step="1" value="${Math.round((s.ttsRate||0.9)*10)}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_ttsRate').textContent=(this.value/10).toFixed(1)+'x'">
+              <span style="font-size:12px;color:var(--text);font-weight:600;min-width:32px;text-align:right;font-family:var(--font-mono)" id="sv_ttsRate">${(s.ttsRate||0.9).toFixed(1)}x</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Balandlik</span>
+              <input type="range" id="sTtsPitch" min="5" max="20" step="1" value="${Math.round((s.ttsPitch||1.0)*10)}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_ttsPitch').textContent=(this.value/10).toFixed(1)">
+              <span style="font-size:12px;color:var(--text);font-weight:600;min-width:32px;text-align:right;font-family:var(--font-mono)" id="sv_ttsPitch">${(s.ttsPitch||1.0).toFixed(1)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:12px;color:var(--text3);min-width:70px">Avto-o'qish</span>
+              <button id="sAutoRead" onclick="const b=this;const v=b.dataset.active==='1'?'0':'1';b.dataset.active=v;b.textContent=v==='1'?'✅ Yoqilgan':'❌ O\'chirilgan';b.style.borderColor=v==='1'?'rgba(74,222,128,.3)':'var(--border2)';b.style.background=v==='1'?'rgba(74,222,128,.08)':'var(--bg4)'" data-active="${s.autoRead?'1':'0'}" style="flex:1;background:${s.autoRead?'rgba(74,222,128,.08)':'var(--bg4)'};border:1px solid ${s.autoRead?'rgba(74,222,128,.3)':'var(--border2)'};border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);cursor:pointer;text-align:center">${s.autoRead?'✅ Yoqilgan':'❌ O\'chirilgan'}</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📊 Ma'lumotlar</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="toolbar-btn" onclick="const d={settings:gst(),goals:JSON.parse(localStorage.getItem('dailyGoals')||'{}'),done:JSON.parse(localStorage.getItem('eng_done')||'[]'),stats:JSON.parse(localStorage.getItem('eng_appStats')||'{}')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-progress-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(b);toast('Ma\'lumotlar yuklab olindi','success')" style="font-size:11px;padding:6px 12px">📥 Eksport</button>
+            <button class="toolbar-btn" onclick="if(confirm('Hamma ma\'lumotlarni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')){localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');localStorage.removeItem('srs_data');localStorage.removeItem('quizSRS');localStorage.removeItem('dailyGoals');localStorage.removeItem('writingJournal');['lessonsTarget','speakingTarget','srsTarget','quizTarget','writingTarget'].forEach(k=>localStorage.removeItem('eng_'+k));toast('Barcha ma\'lumotlar o\'chirildi','warning');location.reload()}" style="font-size:11px;padding:6px 12px;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)">🗑 Ma'lumotlarni tozalash</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.6rem;display:flex;align-items:center;gap:6px">ℹ️ Ilova haqida</div>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text3)">
+            <div>English A2→B2 <span style="color:var(--text2)">v1.0</span></div>
+            <div>${voices.length} ta ovoz mavjud · ${gu()?.role||'user'}</div>
+          </div>
+        </div>
+
+        <button class="check-btn" onclick="saveSettingsPanel()" style="width:100%;justify-content:center;padding:10px;font-size:13px">💾 Saqlash</button>
+
+      </div>
+    </div>`;
+  modal.onclick=e=>{if(e.target===modal)modal.remove()};
+  document.body.appendChild(modal);
+}
+
+function saveSettingsPanel(){
+  const s={...getDefaultSettings()};
+  s.name=document.getElementById('sName')?.value||'';
+  s.level=document.getElementById('sLevel')?.value||'A2';
+  s.dailyLessonsTarget=parseInt(document.getElementById('s_dailyLessonsTarget')?.value)||1;
+  s.dailySpeakingTarget=parseInt(document.getElementById('s_dailySpeakingTarget')?.value)||2;
+  s.dailySrsTarget=parseInt(document.getElementById('s_dailySrsTarget')?.value)||10;
+  s.dailyQuizTarget=parseInt(document.getElementById('s_dailyQuizTarget')?.value)||1;
+  s.dailyWritingTarget=parseInt(document.getElementById('s_dailyWritingTarget')?.value)||1;
+  s.ttsVoiceIdx=parseInt(document.getElementById('sTtsVoice')?.value)||0;
+  s.ttsRate=(parseInt(document.getElementById('sTtsRate')?.value)||9)/10;
+  s.ttsPitch=(parseInt(document.getElementById('sTtsPitch')?.value)||10)/10;
+  s.autoRead=document.getElementById('sAutoRead')?.dataset.active==='1';
+  sst(s);
+  const u=gu();
+  if(u&&s.name&&s.name!==(u.name||'')){
+    u.name=s.name;
+    su(u);
+  }
+  if(u&&s.level!==(u.level||'A2')){
+    u.level=s.level;
+    su(u);
+    if(typeof af==='function')af('/profile',{method:'PUT',body:JSON.stringify({name:s.name,level:s.level})}).catch(()=>{});
+  }
+  if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
+  try{
+    const all=JSON.parse(localStorage.getItem('dailyGoals')||'{}');
+    const today=new Date().toISOString().split('T')[0];
+    if(all[today]){
+      all[today].lessonsTarget=s.dailyLessonsTarget;
+      all[today].speakingTarget=s.dailySpeakingTarget;
+      all[today].srsTarget=s.dailySrsTarget;
+      all[today].quizTarget=s.dailyQuizTarget;
+      all[today].writingTarget=s.dailyWritingTarget;
+      localStorage.setItem('dailyGoals',JSON.stringify(all));
+      if(typeof window.renderGoalBadge==='function')window.renderGoalBadge();
+    }
+  }catch(e){}
+  document.getElementById('settingsModal')?.remove();
+  toast('⚙️ Sozlamalar saqlandi','success',2000);
+}
+
+window.showSettingsPanel=showSettingsPanel;
+
 document.addEventListener('DOMContentLoaded',startHeartbeat);
