@@ -173,12 +173,7 @@ function showSettingsPanel(){
               <span style="font-size:12px;color:var(--text3);min-width:70px">Ism</span>
               <input id="sName" value="${esc(s.name||u?.name||'')}" placeholder="${esc(u?.name||'Ismingiz')}" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none">
             </div>
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Daraja</span>
-              <select id="sLevel" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none;cursor:pointer">
-                ${['A2','B1','B2'].map(l=>`<option value="${l}"${(s.level||u?.level)===l?' selected':''}>${l}</option>`).join('')}
-              </select>
-            </div>
+            ${u?.level?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:70px">Daraja</span><span style="flex:1;font-size:12px;color:var(--gold);font-weight:600">${esc(u.level)}</span></div>`:''}
             ${u?.email?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:70px">Email</span><span style="flex:1;font-size:12px;color:var(--text2)">${esc(u.email)}</span></div>`:''}
           </div>
         </div>
@@ -255,7 +250,6 @@ function showSettingsPanel(){
 function saveSettingsPanel(){
   const s={...getDefaultSettings()};
   s.name=document.getElementById('sName')?.value||'';
-  s.level=document.getElementById('sLevel')?.value||'A2';
   s.dailyLessonsTarget=parseInt(document.getElementById('s_dailyLessonsTarget')?.value)||1;
   s.dailySpeakingTarget=parseInt(document.getElementById('s_dailySpeakingTarget')?.value)||2;
   s.dailySrsTarget=parseInt(document.getElementById('s_dailySrsTarget')?.value)||10;
@@ -271,10 +265,10 @@ function saveSettingsPanel(){
     u.name=s.name;
     su(u);
   }
-  if(u&&s.level!==(u.level||'A2')){
-    u.level=s.level;
+  if(u&&s.name&&s.name!==(u.name||'')){
+    u.name=s.name;
     su(u);
-    if(typeof af==='function')af('/profile',{method:'PUT',body:JSON.stringify({name:s.name,level:s.level})}).catch(()=>{});
+    if(typeof af==='function')af('/profile',{method:'PUT',body:JSON.stringify({name:s.name})}).catch(()=>{});
   }
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
   try{
