@@ -147,6 +147,20 @@ function toggleDashSidebar(){
   t.textContent=sbOpen?'✕':'☰';
   document.body.style.overflow=sbOpen?'hidden':'';
 }
+function toggleDashDarslar(){
+  const sub=document.getElementById('dashDarslarSub');
+  const arrow=document.getElementById('dashDarslarArrow');
+  if(!sub||!arrow)return;
+  sub.classList.toggle('open');
+  arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
+}
+function showDashStats(){
+  const sec=document.querySelector('.dx,.dg,.dp');
+  if(sec)sec.scrollIntoView({behavior:'smooth'});
+}
+function showDashSettings(){
+  window.toast('⚙️ Sozlamalar tez orada','info');
+}
 function renderDashSidebar(){
   if(document.getElementById('sidebarToggle'))return;
   const u=gu();
@@ -178,10 +192,20 @@ function renderDashSidebar(){
       <nav class="sidebar-nav">
         <div class="sidebar-section-title">Navigatsiya</div>
         <button class="sidebar-item" onclick="toggleDashSidebar();location.href='/'"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
-        <a class="sidebar-item" href="month1.html"><span class="sidebar-item-icon">📗</span>1-oy: Poydevor</a>
-        <a class="sidebar-item" href="month2.html"><span class="sidebar-item-icon">📗</span>2-oy: Qurilish</a>
-        <a class="sidebar-item" href="month3.html"><span class="sidebar-item-icon">📕</span>3-oy: Tezlashtirish</a>
-        <a class="sidebar-item" href="month4.html"><span class="sidebar-item-icon">📙</span>4-oy: Mastery</a>
+        <button class="sidebar-item" onclick="toggleDashSidebar();showDashStats()"><span class="sidebar-item-icon">📊</span>Statistika</button>
+
+        <button class="sidebar-item" id="dashDarslarToggle" onclick="toggleDashDarslar()">
+          <span class="sidebar-item-icon">📚</span>Darslar
+          <span class="sidebar-item-arrow" id="dashDarslarArrow">▶</span>
+        </button>
+        <div class="sidebar-sub" id="dashDarslarSub">
+          <a class="sidebar-sub-item" href="month1.html"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
+          <a class="sidebar-sub-item" href="month2.html"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
+          <a class="sidebar-sub-item" href="month3.html"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
+          <a class="sidebar-sub-item" href="month4.html"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
+        </div>
+
+        <button class="sidebar-item" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
       </nav>
       <div class="sidebar-footer">
         <button class="sidebar-footer-item" onclick="cu();window.location='/login.html'"><span>🚪</span>Chiqish</button>

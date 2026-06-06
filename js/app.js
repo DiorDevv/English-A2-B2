@@ -1230,7 +1230,18 @@ function renderSidebar(){
         <div class="sidebar-section-title">Navigatsiya</div>
         ${location.pathname!=='/index.html'&&location.pathname!=='/'?`<a class="sidebar-item" href="index.html"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</a>`:''}
         <button class="sidebar-item" onclick="toggleSidebar();showDashboard()"><span class="sidebar-item-icon">📊</span>Statistika</button>
-        <button class="sidebar-item" onclick="toggleSidebar();scrollToMonth(1)"><span class="sidebar-item-icon">📚</span>Darslar</button>
+
+        <button class="sidebar-item" id="darslarToggle" onclick="toggleDarslar()">
+          <span class="sidebar-item-icon">📚</span>Darslar
+          <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
+        </button>
+        <div class="sidebar-sub" id="darslarSub">
+          ${[{n:1,t:'1-oy: Poydevor',p:'month1.html'},{n:2,t:'2-oy: Qurilish',p:'month2.html'},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html'},{n:4,t:'4-oy: Mastery',p:'month4.html'}].map(m=>
+            `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${['📗','📗','📕','📙'][m.n-1]}</span>${m.t}</a>`
+          ).join('')}
+        </div>
+
+        <button class="sidebar-item" onclick="toggleSidebar();showSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
 
         <div class="sidebar-section-title">O'yinlar</div>
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)showVocabCards();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>
@@ -1242,20 +1253,24 @@ function renderSidebar(){
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson){switchTab('ai',document.querySelectorAll('.tab')[3]);switchAIMode('speaking');renderAI();}else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🎤</span>Speaking mashg'ulot</button>
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('shadow');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>
         <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('qa');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>
-
-        ${[{n:1,t:'1-oy: Poydevor',p:'month1.html',ids:[1,2,3,4,5,6]},{n:2,t:'2-oy: Qurilish',p:'month2.html',ids:[7,8,9,10]},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html',ids:[11,12,13,14]},{n:4,t:'4-oy: Mastery',p:'month4.html',ids:[15,16]}].map(m=>`
-          <div class="sidebar-section-title">${m.t}</div>
-          ${m.ids.map(id=>{
-            const l=ALL_LESSONS.find(x=>x.id===id);
-            return l?`<button class="sidebar-item${isDone(id)?' active':''}" onclick="toggleSidebar();location='${m.p}#lesson-${id}'"><span class="sidebar-item-icon">${l.icon||'📗'}</span>${l.title}<span class="sidebar-count${isDone(id)?' green':''}">${isDone(id)?'✓':''}</span></button>`:'';
-          }).join('')}
-        `).join('')}
       </nav>
       <div class="sidebar-footer">
         <button class="sidebar-footer-item" onclick="handleLogout()"><span>🚪</span>Chiqish</button>
       </div>
     </div>`;
   document.body.prepend(sb);
+}
+
+function toggleDarslar(){
+  const sub=document.getElementById('darslarSub');
+  const arrow=document.getElementById('darslarArrow');
+  if(!sub||!arrow)return;
+  sub.classList.toggle('open');
+  arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
+}
+
+function showSettings(){
+  window.toast('⚙️ Sozlamalar tez orada','info');
 }
 
 function scrollToMonth(n){
