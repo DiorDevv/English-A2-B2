@@ -41,7 +41,8 @@ function xpAward(key, detail, pct) {
   const r = xpEngine.RULES[key];
   let amt = r.amount;
   if (r.scale && pct !== undefined) {
-    if (pct >= 100) amt = 15;
+    if (pct <= 0) amt = 0;
+    else if (pct >= 100) amt = 15;
     else if (pct >= 80) amt = 10;
     else if (pct >= 60) amt = 6;
     else amt = 3;
@@ -568,10 +569,15 @@ async function toggleSpeaking(){
       const sec=speakSeconds;
       const hId=Date.now().toString();
       saveSpeakHistory(speakTranscript,sec,wc,hId);
+      if (_drillActiveType && wc > 0) {
+        xpAward('drill', ({repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[_drillActiveType] || _drillActiveType));
+      }
+      _drillActiveType = null;
       if(wordEl)wordEl.textContent=`📝 ${wc} so'z`;
       if(status)status.textContent='✅ Yozib olindi! Natijani baholang.';
       setTimeout(()=>showSelfEval(speakTranscript,sec,wc,hId),300);
     } else {
+      _drillActiveType = null;
       if(status)status.textContent='Hech narsa eshitilmadi. Yana urinib ko\'ring.';
     }
     return;
@@ -681,12 +687,14 @@ function clearRecording(){
   if(pb)pb.innerHTML='';
 }
 
+let _drillActiveType = null;
+
 function loadDrill(type){
   const l=currentLesson;
   const status=document.getElementById('speakStatus');
   const inp=document.getElementById('chatInput');
   const btn=document.querySelector('.speak-record-btn');
-  xpAward('drill', ({repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[type] || type));
+  _drillActiveType = type;
   if(type==='repeat'){
     const text=l.examples[0]?.en||'I am learning English';
     speakText(text,null);
@@ -1036,7 +1044,10 @@ function renderQuiz(){
 function selectQuiz(qi,oi){if(quizSubmitted)return;quizAnswers[qi]=oi;document.querySelectorAll(`#qq-${qi} .qq-option`).forEach((o,i)=>{o.classList.toggle('selected',i===oi);});}
 
 function submitQuiz(){
-  if(quizSubmitted)return;quizSubmitted=true;
+  if(quizSubmitted)return;
+  const hasAnyAnswer = quizAnswers.some(a => a !== undefined);
+  if (!hasAnyAnswer) { window.toast('Avval test savollariga javob bering!', 'warning'); return; }
+  quizSubmitted=true;
   const l=currentLesson;let correct=0;
   l.quiz.forEach((q,qi)=>{
     const ch=quizAnswers[qi];
@@ -1579,12 +1590,14 @@ function pronStartRecord(i){
   const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;
   window._pronRec=rec;
   btn.textContent='⏹ To\'xtatish';btn.classList.add('recording');
-  const pronActivityId = 'pron_' + i;
-  if (currentLesson && !xpEngine.isClaimed(currentLesson.id, pronActivityId)) {
-    xpEngine.awardOnce(currentLesson.id, pronActivityId, xpEngine.RULES.pronunciation.source, xpEngine.RULES.pronunciation.amount, 'Talaffuz mashqi ' + (i + 1));
-  }
+  rec.pronAttempted = false;
   rec.onresult=e=>{
     const t=e.results[0][0].transcript.toLowerCase().trim();
+    if (!rec.pronAttempted && t) {
+      rec.pronAttempted = true;
+      const pronActivityId = 'pron_' + i;
+      if (currentLesson) xpEngine.awardOnce(currentLesson.id, pronActivityId, 'pronunciation', xpEngine.RULES.pronunciation.amount, 'Talaffuz urinish ' + (i + 1));
+    }
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
     const res=document.getElementById('pronResult'+i);
     const st=window.esc(t);
@@ -1667,7 +1680,6 @@ const DIALOGUES=[
   ]},
 ];
 function loadDialogue(){
-  xpAward('dialogue', 'Dialogue ochildi');
   const html=`
     <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto" id="dialogueContainer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:8px">
@@ -1718,6 +1730,7 @@ function speakDialogue(){
   const d=DIALOGUES[window._dialogueIdx];if(!d)return;
   const full=d.lines.map(l=>l.en).join('. ');
   speakText(full,null);
+  xpAward('dialogue', d.title + ' — dialogue tinglandi');
 }
 function recordDialogue(){
   const btn=document.getElementById('speakBtn');
