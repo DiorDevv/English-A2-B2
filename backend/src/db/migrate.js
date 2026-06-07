@@ -84,6 +84,9 @@ CREATE TABLE IF NOT EXISTS user_achievements(
   UNIQUE(user_id,achievement_id)
 );
 ALTER TABLE users ADD COLUMN IF NOT EXISTS start_lesson INTEGER DEFAULT 1;
+UPDATE users SET start_lesson = sub.max_done FROM (
+  SELECT user_id, COALESCE(MAX(lesson_id), 1) as max_done FROM lesson_progress WHERE completed = true GROUP BY user_id
+) sub WHERE users.id = sub.user_id AND users.start_lesson = 1;
 `;
 
 export async function migrate(){

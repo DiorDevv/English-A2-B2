@@ -12,9 +12,17 @@ router.get('/', async (req, res) => {
       [req.user.id]
     );
     const { rows: userRows } = await pool.query(
-      'SELECT xp, start_lesson FROM users WHERE id = $1',
+      'SELECT xp FROM users WHERE id = $1',
       [req.user.id]
     );
+    let startLesson = 1;
+    try {
+      const { rows: sl } = await pool.query(
+        'SELECT start_lesson FROM users WHERE id = $1',
+        [req.user.id]
+      );
+      if (sl[0]) startLesson = sl[0].start_lesson || 1;
+    } catch (_) { /* column may not exist before migration */ }
     const { rows: achRows } = await pool.query(
       'SELECT achievement_id FROM user_achievements WHERE user_id = $1',
       [req.user.id]
@@ -23,7 +31,7 @@ router.get('/', async (req, res) => {
       progress: rows[0]?.progress_data || null,
       xp: userRows[0]?.xp || 0,
       achievements: achRows.map(r => r.achievement_id),
-      startLesson: userRows[0]?.start_lesson || 1
+      startLesson
     });
   } catch (err) {
     console.error('Progress get error:', err);

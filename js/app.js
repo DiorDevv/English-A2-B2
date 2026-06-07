@@ -70,14 +70,20 @@ const LS=window.P||'eng_';
 function getDone(){const d=localStorage.getItem(LS+'done')||localStorage.getItem('done');try{return JSON.parse(d||'[]')}catch{return[]}}
 function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
 function isDone(id){return getDone().includes(id)}
+function getStartLesson(){
+  const s=localStorage.getItem('eng_startLesson');
+  if(s)return parseInt(s);
+  const done=getDone();
+  return done.length?Math.max(...done):1;
+}
 function isLessonLocked(id){
-  const start=parseInt(localStorage.getItem('eng_startLesson')||'1');
+  const start=getStartLesson();
   if(id<=start)return false;
   return !isDone(id-1);
 }
 function isMonthUnlocked(n){
   if(n<=1)return true;
-  const start=parseInt(localStorage.getItem('eng_startLesson')||'1');
+  const start=getStartLesson();
   const lastId=[0,6,10,14,16][n-1];
   if(lastId<=start)return true;
   return isDone(lastId);
@@ -1131,7 +1137,7 @@ async function fetchProgress(){
   const t=gt();
   if(!t)return;
   try{
-    const d=await af('/progress');
+    const d=await af('/progress',{},{silent:true});
     if(d&&d.progress){
       const p=d.progress;
       if(p.done&&p.done.length){
