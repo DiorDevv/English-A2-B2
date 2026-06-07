@@ -243,19 +243,32 @@ function renderObjectives(){
     <div id="objSpeakProgress" style="margin-top:.6rem"></div>`;
 }
 
+const _tabCache={};
 function switchTab(tab,btn){
+  if(currentTab===tab&&_tabCache[tab])return;
   currentTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   if(btn) btn.classList.add('active');
   else document.querySelectorAll('.tab').forEach(t=>{if(t.textContent.includes(tabLabels[tab]))t.classList.add('active')});
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>{p.style.animation='none';void p.offsetHeight;p.classList.remove('active');p.style.animation=''});
   const panel=document.getElementById('panel-'+tab);
-  if(panel) panel.classList.add('active');
-  if(tab==='theory') renderTheory();
-  else if(tab==='examples') renderExamples();
-  else if(tab==='exercises') renderExercises();
-  else if(tab==='ai') renderAI();
-  else if(tab==='quiz') renderQuiz();
+  if(!panel)return;
+  if(_tabCache[tab]){
+    panel.classList.add('active');
+    return;
+  }
+  panel.innerHTML='<div style="display:flex;align-items:center;justify-content:center;padding:3rem;color:var(--text3);font-size:13px;gap:8px"><div style="width:14px;height:14px;border:2px solid rgba(255,255,255,.08);border-top-color:var(--gold);border-radius:50%;animation:_spn .6s linear infinite"></div> Yuklanmoqda...</div>';
+  panel.classList.add('active');
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      if(tab==='theory')renderTheory();
+      else if(tab==='examples')renderExamples();
+      else if(tab==='exercises')renderExercises();
+      else if(tab==='ai')renderAI();
+      else if(tab==='quiz')renderQuiz();
+      _tabCache[tab]=true;
+    });
+  });
 }
 
 function renderTheory(){
