@@ -1304,12 +1304,19 @@ function updateNavBtns(){
 
 function toggleDone(){
   if(!currentLesson)return;
-  const id=currentLesson.id,done=getDone(),idx=done.indexOf(id);
-  if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
-  else{done.push(id);localStorage.setItem(LS+'done',JSON.stringify(done));recordActivity('lesson');}
-  updateProgress();renderLessonHeader();updateNavBtns();
-  const btn=document.querySelector('.mark-done-btn');
-  if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}}
+  const id=currentLesson.id;
+  if(isDone(id)){
+    const done=getDone(),idx=done.indexOf(id);
+    if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
+    markDirty();
+    updateProgress();renderLessonHeader();updateNavBtns();
+    const btn=document.querySelector('.mark-done-btn');
+    if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}
+  }else{
+    setDone(id);
+    const btn=document.querySelector('.mark-done-btn');
+    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}
+  }
 }
 
 /* === Sidebar === */
