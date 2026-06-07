@@ -40,7 +40,7 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
         'Content-Type':'application/json',
         'Authorization':'Bearer '+OR_KEY,
         'HTTP-Referer':'https://english-a2-b2.vercel.app',
-        'X-Title':'English A2→B2'
+        'X-Title':'English A2-B2'
       },
       signal:controller.signal,
       body:JSON.stringify(body)
@@ -75,7 +75,7 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
         'Content-Type':'application/json',
         'Authorization':'Bearer '+OR_KEY,
         'HTTP-Referer':'https://english-a2-b2.vercel.app',
-        'X-Title':'English A2→B2'
+        'X-Title':'English A2-B2'
       },
       signal:controller.signal,
       body:JSON.stringify(body)
