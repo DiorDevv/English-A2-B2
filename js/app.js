@@ -1144,10 +1144,23 @@ async function fetchProgress(){
       const oldStart=parseInt(localStorage.getItem('eng_startLesson'))||1;
       localStorage.setItem('eng_startLesson',String(d.startLesson));
       if(d.startLesson<oldStart){
-        const done=getDone();
-        localStorage.setItem(LS+'done',JSON.stringify(done.filter(id=>id<d.startLesson)));
+        const done=getDone().filter(id=>id<d.startLesson);
+        localStorage.setItem(LS+'done',JSON.stringify(done));
         if(d.xp!==undefined)localStorage.setItem('eng_xp',String(d.xp));
+        localStorage.removeItem('eng_xpDaily');
+        try{
+          const claims=JSON.parse(localStorage.getItem('eng_xpClaims')||'{}');
+          for(const key of Object.keys(claims)){
+            const lid=parseInt(key.split('_')[0]);
+            if(!isNaN(lid)&&lid>=d.startLesson)delete claims[key];
+          }
+          localStorage.setItem('eng_xpClaims',JSON.stringify(claims));
+        }catch(_){localStorage.removeItem('eng_xpClaims')}
       }
+    }
+    if(d){
+      const sd=d.done&&Array.isArray(d.done)?d.done:(d.progress&&d.progress.done?d.progress.done:[]);
+      if(sd.length){const l=getDone();localStorage.setItem(LS+'done',JSON.stringify([...new Set([...l,...sd])]))}
     }
     if(d&&d.progress){
       const p=d.progress;
