@@ -1393,6 +1393,8 @@ div[style*="position:fixed"][style*="z-index:1000"] > div > div{
   .dm-v{min-width:28px;font-size:10px}
   .dm-s{display:none}
 }
+.month-nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid;text-decoration:none;font-family:'DM Sans',sans-serif;background:transparent;cursor:pointer;transition:all .2s}
+.month-nav-btn:hover{opacity:.8}
 
 /* ── AI Tutor ── */
 .tutor-fab {

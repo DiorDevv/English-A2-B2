@@ -196,6 +196,7 @@ function openLesson(id){
   if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return;}
   currentLesson=LESSONS.find(l=>l.id===id);
   if(!currentLesson) return;
+  history.replaceState(null,'','#lesson-'+id);
   chatHistory=[];quizAnswers={};quizSubmitted=false;
   const home=document.getElementById('home');
   const lesson=document.getElementById('lesson');
