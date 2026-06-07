@@ -53,6 +53,12 @@ async function flp(){
       if(p.speakHistory&&p.speakHistory.length){localStorage.setItem(LS_PREFIX+'speakHistory',JSON.stringify(p.speakHistory));localStorage.removeItem('speakHistory')}
       if(p.currentLesson&&p.currentLesson.id){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(p.currentLesson));localStorage.removeItem('cl')}
     }
+    if (d && d.xp !== undefined) {
+      localStorage.setItem('eng_xp', String(d.xp));
+    }
+    if (d && d.achievements && Array.isArray(d.achievements)) {
+      localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
+    }
   }catch(e){console.error('syncProgress error:',e)}
 }
 

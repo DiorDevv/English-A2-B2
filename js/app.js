@@ -1127,6 +1127,12 @@ async function fetchProgress(){
       if(p.speakHistory&&p.speakHistory.length)localStorage.setItem(LS+'speakHistory',JSON.stringify(p.speakHistory));
       if(p.currentLesson&&p.currentLesson.id)localStorage.setItem(LS+'cl',JSON.stringify(p.currentLesson));
     }
+    if (d && d.xp !== undefined) {
+      localStorage.setItem('eng_xp', String(d.xp));
+    }
+    if (d && d.achievements && Array.isArray(d.achievements)) {
+      localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
+    }
   }catch(e){console.error('fetchProgress error:',e)}
 }
 
@@ -1374,7 +1380,7 @@ document.addEventListener('keydown',e=>{
 function initApp(){
   renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
-  fetchProgress().then(()=>renderHome()).catch(()=>renderHome());
+  fetchProgress().then(()=>{if(typeof checkAchievements==='function')checkAchievements();renderHome()}).catch(()=>renderHome());
   const hash=window.location.hash;
   if(hash&&hash.startsWith('#lesson-')){
     const id=parseInt(hash.replace('#lesson-',''));

@@ -224,6 +224,7 @@ async function rD(){
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
   await flp();
+  if (typeof checkAchievements === 'function') checkAchievements();
   rU();
 }
 document.addEventListener('DOMContentLoaded',rD);
