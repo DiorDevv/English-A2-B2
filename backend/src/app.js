@@ -11,6 +11,9 @@ import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
+import {migrate} from './db/migrate.js';
+
+migrate().catch(()=>{});
 
 const app=express();
 app.set('trust proxy', 1);
