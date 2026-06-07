@@ -242,10 +242,10 @@ function renderDashSidebar(){
           <span class="sidebar-item-arrow" id="dashDarslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="dashDarslarSub">
-          <a class="sidebar-sub-item" href="#month-1"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
-          <a class="sidebar-sub-item" href="#month-2"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
-          <a class="sidebar-sub-item" href="#month-3"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
-          <a class="sidebar-sub-item" href="#month-4"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
+          <a class="sidebar-sub-item" href="#month-1" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
+          <a class="sidebar-sub-item" href="#month-2" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
+          <a class="sidebar-sub-item" href="#month-3" onclick="toggleDashSidebar()"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
+          <a class="sidebar-sub-item" href="#month-4" onclick="toggleDashSidebar()"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
         </div>
 
         <div class="sidebar-section-title">O'yinlar</div>

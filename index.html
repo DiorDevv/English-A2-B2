@@ -222,6 +222,6 @@ function handleLogout(){
   window.location='/login.html';
 }
 </script>
-<script>if('serviceWorker'in navigator&&!window.__swRegister)navigator.serviceWorker.register('/sw.js').then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='activated'&&location.reload()})}});</script>
+<script>if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}</script>
 </body>
 </html>
