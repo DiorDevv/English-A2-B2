@@ -1289,7 +1289,7 @@ function renderSidebar(){
       </div>
       <nav class="sidebar-nav">
         <div class="sidebar-section-title">Navigatsiya</div>
-        ${location.pathname!=='/index.html'&&location.pathname!=='/'?`<a class="sidebar-item" href="index.html"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</a>`:''}
+        <a class="sidebar-item" href="#dashboard"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</a>
         <button class="sidebar-item" onclick="toggleSidebar();showDashboard()"><span class="sidebar-item-icon">📊</span>Statistika</button>
 
         <button class="sidebar-item" id="darslarToggle" onclick="toggleDarslar()">
