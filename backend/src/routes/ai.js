@@ -5,7 +5,7 @@ const r=Router();
 r.use(auth);
 
 const OR_KEY=process.env.OPENROUTER_API_KEY||'';
-const AI_MODEL=process.env.AI_MODEL||'qwen/qwen2.5-7b-instruct:free';
+const AI_MODEL=process.env.AI_MODEL||'meta-llama/llama-3.2-3b-instruct:free';
 const AI_MAX_TOKENS=parseInt(process.env.AI_MAX_TOKENS||'2000');
 
 function buildBody(messages,system){
