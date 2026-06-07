@@ -1177,6 +1177,7 @@ async function fetchProgress(){
         af('/progress/update-start-lesson', {method:'PUT', body:JSON.stringify({startLesson: next})}, {silent:true}).catch(()=>{});
       }
     }
+    updateNavBtns();
     if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
   const _sS=saveStats;
   saveStats=function(s){_sS(s);markDirty()};
