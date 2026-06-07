@@ -16,11 +16,5 @@ const pool=new Pool({
 });
 pool.on('error',e=>{
   console.error('DB pool error:',e.message);
-  if(e.message.includes('terminating connection')||e.message.includes('connection refused')){
-    console.log('Attempting to reconnect...');
-    pool.totalCount=0;
-    pool.idleCount=0;
-    pool.waitingCount=0;
-  }
 });
 export default pool;

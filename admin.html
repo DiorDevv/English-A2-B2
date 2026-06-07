@@ -180,8 +180,10 @@ async function ld(){
   document.getElementById('c').innerHTML='<div class="ld">Yuklanmoqda...</div>';
   ST.sel=new Set();ST.at='';ST.asr='';
   try{
-    const [s,a]=await Promise.all([af('/admin/stats'),af('/admin/analytics')]);
-    if(!s)return;
+    const results=await Promise.allSettled([af('/admin/stats'),af('/admin/analytics')]);
+    const s=results[0].status==='fulfilled'?results[0].value:null;
+    const a=results[1].status==='fulfilled'?results[1].value:null;
+    if(!s){document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Statistika yuklanmadi</div>';return}
     document.getElementById('c').innerHTML=`
       <div class="st">${[
         {n:s.totalUsers,l:'Foydalanuvchilar',c:'#818CF8',e:'👥'},
@@ -193,7 +195,8 @@ async function ld(){
       <div class="tb"><button class="${ST.tb==='us'?'active':''}" onclick="st('us')">👥 Foydalanuvchilar</button><button class="${ST.tb==='an'?'active':''}" onclick="st('an')">📊 Analitika</button></div>
       <div id="us" ${ST.tb!=='us'?'style="display:none"':''}><div id="ul"></div></div>
       <div id="an" ${ST.tb!=='an'?'style="display:none"':''}><div id="al"></div></div>`;
-    rU(s);rAn(a);
+    if(a)rAn(a);
+    await rU();
   }catch(e){
     document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Xatolik: '+esc(e.message)+'</div>';
   }
@@ -201,13 +204,19 @@ async function ld(){
 
 function st(t){ST.tb=t;ld()}
 
+function toLocalDateStr(d){
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
 function rd(){
   const now=new Date();
   const days=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
-  return [...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);return{label:days[d.getDay()],date:d.toISOString().split('T')[0],short:d.getDate().toString()}});
+  return [...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);return{label:days[d.getDay()],date:toLocalDateStr(d),short:d.getDate().toString()}});
 }
 
-async function rU(s){
+async function rU(){
   try{
     const qp=`?search=${encodeURIComponent(ST.sr)}&role=${ST.rl}&level=${ST.lv}&page=${ST.pg}&limit=${ST.lm}&sort=${ST.so}&dir=${ST.sd}`;
     const d=await af('/admin/users'+qp);
@@ -314,7 +323,6 @@ function rAn(a){
   const mxA=Math.max(...td.map(d=>d.actions),1);
   const ld=a.levelDist||[];
   const chartMax=Math.max(mxT,mxA);
-  const yStep=chartMax>10?Math.ceil(chartMax/5):1;
   const yLabels=[...Array(6)].map((_,i)=>Math.round((chartMax/5)*i));
   al.innerHTML=`
     <div class="c3d" style="margin-bottom:1rem">
