@@ -79,7 +79,7 @@ function getStartLesson(){
 function isLessonLocked(id){
   const start=getStartLesson();
   if(id<=start)return false;
-  if(start>0&&!isDone(start))return true;
+  if(start>1)return true;
   return !isDone(id-1);
 }
 function isMonthUnlocked(n){
@@ -87,6 +87,7 @@ function isMonthUnlocked(n){
   const start=getStartLesson();
   const lastId=[0,6,10,14,16][n-1];
   if(lastId<=start)return true;
+  if(start>1)return false;
   return isDone(lastId);
 }
 function getStats(){const s=localStorage.getItem(LS+'appStats')||localStorage.getItem('appStats');try{return JSON.parse(s||'{}')}catch{return{}}}
@@ -1167,7 +1168,15 @@ async function fetchProgress(){
   setDone=function(id){
     const wasDone = isDone(id);
     _sD(id);markDirty();
-    if (!wasDone) { xpAward('lessonDone', ALL_LESSONS.find(l=>l.id===id)?.title + ' — dars tugatildi') }
+    if (!wasDone) {
+      xpAward('lessonDone', ALL_LESSONS.find(l=>l.id===id)?.title + ' — dars tugatildi');
+      const sl = parseInt(localStorage.getItem('eng_startLesson'));
+      if (sl && sl > 0 && id >= sl) {
+        const next = id + 1;
+        localStorage.setItem('eng_startLesson', String(next));
+        af('/progress/update-start-lesson', {method:'PUT', body:JSON.stringify({startLesson: next})}, {silent:true}).catch(()=>{});
+      }
+    }
     if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
   const _sS=saveStats;
   saveStats=function(s){_sS(s);markDirty()};

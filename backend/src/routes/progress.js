@@ -104,6 +104,18 @@ router.post('/current-lesson', async (req, res) => {
   }
 });
 
+router.put('/update-start-lesson', async (req, res) => {
+  try {
+    const { startLesson } = req.body;
+    if (!startLesson || startLesson < 1 || startLesson > 16) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
+    await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
+    res.json({ saved: true, startLesson });
+  } catch (err) {
+    console.error('Update start lesson error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 router.get('/leaderboard', async (req, res) => {
   try {
     const { rows } = await pool.query(
