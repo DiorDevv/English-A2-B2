@@ -151,9 +151,37 @@ function getDefaultSettings(){
   return{
     name:'',level:'A2',
     dailyLessonsTarget:1,dailySpeakingTarget:2,dailySrsTarget:10,dailyQuizTarget:1,dailyWritingTarget:1,
-    ttsRate:0.9,ttsPitch:1.0,autoRead:false
+    ttsRate:0.9,ttsPitch:1.0,autoRead:false,
+    theme:'gold'
   };
 }
+
+const THEMES = [
+  {id:'gold',label:'Oltin',clr:'#C9A96E',icon:'✨'},
+  {id:'emerald',label:'Zumrad',clr:'#34D399',icon:'💚'},
+  {id:'royal',label:'Binafsha',clr:'#A78BFA',icon:'💜'},
+  {id:'ruby',label:'Yoqut',clr:'#FB7185',icon:'❤️'},
+  {id:'sapphire',label:'Safir',clr:'#60A5FA',icon:'💙'},
+];
+
+function applyTheme(themeId){
+  const id = themeId || localStorage.getItem('eng_theme') || 'gold';
+  document.documentElement.setAttribute('data-theme', id);
+  localStorage.setItem('eng_theme', id);
+}
+
+function setTheme(themeId){
+  applyTheme(themeId);
+  const s = gst();
+  s.theme = themeId;
+  sst(s);
+}
+
+// Sahifa yuklanganda temani qo'llash
+(function(){
+  const saved = localStorage.getItem('eng_theme') || 'gold';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
 
 function showSettingsPanel(){
   let modal=document.getElementById('settingsModal');
@@ -230,6 +258,24 @@ function showSettingsPanel(){
         </div>
 
         <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🎨 Tema</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+            ${[
+              {id:'gold',label:'Oltin',clr:'#C9A96E'},
+              {id:'emerald',label:'Zumrad',clr:'#34D399'},
+              {id:'royal',label:'Binafsha',clr:'#A78BFA'},
+              {id:'ruby',label:'Yoqut',clr:'#FB7185'},
+              {id:'sapphire',label:'Safir',clr:'#60A5FA'},
+            ].map(t=>`
+              <div onclick="setTheme('${t.id}');document.querySelectorAll('.theme-opt').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;cursor:pointer;border:1px solid ${s.theme===t.id?'var(--gold)':'var(--border2)'};background:var(--bg4);transition:all .2s" data-theme-id="${t.id}">
+                <div style="width:24px;height:24px;border-radius:50%;background:${t.clr};box-shadow:0 0 12px ${t.clr}44"></div>
+                <span style="font-size:9px;color:var(--text3);white-space:nowrap">${t.label}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
           <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📊 Ma'lumotlar</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button class="toolbar-btn" onclick="const d={settings:gst(),goals:JSON.parse(localStorage.getItem('dailyGoals')||'{}'),done:JSON.parse(localStorage.getItem('eng_done')||'[]'),stats:JSON.parse(localStorage.getItem('eng_appStats')||'{}')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-progress-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(b);toast('Ma\'lumotlar yuklab olindi','success')" style="font-size:11px;padding:6px 12px">📥 Eksport</button>
@@ -254,7 +300,8 @@ function showSettingsPanel(){
 }
 
 function saveSettingsPanel(){
-  const s={...getDefaultSettings()};
+  const cur=gst();
+  const s={...getDefaultSettings(),theme:cur.theme||'gold'};
   s.name=document.getElementById('sName')?.value||'';
   s.dailyLessonsTarget=parseInt(document.getElementById('s_dailyLessonsTarget')?.value)||1;
   s.dailySpeakingTarget=parseInt(document.getElementById('s_dailySpeakingTarget')?.value)||2;

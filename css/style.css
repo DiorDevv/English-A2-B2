@@ -10,6 +10,42 @@
   --font-serif:'Playfair Display',serif;--font-sans:'DM Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
   --transition:.25s cubic-bezier(.4,0,.2,1)
 }
+
+/* ═══════════════════════════════════
+   RANG TEMALARI (Theme System)
+   ═══════════════════════════════════ */
+[data-theme="gold"]{ /* default — oltin */
+  --gold:#C9A96E;--gold-l:#E8C98A;--gold-d:#A67C42;
+  --border:rgba(201,169,110,0.12);--accent:#2DD4B0;
+  --accent2:#9B8FE8;
+}
+[data-theme="emerald"]{ /* zumrad */
+  --gold:#34D399;--gold-l:#6EE7B7;--gold-d:#059669;
+  --border:rgba(52,211,153,0.12);--accent:#22D3EE;
+  --accent2:#A78BFA;
+}
+[data-theme="royal"]{ /* qirollik binafshasi */
+  --gold:#A78BFA;--gold-l:#C4B5FD;--gold-d:#7C3AED;
+  --border:rgba(167,139,250,0.12);--accent:#818CF8;
+  --accent2:#34D399;
+}
+[data-theme="ruby"]{ /* yoqut qizil */
+  --gold:#FB7185;--gold-l:#FDA4AF;--gold-d:#E11D48;
+  --border:rgba(251,113,133,0.12);--accent:#F07A5A;
+  --accent2:#A78BFA;
+}
+[data-theme="sapphire"]{ /* safir ko'k */
+  --gold:#60A5FA;--gold-l:#93C5FD;--gold-d:#2563EB;
+  --border:rgba(96,165,250,0.12);--accent:#22D3EE;
+  --accent2:#A78BFA;
+}
+/* Tema almashish animatsiyasi */
+html{
+  transition:background .4s ease, color .4s ease;
+}
+html *{
+  transition:background-color .35s ease, border-color .35s ease, color .3s ease, box-shadow .35s ease;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 ::-webkit-scrollbar{width:6px;height:6px}
