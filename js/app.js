@@ -71,12 +71,15 @@ function getDone(){const d=localStorage.getItem(LS+'done')||localStorage.getItem
 function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
 function isDone(id){return getDone().includes(id)}
 function isLessonLocked(id){
-  if(id<=1)return false;
+  const start=parseInt(localStorage.getItem('eng_startLesson')||'1');
+  if(id<=start)return false;
   return !isDone(id-1);
 }
 function isMonthUnlocked(n){
   if(n<=1)return true;
+  const start=parseInt(localStorage.getItem('eng_startLesson')||'1');
   const lastId=[0,6,10,14,16][n-1];
+  if(lastId<=start)return true;
   return isDone(lastId);
 }
 function getStats(){const s=localStorage.getItem(LS+'appStats')||localStorage.getItem('appStats');try{return JSON.parse(s||'{}')}catch{return{}}}
@@ -1146,6 +1149,9 @@ async function fetchProgress(){
     if (d && d.achievements && Array.isArray(d.achievements)) {
       localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
     }
+    if (d && d.startLesson) {
+      localStorage.setItem('eng_startLesson', String(d.startLesson));
+    }
   }catch(e){console.error('fetchProgress error:',e)}
 }
 
@@ -1326,7 +1332,10 @@ function renderSidebar(){
         <div class="sidebar-sub" id="darslarSub">
           ${[{n:1,t:'1-oy: Poydevor',p:'month1.html'},{n:2,t:'2-oy: Qurilish',p:'month2.html'},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html'},{n:4,t:'4-oy: Mastery',p:'month4.html'}].map(m=>{
             const unlocked=isMonthUnlocked(m.n);
-            return `<a class="sidebar-sub-item ${unlocked?'':'sb-locked'}" href="${m.p}"><span style="font-size:14px">${unlocked?['📗','📗','📕','📙'][m.n-1]:'🔒'}</span>${m.t}</a>`
+            const lastId=[0,6,10,14,16][m.n-1];
+            return unlocked
+              ? `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${['📗','📗','📕','📙'][m.n-1]}</span>${m.t}</a>`
+              : `<a class="sidebar-sub-item sb-locked" onclick="event.preventDefault();window.toast('🔒 Avval ${lastId}-darsni tugating','warning')" href="#"><span style="font-size:14px">🔒</span>${m.t}</a>`
           }).join('')}
         </div>
 

@@ -63,7 +63,7 @@ r.get('/users',async(req,res)=>{
     if(!sc) return res.status(400).json({error:'Invalid sort field'});
     const d=dir==='asc'?'ASC':'DESC';
     const cnt=await pool.query(`SELECT COUNT(*) FROM users u ${w}`,vals);
-    const q=await pool.query(`SELECT u.id,u.email,u.name,u.role,u.level,u.created_at,u.last_seen,
+    const q=await pool.query(`SELECT u.id,u.email,u.name,u.role,u.level,u.created_at,u.last_seen,u.start_lesson,
       (SELECT COUNT(*) FROM lesson_progress WHERE user_id=u.id AND completed=true) as done_count,
       (SELECT COUNT(*) FROM activity_log WHERE user_id=u.id) as activity_count,
       (SELECT MAX(updated_at) FROM lesson_progress WHERE user_id=u.id) as last_active
@@ -92,7 +92,7 @@ r.get('/users/:id',async(req,res)=>{
   try{
     const id=parseInt(req.params.id);
     if(!id) return res.status(400).json({error:'Noto\'g\'ri ID'});
-    const user=await pool.query('SELECT id,email,name,role,level,created_at,last_seen FROM users WHERE id=$1',[id]);
+    const user=await pool.query('SELECT id,email,name,role,level,created_at,last_seen,start_lesson FROM users WHERE id=$1',[id]);
     if(!user.rows[0]) return res.status(404).json({error:'User topilmadi'});
     const progress=await pool.query('SELECT progress_data FROM user_progress WHERE user_id=$1',[id]);
     const lessons=await pool.query('SELECT lesson_id,completed,quiz_score,updated_at FROM lesson_progress WHERE user_id=$1 ORDER BY lesson_id',[id]);
@@ -185,6 +185,18 @@ r.put('/users/:id/reset-progress',async(req,res)=>{
     }catch(e){await client.query('ROLLBACK');throw e}
     finally{client.release()}
   }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+});
+
+r.put('/users/:id/start-lesson', async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const { lessonId } = req.body;
+    if (!id) return res.status(400).json({ error: 'Noto\'g\'ri ID' });
+    if (!lessonId || lessonId < 1 || lessonId > 16) return res.status(400).json({ error: 'Dars ID 1-16 oralig\'ida bo\'lishi kerak' });
+    const u = await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2 RETURNING id, name, email, start_lesson', [lessonId, id]);
+    if (!u.rows[0]) return res.status(404).json({ error: 'User topilmadi' });
+    res.json({ user: u.rows[0] });
+  } catch (e) { console.error("Admin error:", e); res.status(500).json({ error: "Server xatoligi" }) }
 });
 
 r.post('/users/bulk/delete',async(req,res)=>{

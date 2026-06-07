@@ -241,10 +241,12 @@ async function rU(s){
           <th class="s" onclick="hs('done_count')">Dars<span class="ar">${ST.so==='done_count'?(ST.sd==='asc'?'▲':'▼'):'▽'}</span></th>
           <th class="s" onclick="hs('activity_count')">Faol<span class="ar">${ST.so==='activity_count'?(ST.sd==='asc'?'▲':'▼'):'▽'}</span></th>
           <th class="s" onclick="hs('last_active')">Oxirgi<span class="ar">${ST.so==='last_active'?(ST.sd==='asc'?'▲':'▼'):'▽'}</span></th>
+          <th>Boshlash</th>
           <th>Amallar</th>
         </tr>
         ${us.length?us.map(x=>{
           const ck=ST.sel.has(x.id);
+          const sl=x.start_lesson||1;
           const fd=relTime(x.last_active);
           const ls=x.last_seen?relTime(x.last_seen):'-';
           const en=encodeURIComponent(x.name||''),ee=encodeURIComponent(x.email),er=encodeURIComponent(x.role),el=encodeURIComponent(x.level||'A2');
@@ -257,8 +259,9 @@ async function rU(s){
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.done_count>0?'var(--g)':'var(--t4)'}">${x.done_count}</td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.activity_count>0?'var(--t)':'var(--t4)'}">${x.activity_count}</td>
            <td style="font-family:var(--ff-m);font-size:11px" title="${esc(x.last_seen?'Online: '+new Date(x.last_seen).toLocaleString('uz-UZ'):'')} ${esc(x.last_active?'Oxirgi faol: '+new Date(x.last_active).toLocaleString('uz-UZ'):'')}">${isOnline?'<span style="color:#4ADE80;font-weight:600">● Online</span>':ls}</td>
+          <td onclick="event.stopPropagation()"><select style="background:var(--b3);border:1px solid var(--br);border-radius:6px;padding:2px 4px;color:var(--t2);font-size:11px;font-family:var(--ff-m);outline:none;cursor:pointer;max-width:60px" onchange="su(${x.id},parseInt(this.value))">${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>`<option value="${i}" ${i===sl?'selected':''}>${i}</option>`).join('')}</select></td>
           <td onclick="event.stopPropagation()"><button class="btn btn-g btn-sm" onclick="eu(${x.id},'${en}','${ee}','${er}','${el}')">✎</button><button class="btn btn-d btn-sm" onclick="cd(${x.id},'${en}')">🗑</button></td></tr>`
-        }).join(''):`<tr><td colspan="9"><div class="empty"><div class="ei">📭</div>Foydalanuvchi topilmadi</div></td></tr>`}
+        }).join(''):`<tr><td colspan="10"><div class="empty"><div class="ei">📭</div>Foydalanuvchi topilmadi</div></td></tr>`}
       </table>
       </div>
       ${tp>1?`<div class="pg">${pgHTML(p,tp)}<span style="font-size:11px;color:var(--t4);margin-left:8px">${d.total} ta</span></div>`:''}`;
@@ -365,6 +368,7 @@ async function du(id){
         </div>
         <div class="ug">
           <div class="uc"><div class="l">Tugatilgan darslar</div><div class="v g">${dc}</div></div>
+          <div class="uc"><div class="l">Boshlanish darsi</div><div class="v" style="font-size:20px">${u.start_lesson||1}</div></div>
           <div class="uc"><div class="l">Speaking</div><div class="v">${totalSpk}</div></div>
           <div class="uc"><div class="l">O'rtacha ball</div><div class="v" style="color:${avgScore>=7?'var(--t)':avgScore>=4?'var(--p)':'var(--r)'}">${avgScore>0?avgScore+'/10':'—'}</div></div>
           <div class="uc"><div class="l">So'zlar</div><div class="v" style="font-size:13px">${totalWords}</div></div>
@@ -439,6 +443,12 @@ function cd(id,n){
     <div class="ma"><button class="btn btn-g" onclick="cm()">Bekor qilish</button><button class="btn btn-d" onclick="dc(${id})">O'chirish</button></div>`);
 }
 async function dc(id){try{await af('/admin/users/'+id,{method:'DELETE'});cm();ld();tt('O\'chirildi','s')}catch(e){tt(e.message)}}
+async function su(id,lessonId){
+  try{
+    await af('/admin/users/'+id+'/start-lesson',{method:'PUT',body:JSON.stringify({lessonId})});
+    tt('Boshlanish darsi '+lessonId+' ga o\'rnatildi','s');
+  }catch(e){tt(e.message)}
+}
 async function rp(id){
   try{
     await af('/admin/users/'+id+'/reset-progress',{method:'PUT'});du(id);tt('Progress reset qilindi','s');

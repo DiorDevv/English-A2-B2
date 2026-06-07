@@ -83,6 +83,7 @@ CREATE TABLE IF NOT EXISTS user_achievements(
   unlocked_at TIMESTAMP DEFAULT NOW(),
   UNIQUE(user_id,achievement_id)
 );
+ALTER TABLE users ADD COLUMN IF NOT EXISTS start_lesson INTEGER DEFAULT 1;
 `;
 
 export async function migrate(){

@@ -59,6 +59,9 @@ async function flp(){
     if (d && d.achievements && Array.isArray(d.achievements)) {
       localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
     }
+    if (d && d.startLesson) {
+      localStorage.setItem('eng_startLesson', String(d.startLesson));
+    }
   }catch(e){console.error('syncProgress error:',e)}
 }
 

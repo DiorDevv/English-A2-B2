@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
       [req.user.id]
     );
     const { rows: userRows } = await pool.query(
-      'SELECT xp FROM users WHERE id = $1',
+      'SELECT xp, start_lesson FROM users WHERE id = $1',
       [req.user.id]
     );
     const { rows: achRows } = await pool.query(
@@ -22,7 +22,8 @@ router.get('/', async (req, res) => {
     res.json({
       progress: rows[0]?.progress_data || null,
       xp: userRows[0]?.xp || 0,
-      achievements: achRows.map(r => r.achievement_id)
+      achievements: achRows.map(r => r.achievement_id),
+      startLesson: userRows[0]?.start_lesson || 1
     });
   } catch (err) {
     console.error('Progress get error:', err);
