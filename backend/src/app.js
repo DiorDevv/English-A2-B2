@@ -11,10 +11,6 @@ import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
-import {migrate} from './db/migrate.js';
-
-migrate().catch(()=>{});
-
 const app=express();
 app.set('trust proxy', 1);
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
@@ -47,36 +43,49 @@ app.use(helmet({
 }));
 
 app.use(cors({
-  origin: (origin,cb)=>cb(null,origin&&ALLOWED_ORIGINS.includes(origin)),
+  origin: (origin,cb)=>{
+    if(!origin||origin==='null') return cb(null,false);
+    if(!ALLOWED_ORIGINS.includes(origin)) return cb(null,false);
+    cb(null,true);
+  },
   credentials:true
 }));
 app.use(express.json({limit:'5mb'}));
 
-app.use('/api/',rateLimit({windowMs:60*1000,max:100,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-app.use('/api/auth/login',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-app.use('/api/auth/register',rateLimit({windowMs:60*60*1000,max:5,message:{error:'1 soat kuting'} }));
-app.use('/api/auth/send-otp',rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
-app.use('/api/auth/verify-otp',rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-app.use('/api/speaking/upload',rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-app.use('/api/admin',rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-app.use('/api/progress',rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+const applyRateLimit=(paths,limiter)=>paths.forEach(p=>app.use(p,limiter));
+const apiPaths=['/api','/api/v1'];
+applyRateLimit(apiPaths.map(p=>p+'/'),rateLimit({windowMs:60*1000,max:100,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit(apiPaths.map(p=>p+'/auth/login'),rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit(apiPaths.map(p=>p+'/auth/register'),rateLimit({windowMs:60*60*1000,max:5,message:{error:'1 soat kuting'} }));
+applyRateLimit(apiPaths.map(p=>p+'/auth/send-otp'),rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit(apiPaths.map(p=>p+'/auth/verify-otp'),rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit(apiPaths.map(p=>p+'/speaking/upload'),rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit(apiPaths.map(p=>p+'/admin'),rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit(apiPaths.map(p=>p+'/progress'),rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
 
-app.use('/api/auth',authRoutes);
-app.use('/api/progress',progressRoutes);
-app.use('/api/admin',adminRoutes);
-app.use('/api/ai',aiRoutes);
-app.use('/api/speaking',speakingRoutes);
-app.use('/api/lessons',lessonRoutes);
+/* API versioning: /api/* (legacy) va /api/v1/* (current)
+   Future breaking changes -> /api/v2/* */
+const API_PREFIX='/api/v1';
+[`/api`,API_PREFIX].forEach(prefix=>{
+  app.use(prefix+'/auth',authRoutes);
+  app.use(prefix+'/progress',progressRoutes);
+  app.use(prefix+'/admin',adminRoutes);
+  app.use(prefix+'/ai',aiRoutes);
+  app.use(prefix+'/speaking',speakingRoutes);
+  app.use(prefix+'/lessons',lessonRoutes);
+});
 
-app.get('/api/health',async(req,res)=>{
-  try{
-    const {default:pool}=await import('./db/pool.js');
-    await pool.query('SELECT 1');
-    res.json({status:'ok',db:'connected'});
-  }catch{res.status(503).json({status:'error',db:'disconnected'})}
+[`/api`,API_PREFIX].forEach(prefix=>{
+  app.get(prefix+'/health',async(req,res)=>{
+    try{
+      const {default:pool}=await import('./db/pool.js');
+      await pool.query('SELECT 1');
+      res.json({status:'ok',db:'connected',version:'v1'});
+    }catch{res.status(503).json({status:'error',db:'disconnected',version:'v1'})}
+  });
 });
 
 app.use('*',(req,res)=>res.status(404).json({error:'API endpoint topilmadi'}));

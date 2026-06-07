@@ -47,8 +47,14 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
     const {messages,system}=req.body;
     if(!Array.isArray(messages)) return res.status(400).json({error:'Messages array bo\'lishi kerak'});
     if(messages.length>50) return res.status(400).json({error:'50 tadan ko\'p xabar yuborib bo\'lmaydi'});
+    const totalChars=messages.reduce((s,m)=>s+(m.content?.length||0),0);
+    if(totalChars>50000) return res.status(400).json({error:'Xabarlar hajmi juda katta'});
     const sanitizedMsg=messages.map(m=>({role:m.role,content:String(m.content||'').substring(0,4000)}));
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),60000);
+    req.on('close',()=>{controller.abort();clearTimeout(timeout)});
     const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      signal:controller.signal,
       method:'POST',
       headers:{
         'Content-Type':'application/json',
@@ -65,22 +71,28 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
     });
     if(!resp.ok){
       const d=await resp.json().catch(()=>({}));
+      clearTimeout(timeout);
       return res.status(resp.status).json({error:d.error?.message||'AI xatolik'});
     }
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),60000);
-    req.on('close',()=>{controller.abort();clearTimeout(timeout)});
     res.setHeader('Content-Type','text/event-stream');
     res.setHeader('Cache-Control','no-cache');
     res.setHeader('Connection','keep-alive');
+    res.flushHeaders();
+    const reader=resp.body.getReader();
+    let closed=false;
+    req.on('close',()=>{closed=true});
     try{
-      resp.body.pipeTo(new WritableStream({
-        write(chunk){res.write(chunk)},
-        close(){clearTimeout(timeout);res.end()}
-      }));
+      while(true){
+        const {done,value}=await reader.read();
+        if(done||closed) break;
+        res.write(value);
+      }
     }catch(e){
+      if(e.name!=='AbortError'&&!closed) console.error('Stream write error:',e);
+    }finally{
       clearTimeout(timeout);
-      if(!res.headersSent) res.status(500).json({error:'Server xatoligi'});
+      reader.cancel().catch(()=>{});
+      if(!closed) res.end();
     }
   }catch(e){console.error('AI stream error:',e);if(!res.headersSent) res.status(500).json({error:'Server xatoligi'})}
 });

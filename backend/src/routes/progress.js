@@ -46,36 +46,46 @@ router.post('/', async (req, res) => {
       speakHistory: speakHistory || [],
       currentLesson: currentLesson !== undefined ? currentLesson : null
     };
-    await pool.query(
-      `INSERT INTO user_progress (user_id, progress_data)
-       VALUES ($1, $2)
-       ON CONFLICT (user_id)
-       DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
-      [req.user.id, JSON.stringify(merged)]
-    );
-    if (done && Array.isArray(done) && done.length) {
-      const values = done.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
-      await pool.query(
-        `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
-         VALUES ${values}
-         ON CONFLICT (user_id, lesson_id)
-         DO UPDATE SET completed = true, updated_at = NOW()`,
-        [req.user.id, ...done]
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query(
+        `INSERT INTO user_progress (user_id, progress_data)
+         VALUES ($1, $2)
+         ON CONFLICT (user_id)
+         DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
+        [req.user.id, JSON.stringify(merged)]
       );
+      if (done && Array.isArray(done) && done.length) {
+        const values = done.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
+        await client.query(
+          `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
+           VALUES ${values}
+           ON CONFLICT (user_id, lesson_id)
+           DO UPDATE SET completed = true, updated_at = NOW()`,
+          [req.user.id, ...done]
+        );
+      }
+      if (typeof xp === 'number' && xp >= 0) {
+        await client.query('UPDATE users SET xp = $1 WHERE id = $2', [xp, req.user.id]);
+      }
+      if (achievements && Array.isArray(achievements) && achievements.length) {
+        const values = achievements.map((_, i) => `($1, $${i + 2})`).join(',');
+        await client.query(
+          `INSERT INTO user_achievements (user_id, achievement_id)
+           VALUES ${values}
+           ON CONFLICT (user_id, achievement_id) DO NOTHING`,
+          [req.user.id, ...achievements]
+        );
+      }
+      await client.query('COMMIT');
+      res.json({ saved: true });
+    } catch (e) {
+      await client.query('ROLLBACK');
+      throw e;
+    } finally {
+      client.release();
     }
-    if (typeof xp === 'number' && xp >= 0) {
-      await pool.query('UPDATE users SET xp = $1 WHERE id = $2', [xp, req.user.id]);
-    }
-    if (achievements && Array.isArray(achievements) && achievements.length) {
-      const values = achievements.map((_, i) => `($1, $${i + 2})`).join(',');
-      await pool.query(
-        `INSERT INTO user_achievements (user_id, achievement_id)
-         VALUES ${values}
-         ON CONFLICT (user_id, achievement_id) DO NOTHING`,
-        [req.user.id, ...achievements]
-      );
-    }
-    res.json({ saved: true });
   } catch (err) {
     console.error('Progress save error:', err);
     res.status(500).json({ error: 'Server error' });

@@ -112,11 +112,15 @@ r.get('/audio/:filename',async(req,res)=>{
 
 r.get('/',auth,async(req,res)=>{
   try{
+    const page=Math.max(1,parseInt(req.query.page)||1);
+    const limit=Math.min(100,Math.max(1,parseInt(req.query.limit)||20));
+    const offset=(page-1)*limit;
+    const count=await pool.query('SELECT COUNT(*) FROM speaking_history WHERE user_id=$1',[req.user.id]);
     const {rows}=await pool.query(
-      'SELECT id,lesson_id,transcript,duration,words,score,feedback,audio_token,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50',
-      [req.user.id]
+      'SELECT id,lesson_id,transcript,duration,words,score,feedback,audio_token,created_at FROM speaking_history WHERE user_id=$1 ORDER BY created_at DESC LIMIT $2 OFFSET $3',
+      [req.user.id,limit,offset]
     );
-    res.json({history:rows});
+    res.json({history:rows,total:parseInt(count.rows[0].count),page,limit});
   }catch(e){
     console.error('Speaking history error:',e);
     res.status(500).json({error:'Server xatoligi'});

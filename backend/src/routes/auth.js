@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import {body,validationResult} from 'express-validator';
 import pool from '../db/pool.js';
-import {SECRET,hashToken,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
+import {auth,SECRET,hashToken,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
 const r=Router();
 
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
@@ -128,6 +128,11 @@ r.post('/send-otp',[body('email').isEmail().normalizeEmail()],async(req,res)=>{
     await pool.query("DELETE FROM otp_codes WHERE email=$1 AND used=false AND expires_at<NOW()",[email]);
     const existing=await pool.query("SELECT COUNT(*) FROM otp_codes WHERE email=$1 AND used=false AND expires_at>NOW()",[email]);
     if(parseInt(existing.rows[0].count)>=3) return res.status(429).json({error:'Kod cheklovi: 3 daqiqa kuting'});
+    const recent=await pool.query("SELECT created_at FROM otp_codes WHERE email=$1 ORDER BY created_at DESC LIMIT 1",[email]);
+    if(recent.rows.length){
+      const elapsed=Date.now()-new Date(recent.rows[0].created_at).getTime();
+      if(elapsed<30000) return res.status(429).json({error:'30 soniya kuting'});
+    }
     const code=String(crypto.randomInt(100000,999999));
     const expires=new Date(Date.now()+5*60*1000);
     await pool.query('INSERT INTO otp_codes(email,code,expires_at) VALUES($1,$2,$3)',[email,code,expires]);
@@ -168,18 +173,12 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
   }
 });
 
-r.post('/heartbeat',async(req,res)=>{
+r.post('/heartbeat',auth,async(req,res)=>{
   try{
-    const h=req.headers.authorization;
-    if(!h||!h.startsWith('Bearer ')) return res.status(401).json({error:'Unauthorized'});
-    const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
-    const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
-    if(blacklisted.rows.length) return res.status(401).json({error:'Unauthorized'});
-    await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[d.id]);
-    await pool.query("INSERT INTO activity_log(user_id,type,date) VALUES($1,'heartbeat',CURRENT_DATE) ON CONFLICT DO NOTHING",[d.id]);
+    await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[req.user.id]);
+    await pool.query("INSERT INTO activity_log(user_id,type,date) VALUES($1,'heartbeat',CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id]);
     res.json({ok:true});
-  }catch(e){res.status(401).json({error:'Unauthorized'})}
+  }catch(e){console.error('Heartbeat error:',e);res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.post('/logout',async(req,res)=>{
@@ -196,22 +195,19 @@ r.post('/logout',async(req,res)=>{
       }
     }
     res.json({ok:true});
-  }catch{res.json({ok:true})}
+  }catch(e){
+    console.error('Logout error:',e);
+    res.json({ok:true});
+  }
 });
 
 r.get('/config',(req,res)=>{
   res.json({googleClientId:process.env.GOOGLE_CLIENT_ID||''});
 });
 
-r.get('/me',async(req,res)=>{
-  const h=req.headers.authorization;
-  if(!h||!h.startsWith('Bearer ')) return res.json({user:null});
+r.get('/me',auth,async(req,res)=>{
   try{
-    const token=h.split(' ')[1];
-    const d=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
-    const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
-    if(blacklisted.rows.length) return res.json({user:null});
-    const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[d.id]);
+    const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[req.user.id]);
     if(!u.rows.length) return res.json({user:null});
     res.json({user:u.rows[0]});
   }catch{res.json({user:null})}
