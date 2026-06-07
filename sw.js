@@ -6,7 +6,7 @@ const STATIC=[
   '/month1.html','/month2.html','/month3.html','/month4.html',
   '/css/style.css?v='+APP_VER,
   '/js/api.js?v='+APP_VER,'/js/achievements.js?v='+APP_VER,'/js/xp-system.js?v='+APP_VER,'/js/app.js?v='+APP_VER,'/js/dashboard.js?v='+APP_VER,
-  '/js/grammar-checker.js?v='+APP_VER,'/js/writing.js?v='+APP_VER,'/js/goals.js?v='+APP_VER,
+   '/js/grammar-checker.js?v='+APP_VER,'/js/writing.js?v='+APP_VER,'/js/goals.js?v='+APP_VER,'/js/ai-tutor.js?v='+APP_VER,
   '/js/lessons-data.js?v='+APP_VER,
   '/manifest.json','/icon-192.png','/icon-512.png',
   '/offline.html'
