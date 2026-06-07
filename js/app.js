@@ -68,8 +68,17 @@ if(typeof window.ALL_LESSONS_DATA==='undefined')console.warn('[app.js] ALL_LESSO
 
 const LS=window.P||'eng_';
 function getDone(){const d=localStorage.getItem(LS+'done')||localStorage.getItem('done');try{return JSON.parse(d||'[]')}catch{return[]}}
-function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader()}
+function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
 function isDone(id){return getDone().includes(id)}
+function isLessonLocked(id){
+  if(id<=1)return false;
+  return !isDone(id-1);
+}
+function isMonthUnlocked(n){
+  if(n<=1)return true;
+  const lastId=[0,6,10,14,16][n-1];
+  return isDone(lastId);
+}
 function getStats(){const s=localStorage.getItem(LS+'appStats')||localStorage.getItem('appStats');try{return JSON.parse(s||'{}')}catch{return{}}}
 function saveStats(s){localStorage.setItem(LS+'appStats',JSON.stringify(s));localStorage.removeItem('appStats')}
 function recordActivity(type){
@@ -147,10 +156,12 @@ function renderHome(){
         <span class="mh-goal">${m.goal}</span>
       </div>
       <div class="lesson-grid">
-        ${ls.map(l=>`
-          <div class="lesson-card lc-${l.color}" data-id="${l.id}" onclick="openLesson(${l.id})">
+        ${ls.map(l=>{
+          const locked=isLessonLocked(l.id);
+          return `
+          <div class="lesson-card lc-${l.color} ${locked?'lc-locked':''}" data-id="${l.id}" onclick="${locked?'window.toast(\'🔒 Avval '+(l.id-1)+'-darsni tugating\',\'warning\')':'openLesson('+l.id+')'}">
             <div class="lc-top">
-              <div class="lc-icon" style="background:${colorMap[l.color]}22">${l.icon}</div>
+              <div class="lc-icon" style="background:${colorMap[l.color]}22">${locked?'🔒':l.icon}</div>
               <span class="lc-num" style="color:${colorMap[l.color]}">${l.week}</span>
               <div class="lc-done ${isDone(l.id)?'show':''}">✓</div>
             </div>
@@ -161,8 +172,9 @@ function renderHome(){
               <span class="lc-chip">${l.duration}</span>
               <span class="lc-chip">${l.objectives.length} maqsad</span>
             </div>
-          </div>
-        `).join('')}
+            ${locked?'<div class="lc-lock-overlay"><div class="lc-lock-icon">🔒</div><div class="lc-lock-text">Avval '+(l.id-1)+'-darsni tugating</div></div>':''}
+          </div>`;
+        }).join('')}
       </div>
     `;
     container.appendChild(sec);
@@ -171,6 +183,7 @@ function renderHome(){
 }
 
 function openLesson(id){
+  if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return;}
   currentLesson=LESSONS.find(l=>l.id===id);
   if(!currentLesson) return;
   chatHistory=[];quizAnswers={};quizSubmitted=false;
@@ -1253,7 +1266,9 @@ function prevLesson(){
 
 function nextLesson(){
   if(!currentLesson||currentLesson.id>=16)return;
-  const nextId=currentLesson.id+1,next=LESSONS.find(l=>l.id===nextId);
+  const nextId=currentLesson.id+1;
+  if(isLessonLocked(nextId)){window.toast('🔒 Avval '+currentLesson.id+'-darsni tugating','warning');return;}
+  const next=LESSONS.find(l=>l.id===nextId);
   if(next){openLesson(next.id);return;}
   const nm=ALL_LESSONS.find(l=>l.id===nextId)?.month;
   if(nm&&nm!==currentLesson.month)window.location.href=MONTH_PAGES[nm]+'#lesson-'+nextId;
@@ -1262,7 +1277,7 @@ function nextLesson(){
 function updateNavBtns(){
   const p=document.getElementById('prevBtn'),n=document.getElementById('nextBtn');
   if(p)p.disabled=!currentLesson||currentLesson.id<=1;
-  if(n)n.disabled=!currentLesson||currentLesson.id>=16;
+  if(n)n.disabled=!currentLesson||currentLesson.id>=16||isLessonLocked(currentLesson.id+1);
 }
 
 function toggleDone(){
@@ -1270,7 +1285,7 @@ function toggleDone(){
   const id=currentLesson.id,done=getDone(),idx=done.indexOf(id);
   if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
   else{done.push(id);localStorage.setItem(LS+'done',JSON.stringify(done));recordActivity('lesson');}
-  updateProgress();renderLessonHeader();
+  updateProgress();renderLessonHeader();updateNavBtns();
   const btn=document.querySelector('.mark-done-btn');
   if(btn){if(isDone(id)){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}else{btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}}
 }
@@ -1309,9 +1324,10 @@ function renderSidebar(){
           <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="darslarSub">
-          ${[{n:1,t:'1-oy: Poydevor',p:'month1.html'},{n:2,t:'2-oy: Qurilish',p:'month2.html'},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html'},{n:4,t:'4-oy: Mastery',p:'month4.html'}].map(m=>
-            `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${['📗','📗','📕','📙'][m.n-1]}</span>${m.t}</a>`
-          ).join('')}
+          ${[{n:1,t:'1-oy: Poydevor',p:'month1.html'},{n:2,t:'2-oy: Qurilish',p:'month2.html'},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html'},{n:4,t:'4-oy: Mastery',p:'month4.html'}].map(m=>{
+            const unlocked=isMonthUnlocked(m.n);
+            return `<a class="sidebar-sub-item ${unlocked?'':'sb-locked'}" href="${m.p}"><span style="font-size:14px">${unlocked?['📗','📗','📕','📙'][m.n-1]:'🔒'}</span>${m.t}</a>`
+          }).join('')}
         </div>
 
         <button class="sidebar-item" onclick="toggleSidebar();showSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
@@ -1384,7 +1400,10 @@ function initApp(){
   const hash=window.location.hash;
   if(hash&&hash.startsWith('#lesson-')){
     const id=parseInt(hash.replace('#lesson-',''));
-    if(!isNaN(id)&&LESSONS.find(l=>l.id===id))setTimeout(()=>openLesson(id),100);
+    if(!isNaN(id)&&LESSONS.find(l=>l.id===id)){
+      if(!isLessonLocked(id))setTimeout(()=>openLesson(id),100);
+      else window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');
+    }
   }
 }
 
