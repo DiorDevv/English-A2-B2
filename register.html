@@ -122,6 +122,6 @@ if(gt()){
   initGoogle();
 }
 </script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js?v=14').then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='installed'&&navigator.serviceWorker.controller&&location.reload()})}});</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='installed'&&navigator.serviceWorker.controller&&location.reload()})}});</script>
 </body>
 </html>
