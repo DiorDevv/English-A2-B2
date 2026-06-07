@@ -4,7 +4,7 @@ const tabLabels={
   theory:'📖 Nazariya',examples:'💡 Misollar',exercises:'✏️ Mashqlar',
   ai:'🤖 AI O\'qituvchi',quiz:'🎯 Test'
 };
-let currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
+var currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
 let aiMode='chat',isSpeaking=false,recognitionActive=false,currentRecognition=null;
 let ttsVoiceIdx=0,autoRead=false,speakRecognition=null,speakTranscript='';
 let _lastSpeakId=null;

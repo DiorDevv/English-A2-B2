@@ -76,7 +76,7 @@ var LESSONS=[];
         const links=navLinks[month];
         nav.innerHTML=
           (links[0]?`<a href="${links[0]}" class="month-nav-btn" style="color:var(--text3);border-color:var(--border2)">← ${monthMeta[month-1]?.title}:</a>`:'')+
-          `<a href="#dashboard" class="month-nav-btn" style="color:var(--gold);border-color:rgba(201,169,110,.25)">🏠 Bosh sahifa</a>`+
+          `<a href="#dashboard" onclick="_dashView='home'" class="month-nav-btn" style="color:var(--gold);border-color:rgba(201,169,110,.25)">🏠 Bosh sahifa</a>`+
           (links[1]?`<a href="${links[1]}" class="month-nav-btn" style="color:var(--amber);border-color:rgba(240,180,41,.25)">${monthMeta[month+1]?.title}: →</a>`:'');
       }
     }

@@ -32,7 +32,7 @@ function gm(){const s=gS(),sc=s.scores||{},ms=[{n:1,t:0,c:0},{n:2,t:0,c:0},{n:3,
   return ms.map(m=>({...m,avg:m.c?Math.round(m.t/m.c):0}));
 }
 
-let _dashView = 'home';
+var _dashView = 'home';
 function setDashView(view) {
   _dashView = view;
   document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
@@ -98,7 +98,7 @@ function renderStats(){
   <div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">Ma\'lumotlar har 10 soniyada saqlanadi</div>`;
 }
 
-let _dI=null;
+var _dI=null;
 async function rA(){
   const el=document.getElementById('root');
   const p0=el.querySelector('.dash-init');if(p0)p0.remove();
@@ -273,6 +273,8 @@ function renderDashSidebar(){
 function updateSidebarActive(){
   const hash=window.location.hash.slice(1)||'';
   document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  const sub=document.getElementById('dashDarslarSub');
+  const arrow=document.getElementById('dashDarslarArrow');
   if(!hash||hash==='dashboard'){
     if(_dashView==='stats'){
       const btn=document.getElementById('dashNavStats');
@@ -281,17 +283,20 @@ function updateSidebarActive(){
       const btn=document.getElementById('dashNavHome');
       if(btn)btn.classList.add('active');
     }
+    if(sub&&sub.classList.contains('open')){
+      sub.classList.remove('open');
+      if(arrow)arrow.style.transform='';
+    }
   }else if(hash.startsWith('month-')||hash.startsWith('lesson-')){
     const toggle=document.getElementById('dashDarslarToggle');
     if(toggle)toggle.classList.add('active');
-    const sub=document.getElementById('dashDarslarSub');
-    const arrow=document.getElementById('dashDarslarArrow');
     if(sub&&!sub.classList.contains('open')){
       sub.classList.add('open');
       if(arrow)arrow.style.transform='rotate(90deg)';
     }
   }
 }
+window.addEventListener('hashchange',updateSidebarActive);
 
 async function rD(){
   renderDashSidebar();
