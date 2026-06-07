@@ -32,28 +32,70 @@ function gm(){const s=gS(),sc=s.scores||{},ms=[{n:1,t:0,c:0},{n:2,t:0,c:0},{n:3,
   return ms.map(m=>({...m,avg:m.c?Math.round(m.t/m.c):0}));
 }
 
+let _dashView = 'home';
+function setDashView(view) {
+  _dashView = view;
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  const btn = document.getElementById('dashNav' + (view === 'home' ? 'Home' : 'Stats'));
+  if (btn) btn.classList.add('active');
+  rU();
+}
+
 function rU(){
-  const done=gD(),sh=gSH(),td=gS().activity?.[new Date().toISOString().split('T')[0]]||{lessonsDone:0,quizzesPassed:0,speakingCount:0};
-  const r=gk(),pct=Math.round(done.length/ALL_L.length*100),wk=ga(),mx=Math.max(...wk.map(d=>d.c),1),mS=gm();
-  const cir=339.292,off=cir-(pct/100)*cir;
-  const el=document.getElementById('root');
-  const p0=el.querySelector('.dash-init');if(p0)p0.remove();
-  el.innerHTML='';
-  const S=document.createElement('div');S.className='dash';
-  const cl=gcl();
+  const el = document.getElementById('root');
+  const p0 = el.querySelector('.dash-init'); if (p0) p0.remove();
+  el.innerHTML = '';
+  const S = document.createElement('div'); S.className = 'dash';
   const goalsHtml = typeof renderGoalBadge === 'function' ? '<div id="goalBadgeContainer" style="max-width:920px;margin:0 auto 1rem;padding:0 2rem">' + renderGoalBadge() + '</div>' : '';
-  S.innerHTML= goalsHtml + `
+  S.innerHTML = goalsHtml + (_dashView === 'stats' ? renderStats() : renderHome());
+  el.appendChild(S);
+}
+
+function renderHome(){
+  const done = gD(), sh = gSH(), r = gk(), pct = Math.round(done.length / ALL_L.length * 100);
+  const cir = 339.292, off = cir - (pct / 100) * cir;
+  const cl = gcl();
+  return `
   <div class="dp"><div class="dp-glow"></div><div class="dp-body">
     <div class="dp-ring-w"><svg viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A96E"/><stop offset="100%" stop-color="#E8C98A"/></linearGradient></defs><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${cir}" stroke-dashoffset="${off}" transform="rotate(-90,60,60)" style="filter:drop-shadow(0 0 6px rgba(201,169,110,.3));transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"/><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(201,169,110,.15)" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 8" transform="rotate(-90,60,60)"/></svg><div class="dp-ring-pct">${pct}<span>%</span></div></div>
-    <div class="dp-info">    <div class="dp-nm">${esc(gu()?.name||'English Learner')}</div><div class="dp-badges"><span class="dp-bg gold">A2 → B2</span><span class="dp-bg green">🔥 ${r} kun</span><span class="dp-bg teal">${done.length}/${ALL_L.length} dars</span></div><div class="dp-qs"><span><strong>${done.length}</strong> tugallangan</span><span class="dp-dot">·</span><span><strong>${sh.length}</strong> speaking</span><span class="dp-dot">·</span><span><strong>${Object.keys(gS().activity||{}).length}</strong> faol kun</span></div>${cl?`<div style="margin-top:10px"><span onclick="location='month${ALL_L.find(l=>l.id===cl.id)?.m||1}.html#lesson-${cl.id}'" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:10px;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#C9A96E,#E8C98A);color:#08090C;transition:all .2s;box-shadow:0 4px 16px rgba(201,169,110,.2)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 24px rgba(201,169,110,.3)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(201,169,110,.2)'">▶ ${esc(cl.title)}ni davom ettirish</span></div>`:''}</div>
+    <div class="dp-info"><div class="dp-nm">${esc(gu()?.name||'English Learner')}</div><div class="dp-badges"><span class="dp-bg gold">A2 → B2</span><span class="dp-bg green">🔥 ${r} kun</span><span class="dp-bg teal">${done.length}/${ALL_L.length} dars</span></div><div class="dp-qs"><span><strong>${done.length}</strong> tugallangan</span><span class="dp-dot">·</span><span><strong>${sh.length}</strong> speaking</span><span class="dp-dot">·</span><span><strong>${Object.keys(gS().activity||{}).length}</strong> faol kun</span></div>${cl?`<div style="margin-top:10px"><span onclick="location='month${ALL_L.find(l=>l.id===cl.id)?.m||1}.html#lesson-${cl.id}'" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:10px;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#C9A96E,#E8C98A);color:#08090C;transition:all .2s;box-shadow:0 4px 16px rgba(201,169,110,.2)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 24px rgba(201,169,110,.3)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(201,169,110,.2)'">▶ ${esc(cl.title)}ni davom ettirish</span></div>`:''}</div>
   </div></div>
   <div class="dg">${[{i:"📘",t:"1-oy: Poydevor",s:"6 dars · A2→B1",m:1,clr:"amber"},{i:"📗",t:"2-oy: Qurilish",s:"4 dars · B1",m:2,clr:"coral"},{i:"📕",t:"3-oy: Tezlashtirish",s:"4 dars · B1+",m:3,clr:"teal"},{i:"📙",t:"4-oy: Mastery",s:"2 dars · B2",m:4,clr:"purple"}].map((c,j)=>{const ld=ALL_L.filter(l=>l.m===c.m).filter(l=>iD(l.id)).length,lt=ALL_L.filter(l=>l.m===c.m).length;return`<div class="dg-c ${c.clr}" onclick="location='month${c.m}.html'" style="animation-delay:${j*0.08}s"><div class="dg-cbg"></div><div class="dg-ct"><span>${c.i}</span>${c.t}</div><div class="dg-cs">${c.s}</div><div class="dg-cbar"><div style="width:${ld/lt*100}%"></div></div><div class="dg-cst"><span>${ld}/${lt}</span><span>${Math.round(ld/lt*100)}%</span></div></div>`}).join('')}</div>
+  <div class="dx"><div class="dx-h"><span>📋 Barcha darslar</span><span class="dx-hr">${done.length}/${ALL_L.length} tugatilgan</span></div><div class="dl">${ALL_L.map((l,i)=>{const dd=iD(l.id),clr=CX[l.clr];return`<a href="month${l.m}.html#lesson-${l.id}" class="dl-d ${dd?'done':''}" style="animation-delay:${i*0.035}s;${dd?`border-color:${clr}44`:'border-color:rgba(255,255,255,.04)'}"><span class="dl-e">${l.ico}</span><span class="dl-n">${l.title}</span><span class="dl-s">${dd?'✓':''}</span></a>`}).join('')}</div></div>`;
+}
+
+function renderStats(){
+  const done = gD(), sh = gSH(), s = gS();
+  const td = s.activity?.[new Date().toISOString().split('T')[0]] || {lessonsDone:0, quizzesPassed:0, speakingCount:0};
+  const r = gk(), wk = ga(), mx = Math.max(...wk.map(d => d.c), 1), mS = gm();
+  const aps = typeof getAchievementStats === 'function' ? getAchievementStats() : {total: 0, earned: 0, earnedIds: [], xp: 0};
+  const e = aps.earnedIds || [];
+  const x = aps.xp || 0;
+  const lvl = typeof xpEngine !== 'undefined' ? xpEngine.getLevel(x) : {title: 'A2 Boshlovchi', icon: '🌱', progress: 0, nextTitle: null};
+  const xpStats = typeof xpEngine !== 'undefined' ? xpEngine.getStats() : null;
+  const xpSources = typeof xpEngine !== 'undefined' ? xpEngine.getSources() : {};
+  const topSources = Object.entries(xpSources).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const sourceIcons = {theory: '📖', examples: '💡', exercise: '✏️', quiz: '🎯', quiz_perfect: '🎯', lesson_done: '📚', speaking: '🎤', speaking_score: '⭐', speaking_high: '🏆', drill: '🔄', flashcard: '🃏', srs: '🧠', chat: '💬', writing: '✍️', grammar: '📝', streak: '🔥', listening: '👂', dialogue: '💬', pronunciation: '🔊', pron_correct: '✅', listening_high: '🏆', writing_score: '⭐'};
+  return `
   <div class="dx"><div class="dx-h"><span>📈 Haftalik faollik</span><span class="dx-hr">so\'nggi 7 kun</span></div><div class="dch">${wk.map((d,i)=>`<div class="dch-b" style="animation-delay:${i*0.07}s"><div class="dch-f" style="height:${Math.max(d.c/mx*100,3)}%"></div><div class="dch-l">${d.l}</div></div>`).join('')}</div></div>
-  <div class="dx"><div class="dx-h"><span>🏆 Yutuqlar va XP</span><span class="dx-hr">${typeof getAchievementStats==='function'?getAchievementStats().earned+'/'+getAchievementStats().total+' ta':'0/0'}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${(()=>{const aps=typeof getAchievementStats==='function'?getAchievementStats():{total:0,earned:0,earnedIds:[],xp:0};const e=aps.earnedIds||[],x=aps.xp||0;const lvl=typeof xpEngine!=='undefined'?xpEngine.getLevel(x):{title:'A2 Boshlovchi',icon:'🌱',progress:0,nextTitle:null};return`<div onclick="if(typeof showAchievementsModal==='function')showAchievementsModal()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all.2s" onmouseover="this.style.borderColor='rgba(201,169,110,.25)';this.style.background='rgba(201,169,110,.04)'" onmouseout="this.style.borderColor='var(--border2)';this.style.background='var(--bg3)'"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">🏆</span><div><div style="font-size:10px;color:var(--text3)">Yutuqlar</div><div style="font-size:16px;font-weight:700;color:var(--gold)">${e.length}</div></div></div><div style="font-size:10px;color:var(--text3)">${e.length} ta yutuq ochilgan</div><div style="height:4px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden"><div style="height:100%;width:${Math.min(e.length/aps.total*100,100)}%;background:linear-gradient(90deg,var(--gold),#E8C98A);border-radius:3px"></div></div></div><div onclick="if(typeof showLeaderboardModal==='function')showLeaderboardModal()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all.2s" onmouseover="this.style.borderColor='rgba(201,169,110,.25)';this.style.background='rgba(201,169,110,.04)'" onmouseout="this.style.borderColor='var(--border2)';this.style.background='var(--bg3)'"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">${lvl.icon}</span><div><div style="font-size:10px;color:var(--text3)">${lvl.title}</div><div style="font-size:16px;font-weight:700;color:var(--gold)">${x} XP</div></div></div><div style="font-size:10px;color:var(--text3)">${lvl.nextTitle?'Keyingi: '+lvl.nextTitle+' · '+lvl.xpToNext+' XP qoldi':'💎 Eng yuqori daraja!'}</div><div style="height:4px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden"><div style="height:100%;width:${lvl.progress}%;background:linear-gradient(90deg,#2DD4B0,#4ADE80);border-radius:3px"></div></div></div>`})()}</div></div>
+  <div class="dx"><div class="dx-h"><span>🏆 Yutuqlar va XP</span><span class="dx-hr">${e.length}/${aps.total} ta</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div onclick="if(typeof showAchievementsModal==='function')showAchievementsModal()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all.2s" onmouseover="this.style.borderColor='rgba(201,169,110,.25)';this.style.background='rgba(201,169,110,.04)'" onmouseout="this.style.borderColor='var(--border2)';this.style.background='var(--bg3)'"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">🏆</span><div><div style="font-size:10px;color:var(--text3)">Yutuqlar</div><div style="font-size:16px;font-weight:700;color:var(--gold)">${e.length}</div></div></div><div style="font-size:10px;color:var(--text3)">${e.length} ta yutuq ochilgan</div><div style="height:4px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden"><div style="height:100%;width:${Math.min(e.length/aps.total*100,100)}%;background:linear-gradient(90deg,var(--gold),#E8C98A);border-radius:3px"></div></div></div>
+    <div onclick="if(typeof showLeaderboardModal==='function')showLeaderboardModal()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all.2s" onmouseover="this.style.borderColor='rgba(201,169,110,.25)';this.style.background='rgba(201,169,110,.04)'" onmouseout="this.style.borderColor='var(--border2)';this.style.background='var(--bg3)'"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:20px">📊</span><div><div style="font-size:10px;color:var(--text3)">Daraja</div><div style="font-size:16px;font-weight:700;color:var(--gold)">${lvl.icon} ${lvl.title}</div></div></div><div style="font-size:10px;color:var(--text3)">${lvl.nextTitle?lvl.xpToNext+' XP qoldi':'Maksimal daraja!'}</div><div style="height:4px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden"><div style="height:100%;width:${lvl.progress}%;background:linear-gradient(90deg,var(--gold),#E8C98A);border-radius:3px"></div></div></div>
+  </div></div>
   <div class="dx2"><div class="dx"><div class="dx-h"><span>🎯 Oy natijalari</span></div>${mS.map((m,i)=>{const mc=MN[m.n],clr=CX[mc.clr];const ld=ALL_L.filter(l=>l.m===m.n).filter(l=>iD(l.id)).length,lt=ALL_L.filter(l=>l.m===m.n).length;return`<div class="dm" style="animation-delay:${i*0.08}s"><span class="dm-l" style="color:${clr}">${mc.n}</span><div class="dm-bg"><div class="dm-f" style="width:${m.avg}%;background:${clr}"></div></div><span class="dm-v">${m.avg}%</span><span class="dm-s">${ld}/${lt}</span></div>`}).join('')}</div><div class="dx"><div class="dx-h"><span>📋 Bugun</span></div><div class="dt">${[{i:"📚",l:"Darslar",v:td.lessonsDone},{i:"🎯",l:"Testlar",v:td.quizzesPassed},{i:"🎤",l:"Speaking",v:td.speakingCount}].map(d=>`<div class="dt-i"><span>${d.i} ${d.l}</span><span class="dt-v">${d.v}</span></div>`).join('')}</div>${(()=>{const sm=mS.filter(m=>m.avg>0);if(sm.length<1)return'';const ss=[...sm].sort((a,b)=>b.avg-a.avg);const b=ss[0],w=ss[ss.length-1];return`<div class="dx-h" style="margin-top:1rem"><span>⚡ Tahlil</span></div><div class="da"><div class="da-i da-good"><span>✅ Kuchli</span><span style="color:${CX[MN[b.n].clr]};font-weight:700">${MN[b.n].n} · ${b.avg}%</span></div><div class="da-i da-warn"><span>🔧 Ishlash kerak</span><span style="color:${CX[MN[w.n].clr]};font-weight:700">${MN[w.n].n} · ${w.avg}%</span></div></div>`})()}</div></div>
-  <div class="dx"><div class="dx-h"><span>📋 Barcha darslar</span><span class="dx-hr">${done.length}/${ALL_L.length} tugatilgan</span></div><div class="dl">${ALL_L.map((l,i)=>{const dd=iD(l.id),clr=CX[l.clr];return`<a href="month${l.m}.html#lesson-${l.id}" class="dl-d ${dd?'done':''}" style="animation-delay:${i*0.035}s;${dd?`border-color:${clr}44`:'border-color:rgba(255,255,255,.04)'}"><span class="dl-e">${l.ico}</span><span class="dl-n">${l.title}</span><span class="dl-s">${dd?'✓':''}</span></a>`}).join('')}</div></div>
-  ${sh.length?`<div class="dx"><div class="dx-h"><span>🎤 Speaking tarixi</span><span class="dx-hr">${sh.reduce((s,x)=>s+(x.duration||0),0)>60?Math.round(sh.reduce((s,x)=>s+(x.duration||0),0)/60)+' daqiqa':sh.reduce((s,x)=>s+(x.duration||0),0)+' soniya'} · ${sh.reduce((s,x)=>s+(x.words||0),0)} so'z</span></div><div class="ds">${sh.slice(-5).reverse().map(h=>{const ll=ALL_L.find(l=>l.id===h.lessonId);return`<div class="ds-i" onclick="location='month${ll?.m||1}.html#lesson-${h.lessonId||1}'"><span class="ds-c" style="${h.score?'background:rgba(45,212,176,.12);color:#2DD4B0':'background:rgba(100,116,139,.08);color:#94A3B8'}">${h.score?h.score+'/10':'🎤'}</span><span class="ds-t">${esc(h.lessonTitle||h.topic||'Speaking')}</span><span class="ds-m">${h.duration>60?Math.round(h.duration/60)+'m':h.duration+'s'} · ${h.words||0}w</span></div>`}).join('')}</div></div>`:''}`;
-  el.appendChild(S);
+  ${xpStats ? `
+  <div class="dx"><div class="dx-h"><span>⭐ XP Tahlili</span><span class="dx-hr">Bugun ${xpStats.today}/${xpStats.dailyCap} · Haftalik ${xpStats.weekly}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem"><div style="font-size:10px;color:var(--text3)">Jami XP</div><div style="font-size:22px;font-weight:700;color:var(--gold);margin-top:4px">${xpStats.total}</div></div>
+      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem"><div style="font-size:10px;color:var(--text3)">Daraja</div><div style="font-size:18px;font-weight:700;color:var(--teal);margin-top:4px">${lvl.icon} ${lvl.title}</div><div style="font-size:10px;color:var(--text3);margin-top:4px">${lvl.nextTitle?lvl.xpToNext+' XP → '+lvl.nextTitle:'🏆 Maksimal'}</div></div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1rem"><div style="font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px">📊 XP manbalari (top 5)</div>${topSources.length?topSources.map(([src,amt])=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px"><span>${sourceIcons[src]||'📌'}</span><span style="flex:1;color:var(--text2)">${src}</span><span style="font-weight:600;color:var(--gold)">+${amt}</span></div>`).join(''):'<div style="font-size:12px;color:var(--text3);padding:4px 0">Hali XP yo\'q</div>'}</div>
+  </div>` : ''}
+  ${sh.length ? `
+  <div class="dx"><div class="dx-h"><span>🎤 Speaking tarixi</span><span class="dx-hr">${sh.reduce((s,x)=>s+(x.duration||0),0)>60?Math.round(sh.reduce((s,x)=>s+(x.duration||0),0)/60)+' daqiqa':sh.reduce((s,x)=>s+(x.duration||0),0)+' soniya'} · ${sh.reduce((s,x)=>s+(x.words||0),0)} so'z</span></div>
+    <div class="ds">${sh.slice(-5).reverse().map(h=>{const ll=ALL_L.find(l=>l.id===h.lessonId);return`<div class="ds-i" onclick="location='month${ll?.m||1}.html#lesson-${h.lessonId||1}'"><span class="ds-c" style="${h.score?'background:rgba(45,212,176,.12);color:#2DD4B0':'background:rgba(100,116,139,.08);color:#94A3B8'}">${h.score?h.score+'/10':'🎤'}</span><span class="ds-t">${esc(h.lessonTitle||h.topic||'Speaking')}</span><span class="ds-m">${h.duration>60?Math.round(h.duration/60)+'m':h.duration+'s'} · ${h.words||0}w</span></div>`}).join('')}</div>
+  </div>` : ''}
+  <div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">Ma\'lumotlar har 10 soniyada saqlanadi</div>`;
 }
 
 let _dI=null;
@@ -155,10 +197,8 @@ function toggleDashDarslar(){
   sub.classList.toggle('open');
   arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
 }
-function showDashStats(){
-  const sec=document.querySelector('.dx,.dg,.dp');
-  if(sec)sec.scrollIntoView({behavior:'smooth'});
-}
+function showDashStats(){ setDashView('stats') }
+function showDashHome(){ setDashView('home') }
 function showDashSettings(){
   if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
@@ -192,8 +232,8 @@ function renderDashSidebar(){
       </div>
       <nav class="sidebar-nav">
         <div class="sidebar-section-title">Navigatsiya</div>
-        <button class="sidebar-item" onclick="toggleDashSidebar();location.href='/'"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
-        <button class="sidebar-item" onclick="toggleDashSidebar();showDashStats()"><span class="sidebar-item-icon">📊</span>Statistika</button>
+        <button class="sidebar-item" id="dashNavHome" onclick="toggleDashSidebar();showDashHome()"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</button>
+        <button class="sidebar-item" id="dashNavStats" onclick="toggleDashSidebar();showDashStats()"><span class="sidebar-item-icon">📊</span>Statistika</button>
         <button class="sidebar-item" onclick="toggleDashSidebar();showAchievementsModal()"><span class="sidebar-item-icon">🏆</span>Yutuqlar <span style="margin-left:auto;font-size:10px;background:var(--bg4);padding:2px 8px;border-radius:8px;color:var(--gold)">${getAchievementStats().earned}/${getAchievementStats().total}</span></button>
         <button class="sidebar-item" onclick="toggleDashSidebar();showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">${typeof xpEngine!=='undefined'?xpEngine.getLevel().icon+' '+(xpEngine.getLevel().title||'A2'):'🌱 A2'}</span></button>
 
@@ -225,6 +265,9 @@ async function rD(){
   if(user&&user.role==='admin'){rA();return}
   await flp();
   if (typeof checkAchievements === 'function') checkAchievements();
+  _dashView = 'home';
+  const homeBtn = document.getElementById('dashNavHome');
+  if (homeBtn) homeBtn.classList.add('active');
   rU();
 }
 document.addEventListener('DOMContentLoaded',rD);
