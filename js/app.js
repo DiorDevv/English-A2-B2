@@ -1142,8 +1142,8 @@ async function fetchProgress(){
     const d=await af('/progress',{},{silent:true});
     if(d&&d.startLesson){
       const oldStart=parseInt(localStorage.getItem('eng_startLesson'))||1;
-      localStorage.setItem('eng_startLesson',String(d.startLesson));
       if(d.startLesson<oldStart){
+        localStorage.setItem('eng_startLesson',String(d.startLesson));
         const done=getDone().filter(id=>id<d.startLesson);
         localStorage.setItem(LS+'done',JSON.stringify(done));
         if(d.xp!==undefined)localStorage.setItem('eng_xp',String(d.xp));
@@ -1156,6 +1156,8 @@ async function fetchProgress(){
           }
           localStorage.setItem('eng_xpClaims',JSON.stringify(claims));
         }catch(_){localStorage.removeItem('eng_xpClaims')}
+      }else{
+        localStorage.setItem('eng_startLesson',String(d.startLesson));
       }
     }
     if(d){
