@@ -39,6 +39,7 @@ var LESSONS=[];
         if(hash==='admin'&&typeof rA==='function')rA();
         else rU();
       }
+      if(typeof updateSidebarActive==='function')updateSidebarActive();
       return;
     }
 
@@ -79,6 +80,8 @@ var LESSONS=[];
           (links[1]?`<a href="${links[1]}" class="month-nav-btn" style="color:var(--amber);border-color:rgba(240,180,41,.25)">${monthMeta[month+1]?.title}: →</a>`:'');
       }
     }
+
+    if(typeof updateSidebarActive==='function')updateSidebarActive();
 
     /* initApp renders lesson cards, then open lesson if hash has lesson id */
     if(lessonId){
