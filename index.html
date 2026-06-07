@@ -222,6 +222,6 @@ function handleLogout(){
   window.location='/login.html';
 }
 </script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js?v=10').then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='installed'&&navigator.serviceWorker.controller&&location.reload()})}});</script>
+<script>if('serviceWorker'in navigator&&!window.__swRegister)navigator.serviceWorker.register('/sw.js').then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='activated'&&location.reload()})}});</script>
 </body>
 </html>

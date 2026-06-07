@@ -1372,7 +1372,14 @@ document.addEventListener('keydown',e=>{
 function initApp(){
   renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
-  fetchProgress().then(()=>{if(typeof checkAchievements==='function')checkAchievements();renderHome()}).catch(()=>renderHome());
+  fetchProgress().then(()=>{
+    if(typeof checkAchievements==='function')checkAchievements();
+    renderHome();
+  }).catch(()=>renderHome());
+  setTimeout(()=>{
+    const c=document.getElementById('lesson-cards-container');
+    if(c&&!c.children.length)renderHome();
+  },1500);
 }
 
 /* Hash routing handled by router.js */
