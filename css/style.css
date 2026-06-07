@@ -707,3 +707,642 @@ input,button,select,textarea,a{touch-action:manipulation}
   .sidebar-panel{width:260px}
   .sidebar-toggle.open{left:260px}
 }
+
+/* ═══════════════════════════════════
+   PREMIUM 3D + GLASSMORPHISM UPGRADE
+   ═══════════════════════════════════ */
+
+/* ── Dash container 3D perspective ── */
+.dash{
+  perspective:1200px;
+}
+.dash > div{
+  animation:du .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+.dash > div:nth-child(2){animation-delay:.05s}
+.dash > div:nth-child(3){animation-delay:.1s}
+.dash > div:nth-child(4){animation-delay:.15s}
+.dash > div:nth-child(5){animation-delay:.2s}
+.dash > div:nth-child(6){animation-delay:.25s}
+.dash > div:nth-child(7){animation-delay:.3s}
+.dash > div:nth-child(8){animation-delay:.35s}
+
+/* ── Profile card 3D hover + float ── */
+.dp{
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,0,.2,1), box-shadow .5s ease !important;
+  animation:float 6s ease-in-out infinite !important;
+}
+.dp:hover{
+  transform:rotateX(2deg) rotateY(-2deg) translateY(-6px) !important;
+  box-shadow:0 30px 80px rgba(201,169,110,.15), 0 0 0 1px rgba(201,169,110,.2) !important;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.dp-ring-w{
+  filter:drop-shadow(0 0 20px rgba(201,169,110,.2));
+  transition:filter .5s ease;
+}
+.dp:hover .dp-ring-w{
+  filter:drop-shadow(0 0 40px rgba(201,169,110,.35));
+}
+.dp::before,
+.dp::after{
+  transition:opacity .5s ease;
+}
+.dp:hover::before{
+  opacity:1 !important;
+}
+.dp-ring-pct{
+  text-shadow:0 0 30px rgba(201,169,110,.3);
+}
+
+/* ── Month cards 3D ── */
+.dg{
+  perspective:1000px;
+}
+.dg-c{
+  transition:all .4s cubic-bezier(.4,0,.2,1) !important;
+  transform-style:preserve-3d;
+  position:relative;
+  overflow:hidden;
+}
+.dg-c::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.03) 50%,transparent 60%);
+  background-size:200% 200%;
+  opacity:0;
+  transition:opacity .4s;
+  pointer-events:none;
+}
+.dg-c:hover::after{
+  opacity:1;
+  background-position:100% 100%;
+}
+.dg-c:hover{
+  transform:rotateX(3deg) rotateY(-3deg) translateY(-8px) scale(1.02) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(201,169,110,.15) !important;
+}
+.dg-c:active{
+  transform:rotateX(0) rotateY(0) translateY(-2px) scale(.98) !important;
+}
+.dg-cbg{
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.dg-c:hover .dg-cbg{
+  transform:scale(1.15);
+}
+
+/* ── Section cards glassmorphism ── */
+.dx{
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:all .4s cubic-bezier(.4,0,.2,1) !important;
+  transform-style:preserve-3d;
+}
+.dx:hover{
+  transform:translateY(-3px) !important;
+  box-shadow:0 16px 48px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  border-color:rgba(201,169,110,.12) !important;
+}
+.dx-h{
+  position:relative;
+}
+.dx-h::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,var(--gold-d),transparent);
+  opacity:0;
+  transition:opacity .4s;
+}
+.dx:hover .dx-h::after{
+  opacity:.4;
+}
+
+/* ── Chart bars premium ── */
+.dch-b{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.dch-b:hover .dch-f{
+  filter:brightness(1.3);
+  transform:scaleX(1.06);
+}
+.dch-f{
+  transition:all .4s cubic-bezier(.4,0,.2,1) !important;
+  position:relative;
+  overflow:hidden;
+}
+.dch-f::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  animation:shimmer-bar 3s ease-in-out infinite;
+}
+@keyframes shimmer-bar{
+  0%,100%{left:-100%}
+  50%{left:200%}
+}
+
+/* ── Lesson list 3D ── */
+.dl-d{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+  transform-style:preserve-3d;
+}
+.dl-d:hover{
+  transform:translateX(6px) scale(1.02) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.25) !important;
+  border-color:rgba(201,169,110,.2) !important;
+}
+.dl-d.done{
+  position:relative;
+}
+.dl-d.done::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,rgba(74,222,128,.04),transparent 50%);
+  pointer-events:none;
+}
+
+/* ── Sidebar premium upgrade ── */
+.sidebar-panel{
+  background:linear-gradient(180deg,var(--bg2) 0%,var(--bg3) 100%) !important;
+  border-right:1px solid var(--border) !important;
+  box-shadow:4px 0 60px rgba(0,0,0,.5), inset -1px 0 0 rgba(201,169,110,.06);
+}
+.sidebar-header{
+  background:linear-gradient(180deg,var(--bg3),transparent);
+  border-bottom:1px solid var(--border) !important;
+  position:relative;
+}
+.sidebar-header::after{
+  content:'';
+  position:absolute;
+  bottom:-1px;
+  left:10%;
+  right:10%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-d),transparent);
+  opacity:.3;
+}
+.sidebar-avatar{
+  box-shadow:0 4px 16px rgba(201,169,110,.25);
+  transition:all .3s ease;
+}
+.sidebar-avatar:hover{
+  transform:scale(1.1) rotate(-5deg);
+  box-shadow:0 6px 24px rgba(201,169,110,.35);
+}
+.sidebar-item{
+  position:relative;
+  overflow:hidden;
+}
+.sidebar-item::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:50%;
+  width:3px;
+  height:0;
+  background:var(--gold);
+  border-radius:0 3px 3px 0;
+  transition:height .3s ease, top .3s ease;
+}
+.sidebar-item:hover::before{
+  height:60%;
+  top:20%;
+}
+.sidebar-item.active::before{
+  height:70%;
+  top:15%;
+  box-shadow:0 0 12px rgba(201,169,110,.4);
+}
+.sidebar-item.active{
+  background:linear-gradient(90deg,rgba(201,169,110,.1),transparent) !important;
+  font-weight:600;
+  text-shadow:0 0 20px rgba(201,169,110,.15);
+}
+.sidebar-toggle{
+  transition:all .35s cubic-bezier(.4,0,.2,1) !important;
+  border-color:var(--gold-d) !important;
+  box-shadow:4px 0 24px rgba(0,0,0,.5), inset 0 0 20px rgba(201,169,110,.05);
+}
+.sidebar-toggle:hover{
+  box-shadow:4px 0 32px rgba(0,0,0,.5), inset 0 0 30px rgba(201,169,110,.1) !important;
+}
+.sidebar-toggle.open{
+  box-shadow:0 0 30px rgba(201,169,110,.4), inset 0 0 20px rgba(201,169,110,.15) !important;
+}
+
+/* ── Speaking history 3D ── */
+.ds-i{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+  transform-style:preserve-3d;
+}
+.ds-i:hover{
+  transform:translateX(8px) scale(1.01) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.2) !important;
+  border-color:rgba(201,169,110,.12) !important;
+}
+
+/* ── Modal glassmorphism ── */
+div[style*="position:fixed"][style*="z-index:2000"],
+div[style*="position:fixed"][style*="z-index:1000"]{
+  backdrop-filter:blur(8px) !important;
+  -webkit-backdrop-filter:blur(8px) !important;
+}
+div[style*="position:fixed"][style*="z-index:2000"] > div > div,
+div[style*="position:fixed"][style*="z-index:1000"] > div > div{
+  box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(201,169,110,.08) !important;
+  border:1px solid rgba(201,169,110,.1) !important;
+}
+
+/* ── Buttons premium glow ── */
+.check-btn,.submit-quiz-btn{
+  position:relative;
+  overflow:hidden;
+}
+.check-btn::after,.submit-quiz-btn::after{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 60%);
+  opacity:0;
+  transition:opacity .4s;
+  pointer-events:none;
+}
+.check-btn:hover::after,.submit-quiz-btn:hover::after{
+  opacity:1;
+}
+
+/* ── Send button 3D ── */
+.send-btn{
+  position:relative;
+  overflow:hidden;
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.send-btn::after{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(45,212,176,.15) 0%,transparent 60%);
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.send-btn:hover::after{
+  opacity:1;
+}
+.send-btn:hover{
+  transform:translateY(-2px) scale(1.02) !important;
+  box-shadow:0 8px 28px rgba(45,212,176,.2) !important;
+}
+
+/* ── Lesson cards enhanced 3D ── */
+.lesson-card{
+  transition:all .4s cubic-bezier(.4,0,.2,1) !important;
+  transform-style:preserve-3d;
+}
+.lesson-card:hover{
+  transform:rotateX(2deg) rotateY(-2deg) translateY(-6px) scale(1.02) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(201,169,110,.1) !important;
+}
+.lesson-card:active{
+  transform:rotateX(0) rotateY(0) translateY(-2px) scale(.98) !important;
+}
+
+/* ── Tab active premium ── */
+.tab.active{
+  text-shadow:0 0 20px rgba(201,169,110,.15);
+}
+
+/* ── Month section heads 3D ── */
+.month-head{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.month-head:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+/* ── Speaking record button premium ── */
+.speak-record-btn{
+  transition:all .35s cubic-bezier(.4,0,.2,1) !important;
+  position:relative;
+  overflow:hidden;
+}
+.speak-record-btn::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.08),transparent 70%);
+  opacity:0;
+  transition:opacity .3s;
+}
+.speak-record-btn:hover::after{
+  opacity:1;
+}
+.speak-record-btn.recording{
+  animation:pulse-glow 1.2s ease-in-out infinite !important;
+}
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.3), 0 0 20px rgba(248,113,113,.1)}
+  50%{box-shadow:0 0 0 16px rgba(248,113,113,0), 0 0 40px rgba(248,113,113,.15)}
+}
+
+/* ── Theory intro enhanced ── */
+.theory-intro{
+  transition:all .3s ease;
+}
+.theory-intro:hover{
+  border-left-color:var(--gold) !important;
+  transform:translateX(3px);
+}
+
+/* ── Example items 3D ── */
+.example-item{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.example-item:hover{
+  transform:translateX(5px) scale(1.005) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.2) !important;
+}
+
+/* ── Quiz question enhanced ── */
+.quiz-question{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.quiz-question:hover{
+  transform:translateX(3px);
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+
+/* ── Gradient text shimmer for titles ── */
+.dp-nm{
+  background:linear-gradient(135deg,#F0EDE6 0%,var(--gold-l) 40%,var(--gold) 60%,#F0EDE6 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200% 200%;
+  animation:shimmer-text 4s ease-in-out infinite;
+}
+@keyframes shimmer-text{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+/* ── Goal badge premium ── */
+#goalBadgeContainer > div{
+  animation:float 5s ease-in-out infinite !important;
+  transition:all .3s ease !important;
+}
+#goalBadgeContainer > div:hover{
+  transform:translateY(-3px) !important;
+  box-shadow:0 12px 40px rgba(0,0,0,.3) !important;
+}
+
+/* ── Toast premium ── */
+.toast{
+  border:1px solid rgba(201,169,110,.12) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,.5) !important;
+}
+
+/* ── Vocab card 3D premium ── */
+.vocab-card{
+  perspective:800px !important;
+}
+.vocab-card-inner{
+  transition:transform .6s cubic-bezier(.4,0,.2,1) !important;
+}
+
+/* ── Exercise block enhanced ── */
+.exercise-block{
+  transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+}
+.exercise-block:hover{
+  border-color:rgba(201,169,110,.1) !important;
+  box-shadow:0 8px 32px rgba(0,0,0,.2) !important;
+}
+
+/* ── Chat messages 3D ── */
+.chat-msg{
+  transition:all .2s ease !important;
+}
+.chat-msg:hover{
+  transform:translateX(2px);
+}
+
+/* ── AI mode toggle premium ── */
+.ai-mode-toggle{
+  box-shadow:0 4px 16px rgba(0,0,0,.2) !important;
+}
+.mode-btn.active{
+  box-shadow:0 2px 16px rgba(45,212,176,.15) !important;
+}
+
+/* ── Quick prompt buttons ── */
+.qp-btn{
+  transition:all .25s cubic-bezier(.4,0,.2,1) !important;
+}
+.qp-btn:hover{
+  transform:translateY(-2px) scale(1.02) !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2) !important;
+}
+
+/* ── Dashboard grid element base styles ── */
+.dg-c{
+  cursor:pointer;
+  user-select:none;
+}
+.dg-cbg{
+  pointer-events:none;
+}
+.dg-ct{
+  font-weight:600;
+}
+.dg-cs{
+  font-size:12px;
+  opacity:.7;
+}
+.dg-cbar{
+  border-radius:4px;
+  overflow:hidden;
+}
+.dg-cst{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+}
+.dx-h{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:600;
+  padding-bottom:10px;
+  margin-bottom:12px;
+  border-bottom:1px solid var(--border2);
+}
+.dx-hr{
+  font-size:10px;
+  font-weight:400;
+  opacity:.6;
+}
+.dch{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  height:120px;
+}
+.dch-b{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+  justify-content:flex-end;
+}
+.dch-f{
+  width:100%;
+  max-width:40px;
+  border-radius:5px 5px 0 0;
+}
+.dch-l{
+  font-size:10px;
+  margin-top:6px;
+  opacity:.6;
+  font-family:var(--font-mono);
+}
+.dm{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:6px;
+}
+.dm-l{
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:600;
+  min-width:32px;
+}
+.dm-bg{
+  flex:1;
+  height:6px;
+  background:rgba(255,255,255,.04);
+  border-radius:4px;
+  overflow:hidden;
+}
+.dm-f{
+  height:100%;
+  border-radius:4px;
+  transition:width .5s ease;
+}
+.dm-v{
+  font-family:var(--font-mono);
+  font-size:11px;
+  min-width:32px;
+  text-align:right;
+}
+.dm-s{
+  font-family:var(--font-mono);
+  font-size:10px;
+  min-width:36px;
+  text-align:right;
+  opacity:.5;
+}
+.dt{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.dt-i{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 10px;
+  border-radius:6px;
+  background:var(--bg3);
+  font-size:12px;
+}
+.dt-v{
+  font-weight:600;
+}
+.da{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.da-i{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;
+}
+.da-good{
+  background:rgba(74,222,128,.06);
+  border:1px solid rgba(74,222,128,.1);
+}
+.da-warn{
+  background:rgba(240,180,41,.06);
+  border:1px solid rgba(240,180,41,.1);
+}
+.dl{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.dl-d{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:11px;
+  text-decoration:none;
+  transition:all .15s;
+}
+.dl-e{
+  font-size:14px;
+}
+.dl-n{
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.dl-s{
+  font-size:10px;
+  font-weight:600;
+}
+.dx2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media(max-width:768px){
+  .dx2{grid-template-columns:1fr}
+  .dch{height:80px}
+  .dm{margin-bottom:4px}
+  .dm-l{min-width:28px;font-size:9px}
+  .dm-v{min-width:28px;font-size:10px}
+  .dm-s{display:none}
+}
