@@ -52,6 +52,7 @@ td{padding:8px 6px;border-bottom:1px solid rgba(100,116,139,.04);color:var(--t2)
 tbody tr{cursor:pointer;transition:background .1s}
 tbody tr:hover{background:rgba(129,140,248,.03)}
 tbody tr.sel{background:rgba(129,140,248,.06)}
+tbody tr.me{background:rgba(129,140,248,.04);outline:1px solid rgba(129,140,248,.12);outline-offset:-1px}
 .bg{display:inline-block;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600}
 .bg-admin{background:rgba(129,140,248,.1);color:var(--p);border:1px solid rgba(129,140,248,.18)}
 .bg-user{background:rgba(100,116,139,.08);color:var(--t3);border:1px solid var(--br2)}
@@ -133,7 +134,8 @@ tbody tr.sel{background:rgba(129,140,248,.06)}
 <div class="ad">
   <div class="tp">
     <h1>⚙️ Admin panel</h1>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="meBadge" style="font-size:11px;color:var(--t3);display:none"></span>
       <a href="/" class="btn btn-g btn-sm">← Dashboard</a>
       <button class="btn btn-g btn-sm" onclick="ld()">🔄</button>
       <button class="btn btn-g btn-sm" onclick="ho()">Chiqish</button>
@@ -145,12 +147,29 @@ tbody tr.sel{background:rgba(129,140,248,.06)}
 const A=window.location.origin+'/api';
 if(!localStorage.getItem('eng_token')&&!localStorage.getItem('token'))window.location='/login.html';
 
+let ME=null;
 let ST={sr:'',rl:'',lv:'',pg:1,so:'created_at',sd:'desc',lm:20,sel:new Set(),tb:'us',tl:0,at:'',asr:''};
 let _dt=null;
 
 function getToken(){return localStorage.getItem('eng_token')||localStorage.getItem('token')}
+function gu(){try{return JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'))}catch{return null}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+(async function init(){
+  const u=gu();
+  if(u&&u.id&&u.name){
+    try{const d=await af('/auth/me');if(d&&d.user)ME=d.user}catch{}
+    if(!ME)ME=u;
+  }else{
+    try{const d=await af('/auth/me');if(d&&d.user){ME=d.user;const su=gu();if(!su||su.id!==ME.id)localStorage.setItem('eng_user',JSON.stringify(ME))}}catch{}
+  }
+  if(ME&&ME.name){
+    document.getElementById('meBadge').style.display='inline';
+    document.getElementById('meBadge').innerHTML='👤 '+esc(ME.name)+(ME.email?' <span style="color:var(--t4)">· '+esc(ME.email)+'</span>':'');
+  }
+  ld();
+})();
 
 function relTime(d){
   if(!d)return'-';
@@ -259,18 +278,19 @@ async function rU(){
           const sl=x.start_lesson||1;
           const fd=relTime(x.last_active);
           const ls=x.last_seen?relTime(x.last_seen):'-';
-          const en=encodeURIComponent(x.name||''),ee=encodeURIComponent(x.email),er=encodeURIComponent(x.role),el=encodeURIComponent(x.level||'A2');
           const isOnline=x.last_seen&&(Date.now()-new Date(x.last_seen).getTime()<120000);
-          return`<tr class="${ck?'sel':''}" data-id="${x.id}" onclick="du(${x.id})"><td onclick="event.stopPropagation()"><div class="cb ${ck?'ck':''}" onclick="ts(this,${x.id})"></div></td>
-          <td style="color:var(--t1);font-weight:500"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${isOnline?'#4ADE80':'var(--t4)'};${isOnline?'box-shadow:0 0 6px rgba(74,222,128,.6)':''};vertical-align:middle;margin-right:6px"></span>${esc(x.name)}</td>
-          <td style="color:var(--t3);font-size:12px">${esc(x.email)}</td>
-          <td><span class="bg bg-${esc(x.role)}">${esc(x.role)}</span></td>
-          <td><span style="display:inline-block;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(x.level||'A2')}</span></td>
+          const isMe=ME&&x.id===ME.id;
+          const rn=esc(x.name||''),re=esc(x.email),rr=esc(x.role),rl2=esc(x.level||'A2');
+          return`<tr class="${ck?'sel':''}${isMe?' me':''}" data-id="${x.id}" onclick="du(${x.id})"><td onclick="event.stopPropagation()"><div class="cb ${ck?'ck':''}" onclick="ts(this,${x.id})"></div></td>
+          <td style="color:var(--t1);font-weight:500"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${isOnline?'#4ADE80':'var(--t4)'};${isOnline?'box-shadow:0 0 6px rgba(74,222,128,.6)':''};vertical-align:middle;margin-right:6px"></span>${rn}${isMe?' <span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:600;background:rgba(129,140,248,.15);color:var(--p);border:1px solid rgba(129,140,248,.2);vertical-align:middle;margin-left:4px">Siz</span>':''}</td>
+          <td style="color:var(--t3);font-size:12px">${re}</td>
+          <td><span class="bg bg-${rr}">${rr}</span></td>
+          <td><span style="display:inline-block;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${rl2}</span></td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.done_count>0?'var(--g)':'var(--t4)'}">${x.done_count}</td>
           <td style="font-family:var(--ff-m);font-size:11px;color:${x.activity_count>0?'var(--t)':'var(--t4)'}">${x.activity_count}</td>
            <td style="font-family:var(--ff-m);font-size:11px" title="${esc(x.last_seen?'Online: '+new Date(x.last_seen).toLocaleString('uz-UZ'):'')} ${esc(x.last_active?'Oxirgi faol: '+new Date(x.last_active).toLocaleString('uz-UZ'):'')}">${isOnline?'<span style="color:#4ADE80;font-weight:600">● Online</span>':ls}</td>
           <td onclick="event.stopPropagation()"><select style="background:var(--b3);border:1px solid var(--br);border-radius:6px;padding:2px 4px;color:var(--t2);font-size:11px;font-family:var(--ff-m);outline:none;cursor:pointer;max-width:60px" onchange="su(${x.id},parseInt(this.value))">${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>`<option value="${i}" ${i===sl?'selected':''}>${i}</option>`).join('')}</select></td>
-          <td onclick="event.stopPropagation()"><button class="btn btn-g btn-sm" onclick="eu(${x.id},'${en}','${ee}','${er}','${el}')">✎</button><button class="btn btn-d btn-sm" onclick="cd(${x.id},'${en}')">🗑</button></td></tr>`
+          <td onclick="event.stopPropagation()"><button class="btn btn-g btn-sm" data-uid="${x.id}" data-uname="${escAttr(x.name||'')}" data-uemail="${escAttr(x.email)}" data-urole="${escAttr(x.role)}" data-ulevel="${escAttr(x.level||'A2')}" onclick="var d=this.dataset;eu(d.uid,d.uname,d.uemail,d.urole,d.ulevel)">✎</button>${isMe?'<span style="font-size:10px;color:var(--t4);padding:4px 6px">—</span>':'<button class="btn btn-d btn-sm" data-id="'+x.id+'" data-name="'+escAttr(x.name||'')+'" onclick="cd(parseInt(this.dataset.id),this.dataset.name)">🗑</button>'}</td></tr>`
         }).join(''):`<tr><td colspan="10"><div class="empty"><div class="ei">📭</div>Foydalanuvchi topilmadi</div></td></tr>`}
       </table>
       </div>
@@ -364,7 +384,6 @@ async function du(id){
     const avgScore=ss&&ss.avg_score?parseInt(ss.avg_score):0;
     const totalWords=ss&&ss.total_words?parseInt(ss.total_words):0;
     const totalSpk=ss&&ss.total?parseInt(ss.total):0;
-    const en2=encodeURIComponent(u.name||''),ee2=encodeURIComponent(u.email),er2=encodeURIComponent(u.role),el2=encodeURIComponent(u.level||'A2');
     const activityHTML=(list)=>list.length?list.map(ac=>`<div class="ai" style="animation:fadeIn .2s"><span class="at">${ac.type==='lesson'?'📚':ac.type==='quiz'?'🎯':ac.type==='speaking'?'🎤':'📝'} ${esc(ac.type)}</span><span style="color:var(--t4);font-size:11px">${relTime(ac.created_at)}</span></div>`).join(''):'<div class="empty"><div class="ei">📭</div>Faollik yo\'q</div>';
     const speakingHTML=(list)=>list.length?list.map(sp=>{
       const sc=sp.score?parseInt(sp.score):null;
@@ -372,12 +391,14 @@ async function du(id){
       const scTxt=sc!==null?`<span class="${scCls}">${sc}/10</span>`:'';
       return`<div class="si" style="animation:fadeIn .2s"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1">${esc((sp.transcript||'...').substring(0,80))}${sp.transcript?.length>80?'...':''}</span>${scTxt}</div><div class="sd">${relTime(sp.created_at)} · ${sp.duration||0}s · ${sp.words||0} so'z</div></div>`
     }).join(''):'<div class="empty"><div class="ei">🎤</div>Speaking yo\'q</div>';
+    const isSelf=ME&&u.id===ME.id;
+    const un=escAttr(u.name||''),ue=escAttr(u.email),ur=escAttr(u.role),ul2=escAttr(u.level||'A2');
     document.getElementById('c').innerHTML=`
       <button class="btn btn-g btn-sm" onclick="ld()" style="margin-bottom:1rem">← Orqaga</button>
       <div class="c3d" style="margin-bottom:1rem">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
           <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p2),var(--p));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3)">${esc((u.name||'?').charAt(0).toUpperCase())}</div>
-          <div><div style="font-weight:600;font-size:16px">${esc(u.name)}${u.last_seen&&Date.now()-new Date(u.last_seen).getTime()<120000?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.6);margin-left:8px;vertical-align:middle"></span>':''}</div><div style="font-size:12px;color:var(--t3)">${esc(u.email)} · <span class="bg bg-${esc(u.role)}">${esc(u.role)}</span> · <span style="display:inline-block;padding:1px 8px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(u.level||'A2')}</span>${u.last_seen?' · <span style="font-size:11px;color:var(--t4)">Oxirgi tashrif: '+new Date(u.last_seen).toLocaleString('uz-UZ')+'</span>':''}</div></div>
+          <div><div style="font-weight:600;font-size:16px">${esc(u.name)}${isSelf?' <span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:600;background:rgba(129,140,248,.15);color:var(--p);border:1px solid rgba(129,140,248,.2);vertical-align:middle;margin-left:4px">Siz</span>':''}${u.last_seen&&Date.now()-new Date(u.last_seen).getTime()<120000?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.6);margin-left:8px;vertical-align:middle"></span>':''}</div><div style="font-size:12px;color:var(--t3)">${esc(u.email)} · <span class="bg bg-${esc(u.role)}">${esc(u.role)}</span> · <span style="display:inline-block;padding:1px 8px;border-radius:6px;font-size:10px;font-weight:600;background:rgba(45,212,176,.08);color:var(--t);border:1px solid rgba(45,212,176,.15)">${esc(u.level||'A2')}</span>${u.last_seen?' · <span style="font-size:11px;color:var(--t4)">Oxirgi tashrif: '+new Date(u.last_seen).toLocaleString('uz-UZ')+'</span>':''}</div></div>
         </div>
         <div class="ug">
           <div class="uc"><div class="l">Tugatilgan darslar</div><div class="v g">${dc}</div></div>
@@ -389,10 +410,9 @@ async function du(id){
           <div class="uc"><div class="l">Ro'yxatdan o'tgan</div><div class="v" style="font-size:12px">${u.created_at?new Date(u.created_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'short',year:'numeric'}):'-'}</div></div>
         </div>
         <div class="ar">
-          <button class="btn btn-g btn-sm" onclick="eu(${u.id},'${en2}','${ee2}','${er2}','${el2}')">✎ Tahrirlash</button>
+          <button class="btn btn-g btn-sm" data-uid="${u.id}" data-uname="${un}" data-uemail="${ue}" data-urole="${ur}" data-ulevel="${ul2}" onclick="var d=this.dataset;eu(d.uid,d.uname,d.uemail,d.urole,d.ulevel)">✎ Tahrirlash</button>
           <button class="btn btn-w btn-sm" onclick="if(confirm('Progressni reset?'))rp(${u.id})">🔄 Progressni reset</button>
-          <button class="btn btn-d btn-sm" onclick="cd(${u.id},'${en2}')">🗑 O'chirish</button>
-        </div>
+          ${isSelf?'<span style="font-size:11px;color:var(--t4);padding:8px 4px">O\'zingizni o\'chira olmaysiz</span>':'<button class="btn btn-d btn-sm" data-id="'+u.id+'" data-name="'+un+'" onclick="cd(parseInt(this.dataset.id),this.dataset.name)">🗑 O\'chirish</button>'}
         <div class="sf">
           <select onchange="ST.at=this.value;du(${u.id})"><option value="">Barcha faollik</option><option value="lesson">📚 Dars</option><option value="quiz">🎯 Quiz</option><option value="speaking">🎤 Speaking</option></select>
         </div>
@@ -430,13 +450,13 @@ async function cc(){
 }
 
 function eu(id,n,e,r,l){
-  const sn=escAttr(decodeURIComponent(n)),se=escAttr(decodeURIComponent(e)),sr=escAttr(decodeURIComponent(r)),sl=escAttr(decodeURIComponent(l));
+  const sn=escAttr(n||''),se=escAttr(e),sr=escAttr(r),sl=escAttr(l);
   om(`<div class="mh"><span>Tahrirlash</span><button onclick="cm()">✕</button></div>
     <div class="fg"><label>Ism</label><input id="n2" value="${sn}"></div>
     <div class="fg"><label>Email</label><input id="e2" type="email" value="${se}"></div>
     <div class="fg"><label>Yangi parol</label><input id="p2" type="password" placeholder="Bo'sh qoldirsangiz o'zgarmaydi"></div>
-    <div class="fr"><div class="fg"><label>Rol</label><select id="r2"><option ${r=='user'?'selected':''} value="user">User</option><option ${r=='admin'?'selected':''} value="admin">Admin</option></select></div>
-    <div class="fg"><label>Level</label><select id="l2"><option ${l=='A2'?'selected':''} value="A2">A2</option><option ${l=='B1'?'selected':''} value="B1">B1</option><option ${l=='B2'?'selected':''} value="B2">B2</option></select></div></div>
+    <div class="fr"><div class="fg"><label>Rol</label><select id="r2"><option ${sr=='user'?'selected':''} value="user">User</option><option ${sr=='admin'?'selected':''} value="admin">Admin</option></select></div>
+    <div class="fg"><label>Level</label><select id="l2"><option ${sl=='A2'?'selected':''} value="A2">A2</option><option ${sl=='B1'?'selected':''} value="B1">B1</option><option ${sl=='B2'?'selected':''} value="B2">B2</option></select></div></div>
     <div class="ma"><button class="btn btn-g" onclick="cm()">Bekor qilish</button><button class="btn btn-p" onclick="ec(${id})">Saqlash</button></div>`);
 }
 async function ec(id){
@@ -450,9 +470,8 @@ async function ec(id){
 }
 
 function cd(id,n){
-  const dn=esc(decodeURIComponent(n));
   om(`<div class="mh"><span>O'chirish</span><button onclick="cm()">✕</button></div>
-    <p style="color:var(--t2);font-size:14px;margin-bottom:1rem"><strong>${dn}</strong> ni o'chirish? Barcha ma'lumotlari o'chadi.</p>
+    <p style="color:var(--t2);font-size:14px;margin-bottom:1rem"><strong>${n}</strong> ni o'chirish? Barcha ma'lumotlari o'chadi.</p>
     <div class="ma"><button class="btn btn-g" onclick="cm()">Bekor qilish</button><button class="btn btn-d" onclick="dc(${id})">O'chirish</button></div>`);
 }
 async function dc(id){try{await af('/admin/users/'+id,{method:'DELETE'});cm();ld();tt('O\'chirildi','s')}catch(e){tt(e.message)}}
@@ -493,7 +512,6 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){const m=document.getElementById('mo');if(m)m.remove()}
 });
 
-ld();
 setInterval(()=>{
   if(!document.querySelector('.mo')){
     af('/admin/stats').then(s=>{
