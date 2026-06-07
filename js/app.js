@@ -199,7 +199,7 @@ function openLesson(id){
   const firstTab=document.querySelector('.tab');
   switchTab('theory',firstTab);updateNavBtns();updateProgress();
   scl({id:currentLesson.id,title:currentLesson.title});
-  af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:currentLesson.id,lessonTitle:currentLesson.title})}).catch(()=>{});
+  af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:currentLesson.id,lessonTitle:currentLesson.title})},{silent:true}).catch(()=>{});
 }
 
 function renderLessonHeader(){
@@ -1124,7 +1124,7 @@ async function sp(){
     window.toast('🏆 ' + n + ' ta yangi yutuq!', 'success', 4000);
     celebrate();
   }
-  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl(),xp:typeof getXP==='function'?getXP():undefined,achievements:typeof getAchievements==='function'?getAchievements():undefined})})}catch(e){console.error('Progress save error:',e)}
+  try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl(),xp:typeof getXP==='function'?getXP():undefined,achievements:typeof getAchievements==='function'?getAchievements():undefined})},{silent:true})}catch(e){console.error('Progress save error:',e)}
 }
 
 async function fetchProgress(){
