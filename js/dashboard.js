@@ -197,8 +197,8 @@ function toggleDashDarslar(){
   sub.classList.toggle('open');
   arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
 }
-function showDashStats(){ _dashView='stats';window.location.hash='dashboard' }
-function showDashHome(){ _dashView='home';window.location.hash='dashboard' }
+function showDashStats(){ _dashView='stats';window.location.hash='dashboard';rU();updateSidebarActive() }
+function showDashHome(){ _dashView='home';window.location.hash='dashboard';rU();updateSidebarActive() }
 function showDashSettings(){
   if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
