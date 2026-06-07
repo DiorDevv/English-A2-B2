@@ -1,4 +1,4 @@
-const CACHE='eng-v13';
+const CACHE='eng-v14';
 const PRECACHE=[
   '/','/index.html','/version.js','/manifest.json',
   '/css/style.css',
@@ -18,14 +18,23 @@ self.addEventListener('activate',e=>{
   );
 });
 self.addEventListener('fetch',e=>{
-  const {request}=e;
+  const{request}=e;
   if(request.method!=='GET')return;
   if(request.url.includes('/api/'))return;
+  const isDoc=request.destination==='document';
   e.respondWith(
-    caches.match(request).then(cached=>cached||fetch(request).then(resp=>{
-      const clone=resp.clone();
-      caches.open(CACHE).then(c=>c.put(request,clone)).catch(()=>{});
+    fetch(request).then(resp=>{
+      if(resp.ok){
+        const clone=resp.clone();
+        caches.open(CACHE).then(c=>c.put(request,clone)).catch(()=>{});
+      }
       return resp;
-    }).catch(()=>caches.match('/')))
+    }).catch(()=>
+      caches.match(request).then(cached=>{
+        if(cached)return cached;
+        if(isDoc)return caches.match('/');
+        return new Response('',{status:503,statusText:'Offline'});
+      })
+    )
   );
 });
