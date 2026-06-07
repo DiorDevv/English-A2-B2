@@ -79,6 +79,7 @@ function getStartLesson(){
 function isLessonLocked(id){
   const start=getStartLesson();
   if(id<=start)return false;
+  if(start>0&&!isDone(start))return true;
   return !isDone(id-1);
 }
 function isMonthUnlocked(n){
