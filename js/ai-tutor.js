@@ -1,7 +1,7 @@
 (function() {
   if (document.getElementById('tutorFab')) return;
 
-  const KEY = 'aiTutorHistory';
+  const KEY = 'eng_aiTutorHistory';
   const MODES = [
     { id: 'free', label: 'Erkin suhbat', icon: '💬', desc: 'Ingliz tilida erkin gaplashing' },
     { id: 'practice', label: 'Dars amaliyoti', icon: '📚', desc: 'O\'rganayotgan mavzuni mashq qiling' },
@@ -14,8 +14,8 @@
   let isSending = false;
   let recognition = null;
   let messages = [];
-  let selectedMode = localStorage.getItem('aiTutorMode') || 'free';
-  let selectedLessonId = parseInt(localStorage.getItem('aiTutorLesson')) || null;
+  let selectedMode = gls('aiTutorMode') || 'free';
+  let selectedLessonId = parseInt(gls('aiTutorLesson')) || null;
 
   function getLessons() {
     if (window.ALL_LESSONS_DATA && window.ALL_LESSONS_DATA.length) {
@@ -46,14 +46,14 @@
 
   function loadHistory() {
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      const saved = gll(KEY) || [];
       return saved.filter(m => m.role && m.content);
     } catch { return [] }
   }
 
   function saveHistory() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(messages.slice(-100)));
+      sll(KEY, messages.slice(-100));
     } catch {}
   }
 
@@ -350,7 +350,7 @@
 
   function switchMode(mode) {
     selectedMode = mode;
-    localStorage.setItem('aiTutorMode', mode);
+    sls('aiTutorMode', mode);
     document.querySelectorAll('.tutor-mode-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick')?.includes("'" + mode + "'")));
     const sel = document.getElementById('tutorLessonSelect');
     if (sel) {
@@ -363,7 +363,7 @@
 
   function switchLesson(id) {
     selectedLessonId = id;
-    localStorage.setItem('aiTutorLesson', id);
+    sls('aiTutorLesson', id);
     const sub = document.querySelector('.tutor-header-sub');
     if (sub) sub.textContent = getLessonName(id);
   }
@@ -382,171 +382,6 @@
   /* ── Init ── */
   function init() {
     if (document.querySelector('.tutor-fab')) return;
-    const style = document.createElement('style');
-    style.textContent = `
-      .tutor-fab {
-        position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-        width: 56px; height: 56px; border-radius: 50%;
-        background: linear-gradient(135deg, var(--gold), var(--gold-l));
-        color: #08090C; display: flex; align-items: center; justify-content: center;
-        cursor: pointer; box-shadow: 0 4px 20px rgba(201,169,110,.35);
-        transition: all .25s cubic-bezier(.4,0,.2,1);
-        font-size: 24px; border: none; user-select: none;
-      }
-      .tutor-fab:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,.45); }
-      .tutor-fab:active { transform: scale(.95); }
-      .tutor-fab-icon { transition: transform .3s ease; }
-      .tutor-fab:hover .tutor-fab-icon { transform: rotate(-10deg) scale(1.1); }
-
-      .tutor-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0; }
-      .tutor-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
-      .tutor-panel {
-        position: relative; width: 420px; max-width: 100vw; height: 600px; max-height: 100vh;
-        background: var(--bg2); border-left: 1px solid var(--border2);
-        display: flex; flex-direction: column;
-        box-shadow: -8px 0 40px rgba(0,0,0,.4);
-        animation: tutorSlideIn .3s cubic-bezier(.34,1.56,.64,1);
-      }
-      @keyframes tutorSlideIn { from { transform: translateX(100%); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
-      @media (max-width: 480px) {
-        .tutor-panel { width: 100vw; height: 100vh; border-left: none; }
-        .tutor-fab { bottom: 16px; right: 16px; width: 48px; height: 48px; font-size: 20px; }
-      }
-
-      .tutor-header {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 14px 16px; border-bottom: 1px solid var(--border2);
-        flex-shrink: 0;
-      }
-      .tutor-header-left { display: flex; align-items: center; gap: 10px; }
-      .tutor-header-icon { font-size: 22px; }
-      .tutor-header-title { font-size: 14px; font-weight: 700; color: var(--text); }
-      .tutor-header-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
-      .tutor-header-actions { display: flex; gap: 6px; }
-      .tutor-header-btn {
-        background: var(--bg4); border: 1px solid var(--border2); border-radius: 8px;
-        padding: 5px 10px; font-size: 12px; cursor: pointer; color: var(--text2);
-        transition: all .15s; font-family: var(--font-sans);
-      }
-      .tutor-header-btn:hover { border-color: var(--border3); color: var(--text); }
-
-      .tutor-mode-bar {
-        display: flex; align-items: center; gap: 4px; padding: 8px 12px;
-        border-bottom: 1px solid var(--border2); background: var(--bg3);
-        flex-shrink: 0; flex-wrap: wrap;
-      }
-      .tutor-mode-btn {
-        display: flex; align-items: center; gap: 4px; padding: 5px 10px;
-        border-radius: 8px; border: 1px solid var(--border2); background: var(--bg4);
-        color: var(--text2); font-size: 11px; cursor: pointer; transition: all .15s;
-        font-family: var(--font-sans); white-space: nowrap;
-      }
-      .tutor-mode-btn:hover { border-color: var(--border3); color: var(--text); }
-      .tutor-mode-btn.active { background: rgba(201,169,110,.12); border-color: rgba(201,169,110,.25); color: var(--gold); }
-      .tutor-lesson-select {
-        margin-left: auto; background: var(--bg4); border: 1px solid var(--border2);
-        border-radius: 8px; padding: 4px 8px; color: var(--text2); font-size: 11px;
-        font-family: var(--font-sans); cursor: pointer; outline: none; max-width: 160px;
-      }
-      .tutor-lesson-select:focus { border-color: var(--gold); }
-
-      .tutor-chat-area {
-        flex: 1; overflow-y: auto; padding: 12px;
-        display: flex; flex-direction: column; gap: 10px;
-      }
-      .tutor-chat-area::-webkit-scrollbar { width: 4px; }
-      .tutor-chat-area::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
-
-      .tutor-empty { text-align: center; padding: 48px 20px; color: var(--text3); }
-      .tutor-empty-icon { font-size: 48px; margin-bottom: 12px; }
-      .tutor-empty-text { font-size: 13px; line-height: 1.6; }
-
-      .tutor-msg { display: flex; gap: 6px; animation: tutorFadeIn .25s ease; }
-      @keyframes tutorFadeIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
-      .tutor-user { flex-direction: row-reverse; }
-      .tutor-ai { flex-direction: column; }
-
-      .tutor-bubble {
-        max-width: 85%; padding: 10px 14px; border-radius: 16px;
-        font-size: 13px; line-height: 1.6; word-break: break-word;
-      }
-      .tutor-bubble-user {
-        background: linear-gradient(135deg, var(--gold), var(--gold-d));
-        color: #08090C; border-bottom-right-radius: 4px;
-      }
-      .tutor-bubble-ai {
-        background: var(--bg3); border: 1px solid var(--border2);
-        color: var(--text); border-bottom-left-radius: 4px;
-      }
-      .tutor-bubble-ai strong { color: var(--gold); }
-      .tutor-bubble-ai em { color: var(--text2); }
-      .tutor-bubble-ai code {
-        background: var(--bg4); padding: 1px 5px; border-radius: 4px;
-        font-family: var(--font-mono); font-size: 12px; color: var(--teal);
-      }
-      .tutor-bubble-ai pre { background: var(--bg4); border-radius: 8px; padding: 10px; margin: 6px 0; overflow-x: auto; }
-      .tutor-bubble-ai pre code { background: none; padding: 0; }
-
-      .tutor-actions {
-        display: flex; gap: 4px; padding-left: 4px;
-      }
-      .tutor-action-btn {
-        background: none; border: none; font-size: 12px; cursor: pointer;
-        padding: 2px 4px; border-radius: 4px; color: var(--text3); transition: all .15s;
-      }
-      .tutor-action-btn:hover { color: var(--gold); background: rgba(201,169,110,.08); }
-
-      .tutor-typing {
-        display: flex; align-items: center; gap: 4px; padding: 10px 14px;
-        background: var(--bg3); border: 1px solid var(--border2);
-        border-radius: 16px; border-bottom-left-radius: 4px;
-        align-self: flex-start; max-width: 80px;
-      }
-      .tutor-typing span {
-        width: 7px; height: 7px; border-radius: 50%; background: var(--text3);
-        animation: tutorTyping 1.2s infinite ease-in-out;
-      }
-      .tutor-typing span:nth-child(2) { animation-delay: .2s; }
-      .tutor-typing span:nth-child(3) { animation-delay: .4s; }
-      @keyframes tutorTyping {
-        0%, 60%, 100% { transform: scale(1); opacity: .3; }
-        30% { transform: scale(1.3); opacity: .8; }
-      }
-
-      .tutor-input-bar {
-        display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px;
-        border-top: 1px solid var(--border2); background: var(--bg3);
-        flex-shrink: 0;
-      }
-      .tutor-mic-btn {
-        width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border2);
-        background: var(--bg4); font-size: 16px; cursor: pointer; flex-shrink: 0;
-        transition: all .15s; display: flex; align-items: center; justify-content: center;
-      }
-      .tutor-mic-btn:hover { border-color: var(--border3); }
-      .tutor-mic-btn.tutor-recording {
-        background: rgba(248,113,113,.15); border-color: var(--red);
-        animation: tutorPulse 1s infinite;
-      }
-      @keyframes tutorPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(248,113,113,.3); } 50% { box-shadow: 0 0 0 8px rgba(248,113,113,0); } }
-      .tutor-input {
-        flex: 1; background: var(--bg4); border: 1px solid var(--border2);
-        border-radius: 10px; padding: 9px 12px; color: var(--text); font-size: 13px;
-        font-family: var(--font-sans); outline: none; resize: none; line-height: 1.5;
-        max-height: 120px; min-height: 38px;
-      }
-      .tutor-input:focus { border-color: var(--gold); }
-      .tutor-input::placeholder { color: var(--text3); }
-      .tutor-send-btn {
-        width: 38px; height: 38px; border-radius: 50%; border: none;
-        background: linear-gradient(135deg, var(--gold), var(--gold-d));
-        color: #08090C; font-size: 16px; cursor: pointer; flex-shrink: 0;
-        transition: all .15s; display: flex; align-items: center; justify-content: center;
-      }
-      .tutor-send-btn:hover { transform: scale(1.05); }
-      .tutor-send-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
-    `;
-    document.head.appendChild(style);
     createFab();
   }
 
@@ -563,22 +398,22 @@
   window.toggleTutorMic = toggleMic;
   window.switchTutorMode = function(mode) {
     selectedMode = mode;
-    localStorage.setItem('aiTutorMode', mode);
+    sls('aiTutorMode', mode);
     document.querySelectorAll('.tutor-mode-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('onclick')?.includes("'" + mode + "'"));
     });
     const sel = document.getElementById('tutorLessonSelect');
     if (sel) {
       sel.style.display = mode === 'practice' ? '' : 'none';
-      if (mode !== 'practice') { selectedLessonId = null; localStorage.removeItem('aiTutorLesson') }
+      if (mode !== 'practice') { selectedLessonId = null; rls('aiTutorLesson') }
     }
     const sub = document.querySelector('.tutor-header-sub');
     if (sub) sub.textContent = getLessonName(selectedLessonId);
   };
   window.switchTutorLesson = function(id) {
     selectedLessonId = id || null;
-    if (id) localStorage.setItem('aiTutorLesson', id);
-    else localStorage.removeItem('aiTutorLesson');
+    if (id) sls('aiTutorLesson', id);
+    else rls('aiTutorLesson');
     const sub = document.querySelector('.tutor-header-sub');
     if (sub) sub.textContent = getLessonName(selectedLessonId);
   };

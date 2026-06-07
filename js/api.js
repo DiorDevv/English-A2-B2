@@ -1,16 +1,50 @@
 const LS_PREFIX='eng_';
 window.P=LS_PREFIX;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;')}
-const API=window.location.origin+'/api';
-function gt(){return localStorage.getItem(LS_PREFIX+'token')||localStorage.getItem('token')}
-function st(t){localStorage.setItem(LS_PREFIX+'token',t);localStorage.removeItem('token')}
-function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)||k==='token'||k==='user'||k==='done'||k==='appStats'||k==='speakHistory'||k==='cl').forEach(k=>localStorage.removeItem(k))}
+const API=window.location.origin+'/api/v1';
+
+/* ── localStorage migration: all keys → eng_* prefixed ── */
+(function migrateLS(){
+  const legacy=[
+    'token','user','done','appStats','speakHistory','cl',
+    'aiTutorMode','aiTutorLesson','aiTutorHistory',
+    'writingJournal','dailyGoals','srs_data','quizSRS'
+  ];
+  let migrated=false;
+  legacy.forEach(k=>{
+    const prefixed=LS_PREFIX+k;
+    if(localStorage.getItem(k)!==null && localStorage.getItem(prefixed)===null){
+      localStorage.setItem(prefixed,localStorage.getItem(k));
+      migrated=true;
+    }
+    try{
+      const vocabKeys=Object.keys(localStorage).filter(x=>/^vocab_\d+$/.test(x));
+      vocabKeys.forEach(vk=>{
+        if(localStorage.getItem(LS_PREFIX+vk)===null){
+          localStorage.setItem(LS_PREFIX+vk,localStorage.getItem(vk));
+          migrated=true;
+        }
+      });
+    }catch{}
+  });
+  if(migrated && typeof console==='object') console.log('localStorage: legacy keys → eng_*');
+})();
+
+function gls(k){return localStorage.getItem(LS_PREFIX+k)||localStorage.getItem(k)}
+function sls(k,v){localStorage.setItem(LS_PREFIX+k,v);localStorage.removeItem(k)}
+function rls(k){localStorage.removeItem(LS_PREFIX+k);localStorage.removeItem(k)}
+function gll(k){try{return JSON.parse(gls(k))}catch{return null}}
+function sll(k,v){sls(k,JSON.stringify(v))}
+
+function gt(){return gls('token')}
+function st(t){sls('token',t)}
+function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)||['token','user','done','appStats','speakHistory','cl'].includes(k)).forEach(k=>localStorage.removeItem(k))}
 function ct(){cu()}
-function ctSafe(){localStorage.removeItem(LS_PREFIX+'token');localStorage.removeItem(LS_PREFIX+'user');localStorage.removeItem('token');localStorage.removeItem('user')}
-function gu(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'user')||localStorage.getItem('user'))}catch{return null}}
-function su(u){localStorage.setItem(LS_PREFIX+'user',JSON.stringify(u));localStorage.removeItem('user')}
-function gcl(){try{return JSON.parse(localStorage.getItem(LS_PREFIX+'cl')||localStorage.getItem('cl'))}catch{return null}}
-function scl(l){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(l));localStorage.removeItem('cl')}
+function ctSafe(){rls('token');rls('user')}
+function gu(){return gll('user')}
+function su(u){sll('user',u)}
+function gcl(){return gll('cl')}
+function scl(l){sll('cl',l)}
 
 function toast(msg,type='info',duration=3500){
   let container=document.getElementById('toastContainer');

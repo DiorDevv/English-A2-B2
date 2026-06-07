@@ -63,12 +63,11 @@ const months=[
   {n:3,cls:'mh-3',title:'Tezlashtirish — Linking, Reported, Advanced',goal:'B1+ → B2'},
   {n:4,cls:'mh-4',title:'B2 Mustahkamlash — Yakuniy daraja',goal:'B2 / IELTS 5.5+'},
 ];
-const MONTH_PAGES={1:'month1.html',2:'month2.html',3:'month3.html',4:'month4.html'};
 if(typeof window.ALL_LESSONS_DATA==='undefined')console.warn('[app.js] ALL_LESSONS_DATA not loaded — lessons-data.js may be missing');
 
 const LS=window.P||'eng_';
-function getDone(){const d=localStorage.getItem(LS+'done')||localStorage.getItem('done');try{return JSON.parse(d||'[]')}catch{return[]}}
-function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);localStorage.setItem(LS+'done',JSON.stringify(d));localStorage.removeItem('done');recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
+function getDone(){return gll('done')||[]}
+function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);sll('done',d);recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
 function isDone(id){return getDone().includes(id)}
 function getStartLesson(){
   const s=localStorage.getItem('eng_startLesson');
@@ -90,8 +89,8 @@ function isMonthUnlocked(n){
   if(start>1)return false;
   return isDone(lastId);
 }
-function getStats(){const s=localStorage.getItem(LS+'appStats')||localStorage.getItem('appStats');try{return JSON.parse(s||'{}')}catch{return{}}}
-function saveStats(s){localStorage.setItem(LS+'appStats',JSON.stringify(s));localStorage.removeItem('appStats')}
+function getStats(){return gll('appStats')||{}}
+function saveStats(s){sll('appStats',s)}
 function recordActivity(type){
   const t=new Date().toISOString().split('T')[0];
   const s=getStats();
@@ -788,12 +787,10 @@ function startSpeakWithTopic(topic){
   if(inp)inp.value='Speaking: '+topic;
 }
 
-function getSpeakHistory(){
-  const h=localStorage.getItem(LS+'speakHistory')||localStorage.getItem('speakHistory');try{return JSON.parse(h||'[]')}catch{return[]}
-}
+function getSpeakHistory(){return gll('speakHistory')||[]}
 
 function saveSpeakHistory(transcript,duration,words,id){
-  const history=getSpeakHistory();localStorage.removeItem('speakHistory')
+  const history=getSpeakHistory();
   _lastSpeakId=id||Date.now().toString();
   history.push({
     id:_lastSpeakId,
@@ -808,7 +805,7 @@ function saveSpeakHistory(transcript,duration,words,id){
     status:'done'
   });
   if(history.length>50) history.splice(0,history.length-50);
-  localStorage.setItem(LS+'speakHistory',JSON.stringify(history));
+  sll('speakHistory',history);
   recordActivity('speaking');
   xpAward('speaking', currentLesson?.title + ' — speaking');
 }
@@ -1197,78 +1194,10 @@ async function fetchProgress(){
   saveSpeakHistory=function(t,d,w,id){_sSH(t,d,w,id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
 })();
 
-let dashboardActive=false;
+function showDashboard(){window.location.hash='dashboard'}
+function goHome(){window.location.hash='month-'+(window.__activeMonth||1)}
 
-function showDashboard(){
-  if(dashboardActive)return;
-  dashboardActive=true;
-  const lesson=document.getElementById('lesson'),home=document.getElementById('home');
-  if(lesson)lesson.style.display='none';if(home)home.style.display='block';
-  window.scrollTo(0,0);
-  const dbBtn=document.getElementById('dashboardBtn');
-  if(dbBtn)dbBtn.style.display='none';
-  renderDashboard();
-}
 
-function goHome(){
-  dashboardActive=false;
-  const lesson=document.getElementById('lesson'),home=document.getElementById('home');
-  if(lesson)lesson.style.display='none';if(home)home.style.display='block';
-  window.scrollTo(0,0);updateProgress();
-  const dbBtn=document.getElementById('dashboardBtn');
-  if(dbBtn)dbBtn.style.display='inline-flex';
-  renderHome();
-}
-
-function renderDashboard(){
-  const container=document.getElementById('lesson-cards-container');
-  if(!container)return;
-  const done=getDone(),all=ALL_LESSONS;
-  const week=getWeekActivity(),ts=getStats().activity?.[new Date().toISOString().split('T')[0]]||{lessonsDone:0,quizzesPassed:0,speakingCount:0};
-  const streak=getStreak(),mStats=getMonthStats(),sh=getSpeakHistory();
-  const pct=Math.round(done.length/all.length*100);
-  const maxW=Math.max(...week.map(d=>d.count),1);
-  const sorted=[...mStats].filter(m=>m.avg>0).sort((a,b)=>b.avg-a.avg);
-  const strong=sorted[0]||null,weak=sorted.length>1?sorted[sorted.length-1]:null;
-  const mCls=['','amber','coral','teal','purple'];
-  const goalsHtml = (typeof renderGoalBadge === 'function') ? renderGoalBadge() : '';
-  container.innerHTML='<div class="dashboard">'+
-    '<div class="db-header"><div class="db-title">📊 Statistika</div><button class="back-btn" onclick="goHome()">← Darslar</button></div>'+
-    (goalsHtml ? '<div style="padding:0 2rem;max-width:920px;margin:0 auto">' + goalsHtml + '</div>' : '')+
-    '<div class="db-cards">'+
-      '<div class="db-card db-card-gold"><div class="db-card-icon">📚</div><div class="db-card-num">'+done.length+'/'+all.length+'</div><div class="db-card-label">Dars tugatilgan</div><div class="db-card-bar"><div style="width:'+pct+'%"></div></div></div>'+
-      '<div class="db-card db-card-orange"><div class="db-card-icon">🔥</div><div class="db-card-num">'+streak+'</div><div class="db-card-label">Kunlik streak</div></div>'+
-      '<div class="db-card db-card-teal"><div class="db-card-icon">🎤</div><div class="db-card-num">'+sh.length+'</div><div class="db-card-label">Speaking mashq</div></div>'+
-      '<div class="db-card db-card-purple"><div class="db-card-icon">📅</div><div class="db-card-num">'+(ts.lessonsDone+ts.quizzesPassed)+'</div><div class="db-card-label">Bugun</div></div>'+
-      (srsDueCount()>0?'<div class="db-card db-card-coral" onclick="srsReviewNow()" style="cursor:pointer"><div class="db-card-icon">🧠</div><div class="db-card-num">'+srsDueCount()+'</div><div class="db-card-label">Takrorlash kerak</div></div>':'')+
-    '</div>'+
-    '<div id="dashSpeakProgress" style="padding:0 2rem;max-width:920px;margin:0 auto"></div>'+
-    (srsDueCount()>0?'<div style="padding:0 2rem;max-width:920px;margin:0 auto 1rem"><button class="check-btn" style="width:100%" onclick="srsReviewNow()">🧠 '+srsDueCount()+' ta so\'zni takrorlash</button></div>':'')+
-    '<div class="db-section"><div class="section-label">📈 Haftalik faollik</div><div class="db-chart">'+
-      week.map(d=>'<div class="db-chart-col"><div class="db-chart-bar" style="height:'+Math.max(d.count/maxW*100,4)+'%"></div><div class="db-chart-label">'+d.label+'</div></div>').join('')+
-    '</div></div>'+
-    '<div class="db-grid-2">'+
-      '<div class="db-section"><div class="section-label">🎯 Oy bo\'yicha natijalar</div>'+
-        mStats.map(m=>'<div class="db-month-row"><span class="db-month-label" style="color:'+colorMap[mCls[m.n]]+'">'+m.n+'-oy</span><div class="db-month-bar-bg"><div class="db-month-bar" style="width:'+m.avg+'%;background:'+colorMap[mCls[m.n]]+'"></div></div><span class="db-month-val">'+m.avg+'%</span></div>').join('')+
-      '</div>'+
-      '<div>'+
-        (strong?'<div class="db-section"><div class="section-label">✅ Kuchli tomon</div><div class="db-card db-card-green" style="margin:0"><div class="db-card-icon">💪</div><div class="db-card-num">'+strong.n+'-oy</div><div class="db-card-label">'+strong.avg+'% o\'rtacha</div></div></div>':'')+
-        (weak?'<div class="db-section" style="margin-top:1rem"><div class="section-label">🔧 Ustida ishlash kerak</div><div class="db-card db-card-coral" style="margin:0"><div class="db-card-icon">📌</div><div class="db-card-num">'+weak.n+'-oy</div><div class="db-card-label">'+weak.avg+'% — ko\'proq mashq qiling</div></div></div>':'')+
-        '<div class="db-section" style="margin-top:1rem"><div class="section-label">📋 Bugungi statistika</div>'+
-          '<div class="db-today-list"><div class="db-today-item"><span>📚 Darslar</span><span>'+ts.lessonsDone+'</span></div><div class="db-today-item"><span>🎯 Testlar</span><span>'+ts.quizzesPassed+'</span></div><div class="db-today-item"><span>🎤 Speaking</span><span>'+ts.speakingCount+'</span></div></div>'+
-        '</div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="db-section"><div class="section-label">📋 Darslar holati</div><div class="db-lesson-grid">'+
-      all.map(l=>{
-        const id=l.id,dd=isDone(id),clr=colorMap[l.color||'amber'];
-        return '<div class="db-lesson-dot '+(dd?'done':'')+'" style="'+(dd?'border-color:'+clr+';background:'+clr+'22':'')+'" title="'+l.title+': '+(dd?'✅ Tugatilgan':'⏳ Tugatilmagan')+'">'+(dd?'✓':id)+'</div>';
-      }).join('')+
-    '</div></div>'+
-  '</div>';
-  const dp=document.getElementById('dashSpeakProgress');
-  if(dp)dp.innerHTML=getSpeakProgressionBadge();
-}
 
 function getSpeakProgressionBadge(){
   const p=getSpeakProgression();
@@ -1293,20 +1222,14 @@ function getSpeakProgressionBadge(){
 
 function prevLesson(){
   if(!currentLesson||currentLesson.id<=1)return;
-  const prevId=currentLesson.id-1,prev=LESSONS.find(l=>l.id===prevId);
-  if(prev){openLesson(prev.id);return;}
-  const pm=ALL_LESSONS.find(l=>l.id===prevId)?.month;
-  if(pm&&pm!==currentLesson.month)window.location.href=MONTH_PAGES[pm]+'#lesson-'+prevId;
+  window.location.hash='lesson-'+(currentLesson.id-1);
 }
 
 function nextLesson(){
   if(!currentLesson||currentLesson.id>=16)return;
   const nextId=currentLesson.id+1;
   if(isLessonLocked(nextId)){window.toast('🔒 Avval '+currentLesson.id+'-darsni tugating','warning');return;}
-  const next=LESSONS.find(l=>l.id===nextId);
-  if(next){openLesson(next.id);return;}
-  const nm=ALL_LESSONS.find(l=>l.id===nextId)?.month;
-  if(nm&&nm!==currentLesson.month)window.location.href=MONTH_PAGES[nm]+'#lesson-'+nextId;
+  window.location.hash='lesson-'+nextId;
 }
 
 function updateNavBtns(){
@@ -1343,7 +1266,7 @@ function toggleDone(){
 let sidebarOpen=false;
 
 function renderSidebar(){
-  if(document.getElementById('sidebarToggle'))return;
+  if(document.getElementById('sidebarToggle')||document.getElementById('dashSidebarToggle'))return;
   const u=gu();
   const done=getDone();
   const s=getStats();
@@ -1373,7 +1296,7 @@ function renderSidebar(){
           <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="darslarSub">
-          ${[{n:1,t:'1-oy: Poydevor',p:'month1.html'},{n:2,t:'2-oy: Qurilish',p:'month2.html'},{n:3,t:'3-oy: Tezlashtirish',p:'month3.html'},{n:4,t:'4-oy: Mastery',p:'month4.html'}].map(m=>{
+          ${[{n:1,t:'1-oy: Poydevor',p:'#month-1'},{n:2,t:'2-oy: Qurilish',p:'#month-2'},{n:3,t:'3-oy: Tezlashtirish',p:'#month-3'},{n:4,t:'4-oy: Mastery',p:'#month-4'}].map(m=>{
             const unlocked=isMonthUnlocked(m.n);
             const lastId=[0,6,10,14,16][m.n-1];
             return unlocked
@@ -1449,25 +1372,11 @@ function initApp(){
   renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
   fetchProgress().then(()=>{if(typeof checkAchievements==='function')checkAchievements();renderHome()}).catch(()=>renderHome());
-  const hash=window.location.hash;
-  if(hash&&hash.startsWith('#lesson-')){
-    const id=parseInt(hash.replace('#lesson-',''));
-    if(!isNaN(id)&&LESSONS.find(l=>l.id===id)){
-      if(!isLessonLocked(id))setTimeout(()=>openLesson(id),100);
-      else window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');
-    }
-  }
 }
 
-window.addEventListener('hashchange',()=>{
-  const hash=window.location.hash;
-  if(hash&&hash.startsWith('#lesson-')){
-    const id=parseInt(hash.replace('#lesson-',''));
-    if(!isNaN(id)&&LESSONS.find(l=>l.id===id))openLesson(id);
-  }
-});
+/* Hash routing handled by router.js */
 
-function getVocabKey(lessonId){return'vocab_'+lessonId}
+function getVocabKey(lessonId){return LS+'vocab_'+lessonId}
 function getVocabState(lessonId,word){
   try{const d=JSON.parse(localStorage.getItem(getVocabKey(lessonId))||'{}');return d[word]||''}catch{return''}
 }
@@ -1546,9 +1455,9 @@ function showVocabCards(){
 }
 
 // ── 1. SPACED REPETITION SYSTEM (SM-2) ──
-const SRS_KEY='srs_data';
-function srsLoad(){try{return JSON.parse(localStorage.getItem(SRS_KEY)||'{}')}catch{return{}}}
-function srsSave(d){localStorage.setItem(SRS_KEY,JSON.stringify(d))}
+const SRS_KEY=LS+'srs_data';
+function srsLoad(){return gll(SRS_KEY)||{}}
+function srsSave(d){sll(SRS_KEY,d)}
 function srsGet(lessonId,word){
   const d=srsLoad(),key=lessonId+'_'+word;
   if(!d[key])d[key]={lessonId,word,ef:2.5,interval:0,rep:0,nextDate:new Date().toISOString().split('T')[0],lastRating:null};
@@ -1933,9 +1842,9 @@ window._listenSubmit=function(){
 
 // ── 5. SPEAKING PROGRESSION CURRICULUM ──
 // ── SMART QUIZ REVIEW (SM-2 for errors) ──
-const QZ_KEY='quizSRS';
-function qzLoad(){try{return JSON.parse(localStorage.getItem(QZ_KEY)||'{}')}catch{return{}}}
-function qzSave(d){localStorage.setItem(QZ_KEY,JSON.stringify(d))}
+const QZ_KEY=LS+'quizSRS';
+function qzLoad(){return gll(QZ_KEY)||{}}
+function qzSave(d){sll(QZ_KEY,d)}
 function qzTrack(lessonId,qi,correct){
   const d=qzLoad(),key=lessonId+'_q'+qi;
   if(!d[key])d[key]={lessonId,qi,ef:2.5,interval:0,rep:0,nextDate:new Date().toISOString().split('T')[0],wrongCount:0};

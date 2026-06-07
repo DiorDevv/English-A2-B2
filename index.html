@@ -146,12 +146,58 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
   </div>
 </div>
 <div id="root"><div class="dash-init"><div class="di-dot"></div><span>Statistika yuklanmoqda...</span></div></div>
+
+<div id="home" style="display:none">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="home-hero">
+  <div class="eyebrow">◆ 1-oy: Poydevor</div>
+  <h1>A2 dan B1 ga<br>6 ta asosiy dars</h1>
+  <p></p>
+  <div class="month-nav" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem"></div>
+</div>
+<div id="lesson-cards-container"></div>
+</div>
+
+<div id="lesson" style="display:none">
+<div class="lesson-top">
+  <div class="progress-bar"><div class="progress-fill" id="lessonProgress" style="width:0%"></div></div>
+  <div class="lesson-nav">
+    <button class="back-btn" onclick="goHome()">← Barcha darslar</button>
+    <span class="lesson-breadcrumb" id="breadcrumb"></span>
+    <span class="lesson-counter" id="lessonCounter"></span>
+    <div class="prev-next">
+      <button class="pn-btn" id="prevBtn" onclick="prevLesson()">← Oldingi</button>
+      <button class="pn-btn" id="nextBtn" onclick="nextLesson()">Keyingi →</button>
+    </div>
+  </div>
+</div>
+<div class="lesson-header" id="lessonHeader"></div>
+<div class="objectives" id="lessonObjectives"></div>
+<div class="tabs" id="lessonTabs">
+  <button class="tab active" onclick="switchTab('theory',this)">📖 Nazariya</button>
+  <button class="tab" onclick="switchTab('examples',this)">💡 Misollar</button>
+  <button class="tab" onclick="switchTab('exercises',this)">✏️ Mashqlar</button>
+  <button class="tab" onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
+  <button class="tab" onclick="switchTab('quiz',this)">🎯 Test</button>
+</div>
+<div class="panel active" id="panel-theory"></div>
+<div class="panel" id="panel-examples"></div>
+<div class="panel" id="panel-exercises"></div>
+<div class="panel" id="panel-ai"></div>
+<div class="panel" id="panel-quiz"></div>
+</div>
+
 <script src="js/api.js?v=10"></script>
 <script src="js/achievements.js?v=10"></script>
 <script src="js/xp-system.js?v=10"></script>
+<script src="js/lessons-data.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
+<script src="js/grammar-checker.js?v=10"></script>
+<script src="js/writing.js?v=10"></script>
 <script src="js/goals.js?v=10"></script>
 <script src="js/dashboard.js?v=10"></script>
 <script src="js/ai-tutor.js?v=10"></script>
+<script src="js/router.js?v=10"></script>
 <script>
 if(!gt()){window.location='/login.html'}
 
@@ -161,6 +207,15 @@ if(_user){
   if(nb)nb.style.display='inline';
   if(un)un.textContent=_user.name||_user.email;
 }
+
+(function(){
+  const cl=gcl();
+  const rb=document.getElementById('resumeBtn');
+  if(cl&&cl.id&&rb){
+    rb.style.display='';
+    rb.href='#lesson-'+cl.id;
+  }
+})();
 
 function handleLogout(){
   cu();

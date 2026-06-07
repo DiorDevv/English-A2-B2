@@ -53,39 +53,41 @@ app.use(cors({
 app.use(express.json({limit:'5mb'}));
 
 const applyRateLimit=(paths,limiter)=>paths.forEach(p=>app.use(p,limiter));
-const apiPaths=['/api','/api/v1'];
-applyRateLimit(apiPaths.map(p=>p+'/'),rateLimit({windowMs:60*1000,max:100,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit(apiPaths.map(p=>p+'/auth/login'),rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit(apiPaths.map(p=>p+'/auth/register'),rateLimit({windowMs:60*60*1000,max:5,message:{error:'1 soat kuting'} }));
-applyRateLimit(apiPaths.map(p=>p+'/auth/send-otp'),rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit(apiPaths.map(p=>p+'/auth/verify-otp'),rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit(apiPaths.map(p=>p+'/speaking/upload'),rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit(apiPaths.map(p=>p+'/admin'),rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit(apiPaths.map(p=>p+'/progress'),rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+const API_PREFIX='/api/v1';
+applyRateLimit([API_PREFIX+'/'],rateLimit({windowMs:60*1000,max:100,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/auth/login'],rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/register'],rateLimit({windowMs:60*60*1000,max:5,message:{error:'1 soat kuting'} }));
+applyRateLimit([API_PREFIX+'/auth/send-otp'],rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/verify-otp'],rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/speaking/upload'],rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/admin'],rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/progress'],rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
 
-/* API versioning: /api/* (legacy) va /api/v1/* (current)
-   Future breaking changes -> /api/v2/* */
-const API_PREFIX='/api/v1';
-[`/api`,API_PREFIX].forEach(prefix=>{
-  app.use(prefix+'/auth',authRoutes);
-  app.use(prefix+'/progress',progressRoutes);
-  app.use(prefix+'/admin',adminRoutes);
-  app.use(prefix+'/ai',aiRoutes);
-  app.use(prefix+'/speaking',speakingRoutes);
-  app.use(prefix+'/lessons',lessonRoutes);
+/* API versioning: /api/v1/* (current)
+   Legacy /api/* redirects to /api/v1/* */
+/* Legacy /api/* redirects to /api/v1/* */
+app.use('/api',(req,res,next)=>{
+  if(req.path.startsWith('/v1/')||req.path==='/v1')return next();
+  const target=API_PREFIX+req.path;
+  if(req.method==='GET')return res.redirect(301,target);
+  res.status(308).set('Location',target).end();
 });
+app.use(API_PREFIX+'/auth',authRoutes);
+app.use(API_PREFIX+'/progress',progressRoutes);
+app.use(API_PREFIX+'/admin',adminRoutes);
+app.use(API_PREFIX+'/ai',aiRoutes);
+app.use(API_PREFIX+'/speaking',speakingRoutes);
+app.use(API_PREFIX+'/lessons',lessonRoutes);
 
-[`/api`,API_PREFIX].forEach(prefix=>{
-  app.get(prefix+'/health',async(req,res)=>{
-    try{
-      const {default:pool}=await import('./db/pool.js');
-      await pool.query('SELECT 1');
-      res.json({status:'ok',db:'connected',version:'v1'});
-    }catch{res.status(503).json({status:'error',db:'disconnected',version:'v1'})}
-  });
+app.get(API_PREFIX+'/health',async(req,res)=>{
+  try{
+    const {default:pool}=await import('./db/pool.js');
+    await pool.query('SELECT 1');
+    res.json({status:'ok',db:'connected',version:'v1'});
+  }catch{res.status(503).json({status:'error',db:'disconnected',version:'v1'})}
 });
 
 app.use('*',(req,res)=>res.status(404).json({error:'API endpoint topilmadi'}));

@@ -1,6 +1,6 @@
-const GOAL_KEY = 'dailyGoals';
-function gl() { try { return JSON.parse(localStorage.getItem(GOAL_KEY) || '{}') } catch { return {} } }
-function gs(d) { localStorage.setItem(GOAL_KEY, JSON.stringify(d)) }
+const GOAL_KEY = 'eng_dailyGoals';
+function gl() { return gll(GOAL_KEY)||{} }
+function gs(d) { sll(GOAL_KEY,d) }
 
 function getTodayGoals() {
   const all = gl();

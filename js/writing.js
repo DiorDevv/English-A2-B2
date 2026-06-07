@@ -15,13 +15,13 @@ const WRITING_PROMPTS = [
   { level: 'B2', title: 'Madaniyat farqlari', prompt: 'Compare the culture of Uzbekistan with another country you know about.' },
 ];
 
-function getWritingKey() { return 'writingJournal' }
-function getWritingHistory() { try { return JSON.parse(localStorage.getItem(getWritingKey()) || '[]') } catch { return [] } }
+function getWritingKey() { return 'eng_writingJournal' }
+function getWritingHistory() { return gll(getWritingKey())||[] }
 function saveWriting(entry) {
   const h = getWritingHistory();
   h.unshift(entry);
   if (h.length > 30) h.pop();
-  localStorage.setItem(getWritingKey(), JSON.stringify(h));
+  sll(getWritingKey(), h);
 }
 
 let _writingPromptIdx = 0;
@@ -138,7 +138,7 @@ window._saveWritingEval = function(id) {
   const score = scoreBtn ? parseInt(scoreBtn.dataset.s) : 0;
   const checks = Array.from(document.querySelectorAll('.wc-check:checked')).map(c => c.dataset.key);
   const h = getWritingHistory().map(e => e.id === id ? { ...e, score, checks, evaluated: true } : e);
-  localStorage.setItem(getWritingKey(), JSON.stringify(h));
+  sll(getWritingKey(), h);
   toast('Writing baholandi ⭐', 'success');
   if (typeof xpAward === 'function') {
     const wrtPct = Math.min(100, score * 10);
@@ -182,7 +182,7 @@ function _showWritingDetail(id) {
       <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${e.date} · ${e.words} so'z · ${e.sentences} gap</div>
       <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">${esc(e.text)}</div>
       ${e.score ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:var(--teal)">⭐ ${e.score}/10</span>${(e.checks||[]).map(c => `<span style="background:rgba(74,222,128,.08);padding:4px 10px;border-radius:6px;font-size:11px;color:var(--green)">✅ ${c}</span>`).join('')}</div>` : '<div style="color:var(--amber);font-size:12px">⏳ Hali baholanmagan</div>'}
-      <button class="toolbar-btn" style="margin-top:.5rem;color:var(--red)" onclick="if(confirm('O\'chirilsinmi?')){const h=getWritingHistory().filter(x=>x.id!=='${e.id}');localStorage.setItem(getWritingKey(),JSON.stringify(h));this.closest('#writingDetailModal')?.remove();_renderWritingHistory();toast('O\'chirildi','warning')}">🗑 O'chirish</button>
+      <button class="toolbar-btn" style="margin-top:.5rem;color:var(--red)" onclick="if(confirm('O\'chirilsinmi?')){const h=getWritingHistory().filter(x=>x.id!=='${e.id}');sll(getWritingKey(),h);this.closest('#writingDetailModal')?.remove();_renderWritingHistory();toast('O\'chirildi','warning')}">🗑 O'chirish</button>
     </div>`;
   let modal = document.getElementById('writingDetailModal');
   if (!modal) { modal = document.createElement('div'); modal.id = 'writingDetailModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal) }

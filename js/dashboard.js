@@ -9,11 +9,11 @@ const MN={1:{n:"1-oy",t:"Poydevor",clr:"amber"},2:{n:"2-oy",t:"Qurilish",clr:"co
 const CX={amber:"#F0B429",coral:"#F07A5A",teal:"#2DD4B0",purple:"#9B8FE8",gold:"#C9A96E",green:"#4ADE80"};
 const AC={b1:"#1E293B",b2:"#334155",b3:"#475569",p:"#818CF8",t:"#2DD4B0",i:"#6366F1",s:"#64748B",l:"#94A3B8"};
 
-function gD(){try{return JSON.parse(localStorage.getItem(window.P+'done')||'[]')}catch{return[]}}
+function gD(){return gll('done')||[]}
 function iD(id){return gD().includes(id)}
-function gS(){try{return JSON.parse(localStorage.getItem(window.P+'appStats')||'{}')}catch{return{}}}
-function gSH(){try{return JSON.parse(localStorage.getItem(window.P+'speakHistory')||'[]')}catch{return[]}}
-function gu(){try{return JSON.parse(localStorage.getItem(window.P+'user'))}catch{return null}}
+function gS(){return gll('appStats')||{}}
+function gSH(){return gll('speakHistory')||[]}
+function gu(){return gll('user')}
 
 function ga(){
   const s=gS(),days=[],dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
@@ -58,10 +58,10 @@ function renderHome(){
   return `
   <div class="dp"><div class="dp-glow"></div><div class="dp-body">
     <div class="dp-ring-w"><svg viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A96E"/><stop offset="100%" stop-color="#E8C98A"/></linearGradient></defs><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${cir}" stroke-dashoffset="${off}" transform="rotate(-90,60,60)" style="filter:drop-shadow(0 0 6px rgba(201,169,110,.3));transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"/><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(201,169,110,.15)" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 8" transform="rotate(-90,60,60)"/></svg><div class="dp-ring-pct">${pct}<span>%</span></div></div>
-    <div class="dp-info"><div class="dp-nm">${esc(gu()?.name||'English Learner')}</div><div class="dp-badges"><span class="dp-bg gold">A2 → B2</span><span class="dp-bg green">🔥 ${r} kun</span><span class="dp-bg teal">${done.length}/${ALL_L.length} dars</span></div><div class="dp-qs"><span><strong>${done.length}</strong> tugallangan</span><span class="dp-dot">·</span><span><strong>${sh.length}</strong> speaking</span><span class="dp-dot">·</span><span><strong>${Object.keys(gS().activity||{}).length}</strong> faol kun</span></div>${cl?`<div style="margin-top:10px"><span onclick="location='month${ALL_L.find(l=>l.id===cl.id)?.m||1}.html#lesson-${cl.id}'" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:10px;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#C9A96E,#E8C98A);color:#08090C;transition:all .2s;box-shadow:0 4px 16px rgba(201,169,110,.2)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 24px rgba(201,169,110,.3)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(201,169,110,.2)'">▶ ${esc(cl.title)}ni davom ettirish</span></div>`:''}</div>
+    <div class="dp-info"><div class="dp-nm">${esc(gu()?.name||'English Learner')}</div><div class="dp-badges"><span class="dp-bg gold">A2 → B2</span><span class="dp-bg green">🔥 ${r} kun</span><span class="dp-bg teal">${done.length}/${ALL_L.length} dars</span></div><div class="dp-qs"><span><strong>${done.length}</strong> tugallangan</span><span class="dp-dot">·</span><span><strong>${sh.length}</strong> speaking</span><span class="dp-dot">·</span><span><strong>${Object.keys(gS().activity||{}).length}</strong> faol kun</span></div>${cl?`<div style="margin-top:10px"><span onclick="location='#lesson-${cl.id}'" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:10px;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#C9A96E,#E8C98A);color:#08090C;transition:all .2s;box-shadow:0 4px 16px rgba(201,169,110,.2)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 24px rgba(201,169,110,.3)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(201,169,110,.2)'">▶ ${esc(cl.title)}ni davom ettirish</span></div>`:''}</div>
   </div></div>
-  <div class="dg">${[{i:"📘",t:"1-oy: Poydevor",s:"6 dars · A2→B1",m:1,clr:"amber"},{i:"📗",t:"2-oy: Qurilish",s:"4 dars · B1",m:2,clr:"coral"},{i:"📕",t:"3-oy: Tezlashtirish",s:"4 dars · B1+",m:3,clr:"teal"},{i:"📙",t:"4-oy: Mastery",s:"2 dars · B2",m:4,clr:"purple"}].map((c,j)=>{const ld=ALL_L.filter(l=>l.m===c.m).filter(l=>iD(l.id)).length,lt=ALL_L.filter(l=>l.m===c.m).length;return`<div class="dg-c ${c.clr}" onclick="location='month${c.m}.html'" style="animation-delay:${j*0.08}s"><div class="dg-cbg"></div><div class="dg-ct"><span>${c.i}</span>${c.t}</div><div class="dg-cs">${c.s}</div><div class="dg-cbar"><div style="width:${ld/lt*100}%"></div></div><div class="dg-cst"><span>${ld}/${lt}</span><span>${Math.round(ld/lt*100)}%</span></div></div>`}).join('')}</div>
-  <div class="dx"><div class="dx-h"><span>📋 Barcha darslar</span><span class="dx-hr">${done.length}/${ALL_L.length} tugatilgan</span></div><div class="dl">${ALL_L.map((l,i)=>{const dd=iD(l.id),clr=CX[l.clr];return`<a href="month${l.m}.html#lesson-${l.id}" class="dl-d ${dd?'done':''}" style="animation-delay:${i*0.035}s;${dd?`border-color:${clr}44`:'border-color:rgba(255,255,255,.04)'}"><span class="dl-e">${l.ico}</span><span class="dl-n">${l.title}</span><span class="dl-s">${dd?'✓':''}</span></a>`}).join('')}</div></div>`;
+  <div class="dg">${[{i:"📘",t:"1-oy: Poydevor",s:"6 dars · A2→B1",m:1,clr:"amber"},{i:"📗",t:"2-oy: Qurilish",s:"4 dars · B1",m:2,clr:"coral"},{i:"📕",t:"3-oy: Tezlashtirish",s:"4 dars · B1+",m:3,clr:"teal"},{i:"📙",t:"4-oy: Mastery",s:"2 dars · B2",m:4,clr:"purple"}].map((c,j)=>{const ld=ALL_L.filter(l=>l.m===c.m).filter(l=>iD(l.id)).length,lt=ALL_L.filter(l=>l.m===c.m).length;return`<div class="dg-c ${c.clr}" onclick="location='#month-${c.m}'" style="animation-delay:${j*0.08}s"><div class="dg-cbg"></div><div class="dg-ct"><span>${c.i}</span>${c.t}</div><div class="dg-cs">${c.s}</div><div class="dg-cbar"><div style="width:${ld/lt*100}%"></div></div><div class="dg-cst"><span>${ld}/${lt}</span><span>${Math.round(ld/lt*100)}%</span></div></div>`}).join('')}</div>
+  <div class="dx"><div class="dx-h"><span>📋 Barcha darslar</span><span class="dx-hr">${done.length}/${ALL_L.length} tugatilgan</span></div><div class="dl">${ALL_L.map((l,i)=>{const dd=iD(l.id),clr=CX[l.clr];return`<a href="#lesson-${l.id}" class="dl-d ${dd?'done':''}" style="animation-delay:${i*0.035}s;${dd?`border-color:${clr}44`:'border-color:rgba(255,255,255,.04)'}"><span class="dl-e">${l.ico}</span><span class="dl-n">${l.title}</span><span class="dl-s">${dd?'✓':''}</span></a>`}).join('')}</div></div>`;
 }
 
 function renderStats(){
@@ -93,7 +93,7 @@ function renderStats(){
   </div>` : ''}
   ${sh.length ? `
   <div class="dx"><div class="dx-h"><span>🎤 Speaking tarixi</span><span class="dx-hr">${sh.reduce((s,x)=>s+(x.duration||0),0)>60?Math.round(sh.reduce((s,x)=>s+(x.duration||0),0)/60)+' daqiqa':sh.reduce((s,x)=>s+(x.duration||0),0)+' soniya'} · ${sh.reduce((s,x)=>s+(x.words||0),0)} so'z</span></div>
-    <div class="ds">${sh.slice(-5).reverse().map(h=>{const ll=ALL_L.find(l=>l.id===h.lessonId);return`<div class="ds-i" onclick="location='month${ll?.m||1}.html#lesson-${h.lessonId||1}'"><span class="ds-c" style="${h.score?'background:rgba(45,212,176,.12);color:#2DD4B0':'background:rgba(100,116,139,.08);color:#94A3B8'}">${h.score?h.score+'/10':'🎤'}</span><span class="ds-t">${esc(h.lessonTitle||h.topic||'Speaking')}</span><span class="ds-m">${h.duration>60?Math.round(h.duration/60)+'m':h.duration+'s'} · ${h.words||0}w</span></div>`}).join('')}</div>
+    <div class="ds">${sh.slice(-5).reverse().map(h=>{const ll=ALL_L.find(l=>l.id===h.lessonId);return`<div class="ds-i" onclick="location='#lesson-${h.lessonId||1}'"><span class="ds-c" style="${h.score?'background:rgba(45,212,176,.12);color:#2DD4B0':'background:rgba(100,116,139,.08);color:#94A3B8'}">${h.score?h.score+'/10':'🎤'}</span><span class="ds-t">${esc(h.lessonTitle||h.topic||'Speaking')}</span><span class="ds-m">${h.duration>60?Math.round(h.duration/60)+'m':h.duration+'s'} · ${h.words||0}w</span></div>`}).join('')}</div>
   </div>` : ''}
   <div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:11px">Ma\'lumotlar har 10 soniyada saqlanadi</div>`;
 }
@@ -242,10 +242,10 @@ function renderDashSidebar(){
           <span class="sidebar-item-arrow" id="dashDarslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="dashDarslarSub">
-          <a class="sidebar-sub-item" href="month1.html"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
-          <a class="sidebar-sub-item" href="month2.html"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
-          <a class="sidebar-sub-item" href="month3.html"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
-          <a class="sidebar-sub-item" href="month4.html"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
+          <a class="sidebar-sub-item" href="#month-1"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
+          <a class="sidebar-sub-item" href="#month-2"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
+          <a class="sidebar-sub-item" href="#month-3"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
+          <a class="sidebar-sub-item" href="#month-4"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
         </div>
 
         <button class="sidebar-item" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
