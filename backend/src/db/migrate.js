@@ -61,7 +61,14 @@ CREATE TABLE IF NOT EXISTS otp_codes(
 );
 CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_activity_user ON activity_log(user_id,date);
-CREATE INDEX IF NOT EXISTS idx_activity_unique ON activity_log(user_id,type,COALESCE(lesson_id,-1),date);
+DELETE FROM activity_log a USING activity_log b
+  WHERE a.id > b.id
+    AND a.user_id = b.user_id
+    AND a.type = b.type
+    AND a.date = b.date
+    AND COALESCE(a.lesson_id,-1) = COALESCE(b.lesson_id,-1);
+DROP INDEX IF EXISTS idx_activity_unique;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_activity_log ON activity_log(user_id,type,COALESCE(lesson_id,-1),date);
 CREATE INDEX IF NOT EXISTS idx_speaking_user ON speaking_history(user_id);
 CREATE INDEX IF NOT EXISTS idx_speaking_date ON speaking_history(user_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
@@ -86,7 +93,7 @@ CREATE TABLE IF NOT EXISTS user_achievements(
 ALTER TABLE users ADD COLUMN IF NOT EXISTS start_lesson INTEGER DEFAULT 1;
 UPDATE users SET start_lesson = sub.max_done FROM (
   SELECT user_id, COALESCE(MAX(lesson_id), 1) as max_done FROM lesson_progress WHERE completed = true GROUP BY user_id
-) sub WHERE users.id = sub.user_id AND users.start_lesson = 1;
+) sub WHERE users.id = sub.user_id AND users.start_lesson IS NULL;
 `;
 
 export async function migrate(){

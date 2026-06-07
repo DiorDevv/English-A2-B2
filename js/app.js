@@ -5,6 +5,7 @@ const tabLabels={
   ai:'🤖 AI O\'qituvchi',quiz:'🎯 Test'
 };
 var currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
+function jsStr(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n').replace(/\r/g,'\\r')}
 let aiMode='chat',isSpeaking=false,recognitionActive=false,currentRecognition=null;
 let ttsVoiceIdx=0,autoRead=false,speakRecognition=null,speakTranscript='';
 let _lastSpeakId=null;
@@ -325,7 +326,7 @@ function renderExamples(){
           <div class="ex-uz">${e.uz}</div>
           ${e.note?`<span class="ex-note">${e.note}</span>`:''}
         </div>
-        <button class="toolbar-btn ex-audio" style="align-self:center;font-size:11px;padding:4px 8px" onclick="speakText('${e.en.replace(/'/g,"\\'")}',null);event.stopPropagation()" title="Tinglash 🔊">🔊</button>
+        <button class="toolbar-btn ex-audio" style="align-self:center;font-size:11px;padding:4px 8px" onclick="speakText('${jsStr(e.en)}',null);event.stopPropagation()" title="Tinglash 🔊">🔊</button>
       </div>`).join('')}
     </div>`;
 }
@@ -1560,13 +1561,13 @@ function loadPronunciation(){
           <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">
             <span style="font-size:12px;font-weight:600;color:var(--text)">${i+1}.</span>
             <div style="flex:1;display:flex;gap:8px;flex-wrap:wrap">
-              <span style="font-size:14px;font-weight:600;color:var(--teal)" onclick="speakText('${p.a}',null)">${p.a} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_a} 🔊</span></span>
+              <span style="font-size:14px;font-weight:600;color:var(--teal)" onclick="speakText('${jsStr(p.a)}',null)">${p.a} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_a} 🔊</span></span>
               <span style="color:var(--text3)">↔</span>
-              <span style="font-size:14px;font-weight:600;color:var(--coral)" onclick="speakText('${p.b}',null)">${p.b} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_b} 🔊</span></span>
+              <span style="font-size:14px;font-weight:600;color:var(--coral)" onclick="speakText('${jsStr(p.b)}',null)">${p.b} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_b} 🔊</span></span>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="toolbar-btn" style="font-size:10px" onclick="speakText('${p.a}... ${p.b}... ${p.a}... ${p.b}',null)">🔊 Tinglash</button>
+            <button class="toolbar-btn" style="font-size:10px" onclick="speakText('${jsStr(p.a)}... ${jsStr(p.b)}... ${jsStr(p.a)}... ${jsStr(p.b)}',null)">🔊 Tinglash</button>
             <button class="toolbar-btn" style="font-size:10px;background:rgba(74,222,128,.08);color:var(--green)" onclick="pronStartRecord(${i})" id="pronRecBtn${i}">🎤 Yozish</button>
             <span id="pronResult${i}" style="font-size:11px;color:var(--text3);align-self:center"></span>
           </div>
@@ -1711,8 +1712,8 @@ function _showDialogue(){
         <div style="display:flex;flex-direction:column;padding:6px 10px;border-radius:8px;background:${l.role==='You'?'rgba(45,212,176,.04)':'var(--bg3)'};border:1px solid ${l.role==='You'?'rgba(45,212,176,.12)':'var(--border2)'};animation:_da ${i*0.1}s both">
           <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
             <span style="font-size:10px;font-weight:600;color:${l.role==='You'?'var(--teal)':'var(--gold)'};letter-spacing:.05em;text-transform:uppercase">${l.role}</span>
-            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px" onclick="speakText('${l.en.replace(/'/g,"\\'")}',null)">🔊</button>
-            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px;color:var(--teal)" onclick="copyMsg(this,'${l.en.replace(/'/g,"\\'")}')">📋</button>
+            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px" onclick="speakText('${jsStr(l.en)}',null)">🔊</button>
+            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px;color:var(--teal)" onclick="copyMsg(this,'${jsStr(l.en)}')">📋</button>
           </div>
           <div style="font-size:13px;color:var(--text);line-height:1.4">${l.en}</div>
           <div style="font-size:11px;color:var(--text3)">${l.uz}</div>
@@ -1799,7 +1800,7 @@ function _showListening(){
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
         <span style="font-size:12px;font-weight:600;color:var(--text)">👂 ${l.title} <span style="font-size:10px;color:var(--text3);font-weight:400">· ${l.level}</span></span>
         <div style="display:flex;gap:4px">
-          <button class="check-btn" style="font-size:11px;padding:6px 14px" onclick="speakText('${l.text.replace(/'/g,"\\'")}',null)">🔊 Tinglash</button>
+          <button class="check-btn" style="font-size:11px;padding:6px 14px" onclick="speakText('${jsStr(l.text)}',null)">🔊 Tinglash</button>
           <button class="check-btn" style="font-size:11px;padding:6px 14px;background:transparent;border:1px solid var(--border2);color:var(--text3)" onclick="document.getElementById('listenText').classList.toggle('show')">📖 Matn</button>
         </div>
       </div>
