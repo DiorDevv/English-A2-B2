@@ -150,7 +150,7 @@ function updateProgress(){
   });
 }
 
-function renderHome(){
+function renderLessonCards(){
   const container=document.getElementById('lesson-cards-container');
   if(!container) return;
   container.innerHTML='';
@@ -1374,11 +1374,11 @@ function initApp(){
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
-    renderHome();
-  }).catch(()=>renderHome());
+    renderLessonCards();
+  }).catch(()=>renderLessonCards());
   setTimeout(()=>{
     const c=document.getElementById('lesson-cards-container');
-    if(c&&!c.children.length)renderHome();
+    if(c&&!c.children.length)renderLessonCards();
   },1500);
 }
 
