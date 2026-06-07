@@ -195,10 +195,11 @@ async function ld(){
       <div class="tb"><button class="${ST.tb==='us'?'active':''}" onclick="st('us')">👥 Foydalanuvchilar</button><button class="${ST.tb==='an'?'active':''}" onclick="st('an')">📊 Analitika</button></div>
       <div id="us" ${ST.tb!=='us'?'style="display:none"':''}><div id="ul"></div></div>
       <div id="an" ${ST.tb!=='an'?'style="display:none"':''}><div id="al"></div></div>`;
-    if(a)rAn(a);
+    if(a)try{rAn(a)}catch(e){console.error('rAn error:',e);document.getElementById('al')&&(document.getElementById('al').innerHTML='<div class="ld">Analitika yuklanmadi</div>')}
     await rU();
   }catch(e){
-    document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Xatolik: '+esc(e.message)+'</div>';
+    console.error('ld() error:',e);
+    document.getElementById('c').innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:12px;text-align:center;color:var(--r);font-size:13px">Xatolik: '+esc(e.message)+'</div><div style="text-align:center;margin-top:8px"><button class="btn btn-p btn-sm" onclick="ld()">🔄 Qayta yuklash</button><button class="btn btn-g btn-sm" onclick="console.log(localStorage.getItem(\'eng_token\')?.substring(0,20)+\'...\')">Token tekshirish</button></div>';
   }
 }
 
@@ -274,7 +275,7 @@ async function rU(){
       </table>
       </div>
       ${tp>1?`<div class="pg">${pgHTML(p,tp)}<span style="font-size:11px;color:var(--t4);margin-left:8px">${d.total} ta</span></div>`:''}`;
-  }catch(e){tt(e.message)}
+  }catch(e){console.error('rU error:',e);tt(e.message)}
 }
 
 function pgHTML(p,tp){
@@ -314,38 +315,42 @@ async function br(){
 }
 
 function rAn(a){
-  const al=document.getElementById('al');
-  if(!al)return;
-  if(!a){al.innerHTML='<div class="ld">Yuklanmoqda...</div>';return}
-  const ls=a.lessonStats;
-  const td=a.trend30||[];
-  const mxT=Math.max(...td.map(d=>d.users),1);
-  const mxA=Math.max(...td.map(d=>d.actions),1);
-  const ld=a.levelDist||[];
-  const chartMax=Math.max(mxT,mxA);
-  const yLabels=[...Array(6)].map((_,i)=>Math.round((chartMax/5)*i));
-  al.innerHTML=`
-    <div class="c3d" style="margin-bottom:1rem">
-      <div class="lb"><span class="lt">📈 30 kunlik trend</span></div>
-      <div style="display:flex;gap:4px;height:120px;position:relative;padding:2px 0 16px 28px">
-        <div style="position:absolute;left:0;top:0;bottom:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:8px;color:var(--t4);font-family:var(--ff-m);width:24px;text-align:right;pointer-events:none">
-          ${yLabels.slice().reverse().map(v=>`<span>${v}</span>`).join('')}
+  try{
+    const al=document.getElementById('al');
+    if(!al)return;
+    if(!a){al.innerHTML='<div class="ld">Yuklanmoqda...</div>';return}
+    if(!a.lessonStats||!Array.isArray(a.lessonStats)){al.innerHTML='<div class="ld">Analitika ma\'lumotlari noto\'g\'ri</div>';console.error('rAn: invalid lessonStats',a);return}
+    const ls=a.lessonStats;
+    const td=Array.isArray(a.trend30)?a.trend30:[];
+    const mxT=Math.max(...td.map(d=>d.users),1);
+    const mxA=Math.max(...td.map(d=>d.actions),1);
+    const ld=Array.isArray(a.levelDist)?a.levelDist:[];
+    const chartMax=Math.max(mxT,mxA)||1;
+    const yLabels=[...Array(6)].map((_,i)=>Math.round((chartMax/5)*i));
+    al.innerHTML=`
+      <div class="c3d" style="margin-bottom:1rem">
+        <div class="lb"><span class="lt">📈 30 kunlik trend</span></div>
+        <div style="display:flex;gap:4px;height:120px;position:relative;padding:2px 0 16px 28px">
+          <div style="position:absolute;left:0;top:0;bottom:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:8px;color:var(--t4);font-family:var(--ff-m);width:24px;text-align:right;pointer-events:none">
+            ${yLabels.slice().reverse().map(v=>`<span>${v}</span>`).join('')}
+          </div>
+          ${td.map((d,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:1px" title="${d.date}: ${d.users} foydalanuvchi, ${d.actions} harakat"><div style="width:100%;background:linear-gradient(180deg,rgba(45,212,176,.7),rgba(45,212,176,.4));border-radius:2px 2px 0 0;height:${Math.max(d.users/chartMax*100,2)}%;min-height:2px;transition:height .3s"></div><div style="width:100%;background:linear-gradient(180deg,rgba(129,140,248,.5),rgba(129,140,248,.2));border-radius:2px 2px 0 0;height:${Math.max(d.actions/chartMax*80,2)}%;min-height:2px;transition:height .3s"></div><span style="font-size:6px;color:var(--t4);margin-top:1px;font-family:var(--ff-m);white-space:nowrap">${d.label}</span></div>`).join('')}
         </div>
-        ${td.map((d,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:1px" title="${d.date}: ${d.users} foydalanuvchi, ${d.actions} harakat"><div style="width:100%;background:linear-gradient(180deg,rgba(45,212,176,.7),rgba(45,212,176,.4));border-radius:2px 2px 0 0;height:${Math.max(d.users/chartMax*100,2)}%;min-height:2px;transition:height .3s"></div><div style="width:100%;background:linear-gradient(180deg,rgba(129,140,248,.5),rgba(129,140,248,.2));border-radius:2px 2px 0 0;height:${Math.max(d.actions/chartMax*80,2)}%;min-height:2px;transition:height .3s"></div><span style="font-size:6px;color:var(--t4);margin-top:1px;font-family:var(--ff-m);white-space:nowrap">${d.label}</span></div>`).join('')}
+        <div style="display:flex;gap:12px;margin-top:6px;font-size:10px;color:var(--t3)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(45,212,176,.6);vertical-align:middle;margin-right:4px"></span>Foydalanuvchilar</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(129,140,248,.5);vertical-align:middle;margin-right:4px"></span>Harakatlar</span></div>
       </div>
-      <div style="display:flex;gap:12px;margin-top:6px;font-size:10px;color:var(--t3)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(45,212,176,.6);vertical-align:middle;margin-right:4px"></span>Foydalanuvchilar</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(129,140,248,.5);vertical-align:middle;margin-right:4px"></span>Harakatlar</span></div>
-    </div>
-    <div class="c3d" style="margin-bottom:1rem">
-      <div class="lb"><span class="lt">📊 Darslar bo'yicha tugallanish (${a.totalUsers} foydalanuvchi)</span></div>
-      <div class="lr">${ls.length?ls.map(l=>{
-        const clr=l.rate>=70?'#2DD4B0':l.rate>=40?'#818CF8':'#F87171';
-        return`<div class="lc"><div class="ln">${esc(l.title)}</div><div class="lm">${l.m}-oy · ID:${l.id}</div><div class="lbg"><div class="lbf" style="width:${l.rate}%;background:${clr}"></div></div><div class="lp"><span>${l.completed}/${l.totalUsers}</span><span style="color:${clr};font-weight:600">${l.rate}%</span></div></div>`
-      }).join(''):'<div class="empty"><div class="ei">📭</div>Hali darslar tugatilmagan</div>'}</div>
-    </div>
-    <div class="c3d">
-      <div class="lb"><span class="lt">📊 Level distribution</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${ld.length?ld.map(l=>`<div style="flex:1;min-width:80px;text-align:center;background:var(--b3);border:1px solid var(--br);border-radius:10px;padding:10px"><div style="font-size:1.2rem;font-weight:700;font-family:var(--ff-p);color:var(--p)">${l.cnt}</div><div style="font-size:11px;color:var(--t3)">${esc(l.level)}</div></div>`).join(''):'<div class="empty"><div class="ei">📭</div>Ma\'lumot yo\'q</div>'}</div>
-    </div>`;
+      <div class="c3d" style="margin-bottom:1rem">
+        <div class="lb"><span class="lt">📊 Darslar bo'yicha tugallanish (${a.totalUsers} foydalanuvchi)</span></div>
+        <div class="lr">${ls.length?ls.map(l=>{
+          const rate=typeof l.rate==='number'?l.rate:0;
+          const clr=rate>=70?'#2DD4B0':rate>=40?'#818CF8':'#F87171';
+          return`<div class="lc"><div class="ln">${esc(l.title||'')}</div><div class="lm">${l.m||'?'}-oy · ID:${l.id||'?'}</div><div class="lbg"><div class="lbf" style="width:${rate}%;background:${clr}"></div></div><div class="lp"><span>${l.completed||0}/${l.totalUsers||0}</span><span style="color:${clr};font-weight:600">${rate}%</span></div></div>`
+        }).join(''):'<div class="empty"><div class="ei">📭</div>Hali darslar tugatilmagan</div>'}</div>
+      </div>
+      <div class="c3d">
+        <div class="lb"><span class="lt">📊 Level distribution</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${ld.length?ld.map(l=>`<div style="flex:1;min-width:80px;text-align:center;background:var(--b3);border:1px solid var(--br);border-radius:10px;padding:10px"><div style="font-size:1.2rem;font-weight:700;font-family:var(--ff-p);color:var(--p)">${l.cnt||0}</div><div style="font-size:11px;color:var(--t3)">${esc(l.level||'')}</div></div>`).join(''):'<div class="empty"><div class="ei">📭</div>Ma\'lumot yo\'q</div>'}</div>
+      </div>`;
+  }catch(e){console.error('rAn error:',e);document.getElementById('al')&&(document.getElementById('al').innerHTML='<div class="ld">Analitika yuklanmadi</div>')}
 }
 
 async function du(id){
