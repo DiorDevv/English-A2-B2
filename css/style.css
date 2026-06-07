@@ -1559,3 +1559,203 @@ div[style*="position:fixed"][style*="z-index:1000"] > div > div{
 }
 .tutor-send-btn:hover { transform: scale(1.05); }
 .tutor-send-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ═══════════════════════════════════
+   SMOOTH SYSTEM — Entrance & Transitions
+   ═══════════════════════════════════ */
+
+/* ── Universal smooth base for all interactive elements ── */
+/* Inline style o'zgarishlari (onmouseover) ham silliq bo'lishi uchun */
+/* Past specificity — only applies when no class-based rule exists */
+button,
+input[type="submit"],
+input[type="button"],
+select,
+summary,
+[role="button"],
+.clickable {
+  transition:
+    transform .25s cubic-bezier(.4,0,.2,1),
+    opacity .25s ease,
+    background .3s ease,
+    background-color .3s ease,
+    border-color .25s ease,
+    box-shadow .3s ease;
+}
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+[role="button"]:active {
+  transform: scale(.97);
+  transition-duration: .1s;
+}
+
+/* ── Global entrance keyframes ── */
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* ── Section entrance: Month sections (home page) ── */
+.month-section {
+  animation: sectionIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.month-section:nth-of-type(2) { animation-delay: .08s; }
+.month-section:nth-of-type(3) { animation-delay: .16s; }
+.month-section:nth-of-type(4) { animation-delay: .24s; }
+
+/* ── Lesson cards staggered entrance ── */
+.lesson-card {
+  animation: cardIn .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+.lesson-card:nth-child(1) { animation-delay: .02s; }
+.lesson-card:nth-child(2) { animation-delay: .04s; }
+.lesson-card:nth-child(3) { animation-delay: .06s; }
+.lesson-card:nth-child(4) { animation-delay: .08s; }
+.lesson-card:nth-child(5) { animation-delay: .1s; }
+.lesson-card:nth-child(6) { animation-delay: .12s; }
+
+/* ── Tab panel content entrance ── */
+.panel.active > * {
+  animation: sectionIn .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── Dashboard month cards entrance ── */
+.dash .dg-c {
+  animation: cardIn .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+.dash > div .dg-c:nth-child(2) { animation-delay: .05s; }
+.dash > div .dg-c:nth-child(3) { animation-delay: .1s; }
+.dash > div .dg-c:nth-child(4) { animation-delay: .15s; }
+
+/* ── Dashboard lesson list items entrance ── */
+.dash .dl-d {
+  animation: cardIn .35s cubic-bezier(.34,1.56,.64,1) both;
+}
+.dash .dl-d:nth-child(2) { animation-delay: .03s; }
+.dash .dl-d:nth-child(3) { animation-delay: .06s; }
+.dash .dl-d:nth-child(4) { animation-delay: .09s; }
+.dash .dl-d:nth-child(5) { animation-delay: .12s; }
+.dash .dl-d:nth-child(6) { animation-delay: .15s; }
+.dash .dl-d:nth-child(7) { animation-delay: .18s; }
+.dash .dl-d:nth-child(8) { animation-delay: .21s; }
+.dash .dl-d:nth-child(9) { animation-delay: .24s; }
+.dash .dl-d:nth-child(10) { animation-delay: .27s; }
+.dash .dl-d:nth-child(11) { animation-delay: .3s; }
+.dash .dl-d:nth-child(12) { animation-delay: .33s; }
+.dash .dl-d:nth-child(13) { animation-delay: .36s; }
+.dash .dl-d:nth-child(14) { animation-delay: .39s; }
+.dash .dl-d:nth-child(15) { animation-delay: .42s; }
+.dash .dl-d:nth-child(16) { animation-delay: .45s; }
+
+/* ── Dashboard stats section entrance ── */
+.dash .dx {
+  animation: sectionIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.dash .dx:nth-child(2) { animation-delay: .06s; }
+.dash .dx:nth-child(3) { animation-delay: .12s; }
+.dash .dx:nth-child(4) { animation-delay: .18s; }
+.dash .dx:nth-child(5) { animation-delay: .24s; }
+.dash .dx:nth-child(6) { animation-delay: .3s; }
+
+/* ── Chart bars entrance ── */
+.dash .dch-b,
+.dash .dm {
+  animation: sectionIn .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── Lesson header and objectives entrance ── */
+#lesson .lesson-header {
+  animation: sectionIn .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+#lesson .objectives {
+  animation: sectionIn .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── Exercise blocks and content cards entrance ── */
+.exercise-block,
+.use-card,
+.example-item,
+.mistake-item,
+.quiz-question,
+.vocab-item,
+.db-card,
+.tip-box,
+.warning-box,
+.dialogue-box {
+  animation: cardIn .35s cubic-bezier(.34,1.56,.64,1) both;
+}
+.exercise-block:nth-child(2) { animation-delay: .04s; }
+.exercise-block:nth-child(3) { animation-delay: .08s; }
+.exercise-block:nth-child(4) { animation-delay: .12s; }
+.exercise-block:nth-child(5) { animation-delay: .16s; }
+
+.use-card:nth-child(2) { animation-delay: .04s; }
+.use-card:nth-child(3) { animation-delay: .08s; }
+.use-card:nth-child(4) { animation-delay: .12s; }
+.use-card:nth-child(5) { animation-delay: .16s; }
+.use-card:nth-child(6) { animation-delay: .2s; }
+
+/* ── Toast notifications: softer entrance ── */
+.toast {
+  animation: toastIn .4s cubic-bezier(.34,1.56,.64,1) !important;
+}
+
+/* ── Sidebar: smoother toggle ── */
+.sidebar-toggle.open {
+  transition: all .35s cubic-bezier(.34,1.56,.64,1) !important;
+}
+
+/* ── Writing section entrance ── */
+#lesson .writing-section,
+#lesson .pron-section {
+  animation: sectionIn .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── Goal badge entrance ── */
+#goalBadgeContainer > div {
+  animation: sectionIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── SRS / Vocab modal entrance ── */
+#srsModal > div,
+#vocabModal > div,
+.modal-overlay .modal-content {
+  animation: modalIn .35s cubic-bezier(.34,1.56,.64,1) !important;
+}
+
+/* ── Progress bar smoother fill ── */
+.progress-fill {
+  transition: width .8s cubic-bezier(.34,1.56,.64,1) !important;
+}
+
+/* ── Scrollbar styling: soft ── */
+::-webkit-scrollbar-thumb {
+  transition: background .3s ease;
+}
+
+/* ── Reading / AI speak text entrance ── */
+#listenText.show {
+  animation: sectionIn .35s cubic-bezier(.34,1.56,.64,1) !important;
+}
+#dashSpeakProgress {
+  animation: sectionIn .4s cubic-bezier(.34,1.56,.64,1) !important;
+}
+
+/* ═══════════════════════════════════
+   PREFERS-REDUCED-MOTION (Accessibility)
+   ═══════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto !important; }
+  html * { transition: none !important; }
+}
