@@ -66,14 +66,11 @@ OpenAIEnglish/
 ├── sw.js                     # Service Worker (v3)
 │
 ├── *.html                    # Sahifalar
-│   ├── index.html            # Dashboard / Bosh sahifa
+│   ├── index.html            # SPA dashboard / bosh sahifa
 │   ├── login.html            # Kirish (OTP + password)
 │   ├── register.html         # Ro'yxatdan o'tish
 │   ├── admin.html            # Admin panel
-│   ├── month1.html           # 1-oy: Present, Past, Future
-│   ├── month2.html           # 2-oy: Perfect, Passive
-│   ├── month3.html           # 3-oy: Linking, Reported
-│   └── month4.html           # 4-oy: B2 Advanced
+│   └── offline.html          # Offline fallback
 │
 ├── css/
 │   └── style.css             # Dark theme, responsive (494+ satr)
@@ -84,7 +81,6 @@ OpenAIEnglish/
 │   │                         #   speaking, AI chat, vocab, progress
 │   ├── dashboard.js          # Statistics dashboard
 │   ├── lessons-data.js       # 16 dars to'liq kontenti (2392 satr)
-│   ├── lessons-month1..4.js  # 1-satr filter: ALL_LESSONS_DATA.filter(...)
 │   ├── grammar-checker.js    # Grammar validation
 │   ├── writing.js            # Writing exercises
 │   └── goals.js              # Goal tracking
