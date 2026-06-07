@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('eng_theme')||'gold')</script>
+<script src="/version.js"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Kirish | English A2→B2</title>
@@ -72,9 +73,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
   </div>
 </div>
 <script src="https://accounts.google.com/gsi/client" async defer crossorigin="anonymous" integrity="sha384-UwW2UK6a/L7B6AeEQZV1547Tkdyrd3wEQL1oteZh+TLtGpxhUwvaaPbV9/cI1v76"></script>
-<script src="js/api.js"></script>
-<script src="js/achievements.js"></script>
-<script src="js/xp-system.js"></script>
+<script src="js/api.js?v=1"></script>
+<script src="js/achievements.js?v=1"></script>
+<script src="js/xp-system.js?v=1"></script>
 <script>
 let GOOGLE_CLIENT_ID='';
 let otpMode=false,codeSent=false;
@@ -163,6 +164,6 @@ if(gt()){window.location='/'}else{
   }).catch(()=>{});
 }
 </script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').then(function(r){r.onupdatefound=function(){var i=r.installing;i&&(i.onstatechange=function(){i.state==='installed'&&navigator.serviceWorker.controller&&location.reload()})}});</script>
 </body>
 </html>
