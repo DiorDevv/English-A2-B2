@@ -1140,26 +1140,23 @@ async function fetchProgress(){
   if(!t)return;
   try{
     const d=await af('/progress',{},{silent:true});
+    if(d&&d.startLesson){
+      const oldStart=parseInt(localStorage.getItem('eng_startLesson'))||1;
+      localStorage.setItem('eng_startLesson',String(d.startLesson));
+      if(d.startLesson<oldStart){
+        const done=getDone();
+        localStorage.setItem(LS+'done',JSON.stringify(done.filter(id=>id<d.startLesson)));
+        if(d.xp!==undefined)localStorage.setItem('eng_xp',String(d.xp));
+      }
+    }
     if(d&&d.progress){
       const p=d.progress;
-      if(p.done&&p.done.length){
-        const local=getDone();
-        const merged=[...new Set([...local,...p.done])];
-        localStorage.setItem(LS+'done',JSON.stringify(merged));
-      }
       if(p.stats&&Object.keys(p.stats).length)localStorage.setItem(LS+'appStats',JSON.stringify(p.stats));
       if(p.speakHistory&&p.speakHistory.length)localStorage.setItem(LS+'speakHistory',JSON.stringify(p.speakHistory));
       if(p.currentLesson&&p.currentLesson.id)localStorage.setItem(LS+'cl',JSON.stringify(p.currentLesson));
     }
-    if (d && d.xp !== undefined) {
-      localStorage.setItem('eng_xp', String(d.xp));
-    }
-    if (d && d.achievements && Array.isArray(d.achievements)) {
-      localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
-    }
-    if (d && d.startLesson) {
-      localStorage.setItem('eng_startLesson', String(d.startLesson));
-    }
+    if(d&&d.xp!==undefined)localStorage.setItem('eng_xp',String(d.xp));
+    if(d&&d.achievements&&Array.isArray(d.achievements))localStorage.setItem('eng_achievements',JSON.stringify(d.achievements));
   }catch(e){console.error('fetchProgress error:',e)}
 }
 

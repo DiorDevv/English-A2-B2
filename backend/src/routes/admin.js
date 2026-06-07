@@ -193,9 +193,34 @@ r.put('/users/:id/start-lesson', async (req, res) => {
     const { lessonId } = req.body;
     if (!id) return res.status(400).json({ error: 'Noto\'g\'ri ID' });
     if (!lessonId || lessonId < 1 || lessonId > 16) return res.status(400).json({ error: 'Dars ID 1-16 oralig\'ida bo\'lishi kerak' });
-    const u = await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2 RETURNING id, name, email, start_lesson', [lessonId, id]);
-    if (!u.rows[0]) return res.status(404).json({ error: 'User topilmadi' });
-    res.json({ user: u.rows[0] });
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('DELETE FROM lesson_progress WHERE user_id = $1 AND lesson_id >= $2', [id, lessonId]);
+      await client.query(`
+        UPDATE user_progress
+        SET progress_data = jsonb_set(
+          COALESCE(progress_data, '{}'::jsonb),
+          '{done}',
+          (SELECT COALESCE(jsonb_agg(value), '[]'::jsonb)
+           FROM jsonb_array_elements(COALESCE(progress_data->'done', '[]'::jsonb))
+           WHERE (value::text)::int < $1)
+        )
+        WHERE user_id = $2
+      `, [lessonId, id]);
+      const { rows: [{ cnt }] } = await client.query(
+        'SELECT COUNT(*) as cnt FROM lesson_progress WHERE user_id = $1 AND completed = true', [id]
+      );
+      const newXp = parseInt(cnt) * 5;
+      const u = await client.query(
+        'UPDATE users SET start_lesson = $1, xp = $2 WHERE id = $3 RETURNING id, name, email, start_lesson, xp',
+        [lessonId, newXp, id]
+      );
+      await client.query('COMMIT');
+      if (!u.rows[0]) return res.status(404).json({ error: 'User topilmadi' });
+      res.json({ user: u.rows[0], reset: true });
+    } catch (e) { await client.query('ROLLBACK'); throw e }
+    finally { client.release() }
   } catch (e) { console.error("Admin error:", e); res.status(500).json({ error: "Server xatoligi" }) }
 });
 
