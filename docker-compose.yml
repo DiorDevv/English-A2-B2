@@ -33,7 +33,7 @@ services:
       ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@english.uz}"
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:-admin123}"
       JWT_EXPIRY: "${JWT_EXPIRY:-24h}"
-      AI_MODEL: "${AI_MODEL:-meta-llama/llama-3.2-3b-instruct:free}"
+      AI_MODEL: "${AI_MODEL:-openrouter/free}"
       AI_MAX_TOKENS: "${AI_MAX_TOKENS:-2000}"
       NODE_ENV: production
     depends_on:
