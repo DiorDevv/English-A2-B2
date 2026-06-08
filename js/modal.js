@@ -7,7 +7,7 @@ function esc(str){
   return d.innerHTML;
 }
 
-export function showModal({title,content,buttons=[],width='480px',onClose}){
+function showModal({title,content,buttons=[],width='480px',onClose}){
   const overlay=document.createElement('div');
   overlay.style.cssText=`position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:${++zIndex};display:flex;align-items:center;justify-content:center;animation:fadeIn .2s`;
   overlay.onclick=e=>{if(e.target===overlay)close()};
@@ -46,7 +46,10 @@ export function showModal({title,content,buttons=[],width='480px',onClose}){
   openModals.push(overlay);
   document.body.style.overflow='hidden';
 
+  const _keyHandler=function(e){if(e.key==='Escape') close()};
+
   function close(){
+    document.removeEventListener('keydown',_keyHandler);
     overlay.remove();
     openModals.splice(openModals.indexOf(overlay),1);
     if(!openModals.length) document.body.style.overflow='';
@@ -65,11 +68,7 @@ export function showModal({title,content,buttons=[],width='480px',onClose}){
     };
   }
 
-  document.addEventListener('keydown',_keyHandler=function(e){
-    if(e.key==='Escape') close();
-  },{once:true});
-
-  overlay._cleanup=()=>document.removeEventListener('keydown',_keyHandler);
+  document.addEventListener('keydown',_keyHandler);
 
   if(typeof content==='function'){
     const contentArea=box.querySelector('div[style*="overflow-y"]');
@@ -79,7 +78,7 @@ export function showModal({title,content,buttons=[],width='480px',onClose}){
   return {close,overlay,element:box};
 }
 
-export function showConfirm({title,message,confirmLabel='Ha',cancelLabel='Yo\'q',onConfirm,variant='danger'}){
+function showConfirm({title,message,confirmLabel='Ha',cancelLabel='Yo\'q',onConfirm,variant='danger'}){
   const confirmColor=variant==='danger'?'#EF4444':variant==='primary'?'#C9A96E':'#64748B';
   return showModal({
     title,
@@ -92,7 +91,7 @@ export function showConfirm({title,message,confirmLabel='Ha',cancelLabel='Yo\'q'
   });
 }
 
-export function showToast(message,type='info',duration=3000){
+function showToast(message,type='info',duration=3000){
   const colors={success:'#22C55E',error:'#EF4444',warning:'#F59E0B',info:'#3B82F6'};
   const color=colors[type]||colors.info;
   const toast=document.createElement('div');
@@ -102,4 +101,4 @@ export function showToast(message,type='info',duration=3000){
   setTimeout(()=>{toast.style.opacity='0';toast.style.transition='opacity .3s';setTimeout(()=>toast.remove(),300)},duration);
 }
 
-export default {showModal,showConfirm,showToast};
+/* exported as globals above */

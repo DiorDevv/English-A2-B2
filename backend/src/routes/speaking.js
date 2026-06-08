@@ -21,7 +21,7 @@ async function handleAudioUpload(req,res,buf,ext){
   if(!buf||buf.length===0) return res.status(400).json({error:'Audio fayl kerak'});
   if(buf.length>MAX_AUDIO_BYTES) return res.status(400).json({error:'Audio 2MB dan katta'});
   const safeLessonId=lessonId?parseInt(lessonId):null;
-  if(lessonId!==undefined&&lessonId!==null&&(isNaN(safeLessonId)||safeLessonId<1||safeLessonId>16))
+  if(lessonId!==undefined&&lessonId!==null&&(isNaN(safeLessonId)||safeLessonId<1||safeLessonId>22))
     return res.status(400).json({error:'Noto\'g\'ri dars ID'});
   const fileExt=(ext&&['.webm','.mp4','.aac','.ogg','.m4a'].includes(ext))?ext:'.webm';
   const fn=`u${req.user.id}_l${safeLessonId||0}_${Date.now()}${fileExt}`;

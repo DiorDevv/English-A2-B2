@@ -4,7 +4,7 @@ const tabLabels={
   theory:'📖 Nazariya',examples:'💡 Misollar',exercises:'✏️ Mashqlar',
   ai:'🤖 AI O\'qituvchi',quiz:'🎯 Test'
 };
-var currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
+let currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
 function jsStr(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n').replace(/\r/g,'\\r')}
 let aiMode='chat',isSpeaking=false,recognitionActive=false,currentRecognition=null;
 let ttsVoiceIdx=0,autoRead=false,speakRecognition=null,speakTranscript='';
@@ -79,7 +79,6 @@ function getStartLesson(){
 function isLessonLocked(id){
   const start=getStartLesson();
   if(id<=start)return false;
-  if(start>1)return true;
   return !isDone(id-1);
 }
 function isMonthUnlocked(n){
@@ -87,7 +86,6 @@ function isMonthUnlocked(n){
   const start=getStartLesson();
   const lastId=[0,7,13,18,22][n-1];
   if(lastId<=start)return true;
-  if(start>1)return false;
   return isDone(lastId);
 }
 function getStats(){return gll('appStats')||{}}
@@ -141,6 +139,7 @@ function getMonthStats(){
   return ms.map(m=>({...m,avg:m.cnt?Math.round(m.total/m.cnt):0}));
 }
 function updateProgress(){
+  if(!ALL_LESSONS.length) return;
   const done=getDone().length;
   const pct=Math.round(done/ALL_LESSONS.length*100);
   const pf=document.getElementById('progressFill');
@@ -203,6 +202,7 @@ function openLesson(id){
   if(!currentLesson) return;
   history.replaceState(null,'','#lesson-'+id);
   if(prevId!==id){
+    if(typeof stopRecognition==='function')stopRecognition();
     chatHistory=[];quizAnswers={};quizSubmitted=false;
     if(!_tabCache[id])_tabCache[id]={};
   }
@@ -366,10 +366,11 @@ function renderExamples(){
     </div>`;
 }
 
+function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 function highlightGrammar(text){
   const kws=['was','were','have','has','had','would','will','could','should','must','might','going to','is being','has been','have been','would have','should have','could have','must have','can\'t have','although','despite','however','whereas','because','therefore','consequently'];
-  let r=text;
-  kws.forEach(kw=>{r=r.replace(new RegExp('\\b('+kw.replace(/\s/g,'\\s+').replace(/'/g,"'?")+'(?:n\'t)?)\\b','gi'),'<span class="ex-highlight">$1</span>')});
+  let r=esc(text);
+  kws.forEach(kw=>{r=r.replace(new RegExp('\\b('+escapeRegExp(kw).replace(/\\'/g,"'?").replace(/\\s/g,'\\s+')+'(?:n\\\'t)?)\\b','gi'),'<span class="ex-highlight">$1</span>')});
   return r;
 }
 
@@ -682,9 +683,6 @@ async function toggleSpeaking(){
     if(speakTimer){clearInterval(speakTimer);speakTimer=null;}
     if(status)status.textContent='Xato: '+(err?.error||'Mikrofon ishlamadi');
   };
-  rec.onend=()=>{
-    if(speakRecognition===rec) rec.start();
-  };
   rec.start();
   startMediaRecorder();
 }
@@ -711,7 +709,6 @@ function startMediaRecorder(){
       const blob=new Blob(audioChunks,{type:mime});
       if(audioUrl) URL.revokeObjectURL(audioUrl);
       audioUrl=URL.createObjectURL(blob);
-      stream.getTracks().forEach(t=>t.stop());
       const pb=document.querySelector('.speak-playback');
       if(pb){
         pb.innerHTML=`<audio controls src="${audioUrl}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button>`;
@@ -731,7 +728,11 @@ function startMediaRecorder(){
             const idx=h.findIndex(x=>x.id===_lastSpeakId);
             if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
           }
-        }).catch(()=>{window.toast('Audio yuklashda xatolik','error')});
+        }).catch(()=>{window.toast('Audio yuklashda xatolik','error')}).finally(()=>{
+          try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+        });
+      }else{
+        try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
       }
     };
     mediaRecorder.start();
@@ -884,7 +885,7 @@ function setSpeakScore(id,score){
   const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===id);
   const sid=entry?.serverId||id;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{window.toast('Ball saqlashda xatolik','error')});
+  if(token)fetch('/api/v1/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score:parseInt(score)})}).catch(()=>{window.toast('Ball saqlashda xatolik','error')});
 }
 
 function setSpeakScoreSafe(idJson,score){setSpeakScore(JSON.parse(idJson),score)}
@@ -942,7 +943,7 @@ function submitSelfEval(historyId){
   const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===historyId);
   const sid=entry?.serverId||historyId;
-  if(token)fetch('/api/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{window.toast('Baho saqlashda xatolik','error')});
+  if(token)fetch('/api/v1/speaking/score',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({historyId:sid,score,checks:checks.join(',')})}).catch(()=>{window.toast('Baho saqlashda xatolik','error')});
   document.getElementById('evalModal')?.remove();
   window.toast('Baho saqlandi ⭐','success');
   xpAward('speakingScore', 'Speaking baholash: ' + score + '/10', score * 10);
@@ -1049,7 +1050,8 @@ async function sendMessage(){
   area.scrollTop=area.scrollHeight;
   chatHistory.push({role:'user',content:text});
   xpAward('aiChat', 'AI chat: savol yuborildi');
-  const sys=(currentLesson.aiPrompt||`You are an English teacher assistant helping a student learn "${currentLesson.title}".`)+`\n\nFormatting:
+  const lessonPrompt = (currentLesson && currentLesson.aiPrompt) ? currentLesson.aiPrompt : (currentLesson ? `You are an English teacher assistant helping a student learn "${currentLesson.title}".` : 'You are an English teacher assistant.');
+  const sys=lessonPrompt+`\n\nFormatting:
 - Use **bold** for important terms
 - Use ✅ for correct, ❌ for wrong examples (one per line)  
 - Use ### for headings
@@ -1151,7 +1153,9 @@ function syncNow(){
   _syncing=true;_dirty=false;
   sp().finally(()=>{_syncing=false;if(_dirty)syncNow()});
 }
-const _syncInterval=setInterval(()=>{if(_dirty&&!_syncing)syncNow()},10000);
+let _syncRetries=0;
+const _syncInterval=setInterval(()=>{if(_dirty&&!_syncing){_syncRetries++;if(_syncRetries>10){_dirty=false;_syncRetries=0;console.warn('Sync: max retries reached, resetting');}else syncNow()}},10000);
+window.addEventListener('beforeunload',()=>{clearInterval(_syncInterval)});
 window.addEventListener('storage',e=>{
   if(e.key===LS+'done'||e.key===LS+'appStats'||e.key===LS+'speakHistory'){
     updateProgress?.();
@@ -1218,8 +1222,8 @@ async function fetchProgress(){
     _sD(id);markDirty();
     if (!wasDone) {
       xpAward('lessonDone', ALL_LESSONS.find(l=>l.id===id)?.title + ' — dars tugatildi');
-      const sl = parseInt(localStorage.getItem('eng_startLesson'));
-      if (sl && sl > 0 && id >= sl) {
+      const sl = parseInt(localStorage.getItem('eng_startLesson')) || 1;
+      if (sl > 0 && id >= sl) {
         const next = id + 1;
         localStorage.setItem('eng_startLesson', String(next));
         af('/progress/update-start-lesson', {method:'PUT', body:JSON.stringify({startLesson: next})}, {silent:true}).catch(()=>{});
@@ -1799,7 +1803,7 @@ function recordDialogue(){
   else if(!btn) toggleSpeaking();
 }
 // animation for dialogue
-document.head.insertAdjacentHTML('beforeend','<style>@keyframes _da{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}</style>');
+if(!document.getElementById('_daStyle')){const s=document.createElement('style');s.id='_daStyle';s.textContent='@keyframes _da{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}';document.head.appendChild(s)}
 
 // ── 4. LISTENING COMPREHENSION ──
 const LISTENINGS=[

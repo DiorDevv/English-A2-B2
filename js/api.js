@@ -18,14 +18,15 @@ const API=window.location.origin+'/api/v1';
       migrated=true;
     }
     try{
-      const vocabKeys=Object.keys(localStorage).filter(x=>/^vocab_\d+$/.test(x));
+      const lsKeys=Object.keys(localStorage);
+      const vocabKeys=lsKeys.filter(x=>/^vocab_\d+$/.test(x));
       vocabKeys.forEach(vk=>{
         if(localStorage.getItem(LS_PREFIX+vk)===null){
           localStorage.setItem(LS_PREFIX+vk,localStorage.getItem(vk));
           migrated=true;
         }
       });
-    }catch{}
+    }catch(e){console.warn('localStorage migration error:',e)}
   });
   if(migrated && typeof console==='object') console.log('localStorage: legacy keys → eng_*');
 })();
@@ -119,7 +120,7 @@ window.addEventListener('unhandledrejection',e=>{
   if(e.reason&&typeof toast==='function')toast(e.reason.message||'Kutilmagan xatolik','error');
 });
 
-function handleLogout(){cu();if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}window.location='/login.html'}
+function handleLogout(){ctSafe();if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}window.location='/login.html'}
 
 let _heartbeatTimer=null;
 function startHeartbeat(){
@@ -136,8 +137,12 @@ function startHeartbeat(){
   };
   send();
   _heartbeatTimer=setInterval(send,60000);
-  window.addEventListener('beforeunload',()=>{
-    if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}
+  if(typeof window.__hbCleanup==='function')window.__hbCleanup();
+  window.__hbCleanup=function(){if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}};
+  window.addEventListener('beforeunload',window.__hbCleanup);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}
+    else if(!document.hidden&&gt()&&!_heartbeatTimer)startHeartbeat();
   });
 }
 
@@ -147,9 +152,12 @@ async function checkAuth(){
   try{
     const d=await af('/auth/me');
     if(!d||!d.user){ctSafe();window.location='/login.html';return null}
-    su(d.user);
-    return d.user;
-  }catch{ctSafe();window.location='/login.html';return null}
+  }catch(e){
+    console.warn('Auth check failed:',e);
+    if(!navigator.onLine) return true;
+    ctSafe();window.location='/login.html';return null
+  }
+  return true;
 }
 
 async function sl(path,body){
@@ -351,10 +359,6 @@ function saveSettingsPanel(){
   s.autoRead=document.getElementById('sAutoRead')?.dataset.active==='1';
   sst(s);
   const u=gu();
-  if(u&&s.name&&s.name!==(u.name||'')){
-    u.name=s.name;
-    su(u);
-  }
   if(u&&s.name&&s.name!==(u.name||'')){
     u.name=s.name;
     su(u);

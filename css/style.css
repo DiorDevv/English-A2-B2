@@ -43,7 +43,16 @@
 html{
   transition:background .4s ease, color .4s ease;
 }
-html *{
+.theme-transition,
+.sidebar,
+.chat-msg,
+.modal-content,
+.card,
+button,
+input,
+select,
+textarea,
+[class*="theme-"] {
   transition:background-color .35s ease, border-color .35s ease, color .3s ease, box-shadow .35s ease;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1762,10 +1771,8 @@ input[type="button"]:active,
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
   html { scroll-behavior: auto !important; }
-  html * { transition: none !important; }
 }

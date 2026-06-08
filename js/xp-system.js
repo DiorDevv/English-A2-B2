@@ -256,5 +256,5 @@ window.addXP = function(a) { xpEngine.addTotal(a); return xpEngine.getTotal() };
       xpEngine.award('streak', bonus, `${streak} kunlik streak bonusi`);
       localStorage.setItem(bonusKey, '1');
     }
-  } catch (e) {}
+  } catch (e) {console.warn('Streak bonus check failed:',e)}
 })();

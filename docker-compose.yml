@@ -32,7 +32,7 @@ services:
       DB_SSL_REJECT_UNAUTHORIZED: "false"
       OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
       ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@english.uz}"
-      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-admin123}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
       JWT_EXPIRY: "${JWT_EXPIRY:-24h}"
       AI_MODEL: "${AI_MODEL:-openrouter/free}"
       AI_MAX_TOKENS: "${AI_MAX_TOKENS:-2000}"

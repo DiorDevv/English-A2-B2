@@ -192,7 +192,7 @@ r.put('/users/:id/start-lesson', async (req, res) => {
     const id = parseInt(req.params.id);
     const { lessonId } = req.body;
     if (!id) return res.status(400).json({ error: 'Noto\'g\'ri ID' });
-    if (!lessonId || lessonId < 1 || lessonId > 16) return res.status(400).json({ error: 'Dars ID 1-16 oralig\'ida bo\'lishi kerak' });
+    if (!lessonId || lessonId < 1 || lessonId > 22) return res.status(400).json({ error: 'Dars ID 1-22 oralig\'ida bo\'lishi kerak' });
     const client = await pool.connect();
     try {
       await client.query('BEGIN');

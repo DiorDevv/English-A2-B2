@@ -60,7 +60,7 @@
   function saveHistory() {
     try {
       sll(KEY, messages.slice(-100));
-    } catch {}
+    } catch(e) {console.warn('AI tutor save history failed:',e)}
   }
 
   function getSystemPrompt(mode, lessonId) {
@@ -256,7 +256,7 @@
   }
 
   function stopMic() {
-    if (recognition) { try { recognition.stop() } catch {}; recognition = null }
+    if (recognition) { try { recognition.stop() } catch(e) {console.warn('Mic stop error:',e)}; recognition = null }
     isListening = false;
     const btn = document.getElementById('tutorMicBtn');
     if (btn) { btn.classList.remove('tutor-recording'); btn.textContent = '🎤' }

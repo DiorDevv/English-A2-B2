@@ -262,7 +262,7 @@ function renderDashSidebar(){
         <button class="sidebar-item" id="dashNavSettings" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
       </nav>
       <div class="sidebar-footer">
-        <button class="sidebar-footer-item" onclick="cu();window.location='/login.html'"><span>🚪</span>Chiqish</button>
+        <button class="sidebar-footer-item" onclick="ctSafe();window.location='/login.html'"><span>🚪</span>Chiqish</button>
       </div>
     </div>`;
   document.body.prepend(sb);

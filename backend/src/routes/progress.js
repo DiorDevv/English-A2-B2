@@ -58,7 +58,7 @@ router.post('/', async (req, res) => {
         [req.user.id, JSON.stringify(merged)]
       );
       if (done && Array.isArray(done) && done.length) {
-        const validDone = done.filter(id => Number.isInteger(id) && id >= 1 && id <= 16);
+        const validDone = done.filter(id => Number.isInteger(id) && id >= 1 && id <= 22);
         if (validDone.length) {
           const values = validDone.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
           await client.query(
@@ -121,7 +121,7 @@ router.post('/current-lesson', async (req, res) => {
 router.put('/update-start-lesson', async (req, res) => {
   try {
     const { startLesson } = req.body;
-    if (!startLesson || startLesson < 1 || startLesson > 16) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
+    if (!startLesson || startLesson < 1 || startLesson > 22) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
     await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
     await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true, startLesson });
