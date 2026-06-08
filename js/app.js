@@ -1228,8 +1228,12 @@ function viewTransition(target){
     el.classList.remove('view-active','view-exit','view-enter');
     if(v===target){
       el.style.display='block';
+      el.style.opacity='0';
+      el.style.transition='none';
       requestAnimationFrame(()=>{
         el.classList.add('view-enter');
+        el.style.opacity='';
+        el.style.transition='';
         requestAnimationFrame(()=>{
           el.classList.remove('view-enter');
           el.classList.add('view-active');

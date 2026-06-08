@@ -81,28 +81,22 @@ var LESSONS=[];
     LESSONS=allLessons.filter(l=>(l.month||l.m)===month);
     if(typeof window.LESSONS==='undefined')window.LESSONS=LESSONS;
 
-    if(monthChanged||!lessonId){
-      if(typeof viewTransition==='function')viewTransition('home');
-      updateHero(month);
-    }
-
     if(typeof updateSidebarActive==='function')updateSidebarActive();
 
-    /* Lesson cards — only init when month changes or first time */
+    const needsInit=monthChanged||typeof window.lessonCardsRendered==='undefined';
+
     if(lessonId){
       if(typeof isLessonLocked==='function'&&isLessonLocked(lessonId)){
         window.toast?.('🔒 Avval '+(lessonId-1)+'-darsni tugating','warning');
         window.location.hash='month-'+month;
         return;
       }
-      if(monthChanged&&typeof initApp==='function')initApp();
-      else if(monthChanged===false&&typeof window.LESSONS==='undefined'&&typeof initApp==='function')initApp();
-      setTimeout(()=>{
-        if(typeof openLesson==='function')openLesson(lessonId);
-      },100);
+      if(needsInit&&typeof initApp==='function')initApp();
+      if(typeof openLesson==='function')openLesson(lessonId);
     }else{
-      if(monthChanged&&typeof initApp==='function')initApp();
-      else if(typeof window.lessonCardsRendered==='undefined'&&typeof initApp==='function')initApp();
+      if(typeof viewTransition==='function')viewTransition('home');
+      updateHero(month);
+      if(needsInit&&typeof initApp==='function')initApp();
     }
   }
 
