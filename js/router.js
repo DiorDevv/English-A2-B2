@@ -8,7 +8,7 @@ var LESSONS=[];
     4:{title:'4-oy: B2 Mastery',heading:'B2 darajasiga<br>2 ta yakunlovchi dars',desc:'Type 3 Conditional, Advanced Modals — ingliz tilini mukammal bilish.'}
   };
   const navLinks={1:['','#month-2'],2:['#month-1','#month-3'],3:['#month-2','#month-4'],4:['#month-3','']};
-  let _lastMonth=0,_pendingRoute=null,_routing=false;
+  let _lastMonth=0,_pendingRoute=0,_routing=false;
 
   function getLessonMonth(id){
     const l=(window.ALL_LESSONS_DATA||[]).find(x=>x.id===id);
@@ -24,9 +24,11 @@ var LESSONS=[];
   window.openLessonByHash=function(id){window.location.hash='lesson-'+id};
 
   function applyRoute(){
-    if(_routing){_pendingRoute=true;return}
+    _pendingRoute++;
+    if(_routing) return;
     _routing=true;
-    try{_applyRoute()}finally{_routing=false;if(_pendingRoute){_pendingRoute=false;applyRoute()}}
+    _pendingRoute=0;
+    try{_applyRoute()}finally{_routing=false;if(_pendingRoute)applyRoute()}
   }
 
   function updateHero(month){
@@ -79,7 +81,7 @@ var LESSONS=[];
     const monthChanged=month!==_lastMonth;
     _lastMonth=month;
     LESSONS=allLessons.filter(l=>(l.month||l.m)===month);
-    if(typeof window.LESSONS==='undefined')window.LESSONS=LESSONS;
+    window.LESSONS=LESSONS;
 
     if(typeof updateSidebarActive==='function')updateSidebarActive();
 

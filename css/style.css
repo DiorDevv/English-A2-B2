@@ -97,7 +97,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .lesson-card:hover{border-color:var(--border);transform:translateY(-3px);box-shadow:var(--shadow)}
 .lesson-card:hover::before{opacity:1}
 .lesson-card:hover::after{opacity:1}
-.lesson-card:active{transform:scale(.97);transition-duration:.12s}
+.lesson-card:active{transform:scale(.96);transition-duration:.12s}
 .lc-amber::before{background:linear-gradient(90deg,var(--amber),transparent)}
 .lc-coral::before{background:linear-gradient(90deg,var(--coral),transparent)}
 .lc-teal::before{background:linear-gradient(90deg,var(--teal),transparent)}
@@ -1082,6 +1082,7 @@ div[style*="position:fixed"][style*="z-index:1000"] > div > div{
 }
 .lesson-card:active{
   transform:scale(.96) !important;
+  transition-duration:.12s !important;
 }
 
 /* ── Tab active premium ── */
