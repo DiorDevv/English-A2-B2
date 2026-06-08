@@ -67,17 +67,6 @@ var LESSONS=[];
       return;
     }
 
-    /* Admin cannot access lessons */
-    if(hash.startsWith('month-')||hash.startsWith('lesson-')){
-      try{
-        const _u=JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'));
-        if(_u&&_u.role==='admin'){
-          window.location.hash='dashboard';
-          return;
-        }
-      }catch(e){}
-    }
-
     /* Lesson routes */
     let month,lessonId;
     if(hash.startsWith('month-')){
