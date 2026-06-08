@@ -23,9 +23,33 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 @keyframes authIn{0%{opacity:0;transform:translateY(50px) scale(.93)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 /* ════════════════════════════════════════ */
-/* 3D FLOATING DECORATIVE ELEMENTS         */
+/* 3D FLOATING COSMOS — LARGE BACKGROUND   */
 /* ════════════════════════════════════════ */
-.d3-ring{position:absolute;pointer-events:none;width:120px;height:120px;border:1.5px solid rgba(201,169,110,.08);border-radius:50%;top:-60px;right:-30px;animation:d3Ring 8s linear infinite;transform-style:preserve-3d}
+.d3-cosmos{position:absolute;top:50%;left:50%;width:0;height:0;pointer-events:none;z-index:0;transform-style:preserve-3d;animation:cosmosLevitate 8s ease-in-out infinite alternate}
+.d3-cosmos-core{position:absolute;width:80px;height:80px;border-radius:50%;left:-40px;top:-40px;background:radial-gradient(circle at 30% 30%,rgba(201,169,110,.12),rgba(155,143,232,.03) 60%,transparent 80%);box-shadow:0 0 80px rgba(201,169,110,.06),0 0 160px rgba(201,169,110,.03),0 0 0 1px rgba(201,169,110,.04) inset;animation:corePulse 5s ease-in-out infinite alternate}
+.d3-cosmos-core::after{content:'';position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(232,201,138,.08),transparent 60%)}
+@keyframes corePulse{0%{opacity:.7;transform:scale(.92)}100%{opacity:1;transform:scale(1.08)}}
+@keyframes cosmosLevitate{0%{transform:translateY(-8px)}100%{transform:translateY(8px)}}
+
+.d3-cosmos-ring{position:absolute;border-radius:50%;border:1px solid;transform-style:preserve-3d;backface-visibility:hidden}
+.d3-cosmos-ring.r1{width:320px;height:320px;left:-160px;top:-160px;border-color:rgba(201,169,110,.06);border-top-color:rgba(201,169,110,.12);animation:ringSpin1 18s linear infinite}
+.d3-cosmos-ring.r2{width:260px;height:260px;left:-130px;top:-130px;border-color:rgba(155,143,232,.04);border-bottom-color:rgba(155,143,232,.1);animation:ringSpin2 22s linear infinite reverse}
+.d3-cosmos-ring.r3{width:380px;height:380px;left:-190px;top:-190px;border-color:rgba(201,169,110,.03);border-left-color:rgba(212,168,67,.09);border-right-color:rgba(212,168,67,.09);animation:ringSpin3 26s linear infinite}
+@keyframes ringSpin1{0%{transform:rotateX(78deg) rotateZ(0deg)}100%{transform:rotateX(78deg) rotateZ(360deg)}}
+@keyframes ringSpin2{0%{transform:rotateX(68deg) rotateY(40deg) rotateZ(0deg)}100%{transform:rotateX(68deg) rotateY(40deg) rotateZ(360deg)}}
+@keyframes ringSpin3{0%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(0deg)}100%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(360deg)}}
+
+.d3-cosmos-dot{position:absolute;width:4px;height:4px;border-radius:50%;animation:dotOrbit var(--dur) linear infinite;transform-style:preserve-3d}
+.d3-cosmos-dot::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:inherit;filter:blur(3px);opacity:.5}
+.d3-cosmos-dot.d1{background:var(--gold-l);--dur:18s;width:5px;height:5px;animation:dotOrbit1 18s linear infinite}
+.d3-cosmos-dot.d2{background:var(--purple);--dur:22s;width:3px;height:3px;opacity:.7;animation:dotOrbit2 22s linear infinite}
+.d3-cosmos-dot.d3{background:var(--teal);--dur:26s;width:4px;height:4px;opacity:.6;animation:dotOrbit3 26s linear infinite}
+@keyframes dotOrbit1{0%{transform:rotateX(78deg) rotateZ(0deg) translateX(160px)}100%{transform:rotateX(78deg) rotateZ(360deg) translateX(160px)}}
+@keyframes dotOrbit2{0%{transform:rotateX(68deg) rotateY(40deg) rotateZ(0deg) translateX(130px)}100%{transform:rotateX(68deg) rotateY(40deg) rotateZ(360deg) translateX(130px)}}
+@keyframes dotOrbit3{0%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(0deg) translateX(190px)}100%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(360deg) translateX(190px)}}
+
+/* ── Small 3D decorations ── */
+.d3-ring{position:absolute;pointer-events:none;width:120px;height:120px;border:1.5px solid rgba(201,169,110,.08);border-radius:50%;top:-60px;right:-30px;animation:d3Ring 8s linear infinite}
 .d3-ring::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(201,169,110,.04);border-radius:50%;animation:d3Ring 12s linear infinite reverse}
 .d3-ring::after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,169,110,.06);border-radius:50%;border-top-color:rgba(201,169,110,.15);animation:d3Ring 6s linear infinite}
 @keyframes d3Ring{to{transform:rotate(360deg)}}
@@ -174,6 +198,13 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .d3-orb{width:30px;height:30px}
   .d3-orb-2{width:24px;height:24px;bottom:-20px}
   .d3-cube{width:14px;height:14px;bottom:50px;right:-18px}
+  .d3-cosmos{transform:scale(.55)!important}
+  .d3-cosmos-ring.r1{width:200px;height:200px;left:-100px;top:-100px}
+  .d3-cosmos-ring.r2{width:160px;height:160px;left:-80px;top:-80px}
+  .d3-cosmos-ring.r3{width:240px;height:240px;left:-120px;top:-120px}
+  .d3-cosmos-dot.d1{animation-duration:14s}
+  .d3-cosmos-dot.d2{animation-duration:18s}
+  .d3-cosmos-dot.d3{animation-duration:22s}
 }
 @media(max-height:650px){
   body{align-items:flex-start;padding:.6rem .5rem}
@@ -185,4 +216,5 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .d3-ring{width:60px;height:60px;top:-30px;right:-15px}
   .d3-bar-group{display:none}
   .d3-orb{width:24px;height:24px}
+  .d3-cosmos{transform:scale(.4)!important}
 }
