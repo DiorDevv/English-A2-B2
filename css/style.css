@@ -65,6 +65,8 @@ body::before{content:'';position:fixed;inset:0;background:
 #root.view-exit,#home.view-exit,#lesson.view-exit{opacity:0;transform:translateY(10px);pointer-events:none}
 #root.view-enter,#home.view-enter,#lesson.view-enter{opacity:0;transform:translateY(8px)}
 #root.view-active,#home.view-active,#lesson.view-active{opacity:1;transform:translateY(0)}
+#lessonBody{transition:opacity .22s ease,transform .22s cubic-bezier(.4,0,.2,1);will-change:opacity,transform}
+#lessonBody.lesson-fade{opacity:0;transform:translateY(6px)}
 
 #home{position:relative;z-index:1}
 .home-hero{padding:4rem 2rem 2.5rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
