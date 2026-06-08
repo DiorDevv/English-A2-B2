@@ -137,9 +137,75 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .dp-nm{font-size:1.2rem}
   .dg-c{padding:1rem}
 }
+
+/* ── 3D Dashboard decorations ── */
+.d3-cosmos-dash{position:fixed;top:50%;left:50%;width:0;height:0;pointer-events:none;z-index:0;transform-style:preserve-3d;opacity:.45;animation:cosmosDash 12s ease-in-out infinite alternate}
+.d3-cosmos-dash .cd-core{position:absolute;width:120px;height:120px;border-radius:50%;left:-60px;top:-60px;background:radial-gradient(circle,rgba(201,169,110,.06),transparent 70%);box-shadow:0 0 100px rgba(201,169,110,.03)}
+.d3-cosmos-dash .cd-ring{position:absolute;border-radius:50%;border:1.5px solid;transform-style:preserve-3d}
+.d3-cosmos-dash .cd-ring.r1{width:500px;height:500px;left:-250px;top:-250px;border-color:rgba(201,169,110,.04);border-top-color:rgba(201,169,110,.08);animation:cdSpin1 30s linear infinite}
+.d3-cosmos-dash .cd-ring.r2{width:400px;height:400px;left:-200px;top:-200px;border-color:rgba(155,143,232,.03);border-bottom-color:rgba(155,143,232,.06);animation:cdSpin2 35s linear infinite reverse}
+.d3-cosmos-dash .cd-ring.r3{width:600px;height:600px;left:-300px;top:-300px;border-color:rgba(212,168,67,.02);border-left-color:rgba(212,168,67,.05);border-right-color:rgba(212,168,67,.05);animation:cdSpin3 40s linear infinite}
+@keyframes cdSpin1{0%{transform:rotateX(78deg) rotateZ(0deg)}100%{transform:rotateX(78deg) rotateZ(360deg)}}
+@keyframes cdSpin2{0%{transform:rotateX(68deg) rotateY(40deg) rotateZ(0deg)}100%{transform:rotateX(68deg) rotateY(40deg) rotateZ(360deg)}}
+@keyframes cdSpin3{0%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(0deg)}100%{transform:rotateX(72deg) rotateY(-50deg) rotateZ(360deg)}}
+@keyframes cosmosDash{0%{transform:translateY(-15px)}100%{transform:translateY(15px)}}
+
+.d3-deco-ring{position:fixed;pointer-events:none;z-index:0;width:180px;height:180px;border:1px solid rgba(201,169,110,.03);border-radius:50%;top:15%;right:-40px;animation:d3rSpin 20s linear infinite;opacity:.5}
+.d3-deco-ring::before{content:'';position:absolute;inset:-12px;border:1px solid rgba(201,169,110,.02);border-radius:50%;animation:d3rSpin 25s linear infinite reverse}
+.d3-deco-ring::after{content:'';position:absolute;inset:12px;border:1px solid rgba(201,169,110,.04);border-radius:50%;border-top-color:rgba(201,169,110,.08);animation:d3rSpin 15s linear infinite}
+@keyframes d3rSpin{to{transform:rotate(360deg)}}
+
+.d3-deco-bars{position:fixed;pointer-events:none;z-index:0;bottom:40px;left:20px;display:flex;align-items:flex-end;gap:5px;transform:perspective(600px) rotateY(20deg) rotateX(5deg);opacity:.35}
+.d3-deco-bars .db{width:5px;border-radius:4px;background:linear-gradient(180deg,rgba(201,169,110,.15),rgba(201,169,110,.04));animation:dbPulse 4s ease-in-out infinite alternate}
+.d3-deco-bars .db:nth-child(1){height:20px;animation-delay:0s}
+.d3-deco-bars .db:nth-child(2){height:32px;animation-delay:.4s}
+.d3-deco-bars .db:nth-child(3){height:44px;animation-delay:.8s}
+.d3-deco-bars .db:nth-child(4){height:28px;animation-delay:1.2s}
+.d3-deco-bars .db:nth-child(5){height:38px;animation-delay:1.6s}
+@keyframes dbPulse{0%{opacity:.3;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1.1)}}
+
+.d3-sparkle-dash{position:fixed;pointer-events:none;z-index:0;width:4px;height:4px;border-radius:50%;background:var(--gold-l);opacity:0}
+.d3-sparkle-dash:nth-child(9){top:25%;left:12%;animation:d3sDash 5s ease-in-out infinite}
+.d3-sparkle-dash:nth-child(10){bottom:30%;right:8%;animation:d3sDash 6s ease-in-out infinite 1.5s}
+.d3-sparkle-dash:nth-child(11){top:60%;left:6%;animation:d3sDash 4.5s ease-in-out infinite 3s}
+@keyframes d3sDash{0%,100%{opacity:0;transform:scale(0)}25%{opacity:.7;transform:scale(1)}50%{opacity:0;transform:scale(0)}}
+
+/* ── Lesson card 3D hover ── */
+.lesson-card{transition:all .3s cubic-bezier(.4,0,.2,1),transform .15s ease-out!important;transform:perspective(800px) rotateX(1deg)!important}
+.lesson-card:hover{transform:perspective(800px) rotateX(0deg) translateY(-4px)!important}
+.lesson-card:active{transform:perspective(800px) rotateX(2deg) scale(.97)!important;transition-duration:.1s!important}
+
+/* ── Tab animations ── */
+.tabs{position:relative;gap:0!important;padding:3px!important;background:rgba(14,16,21,.4)!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.03)!important}
+.tab{border-radius:11px!important;padding:9px 18px!important;font-size:12px!important;transition:all .3s cubic-bezier(.4,0,.2,1)!important;position:relative!important}
+.tab.active{background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(155,143,232,.08))!important;color:var(--gold-l)!important;box-shadow:0 2px 12px rgba(201,169,110,.08)!important}
+.tab:not(.active):hover{background:rgba(255,255,255,.03)!important}
+
+/* ── Section header glow ── */
+.sec-header{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.03)}
+.sec-header::after{content:'';position:absolute;bottom:-1px;left:0;width:60px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;animation:secGlow 3s ease-in-out infinite alternate}
+@keyframes secGlow{0%{opacity:.4;width:40px}100%{opacity:1;width:80px}}
 </style>
 </head>
 <body>
+<!-- 3D Dashboard decorations -->
+<div class="d3-cosmos-dash">
+  <div class="cd-core"></div>
+  <div class="cd-ring r1"></div>
+  <div class="cd-ring r2"></div>
+  <div class="cd-ring r3"></div>
+</div>
+<div class="d3-deco-ring"></div>
+<div class="d3-deco-bars">
+  <div class="db"></div>
+  <div class="db"></div>
+  <div class="db"></div>
+  <div class="db"></div>
+  <div class="db"></div>
+</div>
+<div class="d3-sparkle-dash"></div>
+<div class="d3-sparkle-dash"></div>
+<div class="d3-sparkle-dash"></div>
 <div class="top-bar" style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1.5rem;border-bottom:1px solid rgba(201,169,110,.06);background:rgba(8,9,12,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:sticky;top:0;box-shadow:0 1px 0 rgba(255,255,255,.02)">
   <div style="display:flex;align-items:center;gap:10px">
     <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#C9A96E,#7A5F2E);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(201,169,110,.2)">

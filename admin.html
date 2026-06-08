@@ -18,7 +18,22 @@
 body{font-family:var(--ff-s);background:var(--b1);color:var(--t1);min-height:100vh;min-height:100dvh;font-size:16px;display:flex;flex-direction:column;position:relative}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 50% 30% at 10% -5%,rgba(99,102,241,.06) 0%,transparent 60%),radial-gradient(ellipse 40% 25% at 90% 110%,rgba(45,212,176,.04) 0%,transparent 60%);pointer-events:none;z-index:0;animation:bgAdm 12s ease-in-out infinite alternate}
 @keyframes bgAdm{0%{opacity:.7}100%{opacity:1;transform:scale(1.04)}}
-body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.015;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px}
+
+/* ── Admin 3D decorations ── */
+.d3-adm-ring{position:fixed;pointer-events:none;z-index:0;width:250px;height:250px;border:1px solid rgba(129,140,248,.03);border-radius:50%;top:-60px;right:-80px;animation:admRing 25s linear infinite}
+.d3-adm-ring::before{content:'';position:absolute;inset:-15px;border:1px solid rgba(129,140,248,.02);border-radius:50%;animation:admRing 30s linear infinite reverse}
+.d3-adm-ring::after{content:'';position:absolute;inset:15px;border:1px solid rgba(129,140,248,.04);border-radius:50%;border-top-color:rgba(129,140,248,.1);animation:admRing 20s linear infinite}
+@keyframes admRing{to{transform:rotate(360deg)}}
+
+.d3-adm-bars{position:fixed;pointer-events:none;z-index:0;bottom:30px;left:15px;display:flex;align-items:flex-end;gap:4px;transform:perspective(400px) rotateY(15deg) rotateX(5deg);opacity:.25}
+.d3-adm-bars span{width:4px;border-radius:3px;background:linear-gradient(180deg,rgba(129,140,248,.12),rgba(45,212,176,.04));animation:admBar 3.5s ease-in-out infinite alternate}
+.d3-adm-bars span:nth-child(1){height:14px}
+.d3-adm-bars span:nth-child(2){height:22px;animation-delay:.3s}
+.d3-adm-bars span:nth-child(3){height:30px;animation-delay:.6s}
+.d3-adm-bars span:nth-child(4){height:18px;animation-delay:.9s}
+.d3-adm-bars span:nth-child(5){height:26px;animation-delay:1.2s}
+@keyframes admBar{0%{opacity:.4;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1.1)}}
 a{color:var(--p);text-decoration:none}
 .ad{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:1rem 1.5rem 2rem;flex:1;width:100%}
 @media(min-width:1200px){.ad{padding:1.5rem 2.5rem 2rem}}
@@ -139,6 +154,8 @@ tbody tr.me{background:rgba(129,140,248,.04);outline:1px solid rgba(129,140,248,
 </style>
 </head>
 <body>
+<div class="d3-adm-ring"></div>
+<div class="d3-adm-bars"><span></span><span></span><span></span><span></span><span></span></div>
 <div class="ad">
 <div class="tp">
   <div class="tp-l">
