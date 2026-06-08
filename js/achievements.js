@@ -20,11 +20,11 @@ const ACHIEVEMENTS = [
   { id: 'first_lesson', title: 'Birinchi dars', desc: '1 ta darsni tugating', icon: '🎓', xp: 10, check: s => s.doneCount >= 1 },
   { id: 'five_lessons', title: 'Bilimdon', desc: '5 ta darsni tugating', icon: '📚', xp: 20, check: s => s.doneCount >= 5 },
   { id: 'ten_lessons', title: 'Dars ustasi', desc: '10 ta darsni tugating', icon: '📖', xp: 30, check: s => s.doneCount >= 10 },
-  { id: 'all_lessons', title: 'Barcha darslar', desc: '16 ta darsni tugating', icon: '👑', xp: 50, check: s => s.doneCount >= 16 },
-  { id: 'month1', title: 'A2 Poydevor', desc: '1-oydagi 6 ta darsni tugating', icon: '🏗️', xp: 25, check: s => s.monthsDone[1] >= 6 },
-  { id: 'month2', title: 'B1 Qurilish', desc: '2-oydagi 4 ta darsni tugating', icon: '🏠', xp: 25, check: s => s.monthsDone[2] >= 4 },
-  { id: 'month3', title: 'B1+ Tezlashtirish', desc: '3-oydagi 4 ta darsni tugating', icon: '🚀', xp: 25, check: s => s.monthsDone[3] >= 4 },
-  { id: 'month4', title: 'B2 Master', desc: '4-oydagi 2 ta darsni tugating', icon: '💎', xp: 25, check: s => s.monthsDone[4] >= 2 },
+  { id: 'all_lessons', title: 'Barcha darslar', desc: '22 ta darsni tugating', icon: '👑', xp: 50, check: s => s.doneCount >= 22 },
+  { id: 'month1', title: 'A2 Poydevor', desc: '1-oydagi 7 ta darsni tugating', icon: '🏗️', xp: 25, check: s => s.monthsDone[1] >= 7 },
+  { id: 'month2', title: 'B1 Qurilish', desc: '2-oydagi 6 ta darsni tugating', icon: '🏠', xp: 25, check: s => s.monthsDone[2] >= 6 },
+  { id: 'month3', title: 'B1+ Chuqurlashtirish', desc: '3-oydagi 5 ta darsni tugating', icon: '🚀', xp: 25, check: s => s.monthsDone[3] >= 5 },
+  { id: 'month4', title: 'B2 Yakuniy', desc: '4-oydagi 4 ta darsni tugating', icon: '💎', xp: 25, check: s => s.monthsDone[4] >= 4 },
   { id: 'perfect_quiz', title: 'Mukammal test', desc: 'Testdan 100% oling', icon: '🎯', xp: 15, check: s => s.perfectQuiz },
   { id: 'first_speak', title: 'Birinchi suhbat', desc: '1 marta speaking qiling', icon: '🎤', xp: 10, check: s => s.speakCount >= 1 },
   { id: 'speak_10', title: 'Gapdon', desc: '10 marta speaking qiling', icon: '🗣️', xp: 25, check: s => s.speakCount >= 10 },
@@ -62,7 +62,7 @@ function checkAchievements() {
   })();
 
   const monthsDone = { 1: 0, 2: 0, 3: 0, 4: 0 };
-  const monthMap = { 1: [1, 2, 3, 4, 5, 6], 2: [7, 8, 9, 10], 3: [11, 12, 13, 14], 4: [15, 16] };
+  const monthMap = { 1: [1, 2, 3, 4, 5, 6, 7], 2: [8, 9, 10, 11, 12, 13], 3: [14, 15, 16, 17, 18], 4: [19, 20, 21, 22] };
   done.forEach(id => {
     for (const [m, ids] of Object.entries(monthMap)) {
       if (ids.includes(id)) monthsDone[m]++;

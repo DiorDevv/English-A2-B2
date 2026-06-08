@@ -1,4 +1,4 @@
-const colorMap={amber:'var(--amber)',coral:'var(--coral)',teal:'var(--teal)',purple:'var(--purple)'};
+const colorMap={amber:'var(--amber)',coral:'var(--coral)',teal:'var(--teal)',purple:'var(--purple)',violet:'var(--purple)'};
 const ALL_LESSONS=window.ALL_LESSONS_DATA||[];
 const tabLabels={
   theory:'📖 Nazariya',examples:'💡 Misollar',exercises:'✏️ Mashqlar',
@@ -350,6 +350,7 @@ function renderExamples(){
   if (typeof xpEngine !== 'undefined' && l) {
     xpEngine.trackExampleAudio(l.id);
   }
+  if(!l.examples||!l.examples.length){panel.innerHTML=`<div class="coming-soon">📝 Misollar tayyorlanmoqda</div>`;return;}
   panel.innerHTML=`
     <div class="section-label">💡 ${l.examples.length} ta amaliy misol</div>
     <div class="example-list">${l.examples.map((e,i)=>`
@@ -375,6 +376,7 @@ function highlightGrammar(text){
 function renderExercises(){
   const l=currentLesson,panel=document.getElementById('panel-exercises');
   if(!panel) return;
+  if(!l.exercises||!l.exercises.length){panel.innerHTML=`<div class="coming-soon">✏️ Mashqlar tayyorlanmoqda</div>`;return;}
   let html='<div class="section-label">✏️ Interaktiv mashqlar</div>';
   l.exercises.forEach((ex,ei)=>{
     html+=`<div class="exercise-block">
@@ -1092,6 +1094,7 @@ async function sendMessage(){
 function renderQuiz(){
   const l=currentLesson,panel=document.getElementById('panel-quiz');
   if(!panel) return;
+  if(!l.quiz||!l.quiz.length){panel.innerHTML=`<div class="coming-soon">🎯 Test tayyorlanmoqda</div>`;return;}
   let html=`<div class="section-label">🎯 ${l.quiz.length} ta savol test</div>`;
   l.quiz.forEach((q,qi)=>{
     html+=`<div class="quiz-question" id="qq-${qi}"><div class="qq-num">Savol ${qi+1}</div><div class="qq-text">${q.q}</div><div class="qq-options">${q.opts.map((o,oi)=>`<div class="qq-option" id="opt-${qi}-${oi}" onclick="selectQuiz(${qi},${oi})"><span class="qq-letter">${'ABCD'[oi]}</span>${o}</div>`).join('')}</div></div>`;
@@ -1104,7 +1107,7 @@ function selectQuiz(qi,oi){if(quizSubmitted)return;quizAnswers[qi]=oi;document.q
 
 function submitQuiz(){
   if(quizSubmitted)return;
-  const hasAnyAnswer = quizAnswers.some(a => a !== undefined);
+  const hasAnyAnswer = Object.values(quizAnswers).some(a => a !== undefined);
   if (!hasAnyAnswer) { window.toast('Avval test savollariga javob bering!', 'warning'); return; }
   quizSubmitted=true;
   const l=currentLesson;let correct=0;
@@ -1300,7 +1303,7 @@ function nextLesson(){
 function updateNavBtns(){
   const p=document.getElementById('prevBtn'),n=document.getElementById('nextBtn');
   if(p)p.disabled=!currentLesson||currentLesson.id<=1;
-  if(n)n.disabled=!currentLesson||currentLesson.id>=16||isLessonLocked(currentLesson.id+1);
+  if(n)n.disabled=!currentLesson||currentLesson.id>=22||isLessonLocked(currentLesson.id+1);
 }
 
 function toggleDone(){
