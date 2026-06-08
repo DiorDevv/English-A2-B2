@@ -135,7 +135,7 @@ async function rA(){
     <div class="ab rAs">
       ${ac(s.totalUsers,'Foydalanuvchilar','👥','#818CF8')}
       ${ac(s.activeToday,'Bugun faol','⚡','#2DD4B0')}
-      ${ac(s.totalLessonsDone,'Tugatilgan darslar','📚','#F0B429')}
+      ${ac(s.totalLessonsDone||0,'Tugatilgan darslar','📚','#F0B429')}
       ${ac(s.totalSpeaking||0,'Speaking mashqlar','🎤','#A78BFA')}
     </div>
     <div class="ab rAg">
@@ -170,7 +170,7 @@ async function rA(){
       </div>
       <div class="ab" style="background:linear-gradient(145deg,#0F172A,#1E293B);border:1px solid rgba(100,116,139,.12);border-radius:16px;padding:1.2rem 1.4rem;transform:perspective(800px) rotateX(2deg);box-shadow:0 4px 24px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.03) inset">
         <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#64748B;margin-bottom:.8rem">📋 So'nggi faollik</div>
-        ${s.recentActivity.length?s.recentActivity.map(r=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px;color:#94A3B8;border-bottom:1px solid rgba(100,116,139,.05)" class="ab2"><span style="font-weight:600;font-size:10px;letter-spacing:.05em;color:#818CF8;min-width:44px">📚</span><span style="color:#E2E8F0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)}</span><span style="color:#475569;font-size:11px;margin-left:auto;white-space:nowrap">${new Date(r.updated_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'short'})}</span></div>`).join(''):'<div style="color:#475569;font-size:13px">Hali faollik yo\'q'}</div>
+        ${s.recentActivity&&s.recentActivity.length?s.recentActivity.map(r=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px;color:#94A3B8;border-bottom:1px solid rgba(100,116,139,.05)" class="ab2"><span style="font-weight:600;font-size:10px;letter-spacing:.05em;color:#818CF8;min-width:44px">📚</span><span style="color:#E2E8F0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)}</span><span style="color:#475569;font-size:11px;margin-left:auto;white-space:nowrap">${new Date(r.updated_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'short'})}</span></div>`).join(''):'<div style="color:#475569;font-size:13px">Hali faollik yo\'q'}</div>
     </div>`;
   }catch(e){
     el.innerHTML='<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.12);border-radius:12px;padding:1rem;text-align:center;color:#F87171;font-size:13px">Xatolik: '+esc(e.message)+'</div>';
@@ -216,6 +216,28 @@ function renderDashSidebar(){
       if(s.activity[k])streak++;else break;
     }
   }
+  const isAdmin=u&&u.role==='admin';
+  const learningHTML=isAdmin?'':[
+    '<button class="sidebar-item" id="dashDarslarToggle" onclick="toggleDashDarslar()">',
+      '<span class="sidebar-item-icon">📚</span>Darslar',
+      '<span class="sidebar-item-arrow" id="dashDarslarArrow">▶</span>',
+    '</button>',
+    '<div class="sidebar-sub" id="dashDarslarSub">',
+      '<a class="sidebar-sub-item" href="#month-1" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>',
+      '<a class="sidebar-sub-item" href="#month-2" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>',
+      '<a class="sidebar-sub-item" href="#month-3" onclick="toggleDashSidebar()"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>',
+      '<a class="sidebar-sub-item" href="#month-4" onclick="toggleDashSidebar()"><span style="font-size:14px">📙</span>4-oy: Mastery</a>',
+    '</div>',
+    '<div class="sidebar-section-title">O\'yinlar</div>',
+    '<button class="sidebar-item" id="dashNavFlashcards" onclick="toggleDashSidebar();if(typeof currentLesson!==\'undefined\'&&currentLesson)showVocabCards();else window.toast(\'Avval dars oching\',\'warning\')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>',
+    '<button class="sidebar-item" id="dashNavSRS" onclick="toggleDashSidebar();if(typeof currentLesson!==\'undefined\'&&currentLesson)srsReviewNow();else window.toast(\'Avval dars oching\',\'warning\')"><span class="sidebar-item-icon">🧠</span>Spaced Repetition<span class="sidebar-count green">'+(typeof srsDueCount==='function'?srsDueCount():0)+'</span></button>',
+    '<button class="sidebar-item" id="dashNavWriting" onclick="toggleDashSidebar();if(typeof loadWriting===\'function\')loadWriting();else window.toast(\'Writing yuklanmadi\',\'warning\')"><span class="sidebar-item-icon">✍️</span>Writing</button>',
+    '<button class="sidebar-item" id="dashNavGrammar" onclick="toggleDashSidebar();if(typeof showGrammarCheck===\'function\')showGrammarCheck();else window.toast(\'Grammar yuklanmadi\',\'warning\')"><span class="sidebar-item-icon">📝</span>Grammar Check</button>',
+    '<div class="sidebar-section-title">Speaking</div>',
+    '<button class="sidebar-item" id="dashNavSpeaking" onclick="toggleDashSidebar();if(typeof currentLesson!==\'undefined\'&&currentLesson){switchTab(\'ai\',document.querySelectorAll(\'.tab\')[3]);switchAIMode(\'speaking\');renderAI();}else window.toast(\'Avval dars oching\',\'warning\')"><span class="sidebar-item-icon">🎤</span>Speaking mashg\'ulot</button>',
+    '<button class="sidebar-item" id="dashNavShadowing" onclick="toggleDashSidebar();if(typeof currentLesson!==\'undefined\'&&currentLesson)loadDrill(\'shadow\');else window.toast(\'Avval dars oching\',\'warning\')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>',
+    '<button class="sidebar-item" id="dashNavQA" onclick="toggleDashSidebar();if(typeof currentLesson!==\'undefined\'&&currentLesson)loadDrill(\'qa\');else window.toast(\'Avval dars oching\',\'warning\')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>'
+  ].join('');
   const sb=document.createElement('div');
   sb.innerHTML=`
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -226,7 +248,7 @@ function renderDashSidebar(){
           <div class="sidebar-avatar">${u?(u.name||u.email||'U')[0].toUpperCase():'U'}</div>
           <div class="sidebar-user-info">
             <div class="sidebar-user-name">${esc(u?.name||u?.email||'English Learner')}</div>
-            <div class="sidebar-user-level"><span>${done.length}/${ALL_L.length} dars</span><span>·</span><span>🔥 ${streak} kun</span></div>
+            <div class="sidebar-user-level">${isAdmin?'<span>🔧 Admin</span>':'<span>'+done.length+'/'+ALL_L.length+' dars</span><span>·</span><span>🔥 '+streak+' kun</span>'}</div>
           </div>
         </div>
       </div>
@@ -237,27 +259,7 @@ function renderDashSidebar(){
         <button class="sidebar-item" id="dashNavAchievements" onclick="toggleDashSidebar();showAchievementsModal()"><span class="sidebar-item-icon">🏆</span>Yutuqlar <span style="margin-left:auto;font-size:10px;background:var(--bg4);padding:2px 8px;border-radius:8px;color:var(--gold)">${getAchievementStats().earned}/${getAchievementStats().total}</span></button>
         <button class="sidebar-item" id="dashNavLeaderboard" onclick="toggleDashSidebar();showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">${typeof xpEngine!=='undefined'?xpEngine.getLevel().icon+' '+(xpEngine.getLevel().title||'A2'):'🌱 A2'}</span></button>
 
-        <button class="sidebar-item" id="dashDarslarToggle" onclick="toggleDashDarslar()">
-          <span class="sidebar-item-icon">📚</span>Darslar
-          <span class="sidebar-item-arrow" id="dashDarslarArrow">▶</span>
-        </button>
-        <div class="sidebar-sub" id="dashDarslarSub">
-          <a class="sidebar-sub-item" href="#month-1" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>1-oy: Poydevor</a>
-          <a class="sidebar-sub-item" href="#month-2" onclick="toggleDashSidebar()"><span style="font-size:14px">📗</span>2-oy: Qurilish</a>
-          <a class="sidebar-sub-item" href="#month-3" onclick="toggleDashSidebar()"><span style="font-size:14px">📕</span>3-oy: Tezlashtirish</a>
-          <a class="sidebar-sub-item" href="#month-4" onclick="toggleDashSidebar()"><span style="font-size:14px">📙</span>4-oy: Mastery</a>
-        </div>
-
-        <div class="sidebar-section-title">O'yinlar</div>
-        <button class="sidebar-item" id="dashNavFlashcards" onclick="toggleDashSidebar();if(typeof currentLesson!=='undefined'&&currentLesson)showVocabCards();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>
-        <button class="sidebar-item" id="dashNavSRS" onclick="toggleDashSidebar();if(typeof currentLesson!=='undefined'&&currentLesson)srsReviewNow();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🧠</span>Spaced Repetition<span class="sidebar-count green">${typeof srsDueCount==='function'?srsDueCount():0}</span></button>
-        <button class="sidebar-item" id="dashNavWriting" onclick="toggleDashSidebar();if(typeof loadWriting==='function')loadWriting();else window.toast('Writing yuklanmadi','warning')"><span class="sidebar-item-icon">✍️</span>Writing</button>
-        <button class="sidebar-item" id="dashNavGrammar" onclick="toggleDashSidebar();if(typeof showGrammarCheck==='function')showGrammarCheck();else window.toast('Grammar yuklanmadi','warning')"><span class="sidebar-item-icon">📝</span>Grammar Check</button>
-
-        <div class="sidebar-section-title">Speaking</div>
-        <button class="sidebar-item" id="dashNavSpeaking" onclick="toggleDashSidebar();if(typeof currentLesson!=='undefined'&&currentLesson){switchTab('ai',document.querySelectorAll('.tab')[3]);switchAIMode('speaking');renderAI();}else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🎤</span>Speaking mashg'ulot</button>
-        <button class="sidebar-item" id="dashNavShadowing" onclick="toggleDashSidebar();if(typeof currentLesson!=='undefined'&&currentLesson)loadDrill('shadow');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>
-        <button class="sidebar-item" id="dashNavQA" onclick="toggleDashSidebar();if(typeof currentLesson!=='undefined'&&currentLesson)loadDrill('qa');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>
+        ${learningHTML}
 
         <button class="sidebar-item" id="dashNavSettings" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
       </nav>

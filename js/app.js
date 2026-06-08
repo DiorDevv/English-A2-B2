@@ -196,6 +196,7 @@ function renderLessonCards(){
 }
 
 function openLesson(id){
+  try{const _u=JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'));if(_u&&_u.role==='admin'){window.location.hash='dashboard';return}}catch(e){}
   if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return;}
   const prevId=currentLesson?.id;
   currentLesson=LESSONS.find(l=>l.id===id);
