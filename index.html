@@ -22,7 +22,9 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--t3)}
 body{font-family:var(--ff-d);background:var(--bg);color:var(--t);min-height:100vh;min-height:100dvh;overflow-x:hidden;line-height:1.5;display:flex;flex-direction:column}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 10% -8%,rgba(201,169,110,.08) 0%,transparent 60%),radial-gradient(ellipse 45% 30% at 90% 110%,rgba(155,143,232,.06) 0%,transparent 60%),radial-gradient(ellipse 35% 25% at 50% 50%,rgba(45,212,176,.02) 0%,transparent 50%);pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 10% -8%,rgba(201,169,110,.1) 0%,transparent 60%),radial-gradient(ellipse 45% 30% at 90% 110%,rgba(155,143,232,.07) 0%,transparent 60%),radial-gradient(ellipse 35% 25% at 50% 50%,rgba(45,212,176,.025) 0%,transparent 50%);pointer-events:none;z-index:0;animation:bgBreath 14s ease-in-out infinite alternate}
+@keyframes bgBreath{0%{opacity:.7}100%{opacity:1;transform:scale(1.04)}}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.015;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px}
 ::selection{background:rgba(201,169,110,.25);color:var(--t)}
 #root{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:1rem 1.5rem 2rem;min-height:100vh;min-height:100dvh;flex:1;transition:opacity .25s ease,transform .25s ease}
 #root.v-exit,#home.v-exit,#lesson.v-exit{opacity:0;transform:translateY(8px)}
@@ -34,9 +36,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .dash{animation:du .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes du{0%{opacity:0;transform:translateY(30px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
-.dp{background:linear-gradient(135deg,rgba(201,169,110,.08),rgba(155,143,232,.06));border:1px solid var(--br);border-radius:var(--rl);padding:1.6rem 2rem;margin-bottom:1.2rem;position:relative;overflow:hidden}
-.dp::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.08),transparent 70%);pointer-events:none}
-.dp::after{content:'';position:absolute;bottom:-40%;left:-5%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(155,143,232,.06),transparent 70%);pointer-events:none}
+.dp{background:linear-gradient(135deg,rgba(201,169,110,.08),rgba(155,143,232,.06));border:1px solid var(--br);border-radius:var(--rl);padding:1.6rem 2rem;margin-bottom:1.2rem;position:relative;overflow:hidden;transition:transform .15s ease-out,box-shadow .5s ease;perspective:1000px}
+.dp::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.08),transparent 70%);pointer-events:none;animation:glowFloat 7s ease-in-out infinite alternate}
+.dp::after{content:'';position:absolute;bottom:-40%;left:-5%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(155,143,232,.06),transparent 70%);pointer-events:none;animation:glowFloat 9s ease-in-out infinite alternate-reverse}
+@keyframes glowFloat{0%{transform:translate(0,0)}100%{transform:translate(20px,-20px)}}
 .dp-glow{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
 .dp-body{display:flex;align-items:center;gap:2.5rem;position:relative}
 .dp-ring-w{position:relative;width:130px;height:130px;flex-shrink:0}
@@ -136,14 +139,20 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 </style>
 </head>
 <body>
-<div class="top-bar" style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1.5rem;border-bottom:1px solid var(--br2);background:rgba(8,9,12,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0">
-  <div style="display:flex;align-items:center;gap:12px">
-    <span style="font-family:var(--ff-s);font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,#F0EDE6,#E8C98A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em">LinguaLevel</span>
-    <span id="userBadge" style="font-size:11px;color:var(--t3);display:none">• <span id="userName"></span></span>
-  </div>
+<div class="top-bar" style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1.5rem;border-bottom:1px solid rgba(201,169,110,.06);background:rgba(8,9,12,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:sticky;top:0;box-shadow:0 1px 0 rgba(255,255,255,.02)">
   <div style="display:flex;align-items:center;gap:10px">
-    <a id="resumeBtn" href="#" style="display:none;font-size:11px;color:var(--gold);text-decoration:none;padding:5px 14px;border:1px solid rgba(201,169,110,.2);border-radius:20px;transition:all .2s;white-space:nowrap" onmouseover="this.style.background='rgba(201,169,110,.08)'" onmouseout="this.style.background='transparent'">▶ Davom ettirish</a>
-    <a id="adminLink" href="admin.html" style="display:none;font-size:11px;color:var(--gold);text-decoration:none;padding:5px 14px;border:1px solid rgba(201,169,110,.2);border-radius:20px;transition:all .2s" onmouseover="this.style.background='rgba(201,169,110,.08)'" onmouseout="this.style.background='transparent'">⚙️ Admin</a>
+    <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#C9A96E,#7A5F2E);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(201,169,110,.2)">
+      <svg viewBox="0 0 28 28" fill="none" style="width:18px;height:18px">
+        <path d="M6 20 h6 v-4 h6 v-6 h6" stroke="#08090C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="23.5" cy="6" r="1.5" fill="#E8C98A"/>
+      </svg>
+    </div>
+    <span style="font-family:var(--ff-s);font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#F0EDE6,#E8C98A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em">LinguaLevel</span>
+    <span id="userBadge" style="font-size:11px;color:var(--t3);display:none;padding-left:8px;border-left:1px solid rgba(255,255,255,.06)"> <span id="userName"></span></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <a id="resumeBtn" href="#" style="display:none;font-size:11px;color:var(--gold);text-decoration:none;padding:5px 14px;border:1px solid rgba(201,169,110,.15);border-radius:20px;transition:all .25s;white-space:nowrap;font-weight:500" onmouseover="this.style.background='rgba(201,169,110,.08)';this.style.borderColor='rgba(201,169,110,.3)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(201,169,110,.15)'">▶ Davom ettirish</a>
+    <a id="adminLink" href="admin.html" style="display:none;font-size:11px;color:var(--t3);text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.04);border-radius:20px;transition:all .25s" onmouseover="this.style.color='var(--gold)';this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.color='var(--t3)';this.style.borderColor='rgba(255,255,255,.04)'">⚙️ Admin</a>
   </div>
 </div>
 <div id="root"><div class="dash-init"><div class="di-dot"></div><span>Statistika yuklanmoqda...</span></div></div>
