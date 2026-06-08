@@ -2,6 +2,7 @@ import {Router} from 'express';
 import pool from '../db/pool.js';
 import bcrypt from 'bcryptjs';
 import {auth,adminOnly} from '../middleware/auth.js';
+import {ALL_LESSONS} from '../config/lessons.js';
 import {migrate} from '../db/migrate.js';
 import getLogger from '../lib/logger.js';
 const r=Router();
@@ -22,10 +23,27 @@ r.get('/stats',async(req,res)=>{
     const total=await pool.query('SELECT COUNT(*) FROM users');
     const active=await pool.query("SELECT COUNT(*) FROM users WHERE last_seen >= CURRENT_DATE");
     const online=await pool.query("SELECT COUNT(*) FROM users WHERE last_seen >= NOW() - INTERVAL '2 minutes'");
+    const lessons=await pool.query('SELECT COUNT(*) FROM lesson_progress WHERE completed=true');
+    const speaking=await pool.query('SELECT COUNT(*) FROM speaking_history');
+    const weekly=await pool.query(`SELECT date,COUNT(DISTINCT user_id) as users,COUNT(*) as actions
+      FROM activity_log WHERE date >= CURRENT_DATE - INTERVAL '6 days'
+      GROUP BY date ORDER BY date`);
+    const recent=await pool.query(`SELECT u.name,u.email,lp.lesson_id,lp.updated_at FROM lesson_progress lp
+      JOIN users u ON u.id=lp.user_id WHERE lp.completed=true ORDER BY lp.updated_at DESC LIMIT 10`);
+    const weekDays=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toISOString().split('T')[0]});
+    const daily=weekDays.map(d=>{
+      const f=weekly.rows.find(r=>r.date.toISOString().split('T')[0]===d);
+      return{date:d,users:f?parseInt(f.users):0,actions:f?parseInt(f.actions):0};
+    });
+    const dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
     res.json({
       totalUsers:parseInt(total.rows[0].count),
       activeToday:parseInt(active.rows[0].count),
-      onlineNow:parseInt(online.rows[0].count)
+      onlineNow:parseInt(online.rows[0].count),
+      totalLessonsDone:parseInt(lessons.rows[0].count),
+      totalSpeaking:parseInt(speaking.rows[0].count),
+      dailyActivity:daily.map(d=>({label:dn[new Date(d.date).getDay()],users:d.users,actions:d.actions})),
+      recentActivity:recent.rows
     });
   }catch(e){getLogger().then(l=>l.error('Stats error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
@@ -250,6 +268,12 @@ r.post('/users/bulk/reset-progress',async(req,res)=>{
 
 r.get('/analytics',async(req,res)=>{
   try{
+    const total=await pool.query('SELECT COUNT(*) FROM users');
+    const tc=parseInt(total.rows[0].count)||1;
+    const dc=await pool.query('SELECT lesson_id,COUNT(*) as cnt FROM lesson_progress WHERE completed=true GROUP BY lesson_id');
+    const cm={};dc.rows.forEach(r=>cm[r.lesson_id]=parseInt(r.cnt));
+    const lessonStats=ALL_LESSONS.map(l=>({...l,completed:cm[l.id]||0,totalUsers:tc,rate:Math.round(((cm[l.id]||0)/tc)*100)}));
+
     const trend=await pool.query(`SELECT date,COUNT(DISTINCT user_id) as users,COUNT(*) as actions
       FROM activity_log WHERE date >= CURRENT_DATE - INTERVAL '29 days'
       GROUP BY date ORDER BY date`);
@@ -261,7 +285,7 @@ r.get('/analytics',async(req,res)=>{
     });
 
     const lev=await pool.query('SELECT level,COUNT(*) as cnt FROM users GROUP BY level ORDER BY level');
-    res.json({trend30:fullTrend,levelDist:lev.rows});
+    res.json({lessonStats,totalUsers:tc,trend30:fullTrend,levelDist:lev.rows});
   }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
