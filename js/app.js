@@ -914,7 +914,7 @@ function showSelfEval(transcript,duration,words,historyId){
       ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${window.esc(audioUrl)}" style="width:100%"></audio></div>`:''}
       <div style="margin-bottom:1rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">⭐ Umumiy baho</div>
-        <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)">${s}</button>`).join('')}</div>
       </div>
       <div style="margin-bottom:1rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">✅ Tekshirish ro'yxati</div>
@@ -1579,7 +1579,7 @@ function srsShowCard(){
       <div style="margin-bottom:1rem">
         <div style="font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px;text-align:center">Qanchalik eslaysiz?</div>
         <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:center">
-          ${[[0,'Unutdim','var(--red)'],[1,'Zo\'rg\'a','var(--red)'],[2,'Qiyin','var(--amber)'],[3,'O\'rtacha','var(--amber)'],[4,'Yaxshi','var(--teal)'],[5,'A\'lo','var(--green)']].map(([v,l,clr])=>`<button style="flex:1;min-width:46px;padding:6px 4px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:${clr};font-size:9px;font-weight:600;cursor:pointer;transition:all.15s;text-align:center" onmouseover="this.style.background='${clr}22';this.style.borderColor='${clr}'" onmouseout="this.style.background='var(--bg3)';this.style.borderColor='var(--border2)'" onclick="_srsRate(${v},${d.length})"><div style="font-size:16px;font-weight:700">${v}</div><div>${l}</div></button>`).join('')}
+          ${[[0,'Unutdim','var(--red)'],[1,'Zo\'rg\'a','var(--red)'],[2,'Qiyin','var(--amber)'],[3,'O\'rtacha','var(--amber)'],[4,'Yaxshi','var(--teal)'],[5,'A\'lo','var(--green)']].map(([v,l,clr])=>`<button style="flex:1;min-width:46px;padding:6px 4px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:${clr};font-size:9px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1);text-align:center" onmouseover="this.style.background='${clr}22';this.style.borderColor='${clr}'" onmouseout="this.style.background='var(--bg3)';this.style.borderColor='var(--border2)'" onclick="_srsRate(${v},${d.length})"><div style="font-size:16px;font-weight:700">${v}</div><div>${l}</div></button>`).join('')}
         </div>
       </div>
       <div style="display:flex;gap:4px;margin-top:.5rem">
@@ -1873,7 +1873,7 @@ function _showListening(){
         const ans=window._listenDone?.[qi];
         return `<div style="background:var(--bg3);border:1px solid ${ans!==undefined?(ans===q.a?'rgba(74,222,128,.2)':'rgba(248,113,113,.2)'):'var(--border2)'};border-radius:10px;padding:.8rem;animation:_da ${qi*0.08}s both">
           <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">${qi+1}. ${q.q}</div>
-          <div style="display:flex;flex-direction:column;gap:4px">${q.opts.map((o,oi)=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);cursor:pointer;font-size:12px;color:var(--text2);transition:all.15s;${ans!==undefined?(oi===q.a?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':oi===ans?'background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)':''):''}" ${ans===undefined?`onclick="window._listenSelect(${qi},${oi})"`:''}>
+          <div style="display:flex;flex-direction:column;gap:4px">${q.opts.map((o,oi)=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);cursor:pointer;font-size:12px;color:var(--text2);transition:all .2s cubic-bezier(.4,0,.2,1);${ans!==undefined?(oi===q.a?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':oi===ans?'background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)':''):''}" ${ans===undefined?`onclick="window._listenSelect(${qi},${oi})"`:''}>
             <input type="radio" name="lq${qi}" ${ans===oi?'checked':''} style="accent-color:var(--gold)" ${ans!==undefined?'disabled':''}>
             ${o}
           </label>`).join('')}</div>

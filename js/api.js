@@ -304,7 +304,7 @@ function showSettingsPanel(){
               {id:'ruby',label:'Yoqut',clr:'#FB7185'},
               {id:'sapphire',label:'Safir',clr:'#60A5FA'},
             ].map(t=>`
-              <div onclick="setTheme('${t.id}');document.querySelectorAll('.theme-opt').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;cursor:pointer;border:1px solid ${s.theme===t.id?'var(--gold)':'var(--border2)'};background:var(--bg4);transition:all .2s" data-theme-id="${t.id}">
+              <div onclick="setTheme('${t.id}');document.querySelectorAll('.theme-opt').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;cursor:pointer;border:1px solid ${s.theme===t.id?'var(--gold)':'var(--border2)'};background:var(--bg4);transition:all .25s cubic-bezier(.4,0,.2,1)" data-theme-id="${t.id}">
                 <div style="width:24px;height:24px;border-radius:50%;background:${t.clr};box-shadow:0 0 12px ${t.clr}44"></div>
                 <span style="font-size:9px;color:var(--text3);white-space:nowrap">${t.label}</span>
               </div>

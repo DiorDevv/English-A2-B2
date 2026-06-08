@@ -119,7 +119,7 @@ function _showWritingSelfEval(entry) {
       <div style="font-size:13px;color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${esc(entry.text)}</div>
       <div style="margin-bottom:.5rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">⭐ Baho: 1-10</div>
-          <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all.15s">${s}</button>`).join('')}</div>
+          <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)">${s}</button>`).join('')}</div>
       </div>
       <div style="margin-bottom:.5rem">
         <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">✅ Tekshirish</div>
@@ -159,7 +159,7 @@ function _renderWritingHistory() {
       <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)">📋 Writing tarixi (${h.length})</span>
     </div>
     ${h.map(e => `
-      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.5rem .7rem;margin-bottom:4px;cursor:pointer;transition:all.15s" onclick="_showWritingDetail('${e.id}')" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--border2)'">
+      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.5rem .7rem;margin-bottom:4px;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)" onclick="_showWritingDetail('${e.id}')" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--border2)'">
         <div style="display:flex;justify-content:space-between;font-size:12px">
           <span style="color:var(--text2)">✍️ ${e.prompt}</span>
           <span style="font-size:10px;color:var(--text3)">${e.date} · ${e.words}w</span>
