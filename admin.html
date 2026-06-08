@@ -237,9 +237,7 @@ async function ld(){
       <div class="st">${[
         {n:s.totalUsers,l:'Foydalanuvchilar',c:'#818CF8',e:'👥'},
         {n:s.activeToday,l:'Bugun faol',c:'#2DD4B0',e:'⚡'},
-        {n:s.onlineNow||0,l:'Hozir online',c:'#4ADE80',e:'🟢'},
-        {n:s.totalLessonsDone,l:'Darslar',c:'#F0B429',e:'📚'},
-        {n:s.totalSpeaking||0,l:'Speaking',c:'#A78BFA',e:'🎤'}
+        {n:s.onlineNow||0,l:'Hozir online',c:'#4ADE80',e:'🟢'}
       ].map(x=>`<div class="c3d"><div style="font-size:1.6rem;font-weight:800;font-family:var(--ff-p);background:linear-gradient(135deg,${x.c},${x.c}cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2">${x.n}</div><div style="font-size:11px;color:var(--t3);margin-top:3px">${x.e} ${x.l}</div></div>`).join('')}</div>
       <div class="tb"><button class="${ST.tb==='us'?'active':''}" onclick="st('us')">👥 Foydalanuvchilar</button><button class="${ST.tb==='an'?'active':''}" onclick="st('an')">📊 Analitika</button></div>
       <div id="us" ${ST.tb!=='us'?'style="display:none"':''}><div id="ul"></div></div>
@@ -369,8 +367,6 @@ function rAn(a){
     const al=document.getElementById('al');
     if(!al)return;
     if(!a){al.innerHTML='<div class="ld">Yuklanmoqda...</div>';return}
-    if(!a.lessonStats||!Array.isArray(a.lessonStats)){al.innerHTML='<div class="ld">Analitika ma\'lumotlari noto\'g\'ri</div>';console.error('rAn: invalid lessonStats',a);return}
-    const ls=a.lessonStats;
     const td=Array.isArray(a.trend30)?a.trend30:[];
     const mxT=Math.max(...td.map(d=>d.users),1);
     const mxA=Math.max(...td.map(d=>d.actions),1);
@@ -387,14 +383,6 @@ function rAn(a){
           ${td.map((d,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:1px" title="${d.date}: ${d.users} foydalanuvchi, ${d.actions} harakat"><div style="width:100%;background:linear-gradient(180deg,rgba(45,212,176,.7),rgba(45,212,176,.4));border-radius:2px 2px 0 0;height:${Math.max(d.users/chartMax*100,2)}%;min-height:2px;transition:height .3s"></div><div style="width:100%;background:linear-gradient(180deg,rgba(129,140,248,.5),rgba(129,140,248,.2));border-radius:2px 2px 0 0;height:${Math.max(d.actions/chartMax*80,2)}%;min-height:2px;transition:height .3s"></div><span style="font-size:6px;color:var(--t4);margin-top:1px;font-family:var(--ff-m);white-space:nowrap">${d.label}</span></div>`).join('')}
         </div>
         <div style="display:flex;gap:12px;margin-top:6px;font-size:10px;color:var(--t3)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(45,212,176,.6);vertical-align:middle;margin-right:4px"></span>Foydalanuvchilar</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(129,140,248,.5);vertical-align:middle;margin-right:4px"></span>Harakatlar</span></div>
-      </div>
-      <div class="c3d" style="margin-bottom:1rem">
-        <div class="lb"><span class="lt">📊 Darslar bo'yicha tugallanish (${a.totalUsers} foydalanuvchi)</span></div>
-        <div class="lr">${ls.length?ls.map(l=>{
-          const rate=typeof l.rate==='number'?l.rate:0;
-          const clr=rate>=70?'#2DD4B0':rate>=40?'#818CF8':'#F87171';
-          return`<div class="lc"><div class="ln">${esc(l.title||'')}</div><div class="lm">${l.m||'?'}-oy · ID:${l.id||'?'}</div><div class="lbg"><div class="lbf" style="width:${rate}%;background:${clr}"></div></div><div class="lp"><span>${l.completed||0}/${l.totalUsers||0}</span><span style="color:${clr};font-weight:600">${rate}%</span></div></div>`
-        }).join(''):'<div class="empty"><div class="ei">📭</div>Hali darslar tugatilmagan</div>'}</div>
       </div>
       <div class="c3d">
         <div class="lb"><span class="lt">📊 Level distribution</span></div>
@@ -547,10 +535,10 @@ setInterval(()=>{
     af('/admin/stats').then(s=>{
       if(!s)return;
       const cards=document.querySelectorAll('.st .c3d');
-      if(cards.length>=5){
+      if(cards.length>=3){
         cards[0].firstElementChild.textContent=s.totalUsers;
         cards[1].firstElementChild.textContent=s.activeToday;
-        cards[4].firstElementChild.textContent=s.onlineNow||0;
+        cards[2].firstElementChild.textContent=s.onlineNow||0;
       }
     }).catch(()=>{});
   }
