@@ -60,6 +60,12 @@ body::before{content:'';position:fixed;inset:0;background:
   pointer-events:none;z-index:0}
 ::selection{background:rgba(201,169,110,.25);color:var(--text)}
 
+/* ── View Transitions between sections ── */
+#root,#home,#lesson{transition:opacity .25s ease,transform .25s cubic-bezier(.4,0,.2,1);will-change:opacity,transform}
+#root.view-exit,#home.view-exit,#lesson.view-exit{opacity:0;transform:translateY(10px);pointer-events:none}
+#root.view-enter,#home.view-enter,#lesson.view-enter{opacity:0;transform:translateY(8px)}
+#root.view-active,#home.view-active,#lesson.view-active{opacity:1;transform:translateY(0)}
+
 #home{position:relative;z-index:1}
 .home-hero{padding:4rem 2rem 2.5rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
 .home-hero::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 0%,rgba(201,169,110,.03) 0%,transparent 50%);pointer-events:none}
@@ -118,7 +124,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .lc-lock-icon{font-size:32px}
 .lc-lock-text{font-size:11px;color:var(--text3);text-align:center;padding:0 1rem}
 
-#lesson{display:none;position:relative;z-index:1}
+#lesson{position:relative;z-index:1}
 .lesson-top{position:sticky;top:0;z-index:100;background:rgba(10,11,14,.92);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border-bottom:1px solid var(--border2)}
 .lesson-nav{display:flex;align-items:center;gap:12px;padding:.8rem 1.5rem}
 .back-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);cursor:pointer;padding:7px 12px;border-radius:8px;border:1px solid var(--border2);background:transparent;transition:all var(--transition);font-family:var(--font-sans)}

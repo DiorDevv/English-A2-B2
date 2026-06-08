@@ -154,6 +154,9 @@ function updateProgress(){
 function renderLessonCards(){
   const container=document.getElementById('lesson-cards-container');
   if(!container) return;
+  const currentMonth=window.__activeMonth||1;
+  if(container.dataset.month===String(currentMonth)&&container.children.length)return;
+  container.dataset.month=currentMonth;
   container.innerHTML='';
   months.forEach(m=>{
     const ls=LESSONS.filter(l=>l.month===m.n);
@@ -195,14 +198,15 @@ function renderLessonCards(){
 
 function openLesson(id){
   if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return;}
+  const prevId=currentLesson?.id;
   currentLesson=LESSONS.find(l=>l.id===id);
   if(!currentLesson) return;
   history.replaceState(null,'','#lesson-'+id);
-  chatHistory=[];quizAnswers={};quizSubmitted=false;
-  const home=document.getElementById('home');
-  const lesson=document.getElementById('lesson');
-  if(home) home.style.display='none';
-  if(lesson) lesson.style.display='block';
+  if(prevId!==id){
+    chatHistory=[];quizAnswers={};quizSubmitted=false;
+    if(!_tabCache[id])_tabCache[id]={};
+  }
+  viewTransition('lesson');
   window.scrollTo(0,0);
   renderLessonHeader();renderObjectives();
   const firstTab=document.querySelector('.tab');
@@ -245,15 +249,22 @@ function renderObjectives(){
 
 const _tabCache={};
 function switchTab(tab,btn){
-  if(currentTab===tab&&_tabCache[tab])return;
+  const lid=currentLesson?.id||0;
+  if(!_tabCache[lid])_tabCache[lid]={};
+  const cache=_tabCache[lid];
+  if(currentTab===tab&&cache[tab]){
+    if(btn) document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    return;
+  }
   currentTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   if(btn) btn.classList.add('active');
   else document.querySelectorAll('.tab').forEach(t=>{if(t.textContent.includes(tabLabels[tab]))t.classList.add('active')});
-  document.querySelectorAll('.panel').forEach(p=>{p.style.animation='none';void p.offsetHeight;p.classList.remove('active');p.style.animation=''});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   const panel=document.getElementById('panel-'+tab);
   if(!panel)return;
-  if(_tabCache[tab]){
+  if(cache[tab]){
     panel.classList.add('active');
     return;
   }
@@ -266,7 +277,7 @@ function switchTab(tab,btn){
       else if(tab==='exercises')renderExercises();
       else if(tab==='ai')renderAI();
       else if(tab==='quiz')renderQuiz();
-      _tabCache[tab]=true;
+      cache[tab]=true;
     });
   });
 }
@@ -1209,6 +1220,31 @@ async function fetchProgress(){
   saveSpeakHistory=function(t,d,w,id){_sSH(t,d,w,id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
 })();
 
+function viewTransition(target){
+  const views=['root','home','lesson'];
+  views.forEach(v=>{
+    const el=document.getElementById(v);
+    if(!el)return;
+    el.classList.remove('view-active','view-exit','view-enter');
+    if(v===target){
+      el.style.display='block';
+      requestAnimationFrame(()=>{
+        el.classList.add('view-enter');
+        requestAnimationFrame(()=>{
+          el.classList.remove('view-enter');
+          el.classList.add('view-active');
+        });
+      });
+    }else{
+      el.classList.add('view-exit');
+      setTimeout(()=>{
+        el.style.display='none';
+        el.classList.remove('view-exit');
+      },250);
+    }
+  });
+}
+
 function showDashboard(){window.location.hash='dashboard'}
 function goHome(){window.location.hash='month-'+(window.__activeMonth||1)}
 
@@ -1389,10 +1425,11 @@ function initApp(){
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
     renderLessonCards();
-  }).catch(()=>renderLessonCards());
+    window.lessonCardsRendered=true;
+  }).catch(()=>{renderLessonCards();window.lessonCardsRendered=true});
   setTimeout(()=>{
     const c=document.getElementById('lesson-cards-container');
-    if(c&&!c.children.length)renderLessonCards();
+    if(c&&!c.children.length){renderLessonCards();window.lessonCardsRendered=true}
   },1500);
 }
 
