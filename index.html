@@ -299,29 +299,19 @@ function handleLogout(){
   window.location='/login.html';
 }
 
-/* ── Service Worker: registratsiya va update kuzatish ── */
+/* ── Service Worker registratsiya (har safar chaqiriladi, brauzer avtomatik yangilanishni tekshiradi) ── */
 if('serviceWorker'in navigator){
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){
-    r.onupdatefound=function(){
-      var i=r.installing;
-      i&&(i.onstatechange=function(){
-        i.state==='installed'&&navigator.serviceWorker.controller&&location.reload()
-      })
-    }
-  });
-  /* ── Recovery: SW noto'g'ri cache'lagan bo'lsa ── */
-  setTimeout(function(){
-    var hasData = typeof ALL_LESSONS_DATA !== 'undefined' ||
-                  typeof _ALL_L_FALLBACK !== 'undefined';
-    if(hasData) return;
-    if(sessionStorage.getItem('eng_swRecovery')) return;
-    sessionStorage.setItem('eng_swRecovery','1');
-    navigator.serviceWorker.getRegistration().then(function(reg){
-      if(reg) reg.unregister();
-      location.href = '/?' + Date.now();
-    });
-  }, 2000);
+  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){});
 }
+/* ── Recovery: ma'lumotlar yuklanmasa, cache-busting bilan qayta yuklash ── */
+setTimeout(function(){
+  var hasData = typeof ALL_LESSONS_DATA !== 'undefined' ||
+                typeof _ALL_L_FALLBACK !== 'undefined';
+  if(hasData) return;
+  if(sessionStorage.getItem('eng_rec')) return;
+  sessionStorage.setItem('eng_rec','1');
+  location.href = '/?' + Date.now();
+}, 5000);
 </script>
 
 </body>
