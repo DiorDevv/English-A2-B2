@@ -270,7 +270,7 @@ async function rU(){
     const d=await af('/admin/users'+qp);
     if(!d)return;
     ST.tl=d.total;
-    const us=d.users||[];const p=d.page||1;const tp=Math.ceil((d.total||0)/(d.limit||20));
+    const us=d.users;const p=d.page;const tp=Math.ceil(d.total/d.limit);
     const ul=document.getElementById('ul');
     if(!ul)return;
     ul.innerHTML=`
