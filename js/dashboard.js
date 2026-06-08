@@ -1,11 +1,11 @@
 const _ALL_L_FALLBACK=[
-  {id:1,title:"Present Simple",m:1,clr:"amber",ico:"⏰"},{id:2,title:"Present Continuous",m:1,clr:"amber",ico:"🔄"},{id:3,title:"Past Simple",m:1,clr:"amber",ico:"📅"},{id:4,title:"Past Continuous",m:1,clr:"amber",ico:"⏳"},{id:5,title:"Future (will/going to)",m:1,clr:"amber",ico:"🔮"},{id:6,title:"Modal Verbs",m:1,clr:"amber",ico:"🎯"},
-  {id:7,title:"Present Perfect",m:2,clr:"coral",ico:"✅"},{id:8,title:"PP vs Past Simple",m:2,clr:"coral",ico:"⚖️"},{id:9,title:"Passive Voice",m:2,clr:"coral",ico:"🔄"},{id:10,title:"Conditionals 0,1,2",m:2,clr:"coral",ico:"🔗"},
-  {id:11,title:"Linking — Contrast",m:3,clr:"teal",ico:"🔗"},{id:12,title:"Linking — Cause",m:3,clr:"teal",ico:"⚡"},{id:13,title:"Reported Speech",m:3,clr:"teal",ico:"🗣️"},{id:14,title:"Relative Clauses",m:3,clr:"teal",ico:"📎"},
-  {id:15,title:"Type 3 + Mixed",m:4,clr:"purple",ico:"🚀"},{id:16,title:"Senior Modals",m:4,clr:"purple",ico:"🏆"}
+  {id:1,title:"Sentence Structure",m:1,clr:"amber",ico:"📐"},{id:2,title:"Present Simple",m:1,clr:"amber",ico:"⏰"},{id:3,title:"Present Continuous",m:1,clr:"amber",ico:"🔄"},{id:4,title:"Articles (a/an/the)",m:1,clr:"amber",ico:"🏛️"},{id:5,title:"Past Simple",m:1,clr:"amber",ico:"📅"},{id:6,title:"Past Continuous",m:1,clr:"amber",ico:"⏳"},{id:7,title:"Prepositions",m:1,clr:"amber",ico:"📍"},
+  {id:8,title:"Future (will/going to)",m:2,clr:"coral",ico:"🔮"},{id:9,title:"Modal Verbs 1",m:2,clr:"coral",ico:"🛡️"},{id:10,title:"Modal Verbs 2",m:2,clr:"coral",ico:"⚖️"},{id:11,title:"Present Perfect",m:2,clr:"coral",ico:"✅"},{id:12,title:"PP vs Past Simple",m:2,clr:"coral",ico:"⚖️"},{id:13,title:"Adjectives & Adverbs",m:2,clr:"coral",ico:"📊"},
+  {id:14,title:"Countable/Uncountable",m:3,clr:"teal",ico:"🔢"},{id:15,title:"Passive Voice",m:3,clr:"teal",ico:"🎭"},{id:16,title:"Conditionals 0,1,2",m:3,clr:"teal",ico:"🎲"},{id:17,title:"Past Perfect",m:3,clr:"teal",ico:"⏪"},{id:18,title:"Reported Speech",m:3,clr:"teal",ico:"💬"},
+  {id:19,title:"Relative Clauses",m:4,clr:"purple",ico:"🧩"},{id:20,title:"Linking Words",m:4,clr:"purple",ico:"🔗"},{id:21,title:"Type 3 + Mixed",m:4,clr:"purple",ico:"🚀"},{id:22,title:"Advanced Modals",m:4,clr:"purple",ico:"🎯"}
 ];
 const ALL_L=(window.ALL_LESSONS_DATA||_ALL_L_FALLBACK).map(l=>({id:l.id,title:l.title,m:l.month||l.m,clr:l.color||l.clr,ico:l.icon||l.ico}));
-const MN={1:{n:"1-oy",t:"Poydevor",clr:"amber"},2:{n:"2-oy",t:"Qurilish",clr:"coral"},3:{n:"3-oy",t:"Tezlashtirish",clr:"teal"},4:{n:"4-oy",t:"Mastery",clr:"purple"}};
+const MN={1:{n:"1-oy",t:"Asos",clr:"amber"},2:{n:"2-oy",t:"Rivojlanish",clr:"coral"},3:{n:"3-oy",t:"Chuqurlashtirish",clr:"teal"},4:{n:"4-oy",t:"Mustahkamlash",clr:"purple"}};
 const CX={amber:"#F0B429",coral:"#F07A5A",teal:"#2DD4B0",purple:"#9B8FE8",gold:"#C9A96E",green:"#4ADE80"};
 const AC={b1:"#1E293B",b2:"#334155",b3:"#475569",p:"#818CF8",t:"#2DD4B0",i:"#6366F1",s:"#64748B",l:"#94A3B8"};
 

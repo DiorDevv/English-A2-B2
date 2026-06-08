@@ -59,10 +59,10 @@ function xpAward(key, detail, pct) {
   return awarded;
 }
 const months=[
-  {n:1,cls:'mh-1',title:'Poydevor — Present, Past, Future, Modals',goal:'A2 → B1'},
-  {n:2,cls:'mh-2',title:'Qurilish — Perfect, Passive, Conditionals',goal:'B1'},
-  {n:3,cls:'mh-3',title:'Tezlashtirish — Linking, Reported, Advanced',goal:'B1+ → B2'},
-  {n:4,cls:'mh-4',title:'B2 Mustahkamlash — Yakuniy daraja',goal:'B2 / IELTS 5.5+'},
+  {n:1,cls:'mh-1',title:'Asos — Gap tuzilishi, Present, Past, Articles',goal:'A1 → A2'},
+  {n:2,cls:'mh-2',title:'Rivojlanish — Future, Modals, Perfect, Adjectives',goal:'A2+ → B1'},
+  {n:3,cls:'mh-3',title:'Chuqurlashtirish — Quantifiers, Passive, Conditionals',goal:'B1'},
+  {n:4,cls:'mh-4',title:'B2 Mustahkamlash — Advanced, Yakuniy',goal:'B2 / IELTS 5.5+'},
 ];
 if(typeof window.ALL_LESSONS_DATA==='undefined')console.warn('[app.js] ALL_LESSONS_DATA not loaded — lessons-data.js may be missing');
 
@@ -85,7 +85,7 @@ function isLessonLocked(id){
 function isMonthUnlocked(n){
   if(n<=1)return true;
   const start=getStartLesson();
-  const lastId=[0,6,10,14,16][n-1];
+  const lastId=[0,7,13,18,22][n-1];
   if(lastId<=start)return true;
   if(start>1)return false;
   return isDone(lastId);
@@ -1291,7 +1291,7 @@ function prevLesson(){
 }
 
 function nextLesson(){
-  if(!currentLesson||currentLesson.id>=16)return;
+  if(!currentLesson||currentLesson.id>=22)return;
   const nextId=currentLesson.id+1;
   if(isLessonLocked(nextId)){window.toast('🔒 Avval '+currentLesson.id+'-darsni tugating','warning');return;}
   window.location.hash='lesson-'+nextId;
@@ -1321,7 +1321,7 @@ function toggleDone(){
       if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}
     }
   }else{
-    setDone(id);if(id<16)nextLesson();
+    setDone(id);if(id<22)nextLesson();
     const btn=document.querySelector('.mark-done-btn');
     if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}
   }
@@ -1361,9 +1361,9 @@ function renderSidebar(){
           <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="darslarSub">
-          ${[{n:1,t:'1-oy: Poydevor',p:'#month-1'},{n:2,t:'2-oy: Qurilish',p:'#month-2'},{n:3,t:'3-oy: Tezlashtirish',p:'#month-3'},{n:4,t:'4-oy: Mastery',p:'#month-4'}].map(m=>{
+          ${[{n:1,t:'1-oy: Asos',p:'#month-1'},{n:2,t:'2-oy: Rivojlanish',p:'#month-2'},{n:3,t:'3-oy: Chuqurlashtirish',p:'#month-3'},{n:4,t:'4-oy: Mustahkamlash',p:'#month-4'}].map(m=>{
             const unlocked=isMonthUnlocked(m.n);
-            const lastId=[0,6,10,14,16][m.n-1];
+            const lastId=[0,7,13,18,22][m.n-1];
             return unlocked
               ? `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${['📗','📗','📕','📙'][m.n-1]}</span>${m.t}</a>`
               : `<a class="sidebar-sub-item sb-locked" onclick="event.preventDefault();window.toast('🔒 Avval ${lastId}-darsni tugating','warning')" href="#"><span style="font-size:14px">🔒</span>${m.t}</a>`

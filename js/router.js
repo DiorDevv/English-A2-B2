@@ -2,12 +2,13 @@
 var LESSONS=[];
 (function(){
   const monthMeta={
-    1:{title:'1-oy: Poydevor',heading:'A2 dan B1 ga<br>6 ta asosiy dars',desc:'Present, Past, Future zamonlari va modal fe\'llar — ingliz tilining poydevori.'},
-    2:{title:'2-oy: Qurilish',heading:'B1 darajasiga<br>4 ta muhim dars',desc:'Present Perfect, Passive Voice, Conditionals 0,1,2 — B1 darajasiga qadam.'},
-    3:{title:'3-oy: Tezlashtirish',heading:'B1+ dan B2 ga<br>4 ta rivojlangan dars',desc:'Bog\'lovchilar, Reported Speech va Relative Clauses — nutqingizni boyiting.'},
-    4:{title:'4-oy: B2 Mastery',heading:'B2 darajasiga<br>2 ta yakunlovchi dars',desc:'Type 3 Conditional, Advanced Modals — ingliz tilini mukammal bilish.'}
+    1:{title:'1-oy: Asos',heading:'A1 dan A2 ga<br>7 ta asosiy dars',desc:'Gap tuzilishi, Present, Past zamonlari, Articles va Prepositions — ingliz tilining poydevori.'},
+    2:{title:'2-oy: Rivojlanish',heading:'A2+ dan B1 ga<br>6 ta muhim dars',desc:'Future, Modal fe\'llar, Present Perfect, Adjectives — B1 darajasiga qadam.'},
+    3:{title:'3-oy: Chuqurlashtirish',heading:'B1 darajasida<br>5 ta puxta dars',desc:'Quantifiers, Passive Voice, Conditionals, Past Perfect, Reported Speech — grammatikani puxtalash.'},
+    4:{title:'4-oy: Mustahkamlash',heading:'B2 darajasiga<br>4 ta yakunlovchi dars',desc:'Relative Clauses, Linking Words, Type 3 Conditional, Advanced Modals — yakuniy daraja.'}
   };
   const navLinks={1:['','#month-2'],2:['#month-1','#month-3'],3:['#month-2','#month-4'],4:['#month-3','']};
+  const safeMonthMeta=(n)=>monthMeta[n]||{title:''};
   let _lastMonth=0,_pendingRoute=0,_routing=false;
 
   function getLessonMonth(id){
@@ -45,9 +46,9 @@ var LESSONS=[];
     if(nav){
       const links=navLinks[month];
       nav.innerHTML=
-        (links[0]?`<a href="${links[0]}" class="month-nav-btn" style="color:var(--text3);border-color:var(--border2)">← ${monthMeta[month-1]?.title}:</a>`:'')+
+        (links[0]?`<a href="${links[0]}" class="month-nav-btn" style="color:var(--text3);border-color:var(--border2)">← ${safeMonthMeta(month-1).title}:</a>`:'')+
         `<a href="#dashboard" onclick="window._dashView='home'" class="month-nav-btn" style="color:var(--gold);border-color:rgba(201,169,110,.25)">🏠 Bosh sahifa</a>`+
-        (links[1]?`<a href="${links[1]}" class="month-nav-btn" style="color:var(--amber);border-color:rgba(240,180,41,.25)">${monthMeta[month+1]?.title}: →</a>`:'');
+        (links[1]?`<a href="${links[1]}" class="month-nav-btn" style="color:var(--amber);border-color:rgba(240,180,41,.25)">${safeMonthMeta(month+1).title}: →</a>`:'');
     }
   }
 
