@@ -4,12 +4,13 @@ import bcrypt from 'bcryptjs';
 import {auth,adminOnly} from '../middleware/auth.js';
 import {ALL_LESSONS} from '../config/lessons.js';
 import {migrate} from '../db/migrate.js';
+import getLogger from '../lib/logger.js';
 const r=Router();
 r.use(auth,adminOnly);
 
 r.post('/migrate',async(req,res)=>{
   try{await migrate();res.json({ok:true,message:'Migratsiya bajarildi'})}
-  catch(e){console.error('Migration error:',e);res.status(500).json({error:'Migratsiya xatoligi'})}
+  catch(e){getLogger().then(l=>l.error('Migration error:',e));res.status(500).json({error:'Migratsiya xatoligi'})}
 });
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
@@ -44,7 +45,7 @@ r.get('/stats',async(req,res)=>{
       dailyActivity:daily.map(d=>({label:dn[new Date(d.date).getDay()],users:d.users,actions:d.actions})),
       recentActivity:recent.rows
     });
-  }catch(e){console.error('Stats error:',e);res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('Stats error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.get('/users',async(req,res)=>{
@@ -69,7 +70,7 @@ r.get('/users',async(req,res)=>{
       (SELECT MAX(updated_at) FROM lesson_progress WHERE user_id=u.id) as last_active
       FROM users u ${w} ORDER BY ${sc} ${d} LIMIT $${idx} OFFSET $${idx+1}`,[...vals,parseInt(limit),offset]);
     res.json({users:q.rows,total:parseInt(cnt.rows[0].count),page:parseInt(page),limit:parseInt(limit)});
-  }catch(e){console.error('Users list error:',e);res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('Users list error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.get('/users/export',async(req,res)=>{
@@ -85,7 +86,7 @@ r.get('/users/export',async(req,res)=>{
     res.setHeader('Content-Type','text/csv; charset=utf-8');
     res.setHeader('Content-Disposition','attachment; filename=users.csv');
     res.status(200).send('\uFEFF'+h+rows);
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.get('/users/:id',async(req,res)=>{
@@ -112,7 +113,7 @@ r.get('/users/:id',async(req,res)=>{
       speaking:speaking.rows,
       speakingStats:speakingStats.rows[0]
     });
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.post('/users',async(req,res)=>{
@@ -133,7 +134,7 @@ r.post('/users',async(req,res)=>{
     res.json({user:u.rows[0]});
   }catch(e){
     if(e.code==='23505') return res.status(400).json({error:'Bu email allaqachon band'});
-    console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"});
+    getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"});
   }
 });
 
@@ -156,7 +157,7 @@ r.put('/users/:id',async(req,res)=>{
     const u=await pool.query(`UPDATE users SET ${fields.join(',')} WHERE id=$${idx} RETURNING id,email,name,role,level`,vals);
     if(!u.rows[0]) return res.status(404).json({error:'User topilmadi'});
     res.json({user:u.rows[0]});
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.delete('/users/:id',async(req,res)=>{
@@ -166,7 +167,7 @@ r.delete('/users/:id',async(req,res)=>{
     const u=await pool.query('DELETE FROM users WHERE id=$1 RETURNING id,name,email',[id]);
     if(!u.rows[0]) return res.status(404).json({error:'User topilmadi'});
     res.json({deleted:u.rows[0]});
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.put('/users/:id/reset-progress',async(req,res)=>{
@@ -184,7 +185,7 @@ r.put('/users/:id/reset-progress',async(req,res)=>{
       res.json({reset:true});
     }catch(e){await client.query('ROLLBACK');throw e}
     finally{client.release()}
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.put('/users/:id/start-lesson', async (req, res) => {
@@ -221,7 +222,7 @@ r.put('/users/:id/start-lesson', async (req, res) => {
       res.json({ user: u.rows[0], reset: true });
     } catch (e) { await client.query('ROLLBACK'); throw e }
     finally { client.release() }
-  } catch (e) { console.error("Admin error:", e); res.status(500).json({ error: "Server xatoligi" }) }
+  } catch (e) { getLogger().then(l=>l.error("Admin error:", e)); res.status(500).json({ error: "Server xatoligi" }) }
 });
 
 r.post('/users/bulk/delete',async(req,res)=>{
@@ -242,7 +243,7 @@ r.post('/users/bulk/delete',async(req,res)=>{
       res.json({deleted:safe});
     }catch(e){await client.query('ROLLBACK');throw e}
     finally{client.release()}
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.post('/users/bulk/reset-progress',async(req,res)=>{
@@ -262,7 +263,7 @@ r.post('/users/bulk/reset-progress',async(req,res)=>{
       res.json({reset:safe});
     }catch(e){await client.query('ROLLBACK');throw e}
     finally{client.release()}
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 r.get('/analytics',async(req,res)=>{
@@ -285,7 +286,7 @@ r.get('/analytics',async(req,res)=>{
 
     const lev=await pool.query('SELECT level,COUNT(*) as cnt FROM users GROUP BY level ORDER BY level');
     res.json({lessonStats,totalUsers:tc,trend30:fullTrend,levelDist:lev.rows});
-  }catch(e){console.error("Admin error:",e);res.status(500).json({error:"Server xatoligi"})}
+  }catch(e){getLogger().then(l=>l.error("Admin error:",e));res.status(500).json({error:"Server xatoligi"})}
 });
 
 export default r;

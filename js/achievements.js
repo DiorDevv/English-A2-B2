@@ -1,11 +1,18 @@
-const XP_KEY = 'eng_xp';
 const ACH_KEY = 'eng_achievements';
 
-function getXP() { try { return parseInt(localStorage.getItem(XP_KEY)) || 0 } catch { return 0 } }
-function setXP(v) { localStorage.setItem(XP_KEY, String(v)) }
-function addXP(amount) {
-  const n = (xpEngine ? xpEngine.addTotal(amount) : (() => { const cur = getXP(); setXP(cur + amount); return cur + amount })());
-  return n;
+function _getXP() {
+  try {
+    if (typeof xpEngine !== 'undefined' && xpEngine) return xpEngine.getTotal();
+    return parseInt(localStorage.getItem('eng_xp')) || 0;
+  } catch { return 0 }
+}
+function _addXP(amount) {
+  try {
+    if (typeof xpEngine !== 'undefined' && xpEngine) return xpEngine.addTotal(amount);
+    const cur = parseInt(localStorage.getItem('eng_xp')) || 0;
+    localStorage.setItem('eng_xp', String(cur + amount));
+    return cur + amount;
+  } catch { return 0 }
 }
 
 function getAchievements() { try { return JSON.parse(localStorage.getItem(ACH_KEY) || '[]') } catch { return [] } }
@@ -70,7 +77,7 @@ function checkAchievements() {
   });
 
   const state = {
-    xp: getXP(),
+    xp: _getXP(),
     doneCount: done.length,
     monthsDone,
     streak,
@@ -87,7 +94,7 @@ function checkAchievements() {
     if (!earned.includes(a.id) && a.check(state)) {
       newAchievements.push(a);
       addAchievement(a.id);
-      addXP(a.xp);
+      _addXP(a.xp);
     }
   });
 
@@ -100,14 +107,14 @@ function getAchievementStats() {
     total: ACHIEVEMENTS.length,
     earned: earned.length,
     earnedIds: earned,
-    xp: getXP()
+    xp: _getXP()
   };
 }
 
 function syncToServer() {
   const token = (() => { try { return localStorage.getItem('eng_token') || localStorage.getItem('token') } catch { return null } })();
   if (!token) return;
-  const xp = getXP();
+  const xp = _getXP();
   const achievements = getAchievements();
   fetch(window.location.origin + '/api/v1/progress', {
     method: 'POST',
@@ -119,7 +126,7 @@ function syncToServer() {
 function showAchievementsModal() {
   const earned = getAchievements();
   const stats = getAchievementStats();
-  const s = getXP();
+  const s = _getXP();
 
   let modal = document.getElementById('achModal');
   if (modal) { modal.remove(); return }
@@ -230,9 +237,6 @@ function showLeaderboardModal() {
     });
 }
 
-window.getXP = getXP;
-window.setXP = setXP;
-window.addXP = addXP;
 window.getAchievements = getAchievements;
 window.checkAchievements = checkAchievements;
 window.getAchievementStats = getAchievementStats;

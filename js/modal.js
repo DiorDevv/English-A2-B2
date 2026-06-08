@@ -1,12 +1,6 @@
 let zIndex=1000;
 const openModals=[];
 
-function esc(str){
-  const d=document.createElement('div');
-  d.textContent=str;
-  return d.innerHTML;
-}
-
 function showModal({title,content,buttons=[],width='480px',onClose}){
   const overlay=document.createElement('div');
   overlay.style.cssText=`position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:${++zIndex};display:flex;align-items:center;justify-content:center;animation:fadeIn .2s`;

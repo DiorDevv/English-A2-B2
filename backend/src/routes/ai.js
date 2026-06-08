@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import rateLimit from 'express-rate-limit';
 import {auth} from '../middleware/auth.js';
+import getLogger from '../lib/logger.js';
 const r=Router();
 r.use(auth);
 
@@ -59,7 +60,7 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
     const text=parseResponse(d);
     if(!text) return res.status(500).json({error:'AI bo\'sh javob qaytardi'});
     res.json({content:[{text}]});
-  }catch(e){console.error('AI error:',e);res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('AI error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
@@ -107,13 +108,13 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
         }
       }
     }catch(e){
-      if(e.name!=='AbortError'&&!closed) console.error('Stream write error:',e);
+      if(e.name!=='AbortError'&&!closed) getLogger().then(l=>l.error('Stream write error:',e));
     }finally{
       clearTimeout(timeout);
       reader.cancel().catch(()=>{});
       if(!closed) res.end();
     }
-  }catch(e){console.error('AI stream error:',e);if(!res.headersSent) res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('AI stream error:',e));if(!res.headersSent) res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.post('/grammar',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
@@ -139,7 +140,7 @@ r.post('/grammar',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p so\'r
     }catch{
       res.json({errors:[],score:null,summary:raw.substring(0,2000)});
     }
-  }catch(e){console.error('Grammar error:',e);res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('Grammar error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
 
 export default r;

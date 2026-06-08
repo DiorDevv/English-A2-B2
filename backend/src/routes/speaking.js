@@ -6,10 +6,11 @@ import jwt from 'jsonwebtoken';
 import {fileURLToPath} from 'url';
 import pool from '../db/pool.js';
 import {auth,SECRET} from '../middleware/auth.js';
+import getLogger from '../lib/logger.js';
 const r=Router();
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const AUDIO_DIR=process.env.VERCEL ? '/tmp/audio' : path.join(__dirname,'../../audio');
-if(!fs.existsSync(AUDIO_DIR)) try{fs.mkdirSync(AUDIO_DIR,{recursive:true})}catch(e){console.error('Audio dir:',e.message)}
+if(!fs.existsSync(AUDIO_DIR)) try{fs.mkdirSync(AUDIO_DIR,{recursive:true})}catch(e){getLogger().then(l=>l.error('Audio dir:',e.message))}
 const MAX_AUDIO_BYTES=2*1024*1024;
 
 async function handleAudioUpload(req,res,buf,ext){
@@ -48,7 +49,7 @@ r.post('/upload',auth,async(req,res)=>{
     if(buf.length===0) return res.status(400).json({error:'Audio fayl bo\'sh'});
     await handleAudioUpload(req,res,buf,ext);
   }catch(e){
-    console.error('Speaking upload error:',e);
+    getLogger().then(l=>l.error('Speaking upload error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -59,7 +60,7 @@ r.post('/upload-blob/:ext',auth,express.raw({type:'*/*',limit:'5mb'}),async(req,
     if(!['webm','mp4','aac','ogg','m4a'].includes(ext)) return res.status(400).json({error:'Noto\'g\'ri format'});
     await handleAudioUpload(req,res,req.body,'.'+ext);
   }catch(e){
-    console.error('Speaking blob upload error:',e);
+    getLogger().then(l=>l.error('Speaking blob upload error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -71,7 +72,7 @@ r.post('/score',auth,async(req,res)=>{
     await pool.query('UPDATE speaking_history SET score=$1,feedback=$2 WHERE id=$3 AND user_id=$4',[Math.min(Math.max(Math.round(score||0),0),10),feedback||null,historyId,req.user.id]);
     res.json({saved:true});
   }catch(e){
-    console.error('Speaking score error:',e);
+    getLogger().then(l=>l.error('Speaking score error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -106,7 +107,7 @@ r.get('/audio/:filename',async(req,res)=>{
     if(!user) return res.status(403).json({error:'Ruxsat yo\'q'});
     res.sendFile(filePath);
   }catch(e){
-    console.error('Audio serve error:',e);
+    getLogger().then(l=>l.error('Audio serve error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -123,7 +124,7 @@ r.get('/',auth,async(req,res)=>{
     );
     res.json({history:rows,total:parseInt(count.rows[0].count),page,limit});
   }catch(e){
-    console.error('Speaking history error:',e);
+    getLogger().then(l=>l.error('Speaking history error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });

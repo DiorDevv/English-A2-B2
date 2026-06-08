@@ -1,0 +1,306 @@
+// ── PRONUNCIATION MINIMAL PAIRS ──
+const PRON_PAIRS={
+  1:[{a:'work',b:'walk',ipa_a:'/wɜːk/',ipa_b:'/wɔːk/',tip:'"or" va "ar" farqini eshiting'},
+     {a:'live',b:'leave',ipa_a:'/lɪv/',ipa_b:'/liːv/',tip:'"i" qisqa (live) va "ee" uzun (leave)'},
+     {a:'think',b:'sink',ipa_a:'/θɪŋk/',ipa_b:'/sɪŋk/',tip:'"th" tilni tishlab aytiladi'}],
+  2:[{a:'ship',b:'sheep',ipa_a:'/ʃɪp/',ipa_b:'/ʃiːp/',tip:'Kalta "ɪ" va uzun "iː"'},
+     {a:'this',b:'these',ipa_a:'/ðɪs/',ipa_b:'/ðiːz/',tip:'"is" vs "eez" — oxirgi "z"ni uzunroq aytishni unutmang'},
+     {a:'fill',b:'feel',ipa_a:'/fɪl/',ipa_b:'/fiːl/',tip:'"i" qisqa (fill) va "ee" uzun (feel)'}],
+  3:[{a:'bit',b:'beat',ipa_a:'/bɪt/',ipa_b:'/biːt/',tip:'"ɪ" qisqa, "iː" uzun'},
+     {a:'cot',b:'caught',ipa_a:'/kɒt/',ipa_b:'/kɔːt/',tip:'"o" qisqa va "au" ochiq'},
+     {a:'bet',b:'bat',ipa_a:'/bet/',ipa_b:'/bæt/',tip:'"e" va "æ" — og\'iz kengroq ochiladi'}],
+  4:[{a:'think',b:'thing',ipa_a:'/θɪŋk/',ipa_b:'/θɪŋ/',tip:'"k" tovushi farq qiladi'},
+     {a:'sink',b:'sync',ipa_a:'/sɪŋk/',ipa_b:'/sɪŋk/',tip:'Faqat yozilishi farq — talaffuzi bir xil'},
+     {a:'bad',b:'bed',ipa_a:'/bæd/',ipa_b:'/bed/',tip:'"a" ochiq, "e" yopiq'}],
+  5:[{a:'will',b:'wheel',ipa_a:'/wɪl/',ipa_b:'/wiːl/',tip:'Qisqa "i" va uzun "ee"'},
+     {a:'fill',b:'feel',ipa_a:'/fɪl/',ipa_b:'/fiːl/',tip:'"i" qisqa, "ee" uzun'},
+     {a:'bottle',b:'battle',ipa_a:'/ˈbɒtl/',ipa_b:'/ˈbætl/',tip:'"ɒ" va "æ" — og\'iz kengligi farqi'}],
+  6:[{a:'can',b:'can\'t',ipa_a:'/kæn/',ipa_b:'/kɑːnt/',tip:'"t" va unli cho\'ziqligi farq qiladi'},
+     {a:'must',b:'mustn\'t',ipa_a:'/mʌst/',ipa_b:'/ˈmʌsnt/',tip:'"n\'t" aniq eshitilishi kerak'},
+     {a:'could',b:'would',ipa_a:'/kʊd/',ipa_b:'/wʊd/',tip:'Faqat birinchi harf farq — "k" va "w"'}],
+};
+function loadPronunciation(){
+  const l=currentLesson;
+  const pairs=PRON_PAIRS[l?.id]||[
+    {a:'ship',b:'sheep',ipa_a:'/ʃɪp/',ipa_b:'/ʃiːp/',tip:'Kalta "ɪ" va uzun "iː" farqiga e\'tibor bering'},
+    {a:'think',b:'sink',ipa_a:'/θɪŋk/',ipa_b:'/sɪŋk/',tip:'"th" tovushi — tilingizni tishlaringiz orasiga qo\'ying'},
+    {a:'very',b:'berry',ipa_a:'/ˈveri/',ipa_b:'/ˈberi/',tip:'"v" — labni pastki tishga tegizing, "b" — lablarni birlashtiring'},
+  ];
+  const html=`
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1.2rem;margin-bottom:1rem" class="pron-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <span style="font-size:13px;font-weight:600">🔊 Talaffuz mashqi</span>
+        <button class="toolbar-btn" onclick="document.getElementById('pronModal')?.remove()">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Minimal juftliklar — bir-biriga o\'xshash so\'zlarni farqlang. Yozib oling va qaysi so\'zni aytganingizni tekshiring.</div>
+      ${pairs.map((p,i)=>`
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.8rem;margin-bottom:8px">
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">
+            <span style="font-size:12px;font-weight:600;color:var(--text)">${i+1}.</span>
+            <div style="flex:1;display:flex;gap:8px;flex-wrap:wrap">
+              <span style="font-size:14px;font-weight:600;color:var(--teal)" onclick="speakText('${jsStr(p.a)}',null)">${p.a} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_a} 🔊</span></span>
+              <span style="color:var(--text3)">↔</span>
+              <span style="font-size:14px;font-weight:600;color:var(--coral)" onclick="speakText('${jsStr(p.b)}',null)">${p.b} <span style="font-size:10px;color:var(--text3);font-weight:400;cursor:pointer">${p.ipa_b} 🔊</span></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="toolbar-btn" style="font-size:10px" onclick="speakText('${jsStr(p.a)}... ${jsStr(p.b)}... ${jsStr(p.a)}... ${jsStr(p.b)}',null)">🔊 Tinglash</button>
+            <button class="toolbar-btn" style="font-size:10px;background:rgba(74,222,128,.08);color:var(--green)" onclick="pronStartRecord(${i})" id="pronRecBtn${i}">🎤 Yozish</button>
+            <span id="pronResult${i}" style="font-size:11px;color:var(--text3);align-self:center"></span>
+          </div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;font-style:italic">${p.tip}</div>
+        </div>`).join('')}
+    </div>`;
+  let modal=document.getElementById('pronModal');
+  if(!modal){modal=document.createElement('div');modal.id='pronModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  modal.innerHTML=`<div style="max-width:500px;width:100%">${html}</div>`;
+  modal.onclick=e=>{if(e.target===modal)modal.remove()};
+}
+function pronStartRecord(i){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){window.toast('SpeechRecognition qo\'llanmaydi','error');return}
+  const btn=document.getElementById('pronRecBtn'+i);
+  if(btn?.classList.contains('recording')){if(window._pronRec){window._pronRec.stop();window._pronRec=null}btn.classList.remove('recording');btn.textContent='🎤 Yozish';return}
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;
+  window._pronRec=rec;
+  btn.textContent='⏹ To\'xtatish';btn.classList.add('recording');
+  rec.pronAttempted = false;
+  rec.onresult=e=>{
+    const t=e.results[0][0].transcript.toLowerCase().trim();
+    if (!rec.pronAttempted && t) {
+      rec.pronAttempted = true;
+      const pronActivityId = 'pron_' + i;
+      if (currentLesson) xpEngine.awardOnce(currentLesson.id, pronActivityId, 'pronunciation', xpEngine.RULES.pronunciation.amount, 'Talaffuz urinish ' + (i + 1));
+    }
+    const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
+    const res=document.getElementById('pronResult'+i);
+    const st=window.esc(t);
+    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)';xpAward('pronCorrect','To\'g\'ri talaffuz: '+pair.a)}
+    else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${st}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
+    else{res.innerHTML=`❌ Eshitildi: "${st||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
+    btn.classList.remove('recording');btn.textContent='🎤 Yozish';
+  };
+  rec.onerror=()=>{btn.classList.remove('recording');btn.textContent='🎤 Yozish';document.getElementById('pronResult'+i).textContent='⚠️ Xato, qayta urining'};
+  rec.start();
+}
+
+// ── INTERACTIVE DIALOGUE SCENARIOS ──
+const DIALOGUES=[
+  {title:'☕ Kafeda buyurtma',level:'A2',lines:[
+    {role:'You',en:'Good morning! I\'d like a coffee, please.',uz:'Xayrli tong! Bir kofe olsam, iltimos.'},
+    {role:'Barista',en:'Sure! What kind of coffee would you like?',uz:'Albatta! Qanday kofe istaysiz?'},
+    {role:'You',en:'A cappuccino, please. And a croissant.',uz:'Kapuchino, iltimos. Va bir kruassan.'},
+    {role:'Barista',en:'That\'ll be $6.50. Anything else?',uz:'6 dollar 50 sent bo\'ladi. Yana nima?'},
+    {role:'You',en:'No, that\'s all. Here you go.',uz:'Yo\'q, hammasi shu. Mana.'},
+    {role:'Barista',en:'Thank you! Have a great day!',uz:'Rahmat! Yaxshi kun bo\'lsin!'},
+  ]},
+  {title:'🏨 Mehmonxonada ro\'yxatdan o\'tish',level:'A2',lines:[
+    {role:'You',en:'Hi, I have a reservation under the name John.',uz:'Salom, men John nomiga bron qilgan edim.'},
+    {role:'Receptionist',en:'Let me check... Yes, a single room for three nights.',uz:'Tekshirib ko\'ray... Ha, 3 kechalik bir kishilik xona.'},
+    {role:'You',en:'What time is check-out?',uz:'Xonani qachon bo\'shatish kerak?'},
+    {role:'Receptionist',en:'Check-out is at 11 AM. Breakfast is from 7 to 10.',uz:'Soat 11:00 gacha. Nonushta 7 dan 10 gacha.'},
+    {role:'You',en:'Perfect. Is there Wi-Fi in the room?',uz:'Zo\'r. Xonada Wi-Fi bormi?'},
+    {role:'Receptionist',en:'Yes, free Wi-Fi. Your room is 305. Enjoy your stay!',uz:'Ha, bepul Wi-Fi. Xonangiz 305. Yaxshi dam oling!'},
+  ]},
+  {title:'🏥 Shifokor qabulida',level:'B1',lines:[
+    {role:'Doctor',en:'Hello, what seems to be the problem?',uz:'Salom, qanday muammo bor?'},
+    {role:'You',en:'I\'ve had a headache and a sore throat for two days.',uz:'Ikki kundan beri boshim va tomog\'im og\'riyapti.'},
+    {role:'Doctor',en:'Do you have a fever? Let me check your temperature.',uz:'Isitmangiz bormi? Haroratni o\'lchab ko\'ray.'},
+    {role:'You',en:'I think so. I feel very weak.',uz:'Shekilli. Juda zaif his qilyapman.'},
+    {role:'Doctor',en:'You have a mild flu. I\'ll prescribe some medicine. Rest for 3 days.',uz:'Yengil gripp. Dori yozib beraman. 3 kun dam oling.'},
+    {role:'You',en:'Thank you, doctor. How many times a day should I take it?',uz:'Rahmat, doktor. Kuniga necha marta ichishim kerak?'},
+  ]},
+  {title:'💼 Ish intervyusi',level:'B1+',lines:[
+    {role:'Interviewer',en:'Tell me about yourself and your experience.',uz:'O\'zingiz va tajribangiz haqida gapirib bering.'},
+    {role:'You',en:'I graduated in marketing and have worked for 3 years in digital marketing.',uz:'Marketing yo\'nalishini tugatganman va 3 yil raqamli marketingda ishlaganman.'},
+    {role:'Interviewer',en:'Why do you want to work for our company?',uz:'Nima uchun bizning kompaniyada ishlashni xohlaysiz?'},
+    {role:'You',en:'I admire your innovative approach and I believe I can contribute to your team.',uz:'Sizning innovatsion yondashuvingizni qadrlayman va jamoangizga hissa qo\'sha olaman deb o\'ylayman.'},
+    {role:'Interviewer',en:'What are your strengths?',uz:'Kuchli tomonlaringiz qanday?'},
+    {role:'You',en:'I\'m a fast learner, very organized, and work well in a team.',uz:'Men tez o\'rganaman, juda tartibli va jamoada yaxshi ishlayman.'},
+  ]},
+  {title:'✈️ Aeroportda',level:'B2',lines:[
+    {role:'You',en:'Excuse me, where is the check-in desk for flight BA249?',uz:'Kechirasiz, BA249 reysi uchun ro\'yxatdan o\'tish qayerda?'},
+    {role:'Staff',en:'It\'s at counter 12, but you need to go through security first.',uz:'12-stolka, lekin avval xavfsizlikdan o\'tishingiz kerak.'},
+    {role:'You',en:'My flight is delayed by two hours. Is there a lounge I can use?',uz:'Mening reysim 2 soatga kechikdi. Kutish zalidan foydalana olamanmi?'},
+    {role:'Staff',en:'Yes, there\'s a VIP lounge near gate 15. Your ticket includes access.',uz:'Ha, 15-darvozada VIP kutish zali bor. Chiptangizga kiritilgan.'},
+    {role:'You',en:'Great, thank you very much for your help!',uz:'Zo\'r, yordamingiz uchun katta rahmat!'},
+  ]},
+  {title:'🎓 Universitetda suhbat',level:'B2',lines:[
+    {role:'Professor',en:'Why have you chosen this course?',uz:'Nima uchun bu kursni tanladingiz?'},
+    {role:'You',en:'I\'m interested in artificial intelligence and its applications in healthcare.',uz:'Men sun\'iy intellekt va uning tibbiyotdagi qo\'llanilishiga qiziqaman.'},
+    {role:'Professor',en:'That\'s a fascinating field. Have you worked on any related projects?',uz:'Bu qiziqarli soha. Shu bilan bog\'liq loyihalarda ishlaganmisiz?'},
+    {role:'You',en:'Yes, I developed a small ML model for disease prediction as my final project.',uz:'Ha, yakuniy loyiha sifatida kasalliklarni bashorat qilish uchun ML model yaratganman.'},
+    {role:'Professor',en:'Excellent! We would be happy to have you in our program.',uz:'Ajoyib! Sizni dasturimizda ko\'rishdan xursand bo\'lamiz.'},
+  ]},
+];
+function loadDialogue(){
+  const html=`
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto" id="dialogueContainer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:8px">
+        <span style="font-size:13px;font-weight:600">💬 Interactive Dialogue</span>
+        <button class="toolbar-btn" onclick="document.getElementById('dialogueModal')?.remove()">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Ssenariyni tanlang, o\'z rolingizni gapiring va model javob bilan solishtiring.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem">
+        ${DIALOGUES.map((d,i)=>`<button class="toolbar-btn ${window._dialogueIdx===i?'active':''}" onclick="window._dialogueIdx=${i};_showDialogue()" style="font-size:11px">${d.title}</button>`).join('')}
+      </div>
+      <div id="dialogueContent"></div>
+    </div>`;
+  let modal=document.getElementById('dialogueModal');
+  if(!modal){modal=document.createElement('div');modal.id='dialogueModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  modal.innerHTML=`<div style="max-width:560px;width:100%">${html}</div>`;
+  modal.onclick=e=>{if(e.target===modal)modal.remove()};
+  if(window._dialogueIdx===undefined)window._dialogueIdx=0;
+  _showDialogue();
+}
+function _showDialogue(){
+  const d=DIALOGUES[window._dialogueIdx];if(!d)return;
+  const content=document.getElementById('dialogueContent');if(!content)return;
+  content.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+      <span style="font-size:11px;color:var(--text3)">${d.title} · ${d.level}</span>
+      <div style="display:flex;gap:4px">
+        <button class="toolbar-btn" style="font-size:10px" onclick="speakDialogue()">🔊 Tinglash</button>
+        <button class="toolbar-btn" style="font-size:10px" onclick="recordDialogue()">🎤 Gapirish</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:.5rem">
+      ${d.lines.map((l,i)=>`
+        <div style="display:flex;flex-direction:column;padding:6px 10px;border-radius:8px;background:${l.role==='You'?'rgba(45,212,176,.04)':'var(--bg3)'};border:1px solid ${l.role==='You'?'rgba(45,212,176,.12)':'var(--border2)'};animation:_da ${i*0.1}s both">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+            <span style="font-size:10px;font-weight:600;color:${l.role==='You'?'var(--teal)':'var(--gold)'};letter-spacing:.05em;text-transform:uppercase">${l.role}</span>
+            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px" onclick="speakText('${jsStr(l.en)}',null)">🔊</button>
+            <button class="toolbar-btn" style="font-size:9px;padding:2px 6px;color:var(--teal)" onclick="copyMsg(this,'${jsStr(l.en)}')">📋</button>
+          </div>
+          <div style="font-size:13px;color:var(--text);line-height:1.4">${l.en}</div>
+          <div style="font-size:11px;color:var(--text3)">${l.uz}</div>
+        </div>`).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--text3);padding:.5rem;background:var(--bg3);border-radius:8px;line-height:1.5;border-left:2px solid var(--gold)">
+      💡 ${d.title} — o\'z rolingizni yod oling va ovoz chiqarib gapiring. Keyin model bilan solishtiring.
+    </div>`;
+}
+function speakDialogue(){
+  const d=DIALOGUES[window._dialogueIdx];if(!d)return;
+  const full=d.lines.map(l=>l.en).join('. ');
+  speakText(full,null);
+  xpAward('dialogue', d.title + ' — dialogue tinglandi');
+}
+function recordDialogue(){
+  const btn=document.getElementById('speakBtn');
+  if(btn&&!btn.textContent.includes('To\'xtatish')){btn.click()}
+  else if(!btn) toggleSpeaking();
+}
+if(!document.getElementById('_daStyle')){const s=document.createElement('style');s.id='_daStyle';s.textContent='@keyframes _da{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}';document.head.appendChild(s)}
+
+// ── LISTENING COMPREHENSION ──
+const LISTENINGS=[
+  {title:'Morning Routine',level:'A2',text:'Every morning, Sarah wakes up at 6 AM. She brushes her teeth, takes a shower, and eats breakfast. She usually has toast with eggs and a glass of orange juice. Then she walks to work because her office is near her house. She starts work at 8 AM and checks her emails first. Sarah loves her morning routine because it is simple and calm.',questions:[
+    {q:'What time does Sarah wake up?',opts:['5 AM','6 AM','7 AM','8 AM'],a:1},
+    {q:'How does Sarah go to work?',opts:['By car','By bus','She walks','By train'],a:2},
+    {q:'What does Sarah have for breakfast?',opts:['Toast with eggs','Cereal','Fruit','Pancakes'],a:0},
+    {q:'What does Sarah do first at work?',opts:['Go to a meeting','Call clients','Check her emails','Make coffee'],a:2},
+  ]},
+  {title:'Weekend Plans',level:'A2',text:'Tom and his friends are planning their weekend. On Saturday, they want to go hiking in the mountains. The weather will be sunny but a bit cold. They will take sandwiches, water, and warm clothes. On Sunday, Tom will visit his grandmother. She lives in a small village near the lake. They will have lunch together and go fishing in the afternoon. Tom is very excited about the weekend because he loves nature.',questions:[
+    {q:'What do Tom and his friends want to do on Saturday?',opts:['Go swimming','Go hiking','Stay home','Go shopping'],a:1},
+    {q:'What will the weather be like?',opts:['Rainy','Snowy','Sunny but cold','Very hot'],a:2},
+    {q:'Where does Tom\'s grandmother live?',opts:['In a big city','Near a lake','In another country','In the mountains'],a:1},
+    {q:'What will Tom and his grandmother do after lunch?',opts:['Watch TV','Go fishing','Take a walk','Read books'],a:1},
+  ]},
+  {title:'A Day at the Office',level:'B1',text:'Mark works as a software developer in a large company. He has been working there for almost five years. Every morning, he attends a stand-up meeting with his team where they discuss what they did yesterday and what they will do today. After the meeting, he usually spends two hours writing code. He takes a short break at 11 AM to have coffee with his colleagues. In the afternoon, he often has meetings with clients or works on bug fixes. Mark enjoys his job because he can solve interesting problems and work with smart people.',questions:[
+    {q:'How long has Mark worked at his company?',opts:['Two years','Three years','Almost five years','Seven years'],a:2},
+    {q:'What happens during the stand-up meeting?',opts:['They play games','They discuss past and future work','They eat breakfast','They write code'],a:1},
+    {q:'What does Mark do at 11 AM?',opts:['Go home','Have a coffee break','Check emails','Go to lunch'],a:1},
+    {q:'Why does Mark enjoy his job?',opts:['He earns a lot','He solves problems with smart people','He works alone','He travels a lot'],a:1},
+  ]},
+  {title:'Travel Experience',level:'B1+',text:'Last summer, Emma traveled to Japan for the first time. She had always wanted to visit Tokyo and see the famous cherry blossoms. She stayed there for ten days and visited many places: the historic temples in Kyoto, the busy streets of Shibuya, and the peaceful gardens of Osaka. The food was amazing — she tried sushi, ramen, and traditional green tea. Although she didn\'t speak Japanese, she used a translation app to communicate with locals. Emma says it was the best trip of her life and she plans to go back next year.',questions:[
+    {q:'When did Emma travel to Japan?',opts:['This spring','Last summer','Last winter','This fall'],a:1},
+    {q:'How long did Emma stay in Japan?',opts:['One week','Ten days','Two weeks','A month'],a:1},
+    {q:'How did Emma communicate with locals?',opts:['She spoke Japanese','She used a translation app','Her friend translated','She wrote notes'],a:1},
+    {q:'What does Emma think about her trip?',opts:['It was okay','It was boring','It was the best trip','She didn\'t like it'],a:2},
+  ]},
+  {title:'Technology and Health',level:'B2',text:'Dr. Patel has been studying the effects of technology on sleep for over a decade. According to her research, people who use their phones for more than two hours before bedtime experience significantly worse sleep quality. This happens because the blue light from screens suppresses melatonin production, the hormone that regulates our sleep cycle. She recommends putting away all electronic devices at least one hour before going to bed. Instead, people should read a book, listen to calm music, or practice meditation. Her studies show that following these simple steps can improve sleep quality by up to forty percent.',questions:[
+    {q:'What has Dr. Patel been studying?',opts:['Technology and productivity','Effects of technology on sleep','Social media trends','Phone addiction'],a:1},
+    {q:'What does blue light do to the body?',opts:['Increases energy','Suppresses melatonin production','Improves vision','Helps concentration'],a:1},
+    {q:'How long before bed should devices be put away?',opts:['30 minutes','1 hour','2 hours','3 hours'],a:1},
+    {q:'How much can sleep quality improve?',opts:['Up to 20%','Up to 30%','Up to 40%','Up to 50%'],a:2},
+  ]},
+];
+function loadListening(){
+  const html=`
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto" id="listeningContainer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:8px">
+        <span style="font-size:13px;font-weight:600">👂 Listening Comprehension</span>
+        <button class="toolbar-btn" onclick="document.getElementById('listeningModal')?.remove()">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Matnni tinglang va test savollariga javob bering.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem">
+        ${LISTENINGS.map((l,i)=>`<button class="toolbar-btn ${window._listenIdx===i?'active':''}" onclick="window._listenIdx=${i};window._listenAnswered=false;window._listenCorrect=0;window._listenDone=[];_showListening()" style="font-size:11px">${l.title} · ${l.level}</button>`).join('')}
+      </div>
+      <div id="listeningContent"><div style="text-align:center;padding:2rem;color:var(--text3);font-size:13px">👆 Matnni tanlang</div></div>
+    </div>`;
+  let modal=document.getElementById('listeningModal');
+  if(!modal){modal=document.createElement('div');modal.id='listeningModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  modal.innerHTML=`<div style="max-width:580px;width:100%">${html}</div>`;
+  modal.onclick=e=>{if(e.target===modal)modal.remove()};
+  if(window._listenIdx===undefined)window._listenIdx=0;
+  window._listenAnswered=false;window._listenCorrect=0;window._listenDone=[];
+  _showListening();
+}
+function _showListening(){
+  const l=LISTENINGS[window._listenIdx];if(!l)return;
+  const content=document.getElementById('listeningContent');if(!content)return;
+  const listening=document.getElementById('listeningContainer');
+  content.innerHTML=`
+    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <span style="font-size:12px;font-weight:600;color:var(--text)">👂 ${l.title} <span style="font-size:10px;color:var(--text3);font-weight:400">· ${l.level}</span></span>
+        <div style="display:flex;gap:4px">
+          <button class="check-btn" style="font-size:11px;padding:6px 14px" onclick="speakText('${jsStr(l.text)}',null)">🔊 Tinglash</button>
+          <button class="check-btn" style="font-size:11px;padding:6px 14px;background:transparent;border:1px solid var(--border2);color:var(--text3)" onclick="document.getElementById('listenText').classList.toggle('show')">📖 Matn</button>
+        </div>
+      </div>
+      <div id="listenText" style="font-size:13px;color:var(--text2);line-height:1.6;display:none;background:var(--bg2);padding:.8rem;border-radius:8px;margin-bottom:.8rem">${l.text}</div>
+      <div style="font-size:11px;color:var(--teal);text-align:center">🔊 Tinglang va savollarga javob bering</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${l.questions.map((q,qi)=>{
+        const ans=window._listenDone?.[qi];
+        return `<div style="background:var(--bg3);border:1px solid ${ans!==undefined?(ans===q.a?'rgba(74,222,128,.2)':'rgba(248,113,113,.2)'):'var(--border2)'};border-radius:10px;padding:.8rem;animation:_da ${qi*0.08}s both">
+          <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">${qi+1}. ${q.q}</div>
+          <div style="display:flex;flex-direction:column;gap:4px">${q.opts.map((o,oi)=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);cursor:pointer;font-size:12px;color:var(--text2);transition:all .2s cubic-bezier(.4,0,.2,1);${ans!==undefined?(oi===q.a?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':oi===ans?'background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)':''):''}" ${ans===undefined?`onclick="window._listenSelect(${qi},${oi})"`:''}>
+            <input type="radio" name="lq${qi}" ${ans===oi?'checked':''} style="accent-color:var(--gold)" ${ans!==undefined?'disabled':''}>
+            ${o}
+          </label>`).join('')}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${!window._listenDone||window._listenDone.length<l.questions.length?`<button class="check-btn" style="width:100%;margin-top:1rem" onclick="_listenSubmit()">✓ Tekshirish</button>`:
+    `<div style="text-align:center;padding:1rem;margin-top:.8rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.15);border-radius:10px">
+      <span style="font-size:14px;font-weight:700;color:var(--green)">${window._listenCorrect}/${l.questions.length} to'g'ri</span>
+      <span style="font-size:11px;color:var(--text3);display:block;margin-top:4px">${Math.round(window._listenCorrect/l.questions.length*100)}%</span>
+    </div>`}
+    <div style="font-size:11px;color:var(--text3);margin-top:1rem;padding:.5rem;background:var(--bg3);border-radius:8px;text-align:center">
+      💡 Avval tinglang, so'ng savollarga javob bering. Qayta tinglash uchun 🔊 tugmasini bosing.
+    </div>`;
+  if(!window._listenDone)window._listenDone=[];
+}
+window._listenSelect=function(qi,oi){
+  if(window._listenDone[qi]!==undefined)return;
+  window._listenDone[qi]=oi;
+  _showListening();
+};
+window._listenSubmit=function(){
+  const l=LISTENINGS[window._listenIdx];if(!l)return;
+  let correct=0;
+  l.questions.forEach((q,qi)=>{if(window._listenDone[qi]===q.a)correct++});
+  window._listenCorrect=correct;
+  window._listenDone=l.questions.map((q,qi)=>window._listenDone[qi]!==undefined?window._listenDone[qi]:-1);
+  _showListening();
+  const pct=Math.round(correct/l.questions.length*100);
+  xpAward('listening', l.title + ' — listening test', pct);
+  if(pct>=80)xpAward('listeningHigh', l.title + ' — yuqori natija '+pct+'%');
+  if(pct>=80)window.toast(`🎉 Ajoyib! ${correct}/${l.questions.length} to'g'ri`,'success');
+  else if(pct>=60)window.toast(`👍 Yaxshi! ${correct}/${l.questions.length} to'g'ri`,'info');
+  else window.toast(`📖 Yana tinglab ko'ring. ${correct}/${l.questions.length} to'g'ri`,'warning');
+};

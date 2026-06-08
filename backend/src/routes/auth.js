@@ -6,6 +6,7 @@ import nodemailer from 'nodemailer';
 import {body,validationResult} from 'express-validator';
 import pool from '../db/pool.js';
 import {auth,SECRET,hashToken,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
+import getLogger from '../lib/logger.js';
 const r=Router();
 
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
@@ -38,7 +39,7 @@ r.post('/register',[
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
-    console.error('Register error:',e);
+    getLogger().then(l=>l.error('Register error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -57,7 +58,7 @@ r.post('/login',[
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
-    console.error('Login error:',e);
+    getLogger().then(l=>l.error('Login error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -84,7 +85,7 @@ r.post('/google',async(req,res)=>{
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
-    console.error('Google login error:',e);
+    getLogger().then(l=>l.error('Google login error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -113,7 +114,7 @@ r.post('/telegram',async(req,res)=>{
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
-    console.error('Telegram login error:',e);
+    getLogger().then(l=>l.error('Telegram login error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -153,7 +154,7 @@ r.post('/send-otp',[body('email').isEmail().normalizeEmail()],async(req,res)=>{
     `);
     res.json({sent:true,email,smtpConfigured:sent});
   }catch(e){
-    console.error('Send OTP error:',e);
+    getLogger().then(l=>l.error('Send OTP error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -174,7 +175,7 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
-    console.error('Verify OTP error:',e);
+    getLogger().then(l=>l.error('Verify OTP error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -194,7 +195,7 @@ r.post('/reset-password',[
     await pool.query('UPDATE users SET password=$1,updated_at=NOW() WHERE email=$2',[hash,email]);
     res.json({ok:true,message:'Parol yangilandi'});
   }catch(e){
-    console.error('Reset password error:',e);
+    getLogger().then(l=>l.error('Reset password error:',e));
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -204,7 +205,7 @@ r.post('/heartbeat',auth,async(req,res)=>{
     await pool.query('UPDATE users SET last_seen=NOW() WHERE id=$1',[req.user.id]);
     await pool.query("INSERT INTO activity_log(user_id,type,date) VALUES($1,'heartbeat',CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id]);
     res.json({ok:true});
-  }catch(e){console.error('Heartbeat error:',e);res.status(500).json({error:'Server xatoligi'})}
+  }catch(e){getLogger().then(l=>l.error('Heartbeat error:',e));res.status(500).json({error:'Server xatoligi'})}
 });
 
 r.post('/logout',async(req,res)=>{
@@ -224,7 +225,7 @@ r.post('/logout',async(req,res)=>{
     }
     res.json({ok:true});
   }catch(e){
-    console.error('Logout error:',e);
+    getLogger().then(l=>l.error('Logout error:',e));
     res.json({ok:true});
   }
 });

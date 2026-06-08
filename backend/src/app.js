@@ -12,7 +12,7 @@ import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
-import {requestLogger} from './lib/logger.js';
+import getLogger, {requestLogger} from './lib/logger.js';
 const app=express();
 app.set('trust proxy', 1);
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
@@ -81,7 +81,7 @@ app.get(API_PREFIX+'/health',async(req,res)=>{
 app.use('*',(req,res)=>res.status(404).json({error:'API endpoint topilmadi'}));
 
 app.use((err,req,res,next)=>{
-  console.error('Error:',err);
+  getLogger().then(l=>l.error('Error:',err));
   res.status(500).json({error:'Server xatoligi'});
 });
 

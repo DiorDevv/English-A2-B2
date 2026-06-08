@@ -97,7 +97,7 @@ async function flp(){
     if (d && d.startLesson) {
       localStorage.setItem('eng_startLesson', String(d.startLesson));
     }
-  }catch(e){console.error('syncProgress error:',e)}
+  }catch(e){console.warn('syncProgress error:',e)}
 }
 
 async function af(path,opts={},extra={}){
@@ -133,7 +133,7 @@ function startHeartbeat(){
       const h={'Content-Type':'application/json','Authorization':'Bearer '+t};
       const r=await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
       if(r.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html'}
-    }catch(e){console.error('Heartbeat error:',e)}
+    }catch(e){console.warn('Heartbeat error:',e)}
   };
   send();
   _heartbeatTimer=setInterval(send,60000);
