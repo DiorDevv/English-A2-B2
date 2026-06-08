@@ -97,7 +97,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .lesson-card:hover{border-color:var(--border);transform:translateY(-3px);box-shadow:var(--shadow)}
 .lesson-card:hover::before{opacity:1}
 .lesson-card:hover::after{opacity:1}
-.lesson-card:active{transform:translateY(-1px);transition-duration:.1s}
+.lesson-card:active{transform:scale(.97);transition-duration:.12s}
 .lc-amber::before{background:linear-gradient(90deg,var(--amber),transparent)}
 .lc-coral::before{background:linear-gradient(90deg,var(--coral),transparent)}
 .lc-teal::before{background:linear-gradient(90deg,var(--teal),transparent)}
@@ -248,7 +248,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .ex-input.wrong{border-color:var(--red);background:rgba(248,113,113,.08);color:var(--red)}
 .check-btn{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;padding:9px 22px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#0C0D10;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition)}
 .check-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,169,110,.25)}
-.check-btn:active{transform:translateY(0);transition-duration:.1s}
+.check-btn:active{transform:scale(.96)}
 .ex-result{margin-top:.8rem;font-size:13px;padding:8px 12px;border-radius:8px;display:none}
 .ex-result.show{display:block}
 .ex-result.pass{background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.15)}
@@ -279,7 +279,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .qs-msg{font-size:13px;color:var(--text3);font-style:italic}
 .submit-quiz-btn{margin-top:1rem;padding:11px 30px;border-radius:var(--radius);border:none;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#0C0D10;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition)}
 .submit-quiz-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(201,169,110,.25)}
-.submit-quiz-btn:active{transform:translateY(0)}
+.submit-quiz-btn:active{transform:scale(.96)}
 
 .ai-intro{background:var(--bg2);border:1px solid rgba(45,212,176,.15);border-radius:var(--radius-lg);padding:1.3rem 1.5rem;margin-bottom:1.2rem;display:flex;gap:14px;align-items:flex-start}
 .ai-avatar{width:44px;height:44px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(45,212,176,.2),rgba(155,143,232,.2));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid rgba(45,212,176,.2)}
@@ -288,7 +288,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .quick-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
 .qp-btn{font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;transition:all var(--transition);font-family:var(--font-sans)}
 .qp-btn:hover{border-color:var(--border);color:var(--text);background:rgba(255,255,255,.03);transform:translateY(-1px)}
-.qp-btn:active{transform:translateY(0)}
+.qp-btn:active{transform:scale(.96)}
 .chat-area{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;min-height:200px;max-height:400px;overflow-y:auto;margin-bottom:.8rem;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
 .chat-msg{max-width:88%;padding:10px 16px;border-radius:var(--radius);font-size:13px;line-height:1.7;animation:msgIn .25s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -301,7 +301,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .send-btn{padding:11px 20px;border-radius:var(--radius);border:none;background:linear-gradient(135deg,rgba(45,212,176,.25),rgba(45,212,176,.12));color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition);border:1px solid rgba(45,212,176,.2);white-space:nowrap;display:flex;align-items:center;gap:4px}
 .send-btn:hover{background:linear-gradient(135deg,rgba(45,212,176,.35),rgba(45,212,176,.2));transform:translateY(-1px)}
 .send-btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
-.send-btn:active{transform:translateY(0)!important}
+.send-btn:active{transform:scale(.96)!important}
 
 .ai-mode-toggle{display:flex;gap:6px;margin-bottom:1rem;background:var(--bg3);border-radius:10px;padding:4px}
 .mode-btn{flex:1;padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--text3);font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition)}
@@ -345,7 +345,7 @@ body::before{content:'';position:fixed;inset:0;background:
 
 .speak-record-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(45,212,176,.15)}
 
-.speak-record-btn:active{transform:translateY(0)}
+.speak-record-btn:active{transform:scale(.96)}
 
 .speak-record-btn.recording{background:linear-gradient(135deg,rgba(248,113,113,.18),rgba(248,113,113,.1));color:var(--red);border-color:rgba(248,113,113,.3);animation:pulse-rec .8s ease-in-out infinite}
 .speak-hint{font-size:11px;color:var(--text3);font-style:italic}
@@ -377,7 +377,7 @@ body::before{content:'';position:fixed;inset:0;background:
 
 .mark-done-btn{display:flex;align-items:center;gap:8px;padding:11px 26px;border-radius:var(--radius);border:1px solid var(--border2);background:transparent;color:var(--text3);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition);margin-top:1.5rem}
 .mark-done-btn:hover{border-color:var(--green);color:var(--green);background:rgba(74,222,128,.04);transform:translateY(-1px)}
-.mark-done-btn:active{transform:translateY(0)}
+.mark-done-btn:active{transform:scale(.96)}
 .mark-done-btn.done{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)}
 
 .speak-top-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
@@ -1081,7 +1081,7 @@ div[style*="position:fixed"][style*="z-index:1000"] > div > div{
   box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(201,169,110,.1) !important;
 }
 .lesson-card:active{
-  transform:rotateX(0) rotateY(0) translateY(-2px) scale(.98) !important;
+  transform:scale(.96) !important;
 }
 
 /* ── Tab active premium ── */
@@ -1591,9 +1591,10 @@ summary,
 button:active,
 input[type="submit"]:active,
 input[type="button"]:active,
-[role="button"]:active {
-  transform: scale(.97);
-  transition-duration: .1s;
+[role="button"]:active,
+.clickable:active {
+  transform: scale(.96);
+  transition-duration: .12s;
 }
 
 /* ── Global entrance keyframes ── */
