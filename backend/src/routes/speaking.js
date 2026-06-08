@@ -17,6 +17,7 @@ async function handleAudioUpload(req,res,buf,ext){
   const duration=parseInt(req.query.duration||req.body?.duration)||0;
   const words=parseInt(req.query.words||req.body?.words)||0;
   const transcript=String(req.query.transcript||req.body?.transcript||req.headers['x-transcript']||'').replace(/<[^>]*>/g,'').substring(0,2000);
+  const score=typeof req.body?.score==='number'?Math.min(Math.max(Math.round(req.body.score),0),10):null;
   if(!buf||buf.length===0) return res.status(400).json({error:'Audio fayl kerak'});
   if(buf.length>MAX_AUDIO_BYTES) return res.status(400).json({error:'Audio 2MB dan katta'});
   const safeLessonId=lessonId?parseInt(lessonId):null;
@@ -30,8 +31,8 @@ async function handleAudioUpload(req,res,buf,ext){
   const audioToken=crypto.randomUUID();
   const audioUrl='/api/speaking/audio/'+fn;
   const h=await pool.query(
-    'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url,audio_token) VALUES($1,$2,$3,$4,$5,0,$6,$7) RETURNING id',
-    [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),audioUrl,audioToken]
+    'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url,audio_token) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
+    [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),score,audioUrl,audioToken]
   );
   await pool.query("INSERT INTO activity_log(user_id,type,lesson_id,date) VALUES($1,'speaking',$2,CURRENT_DATE) ON CONFLICT DO NOTHING",[req.user.id,safeLessonId]);
   res.json({id:h.rows[0].id,audioUrl,audioToken});

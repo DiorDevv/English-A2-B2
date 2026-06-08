@@ -1,36 +1,37 @@
 import { Router } from 'express';
 import pool from '../db/pool.js';
 import { auth } from '../middleware/auth.js';
+import {cacheGet,cacheSet,cacheDel} from '../lib/cache.js';
 
 const router = Router();
 router.use(auth);
 
 router.get('/', async (req, res) => {
   try {
-    const { rows } = await pool.query(
-      'SELECT progress_data FROM user_progress WHERE user_id = $1',
-      [req.user.id]
-    );
-    const { rows: userRows } = await pool.query(
-      'SELECT xp, start_lesson FROM users WHERE id = $1',
-      [req.user.id]
-    );
-    const { rows: doneRows } = await pool.query(
-      'SELECT lesson_id FROM lesson_progress WHERE user_id = $1 AND completed = true',
-      [req.user.id]
-    );
-    const startLesson = userRows[0]?.start_lesson || 1;
-    const { rows: achRows } = await pool.query(
-      'SELECT achievement_id FROM user_achievements WHERE user_id = $1',
-      [req.user.id]
-    );
-    res.json({
-      progress: rows[0]?.progress_data || null,
-      done: doneRows.map(r => r.lesson_id),
-      xp: userRows[0]?.xp || 0,
-      achievements: achRows.map(r => r.achievement_id),
-      startLesson
-    });
+    const cacheKey=`progress:${req.user.id}`;
+    const cached=await cacheGet(cacheKey);
+    if(cached) return res.json(cached);
+
+    const {rows}=await pool.query(`
+      SELECT u.xp, u.start_lesson, up.progress_data,
+        COALESCE((SELECT json_agg(lesson_id) FROM lesson_progress WHERE user_id=$1 AND completed=true),'[]'::json) as done,
+        COALESCE((SELECT json_agg(achievement_id) FROM user_achievements WHERE user_id=$1),'[]'::json) as achievements
+      FROM users u
+      LEFT JOIN user_progress up ON up.user_id=u.id
+      WHERE u.id=$1
+    `,[req.user.id]);
+
+    if(!rows.length) return res.status(404).json({error:'User topilmadi'});
+    const r=rows[0];
+    const result={
+      progress:r.progress_data||null,
+      done:r.done||[],
+      xp:r.xp||0,
+      achievements:r.achievements||[],
+      startLesson:r.start_lesson||1
+    };
+    await cacheSet(cacheKey,result,10);
+    res.json(result);
   } catch (err) {
     console.error('Progress get error:', err);
     res.status(500).json({ error: 'Server error' });
@@ -57,14 +58,17 @@ router.post('/', async (req, res) => {
         [req.user.id, JSON.stringify(merged)]
       );
       if (done && Array.isArray(done) && done.length) {
-        const values = done.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
-        await client.query(
-          `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
-           VALUES ${values}
-           ON CONFLICT (user_id, lesson_id)
-           DO UPDATE SET completed = true, updated_at = NOW()`,
-          [req.user.id, ...done]
-        );
+        const validDone = done.filter(id => Number.isInteger(id) && id >= 1 && id <= 16);
+        if (validDone.length) {
+          const values = validDone.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
+          await client.query(
+            `INSERT INTO lesson_progress (user_id, lesson_id, completed, updated_at)
+             VALUES ${values}
+             ON CONFLICT (user_id, lesson_id)
+             DO UPDATE SET completed = true, updated_at = NOW()`,
+            [req.user.id, ...validDone]
+          );
+        }
       }
       if (typeof xp === 'number' && xp >= 0) {
         await client.query('UPDATE users SET xp = $1 WHERE id = $2', [xp, req.user.id]);
@@ -79,6 +83,7 @@ router.post('/', async (req, res) => {
         );
       }
       await client.query('COMMIT');
+      await cacheDel(`progress:${req.user.id}`);
       res.json({ saved: true });
     } catch (e) {
       await client.query('ROLLBACK');
@@ -105,6 +110,7 @@ router.post('/current-lesson', async (req, res) => {
        DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
       [req.user.id, JSON.stringify(progressData)]
     );
+    await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true });
   } catch (err) {
     console.error('Current lesson error:', err);
@@ -117,6 +123,7 @@ router.put('/update-start-lesson', async (req, res) => {
     const { startLesson } = req.body;
     if (!startLesson || startLesson < 1 || startLesson > 16) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
     await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
+    await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true, startLesson });
   } catch (err) {
     console.error('Update start lesson error:', err);
@@ -126,6 +133,12 @@ router.put('/update-start-lesson', async (req, res) => {
 
 router.get('/leaderboard', async (req, res) => {
   try {
+    const cacheKey='leaderboard';
+    const cached=await cacheGet(cacheKey);
+    if(cached&&cached.ts>Date.now()-30000){
+      return res.json({...cached.data,myXp:req.user?(await pool.query('SELECT xp FROM users WHERE id=$1',[req.user.id])).rows[0]?.xp||0:0});
+    }
+
     const { rows } = await pool.query(
       `SELECT u.id, u.name, u.level, u.xp,
         COALESCE(lp.lessons_done, 0) AS lessons_done
@@ -147,9 +160,12 @@ router.get('/leaderboard', async (req, res) => {
       ) r WHERE r.id = $1`,
       [req.user.id]
     ) : null;
+
+    const data={leaderboard:rows,myRank:myRank?.rows[0]?.rank||null};
+    await cacheSet(cacheKey,{data,ts:Date.now()},60);
+
     res.json({
-      leaderboard: rows,
-      myRank: myRank?.rows[0]?.rank || null,
+      ...data,
       myXp: req.user ? (await pool.query('SELECT xp FROM users WHERE id = $1', [req.user.id])).rows[0]?.xp || 0 : 0
     });
   } catch (err) {
@@ -163,6 +179,7 @@ router.post('/achievements', async (req, res) => {
     const { achievements } = req.body;
     if (achievements && Array.isArray(achievements)) {
       for (const aid of achievements) {
+        if(typeof aid!=='string'||aid.length>50) continue;
         await pool.query(
           `INSERT INTO user_achievements (user_id, achievement_id)
            VALUES ($1, $2)
@@ -175,6 +192,7 @@ router.post('/achievements', async (req, res) => {
       'SELECT achievement_id FROM user_achievements WHERE user_id = $1',
       [req.user.id]
     );
+    await cacheDel(`progress:${req.user.id}`);
     res.json({ achievements: rows.map(r => r.achievement_id) });
   } catch (err) {
     console.error('Achievements error:', err);

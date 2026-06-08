@@ -2,6 +2,7 @@ import {Router} from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
+import nodemailer from 'nodemailer';
 import {body,validationResult} from 'express-validator';
 import pool from '../db/pool.js';
 import {auth,SECRET,hashToken,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
@@ -10,8 +11,16 @@ const r=Router();
 const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
 const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
 function env(name,def=''){return process.env[name]||def}
-
 const JWT_EXPIRY=process.env.JWT_EXPIRY||'24h';
+
+function signToken(user){
+  return jwt.sign({
+    id:user.id,
+    email:user.email,
+    role:user.role,
+    jti:crypto.randomUUID()
+  },SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+}
 
 r.post('/register',[
   body('email').isEmail().normalizeEmail(),
@@ -26,7 +35,7 @@ r.post('/register',[
     if(ex.rows.length) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const hash=await bcrypt.hash(password,10);
     const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+    const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Register error:',e);
@@ -45,9 +54,8 @@ r.post('/login',[
     const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
     if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
       return res.status(401).json({error:'Email yoki parol xato'});
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
-    const {password:_,...user}=u.rows[0];
-    res.json({user,token});
+    const token=signToken(u.rows[0]);
+    res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Login error:',e);
     res.status(500).json({error:'Server xatoligi'});
@@ -65,7 +73,7 @@ r.post('/google',async(req,res)=>{
       const ticket=await client.verifyIdToken({idToken:credential,audience:GOOGLE_CLIENT_ID});
       googleUser=ticket.getPayload();
     }catch(e){return res.status(401).json({error:'Google token yaroqsiz'})}
-    const {sub:googleId,email,name,picture}=googleUser;
+    const {sub:googleId,email,name}=googleUser;
     let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
     if(u.rows.length){
       u=await pool.query('UPDATE users SET google_id=$1,updated_at=NOW() WHERE id=$2 RETURNING id,email,name,role,level,created_at',[googleId,u.rows[0].id]);
@@ -73,7 +81,7 @@ r.post('/google',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+    const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Google login error:',e);
@@ -102,7 +110,7 @@ r.post('/telegram',async(req,res)=>{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+    const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Telegram login error:',e);
@@ -113,7 +121,6 @@ r.post('/telegram',async(req,res)=>{
 async function sendEmail(to,subject,html){
   const smtpUser=env('SMTP_USER'),smtpPass=env('SMTP_PASS');
   if(!smtpUser||!smtpPass) return false;
-  const nodemailer=(await import('nodemailer')).default;
   const host=env('SMTP_HOST','smtp.gmail.com'),port=parseInt(env('SMTP_PORT','587'));
   const t=nodemailer.createTransport({host,port,secure:port===465,auth:{user:smtpUser,pass:smtpPass}});
   await t.sendMail({from:`"English A2→B2" <${smtpUser}>`,to,subject,html});
@@ -158,17 +165,36 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
     const {email,code}=req.body;
     const otp=await pool.query("UPDATE otp_codes SET used=true WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() RETURNING id,email",[email,code]);
     if(!otp.rows.length) return res.status(401).json({error:'Kod xato yoki muddati o\'tgan'});
-    let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    let u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE email=$1',[email]);
     if(!u.rows.length){
       const name=email.split('@')[0];
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
       u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
     }
-    const token=jwt.sign({id:u.rows[0].id,email:u.rows[0].email,role:u.rows[0].role},SECRET,{expiresIn:JWT_EXPIRY,algorithm:'HS256',issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
-    const {password:_,...user}=u.rows[0];
-    res.json({user,token});
+    const token=signToken(u.rows[0]);
+    res.json({user:u.rows[0],token});
   }catch(e){
     console.error('Verify OTP error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
+});
+
+r.post('/reset-password',[
+  body('email').isEmail().normalizeEmail(),
+  body('code').isLength({min:6,max:6}),
+  body('password').isLength({min:8}).matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
+],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri. Parol: 8+ belgi, kichik/katta harf va raqam'});
+    const {email,code,password}=req.body;
+    const otp=await pool.query("UPDATE otp_codes SET used=true WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() RETURNING id",[email,code]);
+    if(!otp.rows.length) return res.status(401).json({error:'Kod xato yoki muddati o\'tgan'});
+    const hash=await bcrypt.hash(password,10);
+    await pool.query('UPDATE users SET password=$1,updated_at=NOW() WHERE email=$2',[hash,email]);
+    res.json({ok:true,message:'Parol yangilandi'});
+  }catch(e){
+    console.error('Reset password error:',e);
     res.status(500).json({error:'Server xatoligi'});
   }
 });
@@ -186,13 +212,15 @@ r.post('/logout',async(req,res)=>{
     const h=req.headers.authorization;
     if(h&&h.startsWith('Bearer ')){
       const token=h.split(' ')[1];
-      const decoded=jwt.decode(token);
-      if(decoded&&decoded.exp){
-        const expiresAt=new Date(decoded.exp*1000);
-        if(expiresAt>new Date()){
-          await pool.query('INSERT INTO token_blacklist(token_hash,expires_at) VALUES($1,$2)',[hashToken(token),expiresAt]);
+      try{
+        const decoded=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+        if(decoded&&decoded.exp){
+          const expiresAt=new Date(decoded.exp*1000);
+          if(expiresAt>new Date()){
+            await pool.query('INSERT INTO token_blacklist(token_hash,expires_at) VALUES($1,$2)',[hashToken(token),expiresAt]);
+          }
         }
-      }
+      }catch(e){}
     }
     res.json({ok:true});
   }catch(e){

@@ -27,6 +27,8 @@ export async function auth(req,res,next){
     const decoded=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
     const blacklisted=await pool.query('SELECT id FROM token_blacklist WHERE token_hash=$1 AND expires_at>NOW()',[hashToken(token)]);
     if(blacklisted.rows.length) return res.status(401).json({error:'Token bekor qilingan'});
+    const userExists=await pool.query('SELECT id FROM users WHERE id=$1',[decoded.id]);
+    if(!userExists.rows.length) return res.status(401).json({error:'Foydalanuvchi topilmadi'});
     req.user=decoded;
     next();
   }catch{res.status(401).json({error:'Token yaroqsiz'})}
