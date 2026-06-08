@@ -21,13 +21,12 @@ async function getLogger(){
   return pinoInstance;
 }
 
-export async function requestLogger(req,res,next){
+export function requestLogger(req,res,next){
   const start=Date.now();
-  res.on('finish',async()=>{
+  res.on('finish',()=>{
     const ms=Date.now()-start;
     const level=res.statusCode>=500?'error':res.statusCode>=400?'warn':'info';
-    const log=await getLogger();
-    log[level](`${req.method} ${req.originalUrl} ${res.statusCode} ${ms}ms`);
+    getLogger().then(log=>log[level](`${req.method} ${req.originalUrl} ${res.statusCode} ${ms}ms`)).catch(()=>{});
   });
   next();
 }

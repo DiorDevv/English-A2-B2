@@ -1,31 +1,33 @@
 const REDIS_URL=process.env.REDIS_URL||'';
 let client=null;
+let useMemory=!REDIS_URL;
 const memCache=new Map();
 const memTimers=new Map();
 
+const memAdapter={
+  async get(k){const v=memCache.get(k);if(!v)return null;if(v.e<Date.now()){memCache.delete(k);return null}return v.v;},
+  async set(k,v,opts){const ttl=typeof opts==='number'?opts:opts?.EX||300;memCache.set(k,{v,e:Date.now()+ttl*1000});if(memTimers.has(k))clearTimeout(memTimers.get(k));},
+  async del(k){memCache.delete(k);},
+  async exists(k){return memCache.has(k)?1:0},
+  async expire(k,t){},
+  async incr(k){const v=(parseInt(memCache.get(k)?.v)||0)+1;memCache.set(k,{v,e:Date.now()+86400000});return v},
+  quit(){}
+};
+
 async function getClient(){
+  if(useMemory) return memAdapter;
   if(client) return client;
-  if(!REDIS_URL){
-    const mem=memCache;
-    return {
-      async get(k){const v=mem.get(k);if(!v)return null;if(v.e<Date.now()){mem.delete(k);return null}return v.v;},
-      async set(k,v,ttl){mem.set(k,{v,e:Date.now()+ttl*1000});if(memTimers.has(k))clearTimeout(memTimers.get(k));},
-      async del(k){mem.delete(k);},
-      async exists(k){return mem.has(k)?1:0},
-      async expire(k,t){},
-      async incr(k){const v=(parseInt(mem.get(k)?.v)||0)+1;mem.set(k,{v,e:Date.now()+86400000});return v},
-      quit(){}
-    };
-  }
   try{
     const {createClient}=await import('redis');
-    client=createClient({url:REDIS_URL});
-    client.on('error',e=>console.error('Redis error:',e.message));
-    await client.connect();
+    const c=createClient({url:REDIS_URL});
+    c.on('error',e=>console.error('Redis error:',e.message));
+    await c.connect();
+    client=c;
     return client;
   }catch(e){
     console.error('Redis connection failed, using memory:',e.message);
-    return getClient.call({client:null});
+    useMemory=true;
+    return memAdapter;
   }
 }
 
@@ -37,7 +39,7 @@ export async function cacheGet(key){
 
 export async function cacheSet(key,value,ttl=300){
   const c=await getClient();
-  await c.set(key,JSON.stringify(value),ttl);
+  await c.set(key,JSON.stringify(value),{EX:ttl});
 }
 
 export async function cacheDel(key){
