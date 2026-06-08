@@ -28,11 +28,11 @@
           <div class="logo-glow"></div>
           <svg viewBox="0 0 64 64" fill="none">
             <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lg)"/>
-            <path d="M14 46 h14 v-10 h14 v-12 h14 v-10" stroke="#08090C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <circle cx="55.5" cy="12" r="3.5" fill="#E8C98A" opacity=".9"/>
+            <path d="M14 46 h14 v-10 h14 v-12 h14 v-10" stroke="#07080A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="55.5" cy="12" r="3.5" fill="#4ADE80" opacity=".9"/>
             <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lgShine)" fill-opacity=".12"/>
             <defs>
-              <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#C9A96E"/><stop offset="1" stop-color="#7A5F2E"/></linearGradient>
+              <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#22D65E"/><stop offset="1" stop-color="#0D7A2E"/></linearGradient>
               <linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="64"><stop stop-color="#FFF"/><stop offset=".5" stop-color="transparent"/></linearGradient>
             </defs>
           </svg>
@@ -95,7 +95,7 @@
 <script src="js/xp-system.js?v=14"></script>
 <script>
 // ── Premium particle background ──
-(function(){const c=document.getElementById('particles-canvas'),ctx=c.getContext('2d');let w,h,p=[];const COUNT=80;const GOLD_H=42;const COLORS=['hsla(42,55%,55%','hsla(38,50%,65%','hsla(260,40%,65%','hsla(170,40%,55%','hsla(42,60%,45%'];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=1+Math.random()*2.2;this.dx=(Math.random()-.5)*.35;this.dy=(Math.random()-.5)*.35;this.o=.1+Math.random()*.25;this.c=COLORS[Math.random()*COLORS.length|0]}rs();for(let i=0;i<COUNT;i++)p.push(new P);function dr(){ctx.clearRect(0,0,w,h);for(let i=0;i<p.length;i++){const pi=p[i];pi.x+=pi.dx;pi.y+=pi.dy;if(pi.x<-10||pi.x>w+10)pi.dx*=-1;if(pi.y<-10||pi.y>h+10)pi.dy*=-1;ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r,0,Math.PI*2);ctx.fillStyle=pi.c+','+pi.o+')';ctx.fill();if(pi.r>1.8){ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r*2.5,0,Math.PI*2);ctx.fillStyle=pi.c+','+(pi.o*.08)+')';ctx.fill()}for(let j=i+1;j<p.length;j++){const pj=p[j];const dx=pi.x-pj.x,dy=pi.y-pj.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<150){const alpha=(.03*(1-dist/150));ctx.beginPath();ctx.moveTo(pi.x,pi.y);ctx.lineTo(pj.x,pj.y);ctx.strokeStyle=pi.c+','+alpha+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(dr)}dr();addEventListener('resize',()=>{rs()})})();
+(function(){const c=document.getElementById('particles-canvas'),ctx=c.getContext('2d');let w,h,p=[];const COUNT=80;const GOLD_H=42;const COLORS=['hsla(145,55%,55%','hsla(170,55%,50%','hsla(260,40%,65%','hsla(145,50%,45%','hsla(170,50%,55%'];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=1+Math.random()*2.2;this.dx=(Math.random()-.5)*.35;this.dy=(Math.random()-.5)*.35;this.o=.1+Math.random()*.25;this.c=COLORS[Math.random()*COLORS.length|0]}rs();for(let i=0;i<COUNT;i++)p.push(new P);function dr(){ctx.clearRect(0,0,w,h);for(let i=0;i<p.length;i++){const pi=p[i];pi.x+=pi.dx;pi.y+=pi.dy;if(pi.x<-10||pi.x>w+10)pi.dx*=-1;if(pi.y<-10||pi.y>h+10)pi.dy*=-1;ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r,0,Math.PI*2);ctx.fillStyle=pi.c+','+pi.o+')';ctx.fill();if(pi.r>1.8){ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r*2.5,0,Math.PI*2);ctx.fillStyle=pi.c+','+(pi.o*.08)+')';ctx.fill()}for(let j=i+1;j<p.length;j++){const pj=p[j];const dx=pi.x-pj.x,dy=pi.y-pj.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<150){const alpha=(.03*(1-dist/150));ctx.beginPath();ctx.moveTo(pi.x,pi.y);ctx.lineTo(pj.x,pj.y);ctx.strokeStyle=pi.c+','+alpha+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(dr)}dr();addEventListener('resize',()=>{rs()})})();
 
 // ── 3D Card tilt ──
 (function(){const card=document.getElementById('authCard');if(!card)return;let tm;card.addEventListener('mousemove',function(e){clearTimeout(tm);const r=this.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const cx=r.width/2,cy=r.height/2;const rx=(y-cy)/cy*-10,ry=(x-cx)/cx*10;this.style.transform='perspective(1400px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(10px)'});card.addEventListener('mouseleave',function(){tm=setTimeout(()=>{this.style.transform='perspective(1400px) rotateX(0deg) rotateY(0deg) translateZ(0)'},50)})})();
