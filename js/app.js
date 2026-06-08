@@ -1422,15 +1422,12 @@ document.addEventListener('keydown',e=>{
 function initApp(){
   renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
+  renderLessonCards();
+  window.lessonCardsRendered=true;
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
-    renderLessonCards();
-    window.lessonCardsRendered=true;
-  }).catch(()=>{renderLessonCards();window.lessonCardsRendered=true});
-  setTimeout(()=>{
-    const c=document.getElementById('lesson-cards-container');
-    if(c&&!c.children.length){renderLessonCards();window.lessonCardsRendered=true}
-  },1500);
+    updateProgress();
+  }).catch(()=>{});
 }
 
 /* Hash routing handled by router.js */
