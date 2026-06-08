@@ -206,7 +206,10 @@ theory:`
 <div class="warning-box">
   <div class="warning-icon">⚠️</div>
   <div class="warning-text">Ba'zi fe'llar <strong>State Verbs</strong> deyiladi va ular odatda <strong>-ing</strong> bilan ishlatilmaydi.<br><br>
-  <strong>Ko'p uchraydigan state verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, look (seem), sound, smell, taste, feel (think)</div>
+  <strong>Ko'p uchraydigan state verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain, feel (think), look (seem)<br>
+  <strong>⚠️ Istisno:</strong> Ba'zi state verbs ma'no o'zgarishi bilan -ing shaklida ishlatiladi:<br>
+  <em>I have a car.</em> (egalik) vs <em>I'm having lunch.</em> (yemoq)<br>
+  <em>I see the problem.</em> (tushunish) vs <em>I'm seeing the doctor.</em> (uchrashish)</div>
 </div>
 <div class="section-label">📅 Signal so'zlar</div>
 <div class="signal-grid">
@@ -398,7 +401,10 @@ theory:`
   ❌ I am knowing → ✅ I know<br>
   ❌ She is believing → ✅ She believes<br>
   ❌ He is having a car → ✅ He has a car (lekin: He is having lunch ✅)<br><br>
-  <strong>State verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (= possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain</div>
+  <strong>State verbs</strong> (holat fe'llari — PC da ishlatilmaydi): know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain, feel (think), look (seem)<br>
+  <strong>⚠️ Ma'no o'zgarishi:</strong> Ba'zi fe'llar PC da boshqa ma'no beradi:<br>
+  <em>I have a car.</em> (egalik) → <em>I'm having dinner.</em> (yemoq)<br>
+  <em>You look tired.</em> (ko'rinish) → <em>I'm looking at the board.</em> (qaramoq)</div>
 </div>
 <div class="signal-grid">
   <span class="signal-chip">now</span>
@@ -629,7 +635,7 @@ exercises:[
       {q:"She is a engineer. → She is ___ engineer.", a:"an"},
       {q:"I saw a dog. A dog was big. → I saw a dog. ___ dog was big.", a:"The"},
       {q:"An university is a place. → ___ university is a place.", a:"A"},
-      {q:"The cats are animals. → ___ cats are animals.", a:"— (nothing)"},
+      {q:"The cats are animals. → ___ cats are animals.", a:"—"},
       {q:"He is an best student. → He is ___ best student.", a:"the"},
     ]
   }
@@ -1069,7 +1075,7 @@ theory:`
 commonMistakes:[
   {mistake:"I will meet you in Monday.", correction:"I will meet you on Monday.", explanation:"Hafta kunlari bilan on ishlatiladi, in emas."},
   {mistake:"She is in home.", correction:"She is at home.", explanation:"'Home' bilan at ishlatiladi — 'at home' deb yodda saqlang."},
-  {mistake:"We discussed about the problem.", correction:"We discussed the problem.", explanation:"'Discuss' dan keyin about kerak emas — discuss + object."}
+  {mistake:"We discussed about the problem.", correction:"We discussed the problem.", explanation:"'Discuss' — bu o'timli fe'l, to'g'ridan-to'g'ri object oladi: discuss something (about qo'shimcha predlog kerak emas)."}   
 ],
 tips:["Vaqt: at + soat, in + oy/yil/fasl, on + kun/sana","O'rin: at + nuqta, in + shahar/xona, on + sirt/ko'cha","'At home', 'at work', 'at school' — bularni tayyor ibora sifatida yod oling"],
 formulas:[
@@ -1178,7 +1184,8 @@ objectives:[
 ],
 theory:`
 <div class="theory-intro">
-  Ingliz tilida kelasi zamoni ifodalashning bir necha usuli bor. Eng asosiy ikkitasi — <strong>will</strong> va <strong>going to</strong>. Ularning farqini bilish B1 darajasi uchun juda muhim.
+  Ingliz tilida kelasi zamoni ifodalashning bir necha usuli bor. Eng asosiy ikkitasi — <strong>will</strong> va <strong>going to</strong>. Ularning farqini bilish B1 darajasi uchun juda muhim.<br><br>
+  <strong>Eslatma:</strong> Rejalashtirilgan kelajak uchun <strong>Present Continuous</strong> (I am meeting friends tonight) ham ishlatiladi. Bu haqda 3-darsda o'rgangansiz — unda aniq vaqt va joy bilan rejalar ifodalanadi, going to esa niyat/maqsadni, will esa spontan qaror va bashoratni bildiradi.
 </div>
 <div class="use-cards">
   <div class="use-card">
@@ -1365,7 +1372,7 @@ formulas:[{label:"Qobiliyat (hozir)",text:"S + can/cant + V1"},{label:"Qobiliyat
 dialogues:[{speaker:"A",text:"Can you speak any foreign languages?"},{speaker:"B",text:"Yes, I can speak English and a little Turkish."},{speaker:"A",text:"That's impressive! Could you help me practice English?"},{speaker:"B",text:"Of course! May I suggest we meet twice a week?"},{speaker:"A",text:"Sure! I might bring my friend too if that's okay."}],
 writingPrompts:["Oz qobiliyatlaringiz haqida yozing (can/cant)","Biror kishiga muloyim sorovlar yozing (could va may)"],
 examples:[{en:"I can swim very well.",uz:"Men juda yaxshi suza olaman.",note:"can — hozirgi qobiliyat"},{en:"Could you open the window, please?",uz:"Derazani ochsangiz boladimi?",note:"could — muloyim sorov"},{en:"May I come in?",uz:"Kirish mumkinmi?",note:"may — rasmiy ruxsat"},{en:"It might rain later, so take an umbrella.",uz:"Keyinroq yomgir yogishi mumkin, soyabon oling.",note:"might — zaif ehtimol"},{en:"She could run very fast when she was young.",uz:"U yoshligida juda tez yugura olardi.",note:"could — otmishdagi qobiliyat"},{en:"I can't drive a car yet.",uz:"Men hali mashina hayday olmayman.",note:"can't — qobiliyat yoqligi"},{en:"You may leave early today.",uz:"Bugun erta ketishingiz mumkin.",note:"may — ruxsat berish"},{en:"She could be at home right now.",uz:"U hozir uyda bolishi mumkin.",note:"could — ehtimollik"}],
-exercises:[{title:"can, could yoki may?",desc:"Togri modal felni yozing.",questions:[{q:"I ___ speak three languages. (qobiliyat)",a:"can"},{q:"___ I use your phone, please? (muloyim sorov)",a:"Could"},{q:"She ___ swim when she was four. (otmishdagi qobiliyat)",a:"could"},{q:"May I sit here? (rasmiy ruxsat)",a:"May"},{q:"It ___ snow later. (ehtimol 30%)",a:"might"}]},{title:"Xatoni toping",desc:"Har bir gapdagi xatoni tuzating.",questions:[{q:"He can to swim. → He can ___ swim.",a:"to"},{q:"She cans speak French. → She ___ speak French.",a:"can"},{q:"He doesn't can come. → He ___ come.",a:"can't"},{q:"I could to help you. → I could ___ help you.",a:"—"},{q:"May you help me? → ___ you help me?",a:"Can"}]}],
+exercises:[{title:"can, could yoki may?",desc:"Togri modal felni yozing.",questions:[{q:"I ___ speak three languages. (qobiliyat)",a:"can"},{q:"___ I use your phone, please? (muloyim sorov)",a:"Could"},{q:"She ___ swim when she was four. (otmishdagi qobiliyat)",a:"could"},{q:"May I sit here? (rasmiy ruxsat)",a:"May"},{q:"It ___ snow later. (ehtimol 30%)",a:"might"}]},{title:"Xatoni toping",desc:"Har bir gapdagi xatoni tuzating.",questions:[{q:"He can to swim. → He can ___ swim.",a:""},{q:"She cans speak French. → She ___ speak French.",a:"can"},{q:"He doesn't can come. → He ___ come.",a:"can't"},{q:"I could to help you. → I could ___ help you.",a:""},{q:"May you help me? → ___ you help me?",a:"Could"}]}],
 quiz:[{q:"Can qanday manoda ishlatilmaydi?",opts:["Ruxsat","Qobiliyat","Otmishdagi qobiliyat","Taklif"],a:2},{q:"Muloyim sorov uchun qaysi modal eng mos?",opts:["can","could","might","must"],a:1},{q:"May I come in? — bu qanday mano?",opts:["Qobiliyat","Ruxsat","Majburiyat","Ehtimol"],a:1},{q:"might va may farqi:",opts:["Farqi yoq","might kuchsizroq ehtimol","may kuchsizroq","might otmish"],a:1},{q:"He can to drive. Xato nima?",opts:["can dan keyin to kerak emas","drive notogri","can orniga could","Xato yoq"],a:0},{q:"Could you help me? — bu ___",opts:["Qobiliyat sorovi","Muloyim sorov","Otmish sorovi","Rasmiy buyruq"],a:1},{q:"Qaysi modal felga -s qoshiladi?",opts:["can","could","may","hech qaysi"],a:3},{q:"She ___ be at work — I'm not sure. (50% ehtimol)",opts:["might","can't","must","may"],a:3}],
 vocabulary:[{word:"ability",pos:"n",def:"qobiliyat",ex:"She has great ability in languages."},{word:"permission",pos:"n",def:"ruxsat",ex:"You need permission to enter."},{word:"possibility",pos:"n",def:"ehtimollik, imkoniyat",ex:"There is a possibility of rain."},{word:"polite",pos:"adj",def:"muloyim, xushmuomala",ex:"Be polite when asking for help."},{word:"request",pos:"n/v",def:"sorov / soramoq",ex:"Can I make a request?"},{word:"offer",pos:"v/n",def:"taklif qilmoq / taklif",ex:"Can I offer you some tea?"},{word:"suggestion",pos:"n",def:"taklif",ex:"That's a good suggestion."},{word:"capable",pos:"adj",def:"qodir, layoqatli",ex:"She is capable of great things."},{word:"talent",pos:"n",def:"istedod",ex:"He has a talent for music."},{word:"allow",pos:"v",def:"ruxsat bermoq",ex:"My parents allow me to go out."},{word:"fluent",pos:"adj",def:"ravon, yaxshi gapira oladigan",ex:"She is fluent in three languages."},{word:"manage",pos:"v",def:"udamoq, qila olmoq",ex:"I can manage this task alone."},{word:"possibility",pos:"n",def:"ehtimollik, imkoniyat",ex:"There is a possibility of rain."},{word:"request",pos:"n/v",def:"sorov / soramoq",ex:"Can I make a request?"},{word:"offer",pos:"v/n",def:"taklif qilmoq / taklif",ex:"Can I offer you some coffee?"},{word:"permit",pos:"v",def:"ruxsat bermoq",ex:"Smoking is not permitted here."}],
 speaking:["Nima qila olasiz va qila olmaysiz? (can/cant)","Bolaligingizda nima qila olardingiz? (could)","Ruxsat sorang (can, could, may)"],
@@ -1423,7 +1430,7 @@ formulas:[{label:"Majburiyat",text:"S + must/have to + V1"},{label:"Taqiq",text:
 dialogues:[{speaker:"A",text:"I have to wear a uniform at work. It's the company rule."},{speaker:"B",text:"Really? I don't have to wear one at my office."},{speaker:"A",text:"You're lucky! I think I should look for a new job."},{speaker:"B",text:"You must do what makes you happy!"},{speaker:"A",text:"You're right. I mustn't stay somewhere I don't enjoy."}],
 writingPrompts:["Hayotingizdagi qoidalar va majburiyatlar haqida yozing (must, have to, dont have to)","Bir kishiga maslahat bering (should/shouldnt)"],
 examples:[{en:"I must finish this project tonight.",uz:"Men bu loyihani bugun kechasi tugatishim kerak.",note:"must — ichki zaruriyat"},{en:"You have to wear a seatbelt in the car.",uz:"Mashinada kamar taqish shart.",note:"have to — qonun/qoida"},{en:"You should drink more water every day.",uz:"Har kuni koproq suv ichishingiz kerak.",note:"should — maslahat"},{en:"You mustn't smoke in the hospital.",uz:"Kasalxonada chekish taqiqlangan.",note:"mustn't — taqiq"},{en:"You don't have to come if you're busy.",uz:"Band bolsangiz, kelishingiz shart emas.",note:"dont have to — majburiy emas"},{en:"Students must respect their teachers.",uz:"Talabalar oqituvchilarni hurmat qilishi shart.",note:"must — umumiy qoida"},{en:"I have to wake up at 6 AM every day.",uz:"Har kuni 6 da uygonishim kerak.",note:"have to — tashqi sabab"},{en:"You shouldn't eat too much sugar.",uz:"Kop shakar yemasligingiz kerak.",note:"shouldnt — salbiy maslahat"}],
-exercises:[{title:"must yoki have to?",desc:"Togri modal felni tanlang.",questions:[{q:"I ___ go now — my mom is calling. (ichki)",a:"must"},{q:"We ___ wear uniforms at school. (qoida)",a:"have to"},{q:"You ___ see that film — it's amazing! (kuchli tavsiya)",a:"must"},{q:"She ___ work on Saturdays. (ish beruvchi talabi)",a:"has to"},{q:"___ I help you with that? (taklif)",a:"Must"}]},{title:"mustnt yoki dont have to?",desc:"Togri variantni yozing.",questions:[{q:"You ___ touch that — it's dangerous!",a:"mustn't"},{q:"You ___ come to the party if you don't want to.",a:"don't have to"},{q:"Students ___ cheat on exams.",a:"mustn't"},{q:"We ___ leave now — we have plenty of time.",a:"don't have to"},{q:"You ___ use your phone while driving.",a:"mustn't"}]}],
+exercises:[{title:"must yoki have to?",desc:"Togri modal felni tanlang.",questions:[{q:"I ___ go now — my mom is calling. (ichki)",a:"must"},{q:"We ___ wear uniforms at school. (qoida)",a:"have to"},{q:"You ___ see that film — it's amazing! (kuchli tavsiya)",a:"must"},{q:"She ___ work on Saturdays. (ish beruvchi talabi)",a:"has to"},{q:"___ I help you with that? (taklif)",a:"Shall"}]},{title:"mustnt yoki dont have to?",desc:"Togri variantni yozing.",questions:[{q:"You ___ touch that — it's dangerous!",a:"mustn't"},{q:"You ___ come to the party if you don't want to.",a:"don't have to"},{q:"Students ___ cheat on exams.",a:"mustn't"},{q:"We ___ leave now — we have plenty of time.",a:"don't have to"},{q:"You ___ use your phone while driving.",a:"mustn't"}]}],
 quiz:[{q:"must va have to farqi:",opts:["must=ichki, have to=tashqi","must=tashqi, have to=ichki","farqi yoq","must=otmish"],a:0},{q:"You ___ smoke here — it's prohibited.",opts:["dont have to","mustnt","shouldnt","cant"],a:1},{q:"You ___ come if youre busy.",opts:["mustnt","dont have to","shouldnt","cant"],a:1},{q:"must ning otgan zamon shakli:",opts:["musted","had to","must have","musted to"],a:1},{q:"Maslahat uchun qaysi modal ishlatiladi?",opts:["must","have to","should","can"],a:2},{q:"You should study more. — bu ___",opts:["buyruq","maslahat","taqiq","majburiyat"],a:1},{q:"He doesnt has to work. Xato nima?",opts:["doesnt has→doesnt have","has→must","work→works","Xato yoq"],a:0},{q:"Kuchli tavsiya uchun qaysi modal eng mos?",opts:["should","might","must","could"],a:2}],
 vocabulary:[{word:"obligation",pos:"n",def:"majburiyat",ex:"You have an obligation to tell the truth."},{word:"necessity",pos:"n",def:"zaruriyat",ex:"Food is a basic necessity."},{word:"advice",pos:"n",def:"maslahat",ex:"Take my advice and study hard."},{word:"recommend",pos:"v",def:"tavsiya qilmoq",ex:"I recommend this book."},{word:"require",pos:"v",def:"talab qilmoq",ex:"The job requires experience."},{word:"prohibit",pos:"v",def:"taqiqlamoq",ex:"Smoking is prohibited."},{word:"forbidden",pos:"adj",def:"taqiqlangan",ex:"Entry is forbidden."},{word:"rule",pos:"n",def:"qoida",ex:"Follow the rules."},{word:"law",pos:"n",def:"qonun",ex:"It's against the law."},{word:"responsibility",pos:"n",def:"masuliyat",ex:"It's your responsibility."},{word:"compulsory",pos:"adj",def:"majburiy",ex:"Wearing a seatbelt is compulsory."},{word:"optional",pos:"adj",def:"ixtiyoriy",ex:"The course is optional."},{word:"recommendation",pos:"n",def:"tavsiya",ex:"I followed his recommendation."},{word:"regulation",pos:"n",def:"qoida, tartib",ex:"Company regulations require ID cards."},{word:"duty",pos:"n",def:"burch, vazifa",ex:"It is my duty to report this."},{word:"assign",pos:"v",def:"tayinlamoq, topshirmoq",ex:"The teacher assigned homework."}],
 speaking:["Hayotingizda qanday qoidalar bor? (have to)","Bir kishiga maslahat bering (should)","Nima taqiqlangan? (mustnt)"],
@@ -1460,6 +1467,8 @@ theory:`
     <div class="use-num">3</div>
     <div class="use-title">For va Since bilan davomiylik</div>
     <span class="ex-sentence">I've lived here for 5 years. / since 2019.</span>
+    <div class="use-desc" style="margin-top:4px"><strong>Muhim:</strong> "I've lived here for 5 years" = hali ham shu yerda yashayman (davom etadi).<br>
+    "I lived there for 5 years" = o'tmishda yashaganman, endi yashamayman. Bu farq PP va PS ning eng muhim farqidir!</div>
   </div>
   <div class="use-card">
     <div class="use-num">4</div>
@@ -1521,7 +1530,12 @@ theory:`
 <div class="warning-box">
   <div class="warning-icon">💡</div>
   <div class="warning-text"><strong>Oltin qoida:</strong> Aniq vaqt (yesterday, in 2015, ago) → <strong>Past Simple</strong>.<br>
-  Vaqt ko'rsatilmagan, lekin natijasi hozir muhim → <strong>Present Perfect</strong>.</div>
+  Vaqt ko'rsatilmagan, lekin natijasi hozir muhim → <strong>Present Perfect</strong>.<br><br>
+  <strong>Muhim nuance:</strong> Ba'zi vaqt so'zlari ikkala zamonda ham ishlatiladi — kalit so'z emas, <strong>vaqt davri tugaganmi yoki tugamaganmi</strong> muhim:<br>
+  <em>I saw him today.</em> (today hali tugamagan, lekin so'zlovchi bugun ko'rgan vaqtni aniq eslaydi — PS)<br>
+  <em>I've seen him today.</em> (today hali tugamagan — PP, natija muhim)<br>
+  <em>I saw him this morning.</em> (ertalab allaqachon o'tdi — PS)<br>
+  <em>I've seen him this morning.</em> (ertalab hali tugamagan — PP, hozir ertalab bo'lsa)</div>
 </div>
 `,
 commonMistakes:[
