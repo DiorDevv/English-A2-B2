@@ -261,6 +261,10 @@ function renderDashSidebar(){
 
         ${learningHTML}
 
+        <div class="sidebar-section-title">Qo'shimcha</div>
+        <button class="sidebar-item ielts-btn" id="dashNavIELTS" onclick="toggleDashSidebar();if(typeof openIELTS==='function')openIELTS();else window.toast('IELTS yuklanmadi','warning')"><span class="sidebar-item-icon">📋</span>IELTS Mock Test</button>
+        <button class="sidebar-item" onclick="toggleDashSidebar();window.toggleTheme()" id="dashNavTheme"><span class="sidebar-item-icon">🎨</span>Theme (Dark/Light)</button>
+
         <button class="sidebar-item" id="dashNavSettings" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
       </nav>
       <div class="sidebar-footer">

@@ -39,6 +39,13 @@
   --border:rgba(96,165,250,0.12);--accent:#22D3EE;
   --accent2:#A78BFA;
 }
+[data-theme="light"]{ /* yorug' */
+  --bg:#F8F7F4;--bg2:#EFEEE9;--bg3:#E6E4DE;--bg4:#DCD9D2;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.04);--border3:rgba(0,0,0,0.06);
+  --text:#1A1A1A;--text2:#555555;--text3:#888888;
+  --gold:#B8953A;--gold-l:#D4B05E;--gold-d:#8A6E20;
+  --shadow:0 8px 40px rgba(0,0,0,.08);--shadow-lg:0 20px 60px rgba(0,0,0,.12);
+}
 /* Tema almashish animatsiyasi */
 html{
   transition:background .4s ease, color .4s ease;

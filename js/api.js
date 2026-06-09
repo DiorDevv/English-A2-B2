@@ -216,6 +216,11 @@ function applyTheme(themeId){
 }
 
 function setTheme(themeId){
+  if (themeId !== 'light') {
+    const s2 = gst();
+    s2.savedDarkTheme = themeId;
+    sst(s2);
+  }
   applyTheme(themeId);
   const s = gst();
   s.theme = themeId;
@@ -304,6 +309,10 @@ function showSettingsPanel(){
 
         <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
           <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🎨 Tema</div>
+          <div style="display:flex;gap:8px;margin-bottom:.6rem">
+            <button onclick="setTheme('light');document.querySelectorAll('.theme-opt2').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt2" style="flex:1;padding:8px;border-radius:10px;cursor:pointer;border:1px solid ${(gst().theme||'gold')==='light'?'var(--gold)':'var(--border2)'};background:var(--bg4);font-size:12px;color:var(--text)">☀️ Light</button>
+            <button onclick="const t=(gst().savedDarkTheme||'gold');setTheme(t);document.querySelectorAll('.theme-opt2').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt2" style="flex:1;padding:8px;border-radius:10px;cursor:pointer;border:1px solid ${(gst().theme||'gold')!=='light'?'var(--gold)':'var(--border2)'};background:var(--bg4);font-size:12px;color:var(--text)">🌙 Dark</button>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
             ${[
               {id:'gold',label:'Oltin',clr:'#C9A96E'},
@@ -317,6 +326,14 @@ function showSettingsPanel(){
                 <span style="font-size:9px;color:var(--text3);white-space:nowrap">${t.label}</span>
               </div>
             `).join('')}
+          </div>
+        </div>
+
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🔔 Eslatmalar</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:12px;color:var(--text3);min-width:70px">Kunlik eslatma</span>
+            <button id="sReminders" onclick="const b=this;const v=b.dataset.active==='1'?'0':'1';b.dataset.active=v;b.textContent=v==='1'?'✅ Yoqilgan':'❌ O\'chirilgan';b.style.borderColor=v==='1'?'rgba(74,222,128,.3)':'var(--border2)';b.style.background=v==='1'?'rgba(74,222,128,.08)':'var(--bg4)'" data-active="${s.reminders!==false?'1':'0'}" style="flex:1;background:${s.reminders!==false?'rgba(74,222,128,.08)':'var(--bg4)'};border:1px solid ${s.reminders!==false?'rgba(74,222,128,.3)':'var(--border2)'};border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);cursor:pointer;text-align:center">${s.reminders!==false?'✅ Yoqilgan':'❌ O\'chirilgan'}</button>
           </div>
         </div>
 
@@ -357,6 +374,7 @@ function saveSettingsPanel(){
   s.ttsRate=(parseInt(document.getElementById('sTtsRate')?.value)||9)/10;
   s.ttsPitch=(parseInt(document.getElementById('sTtsPitch')?.value)||10)/10;
   s.autoRead=document.getElementById('sAutoRead')?.dataset.active==='1';
+  s.reminders=document.getElementById('sReminders')?.dataset.active==='1';
   sst(s);
   const u=gu();
   if(u&&s.name&&s.name!==(u.name||'')){

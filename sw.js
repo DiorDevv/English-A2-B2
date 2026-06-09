@@ -1,10 +1,12 @@
-const CACHE='eng-v15';
+const CACHE='eng-v16';
 const PRECACHE=[
-  '/','/index.html','/version.js','/manifest.json',
-  '/css/style.css',
-  '/js/api.js','/js/router.js','/js/app.js','/js/dashboard.js',
+  '/','/index.html','/login.html','/register.html','/offline.html',
+  '/version.js','/manifest.json',
+  '/css/style.css','/css/auth.css',
+  '/js/api.js','/js/router.js','/js/app.js','/js/dashboard.js','/js/modal.js',
   '/js/lessons-data.js','/js/xp-system.js','/js/achievements.js',
-  '/js/goals.js','/js/writing.js','/js/grammar-checker.js','/js/ai-tutor.js'
+  '/js/goals.js','/js/writing.js','/js/grammar-checker.js','/js/ai-tutor.js',
+  '/js/drills.js','/js/srs-flashcards.js','/js/ielts.js'
 ];
 self.addEventListener('install',e=>{
   self.skipWaiting();
@@ -32,7 +34,7 @@ self.addEventListener('fetch',e=>{
     }).catch(()=>
       caches.match(request).then(cached=>{
         if(cached)return cached;
-        if(isDoc)return caches.match('/');
+        if(isDoc)return caches.match('/offline.html');
         return new Response('',{status:503,statusText:'Offline'});
       })
     )

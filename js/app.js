@@ -1154,11 +1154,30 @@ function renderQuiz(){
   if(!panel) return;
   if(!l.quiz||!l.quiz.length){panel.innerHTML=`<div class="coming-soon">🎯 Test tayyorlanmoqda</div>`;return;}
   let html=`<div class="section-label">🎯 ${l.quiz.length} ta savol test</div>`;
+  html += `<div id="quizTimer" style="text-align:right;font-size:12px;color:var(--gold);font-family:var(--font-mono);margin-bottom:.5rem">⏱ ${l.quiz.length * 2}:00</div>`;
   l.quiz.forEach((q,qi)=>{
     html+=`<div class="quiz-question" id="qq-${qi}"><div class="qq-num">Savol ${qi+1}</div><div class="qq-text">${q.q}</div><div class="qq-options">${q.opts.map((o,oi)=>`<div class="qq-option" id="opt-${qi}-${oi}" onclick="selectQuiz(${qi},${oi})"><span class="qq-letter">${'ABCD'[oi]}</span>${o}</div>`).join('')}</div></div>`;
   });
   html+=`<button class="submit-quiz-btn" onclick="submitQuiz()">Testni tekshirish ✓</button><div class="quiz-score" id="quizScore"></div>`;
   panel.innerHTML=html;
+  _startQuizTimer(l.quiz.length * 120);
+}
+
+let _quizTimer = null, _quizSeconds = 0;
+function _startQuizTimer(seconds) {
+  if (_quizTimer) { clearInterval(_quizTimer); _quizTimer = null; }
+  _quizSeconds = seconds;
+  const el = document.getElementById('quizTimer'); if (!el) return;
+  _quizTimer = setInterval(() => {
+    _quizSeconds--;
+    const m = Math.floor(_quizSeconds / 60), s = _quizSeconds % 60;
+    if (el) el.textContent = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+    if (el) el.style.color = _quizSeconds < 30 ? 'var(--red)' : _quizSeconds < 120 ? 'var(--amber)' : 'var(--gold)';
+    if (_quizSeconds <= 0) {
+      clearInterval(_quizTimer); _quizTimer = null;
+      if (!quizSubmitted) { window.toast('⏰ Vaqt tugadi!', 'warning'); submitQuiz(); }
+    }
+  }, 1000);
 }
 
 function selectQuiz(qi,oi){if(quizSubmitted)return;quizAnswers[qi]=oi;document.querySelectorAll(`#qq-${qi} .qq-option`).forEach((o,i)=>{o.classList.toggle('selected',i===oi);});}
@@ -1493,7 +1512,74 @@ function initApp(){
 
 /* Hash routing handled by router.js */
 
-// ── 2. PRONUNCIATION MINIMAL PAIRS ──
+// ── DAILY REMINDERS ──
+(function() {
+  const REMINDER_KEY = 'eng_lastReminder';
+  function requestReminderPermission() {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+  function sendStudyReminder() {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const today = new Date().toISOString().split('T')[0];
+    if (localStorage.getItem(REMINDER_KEY) === today) return;
+    const done = (typeof getDone === 'function' ? getDone() : []).length;
+    const total = (window.ALL_LESSONS_DATA || []).length;
+    const remaining = total - done;
+    const phrases = [
+      `Bugun ${remaining} ta dars qoldi. 15 daqiqa vaqt ajrating! 📚`,
+      `Kunlik ingliz tili mashqi — ${done}/${total} dars tugallangan. Davom eting! 💪`,
+      `Ertangi kunga tayyormisiz? Ingliz tilingizni rivojlantiring! 🚀`,
+      `Har kuni 15 daqiqa — natija 30 kunda seziladi. Bugun boshlang! ⏰`,
+    ];
+    const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+    try {
+      const n = new Notification('📚 LinguaLevel — Eslatma', {
+        body: phrase,
+        icon: '/icon-192.png',
+        tag: 'study-reminder',
+      });
+      n.onclick = () => { window.focus(); if (n.close) n.close(); };
+    } catch(e) { /* ignore */ }
+    localStorage.setItem(REMINDER_KEY, today);
+  }
+  function checkReminder() {
+    const settings = (() => { try { return JSON.parse(localStorage.getItem('eng_settings') || '{}') } catch { return {} } })();
+    if (settings.reminders === false) return;
+    requestReminderPermission();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const lastCheck = localStorage.getItem(REMINDER_KEY);
+      const today = new Date().toISOString().split('T')[0];
+      if (lastCheck !== today) {
+        setTimeout(sendStudyReminder, 5000);
+      }
+      setInterval(() => {
+        const now = new Date();
+        if (now.getHours() === 10 && now.getMinutes() === 0) sendStudyReminder();
+        if (now.getHours() === 18 && now.getMinutes() === 0) sendStudyReminder();
+      }, 60000);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkReminder);
+  } else {
+    checkReminder();
+  }
+})();
+
+// ── THEME TOGGLE ──
+window.toggleTheme = function() {
+  const current = localStorage.getItem('eng_theme') || 'gold';
+  if (current === 'light') {
+    localStorage.setItem('eng_theme', 'gold');
+    document.documentElement.setAttribute('data-theme', 'gold');
+  } else {
+    localStorage.setItem('eng_theme', 'light');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+};
 
 
 
