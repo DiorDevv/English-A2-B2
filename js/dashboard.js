@@ -33,6 +33,7 @@ function gm(){const s=gS(),sc=s.scores||{},ms=[{n:1,t:0,c:0},{n:2,t:0,c:0},{n:3,
 }
 
 var _dashView = 'home';
+var _dashViewSetByUser = false;
 function setDashView(view) {
   _dashView = view;
   document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
@@ -197,8 +198,8 @@ function toggleDashDarslar(){
   sub.classList.toggle('open');
   arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
 }
-function showDashStats(){ _dashView='stats';if(window.location.hash!='#dashboard')window.location.hash='dashboard';rU();updateSidebarActive() }
-function showDashHome(){ _dashView='home';if(window.location.hash!='#dashboard')window.location.hash='dashboard';rU();updateSidebarActive() }
+function showDashStats(){ _dashView='stats';_dashViewSetByUser=true;if(window.location.hash!='#dashboard'){window.location.hash='dashboard'}else{rU();updateSidebarActive()}}
+function showDashHome(){ _dashView='home';_dashViewSetByUser=true;if(window.location.hash!='#dashboard'){window.location.hash='dashboard'}else{rU();updateSidebarActive()}}
 function showDashSettings(){
   if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
@@ -310,6 +311,8 @@ async function rD(){
   if(user&&user.role==='admin'){rA();return}
   await flp();
   if (typeof checkAchievements === 'function') checkAchievements();
+  if (!_dashViewSetByUser) _dashView = 'home';
+  _dashViewSetByUser = false;
   updateSidebarActive();
   rU();
 }
