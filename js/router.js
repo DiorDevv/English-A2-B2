@@ -61,7 +61,7 @@ var LESSONS=[];
       if(typeof viewTransition==='function')viewTransition('root');
       if(typeof rD==='function'){
         if(hash==='admin'&&typeof rA==='function')rA();
-        else rU();
+        else rD();
       }
       if(typeof updateSidebarActive==='function')updateSidebarActive();
       return;

@@ -310,4 +310,9 @@ async function rD(){
   updateSidebarActive();
   rU();
 }
-document.addEventListener('DOMContentLoaded',rD);
+/* ── Sidebar yuklanganda darhol render bo'ladi (rD() dan oldin) ── */
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',renderDashSidebar);
+}else{
+  renderDashSidebar();
+}
