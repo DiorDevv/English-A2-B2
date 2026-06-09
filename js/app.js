@@ -70,6 +70,9 @@ const LS=window.P||'eng_';
 function getDone(){return gll('done')||[]}
 function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);sll('done',d);recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
 function isDone(id){return getDone().includes(id)}
+function getSpeakDone(){return gll('speakDone')||[]}
+function setSpeakDone(id){const d=getSpeakDone();if(!d.includes(id)){d.push(id);sll('speakDone',d)}}
+function isSpeakDone(id){return getSpeakDone().includes(id)}
 function getStartLesson(){
   const s=localStorage.getItem('eng_startLesson');
   if(s)return parseInt(s);
@@ -508,6 +511,7 @@ function renderSpeakingMode(l){
           <button class="speak-2-btn" onclick="loadDrill('qa')" title="Savol-javob">❓ Q&A</button>
           <button class="speak-2-btn" onclick="loadPronunciation()" title="Talaffuz">🔊 Pron</button>
           <button class="speak-2-btn" onclick="loadDialogue()" title="Dialogue">💬 Dialogue</button>
+          <button class="speak-2-btn" onclick="loadIntonation()" title="Intonatsiya">🎵 Stress</button>
           <button class="speak-2-btn" onclick="loadListening()" title="Listening">👂 Listening</button>
           <button class="speak-2-btn" onclick="typeof loadWriting==='function'?loadWriting():window.toast('Writing yuklanmadi','warning')" title="Writing">✍️ Writing</button>
           <button class="speak-2-btn" onclick="typeof showGrammarCheck==='function'?showGrammarCheck():window.toast('Grammar checker yuklanmadi','warning')" title="Grammar">📝 Grammar</button>
@@ -636,6 +640,22 @@ async function toggleSpeaking(){
       saveSpeakHistory(speakTranscript,sec,wc,hId);
       if (_drillActiveType && wc > 0) {
         xpAward('drill', ({repeat:'🔄 Repeat drill',read:'📖 Read-aloud',qa:'❓ Q&A',shadow:'🔊 Shadowing'}[_drillActiveType] || _drillActiveType));
+      }
+      if (_drillActiveType === 'shadow' && typeof window.calcShadowScore === 'function') {
+        const target = document.getElementById('shadowText')?.textContent || speakTranscript;
+        const sc = window.calcShadowScore(speakTranscript, target);
+        if (status) status.textContent = `🔊 Shadowing: ${sc}% moslik`;
+        const sm = document.getElementById('shadowModal');
+        if (sm) { setTimeout(() => { showShadowCard(); }, 500); }
+      }
+      if (_drillActiveType === 'qa' && window._qaState) {
+        const qi = window._qaState.idx;
+        const wc = speakTranscript.trim().split(/\s+/).length;
+        const score = Math.min(100, wc * 10 + (speakSeconds > 10 ? 20 : speakSeconds * 2));
+        window._qaState.scores[qi] = score;
+        if (status) status.textContent = `✅ Javob ${qi+1}: ${score}%`;
+        window._qaState.idx++;
+        setTimeout(() => { _drillActiveType = 'qa'; loadDrill('qa'); }, 1000);
       }
       _drillActiveType = null;
       if(wordEl)wordEl.textContent=`📝 ${wc} so'z`;
@@ -772,21 +792,33 @@ function loadDrill(type){
     if(inp)inp.value='Read-aloud — o\'qish: "'+text+'"';
     if(btn)btn.click();
   }else if(type==='qa'){
-    const q=l.speaking?.[0]||'Tell me about yourself';
-    if(status)status.textContent='❓ Javob bering: "'+q+'"';
-    if(inp)inp.value='Q&A — savol: "'+q+'"';
-    if(btn)btn.click();
+    if (!window._qaState) window._qaState = { questions: [], idx: 0, scores: [] };
+    const qs = l.speaking || ['Tell me about yourself', 'Describe your daily routine', 'What are your future plans?'];
+    if (window._qaState.questions.length === 0) window._qaState.questions = qs;
+    window._qaState.idx = window._qaState.idx || 0;
+    const qi = window._qaState.idx;
+    if (qi >= qs.length) {
+      const avg = window._qaState.scores.length ? Math.round(window._qaState.scores.reduce((a,b)=>a+b,0) / window._qaState.scores.length) : 0;
+      window.toast(`🎉 Barcha ${qs.length} savol tugadi! O'rtacha ball: ${avg}%`, 'success');
+      window._qaState = { questions: [], idx: 0, scores: [] };
+      if (status) status.textContent = '✅ Q&A tugadi!';
+      return;
+    }
+    const q = qs[qi];
+    if (status) status.textContent = `❓ Savol ${qi+1}/${qs.length}: "${q}"`;
+    if (inp) inp.value = `Q&A ${qi+1}/${qs.length}: ${q}`;
+    if (btn) btn.click();
   }else if(type==='shadow'){
     startShadowing();
   }
 }
 
-let shadowSentences=[],shadowIdx=0;
+let shadowSentences=[],shadowIdx=0,shadowScores=[];
 function startShadowing(){
   const l=currentLesson;
   shadowSentences=l.examples?.filter(e=>e.en)||[];
   if(!shadowSentences.length){window.toast('Bu darsda misollar yo\'q','warning');return;}
-  shadowIdx=0;
+  shadowIdx=0; shadowScores=[];
   const status=document.getElementById('speakStatus');
   if(status)status.textContent='🔊 Shadowing — tinglang va takrorlang';
   showShadowCard();
@@ -794,29 +826,51 @@ function startShadowing(){
 function showShadowCard(){
   const s=shadowSentences[shadowIdx];
   if(!s){window.toast('Barcha jumlahar tugadi! 🎉','success');return;}
+  const prevScore = shadowScores[shadowIdx];
+  const avgScore = shadowScores.length ? Math.round(shadowScores.reduce((a,b)=>a+b,0)/shadowScores.length) : null;
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
         <span style="font-size:14px;font-weight:600">🔊 Shadowing</span>
         <button class="toolbar-btn" onclick="this.closest('#shadowModal')?.remove()">✕</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">${shadowIdx+1}/${shadowSentences.length} · Tinglang va takrorlang</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">${shadowIdx+1}/${shadowSentences.length} · Tinglang va takrorlang${avgScore !== null ? ` · ⭐ O'rtacha ${avgScore}%` : ''}</div>
+      ${prevScore !== undefined ? `<div style="text-align:center;margin-bottom:.5rem;font-size:12px;color:${prevScore >= 80 ? 'var(--green)' : prevScore >= 50 ? 'var(--amber)' : 'var(--red)'}">Oxirgi urinish: ${prevScore}%</div>` : ''}
       <div style="background:var(--bg3);border-radius:10px;padding:1rem;text-align:center;font-size:15px;color:var(--text2);line-height:1.6;margin-bottom:.8rem" id="shadowText">${s.en}</div>
       <div style="display:flex;gap:6px;margin-bottom:.5rem">
-        <button class="check-btn" style="flex:1;font-size:12px" onclick="speakText(document.getElementById('shadowText').textContent,null)">🔊 Eshitish</button>
+        <button class="check-btn" style="flex:1;font-size:12px" onclick="speakText(document.getElementById('shadowText').textContent,null)">🔊 Tinglash</button>
         <button class="check-btn" style="flex:1;font-size:12px;background:var(--teal);border:none" onclick="document.getElementById('shadowModal')?.remove();const inp=document.getElementById('chatInput');if(inp)inp.value='Shadowing: '+document.getElementById('shadowText').textContent;document.querySelector('.speak-record-btn')?.click();setTimeout(()=>{document.getElementById('speakStatus').textContent='🔊 Takrorlang: "'+document.getElementById('shadowText').textContent.slice(0,60)+'"'},200)">🎤 Takrorlash</button>
       </div>
       ${s.uz?`<div style="font-size:12px;color:var(--text3);background:rgba(255,255,255,.02);border-radius:8px;padding:.6rem .8rem;margin-bottom:.5rem">${s.uz}</div>`:''}
       <div style="display:flex;gap:6px">
         <button class="toolbar-btn" style="flex:1" onclick="shadowIdx=Math.max(0,shadowIdx-1);showShadowCard()" ${shadowIdx===0?'disabled':''}>◀ Oldingi</button>
-        <button class="toolbar-btn" style="flex:1" onclick="shadowIdx=Math.min(shadowSentences.length-1,shadowIdx+1);showShadowCard()" ${shadowIdx>=shadowSentences.length-1?'disabled':''}>Keyingi ▶</button>
+        <button class="toolbar-btn" style="flex:1" onclick="_shadowNext()" ${shadowIdx>=shadowSentences.length-1?'disabled':''}>Keyingi ▶</button>
+      </div>
+      <div style="margin-top:.5rem">
+        <div style="display:flex;gap:3px;justify-content:center">${shadowScores.map((sc,i)=>`<span style="width:12px;height:12px;border-radius:3px;background:${sc>=80?'var(--green)':sc>=50?'var(--amber)':'var(--red)'}" title="${i+1}: ${sc}%"></span>`).join('')}${Array.from({length:shadowSentences.length-shadowScores.length},(_,i)=>`<span style="width:12px;height:12px;border-radius:3px;background:var(--bg3);border:1px solid var(--border2)"></span>`).join('')}</div>
       </div>
     </div>`;
   const modal=document.getElementById('shadowModal')||(()=>{const m=document.createElement('div');m.id='shadowModal';m.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(m);return m;})();
-  modal.innerHTML=`<div style="max-width:420px;width:100%">${html}</div>`;
+  modal.innerHTML=`<div style="max-width:440px;width:100%">${html}</div>`;
   modal.onclick=e=>{if(e.target===modal)modal.remove()};
   setTimeout(()=>speakText(s.en,null),300);
 }
+function _shadowNext() {
+  shadowIdx = Math.min(shadowSentences.length - 1, shadowIdx + 1);
+  showShadowCard();
+}
+window.calcShadowScore = function(transcript, targetSentence) {
+  const t = (transcript||'').toLowerCase().trim();
+  const s = targetSentence.toLowerCase().trim();
+  const tw = t.split(/\s+/).filter(w=>w), sw = s.split(/\s+/).filter(w=>w);
+  if (!tw.length || !sw.length) return 0;
+  let matched = 0;
+  sw.forEach(w => { if (tw.includes(w)) matched++; });
+  const score = Math.round((matched / sw.length) * 100);
+  if (shadowScores.length <= shadowIdx) shadowScores.length = shadowIdx + 1;
+  shadowScores[shadowIdx] = Math.max(shadowScores[shadowIdx] || 0, score);
+  return score;
+};
 
 function startSpeakWithTopic(topic){
   const btn=document.getElementById('speakBtn');
@@ -847,6 +901,7 @@ function saveSpeakHistory(transcript,duration,words,id){
   if(history.length>50) history.splice(0,history.length-50);
   sll('speakHistory',history);
   recordActivity('speaking');
+  if (currentLesson?.id) setSpeakDone(currentLesson.id);
   xpAward('speaking', currentLesson?.title + ' — speaking');
 }
 
@@ -1219,6 +1274,14 @@ async function fetchProgress(){
 (function(){
   const _sD=setDone;
   setDone=function(id){
+    if (!isSpeakDone(id)) {
+      const sh = getSpeakHistory();
+      const hasSpeaking = sh.some(h => h.lessonId === id);
+      if (!hasSpeaking) {
+        if (!confirm(`⚠️ Bu dars uchun speaking mashqi bajarilmagan. Ingliz tilida gapirish amaliyotsiz rivojlanmaydi. Davom etasizmi?`)) return;
+      }
+      setSpeakDone(id);
+    }
     const wasDone = isDone(id);
     _sD(id);markDirty();
     if (!wasDone) {

@@ -1,3 +1,61 @@
+// ── PHONETIC SCORING ENGINE ──
+const PHONEME_MAP = {
+  'θ':'th','ð':'dh','ŋ':'ng','ʃ':'sh','ʒ':'zh','tʃ':'ch','dʒ':'j',
+  'æ':'a','ɑː':'aa','ɔː':'o','ɜː':'er','iː':'ee','uː':'oo','ʌ':'u',
+  'ɛ':'e','ɪ':'i','ɒ':'o','ʊ':'u','ə':'a',
+  'w':'w','j':'y','h':'h','r':'r','l':'l',
+  'p':'p','b':'b','t':'t','d':'d','k':'k','g':'g',
+  'f':'f','v':'v','s':'s','z':'z','m':'m','n':'n'
+};
+function simplifyIPA(ipa) {
+  let s = ipa.replace(/[\/ˈˌ:. ]/g,'');
+  const out = [];
+  let i = 0;
+  while (i < s.length) {
+    let found = false;
+    for (let len = 3; len > 0; len--) {
+      const sub = s.slice(i, i + len);
+      if (PHONEME_MAP[sub]) { out.push(PHONEME_MAP[sub]); i += len; found = true; break; }
+    }
+    if (!found) { out.push(s[i]); i++; }
+  }
+  return out.join(' ');
+}
+function phoneticDistance(a, b) {
+  if (a === b) return { score: 100, errors: [] };
+  const sa = simplifyIPA(a), sb = simplifyIPA(b);
+  const wa = sa.split(' '), wb = sb.split(' ');
+  const maxLen = Math.max(wa.length, wb.length);
+  if (maxLen === 0) return { score: 100, errors: [] };
+  const matrix = Array.from({length: wa.length + 1}, (_, i) =>
+    Array.from({length: wb.length + 1}, (_, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= wa.length; i++)
+    for (let j = 1; j <= wb.length; j++)
+      matrix[i][j] = wa[i-1] === wb[j-1] ? matrix[i-1][j-1] :
+        Math.min(matrix[i-1][j-1] + 1, matrix[i][j-1] + 1, matrix[i-1][j] + 1);
+  const dist = matrix[wa.length][wb.length];
+  const score = Math.max(0, Math.round((1 - dist / maxLen) * 100));
+  const errors = [];
+  if (dist > 0) {
+    errors.push({ type: 'phonetic', detail: sa + ' ↔ ' + sb, score });
+  }
+  return { score, errors };
+}
+function computePronScore(spoken, target) {
+  const s = spoken.toLowerCase().trim(), t = target.toLowerCase().trim();
+  if (s === t) return { totalScore: 100, match: 'exact', details: 'To\'liq mos', words: [{ word: t, status: 'correct' }] };
+  if (s.includes(t) || t.includes(s)) return { totalScore: 80, match: 'partial', details: 'Qisman mos, yana takrorlang', words: [{ word: t, status: 'partial' }] };
+  const sw = s.split(/\s+/), tw = t.split(/\s+/);
+  let matched = 0;
+  const words = tw.map(w => {
+    if (sw.includes(w)) { matched++; return { word: w, status: 'correct' }; }
+    return { word: w, status: 'missing' };
+  });
+  const coverage = Math.round((matched / tw.length) * 100);
+  return { totalScore: coverage, match: 'fuzzy', details: coverage >= 80 ? 'Yaxshi, lekin aniq emas' : coverage >= 50 ? 'Qisman, yana urining' : 'Takrorlash kerak', words };
+}
+
 // ── PRONUNCIATION MINIMAL PAIRS ──
 const PRON_PAIRS={
   1:[{a:'work',b:'walk',ipa_a:'/wɜːk/',ipa_b:'/wɔːk/',tip:'"or" va "ar" farqini eshiting'},
@@ -75,13 +133,86 @@ function pronStartRecord(i){
     const pair=PRON_PAIRS?.[currentLesson?.id]?.[i]||{a:'ship',b:'sheep'};
     const res=document.getElementById('pronResult'+i);
     const st=window.esc(t);
-    if(t===pair.a||t===pair.b){res.innerHTML=`✅ "${st}" — to\'g\'ri! <span style="color:var(--text3);font-size:10px">(eshitildi: ${st})</span>`;res.style.color='var(--green)';xpAward('pronCorrect','To\'g\'ri talaffuz: '+pair.a)}
-    else if(t.includes(pair.a)||t.includes(pair.b)){res.innerHTML=`⚠️ "${st}" — yaqin, yana urinib ko\'ring`;res.style.color='var(--amber)'}
-    else{res.innerHTML=`❌ Eshitildi: "${st||'...'}" qayta urinib ko\'ring`;res.style.color='var(--red)'}
+    const scoreA = computePronScore(t, pair.a), scoreB = computePronScore(t, pair.b);
+    const best = scoreA.totalScore >= scoreB.totalScore ? { ...scoreA, word: pair.a, ipa: pair.ipa_a } : { ...scoreB, word: pair.b, ipa: pair.ipa_b };
+    const pct = best.totalScore;
+    if (pct >= 90) {
+      res.innerHTML = `✅ "${st}" — ${pct}% to\'g\'ri! (maqsad: ${best.word}) <span style="color:var(--text3);font-size:10px">IPA: ${best.ipa}</span>`;
+      res.style.color = 'var(--green)';
+      xpAward('pronCorrect', 'To\'g\'ri talaffuz: ' + best.word);
+    } else if (pct >= 60) {
+      res.innerHTML = `⚠️ "${st}" — ${pct}%.<span style="color:var(--text3);font-size:10px;display:block;margin-top:2px">🔍 ${best.details} | Maqsad: ${best.word} ${best.ipa}</span>`;
+      res.style.color = 'var(--amber)';
+    } else {
+      res.innerHTML = `❌ "${st||'...'}" — ${pct}%.<span style="color:var(--text3);font-size:10px;display:block;margin-top:2px">🎯 Maqsad: ${best.word} ${best.ipa} | ${pair.tip}</span>`;
+      res.style.color = 'var(--red)';
+    }
     btn.classList.remove('recording');btn.textContent='🎤 Yozish';
   };
   rec.onerror=()=>{btn.classList.remove('recording');btn.textContent='🎤 Yozish';document.getElementById('pronResult'+i).textContent='⚠️ Xato, qayta urining'};
   rec.start();
+}
+
+// ── INTONATION & STRESS TRAINING ──
+const STRESS_PATTERNS = [
+  { sentence: 'I am learning English.', pattern: '· ● · ● ●', stressed: ['am', 'learn', 'Eng'], tip: 'Asosiy urg\'u "learn" va "Eng" bo\'g\'inlarida' },
+  { sentence: 'What do you want to do?', pattern: '● · · ● · ●', stressed: ['What', 'want', 'do'], tip: '"What", "want", "do" urg\'uli' },
+  { sentence: 'I don\'t understand the question.', pattern: '● ● · ● · ●', stressed: ['I', 'don\'t', 'stand', 'ques'], tip: '"don\'t" va "stand" alohida urg\'u oladi' },
+  { sentence: 'Can you tell me the time?', pattern: '● · ● · · ●', stressed: ['Can', 'tell', 'time'], tip: '"Can", "tell", "time" urg\'uli' },
+  { sentence: 'She has been working here for years.', pattern: '· ● · ● · ● · ●', stressed: ['has', 'work', 'here', 'years'], tip: 'Content words urg\'u oladi (has, work, here, years)' },
+  { sentence: 'I would like to order a coffee.', pattern: '● · ● · · ● · ●', stressed: ['I', 'like', 'or', 'cof'], tip: '"I", "like", "order", "coffee" urg\'uli' },
+  { sentence: 'Could you please speak more slowly?', pattern: '● · ● ● · · ●', stressed: ['Could', 'please', 'speak', 'slow'], tip: '"Could", "please", "speak", "slowly" urg\'uli' },
+  { sentence: 'It is not as difficult as it seems.', pattern: '· · ● · ● · · ●', stressed: ['not', 'dif', 'seems'], tip: '"not", "difficult" (dif), "seems" urg\'uli' },
+  { sentence: 'I really enjoyed the movie last night.', pattern: '● ● ● · ● ● ●', stressed: ['I', 'real', 'joyed', 'mov', 'last', 'night'], tip: 'Ko\'p urg\'uli — hamma muhim so\'zlar' },
+  { sentence: 'The more you practice, the better you get.', pattern: '· ● · ● · ● · ● ·', stressed: ['more', 'prac', 'bet', 'get'], tip: 'Comparative urg\'u: more, practice, better, get' },
+];
+function stressMark(sentence, stressed) {
+  const words = sentence.split(' ');
+  return words.map(w => {
+    const clean = w.replace(/[^a-zA-Z]/g,'').toLowerCase();
+    const isStress = stressed.some(s => clean.startsWith(s.toLowerCase()) || clean.includes(s.toLowerCase()));
+    return isStress ? `<strong style="color:var(--gold);font-size:1.1em">${w}</strong>` : `<span style="color:var(--text3)">${w}</span>`;
+  }).join(' ');
+}
+function loadIntonation() {
+  const html = `
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1.2rem" class="intonation-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <span style="font-size:13px;font-weight:600">🎵 Intonatsiya va Stress mashqi</span>
+        <button class="toolbar-btn" onclick="document.getElementById('intonationModal')?.remove()">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Har bir gapda qaysi so'zlar urg'u olishini o'rganing. ● = urg'u, · = urg'usiz.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem">
+        ${STRESS_PATTERNS.map((s,i)=>`<button class="toolbar-btn ${window._stressIdx===i?'active':''}" onclick="window._stressIdx=${i};_showStressCard()" style="font-size:11px">${i+1}</button>`).join('')}
+      </div>
+      <div id="stressContent"></div>
+    </div>`;
+  let modal = document.getElementById('intonationModal');
+  if (!modal) { modal = document.createElement('div'); modal.id = 'intonationModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal); }
+  modal.innerHTML = `<div style="max-width:520px;width:100%">${html}</div>`;
+  modal.onclick = e => { if (e.target === modal) modal.remove() };
+  if (window._stressIdx === undefined) window._stressIdx = 0;
+  _showStressCard();
+}
+function _showStressCard() {
+  const s = STRESS_PATTERNS[window._stressIdx]; if (!s) return;
+  const c = document.getElementById('stressContent'); if (!c) return;
+  const dotPattern = s.pattern.split(' ').map(p => p === '●' ? '<span style="color:var(--gold);font-size:24px;line-height:1">●</span>' : '<span style="color:var(--text3);font-size:16px;line-height:1">·</span>').join(' ');
+  c.innerHTML = `
+    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:1.2rem;text-align:center">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.6rem">Stress pattern (● urg'u · urg'usiz)</div>
+      <div style="display:flex;gap:4px;justify-content:center;margin-bottom:.8rem;letter-spacing:2px">${dotPattern}</div>
+      <div style="font-size:18px;line-height:1.6;margin-bottom:.8rem;font-weight:500;color:var(--text)">${stressMark(s.sentence, s.stressed)}</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+        <button class="check-btn" style="font-size:12px;padding:6px 20px" onclick="speakText('${jsStr(s.sentence)}',null)">🔊 Tinglash</button>
+        <button class="check-btn" style="font-size:12px;padding:6px 20px;background:var(--teal);border:none" onclick="toggleSpeaking();document.getElementById('intonationModal')?.remove();setTimeout(()=>{const s=document.getElementById('speakStatus');if(s)s.textContent='🎵 Stressga e\'tibor bering: ${jsStr(s.sentence)}'},200)">🎤 Takrorlash</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);background:rgba(255,255,255,.02);border-radius:8px;padding:.6rem;margin-top:.8rem">${s.tip}</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:.5rem">
+      <button class="toolbar-btn" style="flex:1" onclick="window._stressIdx=Math.max(0,window._stressIdx-1);_showStressCard()" ${window._stressIdx===0?'disabled':''}>◀ Oldingi</button>
+      <button class="toolbar-btn" style="flex:1" onclick="window._stressIdx=Math.min(STRESS_PATTERNS.length-1,window._stressIdx+1);_showStressCard()" ${window._stressIdx>=STRESS_PATTERNS.length-1?'disabled':''}>Keyingi ▶</button>
+    </div>`;
 }
 
 // ── INTERACTIVE DIALOGUE SCENARIOS ──
@@ -162,6 +293,7 @@ function _showDialogue(){
       <div style="display:flex;gap:4px">
         <button class="toolbar-btn" style="font-size:10px" onclick="speakDialogue()">🔊 Tinglash</button>
         <button class="toolbar-btn" style="font-size:10px" onclick="recordDialogue()">🎤 Gapirish</button>
+        <button class="toolbar-btn" style="font-size:10px;color:var(--teal)" onclick="window.__dialogueEval()">🤖 Baholash</button>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:.5rem">
@@ -186,11 +318,43 @@ function speakDialogue(){
   speakText(full,null);
   xpAward('dialogue', d.title + ' — dialogue tinglandi');
 }
+async function evalDialogueTranscript(transcript, dialogueTitle) {
+  const d = DIALOGUES[window._dialogueIdx];
+  if (!d) return null;
+  const youLines = d.lines.filter(l => l.role === 'You').map(l => l.en).join(' | ');
+  const prompt = `You are an English speaking evaluator. The student practiced a dialogue titled "${dialogueTitle}". The target "You" lines were: "${youLines}". The student said: "${transcript}". Evaluate on: 1) Accuracy (did they say the right things?), 2) Completeness (how many lines covered?), 3) Fluency. Give a score 1-10 and 2-3 sentence feedback in simple English. Format: SCORE: X/10 FEEDBACK: ...`;
+  try {
+    const res = await fetch(API + '/ai/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (typeof gt === 'function' ? gt() : '') },
+      body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], system: 'You are an English speaking evaluator. Be encouraging but honest. Respond in English at A2-B2 level.' })
+    });
+    const data = await res.json();
+    return data.content?.[0]?.text || data.content || null;
+  } catch { return null; }
+}
 function recordDialogue(){
   const btn=document.getElementById('speakBtn');
   if(btn&&!btn.textContent.includes('To\'xtatish')){btn.click()}
   else if(!btn) toggleSpeaking();
 }
+window.__dialogueEval = async function() {
+  const d = DIALOGUES[window._dialogueIdx];
+  if (!d) return;
+  const history = typeof getSpeakHistory === 'function' ? getSpeakHistory() : [];
+  const recent = history.filter(h => h.lessonTitle?.includes('dialogue') || h.topic?.includes(d.title)).slice(-1)[0];
+  const transcript = recent?.transcript || '';
+  if (!transcript) { window.toast('Avval dialogda gapiring', 'warning'); return; }
+  const el = document.getElementById('dialogueContent');
+  if (el) el.innerHTML += '<div style="text-align:center;padding:.5rem;color:var(--text3);font-size:12px">🤖 AI baholayapti...</div>';
+  const evalResult = await evalDialogueTranscript(transcript, d.title);
+  if (evalResult && el) {
+    const evalDiv = document.createElement('div');
+    evalDiv.style.cssText = 'margin-top:.8rem;padding:.8rem;background:rgba(45,212,176,.04);border:1px solid rgba(45,212,176,.12);border-radius:10px;font-size:12px;color:var(--text2);line-height:1.5';
+    evalDiv.innerHTML = '🤖 <strong>AI Baholash</strong><br>' + evalResult.replace(/\n/g, '<br>');
+    el.appendChild(evalDiv);
+  }
+};
 if(!document.getElementById('_daStyle')){const s=document.createElement('style');s.id='_daStyle';s.textContent='@keyframes _da{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}';document.head.appendChild(s)}
 
 // ── LISTENING COMPREHENSION ──

@@ -197,8 +197,8 @@ function toggleDashDarslar(){
   sub.classList.toggle('open');
   arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
 }
-function showDashStats(){ _dashView='stats';window.location.hash='dashboard';rU();updateSidebarActive() }
-function showDashHome(){ _dashView='home';window.location.hash='dashboard';rU();updateSidebarActive() }
+function showDashStats(){ _dashView='stats';if(window.location.hash!='#dashboard')window.location.hash='dashboard';rU();updateSidebarActive() }
+function showDashHome(){ _dashView='home';if(window.location.hash!='#dashboard')window.location.hash='dashboard';rU();updateSidebarActive() }
 function showDashSettings(){
   if(typeof showSettingsPanel==='function')showSettingsPanel();
 }
@@ -306,7 +306,6 @@ async function rD(){
   if(user&&user.role==='admin'){rA();return}
   await flp();
   if (typeof checkAchievements === 'function') checkAchievements();
-  _dashView = 'home';
   updateSidebarActive();
   rU();
 }
