@@ -185,8 +185,7 @@ function qzTrack(lessonId,qi,correct){
   const d=qzLoad(),key=lessonId+'_q'+qi;
   if(!d[key])d[key]={lessonId,qi,ef:2.5,interval:0,rep:0,nextDate:new Date().toISOString().split('T')[0],wrongCount:0};
   const c=d[key];
-  if(correct){c.rep++;c.interval=Math.max(1,Math.round(c.interval*1.5))}else{c.wrongCount++;c.rep=0;c.interval=1;c.ef=Math.max(1.3,c.ef-0.2)}
-  const n=new Date();n.setDate(n.getDate()+c.interval);c.nextDate=n.toISOString().split('T')[0];
+  if(correct){c.rep++;c.interval=Math.max(1,Math.round(c.interval*1.5));const n=new Date();n.setDate(n.getDate()+c.interval);c.nextDate=n.toISOString().split('T')[0]}else{c.wrongCount++;c.rep=0;c.interval=1;c.ef=Math.max(1.3,c.ef-0.2);c.nextDate=new Date().toISOString().split('T')[0]}
   d[key]=c;qzSave(d);
 }
 function qzGetDue(){
@@ -194,7 +193,8 @@ function qzGetDue(){
   return Object.values(qzLoad()).filter(c=>c.nextDate<=t);
 }
 function qzShowReview(){
-  const due=qzGetDue();
+  let due=qzGetDue();
+  if(!due.length)due=Object.values(qzLoad()).filter(c=>c.wrongCount>0);
   if(!due.length){window.toast('Xato qilingan savollar yo\'q! 🎉','success');return}
   let idx=0;
   function show(){
@@ -215,7 +215,7 @@ function qzShowReview(){
           ${qopts.length?`<div style="display:flex;flex-direction:column;gap:4px">${qopts.map((o,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);font-size:12px;color:var(--text2);${i===qcorrect?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':''}"><span style="font-family:var(--font-mono);font-weight:600">${'ABCD'[i]}.</span>${o}${i===qcorrect?' ✅':''}</span></div>`).join('')}</div>`:'<div style="color:var(--text3);font-size:12px">Savol ma\'lumotlari topilmadi</div>'}
         </div>
         <div style="display:flex;gap:4px;justify-content:center;margin-bottom:.5rem">
-          <button class="check-btn" style="flex:1;font-size:12px;padding:8px" onclick="idx++;show()">✅ Esimda</button>
+          <button class="check-btn" style="flex:1;font-size:12px;padding:8px" onclick="c.rep++;c.interval=Math.max(1,Math.round(c.interval*1.5));const n=new Date();n.setDate(n.getDate()+c.interval);c.nextDate=n.toISOString().split('T')[0];const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);idx++;show()">✅ Esimda</button>
           <button class="check-btn" style="flex:1;font-size:12px;padding:8px;background:transparent;border:1px solid rgba(248,113,113,.3);color:var(--red)" onclick="c.wrongCount++;c.ef=Math.max(1.3,c.ef-0.2);const n=new Date();n.setDate(n.getDate()+1);c.nextDate=n.toISOString().split('T')[0];const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);idx++;show()">🔄 Yana o'rganaman</button>
         </div>
         <div style="font-size:10px;color:var(--text3);text-align:center">${c.wrongCount} marta xato qilingan · EF: ${c.ef.toFixed(2)}</div>
