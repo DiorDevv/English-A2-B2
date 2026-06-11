@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('eng_theme')||'gold')</script>
 <script src="/version.js"></script>
-<script src="js/config.js?v=17"></script>
+<script src="js/config.js?v=18"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Ro'yxatdan o'tish | LinguaLevel</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/auth.css?v=17">
+<link rel="stylesheet" href="css/auth.css?v=18">
 </head>
 <body>
 <canvas id="particles-canvas"></canvas>
@@ -135,10 +135,10 @@
 </div>
 
 <script src="https://accounts.google.com/gsi/client" async defer crossorigin="anonymous" integrity="sha384-UwW2UK6a/L7B6AeEQZV1547Tkdyrd3wEQL1oteZh+TLtGpxhUwvaaPbV9/cI1v76"></script>
-<script src="js/api.js?v=17"></script>
-<script src="js/store.js?v=17"></script>
-<script src="js/achievements.js?v=17"></script>
-<script src="js/xp-system.js?v=17"></script>
+<script src="js/api.js?v=18"></script>
+<script src="js/store.js?v=18"></script>
+<script src="js/achievements.js?v=18"></script>
+<script src="js/xp-system.js?v=18"></script>
 <script>
 // ── Premium particle background ──
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('particles-canvas'),ctx=c.getContext('2d');let w,h,p=[];const COUNT=80;const COLORS=['hsla(42,55%,55%','hsla(38,50%,65%','hsla(260,40%,65%','hsla(170,40%,55%','hsla(42,60%,45%'];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=1+Math.random()*2.2;this.dx=(Math.random()-.5)*.35;this.dy=(Math.random()-.5)*.35;this.o=.1+Math.random()*.25;this.c=COLORS[Math.random()*COLORS.length|0]}rs();for(let i=0;i<COUNT;i++)p.push(new P);function dr(){ctx.clearRect(0,0,w,h);for(let i=0;i<p.length;i++){const pi=p[i];pi.x+=pi.dx;pi.y+=pi.dy;if(pi.x<-10||pi.x>w+10)pi.dx*=-1;if(pi.y<-10||pi.y>h+10)pi.dy*=-1;ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r,0,Math.PI*2);ctx.fillStyle=pi.c+','+pi.o+')';ctx.fill();if(pi.r>1.8){ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r*2.5,0,Math.PI*2);ctx.fillStyle=pi.c+','+(pi.o*.08)+')';ctx.fill()}for(let j=i+1;j<p.length;j++){const pj=p[j];const dx=pi.x-pj.x,dy=pi.y-pj.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<150){const alpha=(.03*(1-dist/150));ctx.beginPath();ctx.moveTo(pi.x,pi.y);ctx.lineTo(pj.x,pj.y);ctx.strokeStyle=pi.c+','+alpha+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(dr)}dr();addEventListener('resize',()=>{rs()})})();
