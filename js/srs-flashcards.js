@@ -192,43 +192,56 @@ function qzGetDue(){
   const t=new Date().toISOString().split('T')[0];
   return Object.values(qzLoad()).filter(c=>c.nextDate<=t);
 }
+function qzGetWrongCount(){
+  return Object.values(qzLoad()).filter(c=>c.wrongCount>0).length;
+}
+
+let _rCards=[],_rIdx=0;
+function _rNext(){_rIdx++;_rShow()}
+window._rEsimda=function(){
+  const c=_rCards[_rIdx];if(!c)return;
+  c.rep++;c.interval=Math.max(1,Math.round(c.interval*1.5));const n=new Date();n.setDate(n.getDate()+c.interval);c.nextDate=n.toISOString().split('T')[0];
+  const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);_rNext();
+};
+window._rYana=function(){
+  const c=_rCards[_rIdx];if(!c)return;
+  c.wrongCount++;c.ef=Math.max(1.3,c.ef-0.2);const n=new Date();n.setDate(n.getDate()+1);c.nextDate=n.toISOString().split('T')[0];
+  const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);_rNext();
+};
 function qzShowReview(){
   let due=qzGetDue();
   if(!due.length)due=Object.values(qzLoad()).filter(c=>c.wrongCount>0);
   if(!due.length){window.toast('Xato qilingan savollar yo\'q! 🎉','success');return}
-  let idx=0;
-  function show(){
-    const c=due[idx];if(!c){document.getElementById('qzModal')?.remove();window.toast('Barcha xatolar ko\'rib chiqildi! 🎉','success');return}
-    const l=ALL_LESSONS.find(x=>x.id===c.lessonId);
-    let qtext='',qopts=[],qcorrect=-1;
-    const ll=window.ALL_LESSONS_DATA?.find(x=>x.id===c.lessonId);
-    if(ll?.quiz&&ll.quiz[c.qi]){const q=ll.quiz[c.qi];qtext=q.q;qopts=q.opts;qcorrect=q.a}
-    const html=`
-      <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-          <span style="font-size:13px;font-weight:600">🎯 Xatolar tahlili</span>
-          <button class="toolbar-btn" onclick="document.getElementById('qzModal')?.remove()">✕</button>
-        </div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${idx+1}/${due.length} · ${c.wrongCount} marta xato · ${l?l.title:''}</div>
-        <div style="background:var(--bg3);border-radius:10px;padding:1rem;margin-bottom:.5rem">
-          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">${qtext||'Savol topilmadi'}</div>
-          ${qopts.length?`<div style="display:flex;flex-direction:column;gap:4px">${qopts.map((o,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);font-size:12px;color:var(--text2);${i===qcorrect?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':''}"><span style="font-family:var(--font-mono);font-weight:600">${'ABCD'[i]}.</span>${o}${i===qcorrect?' ✅':''}</span></div>`).join('')}</div>`:'<div style="color:var(--text3);font-size:12px">Savol ma\'lumotlari topilmadi</div>'}
-        </div>
-        <div style="display:flex;gap:4px;justify-content:center;margin-bottom:.5rem">
-          <button class="check-btn" style="flex:1;font-size:12px;padding:8px" onclick="c.rep++;c.interval=Math.max(1,Math.round(c.interval*1.5));const n=new Date();n.setDate(n.getDate()+c.interval);c.nextDate=n.toISOString().split('T')[0];const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);idx++;show()">✅ Esimda</button>
-          <button class="check-btn" style="flex:1;font-size:12px;padding:8px;background:transparent;border:1px solid rgba(248,113,113,.3);color:var(--red)" onclick="c.wrongCount++;c.ef=Math.max(1.3,c.ef-0.2);const n=new Date();n.setDate(n.getDate()+1);c.nextDate=n.toISOString().split('T')[0];const d=qzLoad();d[c.lessonId+'_q'+c.qi]=c;qzSave(d);idx++;show()">🔄 Yana o'rganaman</button>
-        </div>
-        <div style="font-size:10px;color:var(--text3);text-align:center">${c.wrongCount} marta xato qilingan · EF: ${c.ef.toFixed(2)}</div>
-      </div>`;
-    let modal=document.getElementById('qzModal');
-    if(!modal){modal=document.createElement('div');modal.id='qzModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
-    modal.innerHTML=`<div style="max-width:480px;width:100%">${html}</div>`;
-    modal.onclick=e=>{if(e.target===modal)modal.remove()};
-  }
-  show();
+  _rCards=due;_rIdx=0;_rShow();
 }
-function qzGetWrongCount(){
-  return Object.values(qzLoad()).filter(c=>c.wrongCount>0).length;
+function _rShow(){
+  const c=_rCards[_rIdx];
+  if(!c){document.getElementById('qzModal')?.remove();window.toast('Barcha xatolar ko\'rib chiqildi! 🎉','success');return}
+  const l=ALL_LESSONS.find(x=>x.id===c.lessonId);
+  let qtext='',qopts=[],qcorrect=-1;
+  const ll=window.ALL_LESSONS_DATA?.find(x=>x.id===c.lessonId);
+  if(ll?.quiz&&ll.quiz[c.qi]){const q=ll.quiz[c.qi];qtext=q.q;qopts=q.opts;qcorrect=q.a}
+  const html=`
+    <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+        <span style="font-size:13px;font-weight:600">🎯 Xatolar tahlili</span>
+        <button class="toolbar-btn" onclick="document.getElementById('qzModal')?.remove()">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${_rIdx+1}/${_rCards.length} · ${c.wrongCount} marta xato · ${l?l.title:''}</div>
+      <div style="background:var(--bg3);border-radius:10px;padding:1rem;margin-bottom:.5rem">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">${qtext||'Savol topilmadi'}</div>
+        ${qopts.length?`<div style="display:flex;flex-direction:column;gap:4px">${qopts.map((o,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);font-size:12px;color:var(--text2);${i===qcorrect?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':''}"><span style="font-family:var(--font-mono);font-weight:600">${'ABCD'[i]}.</span>${o}${i===qcorrect?' ✅':''}</span></div>`).join('')}</div>`:'<div style="color:var(--text3);font-size:12px">Savol ma\'lumotlari topilmadi</div>'}
+      </div>
+      <div style="display:flex;gap:4px;justify-content:center;margin-bottom:.5rem">
+        <button class="check-btn" style="flex:1;font-size:12px;padding:8px" onclick="_rEsimda()">✅ Esimda</button>
+        <button class="check-btn" style="flex:1;font-size:12px;padding:8px;background:transparent;border:1px solid rgba(248,113,113,.3);color:var(--red)" onclick="_rYana()">🔄 Yana o'rganaman</button>
+      </div>
+      <div style="font-size:10px;color:var(--text3);text-align:center">${c.wrongCount} marta xato qilingan · EF: ${c.ef.toFixed(2)}</div>
+    </div>`;
+  let modal=document.getElementById('qzModal');
+  if(!modal){modal=document.createElement('div');modal.id='qzModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  modal.innerHTML=`<div style="max-width:480px;width:100%">${html}</div>`;
+  modal.onclick=e=>{if(e.target===modal)modal.remove()};
 }
 
 function getSpeakProgression(){
