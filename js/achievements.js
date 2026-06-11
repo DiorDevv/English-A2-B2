@@ -116,7 +116,7 @@ function syncToServer() {
   if (!token) return;
   const xp = _getXP();
   const achievements = getAchievements();
-  fetch(window.location.origin + '/api/v1/progress', {
+  fetch(API+'/progress', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
     body: JSON.stringify({ xp, achievements })
@@ -204,7 +204,7 @@ function showLeaderboardModal() {
     return;
   }
 
-  fetch(window.location.origin + '/api/v1/progress/leaderboard', {
+  fetch(API+'/progress/leaderboard', {
     headers: { 'Authorization': 'Bearer ' + token }
   })
     .then(r => r.json())

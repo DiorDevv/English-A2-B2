@@ -2,7 +2,7 @@ import { Router } from 'express';
 import pool from '../db/pool.js';
 import { auth } from '../middleware/auth.js';
 import {cacheGet,cacheSet,cacheDel} from '../lib/cache.js';
-import getLogger from '../lib/logger.js';
+import logger from '../lib/logger.js';
 
 const router = Router();
 router.use(auth);
@@ -34,7 +34,7 @@ router.get('/', async (req, res) => {
     await cacheSet(cacheKey,result,10);
     res.json(result);
   } catch (err) {
-    getLogger().then(l=>l.error('Progress get error:', err));
+    logger.error('Progress get error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -93,7 +93,7 @@ router.post('/', async (req, res) => {
       client.release();
     }
   } catch (err) {
-    getLogger().then(l=>l.error('Progress save error:', err));
+    logger.error('Progress save error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -114,7 +114,7 @@ router.post('/current-lesson', async (req, res) => {
     await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true });
   } catch (err) {
-    getLogger().then(l=>l.error('Current lesson error:', err));
+    logger.error('Current lesson error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -127,7 +127,7 @@ router.put('/update-start-lesson', async (req, res) => {
     await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true, startLesson });
   } catch (err) {
-    getLogger().then(l=>l.error('Update start lesson error:', err));
+    logger.error('Update start lesson error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -170,7 +170,7 @@ router.get('/leaderboard', async (req, res) => {
       myXp: req.user ? (await pool.query('SELECT xp FROM users WHERE id = $1', [req.user.id])).rows[0]?.xp || 0 : 0
     });
   } catch (err) {
-    getLogger().then(l=>l.error('Leaderboard error:', err));
+    logger.error('Leaderboard error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -196,7 +196,7 @@ router.post('/achievements', async (req, res) => {
     await cacheDel(`progress:${req.user.id}`);
     res.json({ achievements: rows.map(r => r.achievement_id) });
   } catch (err) {
-    getLogger().then(l=>l.error('Achievements error:', err));
+    logger.error('Achievements error:', err);
     res.status(500).json({ error: 'Server error' });
   }
 });

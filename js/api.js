@@ -1,7 +1,6 @@
-const LS_PREFIX='eng_';
+const LS_PREFIX=CFG.LS_PREFIX;
+const API=CFG.API_BASE;
 window.P=LS_PREFIX;
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;')}
-const API=window.location.origin+'/api/v1';
 
 /* ── localStorage migration: all keys → eng_* prefixed ── */
 (function migrateLS(){
@@ -105,7 +104,7 @@ async function af(path,opts={},extra={}){
   const t=gt();
   if(t)h['Authorization']='Bearer '+t;
   try{
-    const res=await fetch(API+path,{...opts,headers:h});
+    const res=await fetch(CFG.API_BASE+path,{...opts,headers:h});
     if(res.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html';return null}
     const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
     if(!res.ok) throw new Error(d.error||'Server xatoligi');
@@ -131,7 +130,7 @@ function startHeartbeat(){
       const t=gt();
       if(!t) return;
       const h={'Content-Type':'application/json','Authorization':'Bearer '+t};
-      const r=await fetch(API+'/auth/heartbeat',{method:'POST',headers:h});
+      const r=await fetch(CFG.API_BASE+'/auth/heartbeat',{method:'POST',headers:h});
       if(r.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html'}
     }catch(e){console.warn('Heartbeat error:',e)}
   };
@@ -161,7 +160,7 @@ async function checkAuth(){
 }
 
 async function sl(path,body){
-  const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const res=await fetch(CFG.API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
   if(!res.ok) throw new Error(d.error||'Server xatoligi');
   st(d.token);su(d.user);

@@ -1,40 +1,27 @@
-const isDev=process.env.NODE_ENV!=='production';
-let pinoInstance;
+import pino from 'pino';
 
-async function getLogger(){
-  if(pinoInstance) return pinoInstance;
-  try{
-    const pino=(await import('pino')).default;
-    pinoInstance=pino({
-      level:process.env.LOG_LEVEL||(isDev?'debug':'info'),
-      ...(isDev?{transport:{target:'pino-pretty',options:{colorize:true,translateTime:'HH:MM:ss'}}}:{}),
-      redact:['req.headers.authorization','req.headers.cookie','body.password','req.body.password']
-    });
-  }catch{
-    pinoInstance={
-      debug:console.debug.bind(console,'[DEBUG]'),
-      info:console.log.bind(console,'[INFO]'),
-      warn:console.warn.bind(console,'[WARN]'),
-      error:console.error.bind(console,'[ERROR]')
-    };
-  }
-  return pinoInstance;
-}
+const isDev = process.env.NODE_ENV !== 'production';
+const level = process.env.LOG_LEVEL || (isDev ? 'debug' : 'info');
 
-export function requestLogger(req,res,next){
-  const start=Date.now();
-  res.on('finish',()=>{
-    const ms=Date.now()-start;
-    const level=res.statusCode>=500?'error':res.statusCode>=400?'warn':'info';
-    getLogger().then(log=>log[level](`${req.method} ${req.originalUrl} ${res.statusCode} ${ms}ms`)).catch(()=>{});
+const logger = pino({
+  level,
+  ...(isDev ? {
+    transport: {
+      target: 'pino-pretty',
+      options: { colorize: true, translateTime: 'HH:MM:ss' }
+    }
+  } : {}),
+  redact: ['req.headers.authorization', 'req.headers.cookie', 'body.password', 'req.body.password']
+});
+
+export function requestLogger(req, res, next) {
+  const start = Date.now();
+  res.on('finish', () => {
+    const ms = Date.now() - start;
+    const lvl = res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info';
+    logger[lvl]({ req: { method: req.method, url: req.originalUrl }, res: { statusCode: res.statusCode, ms } });
   });
   next();
 }
 
-export async function log(level,msg,data){
-  const log=await getLogger();
-  if(data) log[level](data,msg);
-  else log[level](msg);
-}
-
-export default getLogger;
+export default logger;

@@ -12,20 +12,11 @@ import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
-import getLogger, {requestLogger} from './lib/logger.js';
+import logger, {requestLogger} from './lib/logger.js';
+import {API_PREFIX, RATE_LIMITS, CORS} from './config/index.js';
 const app=express();
 app.set('trust proxy', 1);
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
-
-const DEFAULT_ORIGINS=[
-  'https://english-a2-b2.vercel.app',
-  'https://openai-english.vercel.app',
-  'https://openaienglish.vercel.app'
-];
-if(process.env.NODE_ENV!=='production'){
-  DEFAULT_ORIGINS.push('http://localhost:3000','http://localhost:3001','http://localhost:8080');
-}
-const ALLOWED_ORIGINS=process.env.ALLOWED_ORIGINS?.split(',').filter(Boolean)||DEFAULT_ORIGINS;
 
 app.use(compression());
 app.use(helmet({
@@ -35,7 +26,7 @@ app.use(helmet({
 app.use(cors({
   origin: (origin,cb)=>{
     if(!origin||origin==='null') return cb(null,false);
-    if(!ALLOWED_ORIGINS.includes(origin)) return cb(null,false);
+    if(!CORS.allowedOrigins.includes(origin)) return cb(null,false);
     cb(null,true);
   },
   credentials:true
@@ -44,18 +35,20 @@ app.use(express.json({limit:'5mb'}));
 app.use(requestLogger);
 
 const applyRateLimit=(paths,limiter)=>paths.forEach(p=>app.use(p,limiter));
-const API_PREFIX='/api/v1';
-applyRateLimit([API_PREFIX+'/'],rateLimit({windowMs:60*1000,max:200,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit([API_PREFIX+'/auth/login'],rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/auth/register'],rateLimit({windowMs:60*60*1000,max:5,message:{error:'1 soat kuting'} }));
-applyRateLimit([API_PREFIX+'/auth/send-otp'],rateLimit({windowMs:15*60*1000,max:5,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/auth/verify-otp'],rateLimit({windowMs:15*60*1000,max:10,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/speaking/upload'],rateLimit({windowMs:60*1000,max:5,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit([API_PREFIX+'/admin'],rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit([API_PREFIX+'/progress'],rateLimit({windowMs:60*1000,max:30,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/'],rateLimit(RATE_LIMITS.global));
+applyRateLimit([API_PREFIX+'/auth/login'],rateLimit({...RATE_LIMITS.login,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/register'],rateLimit({...RATE_LIMITS.register,message:{error:'1 soat kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/send-otp'],rateLimit({...RATE_LIMITS.sendOtp,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/verify-otp'],rateLimit({...RATE_LIMITS.verifyOtp,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/speaking/upload'],rateLimit({...RATE_LIMITS.speakingUpload,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/admin'],rateLimit({...RATE_LIMITS.admin,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/progress'],rateLimit({...RATE_LIMITS.progress,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
+
+const dataDir=path.join(__dirname,'../../data');
+if(fs.existsSync(dataDir)) app.use('/data',express.static(dataDir));
 
 app.use('/api',(req,res,next)=>{
   if(req.path.startsWith('/v1/')||req.path==='/v1')return next();
@@ -81,7 +74,7 @@ app.get(API_PREFIX+'/health',async(req,res)=>{
 app.use('*',(req,res)=>res.status(404).json({error:'API endpoint topilmadi'}));
 
 app.use((err,req,res,next)=>{
-  getLogger().then(l=>l.error('Error:',err));
+  logger.error({err},'Error');
   res.status(500).json({error:'Server xatoligi'});
 });
 
