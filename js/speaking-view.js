@@ -193,7 +193,7 @@ window.stopRecognition=function(){if(currentRecognition){currentRecognition.stop
 
 window.toggleSpeaking=async function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert('Chrome-dan foydalaning.');return;}
+  if(!SR){window.toast('Ovozli kiritish faqat Chrome va Android da ishlaydi','warning');return;}
   const btn=document.getElementById('speakBtn');
   const status=document.getElementById('speakStatus');
   const timerEl=document.getElementById('speakTimer');
@@ -282,6 +282,7 @@ window.toggleSpeaking=async function(){
 };
 
 window.getAudioMime=function(){
+  if(typeof MediaRecorder==='undefined') return null;
   const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/mp4;codecs=mp4a.40.2','audio/aac','audio/ogg;codecs=opus'];
   for(const t of types){if(MediaRecorder.isTypeSupported(t)) return t}
   return 'audio/webm';
@@ -295,44 +296,51 @@ window.getAudioExt=function(mime){
 };
 
 window.startMediaRecorder=function(){
-  if(!navigator.mediaDevices?.getUserMedia){window.toast('Brauzeringiz mikrofonni qo\'llab-quvvatlamaydi','error');return}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  if(typeof MediaRecorder==='undefined') return;
+  if(!navigator.mediaDevices?.getUserMedia){window.toast('Brauzeringiz mikrofonni qo'llab-quvvatlamaydi','error');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).catch(()=>{}).then(stream=>{
+    if(!stream) return;
     audioChunks=[];
     const mime=getAudioMime();
-    mediaRecorder=new MediaRecorder(stream,{mimeType:mime});
-    mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
-    mediaRecorder.onstop=()=>{
-      const blob=new Blob(audioChunks,{type:mime});
-      if(audioUrl) URL.revokeObjectURL(audioUrl);
-      audioUrl=URL.createObjectURL(blob);
-      const pb=document.querySelector('.speak-playback');
-      if(pb){
-        pb.innerHTML=`<audio controls src="${audioUrl}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button>`;
-      }
-      const ext=getAudioExt(mime);
-      const token=gt();
-      if(blob.size>100&&token){
-        const params=new URLSearchParams({
-          lessonId:currentLesson?.id||'',
-          duration:String(Math.round(speakSeconds||0)),
-          words:String(speakTranscript.trim().split(/\s+/).length||0)
-        });
-        const url=API+'/speaking/upload-blob/'+ext.substring(1)+'?'+params;
-        fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{const txt=await r.text();let d;try{d=JSON.parse(txt)}catch{throw new Error('Server xatoligi')}if(!r.ok)throw new Error(d.error||'Server xatoligi');return d}).then(resp=>{
-          if(resp?.id&&_lastSpeakId){
-            const h=getSpeakHistory();
-            const idx=h.findIndex(x=>x.id===_lastSpeakId);
-            if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
-          }
-        }).catch(()=>{window.toast('Audio yuklashda xatolik','error')}).finally(()=>{
+    if(!mime){stream.getTracks().forEach(t=>t.stop());return}
+    try{
+      mediaRecorder=new MediaRecorder(stream,{mimeType:mime});
+      mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
+      mediaRecorder.onstop=()=>{
+        const blob=new Blob(audioChunks,{type:mime});
+        if(audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl=URL.createObjectURL(blob);
+        const pb=document.querySelector('.speak-playback');
+        if(pb){
+          pb.innerHTML=`<audio controls src="${audioUrl}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button>`;
+        }
+        const ext=getAudioExt(mime);
+        const token=gt();
+        if(blob.size>100&&token){
+          const params=new URLSearchParams({
+            lessonId:currentLesson?.id||'',
+            duration:String(Math.round(speakSeconds||0)),
+            words:String(speakTranscript.trim().split(/\s+/).length||0)
+          });
+          const url=API+'/speaking/upload-blob/'+ext.substring(1)+'?'+params;
+          fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'X-Transcript':(speakTranscript||'').substring(0,2000),'Content-Type':'application/octet-stream'},body:blob}).then(async r=>{const txt=await r.text();let d;try{d=JSON.parse(txt)}catch{throw new Error('Server xatoligi')}if(!r.ok)throw new Error(d.error||'Server xatoligi');return d}).then(resp=>{
+            if(resp?.id&&_lastSpeakId){
+              const h=getSpeakHistory();
+              const idx=h.findIndex(x=>x.id===_lastSpeakId);
+              if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
+            }
+          }).catch(()=>{window.toast('Audio yuklashda xatolik','error')}).finally(()=>{
+            try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+          });
+        }else{
           try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
-        });
-      }else{
-        try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
-      }
-    };
-    mediaRecorder.start();
-  }).catch(()=>{window.toast('Mikrofonga ulanishda xatolik','error')});
+        }
+      };
+      mediaRecorder.start();
+    }catch(e){
+      stream.getTracks().forEach(t=>t.stop());
+    }
+  }).catch(()=>{});
 };
 
 window.stopMediaRecorder=function(){

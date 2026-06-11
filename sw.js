@@ -1,4 +1,4 @@
-const CACHE='eng-v19';
+const CACHE='eng-v20';
 const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
@@ -8,7 +8,8 @@ const PRECACHE=[
   '/js/sidebar.js','/js/reminders.js','/js/theme.js',
   '/js/lessons-data.js','/js/xp-system.js','/js/achievements.js',
   '/js/goals.js','/js/writing.js','/js/grammar-checker.js','/js/ai-tutor.js',
-  '/js/drills.js','/js/srs-flashcards.js','/js/ielts.js'
+  '/js/drills.js','/js/srs-flashcards.js','/js/ielts.js',
+  '/js/speaking-view.js','/js/lesson-view.js','/js/config.js','/js/store.js'
 ];
 self.addEventListener('install',e=>{
   self.skipWaiting();

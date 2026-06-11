@@ -130,6 +130,22 @@ function updateNavBtns(){
   if(n)n.disabled=!currentLesson||currentLesson.id>=22||isLessonLocked(currentLesson.id+1);
 }
 
+let _touchX=0,_touchY=0;
+document.addEventListener('touchstart',e=>{
+  const lesson=document.getElementById('lessonBody');
+  if(!lesson||!lesson.contains(e.target)||lesson.querySelector('textarea,input,select,audio,video')?.contains(e.target))return;
+  _touchX=e.touches[0].clientX;_touchY=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!_touchX||!currentLesson)return;
+  const dx=e.changedTouches[0].clientX-_touchX;
+  const dy=e.changedTouches[0].clientY-_touchY;
+  _touchX=0;_touchY=0;
+  if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*1.5)return;
+  if(dx>0&&currentLesson.id>1) prevLesson();
+  else if(dx<0&&currentLesson.id<22&&!isLessonLocked(currentLesson.id+1)) nextLesson();
+},{passive:true});
+
 function toggleDone(){
   if(!currentLesson)return;
   const id=currentLesson.id;
