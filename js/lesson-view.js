@@ -109,8 +109,8 @@ function renderTheory(){
       </div>`).join('')}</div>`:''}
     ${l.vocabulary?`
     <div class="section-label" style="margin-top:2rem">📖 Muhim so\'zlar</div>
-    <button class="mark-done-btn" style="background:transparent;color:var(--teal);border:1px solid rgba(45,212,176,.3);margin-bottom:.6rem;width:100%" onclick="showVocabCards()">📖 Flashcards bilan o\'rganish</button>
-    <button class="mark-done-btn" style="background:transparent;color:var(--purple);border:1px solid rgba(155,143,232,.3);margin-bottom:.6rem;width:100%" onclick="srsReviewNow()">🧠 Spaced Repetition (${srsDueCount()} ta takrorlash)</button>
+    <button class="vocab-btn" style="background:transparent;color:var(--teal);border:1px solid rgba(45,212,176,.3);margin-bottom:.6rem;width:100%" onclick="showVocabCards()">📖 Flashcards bilan o\'rganish</button>
+    <button class="srs-btn" style="background:transparent;color:var(--purple);border:1px solid rgba(155,143,232,.3);margin-bottom:.6rem;width:100%" onclick="srsReviewNow()">🧠 Spaced Repetition (${srsDueCount()} ta takrorlash)</button>
     <div class="vocab-grid">${l.vocabulary.map(v=>`
       <div class="vocab-item${getVocabState(l.id,v.word)==='known'?' done':getVocabState(l.id,v.word)==='review'?' reviewing':''}" onclick="toggleVocabWord(${l.id},'${v.word.replace(/'/g,"\\'")}')"><div class="vi-word">${v.word}</div><div class="vi-pos">${v.pos}</div><div class="vi-def">${v.def}</div><div class="vi-ex">"${v.ex}"</div></div>
     `).join('')}</div>`:''}

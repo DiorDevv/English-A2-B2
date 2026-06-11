@@ -393,10 +393,14 @@ body::before{content:'';position:fixed;inset:0;background:
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));transition:width .6s cubic-bezier(.4,0,.2,1);position:relative}
 .progress-fill::after{content:'';position:absolute;right:0;top:0;width:20px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15));border-radius:0 2px 2px 0}
 
-.mark-done-btn{display:flex;align-items:center;gap:8px;padding:11px 26px;border-radius:var(--radius);border:1px solid var(--border2);background:transparent;color:var(--text3);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition);margin-top:1.5rem}
+.mark-done-btn,.vocab-btn,.srs-btn{display:flex;align-items:center;gap:8px;padding:11px 26px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:all var(--transition);margin-top:1.5rem}
 .mark-done-btn:hover{border-color:var(--green);color:var(--green);background:rgba(74,222,128,.04);transform:translateY(-1px)}
 .mark-done-btn:active{transform:scale(.96)}
 .mark-done-btn.done{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)}
+.vocab-btn:hover{border-color:var(--teal);color:var(--teal);background:rgba(45,212,176,.04);transform:translateY(-1px)}
+.vocab-btn:active{transform:scale(.96)}
+.srs-btn:hover{border-color:var(--purple);color:var(--purple);background:rgba(155,143,232,.04);transform:translateY(-1px)}
+.srs-btn:active{transform:scale(.96)}
 
 .speak-top-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .speak-stats-display{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -675,7 +679,7 @@ body::before{content:'';position:fixed;inset:0;background:
   .lp-step{padding:2px 6px;font-size:9px}
   .lh-eyebrow{gap:4px}
   .lh-badge{font-size:9px;padding:3px 8px}
-  .mark-done-btn{width:100%;justify-content:center;font-size:13px;padding:10px}
+  .mark-done-btn,.vocab-btn,.srs-btn{width:100%;justify-content:center;font-size:13px;padding:10px}
   .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tab{flex-shrink:0}
 }

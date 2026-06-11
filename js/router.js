@@ -111,6 +111,7 @@ var LESSONS=[];
       if(typeof viewTransition==='function')viewTransition('home');
       updateHero(month);
       if(needsInit&&typeof initApp==='function')initApp();
+      if(typeof renderLessonCards==='function')renderLessonCards();
     }
   }
 

@@ -152,7 +152,6 @@ function renderLessonCards(){
   const container=document.getElementById('lesson-cards-container');
   if(!container) return;
   const currentMonth=window.__activeMonth||1;
-  if(container.dataset.month===String(currentMonth)&&container.children.length)return;
   container.dataset.month=currentMonth;
   container.innerHTML='';
   months.forEach(m=>{
@@ -522,7 +521,6 @@ document.addEventListener('keydown',e=>{
 function initApp(){
   renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
-  renderLessonCards();
   window.lessonCardsRendered=true;
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
