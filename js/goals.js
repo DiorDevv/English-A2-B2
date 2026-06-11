@@ -128,10 +128,12 @@ function _showGoalSettings() {
   const origSetDone = window.setDone;
   if (origSetDone) {
     window.setDone = function(id) {
-      origSetDone(id);
+      const r = origSetDone(id);
+      if (r === false) return false;
       const g = getTodayGoals();
       g.lessons = (g.lessons || 0) + 1;
       updateGoal('lessons', g.lessons);
+      return true;
     };
   }
 })();

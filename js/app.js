@@ -276,8 +276,6 @@ async function fetchProgress(){
       const oldStart=parseInt(localStorage.getItem('eng_startLesson'))||1;
       if(d.startLesson<oldStart){
         localStorage.setItem('eng_startLesson',String(d.startLesson));
-        const done=getDone().filter(id=>id<d.startLesson);
-        localStorage.setItem(LS+'done',JSON.stringify(done));
         if(d.xp!==undefined)localStorage.setItem('eng_xp',String(d.xp));
         localStorage.removeItem('eng_xpDaily');
         try{

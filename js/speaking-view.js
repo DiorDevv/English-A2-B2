@@ -412,7 +412,7 @@ function showShadowCard(){
       <div style="background:var(--bg3);border-radius:10px;padding:1rem;text-align:center;font-size:15px;color:var(--text2);line-height:1.6;margin-bottom:.8rem" id="shadowText">${s.en}</div>
       <div style="display:flex;gap:6px;margin-bottom:.5rem">
         <button class="check-btn" style="flex:1;font-size:12px" onclick="speakText(document.getElementById('shadowText').textContent,null)">🔊 Tinglash</button>
-        <button class="check-btn" style="flex:1;font-size:12px;background:var(--teal);border:none" onclick="document.getElementById('shadowModal')?.remove();const inp=document.getElementById('chatInput');if(inp)inp.value='Shadowing: '+document.getElementById('shadowText').textContent;document.querySelector('.speak-record-btn')?.click();setTimeout(()=>{document.getElementById('speakStatus').textContent='🔊 Takrorlang: "'+document.getElementById('shadowText').textContent.slice(0,60)+'"'},200)">🎤 Takrorlash</button>
+        <button class="check-btn" style="flex:1;font-size:12px;background:var(--teal);border:none" onclick="var _st=(document.getElementById('shadowText')?.textContent||'');document.getElementById('shadowModal')?.remove();const inp=document.getElementById('chatInput');if(inp)inp.value='Shadowing: '+_st;document.querySelector('.speak-record-btn')?.click();setTimeout(function(){var _el=document.getElementById('speakStatus');if(_el)_el.textContent='🔊 Takrorlang: &quot;'+_st.slice(0,60)+'&quot;'},200)">🎤 Takrorlash</button>
       </div>
       ${s.uz?`<div style="font-size:12px;color:var(--text3);background:rgba(255,255,255,.02);border-radius:8px;padding:.6rem .8rem;margin-bottom:.5rem">${s.uz}</div>`:''}
       <div style="display:flex;gap:6px">

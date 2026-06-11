@@ -262,7 +262,7 @@ window.submitQuiz=function(){
   if(pct>=80){msg='Ajoyib! 🎉';clr='var(--green)'}
   else if(pct>=60){msg='Yaxshi. Yana mashq qiling 💪';clr='var(--amber)'}
   else{msg='Nazariyani qayta o\'qib chiqing 📖';clr='var(--coral)'}
-   sc.innerHTML=`<div class="qs-num" style="color:${clr}">${correct}/${l.quiz.length}</div><div class="qs-label" style="color:${clr}">${pct}% to'g'ri</div><div class="qs-msg">${msg}</div>${pct<80?`<button class="submit-quiz-btn" onclick="qzShowReview()" style="background:transparent;border:1px solid var(--border2);color:var(--text2);margin-right:6px">🎯 Xatolarni tahlil qilish (${wrongCount})</button>`:''}${pct>=80?`<button class="submit-quiz-btn" onclick="setDone(${l.id});celebrate();window.toast('Ajoyib! Dars tugatildi 🎉','success')" style="background:linear-gradient(135deg,var(--green),var(--teal))">✓ Darsni tugating 🎉</button>`:''}`;
+   sc.innerHTML=`<div class="qs-num" style="color:${clr}">${correct}/${l.quiz.length}</div><div class="qs-label" style="color:${clr}">${pct}% to'g'ri</div><div class="qs-msg">${msg}</div>${pct<80?`<button class="submit-quiz-btn" onclick="qzShowReview()" style="background:transparent;border:1px solid var(--border2);color:var(--text2);margin-right:6px">🎯 Xatolarni tahlil qilish (${wrongCount})</button>`:''}${pct>=80?`<button class="submit-quiz-btn" onclick="if(setDone(${l.id})!==false){celebrate();window.toast('Ajoyib! Dars tugatildi 🎉','success')}" style="background:linear-gradient(135deg,var(--green),var(--teal))">✓ Darsni tugating 🎉</button>`:''}`;
   if(pct>=80){sc.classList.add('good');}
   else if(pct>=60) sc.classList.add('ok');
   else sc.classList.add('low');

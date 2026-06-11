@@ -115,7 +115,7 @@ function srsShowCard(){
   const d=_srsDue;if(!d||_srsIdx>=d.length){window.toast('Takrorlash tugadi! 🎉','success');document.getElementById('srsModal')?.remove();celebrate();return}
   const c=d[_srsIdx];
   let def='',ex='',lt='';
-  ALL_LESSONS.forEach(l=>{const ll=window.ALL_LESSONS_DATA?.find(x=>x.id===l.id);if(ll?.vocabulary)ll.vocabulary.forEach(v=>{if(v.word===c.word){def=v.def;ex=v.ex;lt=ll.title}})});
+  (window.ALL_LESSONS_DATA||[]).forEach(l=>{if(l.vocabulary)l.vocabulary.forEach(v=>{if(v.word===c.word){def=v.def;ex=v.ex;lt=l.title}})});
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:85vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
