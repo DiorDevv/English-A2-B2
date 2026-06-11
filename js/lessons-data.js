@@ -33,10 +33,16 @@ window.LESSONS_READY=new Promise(function(resolve){
   window.__lessonsReady=resolve;
 });
 
+function fetchWithTimeout(url,ms){
+  var controller=new AbortController();
+  var timer=setTimeout(function(){controller.abort()},ms);
+  return fetch(url,{signal:controller.signal}).finally(function(){clearTimeout(timer)});
+}
+
 function fetchFull(){
   if(_fullCache) return Promise.resolve(_fullCache);
   if(_fullLoading) return _fullLoading;
-  _fullLoading=fetch('/data/lessons.json').then(function(r){
+  _fullLoading=fetchWithTimeout('/data/lessons.json',15000).then(function(r){
     if(!r.ok) throw new Error('Failed to load lessons');
     return r.json();
   }).then(function(data){
@@ -46,6 +52,10 @@ function fetchFull(){
     return data;
   }).catch(function(err){
     _fullLoading=null;
+    if(err.name==='AbortError'){
+      console.warn('Lessons fetch timed out, retrying once');
+      return fetchFull();
+    }
     window.__lessonsReady(INDEX);
     console.warn('Lessons fetch failed, using index:', err);
     return INDEX;

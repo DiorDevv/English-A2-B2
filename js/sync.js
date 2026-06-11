@@ -1,13 +1,35 @@
 let _st=null,_syncing=false,_dirty=false;
-function markDirty(){_dirty=true;if(!_syncing)syncNow()}
+let _syncTimer=null;
+
+function markDirty(){
+  _dirty=true;
+  if(_syncTimer)clearTimeout(_syncTimer);
+  _syncTimer=setTimeout(()=>{
+    _syncTimer=null;
+    if(!_syncing)syncNow();
+  },30000);
+}
+
+function syncImmediate(){
+  if(_syncTimer){clearTimeout(_syncTimer);_syncTimer=null}
+  if(!_syncing)syncNow();
+}
+
 function syncNow(){
   if(_syncing)return;
   _syncing=true;_dirty=false;
-  sp().finally(()=>{_syncing=false;if(_dirty)syncNow()});
+  sp().finally(()=>{_syncing=false;if(_dirty&&!_syncTimer){_syncTimer=setTimeout(()=>{_syncTimer=null;syncNow()},30000)}});
 }
-let _syncRetries=0;
-const _syncInterval=setInterval(()=>{if(_dirty&&!_syncing){_syncRetries++;if(_syncRetries>10){_dirty=false;_syncRetries=0;console.warn('Sync: max retries reached, resetting');}else syncNow()}},10000);
-window.addEventListener('beforeunload',()=>{clearInterval(_syncInterval)});
+
+window.addEventListener('beforeunload',()=>{
+  if(!_dirty||_syncing)return;
+  syncBeacon();
+  _dirty=false;
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&_dirty&&navigator.onLine)syncImmediate()
+});
+
 window.addEventListener('storage',e=>{
   if(e.key===LS+'done'||e.key===LS+'appStats'||e.key===LS+'speakHistory'){
     updateProgress?.();
@@ -15,21 +37,25 @@ window.addEventListener('storage',e=>{
   }
 });
 
+function syncBeacon(){
+  const t=gt();
+  if(!t)return;
+  const data=JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl(),xp:typeof getXP==='function'?getXP():undefined,achievements:typeof getAchievements==='function'?getAchievements():undefined});
+  const b=new Blob([data],{type:'application/json'});
+  navigator.sendBeacon(CFG.API_BASE+'/progress',b);
+}
+
 async function sp(){
+  if(!navigator.onLine){_dirty=true;_syncing=false;return}
   _st=null;
   const t=gt();
   if(!t)return;
-  const n = typeof checkAchievements==='function'?checkAchievements().length:0;
-  if (n) {
-    window.toast('🏆 ' + n + ' ta yangi yutuq!', 'success', 4000);
-    celebrate();
-  }
   try{await af('/progress',{method:'POST',body:JSON.stringify({done:getDone(),stats:getStats(),speakHistory:getSpeakHistory(),currentLesson:gcl(),xp:typeof getXP==='function'?getXP():undefined,achievements:typeof getAchievements==='function'?getAchievements():undefined})},{silent:true})}catch(e){console.error('Progress save error:',e)}
 }
 
 async function fetchProgress(){
   const t=gt();
-  if(!t)return;
+  if(!t||!navigator.onLine)return;
   try{
     const d=await af('/progress',{},{silent:true});
     if(d&&d.startLesson){

@@ -321,13 +321,11 @@ if('serviceWorker'in navigator){
 }
 /* ── Recovery: ma'lumotlar yuklanmasa, cache-busting bilan qayta yuklash ── */
 setTimeout(function(){
-  var hasData = typeof ALL_LESSONS_DATA !== 'undefined' ||
-                typeof _ALL_L_FALLBACK !== 'undefined';
-  if(hasData) return;
   if(sessionStorage.getItem('eng_rec')) return;
+  if(typeof getLessonIndex==='function'&&getLessonIndex().length>0) return;
   sessionStorage.setItem('eng_rec','1');
   location.href = '/?' + Date.now();
-}, 5000);
+}, 15000);
 </script>
 
 </body>

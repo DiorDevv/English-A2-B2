@@ -1,8 +1,15 @@
+let _cardsCache=null;
+
 function renderLessonCards(){
   const container=document.getElementById('lesson-cards-container');
   if(!container) return;
   const currentMonth=window.__activeMonth||1;
+  const doneSig=getDone().length+'_'+getStartLesson();
   container.dataset.month=currentMonth;
+  if(_cardsCache&&_cardsCache.sig===doneSig&&_cardsCache.month===currentMonth&&container.children.length>0){
+    updateProgress();
+    return;
+  }
   container.innerHTML='';
   months.forEach(m=>{
     const ls=LESSONS.filter(l=>l.month===m.n);
@@ -39,6 +46,7 @@ function renderLessonCards(){
     `;
     container.appendChild(sec);
   });
+  _cardsCache={sig:doneSig,month:currentMonth};
   updateProgress();
 }
 

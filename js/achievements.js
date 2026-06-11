@@ -47,8 +47,11 @@ const ACHIEVEMENTS = [
   { id: 'xp_1000', title: '1000 XP', desc: '1000 ta tajriba balli to\'plang', icon: '🏆', xp: 50, check: s => s.xp >= 1000 },
 ];
 
+let _achCache=null;
+
 function checkAchievements() {
   const earned = getAchievements();
+  if(_achCache&&_achCache.earnedCount===earned.length&&_achCache.timer>Date.now()-2000)return[];
   const done = (() => { try { return JSON.parse(localStorage.getItem('eng_done') || '[]') } catch { return [] } })();
   const stats = (() => { try { return JSON.parse(localStorage.getItem('eng_appStats') || '{}') } catch { return {} } })();
   const speakHistory = (() => { try { return JSON.parse(localStorage.getItem('eng_speakHistory') || '[]') } catch { return [] } })();
@@ -98,6 +101,7 @@ function checkAchievements() {
     }
   });
 
+  _achCache={earnedCount:getAchievements().length,timer:Date.now()};
   return newAchievements;
 }
 

@@ -72,7 +72,7 @@ function toast(msg,type='info',duration=3500){
 }
 
 async function flp(){
-  const t=gt();if(!t)return;
+  const t=gt();if(!t||!navigator.onLine)return;
   try{
     const d=await af('/progress',{},{silent:true});
     if(d&&d.progress){

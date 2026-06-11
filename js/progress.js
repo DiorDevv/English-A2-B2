@@ -50,6 +50,7 @@ const months=[
   {n:4,cls:'mh-4',title:'B2 Mustahkamlash — Advanced, Yakuniy',goal:'B2 / IELTS 5.5+'},
 ];
 
+const ALL_LESSONS=window.ALL_LESSONS_DATA||[];
 const LS=window.P||'eng_';
 function getDone(){return gll('done')||[]}
 function setDone(id){const d=getDone();if(!d.includes(id)){d.push(id);sll('done',d);recordActivity('lesson');}updateProgress();renderLessonHeader();updateNavBtns()}
