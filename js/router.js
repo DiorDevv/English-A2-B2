@@ -58,11 +58,8 @@ var LESSONS=[];
 
     /* Dashboard */
     if(!hash||hash==='dashboard'||hash==='admin'){
-      if(typeof viewTransition==='function')viewTransition('root');
-      if(typeof rD==='function'){
-        if(hash==='admin'&&typeof rA==='function')rA();
-        else rD();
-      }
+      if(hash==='admin'&&typeof rA==='function'){if(typeof viewTransition==='function')viewTransition('root');rA()}
+      else if(typeof rD==='function')rD();
       if(typeof updateSidebarActive==='function')updateSidebarActive();
       return;
     }

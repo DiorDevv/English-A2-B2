@@ -309,13 +309,14 @@ async function rD(){
   renderDashSidebar();
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
-  rU();
   await flp();
   if (typeof checkAchievements === 'function') checkAchievements();
   if (!_dashViewSetByUser) _dashView = 'home';
   _dashViewSetByUser = false;
   updateSidebarActive();
   rU();
+  const rootEl=document.getElementById('root');
+  if(rootEl&&(rootEl.style.display==='none'||rootEl.classList.contains('view-exit'))&&typeof viewTransition==='function')viewTransition('root');
 }
 /* ── Sidebar yuklanganda darhol render bo'ladi (rD() dan oldin) ── */
 if(document.readyState==='loading'){
