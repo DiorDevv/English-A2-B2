@@ -309,6 +309,7 @@ async function rD(){
   renderDashSidebar();
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
+  rU();
   await flp();
   if (typeof checkAchievements === 'function') checkAchievements();
   if (!_dashViewSetByUser) _dashView = 'home';
