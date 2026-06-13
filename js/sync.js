@@ -95,11 +95,6 @@ async function fetchProgress(){
   const _sD=setDone;
   setDone=function(id){
     if (!isSpeakDone(id)) {
-      const sh = getSpeakHistory();
-      const hasSpeaking = sh.some(h => h.lessonId === id);
-      if (!hasSpeaking) {
-        if (!confirm(`⚠️ Bu dars uchun speaking mashqi bajarilmagan. Ingliz tilida gapirish amaliyotsiz rivojlanmaydi. Davom etasizmi?`)) return false;
-      }
       setSpeakDone(id);
     }
     const wasDone = isDone(id);

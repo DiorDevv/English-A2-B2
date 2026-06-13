@@ -147,7 +147,7 @@ document.addEventListener('touchend',e=>{
 },{passive:true});
 
 function toggleDone(){
-  if(!currentLesson)return;
+  if(!currentLesson){try{window.toast('Dars ochilmagan','error')}catch(e){}return}
   const id=currentLesson.id;
   if(isDone(id)){
     if(isLessonLocked(id+1)){
@@ -155,22 +155,22 @@ function toggleDone(){
       localStorage.setItem('eng_startLesson',String(next));
       af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).catch(()=>{});
       markDirty();updateNavBtns();nextLesson();
-      try{window.toast('Dars tugatildi! 🎉','success');}catch(e){}
+      try{window.toast('Dars tugatildi! 🎉','success')}catch(e){}
     }else{
       const done=getDone(),idx=done.indexOf(id);
-      if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
+      if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done))}
       markDirty();
       updateProgress();renderLessonHeader();updateNavBtns();
       const btn=document.querySelector('.mark-done-btn');
-      if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';}
-      try{window.toast('Belgi olib tashlandi','warning');}catch(e){}
+      if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash'}
+      try{window.toast('Belgi olib tashlandi','warning')}catch(e){}
     }
   }else{
-    try{var ok=setDone(id);}catch(e){console.error('setDone error:',e);ok=false}
-    if(!ok)return;
+    try{var ok=setDone(id)}catch(e){console.error('setDone error:',e);ok=false}
+    if(!ok){try{window.toast('Darsni tugatishda xatolik','error')}catch(e){}return}
     if(id<22)nextLesson();
     var btn=document.querySelector('.mark-done-btn');
-    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';}
-    try{window.toast('Dars tugatildi! 🎉','success');}catch(e){}
+    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash'}
+    try{window.toast('Dars tugatildi! 🎉','success')}catch(e){}
   }
 }
