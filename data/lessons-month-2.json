@@ -1,0 +1,2604 @@
+[
+  {
+    "id": 8,
+    "month": 2,
+    "week": "5-hafta",
+    "level": "A2+",
+    "duration": "90 min",
+    "icon": "🔮",
+    "title": "Future: Will & Going to",
+    "uzbekTitle": "Kelasi Zamon",
+    "color": "coral",
+    "objectives": [
+      "will va going to farqini to'liq tushunish",
+      "Spontan qarorlar uchun will ishlatish",
+      "Rejalashtirilgan niyatlar uchun going to ishlatish",
+      "Bashorat qilishni o'rganish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  Ingliz tilida kelasi zamoni ifodalashning bir necha usuli bor. Eng asosiy ikkitasi — <strong>will</strong> va <strong>going to</strong>. Ularning farqini bilish B1 darajasi uchun juda muhim.<br><br>\n  <strong>Eslatma:</strong> Rejalashtirilgan kelajak uchun <strong>Present Continuous</strong> (I am meeting friends tonight) ham ishlatiladi. Bu haqda 3-darsda o'rgangansiz — unda aniq vaqt va joy bilan rejalar ifodalanadi, going to esa niyat/maqsadni, will esa spontan qaror va bashoratni bildiradi.\n</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">WILL</div>\n    <div class=\"use-title\">Spontan qaror (o'sha zahoti)</div>\n    <div class=\"use-desc\">Gaplashayotgan paytda qabul qilingan qaror — oldindan rejalashtirilmagan.</div>\n    <span class=\"ex-sentence\">A: The phone is ringing! B: I'll get it!</span>\n    <span class=\"ex-sentence\">I'll have the chicken, please. (restoranda)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">WILL</div>\n    <div class=\"use-title\">Bashorat (dalilsiz)</div>\n    <div class=\"use-desc\">Shaxsiy fikr, taxmin — aniq dalil yo'q, faqat so'zlovchi shunday o'ylaydi.</div>\n    <span class=\"ex-sentence\">I think it will rain tomorrow.</span>\n    <span class=\"ex-sentence\">She'll probably pass the exam.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">GOING TO</div>\n    <div class=\"use-title\">Oldindan rejalashtirilgan niyat</div>\n    <div class=\"use-desc\">Allaqachon qaror qilingan, oldindan rejalashtirilgan harakat.</div>\n    <span class=\"ex-sentence\">I'm going to study medicine at university.</span>\n    <span class=\"ex-sentence\">We're going to move to a new apartment next month.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">GOING TO</div>\n    <div class=\"use-title\">Bashorat (aniq dalil bilan)</div>\n    <div class=\"use-desc\">Ko'rayotgan dalilga asoslanib qilingan bashorat.</div>\n    <span class=\"ex-sentence\">Look at those clouds — it's going to rain!</span>\n    <span class=\"ex-sentence\">He's driving too fast — he's going to crash!</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Tasdiq</th><th>Inkor</th><th>So'roq</th></tr>\n  <tr><td>will</td><td><code>I will / I'll work</code></td><td><code>I won't work</code></td><td><code>Will you work?</code></td></tr>\n  <tr><td>going to</td><td><code>I am going to work</code></td><td><code>I'm not going to work</code></td><td><code>Are you going to work?</code></td></tr>\n</table>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She will goes to the party.",
+        "correction": "She will go to the party.",
+        "explanation": "will dan keyin fe'l asl shaklda (go) ishlatiladi, -s qo'shilmaydi."
+      },
+      {
+        "mistake": "I am going to buying a new car.",
+        "correction": "I am going to buy a new car.",
+        "explanation": "going to dan keyin fe'l asl shaklda (buy) ishlatiladi, -ing emas."
+      },
+      {
+        "mistake": "Look at the clouds! It will rain.",
+        "correction": "Look at the clouds! It's going to rain.",
+        "explanation": "Aniq ko'rinadigan dalil bo'lsa going to ishlatiladi, will emas."
+      }
+    ],
+    "tips": [
+      "will — spontan qaror, va'da, dalilsiz bashorat",
+      "going to — oldindan rejalashtirilgan niyat, dalilli bashorat",
+      "won't = will not, hech qachon willn't emas"
+    ],
+    "formulas": [
+      {
+        "label": "will tasdiq",
+        "text": "S + will + V1 (asl shakl)"
+      },
+      {
+        "label": "will inkor",
+        "text": "S + won't + V1 (asl shakl)"
+      },
+      {
+        "label": "going to",
+        "text": "S + am/is/are + going to + V1"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "What are your plans for the weekend?"
+      },
+      {
+        "speaker": "B",
+        "text": "I'm going to visit my grandparents. What about you?"
+      },
+      {
+        "speaker": "A",
+        "text": "I'm not sure yet. I think I will stay home and relax."
+      },
+      {
+        "speaker": "B",
+        "text": "That sounds nice. Will you study English?"
+      },
+      {
+        "speaker": "A",
+        "text": "Yes, I will practice my grammar. I'm going to watch English movies too."
+      }
+    ],
+    "writingPrompts": [
+      "Kelasi yil uchun rejalaringiz haqida yozing (going to ishlatib)",
+      "5 yildan keyin hayot qanday bo'ladi deb o'ylaysiz? (will ishlatib)"
+    ],
+    "examples": [
+      {
+        "en": "I will help you with your homework.",
+        "uz": "Men sizga uy vazifangizda yordam beraman.",
+        "note": "will — va'da"
+      },
+      {
+        "en": "She is going to study medicine at university.",
+        "uz": "U universitetda tibbiyot o'qimoqchi.",
+        "note": "going to — oldindan rejalashtirilgan"
+      },
+      {
+        "en": "Look at those clouds! It's going to rain.",
+        "uz": "Qarang bulutlarga! Yomg'ir yog'adi.",
+        "note": "going to — dalilli bashorat"
+      },
+      {
+        "en": "I think you will pass the exam easily.",
+        "uz": "Menimcha, siz imtihondan oson o'tasiz.",
+        "note": "will — dalilsiz bashorat"
+      },
+      {
+        "en": "I'll have the pasta, please.",
+        "uz": "Men makaron olaman, iltimos.",
+        "note": "will — spontan qaror"
+      },
+      {
+        "en": "We won't be late — don't worry.",
+        "uz": "Biz kechikmaymiz — xavotir olmang.",
+        "note": "won't — inkor"
+      },
+      {
+        "en": "Will you marry me?",
+        "uz": "Menga turmushga chiqasizmi?",
+        "note": "will — taklif"
+      },
+      {
+        "en": "By 2028, I am going to start my own business.",
+        "uz": "2028-yilga kelib o'z biznesimni boshlayman.",
+        "note": "going to — uzoq muddatli reja"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "will yoki going to?",
+        "desc": "To'g'ri shaklni tanlab yozing.",
+        "questions": [
+          {
+            "q": "A: The phone is ringing! B: I ___ (get) it!",
+            "a": "will get"
+          },
+          {
+            "q": "She ___ (study) law — she already applied.",
+            "a": "is going to study"
+          },
+          {
+            "q": "I think it ___ (rain) tomorrow.",
+            "a": "will rain"
+          },
+          {
+            "q": "We ___ (move) to a new house next month.",
+            "a": "are going to move"
+          },
+          {
+            "q": "Don't worry, I ___ (help) you.",
+            "a": "will help"
+          }
+        ]
+      },
+      {
+        "title": "Inkor va so'roq shakllar",
+        "desc": "Gaplarni inkor yoki so'roqqa o'tkazing.",
+        "questions": [
+          {
+            "q": "She will come to the party. (inkor) → She ___ come.",
+            "a": "won't"
+          },
+          {
+            "q": "He is going to buy a car. (so'roq) → ___ he going to buy a car?",
+            "a": "Is"
+          },
+          {
+            "q": "They will finish on time. (so'roq) → ___ they finish on time?",
+            "a": "Will"
+          },
+          {
+            "q": "I am going to travel. (inkor) → I'm ___ going to travel.",
+            "a": "not"
+          },
+          {
+            "q": "We will be late. (inkor) → We ___ be late.",
+            "a": "won't"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'Going to' qachon ishlatiladi?",
+        "opts": [
+          "Spontan qaror",
+          "Hozirgi harakat",
+          "Oldindan rejalashtirilgan niyat",
+          "O'tgan voqea"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'will' ning inkor shakli:",
+        "opts": [
+          "willn't",
+          "willn't not",
+          "don't will",
+          "will not / won't"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'Look at the clouds! It ___ rain.' To'g'ri variant:",
+        "opts": [
+          "will",
+          "going to",
+          "goes to",
+          "is going to"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'I'll help you.' — bu qanday ma'no?",
+        "opts": [
+          "Reja",
+          "Va'da",
+          "Bashorat",
+          "O'tmish"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'won't' = ?",
+        "opts": [
+          "will not to",
+          "willn't",
+          "will not",
+          "will not going"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Qaysi gapda 'going to' to'g'ri ishlatilgan?",
+        "opts": [
+          "I am going to study",
+          "I going to study",
+          "I go to study",
+          "I will going to study"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'She ___ a doctor when she grows up.' (bashorat, dalilsiz) To'g'ri:",
+        "opts": [
+          "is going to be",
+          "will be",
+          "goes to be",
+          "being"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'By' bilan qanday ma'no beriladi?",
+        "opts": [
+          "...gacha",
+          "...dan beri",
+          "...davomida",
+          "...keyin"
+        ],
+        "a": 0
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "future",
+        "pos": "n",
+        "def": "kelajak",
+        "ex": "What are your future plans?"
+      },
+      {
+        "word": "prediction",
+        "pos": "n",
+        "def": "bashorat",
+        "ex": "The weather prediction is wrong."
+      },
+      {
+        "word": "promise",
+        "pos": "n",
+        "def": "va'da",
+        "ex": "I made a promise to study hard."
+      },
+      {
+        "word": "plan",
+        "pos": "n/v",
+        "def": "reja / rejalashtirmoq",
+        "ex": "I have a plan for the summer."
+      },
+      {
+        "word": "intention",
+        "pos": "n",
+        "def": "niyat, maqsad",
+        "ex": "It was not my intention to hurt you."
+      },
+      {
+        "word": "decision",
+        "pos": "n",
+        "def": "qaror",
+        "ex": "I made a sudden decision."
+      },
+      {
+        "word": "spontaneous",
+        "pos": "adj",
+        "def": "o'z-o'zidan, spontan",
+        "ex": "It was a spontaneous decision."
+      },
+      {
+        "word": "probably",
+        "pos": "adv",
+        "def": "ehtimol, katta ehtimol bilan",
+        "ex": "I will probably visit you."
+      },
+      {
+        "word": "hope",
+        "pos": "v/n",
+        "def": "umid qilmoq",
+        "ex": "I hope to see you soon."
+      },
+      {
+        "word": "expect",
+        "pos": "v",
+        "def": "kutmoq, taxmin qilmoq",
+        "ex": "I expect good results."
+      },
+      {
+        "word": "sure",
+        "pos": "adj",
+        "def": "aniq, ishonchli",
+        "ex": "Are you sure about this?"
+      },
+      {
+        "word": "guarantee",
+        "pos": "v",
+        "def": "kafolatlamoq",
+        "ex": "I guarantee you will improve."
+      },
+      {
+        "word": "arrange",
+        "pos": "v",
+        "def": "tartibga solmoq, rejalashtirmoq",
+        "ex": "We arranged to meet at 5."
+      },
+      {
+        "word": "schedule",
+        "pos": "v/n",
+        "def": "jadval / rejalashtirmoq",
+        "ex": "I scheduled a meeting."
+      },
+      {
+        "word": "eventually",
+        "pos": "adv",
+        "def": "oxir-oqibat",
+        "ex": "We will eventually succeed."
+      },
+      {
+        "word": "likely",
+        "pos": "adj/adv",
+        "def": "ehtimol, mumkin",
+        "ex": "It is likely to rain."
+      },
+      {
+        "word": "forecast",
+        "pos": "n/v",
+        "def": "bashorat qilmoq",
+        "ex": "The weather forecast says it will be sunny."
+      },
+      {
+        "word": "aim",
+        "pos": "n/v",
+        "def": "maqsad / intilmoq",
+        "ex": "I aim to finish this course."
+      },
+      {
+        "word": "target",
+        "pos": "n/v",
+        "def": "maqsad, nishon",
+        "ex": "Set a target for yourself."
+      },
+      {
+        "word": "achieve",
+        "pos": "v",
+        "def": "erishmoq",
+        "ex": "I will achieve my goals."
+      }
+    ],
+    "speaking": [
+      "Kelasi yil uchun rejalaringiz qanday? (going to ishlatib)",
+      "5 yildan keyin hayotingiz qanday bo'ladi deb o'ylaysiz? (will ishlatib)",
+      "Biror kishiga va'da bering va taklif qiling (will ishlatib)"
+    ],
+    "modelAnswer": "Next year, I am going to enter university. I am going to study computer science. I will work hard to get good grades. I will practice English every day. I think I will achieve all my goals.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Future — will vs going to. Rules: 1) Explain in Uzbek. 2) 'going to' = plans/evidence, 'will' = spontaneous/predictions. 3) Cover 'shall' for offers/suggestions. 4) Contrast: 'I'll help' (spontaneous) vs 'I'm going to help' (planned). 5) Ask about future plans and spontaneous decisions."
+  },
+  {
+    "id": 9,
+    "month": 2,
+    "week": "5-hafta",
+    "level": "A2+",
+    "duration": "90 min",
+    "icon": "🛡️",
+    "title": "Modal Verbs 1: can/could/may/might",
+    "uzbekTitle": "Modal Fe'llar 1: Qobiliyat va Ruxsat",
+    "color": "coral",
+    "objectives": [
+      "can/could bilan qobiliyat ifodalashni o'rganish",
+      "may/could bilan ruxsat so'rashni o'rganish",
+      "might bilan ehtimollik bildirishni o'rganish",
+      "Modal fe'llarning asosiy qoidalarini tushunish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (PP).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Zaif (30-40%)</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>O'rtacha (50%)</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Mumkin (50-60%)</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She can speaks three languages.",
+        "correction": "She can speak three languages.",
+        "explanation": "can dan keyin fe'l asl shaklda (speak) ishlatiladi."
+      },
+      {
+        "mistake": "I can to swim.",
+        "correction": "I can swim.",
+        "explanation": "Modal fe'llardan keyin to ishlatilmaydi."
+      },
+      {
+        "mistake": "He doesn't can swim.",
+        "correction": "He can't swim.",
+        "explanation": "can ning inkori can't, doesn't can emas."
+      }
+    ],
+    "tips": [
+      "can — hozirgi qobiliyat va norasmiy ruxsat",
+      "could — otmishdagi qobiliyat, muloyim so'rov",
+      "may — rasmiy ruxsat, ehtimol (50%)",
+      "might — zaif ehtimol (30-40%)"
+    ],
+    "formulas": [
+      {
+        "label": "Qobiliyat (hozir)",
+        "text": "S + can/can't + V1"
+      },
+      {
+        "label": "Qobiliyat (o'tmish)",
+        "text": "S + could/couldn't + V1"
+      },
+      {
+        "label": "Ruxsat",
+        "text": "Can/Could/May + S + V1?"
+      },
+      {
+        "label": "Ehtimollik",
+        "text": "S + may/might/could + V1"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Can you speak any foreign languages?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, I can speak English and a little Turkish."
+      },
+      {
+        "speaker": "A",
+        "text": "That's impressive! Could you help me practice English?"
+      },
+      {
+        "speaker": "B",
+        "text": "Of course! May I suggest we meet twice a week?"
+      },
+      {
+        "speaker": "A",
+        "text": "Sure! I might bring my friend too if that's okay."
+      }
+    ],
+    "writingPrompts": [
+      "O'z qobiliyatlaringiz haqida yozing (can/can't)",
+      "Biror kishiga muloyim so'rovlar yozing (could va may)"
+    ],
+    "examples": [
+      {
+        "en": "I can swim very well.",
+        "uz": "Men juda yaxshi suza olaman.",
+        "note": "can — hozirgi qobiliyat"
+      },
+      {
+        "en": "Could you open the window, please?",
+        "uz": "Derazani ochsangiz boladimi?",
+        "note": "could — muloyim so'rov"
+      },
+      {
+        "en": "May I come in?",
+        "uz": "Kirish mumkinmi?",
+        "note": "may — rasmiy ruxsat"
+      },
+      {
+        "en": "It might rain later, so take an umbrella.",
+        "uz": "Keyinroq yomgir yogishi mumkin, soyabon oling.",
+        "note": "might — zaif ehtimol"
+      },
+      {
+        "en": "She could run very fast when she was young.",
+        "uz": "U yoshligida juda tez yugura olardi.",
+        "note": "could — otmishdagi qobiliyat"
+      },
+      {
+        "en": "I can't drive a car yet.",
+        "uz": "Men hali mashina hayday olmayman.",
+        "note": "can't — qobiliyat yoqligi"
+      },
+      {
+        "en": "You may leave early today.",
+        "uz": "Bugun erta ketishingiz mumkin.",
+        "note": "may — ruxsat berish"
+      },
+      {
+        "en": "She could be at home right now.",
+        "uz": "U hozir uyda bolishi mumkin.",
+        "note": "could — ehtimollik"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "can, could yoki may?",
+        "desc": "Togri modal felni yozing.",
+        "questions": [
+          {
+            "q": "I ___ speak three languages. (qobiliyat)",
+            "a": "can"
+          },
+          {
+            "q": "___ I use your phone, please? (muloyim so'rov)",
+            "a": "Could"
+          },
+          {
+            "q": "She ___ swim when she was four. (otmishdagi qobiliyat)",
+            "a": "could"
+          },
+          {
+            "q": "May I sit here? (rasmiy ruxsat)",
+            "a": "May"
+          },
+          {
+            "q": "It ___ snow later. (ehtimol 30%)",
+            "a": "might"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping",
+        "desc": "Har bir gapdagi xatoni tuzating.",
+        "questions": [
+          {
+            "q": "He can to swim. → He can swim. (Xato: ___ )",
+            "a": "to"
+          },
+          {
+            "q": "She cans speak French. → She ___ speak French.",
+            "a": "can"
+          },
+          {
+            "q": "He doesn't can come. → He ___ come.",
+            "a": "can't"
+          },
+          {
+            "q": "I could to help you. → I could help you. (Xato: ___ )",
+            "a": "to"
+          },
+          {
+            "q": "May you help me? → ___ you help me?",
+            "a": "Could"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Can qanday manoda ishlatilmaydi?",
+        "opts": [
+          "Ruxsat",
+          "Otmishdagi qobiliyat",
+          "Qobiliyat",
+          "Taklif"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Muloyim so'rov uchun qaysi modal eng mos?",
+        "opts": [
+          "can",
+          "might",
+          "could",
+          "must"
+        ],
+        "a": 2
+      },
+      {
+        "q": "May I come in? — bu qanday mano?",
+        "opts": [
+          "Qobiliyat",
+          "Majburiyat",
+          "Ehtimol",
+          "Ruxsat"
+        ],
+        "a": 3
+      },
+      {
+        "q": "might va may farqi:",
+        "opts": [
+          "might kuchsizroq ehtimol",
+          "Farqi yoq",
+          "may kuchsizroq",
+          "might o'tmish"
+        ],
+        "a": 0
+      },
+      {
+        "q": "He can to drive. Xato nima?",
+        "opts": [
+          "drive noto'g'ri",
+          "can orniga could",
+          "Xato yoq",
+          "can dan keyin to kerak emas"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Could you help me? — bu ___",
+        "opts": [
+          "Muloyim so'rov",
+          "Qobiliyat so'rovi",
+          "O'tmish so'rovi",
+          "Rasmiy buyruq"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Qaysi modal felga -s qoshiladi?",
+        "opts": [
+          "can",
+          "could",
+          "hech qaysi",
+          "may"
+        ],
+        "a": 2
+      },
+      {
+        "q": "She ___ be at work — I'm not sure. (50% ehtimol)",
+        "opts": [
+          "might",
+          "may",
+          "can't",
+          "must"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ability",
+        "pos": "n",
+        "def": "qobiliyat",
+        "ex": "She has great ability in languages."
+      },
+      {
+        "word": "permission",
+        "pos": "n",
+        "def": "ruxsat",
+        "ex": "You need permission to enter."
+      },
+      {
+        "word": "possibility",
+        "pos": "n",
+        "def": "ehtimollik, imkoniyat",
+        "ex": "There is a possibility of rain."
+      },
+      {
+        "word": "polite",
+        "pos": "adj",
+        "def": "muloyim, xushmuomala",
+        "ex": "Be polite when asking for help."
+      },
+      {
+        "word": "request",
+        "pos": "n/v",
+        "def": "so'rov / so'ramoq",
+        "ex": "Can I make a request?"
+      },
+      {
+        "word": "offer",
+        "pos": "v/n",
+        "def": "taklif qilmoq / taklif",
+        "ex": "Can I offer you some tea?"
+      },
+      {
+        "word": "suggestion",
+        "pos": "n",
+        "def": "taklif",
+        "ex": "That's a good suggestion."
+      },
+      {
+        "word": "capable",
+        "pos": "adj",
+        "def": "qodir, layoqatli",
+        "ex": "She is capable of great things."
+      },
+      {
+        "word": "talent",
+        "pos": "n",
+        "def": "istedod",
+        "ex": "He has a talent for music."
+      },
+      {
+        "word": "allow",
+        "pos": "v",
+        "def": "ruxsat bermoq",
+        "ex": "My parents allow me to go out."
+      },
+      {
+        "word": "fluent",
+        "pos": "adj",
+        "def": "ravon, yaxshi gapira oladigan",
+        "ex": "She is fluent in three languages."
+      },
+      {
+        "word": "manage",
+        "pos": "v",
+        "def": "udamoq, qila olmoq",
+        "ex": "I can manage this task alone."
+      },
+      {
+        "word": "possibility",
+        "pos": "n",
+        "def": "ehtimollik, imkoniyat",
+        "ex": "There is a possibility of rain."
+      },
+      {
+        "word": "request",
+        "pos": "n/v",
+        "def": "so'rov / so'ramoq",
+        "ex": "Can I make a request?"
+      },
+      {
+        "word": "offer",
+        "pos": "v/n",
+        "def": "taklif qilmoq / taklif",
+        "ex": "Can I offer you some coffee?"
+      },
+      {
+        "word": "permit",
+        "pos": "v",
+        "def": "ruxsat bermoq",
+        "ex": "Smoking is not permitted here."
+      },
+      {
+        "word": "probable",
+        "pos": "adj",
+        "def": "ehtimol, bolishi mumkin",
+        "ex": "It's probable that she will come."
+      },
+      {
+        "word": "unable",
+        "pos": "adj",
+        "def": "qodir emas",
+        "ex": "He is unable to attend the meeting."
+      },
+      {
+        "word": "skilful",
+        "pos": "adj",
+        "def": "mahoratli, usta",
+        "ex": "She is a skilful negotiator."
+      },
+      {
+        "word": "eligible",
+        "pos": "adj",
+        "def": "haqli, munosib",
+        "ex": "You are eligible to apply."
+      },
+      {
+        "word": "barely",
+        "pos": "adv",
+        "def": "zorga, arang",
+        "ex": "I could barely hear the speaker."
+      },
+      {
+        "word": "dare",
+        "pos": "v",
+        "def": "jur'at etmoq",
+        "ex": "How dare you say that?"
+      },
+      {
+        "word": "uncertain",
+        "pos": "adj",
+        "def": "noaniq, ishonchsiz",
+        "ex": "The outcome is still uncertain."
+      },
+      {
+        "word": "potential",
+        "pos": "adj/n",
+        "def": "potensial, salohiyatli",
+        "ex": "He has the potential to lead."
+      },
+      {
+        "word": "likely",
+        "pos": "adj",
+        "def": "ehtimoli bor",
+        "ex": "It's likely to rain today."
+      },
+      {
+        "word": "confident",
+        "pos": "adj",
+        "def": "ishonchli",
+        "ex": "She is confident she can win."
+      }
+    ],
+    "speaking": [
+      "Nima qila olasiz va qila olmaysiz? (can/can't)",
+      "Bolaligingizda nima qila olardingiz? (could)",
+      "Ruxsat sorang (can, could, may)"
+    ],
+    "modelAnswer": "I can speak English and a little Russian. I can't play any musical instruments. I could run very fast when I was at school. Could you help me practice my English? I might visit an English-speaking country next year.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 1 — can, could, may, might. Rules: 1) Explain in Uzbek. 2) can = ability/ informal permission, could = past ability/polite. 3) may = formal permission, might = weak possibility. 4) Emphasize: no -s/-ed after modals. 5) 'be able to' = can in other tenses. 6) Ask about abilities and possibilities."
+  },
+  {
+    "id": 10,
+    "month": 2,
+    "week": "6-hafta",
+    "level": "A2+",
+    "duration": "90 min",
+    "icon": "⚖️",
+    "title": "Modal Verbs 2: must/have to/should",
+    "uzbekTitle": "Modal Fe'llar 2: Majburiyat va Maslahat",
+    "color": "coral",
+    "objectives": [
+      "must va have to farqini tushunish",
+      "should bilan maslahat berishni o'rganish",
+      "mustn't va don't have to farqini bilish",
+      "Vaziyatga mos modal fe'lni tanlash"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Must, have to, should</strong> — majburiyat, zaruriyat va maslahat bildiruvchi modal fe'llar. <strong>Must</strong> — ichki majburiyat, <strong>have to</strong> — tashqi majburiyat, <strong>should</strong> — maslahat.\n</div>\n\n<div class=\"section-label\">1. Kuchli majburiyat (Strong Obligation)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">MUST</div>\n    <div class=\"use-title\">Ichki zaruriyat (internal)</div>\n    <div class=\"use-desc\">So'zlovchining shaxsiy fikri. O'zi uchun muhim deb bilgan narsa.</div>\n    <span class=\"ex-sentence\">I must finish this project tonight.</span>\n    <span class=\"ex-sentence\">You must see that film — it's amazing!</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">HAVE TO</div>\n    <div class=\"use-title\">Tashqi zaruriyat (external)</div>\n    <div class=\"use-desc\">Qonun, qoida, boshqa odam talabi. So'zlovchining ixtiyorida emas.</div>\n    <span class=\"ex-sentence\">I have to wear a uniform at work.</span>\n    <span class=\"ex-sentence\">She has to wake up at 5 AM for her job.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">2. Taqiq vs Majburiy emas</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>mustn't</td><td>Taqiqlangan — qilish mumkin emas</td><td>You mustn't smoke here. It's forbidden.</td></tr>\n  <tr><td>don't have to</td><td>Majburiy emas — ixtiyoriy</td><td>You don't have to come if you're busy.</td></tr>\n</table>\n\n<div class=\"section-label\">3. Maslahat (Advice)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">SHOULD</div>\n    <div class=\"use-title\">Tavsiya va maslahat</div>\n    <div class=\"use-desc\">\"Yaxshi bo'lardi\" ma'nosida. Kuchli majburiyat emas.</div>\n    <span class=\"ex-sentence\">You should study more for the exam.</span>\n    <span class=\"ex-sentence\">You shouldn't eat so much sugar.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">OUGHT TO</div>\n    <div class=\"use-title\">Axloqiy majburiyat</div>\n    <div class=\"use-desc\">Should bilan bir xil, lekin rasmiyroq. \"To\" qo'shiladi.</div>\n    <span class=\"ex-sentence\">You ought to apologize to her.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">HAD BETTER</div>\n    <div class=\"use-title\">Kuchli ogohlantirish</div>\n    <div class=\"use-desc\">\"Qilmasang yomon bo'ladi\" — salbiy oqibat bor.</div>\n    <span class=\"ex-sentence\">You'd better hurry, or you'll miss the bus.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">4. O'tgan zamon</div>\n<table class=\"structure-table\">\n  <tr><th>Zamon</th><th>Modal</th><th>Misol</th></tr>\n  <tr><td>Hozirgi</td><td>must</td><td>I must go now.</td></tr>\n  <tr><td>O'tgan</td><td>had to</td><td>I had to go yesterday.</td></tr>\n  <tr><td>Maslahat (o'tgan)</td><td>should have + V3</td><td>I should have studied more.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Muhim farq:</strong> must — shaxsiy fikr, have to — tashqi qoidalar.<br>\n    <strong>O'tgan zamonda</strong> must ishlatilmaydi — had to ishlatiladi.<br>\n    <strong>mustn't ≠ don't have to</strong> — bu eng keng tarqalgan xato!\n  </div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "You must to wear a seatbelt.",
+        "correction": "You must wear a seatbelt.",
+        "explanation": "must dan keyin to ishlatilmaydi."
+      },
+      {
+        "mistake": "You mustn't do it if you don't want to.",
+        "correction": "You don't have to do it if you don't want to.",
+        "explanation": "mustn't = taqiq, don't have to = majburiy emas."
+      }
+    ],
+    "tips": [
+      "must — ichki zaruriyat (men shunday deyman)",
+      "have to — tashqi zaruriyat (qonun/qoida)",
+      "should — maslahat (yaxshi bolardi)",
+      "mustn't — taqiq, don't have to — majburiy emas"
+    ],
+    "formulas": [
+      {
+        "label": "Majburiyat",
+        "text": "S + must/have to + V1"
+      },
+      {
+        "label": "Taqiq",
+        "text": "S + mustn't + V1 (qilish mumkin emas!)"
+      },
+      {
+        "label": "Majburiy emas",
+        "text": "S + don't/doesn't have to + V1"
+      },
+      {
+        "label": "Maslahat",
+        "text": "S + should/shouldn't + V1"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "I have to wear a uniform at work. It's the company rule."
+      },
+      {
+        "speaker": "B",
+        "text": "Really? I don't have to wear one at my office."
+      },
+      {
+        "speaker": "A",
+        "text": "You're lucky! I think I should look for a new job."
+      },
+      {
+        "speaker": "B",
+        "text": "You must do what makes you happy!"
+      },
+      {
+        "speaker": "A",
+        "text": "You're right. I mustn't stay somewhere I don't enjoy."
+      }
+    ],
+    "writingPrompts": [
+      "Hayotingizdagi qoidalar va majburiyatlar haqida yozing (must, have to, don't have to)",
+      "Bir kishiga maslahat bering (should/shouldn't)"
+    ],
+    "examples": [
+      {
+        "en": "I must finish this project tonight.",
+        "uz": "Men bu loyihani bugun kechasi tugatishim kerak.",
+        "note": "must — ichki zaruriyat"
+      },
+      {
+        "en": "You have to wear a seatbelt in the car.",
+        "uz": "Mashinada kamar taqish shart.",
+        "note": "have to — qonun/qoida"
+      },
+      {
+        "en": "You should drink more water every day.",
+        "uz": "Har kuni koproq suv ichishingiz kerak.",
+        "note": "should — maslahat"
+      },
+      {
+        "en": "You mustn't smoke in the hospital.",
+        "uz": "Kasalxonada chekish taqiqlangan.",
+        "note": "mustn't — taqiq"
+      },
+      {
+        "en": "You don't have to come if you're busy.",
+        "uz": "Band bolsangiz, kelishingiz shart emas.",
+        "note": "don't have to — majburiy emas"
+      },
+      {
+        "en": "Students must respect their teachers.",
+        "uz": "Talabalar oqituvchilarni hurmat qilishi shart.",
+        "note": "must — umumiy qoida"
+      },
+      {
+        "en": "I have to wake up at 6 AM every day.",
+        "uz": "Har kuni 6 da uygonishim kerak.",
+        "note": "have to — tashqi sabab"
+      },
+      {
+        "en": "You shouldn't eat too much sugar.",
+        "uz": "Kop shakar yemasligingiz kerak.",
+        "note": "shouldn't — salbiy maslahat"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "must yoki have to?",
+        "desc": "Togri modal felni tanlang.",
+        "questions": [
+          {
+            "q": "I ___ go now — my mom is calling. (ichki)",
+            "a": "must"
+          },
+          {
+            "q": "We ___ wear uniforms at school. (qoida)",
+            "a": "have to"
+          },
+          {
+            "q": "You ___ see that film — it's amazing! (kuchli tavsiya)",
+            "a": "must"
+          },
+          {
+            "q": "She ___ work on Saturdays. (ish beruvchi talabi)",
+            "a": "has to"
+          },
+          {
+            "q": "___ I help you with that? (taklif)",
+            "a": "Shall"
+          }
+        ]
+      },
+      {
+        "title": "mustn't yoki don't have to?",
+        "desc": "Togri variantni yozing.",
+        "questions": [
+          {
+            "q": "You ___ touch that — it's dangerous!",
+            "a": "mustn't"
+          },
+          {
+            "q": "You ___ come to the party if you don't want to.",
+            "a": "don't have to"
+          },
+          {
+            "q": "Students ___ cheat on exams.",
+            "a": "mustn't"
+          },
+          {
+            "q": "We ___ leave now — we have plenty of time.",
+            "a": "don't have to"
+          },
+          {
+            "q": "You ___ use your phone while driving.",
+            "a": "mustn't"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "must va have to farqi:",
+        "opts": [
+          "must=tashqi, have to=ichki",
+          "farqi yoq",
+          "must=ichki, have to=tashqi",
+          "must=o'tmish"
+        ],
+        "a": 2
+      },
+      {
+        "q": "You ___ smoke here — it's prohibited.",
+        "opts": [
+          "don't have to",
+          "shouldn't",
+          "mustn't",
+          "can't"
+        ],
+        "a": 2
+      },
+      {
+        "q": "You ___ come if youre busy.",
+        "opts": [
+          "don't have to",
+          "mustn't",
+          "shouldn't",
+          "can't"
+        ],
+        "a": 0
+      },
+      {
+        "q": "must ning otgan zamon shakli:",
+        "opts": [
+          "musted",
+          "had to",
+          "must have",
+          "musted to"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Maslahat uchun qaysi modal ishlatiladi?",
+        "opts": [
+          "must",
+          "have to",
+          "can",
+          "should"
+        ],
+        "a": 3
+      },
+      {
+        "q": "You should study more. — bu ___",
+        "opts": [
+          "maslahat",
+          "buyruq",
+          "taqiq",
+          "majburiyat"
+        ],
+        "a": 0
+      },
+      {
+        "q": "He doesn't has to work. Xato nima?",
+        "opts": [
+          "has→must",
+          "work→works",
+          "Xato yoq",
+          "doesn't has→doesn't have"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Kuchli tavsiya uchun qaysi modal eng mos?",
+        "opts": [
+          "should",
+          "must",
+          "might",
+          "could"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "obligation",
+        "pos": "n",
+        "def": "majburiyat",
+        "ex": "You have an obligation to tell the truth."
+      },
+      {
+        "word": "necessity",
+        "pos": "n",
+        "def": "zaruriyat",
+        "ex": "Food is a basic necessity."
+      },
+      {
+        "word": "advice",
+        "pos": "n",
+        "def": "maslahat",
+        "ex": "Take my advice and study hard."
+      },
+      {
+        "word": "recommend",
+        "pos": "v",
+        "def": "tavsiya qilmoq",
+        "ex": "I recommend this book."
+      },
+      {
+        "word": "require",
+        "pos": "v",
+        "def": "talab qilmoq",
+        "ex": "The job requires experience."
+      },
+      {
+        "word": "prohibit",
+        "pos": "v",
+        "def": "taqiqlamoq",
+        "ex": "Smoking is prohibited."
+      },
+      {
+        "word": "forbidden",
+        "pos": "adj",
+        "def": "taqiqlangan",
+        "ex": "Entry is forbidden."
+      },
+      {
+        "word": "rule",
+        "pos": "n",
+        "def": "qoida",
+        "ex": "Follow the rules."
+      },
+      {
+        "word": "law",
+        "pos": "n",
+        "def": "qonun",
+        "ex": "It's against the law."
+      },
+      {
+        "word": "responsibility",
+        "pos": "n",
+        "def": "masuliyat",
+        "ex": "It's your responsibility."
+      },
+      {
+        "word": "compulsory",
+        "pos": "adj",
+        "def": "majburiy",
+        "ex": "Wearing a seatbelt is compulsory."
+      },
+      {
+        "word": "optional",
+        "pos": "adj",
+        "def": "ixtiyoriy",
+        "ex": "The course is optional."
+      },
+      {
+        "word": "recommendation",
+        "pos": "n",
+        "def": "tavsiya",
+        "ex": "I followed his recommendation."
+      },
+      {
+        "word": "regulation",
+        "pos": "n",
+        "def": "qoida, tartib",
+        "ex": "Company regulations require ID cards."
+      },
+      {
+        "word": "duty",
+        "pos": "n",
+        "def": "burch, vazifa",
+        "ex": "It is my duty to report this."
+      },
+      {
+        "word": "assign",
+        "pos": "v",
+        "def": "tayinlamoq, topshirmoq",
+        "ex": "The teacher assigned homework."
+      },
+      {
+        "word": "essential",
+        "pos": "adj",
+        "def": "zaruriy, muhim",
+        "ex": "Water is essential for life."
+      },
+      {
+        "word": "voluntary",
+        "pos": "adj",
+        "def": "ixtiyoriy",
+        "ex": "Participation is voluntary."
+      },
+      {
+        "word": "mandatory",
+        "pos": "adj",
+        "def": "majburiy",
+        "ex": "Attendance is mandatory."
+      },
+      {
+        "word": "advisable",
+        "pos": "adj",
+        "def": "tavsiya etiladigan",
+        "ex": "It's advisable to book early."
+      },
+      {
+        "word": "neglect",
+        "pos": "v",
+        "def": "e'tiborsiz qoldirmoq",
+        "ex": "Don't neglect your duties."
+      },
+      {
+        "word": "oblige",
+        "pos": "v",
+        "def": "majbur qilmoq",
+        "ex": "We are obliged to follow rules."
+      },
+      {
+        "word": "enforce",
+        "pos": "v",
+        "def": "tatbiq etmoq",
+        "ex": "The law must be enforced."
+      },
+      {
+        "word": "deadline",
+        "pos": "n",
+        "def": "muddat, oxirgi kun",
+        "ex": "The deadline is next Friday."
+      },
+      {
+        "word": "requirement",
+        "pos": "n",
+        "def": "talab, shart",
+        "ex": "English is a requirement for this job."
+      },
+      {
+        "word": "responsible",
+        "pos": "adj",
+        "def": "mas'uliyatli",
+        "ex": "He is responsible for the project."
+      }
+    ],
+    "speaking": [
+      "Hayotingizda qanday qoidalar bor? (have to)",
+      "Bir kishiga maslahat bering (should)",
+      "Nima taqiqlangan? (mustn't)"
+    ],
+    "modelAnswer": "I have to wake up early every morning because my classes start at 8 AM. I must finish my homework before evening. I should exercise more to stay healthy. I must not use my phone during lessons. You don't have to come if you're busy.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 2 — must, have to, should. Rules: 1) Explain in Uzbek. 2) must = internal obligation, have to = external, should = advice. 3) mustn't = prohibition, don't have to = not necessary. 4) 'should' is weaker than 'must'. 5) 'had to' for past of must. 6) Ask about rules and give advice scenarios."
+  },
+  {
+    "id": 11,
+    "month": 2,
+    "week": "6-hafta",
+    "level": "B1",
+    "duration": "90 min",
+    "icon": "✅",
+    "title": "Present Perfect",
+    "uzbekTitle": "Tugallangan Hozirgi Zamon",
+    "color": "coral",
+    "objectives": [
+      "Present Perfect ni qachon ishlatishni to'liq tushunish",
+      "have/has + past participle shaklini yasash",
+      "for, since, already, yet, just, ever, never signal so'zlarini o'rganish",
+      "Past Simple bilan farqini boshlash"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Present Perfect</strong> — o'tmishda bo'lgan, lekin hozirgi zamonga aloqasi bor voqealarni ifodalaydi. Bu \"o'tgan va hozirgi zamon ko'prigi.\" Aniq bir vaqtni ko'rsatmaydi — faqat \"hayotda bir marta\" yoki \"natijasi hozir ko'rinadi\" degan ma'noni beradi.\n</div>\n<div class=\"section-label\">Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">1</div>\n    <div class=\"use-title\">Hayotiy tajriba (ever/never)</div>\n    <span class=\"ex-sentence\">Have you ever eaten sushi? — Yes, I have.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">2</div>\n    <div class=\"use-title\">Natijasi hozir ko'rinadi (already/yet)</div>\n    <span class=\"ex-sentence\">I've already finished the report.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">3</div>\n    <div class=\"use-title\">For va Since bilan davomiylik</div>\n    <span class=\"ex-sentence\">I've lived here for 5 years. / since 2019.</span>\n    <div class=\"use-desc\" style=\"margin-top:4px\"><strong>Muhim:</strong> \"I've lived here for 5 years\" = hali ham shu yerda yashayman (davom etadi).<br>\n    \"I lived there for 5 years\" = o'tmishda yashaganman, endi yashamayman. Bu farq PP va PS ning eng muhim farqidir!</div>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">4</div>\n    <div class=\"use-title\">Yaqinda sodir bo'lgan (just/recently)</div>\n    <span class=\"ex-sentence\">I've just received some great news!</span>\n  </div>\n</div>\n<div class=\"section-label\">Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th>Shaxs</th><th>Tasdiq</th><th>Inkor</th><th>So'roq</th></tr>\n  <tr><td>I/You/We/They</td><td>have + PP</td><td>haven't + PP</td><td>Have ... + PP?</td></tr>\n  <tr><td>He/She/It</td><td>has + PP</td><td>hasn't + PP</td><td>Has ... + PP?</td></tr>\n</table>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">already (tasdiq)</span>\n  <span class=\"signal-chip\">yet (inkor/so'roq)</span>\n  <span class=\"signal-chip\">just (yaqinda)</span>\n  <span class=\"signal-chip\">ever (so'roq)</span>\n  <span class=\"signal-chip\">never (inkor)</span>\n  <span class=\"signal-chip\">for (muddat)</span>\n  <span class=\"signal-chip\">since (boshlanish)</span>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "I have seen him yesterday.",
+        "correction": "I saw him yesterday.",
+        "explanation": "'yesterday' aniq vaqt — Past Simple talab qiladi."
+      },
+      {
+        "mistake": "She has went to the store.",
+        "correction": "She has gone to the store.",
+        "explanation": "To'g'ri PP: go → gone (went emas)."
+      }
+    ],
+    "tips": [
+      "Present Perfect — hozirgi zamon bilan boglangan o'tmish",
+      "for — vaqt davomiyligi uchun, since — boshlanish nuqtasi uchun",
+      "ever — har qanday vaqtda, never — hech qachon, just — hozirgina, already — allaqachon, yet — hali",
+      "have/has + V3 (Past Participle)"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "I/You/We/They have + V3 | He/She/It has + V3"
+      },
+      {
+        "label": "Inkor",
+        "text": "I/You/We/They haven't + V3 | He/She/It hasn't + V3"
+      },
+      {
+        "label": "Soroq",
+        "text": "Have I/you/we/they + V3? | Has he/she/it + V3?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Have you ever been to London?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, I have! I've visited it twice."
+      },
+      {
+        "speaker": "A",
+        "text": "That's great! Have you seen the Big Ben?"
+      },
+      {
+        "speaker": "B",
+        "text": "Of course! I've already taken lots of photos."
+      },
+      {
+        "speaker": "A",
+        "text": "I haven't been there yet, but I hope to go someday."
+      }
+    ],
+    "examples": [
+      {
+        "en": "I have visited Paris three times.",
+        "uz": "Men Parijga uch marta borganman.",
+        "note": "Tajriba — hozirgi hayot davomida"
+      },
+      {
+        "en": "She has just finished her homework.",
+        "uz": "U hozirgina uy vazifasini tugatdi.",
+        "note": "just — hozirgina"
+      },
+      {
+        "en": "We haven't seen that movie yet.",
+        "uz": "Biz bu filmni hali kormadik.",
+        "note": "yet — hali (inkor/so'roq)"
+      },
+      {
+        "en": "Have you ever eaten sushi?",
+        "uz": "Hech qachon sushi yeganmisiz?",
+        "note": "ever — har qanday vaqtda"
+      },
+      {
+        "en": "He has already left for work.",
+        "uz": "U allaqachon ishga ketdi.",
+        "note": "already — allaqachon"
+      },
+      {
+        "en": "I have lived here for five years.",
+        "uz": "Men bu yerda besh yil yashaganman.",
+        "note": "for + vaqt davomiyligi"
+      },
+      {
+        "en": "She has known him since 2020.",
+        "uz": "U uni 2020 yildan beri taniydi.",
+        "note": "since + boshlanish nuqtasi"
+      },
+      {
+        "en": "We have already booked our tickets.",
+        "uz": "Biz allaqachon chiptalarni bron qilganmiz.",
+        "note": "already — tasdiq gapda"
+      },
+      {
+        "en": "Have you ever tried Vietnamese food?",
+        "uz": "Hech qachon Vyetnam ovqatini sinab korganmisiz?",
+        "note": "ever — umumiy tajriba so'rovi"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Present Perfect yasang",
+        "desc": "Felni Present Perfectda yozing.",
+        "questions": [
+          {
+            "q": "I ___ (visit) Italy.",
+            "a": "have visited"
+          },
+          {
+            "q": "She ___ (not/eat) breakfast yet.",
+            "a": "hasn't eaten"
+          },
+          {
+            "q": "___ you ever ___ (see) a whale?",
+            "a": "Have/seen"
+          },
+          {
+            "q": "We ___ (live) here since 2015.",
+            "a": "have lived"
+          },
+          {
+            "q": "He ___ (just/finish) his exam.",
+            "a": "has just finished"
+          }
+        ]
+      },
+      {
+        "title": "for yoki since?",
+        "desc": "Togri sozni yozing: for yoki since.",
+        "questions": [
+          {
+            "q": "I've known her ___ 2018.",
+            "a": "since"
+          },
+          {
+            "q": "They've been married ___ ten years.",
+            "a": "for"
+          },
+          {
+            "q": "He's worked here ___ he graduated.",
+            "a": "since"
+          },
+          {
+            "q": "We've waited ___ two hours.",
+            "a": "for"
+          },
+          {
+            "q": "She's studied English ___ she was 10.",
+            "a": "since"
+          }
+        ]
+      },
+      {
+        "title": "Savollar tuzing (ever/never)",
+        "desc": "Berilgan so'zlardan Present Perfect da so'roq gap tuzing.",
+        "questions": [
+          {
+            "q": "you / ever / be / to London → ___",
+            "a": "Have you ever been to London"
+          },
+          {
+            "q": "she / ever / eat / sushi → ___",
+            "a": "Has she ever eaten sushi"
+          },
+          {
+            "q": "they / ever / see / that film → ___",
+            "a": "Have they ever seen that film"
+          },
+          {
+            "q": "he / ever / drive / a car → ___",
+            "a": "Has he ever driven a car"
+          },
+          {
+            "q": "you / ever / meet / a celebrity → ___",
+            "a": "Have you ever met a celebrity"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Present Perfect qanday yasaladi?",
+        "opts": [
+          "V2",
+          "will + V1",
+          "have/has + V3",
+          "am/is/are + Ving"
+        ],
+        "a": 2
+      },
+      {
+        "q": "yet qanday gapda ishlatiladi?",
+        "opts": [
+          "Inkor/Soroq",
+          "Tasdiq",
+          "Faqat so'roq",
+          "Faqat inkor"
+        ],
+        "a": 0
+      },
+      {
+        "q": "already ning manosi:",
+        "opts": [
+          "Hozirgina",
+          "Allaqachon",
+          "Hali",
+          "Hech qachon"
+        ],
+        "a": 1
+      },
+      {
+        "q": "for va since farqi:",
+        "opts": [
+          "for+nuqta, since+davom",
+          "farqi yoq",
+          "for+davom, since+nuqta",
+          "for=o'tmish, since=hozir"
+        ],
+        "a": 2
+      },
+      {
+        "q": "I have went to the store. Xato nima?",
+        "opts": [
+          "went→gone",
+          "have→has",
+          "to→at",
+          "Xato yoq"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Present Perfect ning signal wordlaridan biri emas?",
+        "opts": [
+          "just",
+          "already",
+          "ever",
+          "yesterday"
+        ],
+        "a": 3
+      },
+      {
+        "q": "I have lived here ___ 2019.",
+        "opts": [
+          "for",
+          "from",
+          "ago",
+          "since"
+        ],
+        "a": 3
+      },
+      {
+        "q": "She ___ (never/be) to the new museum yet.",
+        "opts": [
+          "never went",
+          "has never been",
+          "never was",
+          "is never"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "experience",
+        "pos": "n",
+        "def": "tajriba",
+        "ex": "I have a lot of experience in teaching."
+      },
+      {
+        "word": "lifetime",
+        "pos": "n",
+        "def": "hayot davomida",
+        "ex": "It was the trip of a lifetime."
+      },
+      {
+        "word": "achievement",
+        "pos": "n",
+        "def": "yutuq",
+        "ex": "This is my greatest achievement."
+      },
+      {
+        "word": "already",
+        "pos": "adv",
+        "def": "allaqachon",
+        "ex": "I have already finished."
+      },
+      {
+        "word": "yet",
+        "pos": "adv",
+        "def": "hali (inkor/so'roq)",
+        "ex": "Have you finished yet?"
+      },
+      {
+        "word": "just",
+        "pos": "adv",
+        "def": "hozirgina",
+        "ex": "I have just arrived."
+      },
+      {
+        "word": "ever",
+        "pos": "adv",
+        "def": "hech qachon (so'roq)",
+        "ex": "Have you ever been there?"
+      },
+      {
+        "word": "never",
+        "pos": "adv",
+        "def": "hech qachon",
+        "ex": "I have never seen that."
+      },
+      {
+        "word": "recently",
+        "pos": "adv",
+        "def": "yakinlarda",
+        "ex": "I have recently started learning."
+      },
+      {
+        "word": "lately",
+        "pos": "adv",
+        "def": "oxirgi paytlarda",
+        "ex": "Have you seen him lately?"
+      },
+      {
+        "word": "accomplish",
+        "pos": "v",
+        "def": "amalga oshirmoq, erishmoq",
+        "ex": "I have accomplished all my goals."
+      },
+      {
+        "word": "improvement",
+        "pos": "n",
+        "def": "yaxshilanish",
+        "ex": "I have seen great improvement."
+      },
+      {
+        "word": "throughout",
+        "pos": "prep/adv",
+        "def": "davomida, boylab",
+        "ex": "I have lived here throughout my life."
+      },
+      {
+        "word": "up to now",
+        "pos": "phrase",
+        "def": "hozingacha",
+        "ex": "Up to now, I have read 10 books."
+      },
+      {
+        "word": "so far",
+        "pos": "phrase",
+        "def": "hozingacha, hozirgacha",
+        "ex": "So far, everything is going well."
+      },
+      {
+        "word": "acquire",
+        "pos": "v",
+        "def": "qolga kiritmoq",
+        "ex": "I have acquired new skills."
+      },
+      {
+        "word": "undergo",
+        "pos": "v",
+        "def": "boshdan kechirmoq",
+        "ex": "She has undergone surgery twice."
+      },
+      {
+        "word": "witness",
+        "pos": "v",
+        "def": "guvoh bolmoq",
+        "ex": "Have you witnessed an accident?"
+      },
+      {
+        "word": "commit",
+        "pos": "v",
+        "def": "qilmoq, ozini bagishlamoq",
+        "ex": "He has committed a mistake."
+      },
+      {
+        "word": "prepare",
+        "pos": "v",
+        "def": "tayyorlanmoq",
+        "ex": "I have prepared everything."
+      },
+      {
+        "word": "arrange",
+        "pos": "v",
+        "def": "uyushtirmoq",
+        "ex": "We have arranged a meeting."
+      },
+      {
+        "word": "prove",
+        "pos": "v",
+        "def": "isbotlamoq",
+        "ex": "She has proved herself."
+      },
+      {
+        "word": "deserve",
+        "pos": "v",
+        "def": "sazovor bolmoq",
+        "ex": "You have deserved this award."
+      },
+      {
+        "word": "establish",
+        "pos": "v",
+        "def": "tashkil etmoq",
+        "ex": "They have established a company."
+      },
+      {
+        "word": "occur",
+        "pos": "v",
+        "def": "sodir bolmoq",
+        "ex": "Has the event occurred yet?"
+      }
+    ],
+    "writingPrompts": [
+      "Bu yil qilgan ishlaringiz haqida yozing (Present Perfect bilan)",
+      "Hayotingizda hech qachon qilmagan narsalaringiz haqida yozing"
+    ],
+    "speaking": [
+      "Hayotingizda eng qiziq tajribangiz nima? (ever)",
+      "Bu yil nima qilgansiz?",
+      "Qanday ovqat hech qachon yemagansiz? (never)"
+    ],
+    "modelAnswer": "I have visited many interesting places in my life. I have been to Istanbul twice. I have never been to Europe. I have tried many different foods. I have also learned two foreign languages so far.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect. Rules: 1) Explain in Uzbek. 2) have/has + V3 for life experiences and recent events. 3) Signal words: ever, never, just, already, yet, for, since. 4) Emphasize: no specific time mentioned. 5) 'been' vs 'gone' difference. 6) Ask about life experiences. 7) Correct 'I have went' type mistakes."
+  },
+  {
+    "id": 12,
+    "month": 2,
+    "week": "7-hafta",
+    "level": "B1",
+    "duration": "90 min",
+    "icon": "⚖️",
+    "title": "Present Perfect vs Past Simple",
+    "uzbekTitle": "PP va PS Farqi",
+    "color": "coral",
+    "objectives": [
+      "Present Perfect va Past Simple ni qachon tanlashni bilish",
+      "Aniq vaqt vs noaniq vaqt tushunchasini o'rganish",
+      "Amaliy gaplarda ikkalasini to'g'ri ishlatish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  Bu ingliz o'rganuvchilar uchun <strong>eng qiyin mavzulardan biri</strong>. Asosiy farq: <strong>Past Simple</strong> = aniq tugallangan o'tmish, <strong>Present Perfect</strong> = hozirgi zamonga aloqador o'tmish.\n</div>\n\n<div class=\"section-label\">Asosiy farq — bir sahifada</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Present Perfect</th><th>Past Simple</th></tr>\n  <tr><td>Vaqt</td><td>Noaniq — vaqt aytilmaydi</td><td>Aniq — vaqt aytiladi yoki ma'lum</td></tr>\n  <tr><td>Hozir bilan bog'liq?</td><td>Ha — natijasi hozir muhim</td><td>Yo'q — butunlay o'tmish</td></tr>\n  <tr><td>Signal so'zlar</td><td>never, ever, just, already, yet, for, since</td><td>yesterday, ago, last, in 2015, when</td></tr>\n  <tr><td>Misol</td><td>I've seen that film. (men bilaman)</td><td>I saw it yesterday. (qachon? kecha)</td></tr>\n</table>\n\n<div class=\"section-label\">1. Present Perfect — hayotiy tajribalar</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">I have visited Paris three times.</div><div class=\"ex-uz\">Vaqt muhim emas — hayotda uch marta borganman.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">She has never eaten sushi.</div><div class=\"ex-uz\">U hayotida hech qachon sushi yemagan.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Have you ever seen a whale?</div><div class=\"ex-uz\">Hech qachon kit korgansanmi? (hayotiy tajriba)</div></div></div>\n</div>\n\n<div class=\"section-label\">2. Past Simple — aniq o'tmish voqealari</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">I visited Paris in 2019.</div><div class=\"ex-uz\">2019 yilda borganman — aniq yil.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">She ate sushi yesterday.</div><div class=\"ex-uz\">Kecha yegan — aniq vaqt.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Did you see the whale? When was it?</div><div class=\"ex-uz\">Kordingmi? Qachon? — aniq vaqt so'ralyapti.</div></div></div>\n</div>\n\n<div class=\"section-label\">3. Natija hozir ko'rinadi (PP) vs Tugagan voqea (PS)</div>\n<table class=\"structure-table\">\n  <tr><th>Situatsiya</th><th>PP — natija hozir muhim</th><th>PS — voqea o'tmishda</th></tr>\n  <tr><td>Kalit yo'qoldi</td><td>I've lost my keys. (hozir topolmayapman)</td><td>I lost my keys yesterday. (hozir topdim)</td></tr>\n  <tr><td>Mashina</td><td>He has bought a car. (hozir masha bor)</td><td>He bought a car last month. (o'tmishdagi voqea)</td></tr>\n  <tr><td>Film</td><td>I've seen that film. (bilaman, gapira olaman)</td><td>I saw that film on Friday. (qachon korganim aniq)</td></tr>\n</table>\n\n<div class=\"section-label\">4. Murakkab nuance: \"today\" va \"this morning\"</div>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"warning-text\">\n    Kalit so'zga qarab emas, <strong>vaqt davri tugaganmi yoki tugamaganmi</strong> ga qarab tanlang:<br>\n    <em>I saw him today.</em> — PS (bugun ko'rgan vaqtni eslayman)<br>\n    <em>I've seen him today.</em> — PP (natija: u hozir bu yerda)<br>\n    <em>I saw him this morning.</em> — PS (ertalab allaqachon o'tdi)<br>\n    <em>I've seen him this morning.</em> — PP (ertalab hali tugamagan)\n  </div>\n</div>\n\n<div class=\"section-label\">5. \"Been\" vs \"Gone\"</div>\n<table class=\"structure-table\">\n  <tr><th>So'z</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>have been to</td><td>Borgan va qaytgan</td><td>She has been to London. (hozir qaytib kelgan)</td></tr>\n  <tr><td>have gone to</td><td>Borib, hali qaytmagan</td><td>She has gone to London. (hozir u London-da)</td></tr>\n</table>\n\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    <strong>Oltin qoida:</strong> Aniq vaqt (yesterday, in 2015, last week, when, ago) → <strong>Past Simple</strong>.<br>\n    Vaqt muhim emas, natija hozir muhim → <strong>Present Perfect</strong>.\n  </div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "I have seen him yesterday.",
+        "correction": "I saw him yesterday.",
+        "explanation": "yesterday aniq vaqt — Past Simple talab qiladi."
+      },
+      {
+        "mistake": "She didn't finish her homework yet.",
+        "correction": "She hasn't finished her homework yet.",
+        "explanation": "yet bilan Present Perfect ishlatiladi."
+      }
+    ],
+    "tips": [
+      "Past Simple — tugallangan o'tmish, aniq vaqt bilan",
+      "Present Perfect — o'tmish, lekin hozirga aloqador",
+      "PS: yesterday, last week, in 2010, ago",
+      "PP: ever, never, just, already, yet, for, since"
+    ],
+    "formulas": [
+      {
+        "label": "Past Simple",
+        "text": "S + V2/V-ed (didn't + V1)"
+      },
+      {
+        "label": "Present Perfect",
+        "text": "S + have/has + V3 (haven't/hasn't + V3)"
+      },
+      {
+        "label": "Soroq",
+        "text": "Did + S + V1? / Have/Has + S + V3?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Did you watch the football match last night?"
+      },
+      {
+        "speaker": "B",
+        "text": "No, I haven't watched any matches this week."
+      },
+      {
+        "speaker": "A",
+        "text": "You missed a great game! I've never seen such a comeback."
+      },
+      {
+        "speaker": "B",
+        "text": "I've been busy lately. I started a new project on Monday."
+      },
+      {
+        "speaker": "A",
+        "text": "Oh, I see. Have you finished it yet?"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I saw that film yesterday.",
+        "uz": "Men bu filmni kecha kordim.",
+        "note": "PS — aniq o'tmish vaqt (yesterday)"
+      },
+      {
+        "en": "I have seen that film already.",
+        "uz": "Men bu filmni allaqachon korib bolganman.",
+        "note": "PP — hozirgacha bolgan tajriba"
+      },
+      {
+        "en": "She lived in New York for 3 years.",
+        "uz": "U Nyu-Yorkda 3 yil yashadi.",
+        "note": "PS — otmishda tugagan"
+      },
+      {
+        "en": "She has lived in New York for 3 years.",
+        "uz": "U Nyu-Yorkda 3 yil yashagan (hali ham yashaydi).",
+        "note": "PP — hozirgacha davom etadi"
+      },
+      {
+        "en": "Did you eat breakfast this morning? (now 11 AM)",
+        "uz": "Bugun ertalab nonushta qildingizmi?",
+        "note": "PS — ertalab tugagan vaqt"
+      },
+      {
+        "en": "Have you eaten breakfast? (now 11 AM)",
+        "uz": "Nonushta qildingizmi?",
+        "note": "PP — hozirgi natija muhim"
+      },
+      {
+        "en": "Last year I went to Spain.",
+        "uz": "Otgan yil Ispaniyaga bordim.",
+        "note": "PS — otgan yil aniq vaqt"
+      },
+      {
+        "en": "I have always wanted to visit Spain.",
+        "uz": "Men doim Ispaniyaga borishni xohlaganman.",
+        "note": "PP — always bilan, hozirgacha"
+      },
+      {
+        "en": "She started her job in January.",
+        "uz": "U yanvarda ish boshladi.",
+        "note": "PS — aniq vaqt"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "PS yoki PP?",
+        "desc": "Togri zamonni tanlang.",
+        "questions": [
+          {
+            "q": "I ___ (visit) my grandmother yesterday.",
+            "a": "visited"
+          },
+          {
+            "q": "I ___ (never/be) to Japan.",
+            "a": "have never been"
+          },
+          {
+            "q": "She ___ (buy) a new car last week.",
+            "a": "bought"
+          },
+          {
+            "q": "We ___ (already/see) that movie.",
+            "a": "have already seen"
+          },
+          {
+            "q": "He ___ (not/finish) his homework yet.",
+            "a": "hasn't finished"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping",
+        "desc": "Har bir gapdagi zamon xatosini tuzating.",
+        "questions": [
+          {
+            "q": "I have seen him yesterday. → I ___ him yesterday.",
+            "a": "saw"
+          },
+          {
+            "q": "She didn't finished her work. → She didn't ___ her work.",
+            "a": "finish"
+          },
+          {
+            "q": "Did you ever ate sushi? → Have you ever ___ sushi?",
+            "a": "eaten"
+          },
+          {
+            "q": "He has lived there in 2010. → He ___ there in 2010.",
+            "a": "lived"
+          },
+          {
+            "q": "I never visited London. → I have never ___ London.",
+            "a": "visited"
+          }
+        ]
+      },
+      {
+        "title": "To'g'ri zamonni tanlang va gapni to'ldiring",
+        "desc": "Vaziyatga qarab Past Simple yoki Present Perfect ishlating.",
+        "questions": [
+          {
+            "q": "I ___ (live) in Tashkent since 2015.",
+            "a": "have lived"
+          },
+          {
+            "q": "She ___ (move) to the US in 2010.",
+            "a": "moved"
+          },
+          {
+            "q": "___ you ever ___ (try) Korean food?",
+            "a": "Have/tried"
+          },
+          {
+            "q": "We ___ (not/finish) the project yet.",
+            "a": "haven't finished"
+          },
+          {
+            "q": "I ___ (see) that movie last week.",
+            "a": "saw"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Past Simple qachon ishlatiladi?",
+        "opts": [
+          "Aniq o'tmish vaqt",
+          "Hozirgi natija",
+          "Kelajak",
+          "Davomiy harakat"
+        ],
+        "a": 0
+      },
+      {
+        "q": "I have seen that film. — bu qaysi zaman?",
+        "opts": [
+          "PS",
+          "PC",
+          "PF",
+          "PP"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'Ago' qaysi zamon bilan ishlatiladi?",
+        "opts": [
+          "PP",
+          "PS",
+          "PC",
+          "PF"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Kecha nima qildingiz? — qaysi zamon?",
+        "opts": [
+          "PP",
+          "will",
+          "PC",
+          "PS"
+        ],
+        "a": 3
+      },
+      {
+        "q": "She ___ in London since 2020.",
+        "opts": [
+          "has lived",
+          "lived",
+          "was living",
+          "lives"
+        ],
+        "a": 0
+      },
+      {
+        "q": "I ___ (work) here since 2015 — qaysi zamon?",
+        "opts": [
+          "worked",
+          "was working",
+          "have worked",
+          "had worked"
+        ],
+        "a": 2
+      },
+      {
+        "q": "She ___ (graduate) in 2018 — qaysi zamon?",
+        "opts": [
+          "has graduated",
+          "was graduating",
+          "graduated",
+          "had graduated"
+        ],
+        "a": 2
+      },
+      {
+        "q": "___ you ___ (eat) breakfast yet?",
+        "opts": [
+          "Did, eat",
+          "Have, eaten",
+          "Are, eating",
+          "Do, eat"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "ago",
+        "pos": "adv",
+        "def": "... oldin",
+        "ex": "I met her two years ago."
+      },
+      {
+        "word": "last",
+        "pos": "adj/adv",
+        "def": "otgan",
+        "ex": "I saw him last week."
+      },
+      {
+        "word": "yesterday",
+        "pos": "adv",
+        "def": "kecha",
+        "ex": "It happened yesterday."
+      },
+      {
+        "word": "recent",
+        "pos": "adj",
+        "def": "yakin, oxirgi",
+        "ex": "This is a recent photo."
+      },
+      {
+        "word": "complete",
+        "pos": "adj/v",
+        "def": "tugallangan / tugatmoq",
+        "ex": "The project is complete."
+      },
+      {
+        "word": "finished",
+        "pos": "adj",
+        "def": "tugagan",
+        "ex": "I am finished with my work."
+      },
+      {
+        "word": "result",
+        "pos": "n/v",
+        "def": "natija",
+        "ex": "What was the result?"
+      },
+      {
+        "word": "specific",
+        "pos": "adj",
+        "def": "aniq",
+        "ex": "Give me a specific time."
+      },
+      {
+        "word": "general",
+        "pos": "adj",
+        "def": "umumiy",
+        "ex": "In general, it was good."
+      },
+      {
+        "word": "connect",
+        "pos": "v",
+        "def": "boglamoq",
+        "ex": "This connects to the present."
+      },
+      {
+        "word": "clarify",
+        "pos": "v",
+        "def": "aniqlashtirmoq",
+        "ex": "Could you clarify the difference?"
+      },
+      {
+        "word": "distinguish",
+        "pos": "v",
+        "def": "farqlamoq, ajratmoq",
+        "ex": "Distinguish between PS and PP."
+      },
+      {
+        "word": "action",
+        "pos": "n",
+        "def": "harakat",
+        "ex": "The action happened in the past."
+      },
+      {
+        "word": "situation",
+        "pos": "n",
+        "def": "vaziyat, holat",
+        "ex": "The situation has changed now."
+      },
+      {
+        "word": "context",
+        "pos": "n",
+        "def": "kontekst",
+        "ex": "Choose the tense based on context."
+      },
+      {
+        "word": "indicate",
+        "pos": "v",
+        "def": "korsatmoq, bildirmoq",
+        "ex": "The sign indicates the exit."
+      },
+      {
+        "word": "contrast",
+        "pos": "n/v",
+        "def": "farq, taqqoslamoq",
+        "ex": "There's a clear contrast."
+      },
+      {
+        "word": "period",
+        "pos": "n",
+        "def": "davr, vaqt oraligi",
+        "ex": "She lived there for a short period."
+      },
+      {
+        "word": "duration",
+        "pos": "n",
+        "def": "davomiylik",
+        "ex": "The duration is 4 months."
+      },
+      {
+        "word": "signal",
+        "pos": "n/v",
+        "def": "signal, belgi",
+        "ex": "The word ago signals past simple."
+      },
+      {
+        "word": "emphasize",
+        "pos": "v",
+        "def": "ta'kidlamoq",
+        "ex": "He emphasized the importance."
+      },
+      {
+        "word": "relevant",
+        "pos": "adj",
+        "def": "tegishli, aloqador",
+        "ex": "Is this still relevant?"
+      },
+      {
+        "word": "aware",
+        "pos": "adj",
+        "def": "xabardor, biladigan",
+        "ex": "Are you aware of the difference?"
+      },
+      {
+        "word": "previous",
+        "pos": "adj",
+        "def": "oldingi, avvalgi",
+        "ex": "In my previous job I was a teacher."
+      },
+      {
+        "word": "event",
+        "pos": "n",
+        "def": "voqea, hodisa",
+        "ex": "Describe a past event."
+      }
+    ],
+    "writingPrompts": [
+      "O'tgan ta'tilingiz haqida yozing (Past Simple) va sayohatdan nima o'rgandingiz (Present Perfect)",
+      "Bu yilgi yutuqlaringizni o'tgan yil bilan solishtiring"
+    ],
+    "speaking": [
+      "Hayotingizda eng yaxshi va eng yomon tajribangiz nima? (PP)",
+      "O'tgan oyingizni tasvirlang (PP va PS)"
+    ],
+    "modelAnswer": "The best experience I have ever had was traveling to the mountains. I have never seen such beautiful scenery. Last summer, I went there with my family. The worst experience was when I lost my phone last month.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect vs Past Simple. Rules: 1) Explain in Uzbek — this is the hardest topic. 2) PS = finished past with specific time. 3) PP = past connected to present, no specific time. 4) The 'today/this morning' nuance with completed vs ongoing time periods. 5) Signal words comparison: ago/yesterday → PS, ever/never/yet → PP. 6) Ask to choose correct tense for given sentences. 7) Give pairs of sentences showing the difference."
+  },
+  {
+    "id": 13,
+    "month": 2,
+    "week": "8-hafta",
+    "level": "B1",
+    "duration": "90 min",
+    "icon": "📊",
+    "title": "Adjectives, Adverbs & Comparison",
+    "uzbekTitle": "Sifat, Ravish va Solishtirish",
+    "color": "coral",
+    "objectives": [
+      "Sifatlar (adjectives) va ravishlar (adverbs) farqini tushunish",
+      "Sifatlarni solishtirish darajalarini o'rganish (comparative/superlative)",
+      "Noto'g'ri (irregular) solishtirish shakllarini bilish",
+      "as...as va enough/too bilan solishtirishni o'rganish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Adjectives</strong> (sifatlar) — otlarni ta'riflaydi. <strong>Adverbs</strong> (ravishlar) — fe'llarni, sifatlarni yoki boshqa ravishlarni ta'riflaydi. Bu ikki so'z turkumini adashtirish eng keng tarqalgan xatolardan biri.\n</div>\n\n<div class=\"section-label\">Sifat (Adjective) vs Ravish (Adverb)</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Sifat (Adjective)</th><th>Ravish (Adverb)</th></tr>\n  <tr><td>Nimani ta'riflaydi?</td><td>Noun (ot) ni</td><td>Verb (fe'l), adjective, adverb ni</td></tr>\n  <tr><td>Misol</td><td>She is a <strong>careful</strong> driver.</td><td>She drives <strong>carefully</strong>.</td></tr>\n  <tr><td>Misol</td><td>This is an <strong>easy</strong> test.</td><td>I passed it <strong>easily</strong>.</td></tr>\n  <tr><td>Savol</td><td>What kind? (qanday?)</td><td>How? (qanday qilib?)</td></tr>\n</table>\n\n<div class=\"section-label\">Ravish yasash qoidasi</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    Ko'p sifatlarga <strong>-ly</strong> qo'shiladi: quick → quickly, careful → carefully, bad → badly<br>\n    <strong>Istisnolar:</strong> good → well (❌ goodly), fast → fast (o'zgarmaydi), hard → hard (o'zgarmaydi), early → early\n  </div>\n</div>\n\n<div class=\"section-label\">Solishtirish darajalari — 3 xil usul</div>\n\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">1</div>\n    <div class=\"use-title\">Qisqa sifatlar (1-2 bo'g'in) → -er/-est</div>\n    <span class=\"ex-sentence\">tall → taller → the tallest</span>\n    <span class=\"ex-sentence\">big → bigger → the biggest (undosh harf ikkilanadi)</span>\n    <span class=\"ex-sentence\">happy → happier → the happiest (y → i)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">2</div>\n    <div class=\"use-title\">Uzoq sifatlar (3+ bo'g'in) → more/most</div>\n    <span class=\"ex-sentence\">beautiful → <strong>more</strong> beautiful → <strong>the most</strong> beautiful</span>\n    <span class=\"ex-sentence\">expensive → <strong>more</strong> expensive → <strong>the most</strong> expensive</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">3</div>\n    <div class=\"use-title\">Irregular (qoidaga bo'ysunmaydi)</div>\n    <span class=\"ex-sentence\">good → better → the best</span>\n    <span class=\"ex-sentence\">bad → worse → the worst</span>\n    <span class=\"ex-sentence\">far → farther/further → the farthest/furthest</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Boshqa solishtirish konstruksiyalari</div>\n<table class=\"structure-table\">\n  <tr><th>Konstruksiya</th><th>Formula</th><th>Misol</th></tr>\n  <tr><td>Tenglik</td><td>as + adjective + as</td><td>He is <strong>as tall as</strong> his brother.</td></tr>\n  <tr><td>No-tenglik</td><td>not as + adj + as</td><td>She is <strong>not as tall as</strong> her sister.</td></tr>\n  <tr><td>Kuchayib borish</td><td>the + comp, the + comp</td><td><strong>The more</strong> you study, <strong>the better</strong> you get.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>\"hard\" vs \"hardly\":</strong> She works hard (ko'p ishlaydi). She <strong>hardly</strong> works (zo'rg'a ishlaydi).<br>\n    <strong>Ikki ma'noli ravishlar:</strong> late (kech) — lately (oxirgi paytda); near (yaqin) — nearly (deyarli)\n  </div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She is more taller than me.",
+        "correction": "She is taller than me.",
+        "explanation": "-er va more birga ishlatilmaydi — biri yetarli."
+      },
+      {
+        "mistake": "He runs quick.",
+        "correction": "He runs quickly.",
+        "explanation": "Fe'lni ta'riflash uchun adverb (quickly) kerak — adjective (quick) emas."
+      },
+      {
+        "mistake": "This is the most best day.",
+        "correction": "This is the best day.",
+        "explanation": "most + best — ikkalasi 'eng' ma'nosini beradi, biri yetarli."
+      }
+    ],
+    "tips": [
+      "Adjectives (sifat) — otlarni tasvirlaydi: a beautiful girl",
+      "Adverbs (ravish) — fellarni tasvirlaydi: she sings beautifully",
+      "Comparative (-er/more) — ikki narsani solishtirish",
+      "Superlative (-est/most) — uch va undan ko'p orasida engi"
+    ],
+    "formulas": [
+      {
+        "label": "Adjective → Adverb",
+        "text": "Adj + -ly (slow → slowly), y → -ily (happy → happily)"
+      },
+      {
+        "label": "Comparative",
+        "text": "Adj+er + than (short), more + adj + than (long)"
+      },
+      {
+        "label": "Superlative",
+        "text": "the + adj+est (short), the most + adj (long)"
+      },
+      {
+        "label": "Irregular",
+        "text": "good→better→best, bad→worse→worst, far→farther→farthest"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "This exam is harder than the last one."
+      },
+      {
+        "speaker": "B",
+        "text": "I agree. But you're smarter than me, so you'll do well."
+      },
+      {
+        "speaker": "A",
+        "text": "Not true! You just need to study more carefully."
+      },
+      {
+        "speaker": "B",
+        "text": "You're right. This is the most difficult subject I've ever taken."
+      },
+      {
+        "speaker": "A",
+        "text": "Don't worry. It's also the most interesting one!"
+      }
+    ],
+    "examples": [
+      {
+        "en": "She is a careful driver.",
+        "uz": "U ehtiyotkor haydovchi.",
+        "note": "careful — sifat (otni tasvirlaydi)"
+      },
+      {
+        "en": "She drives carefully.",
+        "uz": "U ehtiyotkorlik bilan haydaydi.",
+        "note": "carefully — ravish (felni tasvirlaydi)"
+      },
+      {
+        "en": "He is taller than his brother.",
+        "uz": "U akasidan balandroq.",
+        "note": "comparative — qisqa sifat"
+      },
+      {
+        "en": "This book is more interesting than that one.",
+        "uz": "Bu kitob anadan qiziqarliroq.",
+        "note": "comparative — uzun sifat"
+      },
+      {
+        "en": "She is the best student in the class.",
+        "uz": "U sinfdagi eng yaxshi talaba.",
+        "note": "superlative — irregular"
+      },
+      {
+        "en": "This is the most expensive car in the showroom.",
+        "uz": "Bu salon eng qimmat mashina.",
+        "note": "superlative — uzun sifat"
+      },
+      {
+        "en": "This exercise is easier than the last one.",
+        "uz": "Bu mashq oldingisidan osonroq.",
+        "note": "comparative — easier"
+      },
+      {
+        "en": "He drives more carefully than his brother.",
+        "uz": "U akasidan ehtiyotkorroq haydaydi.",
+        "note": "adverb comparative — more carefully"
+      },
+      {
+        "en": "It's the least expensive option.",
+        "uz": "Bu eng arzon variant.",
+        "note": "least — qarama-qarshi superlative"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Sifat yoki ravish?",
+        "desc": "Adj yoki Adv ni tanlang.",
+        "questions": [
+          {
+            "q": "She sings ___ (beautiful/beautifully).",
+            "a": "beautifully"
+          },
+          {
+            "q": "He is a ___ (quick/quickly) learner.",
+            "a": "quick"
+          },
+          {
+            "q": "They ran ___ (fast/fastly) to catch the bus.",
+            "a": "fast"
+          },
+          {
+            "q": "She spoke ___ (soft/softly) to the baby.",
+            "a": "softly"
+          },
+          {
+            "q": "This is a ___ (dangerous/dangerously) road.",
+            "a": "dangerous"
+          }
+        ]
+      },
+      {
+        "title": "Comparative yoki Superlative?",
+        "desc": "Togri shaklni yozing.",
+        "questions": [
+          {
+            "q": "He is ___ (tall) than me.",
+            "a": "taller"
+          },
+          {
+            "q": "This is ___ (good) restaurant in town.",
+            "a": "the best"
+          },
+          {
+            "q": "She is ___ (intelligent) than her sister.",
+            "a": "more intelligent"
+          },
+          {
+            "q": "It's ___ (hot) day of the year.",
+            "a": "the hottest"
+          },
+          {
+            "q": "My car is ___ (bad) than yours.",
+            "a": "worse"
+          }
+        ]
+      },
+      {
+        "title": "Gapni to'ldiring — solishtirish",
+        "desc": "Solishtirma darajani to'g'ri qo'llang.",
+        "questions": [
+          {
+            "q": "This book is __ (interesting) than that one.",
+            "a": "more interesting"
+          },
+          {
+            "q": "He is the ___ (good) student in the class.",
+            "a": "best"
+          },
+          {
+            "q": "She runs ___ (fast) than her brother.",
+            "a": "faster"
+          },
+          {
+            "q": "This is the ___ (bad) film I've ever seen.",
+            "a": "worst"
+          },
+          {
+            "q": "My house is not as ___ (big) as yours.",
+            "a": "big"
+          }
+        ]
+      },
+      {
+        "title": "as...as va the...the konstruksiyalari",
+        "desc": "as...as (tenglik) yoki the...the (kuchayib borish) ni qo'llang.",
+        "questions": [
+          {
+            "q": "He is ___ tall ___ his brother.",
+            "a": "as/as"
+          },
+          {
+            "q": "She is not ___ smart ___ her sister.",
+            "a": "as/as"
+          },
+          {
+            "q": "___ more you practice, ___ better you get.",
+            "a": "The/the"
+          },
+          {
+            "q": "This book is ___ interesting ___ that one.",
+            "a": "as/as"
+          },
+          {
+            "q": "___ more you eat, ___ fatter you become.",
+            "a": "The/the"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Ravish (adverb) nimani tasvirlaydi?",
+        "opts": [
+          "Felni",
+          "Otni",
+          "Sifatni",
+          "Sondan keyin"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Qaysi so'z ravish?",
+        "opts": [
+          "Beautiful",
+          "Beautifully",
+          "Beauty",
+          "Beautify"
+        ],
+        "a": 1
+      },
+      {
+        "q": "hardly qanday mano?",
+        "opts": [
+          "Qattiq",
+          "Zorga, deyarli emas",
+          "Qattiqlik bilan",
+          "Har kuni"
+        ],
+        "a": 1
+      },
+      {
+        "q": "good ning comparative shakli:",
+        "opts": [
+          "better",
+          "gooder",
+          "more good",
+          "best"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Qaysi qoidadan ozod (irregular)?",
+        "opts": [
+          "Slow→slower",
+          "Big→bigger",
+          "Beautiful→more beautiful",
+          "Good→better"
+        ],
+        "a": 3
+      },
+      {
+        "q": "She dances ___ (beautiful) — to'g'ri shakl:",
+        "opts": [
+          "beautiful",
+          "more beautiful",
+          "most beautiful",
+          "beautifully"
+        ],
+        "a": 3
+      },
+      {
+        "q": "This is ___ (bad) film I have ever seen.",
+        "opts": [
+          "worse",
+          "badly",
+          "the worst",
+          "baddest"
+        ],
+        "a": 2
+      },
+      {
+        "q": "He is not as tall ___ his brother.",
+        "opts": [
+          "than",
+          "like",
+          "as",
+          "then"
+        ],
+        "a": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "adjective",
+        "pos": "n",
+        "def": "sifat",
+        "ex": "Describe the noun with an adjective."
+      },
+      {
+        "word": "adverb",
+        "pos": "n",
+        "def": "ravish",
+        "ex": "An adverb describes a verb."
+      },
+      {
+        "word": "comparison",
+        "pos": "n",
+        "def": "solishtirish",
+        "ex": "Make a comparison between the two."
+      },
+      {
+        "word": "degree",
+        "pos": "n",
+        "def": "daraja",
+        "ex": "There are three degrees of comparison."
+      },
+      {
+        "word": "irregular",
+        "pos": "adj",
+        "def": "notartibli, ozod",
+        "ex": "Irregular forms must be memorized."
+      },
+      {
+        "word": "intensifier",
+        "pos": "n",
+        "def": "kuchaytiruvchi so'z",
+        "ex": "Very, quite, extremely are intensifiers."
+      },
+      {
+        "word": "equal",
+        "pos": "adj",
+        "def": "teng",
+        "ex": "They are equal in height."
+      },
+      {
+        "word": "similar",
+        "pos": "adj",
+        "def": "oxshash",
+        "ex": "These two are very similar."
+      },
+      {
+        "word": "extreme",
+        "pos": "adj",
+        "def": "juda, eng yuqori",
+        "ex": "She is an extreme perfectionist."
+      },
+      {
+        "word": "modify",
+        "pos": "v",
+        "def": "o'zgartirmoq, aniqlashtirmoq",
+        "ex": "Adverbs modify verbs."
+      },
+      {
+        "word": "comparative",
+        "pos": "adj",
+        "def": "qiyosiy, solishtirma",
+        "ex": "Use the comparative form."
+      },
+      {
+        "word": "superlative",
+        "pos": "adj",
+        "def": "orttirma daraja",
+        "ex": "This is the superlative form."
+      },
+      {
+        "word": "mild",
+        "pos": "adj",
+        "def": "yumshoq, muloyim",
+        "ex": "She has a mild personality."
+      },
+      {
+        "word": "sharp",
+        "pos": "adj",
+        "def": "otkir, keskir",
+        "ex": "He has a sharp mind."
+      },
+      {
+        "word": "elegant",
+        "pos": "adj",
+        "def": "nazokatli, zebo",
+        "ex": "She wore an elegant dress."
+      },
+      {
+        "word": "gradually",
+        "pos": "adv",
+        "def": "asta-sekin",
+        "ex": "The weather gradually improved."
+      },
+      {
+        "word": "extremely",
+        "pos": "adv",
+        "def": "juda, nihoyatda",
+        "ex": "It's extremely hot today."
+      },
+      {
+        "word": "slightly",
+        "pos": "adv",
+        "def": "biroz, salgina",
+        "ex": "She is slightly taller than me."
+      },
+      {
+        "word": "significantly",
+        "pos": "adv",
+        "def": "sezilarli darajada",
+        "ex": "The price increased significantly."
+      },
+      {
+        "word": "superior",
+        "pos": "adj",
+        "def": "ustun, yuqori",
+        "ex": "This is superior to that."
+      },
+      {
+        "word": "inferior",
+        "pos": "adj",
+        "def": "past, sifatsiz",
+        "ex": "Don't feel inferior to anyone."
+      },
+      {
+        "word": "identical",
+        "pos": "adj",
+        "def": "bir xil, aynan",
+        "ex": "They are wearing identical coats."
+      },
+      {
+        "word": "efficient",
+        "pos": "adj",
+        "def": "samarali, unumli",
+        "ex": "This method is more efficient."
+      },
+      {
+        "word": "appropriate",
+        "pos": "adj",
+        "def": "mos, munosib",
+        "ex": "Choose the appropriate word."
+      },
+      {
+        "word": "frequent",
+        "pos": "adj",
+        "def": "tez-tez boladigan",
+        "ex": "She is a frequent visitor."
+      }
+    ],
+    "writingPrompts": [
+      "O'zingizni bir do'stingiz bilan solishtiring (comparative ishlatib)",
+      "Shahringizdagi eng yaxshi 3 ta joyni tasvirlang (superlative ishlatib)"
+    ],
+    "speaking": [
+      "O'zingizni oilangiz a'zolari bilan solishtiring (taller, older, etc.)",
+      "Shahringizdagi eng yaxshi va eng yomon narsalar haqida gapiring"
+    ],
+    "modelAnswer": "My father is taller than me. My mother is the best cook in our family. English is easier than mathematics for me. The most beautiful place in my city is the park near my house. I run faster than my younger brother. This is the most interesting lesson so far!",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Adjectives, Adverbs & Comparison. Rules: 1) Explain in Uzbek. 2) Adj describes nouns, adverbs describe verbs. 3) -ly rule and exceptions (good/well, fast, hard). 4) Comparative: -er/more, Superlative: -est/most. 5) Irregular: good/better/best, bad/worse/worst. 6) 'as...as' for equality. 7) Ask to compare things. 8) Correct 'more easy' → 'easier' type mistakes."
+  }
+]

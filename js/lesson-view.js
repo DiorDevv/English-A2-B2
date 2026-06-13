@@ -177,15 +177,19 @@ function renderExercises(){
   panel.innerHTML=html;
 }
 
+function normalizeAnswer(s){
+  return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?,;]+$/,'');
+}
+
 window.checkExercise=function(ei){
   const l=currentLesson,ex=l.exercises[ei];
   let correct=0;
   ex.questions.forEach((q,qi)=>{
     const input=document.getElementById(`ex-${ei}-${qi}`);
     if(!input) return;
-    const val=input.value.trim().toLowerCase();
-    const ans=q.a.toLowerCase();
-    const isCorrect=val===ans||ans.split('/').map(s=>s.trim()).some(a=>val===a);
+    const val=normalizeAnswer(input.value);
+    const accepted=q.a.split('/').map(s=>normalizeAnswer(s));
+    const isCorrect=accepted.some(a=>val===a);
     input.classList.remove('correct','wrong');
     input.classList.add(isCorrect?'correct':'wrong');
     const hint=document.getElementById(`hint-${ei}-${qi}`);

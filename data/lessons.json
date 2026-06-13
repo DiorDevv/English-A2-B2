@@ -383,7 +383,7 @@
       "Har kuni nima qilishingizni ayting (chastota ravishlarini ishlatib: always, usually, sometimes)"
     ],
     "modelAnswer": "My name is Akbar. I live in Tashkent. I study English every day. I usually wake up at 7 o'clock. I always have breakfast in the morning. My mother works in a hospital. My father doesn't like coffee.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A1-A2 students. Topic: Sentence Structure and Word Order. Explain in Uzbek that English uses SVO (Subject-Verb-Object) while Uzbek uses SOV. Focus on the most common mistake: putting the verb at the end. Teach adverb position (frequency before verb, time at end). Practice with simple sentences."
+    "aiPrompt": "You are an expert English teacher for Uzbek A1-A2 students. Topic: Sentence Structure & Word Order (SVO vs SOV). Rules: 1) Always explain in Uzbek first, then give English examples. 2) Emphasize the difference between Uzbek SOV and English SVO. 3) Correct student mistakes by showing them the SVO pattern. 4) Give 2-3 simple example sentences per explanation. 5) Ask the student to form simple SVO sentences. 6) Use very basic vocabulary (A1 level). 7) Keep responses under 5 sentences of explanation."
   },
   {
     "id": 2,
@@ -850,7 +850,7 @@
       "Shaharingizda nima o'zgarmaydi, doim shunday bo'ladi?"
     ],
     "modelAnswer": "I usually wake up at 7 o'clock. I have breakfast and then I go to university. I study there until 2 PM. After that, I come back home and have lunch. In the evening, I do my homework and watch TV. I always read a book before I sleep.",
-    "aiPrompt": "You are an expert English teacher teaching Uzbek students. The student is at A2 level studying Present Simple tense. When explaining grammar, use Uzbek language for explanations but always include English examples. Correct mistakes kindly and explain WHY something is wrong. Focus on: when to use Present Simple, how to form it (especially 3rd person), state verbs, and signal words."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Simple. Rules: 1) Explain in Uzbek. 2) Focus on -s ending for he/she/it and do/does for questions/negatives. 3) Correct mistakes by repeating the correct form. 4) Give daily routine examples. 5) Signal words: always, usually, often, sometimes, never. 6) Ask the student to describe their daily routine. 7) Keep responses short and clear."
   },
   {
     "id": 3,
@@ -1302,7 +1302,7 @@
       "Kelasi hafta uchun qanday rejalaringiz bor?"
     ],
     "modelAnswer": "Right now, I am sitting in my room and studying English. I am reading a lesson about Present Continuous. My mother is cooking in the kitchen, and my father is watching TV. I am not working at the moment because I am a student. I am trying to improve my English skills every day.",
-    "aiPrompt": "You are an expert English teacher for Uzbek students at A2 level. The topic is Present Continuous tense. Explain in Uzbek, give English examples. Key focus: when to use it (now, temporary, future plans), how to form -ing, the crucial difference between Present Simple and Present Continuous, and state verbs that CANNOT use -ing."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Continuous. Rules: 1) Explain in Uzbek. 2) Focus on am/is/are + verb-ing structure. 3) Contrast with Present Simple (now vs usually). 4) Cover -ing spelling rules. 5) Signal words: now, right now, at the moment, today, this week. 6) Ask what the student is doing now. 7) Correct 'I am know' type mistakes by explaining state verbs."
   },
   {
     "id": 4,
@@ -1475,6 +1475,32 @@
           {
             "q": "He is an best student. → He is ___ best student.",
             "a": "the"
+          }
+        ]
+      },
+      {
+        "title": "Zero article — artikel kerakmi?",
+        "desc": "Qaysi gaplarda artikel kerak emas (—)? a/an/the yoki — qo'ying.",
+        "questions": [
+          {
+            "q": "___ breakfast is ready.",
+            "a": "—"
+          },
+          {
+            "q": "I go to ___ school by bus.",
+            "a": "—"
+          },
+          {
+            "q": "___ Mount Everest is very high.",
+            "a": "—"
+          },
+          {
+            "q": "She loves ___ cats. (umumiy)",
+            "a": "—"
+          },
+          {
+            "q": "He is in ___ hospital. (bemor sifatida)",
+            "a": "—"
           }
         ]
       }
@@ -1749,7 +1775,7 @@
       "Biror joyga sayohatingiz haqida gapiring — birinchi va ikkinchi marta eslatishga e'tibor bering"
     ],
     "modelAnswer": "Yesterday I went to a park. The park was very beautiful. There was a lake in the park. The water in the lake was clean. I saw a dog and the dog was playing with a ball. The weather was nice. I had a great time at the park.",
-    "aiPrompt": "Expert English teacher for Uzbek A2 students. Topic: Articles a/an/the/zero. Explain in Uzbek. Key: Uzbek has no articles — this is a completely new concept. Focus on: a/an (first mention, sound-based choice), the (specific/known), zero article (general, names). Common mistakes: using 'the' for general statements, confusing a vs an. Practice with real examples."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Articles (a/an/the/zero). Rules: 1) Explain in Uzbek. 2) Teach: a/an for first mention, the for known items, zero for generalizations. 3) Cover the 'a vs an' rule (vowel/consonant sound). 4) Common mistakes: omitting articles, using 'the' for general categories. 5) Give examples with food, animals, places. 6) Ask student to describe things around them."
   },
   {
     "id": 5,
@@ -2197,7 +2223,7 @@
       "Eng yaxshi sayohatingizdagi voqeani gapiring"
     ],
     "modelAnswer": "Last week, I studied English every day. On Monday, I read a book about grammar. On Tuesday, I watched an English movie with my friends. On Wednesday, I visited my grandmother. I used to play football every day when I was a child. It was a really good week.",
-    "aiPrompt": "Expert English teacher for Uzbek A2 students learning Past Simple. Explain in Uzbek. Key: regular vs irregular verbs, negatives (didn't + base), questions (Did + base), used to for past habits. Common irregular verbs list."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Past Simple. Rules: 1) Explain in Uzbek. 2) Cover regular -ed and common irregular verbs. 3) Focus on: did + base form for questions/negatives. 4) Signal words: yesterday, last, ago, in 2010. 5) 'Used to' for past habits. 6) Ask about yesterday/last weekend. 7) Correct 'didn't + -ed' mistakes."
   },
   {
     "id": 6,
@@ -2313,6 +2339,11 @@
         "en": "The sun was shining and the birds were singing.",
         "uz": "Quyosh porlayotgan edi va qushlar sayrayotgan edi.",
         "note": "Ikki parallel PC"
+      },
+      {
+        "en": "Were you studying when I called you?",
+        "uz": "Men senga qo'ng'iroq qilganimda o'qiyotgan edingmi?",
+        "note": "So'roq shakli: Were + you + studying?"
       }
     ],
     "exercises": [
@@ -2639,7 +2670,7 @@
       "Kecha bir vaqtning o'zida ikki ish qilayotgan paytingizni tasvirlang (while bilan)"
     ],
     "modelAnswer": "Yesterday at 9 PM, I was doing my homework. My sister was watching a film in the living room. My parents were having dinner together. At that time, I was also listening to music. Suddenly, my friend called me, and we talked for about 15 minutes.",
-    "aiPrompt": "Expert English teacher for Uzbek students learning Past Continuous. Explain in Uzbek. Key: was/were + ing, when vs while, contrast with Past Simple (background vs main action). Give practical examples."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Past Continuous. Rules: 1) Explain in Uzbek. 2) Focus on was/were + verb-ing. 3) Contrast with Past Simple (ongoing vs completed). 4) Teach the 'when + PS, while + PC' pattern. 5) Common mistake: 'was + V' instead of 'was + V-ing'. 6) Ask what they were doing yesterday at a specific time."
   },
   {
     "id": 7,
@@ -3086,7 +3117,7 @@
       "Shahringizdagi 3 ta joyni tasvirlang — ular qayerda joylashgan?"
     ],
     "modelAnswer": "I live in Tashkent. My house is on Amir Timur street. I wake up at 7 o'clock in the morning. I study English for one hour every day. My university is near the city center. The library is between the main building and the park. I have classes from 9 AM until 2 PM.",
-    "aiPrompt": "Expert English teacher for Uzbek A2+ students. Topic: Prepositions of time and place. Explain in Uzbek. Key: at (specific point), in (enclosed/larger area), on (surface/day), for vs since (duration vs starting point). Common mistakes: using 'in' with home, 'on' with months. Give practical examples from daily life."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Prepositions of Time & Place. Rules: 1) Explain in Uzbek. 2) Teach: in (months/years/morning), on (days/dates), at (time/place). 3) Cover 'for' (duration) vs 'since' (starting point). 4) Fix 'in school/University' type mistakes. 5) Ask about daily schedule using prepositions. 6) Give location-based examples."
   },
   {
     "id": 8,
@@ -3473,7 +3504,7 @@
       "Biror kishiga va'da bering va taklif qiling (will ishlatib)"
     ],
     "modelAnswer": "Next year, I am going to enter university. I am going to study computer science. I will work hard to get good grades. I will practice English every day. I think I will achieve all my goals.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Future — will vs going to. Explain in Uzbek. Key: will = spontaneous decisions, predictions without evidence, promises; going to = prior plans/intentions, predictions with evidence."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Future — will vs going to. Rules: 1) Explain in Uzbek. 2) 'going to' = plans/evidence, 'will' = spontaneous/predictions. 3) Cover 'shall' for offers/suggestions. 4) Contrast: 'I'll help' (spontaneous) vs 'I'm going to help' (planned). 5) Ask about future plans and spontaneous decisions."
   },
   {
     "id": 9,
@@ -3811,24 +3842,6 @@
         "ex": "I can manage this task alone."
       },
       {
-        "word": "possibility",
-        "pos": "n",
-        "def": "ehtimollik, imkoniyat",
-        "ex": "There is a possibility of rain."
-      },
-      {
-        "word": "request",
-        "pos": "n/v",
-        "def": "so'rov / so'ramoq",
-        "ex": "Can I make a request?"
-      },
-      {
-        "word": "offer",
-        "pos": "v/n",
-        "def": "taklif qilmoq / taklif",
-        "ex": "Can I offer you some coffee?"
-      },
-      {
         "word": "permit",
         "pos": "v",
         "def": "ruxsat bermoq",
@@ -3901,7 +3914,7 @@
       "Ruxsat sorang (can, could, may)"
     ],
     "modelAnswer": "I can speak English and a little Russian. I can't play any musical instruments. I could run very fast when I was at school. Could you help me practice my English? I might visit an English-speaking country next year.",
-    "aiPrompt": "Expert English teacher for Uzbek A2+ students. Topic: Modal verbs 1 — can, could, may, might. Explain in Uzbek. Key: can = present ability, could = past ability/polite request, may = formal permission, might = possibility."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 1 — can, could, may, might. Rules: 1) Explain in Uzbek. 2) can = ability/ informal permission, could = past ability/polite. 3) may = formal permission, might = weak possibility. 4) Emphasize: no -s/-ed after modals. 5) 'be able to' = can in other tenses. 6) Ask about abilities and possibilities."
   },
   {
     "id": 10,
@@ -4324,7 +4337,7 @@
       "Nima taqiqlangan? (mustn't)"
     ],
     "modelAnswer": "I have to wake up early every morning because my classes start at 8 AM. I must finish my homework before evening. I should exercise more to stay healthy. I must not use my phone during lessons. You don't have to come if you're busy.",
-    "aiPrompt": "Expert English teacher for Uzbek A2+ students. Topic: Modal verbs 2 — must, have to, should. Explain in Uzbek. Key: must vs have to (internal vs external), mustn't vs don't have to (prohibition vs no obligation), should for advice."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 2 — must, have to, should. Rules: 1) Explain in Uzbek. 2) must = internal obligation, have to = external, should = advice. 3) mustn't = prohibition, don't have to = not necessary. 4) 'should' is weaker than 'must'. 5) 'had to' for past of must. 6) Ask about rules and give advice scenarios."
   },
   {
     "id": 11,
@@ -4494,6 +4507,32 @@
           {
             "q": "She's studied English ___ she was 10.",
             "a": "since"
+          }
+        ]
+      },
+      {
+        "title": "Savollar tuzing (ever/never)",
+        "desc": "Berilgan so'zlardan Present Perfect da so'roq gap tuzing.",
+        "questions": [
+          {
+            "q": "you / ever / be / to London → ___",
+            "a": "Have you ever been to London"
+          },
+          {
+            "q": "she / ever / eat / sushi → ___",
+            "a": "Has she ever eaten sushi"
+          },
+          {
+            "q": "they / ever / see / that film → ___",
+            "a": "Have they ever seen that film"
+          },
+          {
+            "q": "he / ever / drive / a car → ___",
+            "a": "Has he ever driven a car"
+          },
+          {
+            "q": "you / ever / meet / a celebrity → ___",
+            "a": "Have you ever met a celebrity"
           }
         ]
       }
@@ -4742,7 +4781,7 @@
       "Qanday ovqat hech qachon yemagansiz? (never)"
     ],
     "modelAnswer": "I have visited many interesting places in my life. I have been to Istanbul twice. I have never been to Europe. I have tried many different foods. I have also learned two foreign languages so far.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Present Perfect. Explain in Uzbek. Key: 4 uses (experience, result, duration with for/since, recent past), signal words, have/has + past participle."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect. Rules: 1) Explain in Uzbek. 2) have/has + V3 for life experiences and recent events. 3) Signal words: ever, never, just, already, yet, for, since. 4) Emphasize: no specific time mentioned. 5) 'been' vs 'gone' difference. 6) Ask about life experiences. 7) Correct 'I have went' type mistakes."
   },
   {
     "id": 12,
@@ -4911,6 +4950,32 @@
           {
             "q": "I never visited London. → I have never ___ London.",
             "a": "visited"
+          }
+        ]
+      },
+      {
+        "title": "To'g'ri zamonni tanlang va gapni to'ldiring",
+        "desc": "Vaziyatga qarab Past Simple yoki Present Perfect ishlating.",
+        "questions": [
+          {
+            "q": "I ___ (live) in Tashkent since 2015.",
+            "a": "have lived"
+          },
+          {
+            "q": "She ___ (move) to the US in 2010.",
+            "a": "moved"
+          },
+          {
+            "q": "___ you ever ___ (try) Korean food?",
+            "a": "Have/tried"
+          },
+          {
+            "q": "We ___ (not/finish) the project yet.",
+            "a": "haven't finished"
+          },
+          {
+            "q": "I ___ (see) that movie last week.",
+            "a": "saw"
           }
         ]
       }
@@ -5158,7 +5223,7 @@
       "O'tgan oyingizni tasvirlang (PP va PS)"
     ],
     "modelAnswer": "The best experience I have ever had was traveling to the mountains. I have never seen such beautiful scenery. Last summer, I went there with my family. The worst experience was when I lost my phone last month.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: PP vs PS. Key: connection to present vs completed past, unspecified vs specific time."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect vs Past Simple. Rules: 1) Explain in Uzbek — this is the hardest topic. 2) PS = finished past with specific time. 3) PP = past connected to present, no specific time. 4) The 'today/this morning' nuance with completed vs ongoing time periods. 5) Signal words comparison: ago/yesterday → PS, ever/never/yet → PP. 6) Ask to choose correct tense for given sentences. 7) Give pairs of sentences showing the difference."
   },
   {
     "id": 13,
@@ -5337,6 +5402,58 @@
           {
             "q": "My car is ___ (bad) than yours.",
             "a": "worse"
+          }
+        ]
+      },
+      {
+        "title": "Gapni to'ldiring — solishtirish",
+        "desc": "Solishtirma darajani to'g'ri qo'llang.",
+        "questions": [
+          {
+            "q": "This book is __ (interesting) than that one.",
+            "a": "more interesting"
+          },
+          {
+            "q": "He is the ___ (good) student in the class.",
+            "a": "best"
+          },
+          {
+            "q": "She runs ___ (fast) than her brother.",
+            "a": "faster"
+          },
+          {
+            "q": "This is the ___ (bad) film I've ever seen.",
+            "a": "worst"
+          },
+          {
+            "q": "My house is not as ___ (big) as yours.",
+            "a": "big"
+          }
+        ]
+      },
+      {
+        "title": "as...as va the...the konstruksiyalari",
+        "desc": "as...as (tenglik) yoki the...the (kuchayib borish) ni qo'llang.",
+        "questions": [
+          {
+            "q": "He is ___ tall ___ his brother.",
+            "a": "as/as"
+          },
+          {
+            "q": "She is not ___ smart ___ her sister.",
+            "a": "as/as"
+          },
+          {
+            "q": "___ more you practice, ___ better you get.",
+            "a": "The/the"
+          },
+          {
+            "q": "This book is ___ interesting ___ that one.",
+            "a": "as/as"
+          },
+          {
+            "q": "___ more you eat, ___ fatter you become.",
+            "a": "The/the"
           }
         ]
       }
@@ -5584,7 +5701,7 @@
       "Shahringizdagi eng yaxshi va eng yomon narsalar haqida gapiring"
     ],
     "modelAnswer": "My father is taller than me. My mother is the best cook in our family. English is easier than mathematics for me. The most beautiful place in my city is the park near my house. I run faster than my younger brother. This is the most interesting lesson so far!",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Adjectives, Adverbs and Comparison. Explain in Uzbek. Key: adjective vs adverb (-ly), comparative (-er/more), superlative (-est/most), irregular forms (good/better/best). Common mistakes: double comparatives (more taller)."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Adjectives, Adverbs & Comparison. Rules: 1) Explain in Uzbek. 2) Adj describes nouns, adverbs describe verbs. 3) -ly rule and exceptions (good/well, fast, hard). 4) Comparative: -er/more, Superlative: -est/most. 5) Irregular: good/better/best, bad/worse/worst. 6) 'as...as' for equality. 7) Ask to compare things. 8) Correct 'more easy' → 'easier' type mistakes."
   },
   {
     "id": 14,
@@ -5763,6 +5880,32 @@
           {
             "q": "I don't have ___ information.",
             "a": "much"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping va to'g'rilang",
+        "desc": "Quantifier xatosini tuzating.",
+        "questions": [
+          {
+            "q": "There is a few water. → There is ___ water.",
+            "a": "a little"
+          },
+          {
+            "q": "I have much friends. → I have ___ friends.",
+            "a": "many"
+          },
+          {
+            "q": "She ate too many bread. → She ate too ___ bread.",
+            "a": "much"
+          },
+          {
+            "q": "There isn't some milk. → There isn't ___ milk.",
+            "a": "any"
+          },
+          {
+            "q": "I need a few information. → I need ___ information.",
+            "a": "a little"
           }
         ]
       }
@@ -6017,7 +6160,7 @@
       "Pul va vaqt haqida gapiring (much/many)"
     ],
     "modelAnswer": "I have some apples and a little milk in my fridge. I bought a lot of rice and a few vegetables at the market. How much money did you spend? I don't have much free time these days. There isn't any bread left. Can you give me some advice? I have a few questions about the lesson.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Countable/Uncountable nouns and Quantifiers. Explain in Uzbek. Key: countable vs uncountable, some/any, much/many, a few vs a little, common uncountable nouns (advice, information, money)."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Countable/Uncountable & Quantifiers. Rules: 1) Explain in Uzbek. 2) Countable = a/an, many, few. Uncountable = much, little, some. 3) Some/any rule (positive vs negative/questions). 4) 'a few' (positive) vs 'few' (negative). 5) 'a little' vs 'little' same concept. 6) Ask about food/items using quantifiers."
   },
   {
     "id": 15,
@@ -6191,6 +6334,32 @@
           {
             "q": "Coffee ___ (grows/is grown) in Colombia.",
             "a": "is grown"
+          }
+        ]
+      },
+      {
+        "title": "Active → Passive ga o'tkazing",
+        "desc": "Active gapni Passive ga aylantiring.",
+        "questions": [
+          {
+            "q": "Shakespeare wrote Hamlet. → Hamlet ___ by Shakespeare.",
+            "a": "was written"
+          },
+          {
+            "q": "The chef prepares the food. → The food ___ by the chef.",
+            "a": "is prepared"
+          },
+          {
+            "q": "Someone has stolen my wallet. → My wallet ___ stolen.",
+            "a": "has been"
+          },
+          {
+            "q": "They will build a new school. → A new school ___ built.",
+            "a": "will be"
+          },
+          {
+            "q": "The company employs 500 people. → 500 people ___ by the company.",
+            "a": "are employed"
           }
         ]
       }
@@ -6438,7 +6607,7 @@
       "Sevimli filmingiz qachon va kim tomonidan yozilgan? (passive)"
     ],
     "modelAnswer": "Many new buildings are being built in my city. A new shopping center was opened last month. English is taught in almost every school. The city center is visited by many tourists every year. The book was written by a famous author.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Passive Voice. Key: when to use it, how to form it (be + V3 in all tenses), active to passive transformation, by + agent."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Passive Voice. Rules: 1) Explain in Uzbek. 2) Formula: be + V3. 3) When to use: agent unknown/unimportant, scientific writing. 4) All tenses: is made, was made, will be made, has been made. 5) 'by' for agent. 6) Intransitive verbs cannot be passive. 7) Convert active sentences to passive together."
   },
   {
     "id": 16,
@@ -6612,6 +6781,32 @@
           {
             "q": "If they had money, they ___ (buy) a car.",
             "a": "would buy"
+          }
+        ]
+      },
+      {
+        "title": "Gapni to'ldiring — shart gaplar",
+        "desc": "Felni to'g'ri shaklga qo'ying.",
+        "questions": [
+          {
+            "q": "If I ___ (be) taller, I could play basketball.",
+            "a": "were"
+          },
+          {
+            "q": "She will help you if you ___ (ask) her.",
+            "a": "ask"
+          },
+          {
+            "q": "If you freeze water, it ___ (become) ice.",
+            "a": "becomes"
+          },
+          {
+            "q": "They would travel more if they ___ (have) money.",
+            "a": "had"
+          },
+          {
+            "q": "If he ___ (not/hurry), he will miss the train.",
+            "a": "doesn't hurry"
           }
         ]
       }
@@ -6860,7 +7055,7 @@
       "Qanday qoida doim ishlaydi? (Zero)"
     ],
     "modelAnswer": "If I had one million dollars, I would buy a big house for my family. If I have enough money, I will help poor people. If you heat ice, it melts. If I were a millionaire, I would start my own business.",
-    "aiPrompt": "Expert English teacher for Uzbek B1 students. Topic: Conditionals (Zero, 1, 2). Key: Zero=always true, Type 1=real future, Type 2=unreal/imaginary. Common mistake: using 'would' in if-clause."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Conditionals (Type 0, 1, 2). Rules: 1) Explain in Uzbek. 2) Zero: general truth (if + present, present). 3) Type 1: real possibility (if + present, will + V). 4) Type 2: unreal (if + past, would + V). 5) Emphasize: 'If I were' not 'If I was'. 6) 'unless' = if not. 7) No will/would in if-clause. 8) Ask to complete conditional sentences."
   },
   {
     "id": 17,
@@ -7035,6 +7230,32 @@
           {
             "q": "By the time I ___ (wake up), my mom had left for work.",
             "a": "woke up"
+          }
+        ]
+      },
+      {
+        "title": "Past Perfect yoki Past Simple?",
+        "desc": "Gapni to'ldiring — voqealar ketma-ketligiga e'tibor bering.",
+        "questions": [
+          {
+            "q": "After she ___ (finish) work, she went home.",
+            "a": "had finished"
+          },
+          {
+            "q": "By the time we arrived, the movie ___ (start).",
+            "a": "had started"
+          },
+          {
+            "q": "He ___ (already/eat) when I came.",
+            "a": "had already eaten"
+          },
+          {
+            "q": "They ___ (live) there for 10 years before they moved.",
+            "a": "had lived"
+          },
+          {
+            "q": "I suddenly ___ (realize) that I had forgotten my keys.",
+            "a": "realized"
           }
         ]
       }
@@ -7283,7 +7504,7 @@
       "O'tmishda biror narsani unutganingiz haqida gapiring ('I had forgotten... when...')"
     ],
     "modelAnswer": "Yesterday I went to the cinema. When I arrived, the film had already started. I had forgotten to buy tickets beforehand, so I had to wait. My friend had already bought his ticket before I came. By the time I got inside, I had missed the first 10 minutes of the film. Before that day, I had never been late to a movie.",
-    "aiPrompt": "Expert English teacher for Uzbek B1+ students. Topic: Past Perfect. Explain in Uzbek. Key: past in the past (which action happened first), had + V3, signal words (already, before, after, by the time), contrast with Past Simple. This tense is essential for Reported Speech and Type 3 Conditionals."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Past Perfect. Rules: 1) Explain in Uzbek. 2) had + V3 for action before another past action. 3) Signal words: by the time, after, before, already, never. 4) Contrast with Past Simple (which happened first). 5) Correct 'had went' → 'had gone'. 6) Ask to describe a sequence of past events with proper tense."
   },
   {
     "id": 18,
@@ -7462,6 +7683,32 @@
           {
             "q": "They ___ that the exam was easy.",
             "a": "said"
+          }
+        ]
+      },
+      {
+        "title": "Gaplarni Reported Speech ga o'tkazing",
+        "desc": "Direct nutqni bilvositaga aylantiring.",
+        "questions": [
+          {
+            "q": "\"I am tired.\" → He said that he ___ tired.",
+            "a": "was"
+          },
+          {
+            "q": "\"We don't like coffee.\" → They said they ___ like coffee.",
+            "a": "didn't"
+          },
+          {
+            "q": "\"I will call you.\" → She said she ___ call me.",
+            "a": "would"
+          },
+          {
+            "q": "\"Can you help me?\" → He asked if I ___ help him.",
+            "a": "could"
+          },
+          {
+            "q": "\"Don't go there!\" → She told me ___ to go there.",
+            "a": "not"
           }
         ]
       }
@@ -7715,7 +7962,7 @@
       "O'qituvchingiz kecha darsda nimalar dedi? 3-4 gapni bilvosita nutqda ayting"
     ],
     "modelAnswer": "Yesterday, my friend told me that he was going to start a new job. He said that he had found a good position. My mother asked me if I had done my homework. My father said that he would buy a new car next month. My teacher told us that we should practice English every day.",
-    "aiPrompt": "Expert English teacher for Uzbek B1+ students. Topic: Reported Speech. Key: backshift rules, say vs tell, reported questions (no inversion, if/whether), reporting verbs (advise/warn/suggest). Common mistakes: keeping original tense, keeping question word order."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Reported Speech. Rules: 1) Explain in Uzbek. 2) Backshift: present→past, past→past perfect, will→would, can→could. 3) Say vs Tell: say + (that), tell + object + (that). 4) Questions: WH-word stays, yes/no → if/whether. 5) Commands: told + to + V. 6) Time/place changes: today→that day, here→there. 7) Ask to convert direct to reported speech."
   },
   {
     "id": 19,
@@ -7898,6 +8145,32 @@
           {
             "q": "That was the summer. I learned to swim then. → That was the summer ___ I learned to swim.",
             "a": "when"
+          }
+        ]
+      },
+      {
+        "title": "Relative pronounni qo'ying",
+        "desc": "who, which, that, whose yoki where ni qo'llang.",
+        "questions": [
+          {
+            "q": "The man ___ lives next door is a doctor.",
+            "a": "who"
+          },
+          {
+            "q": "The car ___ I bought is red.",
+            "a": "which/that"
+          },
+          {
+            "q": "The woman ___ bag was stolen cried.",
+            "a": "whose"
+          },
+          {
+            "q": "The restaurant ___ we ate was expensive.",
+            "a": "where"
+          },
+          {
+            "q": "The book ___ I'm reading is interesting.",
+            "a": "which/that"
           }
         ]
       }
@@ -8146,7 +8419,7 @@
       "Bolalik uyingizni tasvirlang (where bilan)"
     ],
     "modelAnswer": "My best friend, who lives next door, is a very kind person. He is someone whose advice I always trust. The film which we watched last night was amazing. The park where I used to play as a child has been renovated. The teacher who taught me English is from the UK.",
-    "aiPrompt": "Expert English teacher for Uzbek B1+ students. Topic: Relative Clauses. Explain in Uzbek. Key: who/which/that/whose/where/when, defining vs non-defining (omission rules, commas, that restriction), common mistakes. Give practical sentence-combining exercises."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Relative Clauses. Rules: 1) Explain in Uzbek. 2) who → people, which → things, that → both. 3) whose → possession, where → place, when → time. 4) Defining vs non-defining clauses. 5) Omitting pronoun when it's the object. 6) 'whom' for formal. 7) Ask to combine two sentences using a relative pronoun."
   },
   {
     "id": 20,
@@ -8325,6 +8598,32 @@
           {
             "q": "She is smart. She works hard. (moreover) → She is smart; ___, she works hard.",
             "a": "moreover"
+          }
+        ]
+      },
+      {
+        "title": "Gaplarni mos bog'lovchi bilan to'ldiring",
+        "desc": "although, however, therefore, moreover, meanwhile ni ishlating.",
+        "questions": [
+          {
+            "q": "She was tired; ___, she kept working.",
+            "a": "however"
+          },
+          {
+            "q": "___ he studied hard, he failed the exam.",
+            "a": "Although"
+          },
+          {
+            "q": "He didn't study; ___, he failed.",
+            "a": "therefore"
+          },
+          {
+            "q": "The project is over budget. ___, it's behind schedule.",
+            "a": "Moreover"
+          },
+          {
+            "q": "I was cooking dinner. ___, the phone rang.",
+            "a": "Meanwhile"
           }
         ]
       }
@@ -8572,7 +8871,7 @@
       "Sevimli va sevmagan mashg'ulotingizni solishtiring (whereas, but, however bilan)"
     ],
     "modelAnswer": "I like studying English, but I don't like exams. Although grammar is difficult, I try to practice every day. I was tired, so I went to bed early. I have studied English for three years. However, I still make mistakes. Moreover, I want to improve my speaking skills. I read books in English because they help me learn new words.",
-    "aiPrompt": "Expert English teacher for Uzbek B1+ students. Topic: Linking words. Explain in Uzbek. Key: contrast (but/although/despite/whereas), cause-effect (because/so/therefore), addition (also/moreover), formal vs informal. Common mistakes: although+but, however comma, because vs because of."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Linking Words. Rules: 1) Explain in Uzbek. 2) Contrast: but, however, although, whereas. 3) Cause/result: because, so, therefore, consequently. 4) Addition: and, moreover, furthermore. 5) Sequence: first, then, next, finally. 6) 'however' vs 'although' position in sentence. 7) Ask to connect ideas using appropriate linking words."
   },
   {
     "id": 21,
@@ -8751,6 +9050,32 @@
           {
             "q": "If we had booked, we would have gotten a discount. → ___",
             "a": "Third"
+          }
+        ]
+      },
+      {
+        "title": "Third Conditional ga o'tkazing",
+        "desc": "Berilgan vaziyatni Third Conditional ga aylantiring.",
+        "questions": [
+          {
+            "q": "I didn't study, so I failed. → If I ___ studied, I wouldn't have failed.",
+            "a": "had"
+          },
+          {
+            "q": "She didn't leave early, so she missed the bus. → If she ___ left early, she wouldn't have missed the bus.",
+            "a": "had"
+          },
+          {
+            "q": "He didn't save money. He couldn't buy a car. → If he had saved money, he ___ have bought a car.",
+            "a": "could"
+          },
+          {
+            "q": "We got lost because we didn't take a map. → If we ___ taken a map, we wouldn't have gotten lost.",
+            "a": "had"
+          },
+          {
+            "q": "She didn't apply because she wasn't confident. → If she ___ been confident, she would have applied.",
+            "a": "had"
           }
         ]
       }
@@ -8998,7 +9323,7 @@
       "Agar boshqa joyda tug'ilgan bo'lsangiz, hozir qayerda bo'lar edingiz?"
     ],
     "modelAnswer": "If I had studied English more seriously when I was younger, I would be fluent now. I wish I had started learning earlier. If I hadn't spent so much time on social media, I would have achieved more. I wish I were more disciplined. If I had chosen a different career, my life would be completely different now.",
-    "aiPrompt": "Expert English teacher for Uzbek B2 students. Topic: Type 3 and Mixed Conditionals. Explain in Uzbek. Key: Type 3 (unreal past: had + V3, would have + V3), mixed types, wish/if only for regrets. Common mistakes: would in if-clause, confusing Type 2 and Type 3."
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Type 3 & Mixed Conditionals. Rules: 1) Explain in Uzbek. 2) Type 3: if + had + V3, would have + V3 (impossible past). 3) Mixed: if + had + V3, would + V (past condition, present result). 4) 'I wish / If only' + past perfect for regrets. 5) Emphasize: these express regret or imaginary past. 6) Ask about past regrets and alternative scenarios."
   },
   {
     "id": 22,
@@ -9181,6 +9506,32 @@
           {
             "q": "The road is empty. There ___ been an accident. (ehtimol 40%)",
             "a": "may have"
+          }
+        ]
+      },
+      {
+        "title": "Past modalni qo'llang",
+        "desc": "must have, might have, should have, could have, can't have ni ishlating.",
+        "questions": [
+          {
+            "q": "The ground is wet. It ___ rained last night. (ishonchli 95%)",
+            "a": "must have"
+          },
+          {
+            "q": "She looks tired. She ___ worked late. (ehtimol 50%)",
+            "a": "might have"
+          },
+          {
+            "q": "You ___ told me earlier. (afsus, qilmadingiz)",
+            "a": "should have"
+          },
+          {
+            "q": "He's only 5. He ___ eaten all the cake! (mumkin emas)",
+            "a": "can't have"
+          },
+          {
+            "q": "The traffic was bad. We ___ taken the train instead. (mumkin edi)",
+            "a": "could have"
           }
         ]
       }
@@ -9430,6 +9781,6 @@
       "Kurs haqida fikrlaringiz — eng foydali mavzu nima bo'ldi?"
     ],
     "modelAnswer": "I should have started learning English earlier. I must have left my keys at work — I can't find them anywhere. I might have forgotten to lock the door. I needn't have bought a new dictionary — there are good online resources. I have learned so much from this course! I have improved my grammar, vocabulary, and confidence. I will continue practicing every day.",
-    "aiPrompt": "Expert English teacher for Uzbek B2 students. Topic: Advanced Modal Verbs and Course Review. Explain in Uzbek. Key: modal + have + V3 (must have, might have, should have, can't have), course recap with all 22 lessons summary. Celebrate progress and encourage B2 next steps."
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Advanced Modal Verbs & Course Review. Rules: 1) Explain in Uzbek. 2) must/might/can't + have + V3 for past deduction. 3) should/ought to + have + V3 for past regret/criticism. 4) could/may + have + V3 for past possibility. 5) 'needn't have' vs 'didn't need to' difference. 6) Review key B1-B2 grammar points. 7) Ask the student to reflect on what they have learned in the course."
   }
 ]

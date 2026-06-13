@@ -1,0 +1,1821 @@
+[
+  {
+    "id": 19,
+    "month": 4,
+    "week": "13-hafta",
+    "level": "B1+",
+    "duration": "90 min",
+    "icon": "🔗",
+    "title": "Relative Clauses",
+    "uzbekTitle": "Nisbiy Gaplar",
+    "color": "violet",
+    "objectives": [
+      "who, which, that, whose, where relative pronounlarini o'rganish",
+      "Defining va Non-defining relative clauses farqini tushunish",
+      "Relative pronounlarni tushirib qoldirish qoidalarini bilish",
+      "Murakkab gaplarni soddaroq qilib tuzish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun</td><td>The day when we met was rainy.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "The man which lives here is a doctor.",
+        "correction": "The man who lives here is a doctor.",
+        "explanation": "Odamlar uchun who ishlatiladi, which emas."
+      },
+      {
+        "mistake": "My brother, that is 20, studies law.",
+        "correction": "My brother, who is 20, studies law.",
+        "explanation": "Non-defining relative clause da that ishlatilmaydi — who kerak."
+      },
+      {
+        "mistake": "The woman which car was stolen is upset.",
+        "correction": "The woman whose car was stolen is upset.",
+        "explanation": "Egalik uchun whose ishlatiladi (which emas)."
+      }
+    ],
+    "tips": [
+      "Relative clauses — qo'shimcha ma'lumot berish uchun ishlatiladi",
+      "who — odamlar uchun, which — narsalar/hayvonlar uchun",
+      "that — ham odam, ham narsa uchun (defining da)",
+      "where — joy, when — vaqt, whose — egalik uchun"
+    ],
+    "formulas": [
+      {
+        "label": "Who/That (odam)",
+        "text": "The person who/that + V ..."
+      },
+      {
+        "label": "Which/That (narsa)",
+        "text": "The thing which/that + V ..."
+      },
+      {
+        "label": "Where (joy)",
+        "text": "The place where + S + V ..."
+      },
+      {
+        "label": "When (vaqt)",
+        "text": "The time when + S + V ..."
+      },
+      {
+        "label": "Whose (egalik)",
+        "text": "The person whose + N + V ..."
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Do you know the student who won the competition?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, she's the girl whose project was about AI."
+      },
+      {
+        "speaker": "A",
+        "text": "That's the project which impressed everyone."
+      },
+      {
+        "speaker": "B",
+        "text": "I remember the day when she presented it."
+      },
+      {
+        "speaker": "A",
+        "text": "The place where she presented was packed!"
+      }
+    ],
+    "examples": [
+      {
+        "en": "The man who lives next door is a doctor.",
+        "uz": "Qoshni uyda yashaydigan kishi doktor.",
+        "note": "who — odam"
+      },
+      {
+        "en": "The book which is on the table is mine.",
+        "uz": "Stolda turgan kitob meniki.",
+        "note": "which — narsa"
+      },
+      {
+        "en": "The house that I bought is very old.",
+        "uz": "Men sotib olgan uy juda eski.",
+        "note": "that — narsa"
+      },
+      {
+        "en": "This is the place where I was born.",
+        "uz": "Bu men tugilgan joy.",
+        "note": "where — joy"
+      },
+      {
+        "en": "That was the year when I started university.",
+        "uz": "Bu men universitet boshlagan yil.",
+        "note": "when — vaqt"
+      },
+      {
+        "en": "She is the student whose father is a famous writer.",
+        "uz": "U otasi mashhur yozuvchi bolgan talaba.",
+        "note": "whose — egalik"
+      },
+      {
+        "en": "The woman whose bag was stolen called the police.",
+        "uz": "Sumkisi ogirlangan ayol politsiyaga qongiroq qildi.",
+        "note": "whose — egalik, odam"
+      },
+      {
+        "en": "The car, which was parked outside, is gone.",
+        "uz": "Tashqarida turgan mashina yoqolgan.",
+        "note": "Non-defining relative clause"
+      },
+      {
+        "en": "This is the house where I grew up.",
+        "uz": "Bu men ulg'aygan uy.",
+        "note": "where — joy, defining"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Togri relative pronounni tanlang",
+        "desc": "who, which, that, where, when yoki whose ni yozing.",
+        "questions": [
+          {
+            "q": "The woman ___ lives next door is a teacher.",
+            "a": "who"
+          },
+          {
+            "q": "The car ___ is parked outside is expensive.",
+            "a": "which/that"
+          },
+          {
+            "q": "That's the restaurant ___ we met.",
+            "a": "where"
+          },
+          {
+            "q": "Do you remember the day ___ we first met?",
+            "a": "when"
+          },
+          {
+            "q": "The boy ___ father is a pilot is in my class.",
+            "a": "whose"
+          }
+        ]
+      },
+      {
+        "title": "Gaplarni birlashtiring",
+        "desc": "Relative clause bilan ikkala gapni birlashtiring.",
+        "questions": [
+          {
+            "q": "I know a girl. She speaks five languages. → I know a girl ___ speaks five languages.",
+            "a": "who"
+          },
+          {
+            "q": "This is a painting. It was sold for millions. → This is a painting ___ was sold for millions.",
+            "a": "which/that"
+          },
+          {
+            "q": "That's the park. I played there as a child. → That's the park ___ I played as a child.",
+            "a": "where"
+          },
+          {
+            "q": "I met a woman. Her son is famous. → I met a woman ___ son is famous.",
+            "a": "whose"
+          },
+          {
+            "q": "That was the summer. I learned to swim then. → That was the summer ___ I learned to swim.",
+            "a": "when"
+          }
+        ]
+      },
+      {
+        "title": "Relative pronounni qo'ying",
+        "desc": "who, which, that, whose yoki where ni qo'llang.",
+        "questions": [
+          {
+            "q": "The man ___ lives next door is a doctor.",
+            "a": "who"
+          },
+          {
+            "q": "The car ___ I bought is red.",
+            "a": "which/that"
+          },
+          {
+            "q": "The woman ___ bag was stolen cried.",
+            "a": "whose"
+          },
+          {
+            "q": "The restaurant ___ we ate was expensive.",
+            "a": "where"
+          },
+          {
+            "q": "The book ___ I'm reading is interesting.",
+            "a": "which/that"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Odamlar uchun qaysi relative pronoun ishlatiladi?",
+        "opts": [
+          "which",
+          "where",
+          "who",
+          "when"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Narsalar uchun qaysi pronoun ishlatiladi?",
+        "opts": [
+          "who",
+          "whom",
+          "whose",
+          "which/that"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Whose qanday ma'lumot beradi?",
+        "opts": [
+          "Egalik",
+          "Vaqt",
+          "Joy",
+          "Sabab"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Where qanday ma'lumot uchun?",
+        "opts": [
+          "Joy",
+          "Odam",
+          "Narsa",
+          "Vaqt"
+        ],
+        "a": 0
+      },
+      {
+        "q": "That qaysi pronoun ornini bosa oladi?",
+        "opts": [
+          "faqat who",
+          "who va which",
+          "faqat which",
+          "whose"
+        ],
+        "a": 1
+      },
+      {
+        "q": "The person ___ called is my brother.",
+        "opts": [
+          "which",
+          "where",
+          "who",
+          "when"
+        ],
+        "a": 2
+      },
+      {
+        "q": "The reason ___ I was late is traffic.",
+        "opts": [
+          "which",
+          "that",
+          "where",
+          "why"
+        ],
+        "a": 3
+      },
+      {
+        "q": "The company ___ I work is very successful.",
+        "opts": [
+          "which",
+          "where",
+          "who",
+          "that"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "relative",
+        "pos": "adj/n",
+        "def": "nisbiy / qarindosh",
+        "ex": "A relative clause gives more information."
+      },
+      {
+        "word": "clause",
+        "pos": "n",
+        "def": "gap bolagi",
+        "ex": "A clause has a subject and a verb."
+      },
+      {
+        "word": "pronoun",
+        "pos": "n",
+        "def": "olmosh",
+        "ex": "A pronoun replaces a noun."
+      },
+      {
+        "word": "define",
+        "pos": "v",
+        "def": "aniqlab bermoq",
+        "ex": "Defining clauses are essential."
+      },
+      {
+        "word": "describe",
+        "pos": "v",
+        "def": "tasvirlamoq",
+        "ex": "Relative clauses describe nouns."
+      },
+      {
+        "word": "essential",
+        "pos": "adj",
+        "def": "zaruriy",
+        "ex": "Essential information cannot be removed."
+      },
+      {
+        "word": "extra",
+        "pos": "adj",
+        "def": "qo'shimcha",
+        "ex": "Non-defining clauses give extra information."
+      },
+      {
+        "word": "connect",
+        "pos": "v",
+        "def": "boglamoq",
+        "ex": "Relative pronouns connect clauses."
+      },
+      {
+        "word": "information",
+        "pos": "n",
+        "def": "ma'lumot",
+        "ex": "Add more information to the sentence."
+      },
+      {
+        "word": "specific",
+        "pos": "adj",
+        "def": "aniq",
+        "ex": "Be specific about which person you mean."
+      },
+      {
+        "word": "antecedent",
+        "pos": "n",
+        "def": "oldingi so'z (relative pronoun dan oldin)",
+        "ex": "The antecedent is the noun being described."
+      },
+      {
+        "word": "restrictive",
+        "pos": "adj",
+        "def": "chegaralovchi (defining)",
+        "ex": "Restrictive clauses are essential."
+      },
+      {
+        "word": "non-restrictive",
+        "pos": "adj",
+        "def": "chegaralamaydigan (non-defining)",
+        "ex": "Non-restrictive clauses need commas."
+      },
+      {
+        "word": "whom",
+        "pos": "pron",
+        "def": "kimni (rasmiy)",
+        "ex": "The person whom I met was friendly."
+      },
+      {
+        "word": "whereby",
+        "pos": "adv",
+        "def": "uning yordamida, orqali",
+        "ex": "A system whereby students can learn."
+      },
+      {
+        "word": "additional",
+        "pos": "adj",
+        "def": "qoshimcha",
+        "ex": "Non-defining clauses add info."
+      },
+      {
+        "word": "possess",
+        "pos": "v",
+        "def": "ega bolmoq",
+        "ex": "Whose shows possession."
+      },
+      {
+        "word": "replace",
+        "pos": "v",
+        "def": "ornini egallamoq",
+        "ex": "That can replace who or which."
+      },
+      {
+        "word": "combine",
+        "pos": "v",
+        "def": "birlashtirmoq",
+        "ex": "Combine these two sentences."
+      },
+      {
+        "word": "omit",
+        "pos": "v",
+        "def": "tashlab ketmoq",
+        "ex": "You can omit the pronoun here."
+      },
+      {
+        "word": "refer",
+        "pos": "v",
+        "def": "ishora qilmoq",
+        "ex": "The word refers to the noun."
+      },
+      {
+        "word": "wherein",
+        "pos": "adv",
+        "def": "unda, uning ichida",
+        "ex": "The situation wherein we found ourselves."
+      },
+      {
+        "word": "whoever",
+        "pos": "pron",
+        "def": "kim bo'lsa ham",
+        "ex": "Whoever calls, tell them I'm busy."
+      },
+      {
+        "word": "whatever",
+        "pos": "pron",
+        "def": "nima bo'lsa ham",
+        "ex": "Whatever you decide is fine."
+      },
+      {
+        "word": "whenever",
+        "pos": "conj",
+        "def": "qachon bo'lsa ham",
+        "ex": "Whenever you need help, call me."
+      }
+    ],
+    "writingPrompts": [
+      "O'zingizni yaqin do'stingizni tasvirlang — 3+ relative clause ishlating",
+      "Sevimli joyingizni tasvirlang — where va which bilan relative clauses ishlatib"
+    ],
+    "speaking": [
+      "Eng yaqin do'stingizni ta'riflang (who, whose, which bilan)",
+      "Sevimli filmingiz haqida gapiring (which, that, who bilan)",
+      "Bolalik uyingizni tasvirlang (where bilan)"
+    ],
+    "modelAnswer": "My best friend, who lives next door, is a very kind person. He is someone whose advice I always trust. The film which we watched last night was amazing. The park where I used to play as a child has been renovated. The teacher who taught me English is from the UK.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Relative Clauses. Rules: 1) Explain in Uzbek. 2) who → people, which → things, that → both. 3) whose → possession, where → place, when → time. 4) Defining vs non-defining clauses. 5) Omitting pronoun when it's the object. 6) 'whom' for formal. 7) Ask to combine two sentences using a relative pronoun."
+  },
+  {
+    "id": 20,
+    "month": 4,
+    "week": "13–14-hafta",
+    "level": "B1+",
+    "duration": "90 min",
+    "icon": "🔀",
+    "title": "Linking Words (Connectors)",
+    "uzbekTitle": "Bog'lovchi So'zlar",
+    "color": "violet",
+    "objectives": [
+      "Zidlov, sabab-natija va qo'shimcha bog'lovchilarni o'rganish",
+      "although, despite, however, therefore, moreover kabi so'zlarni to'g'ri ishlatish",
+      "Rasmiy va norasmiy bog'lovchi farqini tushunish",
+      "Matnni bog'lovchilar bilan ravon qilish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Linking words</strong> (bog'lovchi so'zlar) — gaplar va fikrlar orasidagi munosabatni ko'rsatadi. Ularning yordamida matn ravon va mantiqiy bog'liq bo'ladi.\n</div>\n<div class=\"section-label\">Zidlov (Contrast)</div>\n<table class=\"structure-table\">\n  <tr><th>Bog'lovchi</th><th>Qanday ishlatiladi?</th><th>Misol</th></tr>\n  <tr><td><strong>but</strong></td><td>Ikki gap o'rtasida</td><td>I like tea, <strong>but</strong> I don't like coffee.</td></tr>\n  <tr><td><strong>although / even though</strong></td><td>Gap boshida yoki o'rtasida</td><td><strong>Although</strong> it rained, she went out.</td></tr>\n  <tr><td><strong>however</strong></td><td>Yangi gap boshida (vergul bilan)</td><td>It rained. <strong>However</strong>, she went out.</td></tr>\n  <tr><td><strong>despite / in spite of</strong></td><td>+ noun yoki V-ing</td><td>She went out <strong>despite</strong> the rain.</td></tr>\n  <tr><td><strong>whereas / while</strong></td><td>Ikki farqni solishtirish</td><td>I like tea, <strong>whereas</strong> she likes coffee.</td></tr>\n</table>\n<div class=\"section-label\">Sabab va Natija (Cause & Effect)</div>\n<table class=\"structure-table\">\n  <tr><th>Bog'lovchi</th><th>Qanday ishlatiladi?</th><th>Misol</th></tr>\n  <tr><td><strong>because / since / as</strong></td><td>Sababni ko'rsatish</td><td>She stayed home <strong>because</strong> she was tired.</td></tr>\n  <tr><td><strong>so</strong></td><td>Natijani ko'rsatish</td><td>She was tired, <strong>so</strong> she stayed home.</td></tr>\n  <tr><td><strong>therefore / consequently</strong></td><td>Rasmiy natija</td><td>She was tired; <strong>therefore</strong>, she stayed home.</td></tr>\n  <tr><td><strong>as a result</strong></td><td>Rasmiy natija</td><td>She didn't study. <strong>As a result</strong>, she failed.</td></tr>\n</table>\n<div class=\"section-label\">Qo'shimcha (Addition)</div>\n<table class=\"structure-table\">\n  <tr><th>Bog'lovchi</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td><strong>and</strong></td><td>Norasmiy</td><td>I like tea <strong>and</strong> coffee.</td></tr>\n  <tr><td><strong>also / too / as well</strong></td><td>Norasmiy</td><td>I like tea. I <strong>also</strong> like coffee.</td></tr>\n  <tr><td><strong>moreover / furthermore</strong></td><td>Rasmiy</td><td>He's smart. <strong>Moreover</strong>, he's hardworking.</td></tr>\n  <tr><td><strong>in addition</strong></td><td>Rasmiy</td><td><strong>In addition</strong> to English, she speaks French.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim farqlar:</strong><br>\n  <strong>but / however:</strong> but = bir gap ichida, however = ikki gap orasida (yangi gap boshida).<br>\n  <strong>because / because of:</strong> because + clause (S+V), because of + noun.<br>\n  ✅ <em>She stayed home <strong>because</strong> she was tired.</em> (because + clause)<br>\n  ✅ <em>She stayed home <strong>because of</strong> the rain.</em> (because of + noun)</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "Although it rained, but she went out.",
+        "correction": "Although it rained, she went out. / It rained, but she went out.",
+        "explanation": "although va but birga ishlatilmaydi — bittasi yetarli."
+      },
+      {
+        "mistake": "She studied hard. However she failed.",
+        "correction": "She studied hard. However, she failed.",
+        "explanation": "However dan keyin vergul qo'yiladi."
+      },
+      {
+        "mistake": "He went out because of he was bored.",
+        "correction": "He went out because he was bored.",
+        "explanation": "because + clause (S+V). because of + noun (because of boredom)."
+      }
+    ],
+    "tips": [
+      "Linking words — gap va fikrlarni boglash uchun",
+      "and — qoshish, but — qarshi qoyish, so — natija, because — sabab",
+      "Although/Even though — qaramay (contrast)",
+      "Moreover/Furthermore — qo'shimcha fikr, However — farqli ma'lumot"
+    ],
+    "formulas": [
+      {
+        "label": "Qoshish",
+        "text": "and, also, moreover, furthermore, in addition"
+      },
+      {
+        "label": "Qarshi qoyish",
+        "text": "but, however, although, even though, nevertheless"
+      },
+      {
+        "label": "Sabab",
+        "text": "because, since, as, due to, because of"
+      },
+      {
+        "label": "Natija",
+        "text": "so, therefore, as a result, consequently, thus"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "I studied hard, so I passed the exam."
+      },
+      {
+        "speaker": "B",
+        "text": "That's great! Although I studied too, I didn't pass."
+      },
+      {
+        "speaker": "A",
+        "text": "But you were sick on exam day, weren't you?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, and because I was sick, I couldn't concentrate."
+      },
+      {
+        "speaker": "A",
+        "text": "Don't worry. You can retake it. Moreover, you know the material well."
+      }
+    ],
+    "examples": [
+      {
+        "en": "I was tired, but I continued working.",
+        "uz": "Men charchagan edim, lekin ishlashda davom etdim.",
+        "note": "but — qarshi qoyish"
+      },
+      {
+        "en": "She stayed home because she was sick.",
+        "uz": "U kasal bolgani uchun uyda qoldi.",
+        "note": "because — sabab"
+      },
+      {
+        "en": "He studied hard, so he passed the exam.",
+        "uz": "U ko'p oqidi, shuning uchun imtihondan otdi.",
+        "note": "so — natija"
+      },
+      {
+        "en": "Although it was raining, we went for a walk.",
+        "uz": "Yomgir yogayotgan bolsada, biz sayrga chiqdik.",
+        "note": "Although + contrast"
+      },
+      {
+        "en": "The car is expensive. However, it is very reliable.",
+        "uz": "Mashina qimmat. Biroq, u juda ishonchli.",
+        "note": "However — farqli ma'lumot"
+      },
+      {
+        "en": "She speaks French. Moreover, she speaks Italian.",
+        "uz": "U fransuz tilida gaplashadi. Bundan tashqari, italyan tilida ham gaplashadi.",
+        "note": "Moreover — qo'shimcha fikr"
+      },
+      {
+        "en": "He was late; therefore, he missed the beginning.",
+        "uz": "U kechikdi; shuning uchun boshini boy berdi.",
+        "note": "therefore — rasmiy natija"
+      },
+      {
+        "en": "She is not only smart but also hardworking.",
+        "uz": "U nafaqat aqlli, balki mehnatkash ham.",
+        "note": "not only...but also..."
+      },
+      {
+        "en": "Due to the storm, all flights were cancelled.",
+        "uz": "Bo'ron tufayli barcha reyslar bekor qilindi.",
+        "note": "due to — sabab (rasmiy)"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Togri boglovchini tanlang",
+        "desc": "and, but, so, because, although, however ni yozing.",
+        "questions": [
+          {
+            "q": "I wanted to go out, ___ I was too tired.",
+            "a": "but"
+          },
+          {
+            "q": "She studied hard, ___ she passed.",
+            "a": "so"
+          },
+          {
+            "q": "He stayed home ___ he was sick.",
+            "a": "because"
+          },
+          {
+            "q": "___ it was cold, she didn't wear a jacket.",
+            "a": "Although"
+          },
+          {
+            "q": "I like tea ___ coffee.",
+            "a": "and"
+          }
+        ]
+      },
+      {
+        "title": "Gaplarni boglang",
+        "desc": "Berilgan bog'lovchi bilan ikki gapni birlashtiring.",
+        "questions": [
+          {
+            "q": "He was tired. He went to bed. (so) → He was tired, ___ he went to bed.",
+            "a": "so"
+          },
+          {
+            "q": "She is rich. She is not happy. (but) → She is rich ___ she is not happy.",
+            "a": "but"
+          },
+          {
+            "q": "He didn't study. He failed. (therefore) → He didn't study; ___, he failed.",
+            "a": "therefore"
+          },
+          {
+            "q": "It was expensive. I bought it. (although) → ___ it was expensive, I bought it.",
+            "a": "Although"
+          },
+          {
+            "q": "She is smart. She works hard. (moreover) → She is smart; ___, she works hard.",
+            "a": "moreover"
+          }
+        ]
+      },
+      {
+        "title": "Gaplarni mos bog'lovchi bilan to'ldiring",
+        "desc": "although, however, therefore, moreover, meanwhile ni ishlating.",
+        "questions": [
+          {
+            "q": "She was tired; ___, she kept working.",
+            "a": "however"
+          },
+          {
+            "q": "___ he studied hard, he failed the exam.",
+            "a": "Although"
+          },
+          {
+            "q": "He didn't study; ___, he failed.",
+            "a": "therefore"
+          },
+          {
+            "q": "The project is over budget. ___, it's behind schedule.",
+            "a": "Moreover"
+          },
+          {
+            "q": "I was cooking dinner. ___, the phone rang.",
+            "a": "Meanwhile"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Qarshi qoyish (contrast) uchun qaysi bog'lovchi?",
+        "opts": [
+          "but",
+          "so",
+          "because",
+          "and"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Natijani ko'rsatish uchun qaysi bog'lovchi?",
+        "opts": [
+          "but",
+          "so/therefore",
+          "because",
+          "although"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Although qanday ma'no beradi?",
+        "opts": [
+          "...uchun",
+          "...shuning uchun",
+          "...ga qaramay",
+          "...va"
+        ],
+        "a": 2
+      },
+      {
+        "q": "However qayerda ishlatiladi?",
+        "opts": [
+          "Ikkala gap orasida",
+          "Gap boshida",
+          "Gap ortida",
+          "Faqat yozma"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Qoshimcha fikr uchun qaysi bog'lovchi eng mos?",
+        "opts": [
+          "but",
+          "so",
+          "because",
+          "moreover"
+        ],
+        "a": 3
+      },
+      {
+        "q": "She was tired, ___ she kept working.",
+        "opts": [
+          "so",
+          "but",
+          "because",
+          "and"
+        ],
+        "a": 1
+      },
+      {
+        "q": "___ he is rich, he is not happy.",
+        "opts": [
+          "Because",
+          "So",
+          "Although",
+          "And"
+        ],
+        "a": 2
+      },
+      {
+        "q": "He didn't study; ___, he failed the exam.",
+        "opts": [
+          "however",
+          "moreover",
+          "nevertheless",
+          "therefore"
+        ],
+        "a": 3
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "linking",
+        "pos": "adj",
+        "def": "bog'lovchi",
+        "ex": "Linking words connect ideas."
+      },
+      {
+        "word": "addition",
+        "pos": "n",
+        "def": "qo'shimcha",
+        "ex": "In addition, she speaks English."
+      },
+      {
+        "word": "contrast",
+        "pos": "n",
+        "def": "qarshi qoyish, farq",
+        "ex": "But shows contrast."
+      },
+      {
+        "word": "reason",
+        "pos": "n",
+        "def": "sabab",
+        "ex": "Because shows the reason."
+      },
+      {
+        "word": "result",
+        "pos": "n",
+        "def": "natija",
+        "ex": "So shows the result."
+      },
+      {
+        "word": "conclusion",
+        "pos": "n",
+        "def": "xulosa",
+        "ex": "Therefore indicates a conclusion."
+      },
+      {
+        "word": "furthermore",
+        "pos": "adv",
+        "def": "bundan tashqari",
+        "ex": "Furthermore, he is honest."
+      },
+      {
+        "word": "nevertheless",
+        "pos": "adv",
+        "def": "shunga qaramay",
+        "ex": "Nevertheless, she succeeded."
+      },
+      {
+        "word": "consequently",
+        "pos": "adv",
+        "def": "natijada",
+        "ex": "Consequently, they lost."
+      },
+      {
+        "word": "despite",
+        "pos": "prep",
+        "def": "qaramay",
+        "ex": "Despite the rain, we went out."
+      },
+      {
+        "word": "transition",
+        "pos": "n",
+        "def": "otish, boglanish",
+        "ex": "Use transition words to connect ideas."
+      },
+      {
+        "word": "coherence",
+        "pos": "n",
+        "def": "bog'liqlik, uzviylik",
+        "ex": "Linking words improve coherence."
+      },
+      {
+        "word": "clarity",
+        "pos": "n",
+        "def": "aniqlik, tushunarlilik",
+        "ex": "These words add clarity to your writing."
+      },
+      {
+        "word": "likewise",
+        "pos": "adv",
+        "def": "xuddi shunday",
+        "ex": "Likewise, she enjoys reading."
+      },
+      {
+        "word": "whereas",
+        "pos": "conj",
+        "def": "holbuki, esa",
+        "ex": "I like tea whereas she prefers coffee."
+      },
+      {
+        "word": "cause",
+        "pos": "n/v",
+        "def": "sabab",
+        "ex": "Because shows cause."
+      },
+      {
+        "word": "meanwhile",
+        "pos": "adv",
+        "def": "shu orada",
+        "ex": "Meanwhile the situation changed."
+      },
+      {
+        "word": "otherwise",
+        "pos": "adv",
+        "def": "aks holda",
+        "ex": "Hurry up otherwise we'll be late."
+      },
+      {
+        "word": "accordingly",
+        "pos": "adv",
+        "def": "shunga mos ravishda",
+        "ex": "The rules changed and we acted accordingly."
+      },
+      {
+        "word": "besides",
+        "pos": "adv/prep",
+        "def": "bundan tashqari",
+        "ex": "Besides being late, he was rude."
+      },
+      {
+        "word": "hence",
+        "pos": "adv",
+        "def": "shuning uchun",
+        "ex": "The project failed; hence the losses."
+      },
+      {
+        "word": "moreover",
+        "pos": "adv",
+        "def": "bundan tashqari",
+        "ex": "Moreover the cost is too high."
+      },
+      {
+        "word": "nonetheless",
+        "pos": "adv",
+        "def": "shunday bo'lsa ham",
+        "ex": "It was difficult; nonetheless we finished."
+      },
+      {
+        "word": "similarly",
+        "pos": "adv",
+        "def": "xuddi shunday",
+        "ex": "Similarly the second group improved."
+      },
+      {
+        "word": "thus",
+        "pos": "adv",
+        "def": "shunday qilib",
+        "ex": "Thus the problem was solved."
+      }
+    ],
+    "writingPrompts": [
+      "Bir kunningiz haqida yozing — 5+ turli bog'lovchi ishlatib (although, however, because, so, moreover)",
+      "Telefoningizning yaxshi va yomon tomonlarini solishtiring (whereas, but, although bilan)"
+    ],
+    "speaking": [
+      "Bugungi kundan bir voqeani gapiring — sabab va natija bog'lovchilarini ishlatib",
+      "Sevimli va sevmagan mashg'ulotingizni solishtiring (whereas, but, however bilan)"
+    ],
+    "modelAnswer": "I like studying English, but I don't like exams. Although grammar is difficult, I try to practice every day. I was tired, so I went to bed early. I have studied English for three years. However, I still make mistakes. Moreover, I want to improve my speaking skills. I read books in English because they help me learn new words.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Linking Words. Rules: 1) Explain in Uzbek. 2) Contrast: but, however, although, whereas. 3) Cause/result: because, so, therefore, consequently. 4) Addition: and, moreover, furthermore. 5) Sequence: first, then, next, finally. 6) 'however' vs 'although' position in sentence. 7) Ask to connect ideas using appropriate linking words."
+  },
+  {
+    "id": 21,
+    "month": 4,
+    "week": "14-hafta",
+    "level": "B2",
+    "duration": "90 min",
+    "icon": "🎲",
+    "title": "Conditionals (Type 3 & Mixed)",
+    "uzbekTitle": "Shart Gaplar 3-tur va Aralash",
+    "color": "violet",
+    "objectives": [
+      "Type 3 conditional (xayoliy o'tmish) ni o'rganish",
+      "Mixed conditional (aralash shart) larni tushunish",
+      "Past Perfect bilan Type 3 ni bog'lash",
+      "Wish/if only bilan pushaymonlik ifodalash"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Type 3 Conditional</strong> — o'tmishdagi xayoliy vaziyatlar. \"Agar... bo'lgan edi, ... bo'lar edi.\" Bu yerda voqea sodir <strong>bo'lmagan</strong>, aksincha bo'lgan edi degan ma'no bor. <strong>Mixed Conditional</strong> — aralash vaqtlar (xayoliy o'tmish → hozirgi natija).\n</div>\n<div class=\"section-label\">Type 3 — Xayoliy o'tmish</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Formula</div>\n    <div class=\"use-title\">if + Past Perfect, would have + V3</div>\n    <span class=\"ex-sentence\">If I had studied harder, I would have passed the exam. (I didn't study hard, I failed)</span>\n    <span class=\"ex-sentence\">If she had left earlier, she wouldn't have missed the bus. (she left late, missed it)</span>\n  </div>\n</div>\n<div class=\"section-label\">Mixed Conditional — Aralash</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Mixed 1</div>\n    <div class=\"use-title\">Xayoliy o'tmish → Hozirgi natija</div>\n    <div class=\"use-desc\">if + Past Perfect, would + V1</div>\n    <span class=\"ex-sentence\">If I had studied medicine, I would be a doctor now. (I didn't study medicine, I'm not a doctor)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Mixed 2</div>\n    <div class=\"use-title\">Doimiy holat → O'tmishdagi natija</div>\n    <div class=\"use-desc\">if + Past Simple, would have + V3</div>\n    <span class=\"ex-sentence\">If I were more careful, I wouldn't have made that mistake. (I'm not careful, I made the mistake)</span>\n  </div>\n</div>\n<div class=\"section-label\">Wish / If only — Pushaymonlik</div>\n<table class=\"structure-table\">\n  <tr><th>Tuzilma</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>wish + Past Simple</td><td>Hozirga pushaymon</td><td>I wish I knew the answer. (I don't know it)</td></tr>\n  <tr><td>wish + Past Perfect</td><td>O'tmishga pushaymon</td><td>I wish I had studied more. (I didn't)</td></tr>\n  <tr><td>wish + would</td><td>O'zgarish istagi</td><td>I wish you would listen to me. (you don't)</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Type 3 da muhim:</strong> if qismida <strong>had + V3</strong> (Past Perfect), natijada <strong>would have + V3</strong>.<br>\n  ❌ If I would have studied... → ✅ If I had studied...<br>\n  ❌ If I had studied, I would pass. → ✅ ...I would have passed. (yoki mixed: ...I would be a doctor now.)</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "If I would have known, I would have come.",
+        "correction": "If I had known, I would have come.",
+        "explanation": "if qismida would have ishlatilmaydi — had + V3 kerak."
+      },
+      {
+        "mistake": "If I had studied, I would pass the exam.",
+        "correction": "If I had studied, I would have passed the exam.",
+        "explanation": "Type 3: would have + V3 — butun o'tmishda."
+      },
+      {
+        "mistake": "I wish I am rich.",
+        "correction": "I wish I were rich.",
+        "explanation": "Wish + Past Simple — hozirgi zamon emas."
+      }
+    ],
+    "tips": [
+      "Third Conditional — otmishdagi afsus/natija (if + had + V3, would have + V3)",
+      "Mixed Conditional — aralash: o'tmish shart + hozirgi natija (if + had + V3, would + V1)",
+      "Third: 100% unreal o'tmish (hech qachon o'zgarmaydi)",
+      "Mixed: otmishdagi farazning hozirgi natijasi"
+    ],
+    "formulas": [
+      {
+        "label": "Third Conditional",
+        "text": "If + had + V3, would have + V3 (otmishdagi afsus)"
+      },
+      {
+        "label": "Third Inkor",
+        "text": "If + hadn't + V3, wouldn't have + V3"
+      },
+      {
+        "label": "Mixed (3+2)",
+        "text": "If + had + V3 (o'tmish), would + V1 (hozir)"
+      },
+      {
+        "label": "Mixed Inkor",
+        "text": "If + hadn't + V3, wouldn't + V1"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "If I had studied medicine, I would have become a doctor."
+      },
+      {
+        "speaker": "B",
+        "text": "But you're a great engineer! If you had studied medicine, we wouldn't have met."
+      },
+      {
+        "speaker": "A",
+        "text": "That's true. If I had known you existed, I would have tried to meet you sooner!"
+      },
+      {
+        "speaker": "B",
+        "text": "If you hadn't moved to this city, we would never have met."
+      },
+      {
+        "speaker": "A",
+        "text": "And if I hadn't moved here, I wouldn't be this happy now."
+      }
+    ],
+    "examples": [
+      {
+        "en": "If I had studied harder, I would have passed the exam.",
+        "uz": "Agar koproq oqiganimda, imtihondan otgan bolardim.",
+        "note": "Third — otmishdagi afsus"
+      },
+      {
+        "en": "If she had left earlier, she wouldn't have missed the bus.",
+        "uz": "Agar erta chiqqanida, avtobusni boy bermagan bolardi.",
+        "note": "Third — inkor natija"
+      },
+      {
+        "en": "If I had taken that job, I would be rich now.",
+        "uz": "Agar osha ishni olganimda, hozir boy bolardim.",
+        "note": "Mixed — o'tmish shart + hozir natija"
+      },
+      {
+        "en": "If he hadn't helped me, I wouldn't be here today.",
+        "uz": "Agar u yordam bermaganida, men bugun bu yerda bolmagan bolardim.",
+        "note": "Mixed — inkor"
+      },
+      {
+        "en": "If we had saved money, we could have traveled more.",
+        "uz": "Agar pul yigganimizda, koproq sayohat qilgan bolardik.",
+        "note": "Third — could have bilan"
+      },
+      {
+        "en": "If you had listened to me, you would know the answer now.",
+        "uz": "Agar meni tinglaganingizda, hozir javobni bilgan bolardingiz.",
+        "note": "Mixed — bilish hozirgi holat"
+      },
+      {
+        "en": "If it hadn't been for you, I would have given up.",
+        "uz": "Agar siz bolmaganingizda, men taslim bolgan bolardim.",
+        "note": "If it hadn't been for..."
+      },
+      {
+        "en": "I wish I had listened to my parents.",
+        "uz": "Ota-onamni tinglaganimda edi.",
+        "note": "I wish + Past Perfect"
+      },
+      {
+        "en": "If only we had left earlier!",
+        "uz": "Koshki erta chiqqan bolsak!",
+        "note": "If only — kuchli afsus"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Third Conditional yasang",
+        "desc": "Felni to'g'ri shaklga qo'ying (had + V3 / would have + V3).",
+        "questions": [
+          {
+            "q": "If I ___ (study) more, I would have passed.",
+            "a": "had studied"
+          },
+          {
+            "q": "She ___ (come) if she had known about the party.",
+            "a": "would have come"
+          },
+          {
+            "q": "If they ___ (not/leave) early, they would have seen us.",
+            "a": "hadn't left"
+          },
+          {
+            "q": "We ___ (not/get) lost if we had taken a map.",
+            "a": "wouldn't have gotten"
+          },
+          {
+            "q": "If he ___ (save) money, he could have bought a car.",
+            "a": "had saved"
+          }
+        ]
+      },
+      {
+        "title": "Third yoki Mixed?",
+        "desc": "Qaysi conditional ekanini aniqlang.",
+        "questions": [
+          {
+            "q": "If I had studied, I would have passed. → ___",
+            "a": "Third"
+          },
+          {
+            "q": "If I had studied, I would be a doctor now. → ___",
+            "a": "Mixed"
+          },
+          {
+            "q": "If she had left earlier, she wouldn't have missed us. → ___",
+            "a": "Third"
+          },
+          {
+            "q": "If you had invested, you would be rich. → ___",
+            "a": "Mixed"
+          },
+          {
+            "q": "If we had booked, we would have gotten a discount. → ___",
+            "a": "Third"
+          }
+        ]
+      },
+      {
+        "title": "Third Conditional ga o'tkazing",
+        "desc": "Berilgan vaziyatni Third Conditional ga aylantiring.",
+        "questions": [
+          {
+            "q": "I didn't study, so I failed. → If I ___ studied, I wouldn't have failed.",
+            "a": "had"
+          },
+          {
+            "q": "She didn't leave early, so she missed the bus. → If she ___ left early, she wouldn't have missed the bus.",
+            "a": "had"
+          },
+          {
+            "q": "He didn't save money. He couldn't buy a car. → If he had saved money, he ___ have bought a car.",
+            "a": "could"
+          },
+          {
+            "q": "We got lost because we didn't take a map. → If we ___ taken a map, we wouldn't have gotten lost.",
+            "a": "had"
+          },
+          {
+            "q": "She didn't apply because she wasn't confident. → If she ___ been confident, she would have applied.",
+            "a": "had"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Third Conditional qanday tuziladi?",
+        "opts": [
+          "if+V2, would+V1",
+          "if+had+V3, would have+V3",
+          "if+V1, will+V1",
+          "if+had+V3, would+V1"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Third Conditional nimani ifodalaydi?",
+        "opts": [
+          "Kelajak reja",
+          "Hozirgi qobiliyat",
+          "Umumiy haqiqat",
+          "Otmishdagi afsus"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Mixed Conditional qanday tuziladi?",
+        "opts": [
+          "if+had+V3, would+V1",
+          "if+V2, would+V1",
+          "if+had+V3, would have+V3",
+          "if+V1, will+V1"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Mixed Conditional nima uchun?",
+        "opts": [
+          "O'tmish shart+hozir natija",
+          "O'tmish shart+o'tmish natija",
+          "Hozirgi shart+kelajak",
+          "Faqat hozirgi"
+        ],
+        "a": 0
+      },
+      {
+        "q": "If I had known, I would have come. — qaysi conditional?",
+        "opts": [
+          "Second",
+          "Third",
+          "Mixed",
+          "First"
+        ],
+        "a": 1
+      },
+      {
+        "q": "If I ___ (know) earlier, I would have helped.",
+        "opts": [
+          "knew",
+          "have known",
+          "had known",
+          "know"
+        ],
+        "a": 2
+      },
+      {
+        "q": "If she hadn't missed the bus, she ___ (be) here now.",
+        "opts": [
+          "would have been",
+          "was",
+          "had been",
+          "would be"
+        ],
+        "a": 3
+      },
+      {
+        "q": "I wish I ___ (study) medicine when I was young.",
+        "opts": [
+          "studied",
+          "would study",
+          "had studied",
+          "study"
+        ],
+        "a": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "regret",
+        "pos": "n/v",
+        "def": "afsuslanmoq",
+        "ex": "I regret not studying harder."
+      },
+      {
+        "word": "wish",
+        "pos": "v/n",
+        "def": "orzu qilmoq / istak",
+        "ex": "I wish I had studied."
+      },
+      {
+        "word": "hypothetical",
+        "pos": "adj",
+        "def": "faraziy",
+        "ex": "This is a hypothetical past."
+      },
+      {
+        "word": "past result",
+        "pos": "phrase",
+        "def": "o'tmish natija",
+        "ex": "Third conditional shows a past result."
+      },
+      {
+        "word": "present result",
+        "pos": "phrase",
+        "def": "hozirgi natija",
+        "ex": "Mixed conditional shows a present result."
+      },
+      {
+        "word": "missed opportunity",
+        "pos": "phrase",
+        "def": "qolib ketgan imkoniyat",
+        "ex": "This is about missed opportunities."
+      },
+      {
+        "word": "counterfactual",
+        "pos": "adj",
+        "def": "haqiqatga zid",
+        "ex": "Counterfactual situations are unreal."
+      },
+      {
+        "word": "imagine",
+        "pos": "v",
+        "def": "tasavvur qilmoq",
+        "ex": "Imagine a different past."
+      },
+      {
+        "word": "otherwise",
+        "pos": "adv",
+        "def": "aks holda",
+        "ex": "Study hard; otherwise, you will fail."
+      },
+      {
+        "word": "alternative",
+        "pos": "adj/n",
+        "def": "muqobil",
+        "ex": "An alternative outcome."
+      },
+      {
+        "word": "outcome",
+        "pos": "n",
+        "def": "natija, oqibat",
+        "ex": "The outcome would have been different."
+      },
+      {
+        "word": "consequence",
+        "pos": "n",
+        "def": "oqibat, natija",
+        "ex": "What would have been the consequence?"
+      },
+      {
+        "word": "circumstance",
+        "pos": "n",
+        "def": "vaziyat, shart-sharoit",
+        "ex": "Under different circumstances..."
+      },
+      {
+        "word": "what if",
+        "pos": "phrase",
+        "def": "agar ...chi?",
+        "ex": "What if I had said yes?"
+      },
+      {
+        "word": "if only",
+        "pos": "phrase",
+        "def": "koshki, agar ... edi",
+        "ex": "If only I had known the truth."
+      },
+      {
+        "word": "opportunity",
+        "pos": "n",
+        "def": "imkoniyat",
+        "ex": "I missed a golden opportunity."
+      },
+      {
+        "word": "blame",
+        "pos": "v",
+        "def": "ayblamoq",
+        "ex": "I blame myself for not trying."
+      },
+      {
+        "word": "provided",
+        "pos": "conj",
+        "def": "agar bo'lsa",
+        "ex": "Provided I had known, I would have helped."
+      },
+      {
+        "word": "supposing",
+        "pos": "conj",
+        "def": "faraz qilaylik",
+        "ex": "Supposing it had been true?"
+      },
+      {
+        "word": "even if",
+        "pos": "conj",
+        "def": "hatto agar bo'lsa ham",
+        "ex": "Even if I had tried, I couldn't have done it."
+      },
+      {
+        "word": "conceivably",
+        "pos": "adv",
+        "def": "taxmin qilish mumkin",
+        "ex": "He could conceivably have forgotten."
+      },
+      {
+        "word": "unfortunate",
+        "pos": "adj",
+        "def": "baxtsiz, achinarlik",
+        "ex": "It was an unfortunate mistake."
+      },
+      {
+        "word": "could have",
+        "pos": "phrase",
+        "def": "qilishi mumkin edi",
+        "ex": "I could have been a doctor."
+      },
+      {
+        "word": "would have",
+        "pos": "phrase",
+        "def": "qilgan bo'lardi",
+        "ex": "She would have come if invited."
+      },
+      {
+        "word": "should have",
+        "pos": "phrase",
+        "def": "qilishi kerak edi",
+        "ex": "You should have told me earlier."
+      }
+    ],
+    "writingPrompts": [
+      "Hayotingizdagi bir pushaymonligingiz haqida yozing (I wish / If only, Type 3)",
+      "Agar boshqa kasbni tanlagan bo'lsangiz, hozir hayotingiz qanday bo'lar edi? (Mixed conditional)"
+    ],
+    "speaking": [
+      "O'tmishda qanday bir qaroringizga pushaymonsiz? (wish + PP, Type 3)",
+      "Agar boshqa joyda tug'ilgan bo'lsangiz, hozir qayerda bo'lar edingiz?"
+    ],
+    "modelAnswer": "If I had studied English more seriously when I was younger, I would be fluent now. I wish I had started learning earlier. If I hadn't spent so much time on social media, I would have achieved more. I wish I were more disciplined. If I had chosen a different career, my life would be completely different now.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Type 3 & Mixed Conditionals. Rules: 1) Explain in Uzbek. 2) Type 3: if + had + V3, would have + V3 (impossible past). 3) Mixed: if + had + V3, would + V (past condition, present result). 4) 'I wish / If only' + past perfect for regrets. 5) Emphasize: these express regret or imaginary past. 6) Ask about past regrets and alternative scenarios."
+  },
+  {
+    "id": 22,
+    "month": 4,
+    "week": "15-hafta",
+    "level": "B2",
+    "duration": "90 min",
+    "icon": "🎯",
+    "title": "Advanced Modal Verbs & Review",
+    "uzbekTitle": "Murakkab Modal Fe'llar va Takrorlash",
+    "color": "violet",
+    "objectives": [
+      "Modal fe'llarning o'tgan zamon shakllarini o'rganish (must have, might have, should have)",
+      "Modal fe'llarni barcha zamonlarda ishlatish",
+      "Kurs davomida o'rganilgan barcha mavzularni takrorlash",
+      "Kursni yakunlab, B2 darajasiga tayyorgarlik"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Advanced Modals</strong> — modal fe'llarning o'tgan zamon shakllari. \"Must have done\" (albatta qilgan), \"might have done\" (balki qilgandir), \"should have done\" (qilishi kerak edi, lekin qilmadi). Bu shakllar B2 darajasida juda muhim.\n</div>\n<div class=\"section-label\">Modal + have + V3 — O'tgan zamon xulosalari</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td><strong>must have + V3</strong></td><td>Albatta ...gan (kuchli ishonch)</td><td>She must have left — her bag is gone.</td></tr>\n  <tr><td><strong>might/may/could have + V3</strong></td><td>Balki ...gandir (ehtimol)</td><td>He might have forgotten the meeting.</td></tr>\n  <tr><td><strong>can't have + V3</strong></td><td>...gan bo'lishi mumkin emas</td><td>She can't have done it — she was with me.</td></tr>\n  <tr><td><strong>should have + V3</strong></td><td>...ishi kerak edi (lekin qilmadi) — pushaymon</td><td>I should have studied harder.</td></tr>\n  <tr><td><strong>would have + V3</strong></td><td>...gan bo'lar edi (Type 3)</td><td>I would have helped if you had asked.</td></tr>\n  <tr><td><strong>needn't have + V3</strong></td><td>...ishim shart emas edi (lekin qildim)</td><td>I needn't have brought an umbrella — it didn't rain.</td></tr>\n</table>\n<div class=\"section-label\">Modal fe'llar — Barcha zamonlar</div>\n<table class=\"structure-table\">\n  <tr><th>Hozirgi</th><th>O'tgan</th><th>Kelasi</th></tr>\n  <tr><td>I must work</td><td>I had to work</td><td>I will have to work</td></tr>\n  <tr><td>I can go</td><td>I could go</td><td>I will be able to go</td></tr>\n  <tr><td>I may go</td><td>I was allowed to go</td><td>I will be allowed to go</td></tr>\n  <tr><td>I should work</td><td>I should have worked</td><td>—</td></tr>\n</table>\n<div class=\"section-label\">✅ Kurs yakuni — Takrorlash</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">🎉</div>\n  <div class=\"tip-text\">Siz ushbu kurs davomida quyidagi mavzularni o'rgandingiz:<br><br>\n  <strong>Oy 1 (A1-A2+):</strong> Sentence Structure → Present Simple → Present Continuous → Articles → Past Simple → Past Continuous → Prepositions<br><br>\n  <strong>Oy 2 (A2+-B1):</strong> Future (will/going to) → Modals 1 (can/could/may/might) → Modals 2 (must/have to/should) → Present Perfect → PP vs PS → Adjectives/Adverbs<br><br>\n  <strong>Oy 3 (B1-B1+):</strong> Countable/Uncountable → Passive Voice → Conditionals (0,1,2) → Past Perfect → Reported Speech<br><br>\n  <strong>Oy 4 (B1+-B2):</strong> Relative Clauses → Linking Words → Conditionals Type 3/Mixed → Advanced Modals<br><br>\n  Tabriklaymiz! Endi siz B2 darajasiga tayyorsiz! 🚀</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She must be left early — her bag is here.",
+        "correction": "She must have left early — her bag is gone.",
+        "explanation": "O'tmish xulosasi: must have + V3 (must be + V3 emas)."
+      },
+      {
+        "mistake": "I should studied more.",
+        "correction": "I should have studied more.",
+        "explanation": "O'tmish pushaymon: should have + V3, V2 emas."
+      },
+      {
+        "mistake": "He can't has done it.",
+        "correction": "He can't have done it.",
+        "explanation": "can't have + V3 (can't have + V3, has emas)."
+      }
+    ],
+    "tips": [
+      "Advanced Modals: must have, might have, could have, should have, can't have",
+      "must have + V3 — otmishga ishonchli xulosa (95%)",
+      "might/may/could have + V3 — otmishdagi ehtimol (30-50%)",
+      "should have + V3 — otmishdagi maslahat/afsus (qilish kerak edi)"
+    ],
+    "formulas": [
+      {
+        "label": "Ishonchli xulosa",
+        "text": "must have + V3 (albatta ...gan)"
+      },
+      {
+        "label": "Ehtimol",
+        "text": "might/may/could have + V3 (balki ...gan)"
+      },
+      {
+        "label": "Maslahat/Afsus",
+        "text": "should have + V3 (...ishim kerak edi)"
+      },
+      {
+        "label": "Imkoniyat",
+        "text": "could have + V3 (...ishi mumkin edi)"
+      },
+      {
+        "label": "Aniq emas",
+        "text": "can't have + V3 (...gan bolishi mumkin emas)"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "He's not answering his phone. He must have forgotten about our meeting."
+      },
+      {
+        "speaker": "B",
+        "text": "Or he might have been stuck in traffic. It happens."
+      },
+      {
+        "speaker": "A",
+        "text": "He should have called if he was going to be late."
+      },
+      {
+        "speaker": "B",
+        "text": "You could have called him earlier to remind him."
+      },
+      {
+        "speaker": "A",
+        "text": "You're right. I should have sent a reminder text."
+      }
+    ],
+    "examples": [
+      {
+        "en": "The ground is wet. It must have rained last night.",
+        "uz": "Yer ho'l. Kecha yomgir yog'gan albatta.",
+        "note": "must have + V3 — ishonchli xulosa"
+      },
+      {
+        "en": "She's late. She might have missed the bus.",
+        "uz": "U kechikdi. Balki avtobusni boy bergandir.",
+        "note": "might have + V3 — ehtimol"
+      },
+      {
+        "en": "I should have studied more for the exam.",
+        "uz": "Imtihonga koproq oqishim kerak edi.",
+        "note": "should have + V3 — afsus"
+      },
+      {
+        "en": "You could have told me earlier!",
+        "uz": "Menga oldin aytishing mumkin edi!",
+        "note": "could have + V3 — imkoniyat bor edi"
+      },
+      {
+        "en": "He can't have left already. It's only 3 PM.",
+        "uz": "U allaqachon ketgan bolishi mumkin emas. Hozir bor-yogi 3.",
+        "note": "can't have + V3 — mumkin emas"
+      },
+      {
+        "en": "She may have forgotten about the appointment.",
+        "uz": "U uchrashuvni unutgan bolishi mumkin.",
+        "note": "may have + V3 — ehtimol"
+      },
+      {
+        "en": "You should have seen the look on his face!",
+        "uz": "Uning yuzidagi ifodani korishing kerak edi!",
+        "note": "should have — afsus, kuchli"
+      },
+      {
+        "en": "She may have already left for the airport.",
+        "uz": "U allaqachon aeroportga ketgan bolishi mumkin.",
+        "note": "may have — ehtimol"
+      },
+      {
+        "en": "He couldn't have done it alone.",
+        "uz": "U buni yolg'iz qilgan bolishi mumkin emas.",
+        "note": "couldn't have — ishonchsizlik"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Togri modalni qo'ying",
+        "desc": "Qavs ichidagi modalni (must, might, should, could, can't) have + V3 bilan yozing.",
+        "questions": [
+          {
+            "q": "He ___ (must) left. His coat is gone.",
+            "a": "must have"
+          },
+          {
+            "q": "She ___ (might) missed the train.",
+            "a": "might have"
+          },
+          {
+            "q": "I ___ (should) studied more.",
+            "a": "should have"
+          },
+          {
+            "q": "You ___ (could) warned me!",
+            "a": "could have"
+          },
+          {
+            "q": "They ___ (can't) finished already.",
+            "a": "can't have"
+          }
+        ]
+      },
+      {
+        "title": "Vaziyatga mos modalni toping",
+        "desc": "Berilgan vaziyatga eng mos modalni yozing.",
+        "questions": [
+          {
+            "q": "The lights are off. They ___ gone to bed. (ishonchli)",
+            "a": "must have"
+          },
+          {
+            "q": "She looks happy. She ___ passed the exam. (ehtimol)",
+            "a": "might have"
+          },
+          {
+            "q": "I feel guilty. I ___ helped him. (afsus)",
+            "a": "should have"
+          },
+          {
+            "q": "It's only 8 AM. He ___ arrived at work yet. (mumkin emas)",
+            "a": "can't have"
+          },
+          {
+            "q": "The road is empty. There ___ been an accident. (ehtimol 40%)",
+            "a": "may have"
+          }
+        ]
+      },
+      {
+        "title": "Past modalni qo'llang",
+        "desc": "must have, might have, should have, could have, can't have ni ishlating.",
+        "questions": [
+          {
+            "q": "The ground is wet. It ___ rained last night. (ishonchli 95%)",
+            "a": "must have"
+          },
+          {
+            "q": "She looks tired. She ___ worked late. (ehtimol 50%)",
+            "a": "might have"
+          },
+          {
+            "q": "You ___ told me earlier. (afsus, qilmadingiz)",
+            "a": "should have"
+          },
+          {
+            "q": "He's only 5. He ___ eaten all the cake! (mumkin emas)",
+            "a": "can't have"
+          },
+          {
+            "q": "The traffic was bad. We ___ taken the train instead. (mumkin edi)",
+            "a": "could have"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "must have + V3 qanday mahoni beradi?",
+        "opts": [
+          "Ehtimol",
+          "Afsus",
+          "Imkoniyat",
+          "Ishonchli xulosa"
+        ],
+        "a": 3
+      },
+      {
+        "q": "should have + V3 qachon ishlatiladi?",
+        "opts": [
+          "Ehtimol",
+          "Ishonchli xulosa",
+          "Afsus/Maslahat",
+          "Imkoniyat"
+        ],
+        "a": 2
+      },
+      {
+        "q": "could have + V3 qanday ma'no beradi?",
+        "opts": [
+          "Ishonchli xulosa",
+          "Ehtimol",
+          "Imkoniyat bor edi",
+          "Taqiq"
+        ],
+        "a": 2
+      },
+      {
+        "q": "can't have + V3 qanday ma'no beradi?",
+        "opts": [
+          "...bolishi mumkin emas",
+          "...bolishi mumkin",
+          "...kerak edi",
+          "...bolishi aniq"
+        ],
+        "a": 0
+      },
+      {
+        "q": "He ___ taken the keys. They're still here. → Togri qaysi?",
+        "opts": [
+          "must have",
+          "should have",
+          "might have",
+          "can't have"
+        ],
+        "a": 3
+      },
+      {
+        "q": "The lights are on. He ___ left.",
+        "opts": [
+          "can't have",
+          "must have",
+          "might have",
+          "should have"
+        ],
+        "a": 0
+      },
+      {
+        "q": "She looks tired. She ___ worked all night.",
+        "opts": [
+          "must have",
+          "might have",
+          "should have",
+          "can't have"
+        ],
+        "a": 1
+      },
+      {
+        "q": "I feel bad. I ___ helped him more.",
+        "opts": [
+          "must have",
+          "should have",
+          "could have",
+          "might have"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "deduction",
+        "pos": "n",
+        "def": "xulosa, hulosa",
+        "ex": "Make a deduction about the past."
+      },
+      {
+        "word": "certainty",
+        "pos": "n",
+        "def": "aniqlik, ishonch",
+        "ex": "Must shows certainty."
+      },
+      {
+        "word": "possibility",
+        "pos": "n",
+        "def": "ehtimollik",
+        "ex": "Might shows possibility."
+      },
+      {
+        "word": "regret",
+        "pos": "n/v",
+        "def": "afsuslanmoq",
+        "ex": "Should have shows regret."
+      },
+      {
+        "word": "criticism",
+        "pos": "n",
+        "def": "tanqid",
+        "ex": "Could have can show mild criticism."
+      },
+      {
+        "word": "conclusion",
+        "pos": "n",
+        "def": "xulosa",
+        "ex": "Must have is a strong conclusion."
+      },
+      {
+        "word": "assumption",
+        "pos": "n",
+        "def": "taxmin",
+        "ex": "Don't make false assumptions."
+      },
+      {
+        "word": "evidence",
+        "pos": "n",
+        "def": "dalil, isbot",
+        "ex": "The evidence suggests he left."
+      },
+      {
+        "word": "logical",
+        "pos": "adj",
+        "def": "mantiqiy",
+        "ex": "A logical conclusion."
+      },
+      {
+        "word": "speculate",
+        "pos": "v",
+        "def": "taxmin qilmoq",
+        "ex": "We can only speculate about the past."
+      },
+      {
+        "word": "inference",
+        "pos": "n",
+        "def": "xulosa, hulosa chiqarish",
+        "ex": "Make an inference from the clues."
+      },
+      {
+        "word": "presume",
+        "pos": "v",
+        "def": "taxmin qilmoq, deb hisoblamoq",
+        "ex": "I presume he must have left."
+      },
+      {
+        "word": "suppose",
+        "pos": "v",
+        "def": "faraz qilmoq",
+        "ex": "I suppose she might have forgotten."
+      },
+      {
+        "word": "doubt",
+        "pos": "n/v",
+        "def": "shubha qilmoq",
+        "ex": "I doubt he can have finished."
+      },
+      {
+        "word": "confident",
+        "pos": "adj",
+        "def": "ishonchli, aniq",
+        "ex": "I am confident she must have succeeded."
+      },
+      {
+        "word": "liable",
+        "pos": "adj",
+        "def": "javobgar, bo'lishi mumkin",
+        "ex": "He is liable to forget."
+      },
+      {
+        "word": "bound",
+        "pos": "adj",
+        "def": "albatta bo'ladigan",
+        "ex": "It's bound to happen."
+      },
+      {
+        "word": "due to",
+        "pos": "phrase",
+        "def": "sababli",
+        "ex": "The delay was due to traffic."
+      },
+      {
+        "word": "inevitable",
+        "pos": "adj",
+        "def": "muqarrar",
+        "ex": "Change is inevitable."
+      },
+      {
+        "word": "feasible",
+        "pos": "adj",
+        "def": "amalga oshirish mumkin",
+        "ex": "Is that feasible?"
+      },
+      {
+        "word": "plausible",
+        "pos": "adj",
+        "def": "ishonarli, mumkin",
+        "ex": "That's a plausible explanation."
+      },
+      {
+        "word": "hardly",
+        "pos": "adv",
+        "def": "deyarli ... emas",
+        "ex": "He can hardly have finished."
+      },
+      {
+        "word": "surely",
+        "pos": "adv",
+        "def": "albatta, shubhasiz",
+        "ex": "Surely you can't be serious."
+      },
+      {
+        "word": "arguably",
+        "pos": "adv",
+        "def": "munozarali ravishda",
+        "ex": "This is arguably the best option."
+      },
+      {
+        "word": "definitely",
+        "pos": "adv",
+        "def": "aniq, albatta",
+        "ex": "She definitely knew the truth."
+      }
+    ],
+    "writingPrompts": [
+      "O'tgan hafta qilgan va qilmagan ishlaringiz haqida yozing — should have / shouldn't have ishlatib",
+      "Bir narsani yo'qotganingiz haqida yozing — must have, might have, can't have ishlatib",
+      "Kurs haqida fikr bildiring — nimalarni o'rgandingiz, qanday mavzular muhim bo'ldi"
+    ],
+    "speaking": [
+      "O'tgan hafta nima qilishingiz kerak edi-yu, qilmadingiz? (should have)",
+      "Nimadir qayerda qolganini toping — must have, might have ishlatib",
+      "Kurs haqida fikrlaringiz — eng foydali mavzu nima bo'ldi?"
+    ],
+    "modelAnswer": "I should have started learning English earlier. I must have left my keys at work — I can't find them anywhere. I might have forgotten to lock the door. I needn't have bought a new dictionary — there are good online resources. I have learned so much from this course! I have improved my grammar, vocabulary, and confidence. I will continue practicing every day.",
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Advanced Modal Verbs & Course Review. Rules: 1) Explain in Uzbek. 2) must/might/can't + have + V3 for past deduction. 3) should/ought to + have + V3 for past regret/criticism. 4) could/may + have + V3 for past possibility. 5) 'needn't have' vs 'didn't need to' difference. 6) Review key B1-B2 grammar points. 7) Ask the student to reflect on what they have learned in the course."
+  }
+]

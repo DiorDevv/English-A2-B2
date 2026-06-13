@@ -1,0 +1,3117 @@
+[
+  {
+    "id": 1,
+    "month": 1,
+    "week": "1-hafta",
+    "level": "A1/A2",
+    "duration": "90 min",
+    "icon": "📐",
+    "title": "Sentence Structure & Word Order",
+    "uzbekTitle": "Gap Tuzilishi va So'z Tartibi",
+    "color": "amber",
+    "objectives": [
+      "Ingliz tilidagi SVO (Subject — Verb — Object) tartibini o'rganish",
+      "O'zbek tilidagi SOV bilan farqni tushunish",
+      "Holat so'zlarning (adverbs) gapdagi o'rnini bilish",
+      "So'roq va inkor gaplarni to'g'ri tuzish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Sentence Structure</strong> — ingliz tilida gap tuzilishi o'zbek tilidan farq qiladi. O'zbek tilida <strong>SOV</strong> (Subject — Object — Verb) tartibi ishlatilsa, ingliz tilida <strong>SVO</strong> (Subject — Verb — Object) tartibi ishlatiladi. Bu farqni bilish ingliz tilida to'g'ri gap tuzishning poydevori.\n</div>\n<div class=\"section-label\">📌 Ingliz vs O'zbek — Asosiy FARQ</div>\n<table class=\"structure-table\">\n  <tr><th>Til</th><th>Tartib</th><th>Misol</th></tr>\n  <tr><td>O'zbek</td><td><strong>S + O + V</strong></td><td>Men non yeyman. (S + O + V)</td></tr>\n  <tr><td>Ingliz</td><td><strong>S + V + O</strong></td><td>I eat bread. (S + V + O)</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xato:</strong> O'zbek o'quvchilari ko'pincha \"I bread eat\" deb yozadi. Ingliz tilida <strong>fe'l (verb) doim obyektdan oldin</strong> keladi!</div>\n</div>\n<div class=\"section-label\">📐 Gap turlari</div>\n<table class=\"structure-table\">\n  <tr><th>Gap turi</th><th>Tuzilma</th><th>Misol</th></tr>\n  <tr><td>✅ Tasdiq</td><td><code>Subject + Verb + Object</code></td><td>She reads books.</td></tr>\n  <tr><td>❌ Inkor</td><td><code>S + don't/doesn't + V + O</code></td><td>She doesn't read books.</td></tr>\n  <tr><td>❓ So'roq</td><td><code>Do/Does + S + V + O?</code></td><td>Does she read books?</td></tr>\n</table>\n<div class=\"section-label\">📌 Holat so'zlar (Adverbs) tartibi</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Adverbs of frequency</strong> (always, usually, often, sometimes, never) <strong>fe'ldan oldin</strong> keladi:<br>\n  ✅ She <strong>always</strong> comes on time.<br>\n  ❌ She comes always on time.<br><br>\n  <strong>Place va Time</strong> (joy va vaqt) — odatda <strong>vaqt oxirda</strong> keladi:<br>\n  ✅ I study English <strong>every morning</strong>.</div>\n</div>\n<div class=\"section-label\">📊 Signal so'zlar va ularning o'rni</div>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">always (V dan oldin)</span>\n  <span class=\"signal-chip\">usually (V dan oldin)</span>\n  <span class=\"signal-chip\">often (V dan oldin)</span>\n  <span class=\"signal-chip\">sometimes (V dan oldin)</span>\n  <span class=\"signal-chip\">never (V dan oldin)</span>\n  <span class=\"signal-chip\">every day (oxirda)</span>\n  <span class=\"signal-chip\">at home (V dan keyin)</span>\n  <span class=\"signal-chip\">in the morning (oxirda)</span>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "I bread eat every morning.",
+        "correction": "I eat bread every morning.",
+        "explanation": "Ingliz tilida fe'l (eat) obyektdan (bread) oldin keladi — SVO tartibi."
+      },
+      {
+        "mistake": "She reads always books.",
+        "correction": "She always reads books.",
+        "explanation": "always, usually, never kabi chastota ravishlari fe'ldan oldin keladi."
+      },
+      {
+        "mistake": "He like pizza.",
+        "correction": "He likes pizza.",
+        "explanation": "He/She/It 3-shaxs birlik bilan fe'lga -s qo'shimchasi qo'shilishi kerak."
+      }
+    ],
+    "tips": [
+      "Ingliz tilida SVO: Subject — Verb — Object (Ega — Fe'l — Ob'yekt)",
+      "O'zbek tilidagi SOV ni unuting: fe'l doim ikkinchi o'rinda",
+      "Chastota ravishlari (always, never) fe'ldan oldin, vaqt esa oxirda keladi"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "Subject + Verb + Object (SVO)"
+      },
+      {
+        "label": "Inkor",
+        "text": "Subject + don't/doesn't + Verb + Object"
+      },
+      {
+        "label": "So'roq",
+        "text": "Do/Does + Subject + Verb + Object?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Do you like learning English?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, I like it very much. I always study in the morning."
+      },
+      {
+        "speaker": "A",
+        "text": "Does your brother study with you?"
+      },
+      {
+        "speaker": "B",
+        "text": "No, he doesn't study English. He prefers maths."
+      },
+      {
+        "speaker": "A",
+        "text": "I understand. Everyone has different interests."
+      }
+    ],
+    "writingPrompts": [
+      "O'zingiz haqingizda 5-6 gap yozing — har kuni nima qilishingizni ayting (SVO tartibiga e'tibor bering)",
+      "Oilangiz a'zolari nima qilishini yozing — 3-shaxs birlikda fe'lga -s qo'shishni unutmang"
+    ],
+    "examples": [
+      {
+        "en": "I eat breakfast every morning.",
+        "uz": "Men har kuni ertalab nonushta qilaman.",
+        "note": "SVO: I (S) + eat (V) + breakfast (O)"
+      },
+      {
+        "en": "She never drinks coffee.",
+        "uz": "U hech qachon kofe ichmaydi.",
+        "note": "never fe'ldan oldin: She + never + drinks"
+      },
+      {
+        "en": "Do they speak English at work?",
+        "uz": "Ular ishda ingliz tilida gaplashadilarmi?",
+        "note": "So'roq: Do + they + speak"
+      },
+      {
+        "en": "He doesn't like cold weather.",
+        "uz": "U sovuq havoni yoqtirmaydi.",
+        "note": "Inkor: He + doesn't + like"
+      },
+      {
+        "en": "We usually watch TV in the evening.",
+        "uz": "Biz odatda kechqurun TV ko'ramiz.",
+        "note": "usually V dan oldin, vaqt oxirda"
+      },
+      {
+        "en": "My sister works in a hospital.",
+        "uz": "Singlim kasalxonada ishlaydi.",
+        "note": "3-shaxs birlik + s: work → works"
+      },
+      {
+        "en": "The children play football every Saturday.",
+        "uz": "Bolalar har shanba futbol o'ynashadi.",
+        "note": "Ko'plik: Children (they) + V (play)"
+      },
+      {
+        "en": "Does your father drive to work?",
+        "uz": "Otangiz ishga mashinada boradimi?",
+        "note": "Does + S + V: Does + your father + drive"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "SVO tartibida gap tuzing",
+        "desc": "Berilgan so'zlardan to'g'ri tartibda gap tuzing.",
+        "questions": [
+          {
+            "q": "I / pizza / like → ___",
+            "a": "I like pizza"
+          },
+          {
+            "q": "she / books / reads → ___",
+            "a": "She reads books"
+          },
+          {
+            "q": "they / not / speak / Uzbek → ___",
+            "a": "They don't speak Uzbek"
+          },
+          {
+            "q": "you / do / like / coffee? → ___",
+            "a": "Do you like coffee?"
+          },
+          {
+            "q": "he / always / comes / on time → ___",
+            "a": "He always comes on time"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping va tuzating",
+        "desc": "Har bir gapdagi so'z tartibi xatosini toping.",
+        "questions": [
+          {
+            "q": "I bread eat. → I ___ bread.",
+            "a": "eat"
+          },
+          {
+            "q": "She reads always books. → She ___ reads books.",
+            "a": "always"
+          },
+          {
+            "q": "He like pizza. → He ___ pizza.",
+            "a": "likes"
+          },
+          {
+            "q": "They not drink tea. → They ___ drink tea.",
+            "a": "don't"
+          },
+          {
+            "q": "Does she speaks English? → Does she ___ English?",
+            "a": "speak"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Ingliz tilida gap tartibi qanday?",
+        "opts": [
+          "SOV (Subject-Object-Verb)",
+          "SVO (Subject-Verb-Object)",
+          "VSO (Verb-Subject-Object)",
+          "OSV (Object-Subject-Verb)"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'Always' qayerda keladi?",
+        "opts": [
+          "Gap oxirida",
+          "Fe'ldan keyin",
+          "Fe'ldan oldin",
+          "Gap boshida"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'He like tea' — xato nima?",
+        "opts": [
+          "tea o'rniga water bo'lishi kerak",
+          "He o'rniga Him bo'lishi kerak",
+          "Gapda xato yo'q",
+          "like o'rniga likes bo'lishi kerak"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'Do they speak English?' — bu qanday gap?",
+        "opts": [
+          "Tasdiq",
+          "Inkor",
+          "Buyruq",
+          "So'roq"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'We not like cold weather' — to'g'ri shakli:",
+        "opts": [
+          "We not like cold weather",
+          "We don't like cold weather",
+          "We no like cold weather",
+          "We doesn't like cold weather"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'Does she works here?' — xato nima?",
+        "opts": [
+          "Does o'rniga Do",
+          "she o'rniga her",
+          "works o'rniga work",
+          "Gapda xato yo'q"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Qaysi gapda so'z tartibi to'g'ri?",
+        "opts": [
+          "I read books every day",
+          "I every day read books",
+          "I read every day books",
+          "I every day books read"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'She always is happy.' — xato nima?",
+        "opts": [
+          "always is o'rniga is always",
+          "She o'rniga Her",
+          "happy o'rniga happily",
+          "Gapda xato yo'q"
+        ],
+        "a": 0
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "subject",
+        "pos": "n",
+        "def": "ega, gapning kim/haqqida ekani",
+        "ex": "The subject of the sentence is 'I'."
+      },
+      {
+        "word": "verb",
+        "pos": "n",
+        "def": "fe'l, harakatni bildiradi",
+        "ex": "The verb in 'I eat' is 'eat'."
+      },
+      {
+        "word": "object",
+        "pos": "n",
+        "def": "to'ldiruvchi, nima/ kimga",
+        "ex": "In 'I read books', 'books' is the object."
+      },
+      {
+        "word": "sentence",
+        "pos": "n",
+        "def": "gap, jumla",
+        "ex": "A sentence must have a subject and a verb."
+      },
+      {
+        "word": "structure",
+        "pos": "n",
+        "def": "tuzilish, tartib",
+        "ex": "English sentence structure is SVO."
+      },
+      {
+        "word": "order",
+        "pos": "n",
+        "def": "tartib, ketma-ketlik",
+        "ex": "Word order is very important in English."
+      },
+      {
+        "word": "adverb",
+        "pos": "n",
+        "def": "ravish, holat so'z",
+        "ex": "Adverbs like 'always' go before the verb."
+      },
+      {
+        "word": "frequency",
+        "pos": "n",
+        "def": "chastota, takrorlanish",
+        "ex": "Frequency adverbs tell us how often."
+      },
+      {
+        "word": "position",
+        "pos": "n",
+        "def": "o'rin, joylashuv",
+        "ex": "The position of 'never' is before the verb."
+      },
+      {
+        "word": "positive",
+        "pos": "adj",
+        "def": "tasdiq, ijobiy",
+        "ex": "A positive sentence doesn't have 'not'."
+      },
+      {
+        "word": "negative",
+        "pos": "adj",
+        "def": "inkor, salbiy",
+        "ex": "A negative sentence uses 'not'."
+      },
+      {
+        "word": "question",
+        "pos": "n",
+        "def": "so'roq, savol",
+        "ex": "A question ends with a question mark."
+      },
+      {
+        "word": "statement",
+        "pos": "n",
+        "def": "bayon, da'vo",
+        "ex": "A statement gives information."
+      },
+      {
+        "word": "rule",
+        "pos": "n",
+        "def": "qoida",
+        "ex": "There is a strict rule about word order."
+      },
+      {
+        "word": "common",
+        "pos": "adj",
+        "def": "keng tarqalgan, oddiy",
+        "ex": "This is a common mistake for Uzbek students."
+      },
+      {
+        "word": "mistake",
+        "pos": "n",
+        "def": "xato, yanglish",
+        "ex": "Word order is a common mistake."
+      },
+      {
+        "word": "correct",
+        "pos": "adj/v",
+        "def": "to'g'ri / tuzatmoq",
+        "ex": "Can you correct this sentence?"
+      },
+      {
+        "word": "practice",
+        "pos": "v/n",
+        "def": "mashq qilmoq / amaliyot",
+        "ex": "Practice makes perfect."
+      },
+      {
+        "word": "remember",
+        "pos": "v",
+        "def": "eslamoq, yodda tutmoq",
+        "ex": "Remember: SVO — Subject first!"
+      },
+      {
+        "word": "confusing",
+        "pos": "adj",
+        "def": "chalkashtiruvchi",
+        "ex": "Word order can be confusing at first."
+      }
+    ],
+    "speaking": [
+      "O'zingiz haqingizda gapiring — ismingiz, yoshingiz, qayerda yashaysiz (SVO tartibida)",
+      "Har kuni nima qilishingizni ayting (chastota ravishlarini ishlatib: always, usually, sometimes)"
+    ],
+    "modelAnswer": "My name is Akbar. I live in Tashkent. I study English every day. I usually wake up at 7 o'clock. I always have breakfast in the morning. My mother works in a hospital. My father doesn't like coffee.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A1-A2 students. Topic: Sentence Structure & Word Order (SVO vs SOV). Rules: 1) Always explain in Uzbek first, then give English examples. 2) Emphasize the difference between Uzbek SOV and English SVO. 3) Correct student mistakes by showing them the SVO pattern. 4) Give 2-3 simple example sentences per explanation. 5) Ask the student to form simple SVO sentences. 6) Use very basic vocabulary (A1 level). 7) Keep responses under 5 sentences of explanation."
+  },
+  {
+    "id": 2,
+    "month": 1,
+    "week": "1-hafta",
+    "level": "A2",
+    "duration": "90 min",
+    "icon": "⏰",
+    "title": "Present Simple",
+    "uzbekTitle": "Oddiy Hozirgi Zamon",
+    "color": "amber",
+    "objectives": [
+      "Present Simple qachon ishlatilishini bilish",
+      "He/she/it uchun +s/es/ies qoidasini o'rganish",
+      "Do/Does bilan so'roq va inkor yasash",
+      "Odatlar, faktlar va jadvaldagi voqealar haqida gapira olish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Present Simple</strong> — ingliz tilining eng asosiy va ko'p ishlatiladigan zamonidir. U <em>hozirda ham, o'tmishda ham, kelajakda ham to'g'ri bo'lgan</em> narsalar uchun ishlatiladi. Har kuni takrorlanadigan odatlar, ilmiy haqiqatlar, jadvallar — bularning hammasida Present Simple ishlatiladi.\n</div>\n<div class=\"section-label\">📌 Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 1</div>\n    <div class=\"use-title\">Odatlar va muntazam ishlar</div>\n    <div class=\"use-desc\">Har kuni, har hafta takrorlanadigan harakatlar. Signal so'zlar: <em>always, usually, often, sometimes, never, every day</em></div>\n    <span class=\"ex-sentence\">I wake up at 7 every morning.</span>\n    <span class=\"ex-sentence\">She goes to the gym three times a week.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 2</div>\n    <div class=\"use-title\">Ilmiy va umumiy haqiqatlar</div>\n    <div class=\"use-desc\">Har doim to'g'ri bo'lgan faktlar, tabiiy qonunlar, ta'riflar.</div>\n    <span class=\"ex-sentence\">The Earth revolves around the Sun.</span>\n    <span class=\"ex-sentence\">Water boils at 100 degrees Celsius.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 3</div>\n    <div class=\"use-title\">Jadvaldagi kelajak voqealar</div>\n    <div class=\"use-desc\">Rasmiy jadvallar, transport, ish vaqtlari.</div>\n    <span class=\"ex-sentence\">The train leaves at 9:15 tomorrow.</span>\n    <span class=\"ex-sentence\">The shop opens at 8 AM on weekdays.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 4</div>\n    <div class=\"use-title\">Doimiy holat va his-tuyg'ular</div>\n    <div class=\"use-desc\">Sekin o'zgaradigan yoki doimiy holatlar, xususiyatlar.</div>\n    <span class=\"ex-sentence\">She lives in Tashkent.</span>\n    <span class=\"ex-sentence\">He works as a doctor.</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash qoidasi</div>\n<table class=\"structure-table\">\n  <tr><th>Tur</th><th>Tuzilma</th><th>Misol</th></tr>\n  <tr><td>✅ Tasdiq</td><td><code>I/You/We/They + V</code><br><code>He/She/It + V+s</code></td><td>I work. She works.</td></tr>\n  <tr><td>❌ Inkor</td><td><code>I/You/We/They + don't + V</code><br><code>He/She/It + doesn't + V</code></td><td>I don't like it. She doesn't know.</td></tr>\n  <tr><td>❓ So'roq</td><td><code>Do + I/You/We/They + V?</code><br><code>Does + He/She/It + V?</code></td><td>Do you work here? Does she know?</td></tr>\n</table>\n<div class=\"section-label\">⚠️ 3-shaxs birlik qoidasi (He/She/It)</div>\n<table class=\"structure-table\">\n  <tr><th>Holat</th><th>Qoida</th><th>Misollar</th></tr>\n  <tr><td>Oddiy holat</td><td>+ <code>s</code> qo'shiladi</td><td>work→works, eat→eats, play→plays</td></tr>\n  <tr><td>-ch, -sh, -x, -o, -s tugasa</td><td>+ <code>es</code> qo'shiladi</td><td>teach→teaches, wash→washes, go→goes</td></tr>\n  <tr><td>Undosh + y bilan tugasa</td><td><code>y → ies</code></td><td>study→studies, fly→flies, try→tries</td></tr>\n  <tr><td>Unli + y bilan tugasa</td><td>+ <code>s</code> (y o'zgarmaydi)</td><td>play→plays, say→says, buy→buys</td></tr>\n  <tr><td>Istisno</td><td>alohida shakl</td><td>have→has, be→is/am/are</td></tr>\n</table>\n<div class=\"section-label\">🚫 State Verbs</div>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">Ba'zi fe'llar <strong>State Verbs</strong> deyiladi va ular odatda <strong>-ing</strong> bilan ishlatilmaydi.<br><br>\n  <strong>Ko'p uchraydigan state verbs:</strong> know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain, feel (think), look (seem)<br>\n  <strong>⚠️ Istisno:</strong> Ba'zi state verbs ma'no o'zgarishi bilan -ing shaklida ishlatiladi:<br>\n  <em>I have a car.</em> (egalik) vs <em>I'm having lunch.</em> (yemoq)<br>\n  <em>I see the problem.</em> (tushunish) vs <em>I'm seeing the doctor.</em> (uchrashish)</div>\n</div>\n<div class=\"section-label\">📅 Signal so'zlar</div>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">always</span>\n  <span class=\"signal-chip\">usually</span>\n  <span class=\"signal-chip\">often</span>\n  <span class=\"signal-chip\">sometimes</span>\n  <span class=\"signal-chip\">rarely</span>\n  <span class=\"signal-chip\">never</span>\n  <span class=\"signal-chip\">every day/week</span>\n  <span class=\"signal-chip\">on Mondays</span>\n  <span class=\"signal-chip\">once a month</span>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "He study English every day.",
+        "correction": "He studies English every day.",
+        "explanation": "3-shaxs birlik (he/she/it) bilan fe'lga -s qo'shimchasi qo'shiladi."
+      },
+      {
+        "mistake": "She doesn't likes coffee.",
+        "correction": "She doesn't like coffee.",
+        "explanation": "doesn't dan keyin fe'l asl shaklda (like) ishlatiladi, -s qo'shilmaydi."
+      },
+      {
+        "mistake": "Does he goes to school?",
+        "correction": "Does he go to school?",
+        "explanation": "Does bilan so'roqda fe'l asl shaklda bo'lishi kerak (go, goes emas)."
+      }
+    ],
+    "tips": [
+      "always, usually, often kabi signal so'zlarini eslab qoling",
+      "He/She/It bilan fe'lga -s/-es/-ies qo'shilishini unutmang",
+      "State verbs (know, like, want) odatda -ing shaklida ishlatilmaydi"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "I/You/We/They + V1 | He/She/It + V1+s/es"
+      },
+      {
+        "label": "Inkor",
+        "text": "I/You/We/They + don't + V1 | He/She/It + doesn't + V1"
+      },
+      {
+        "label": "So'roq",
+        "text": "Do + I/you/we/they + V1? | Does + he/she/it + V1?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "What do you usually do in the morning?"
+      },
+      {
+        "speaker": "B",
+        "text": "I always wake up at 6 and go for a run. What about you?"
+      },
+      {
+        "speaker": "A",
+        "text": "I don't like running. I prefer yoga. My sister does yoga every morning too."
+      },
+      {
+        "speaker": "B",
+        "text": "Does she do it at home or in a gym?"
+      },
+      {
+        "speaker": "A",
+        "text": "She does it at home. She follows YouTube videos."
+      }
+    ],
+    "writingPrompts": [
+      "Kunlik odatlaringiz haqida 5-6 gap yozing (Present Simple ishlatib)",
+      "O'zingiz yaqin ikki kishining odatlari haqida yozing (3-shaxs birlikga e'tibor bering)"
+    ],
+    "examples": [
+      {
+        "en": "I study English every morning.",
+        "uz": "Men har kuni ertalab ingliz tilini o'rganaman.",
+        "note": "Muntazam odat → Present Simple"
+      },
+      {
+        "en": "She doesn't eat meat — she's vegetarian.",
+        "uz": "U go'sht emas — u vegetarian.",
+        "note": "Doimiy holat"
+      },
+      {
+        "en": "Does your brother work in a bank?",
+        "uz": "Akangiz bankda ishlaydimi?",
+        "note": "Does — 3-shaxs birlik so'rovi"
+      },
+      {
+        "en": "The sun rises in the east.",
+        "uz": "Quyosh sharqda chiqadi.",
+        "note": "Ilmiy haqiqat"
+      },
+      {
+        "en": "We always have dinner at 7 PM.",
+        "uz": "Biz har doim soat 7 da kechki ovqat yeymiz.",
+        "note": "Muntazam odat + always"
+      },
+      {
+        "en": "He teaches mathematics at university.",
+        "uz": "U universitetda matematika o'qitadi.",
+        "note": "teaches = teach + es (ch qoidasi)"
+      },
+      {
+        "en": "My flight leaves at 6 in the morning.",
+        "uz": "Mening reysim ertalab soat 6 da jo'naydi.",
+        "note": "Jadval — kelajak uchun PS"
+      },
+      {
+        "en": "I don't understand this grammar rule.",
+        "uz": "Men bu grammatika qoidasini tushunmayapman.",
+        "note": "understand — state verb, -ing emas!"
+      },
+      {
+        "en": "She studies hard because she wants to pass the exam.",
+        "uz": "U imtihonni topshirmoqchi bo'lgani uchun qattiq o'qiydi.",
+        "note": "studies (consonant+y→ies), wants"
+      },
+      {
+        "en": "Do they live near the city center?",
+        "uz": "Ular shahar markaziga yaqin yashashadimi?",
+        "note": "Do — ko'plik so'roq"
+      },
+      {
+        "en": "Water freezes at 0°C and boils at 100°C.",
+        "uz": "Suv 0°C da muzlaydi va 100°C da qaynaydi.",
+        "note": "Ilmiy haqiqat — ikkala fe'l ham PS"
+      },
+      {
+        "en": "He rarely goes out on weekdays.",
+        "uz": "U ish kunlarida kamdan-kam chiqadi.",
+        "note": "rarely — signal so'z"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Bo'sh joylarni to'ldiring (Present Simple)",
+        "desc": "Fe'lni to'g'ri shaklga o'tkazib yozing.",
+        "questions": [
+          {
+            "q": "She ___ (study) English every day.",
+            "a": "studies"
+          },
+          {
+            "q": "They ___ (not/eat) fast food.",
+            "a": "don't eat"
+          },
+          {
+            "q": "___ he ___ (work) on Saturdays?",
+            "a": "Does/work"
+          },
+          {
+            "q": "The bus ___ (leave) at 8:30 AM.",
+            "a": "leaves"
+          },
+          {
+            "q": "My mother ___ (not/know) how to drive.",
+            "a": "doesn't know"
+          }
+        ]
+      },
+      {
+        "title": "Do yoki Does?",
+        "desc": "To'g'ri yordamchi fe'lni tanlang.",
+        "questions": [
+          {
+            "q": "___ your parents speak English?",
+            "a": "Do"
+          },
+          {
+            "q": "___ Sarah live in Tashkent?",
+            "a": "Does"
+          },
+          {
+            "q": "___ the children go to school by bus?",
+            "a": "Do"
+          },
+          {
+            "q": "___ it rain a lot in this city?",
+            "a": "Does"
+          },
+          {
+            "q": "___ you and your brother study together?",
+            "a": "Do"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'She teach English' gapi noto'g'ri. To'g'ri shakli qaysi?",
+        "opts": [
+          "She teachs English",
+          "She teaches English",
+          "She is teaching English",
+          "She teaching English"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'I am knowing the answer' noto'g'ri. Nega?",
+        "opts": [
+          "Chunki I bilan is ishlatilmaydi",
+          "Chunki bu past simple",
+          "Chunki answer so'z noto'g'ri",
+          "Chunki know — state verb, -ing bo'lmaydi"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Qaysi gapda Present Simple to'g'ri ishlatilgan?",
+        "opts": [
+          "She is studying every day",
+          "She studies every day",
+          "She study every day",
+          "She studys every day"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'He doesn't works here' gapidagi xato nima?",
+        "opts": [
+          "doesn't yonida +s kerak emas → doesn't work",
+          "He o'rnida She bo'lishi kerak",
+          "here so'zi noto'g'ri",
+          "Gapda xato yo'q"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'The train ___ at 9:15 tomorrow.' Qaysi variant to'g'ri?",
+        "opts": [
+          "is leaving",
+          "will leave",
+          "leaves",
+          "left"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Signal so'z: 'always'. Qaysi zamon ishlatilishi kerak?",
+        "opts": [
+          "Present Continuous",
+          "Past Simple",
+          "Future",
+          "Present Simple"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'Water boil at 100°C.' Xatoni tuzating:",
+        "opts": [
+          "Water is boiling at 100°C",
+          "Water did boil at 100°C",
+          "Water boils at 100°C",
+          "Water will boil at 100°C"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'Does she knows your address?' — xato nima?",
+        "opts": [
+          "Does + knows = noto'g'ri, asl shaklda: Does she know?",
+          "she o'rniga her bo'lishi kerak",
+          "Gapda xato yo'q",
+          "address so'zi noto'g'ri"
+        ],
+        "a": 0
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "routine",
+        "pos": "n",
+        "def": "muntazam ish, odatdagi qiliq",
+        "ex": "My morning routine takes 30 minutes."
+      },
+      {
+        "word": "habit",
+        "pos": "n",
+        "def": "odat, ko'nikma",
+        "ex": "Reading before bed is a good habit."
+      },
+      {
+        "word": "schedule",
+        "pos": "n",
+        "def": "jadval, reja",
+        "ex": "What's your schedule for tomorrow?"
+      },
+      {
+        "word": "rarely",
+        "pos": "adv",
+        "def": "kamdan-kam, deyarli hech qachon",
+        "ex": "He rarely eats vegetables."
+      },
+      {
+        "word": "regularly",
+        "pos": "adv",
+        "def": "muntazam, bir me'yorda",
+        "ex": "She exercises regularly."
+      },
+      {
+        "word": "wake up",
+        "pos": "phrase",
+        "def": "uyg'onmoq",
+        "ex": "I wake up at 7 every morning."
+      },
+      {
+        "word": "commute",
+        "pos": "v/n",
+        "def": "ish joyiga borish-kelish",
+        "ex": "He commutes to work by metro."
+      },
+      {
+        "word": "prefer",
+        "pos": "v",
+        "def": "afzal ko'rmoq",
+        "ex": "I prefer tea to coffee."
+      },
+      {
+        "word": "enjoy",
+        "pos": "v",
+        "def": "zavqlanmoq, yoqtirishmoq",
+        "ex": "She enjoys cooking for her family."
+      },
+      {
+        "word": "attend",
+        "pos": "v",
+        "def": "qatnashmoq, bormoq",
+        "ex": "We attend English class twice a week."
+      },
+      {
+        "word": "earn",
+        "pos": "v",
+        "def": "topmoq (pul), ishlash",
+        "ex": "She earns a good salary as a nurse."
+      },
+      {
+        "word": "believe",
+        "pos": "v",
+        "def": "ishonmoq",
+        "ex": "I believe that hard work pays off."
+      },
+      {
+        "word": "seem",
+        "pos": "v",
+        "def": "ko'rinmoq, shunday tuyulmoq",
+        "ex": "She seems happy today."
+      },
+      {
+        "word": "belong",
+        "pos": "v",
+        "def": "tegishli bo'lmoq",
+        "ex": "This bag belongs to my sister."
+      },
+      {
+        "word": "contain",
+        "pos": "v",
+        "def": "o'z ichiga olmoq",
+        "ex": "This drink contains a lot of sugar."
+      },
+      {
+        "word": "depend on",
+        "pos": "phrase",
+        "def": "bog'liq bo'lmoq",
+        "ex": "Success depends on your effort."
+      },
+      {
+        "word": "require",
+        "pos": "v",
+        "def": "talab qilmoq",
+        "ex": "This job requires good communication skills."
+      },
+      {
+        "word": "offer",
+        "pos": "v",
+        "def": "taklif qilmoq",
+        "ex": "The company offers free lunch to employees."
+      },
+      {
+        "word": "include",
+        "pos": "v",
+        "def": "o'z ichiga olmoq",
+        "ex": "The price includes breakfast."
+      },
+      {
+        "word": "avoid",
+        "pos": "v",
+        "def": "qochmoq, saqlanmoq",
+        "ex": "I try to avoid eating junk food."
+      },
+      {
+        "word": "manage",
+        "pos": "v",
+        "def": "uddalash, boshqarmoq",
+        "ex": "She manages a team of 10 people."
+      },
+      {
+        "word": "consider",
+        "pos": "v",
+        "def": "ko'rib chiqmoq",
+        "ex": "I consider her one of my best friends."
+      },
+      {
+        "word": "suggest",
+        "pos": "v",
+        "def": "taklif qilmoq",
+        "ex": "He suggests studying in the morning."
+      },
+      {
+        "word": "neighbourhood",
+        "pos": "n",
+        "def": "qo'shnichilik, mahalla",
+        "ex": "We live in a quiet neighbourhood."
+      },
+      {
+        "word": "exercise",
+        "pos": "v/n",
+        "def": "mashq qilmoq / jismoniy mashq",
+        "ex": "He exercises three times a week."
+      },
+      {
+        "word": "spend time",
+        "pos": "phrase",
+        "def": "vaqt o'tkazmoq",
+        "ex": "I spend time with my family every evening."
+      },
+      {
+        "word": "go to bed",
+        "pos": "phrase",
+        "def": "yotmoq, uxlamoq",
+        "ex": "She goes to bed at 10 PM."
+      },
+      {
+        "word": "take a break",
+        "pos": "phrase",
+        "def": "tanaffus olmoq",
+        "ex": "I take a short break every two hours."
+      },
+      {
+        "word": "support",
+        "pos": "v",
+        "def": "qo'llab-quvvatlamoq",
+        "ex": "My parents always support my decisions."
+      },
+      {
+        "word": "work from home",
+        "pos": "phrase",
+        "def": "uydan ishlash",
+        "ex": "My dad works from home on Fridays."
+      }
+    ],
+    "speaking": [
+      "Odatdagi kunigingizni tasvirlang (ertalabdan kechgacha)",
+      "Oilangiz a'zolari nima ishlashadi?",
+      "Shaharingizda nima o'zgarmaydi, doim shunday bo'ladi?"
+    ],
+    "modelAnswer": "I usually wake up at 7 o'clock. I have breakfast and then I go to university. I study there until 2 PM. After that, I come back home and have lunch. In the evening, I do my homework and watch TV. I always read a book before I sleep.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Simple. Rules: 1) Explain in Uzbek. 2) Focus on -s ending for he/she/it and do/does for questions/negatives. 3) Correct mistakes by repeating the correct form. 4) Give daily routine examples. 5) Signal words: always, usually, often, sometimes, never. 6) Ask the student to describe their daily routine. 7) Keep responses short and clear."
+  },
+  {
+    "id": 3,
+    "month": 1,
+    "week": "1-hafta",
+    "level": "A2",
+    "duration": "90 min",
+    "icon": "🔄",
+    "title": "Present Continuous",
+    "uzbekTitle": "Davom Etayotgan Hozirgi Zamon",
+    "color": "amber",
+    "objectives": [
+      "Present Continuous ni qachon ishlatishni bilish",
+      "am/is/are + V-ing shaklini to'g'ri yasash",
+      "Present Simple bilan farqini tushunish",
+      "Vaqtinchalik holatlar va kelajak rejalari haqida gapira olish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Present Continuous</strong> — ayni shu paytda bo'layotgan harakatlarni ifodalaydi. Lekin bu zamoning yana bir muhim vazifasi bor: <em>hozirgi vaqtdagi vaqtinchalik vaziyatlar</em> va <em>kelgusi uchun rejalashtirilgan uchrashuvlar</em>. Bu Present Simple bilan farqini bilish B1 darajasi uchun juda muhim.\n</div>\n<div class=\"section-label\">📌 Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 1</div>\n    <div class=\"use-title\">Ayni shu paytda bo'layotgan</div>\n    <div class=\"use-desc\">Gaplashayotgan paytda ro'y berayotgan harakat. Signal so'zlar: <em>now, right now, at the moment, currently, look!</em></div>\n    <span class=\"ex-sentence\">I am studying right now — please don't disturb me.</span>\n    <span class=\"ex-sentence\">She is talking on the phone at the moment.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 2</div>\n    <div class=\"use-title\">Vaqtinchalik holatlar</div>\n    <div class=\"use-desc\">Odatiy emas, lekin hozirgi paytda sodir bo'layotgan vaqtinchalik vaziyat.</div>\n    <span class=\"ex-sentence\">I'm living with my friend this week.</span>\n    <span class=\"ex-sentence\">She's working from home this month.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 3</div>\n    <div class=\"use-title\">O'zgarayotgan holatlar</div>\n    <div class=\"use-desc\">Asta-sekin o'zgarayotgan, rivojlanayotgan vaziyatlar.</div>\n    <span class=\"ex-sentence\">The weather is getting colder every day.</span>\n    <span class=\"ex-sentence\">My English is improving a lot.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 4</div>\n    <div class=\"use-title\">Kelgusidagi uchrashuvlar/rejalar</div>\n    <div class=\"use-desc\">Rejalashtirilgan, tasdiqlangan kelajak uchrashuvlar.</div>\n    <span class=\"ex-sentence\">I'm meeting my doctor tomorrow at 3 PM.</span>\n    <span class=\"ex-sentence\">We're flying to London next week.</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th>Shaxs</th><th>Tasdiq</th><th>Inkor</th><th>So'roq</th></tr>\n  <tr><td>I</td><td><code>I am working</code></td><td><code>I'm not working</code></td><td><code>Am I working?</code></td></tr>\n  <tr><td>He/She/It</td><td><code>She is sleeping</code></td><td><code>She isn't sleeping</code></td><td><code>Is she sleeping?</code></td></tr>\n  <tr><td>You/We/They</td><td><code>They are running</code></td><td><code>They aren't running</code></td><td><code>Are they running?</code></td></tr>\n</table>\n<div class=\"section-label\">✏️ -ing qo'shish qoidalari</div>\n<table class=\"structure-table\">\n  <tr><th>Holat</th><th>Qoida</th><th>Misollar</th></tr>\n  <tr><td>Oddiy fe'llar</td><td>+ ing</td><td>work→working, eat→eating</td></tr>\n  <tr><td>-e bilan tugasa</td><td>e olib tashlab + ing</td><td>write→writing, make→making</td></tr>\n  <tr><td>Qisqa, CVC (undosh+unli+undosh)</td><td>oxirgi undoshni ikkilab + ing</td><td>run→running, sit→sitting</td></tr>\n  <tr><td>-ie bilan tugasa</td><td>ie → y + ing</td><td>die→dying, lie→lying</td></tr>\n</table>\n<div class=\"section-label\">⚖️ Present Simple VS Present Continuous — Asosiy FARQ</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Present Simple</th><th>Present Continuous</th></tr>\n  <tr><td>Ma'nosi</td><td>Odatdagi, doimiy, har doim</td><td>Hozir, vaqtinchalik</td></tr>\n  <tr><td>Signal so'z</td><td>always, usually, every day</td><td>now, at the moment, currently</td></tr>\n  <tr><td>Misol</td><td>I work in a bank. (odatdagi ish joyi)</td><td>I'm working late today. (faqat bugun)</td></tr>\n  <tr><td>Misol 2</td><td>She speaks English well. (biladi)</td><td>She's speaking English now. (hozir gapirmoqda)</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">🚫</div>\n  <div class=\"warning-text\"><strong>State Verbs Present Continuous bilan ISHLATILMAYDI!</strong><br>\n  ❌ I am knowing → ✅ I know<br>\n  ❌ She is believing → ✅ She believes<br>\n  ❌ He is having a car → ✅ He has a car (lekin: He is having lunch ✅)<br><br>\n  <strong>State verbs</strong> (holat fe'llari — PC da ishlatilmaydi): know, believe, understand, want, need, like, love, hate, prefer, own, have (possess), seem, appear, sound, smell, taste, remember, forget, mean, cost, contain, feel (think), look (seem)<br>\n  <strong>⚠️ Ma'no o'zgarishi:</strong> Ba'zi fe'llar PC da boshqa ma'no beradi:<br>\n  <em>I have a car.</em> (egalik) → <em>I'm having dinner.</em> (yemoq)<br>\n  <em>You look tired.</em> (ko'rinish) → <em>I'm looking at the board.</em> (qaramoq)</div>\n</div>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">now</span>\n  <span class=\"signal-chip\">right now</span>\n  <span class=\"signal-chip\">at the moment</span>\n  <span class=\"signal-chip\">currently</span>\n  <span class=\"signal-chip\">today</span>\n  <span class=\"signal-chip\">this week/month</span>\n  <span class=\"signal-chip\">look!</span>\n  <span class=\"signal-chip\">listen!</span>\n  <span class=\"signal-chip\">still</span>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She is work right now.",
+        "correction": "She is working right now.",
+        "explanation": "Present Continuous da fe'lga -ing qo'shilishi shart."
+      },
+      {
+        "mistake": "I am knowing the answer.",
+        "correction": "I know the answer.",
+        "explanation": "know — state verb, Present Continuous bilan ishlatilmaydi."
+      },
+      {
+        "mistake": "He's always come late.",
+        "correction": "He's always coming late.",
+        "explanation": "always bilan bezovta qiluvchi odat ma'nosida Present Continuous ishlatiladi."
+      }
+    ],
+    "tips": [
+      "now, right now, at the moment signal so'zlari PC ni ko'rsatadi",
+      "-e bilan tugagan fe'llarda e olib tashlanadi: write → writing",
+      "State verbs ni PC da ishlatmang: know, like, want, need"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "I am + V-ing | He/She/It is + V-ing | You/We/They are + V-ing"
+      },
+      {
+        "label": "Inkor",
+        "text": "I am not + V-ing | He/She/It isn't + V-ing | You/We/They aren't + V-ing"
+      },
+      {
+        "label": "So'roq",
+        "text": "Am I + V-ing? | Is he/she/it + V-ing? | Are you/we/they + V-ing?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Hi! What are you doing right now?"
+      },
+      {
+        "speaker": "B",
+        "text": "I'm studying for my English exam. What about you?"
+      },
+      {
+        "speaker": "A",
+        "text": "I'm not doing much — just watching TV. Are you free later?"
+      },
+      {
+        "speaker": "B",
+        "text": "Sorry, I'm meeting my tutor at 3 PM today."
+      },
+      {
+        "speaker": "A",
+        "text": "No problem! Are you still coming to the party tomorrow?"
+      }
+    ],
+    "writingPrompts": [
+      "Hozir atrofingizda nima bo'layotgani haqida 5-6 gap yozing (Present Continuous ishlatib)",
+      "Bu hafta odatdagidan farqli nima qilayotganingiz haqida yozing"
+    ],
+    "examples": [
+      {
+        "en": "Look! It's snowing outside!",
+        "uz": "Qarang! Tashqarida qor yog'yapti!",
+        "note": "Hozir bo'layotgan — look! signal so'zi"
+      },
+      {
+        "en": "I'm not working this week — I'm on holiday.",
+        "uz": "Bu hafta ishlamayapman — ta'tildaman.",
+        "note": "Vaqtinchalik holat"
+      },
+      {
+        "en": "What are you studying these days?",
+        "uz": "Bu kunlarda nima o'qiyapsiz?",
+        "note": "these days — vaqtinchalik"
+      },
+      {
+        "en": "They're building a new shopping mall near our house.",
+        "uz": "Uyimiz yaqinida yangi savdo markazi qurilmoqda.",
+        "note": "O'zgarayotgan holat"
+      },
+      {
+        "en": "I'm meeting my boss at 2 PM tomorrow.",
+        "uz": "Ertaga soat 2 da boshliq bilan uchrashaman.",
+        "note": "Rejalashtirilgan kelajak"
+      },
+      {
+        "en": "She isn't listening to me — she's looking at her phone.",
+        "uz": "U meni tinglayotgani yo'q — u telefoniga qarayapti.",
+        "note": "Hozir bo'layotgan, inkor + tasdiq"
+      },
+      {
+        "en": "Are you coming to the party on Friday?",
+        "uz": "Juma kungi ziyofatga kelasizmi?",
+        "note": "Tasdiqlangan kelajak reja"
+      },
+      {
+        "en": "My vocabulary is growing every day.",
+        "uz": "Mening so'z boyligim har kuni o'sib bormoqda.",
+        "note": "O'zgarayotgan holat"
+      },
+      {
+        "en": "He's always interrupting me! It's so annoying.",
+        "uz": "U doim meni to'xtatib qo'yadi! Bu juda asablashtiradi.",
+        "note": "always + PC = bezovta qiluvchi odat"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Present Continuous shakl yasang",
+        "desc": "Fe'lni to'g'ri shaklga o'tkazib yozing.",
+        "questions": [
+          {
+            "q": "She ___ (read) a book right now.",
+            "a": "is reading"
+          },
+          {
+            "q": "They ___ (not/watch) TV at the moment.",
+            "a": "aren't watching"
+          },
+          {
+            "q": "___ you ___ (study) for the exam?",
+            "a": "Are/studying"
+          },
+          {
+            "q": "It ___ (rain) heavily outside.",
+            "a": "is raining"
+          },
+          {
+            "q": "I ___ (meet) my friend tonight.",
+            "a": "am meeting"
+          }
+        ]
+      },
+      {
+        "title": "PS yoki PC? To'g'ri variantni tanlang",
+        "desc": "Present Simple (PS) yoki Present Continuous (PC) — qaysi biri to'g'ri?",
+        "questions": [
+          {
+            "q": "She ___ (work) in a hospital — she's a nurse.",
+            "a": "works"
+          },
+          {
+            "q": "Sh! The baby ___ (sleep).",
+            "a": "is sleeping"
+          },
+          {
+            "q": "He usually ___ (drink) coffee in the morning.",
+            "a": "drinks"
+          },
+          {
+            "q": "I ___ (stay) with my cousin this month.",
+            "a": "am staying"
+          },
+          {
+            "q": "The sun ___ (rise) in the east.",
+            "a": "rises"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'I am knowing the answer.' Noto'g'ri nima?",
+        "opts": [
+          "am o'rnida is bo'lishi kerak",
+          "know — state verb, -ing bo'lmaydi",
+          "knowing o'rnida knew bo'lishi kerak",
+          "Gapda xato yo'q"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'She works at home this week.' Qaysi gap to'g'riroq?",
+        "opts": [
+          "She working at home this week",
+          "She work at home this week",
+          "She is working at home this week",
+          "Birinchi variant to'g'ri"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'Look! The children ___ in the garden.' To'g'ri variant:",
+        "opts": [
+          "play",
+          "are playing",
+          "played",
+          "plays"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Present Continuous signal so'zi qaysi?",
+        "opts": [
+          "always",
+          "every day",
+          "at the moment",
+          "rarely"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'run' + ing = ?",
+        "opts": [
+          "running",
+          "runing",
+          "runeing",
+          "runs"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'write' + ing = ?",
+        "opts": [
+          "writeing",
+          "writting",
+          "writes",
+          "writing"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Qaysi gap to'g'ri?",
+        "opts": [
+          "I am needing a doctor",
+          "I needing a doctor",
+          "I am need a doctor",
+          "I need a doctor"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'We ___ a new office next month.' (rejalashtirilgan) To'g'ri variant:",
+        "opts": [
+          "are opening",
+          "opens",
+          "open",
+          "will opened"
+        ],
+        "a": 0
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "currently",
+        "pos": "adv",
+        "def": "hozirda, ayni vaqtda",
+        "ex": "She is currently studying for her exams."
+      },
+      {
+        "word": "temporary",
+        "pos": "adj",
+        "def": "vaqtinchalik",
+        "ex": "This is a temporary arrangement."
+      },
+      {
+        "word": "improve",
+        "pos": "v",
+        "def": "yaxshilanmoq, rivojlanmoq",
+        "ex": "Your English is improving rapidly."
+      },
+      {
+        "word": "disturb",
+        "pos": "v",
+        "def": "bezovta qilmoq",
+        "ex": "Please don't disturb me — I'm working."
+      },
+      {
+        "word": "arrangement",
+        "pos": "n",
+        "def": "kelishuv, reja, tartib",
+        "ex": "We have an arrangement to meet on Monday."
+      },
+      {
+        "word": "concentrate",
+        "pos": "v",
+        "def": "diqqatini jamlash",
+        "ex": "I can't concentrate when it's noisy."
+      },
+      {
+        "word": "focus on",
+        "pos": "phrase",
+        "def": "e'tiborini qaratmoq",
+        "ex": "She is focusing on her final exams now."
+      },
+      {
+        "word": "deal with",
+        "pos": "phrase",
+        "def": "hal qilmoq, kurashmoq",
+        "ex": "We're dealing with some technical issues."
+      },
+      {
+        "word": "rise",
+        "pos": "v",
+        "def": "ko'tarilmoq, o'smoq",
+        "ex": "Prices are rising quickly this year."
+      },
+      {
+        "word": "increase",
+        "pos": "v",
+        "def": "oshmoq, ko'paymoq",
+        "ex": "The number of students is increasing."
+      },
+      {
+        "word": "develop",
+        "pos": "v",
+        "def": "rivojlanmoq, taraqqiy qilmoq",
+        "ex": "The city is developing really fast."
+      },
+      {
+        "word": "grow",
+        "pos": "v",
+        "def": "o'smoq, kengaymoq",
+        "ex": "My vocabulary is growing every day."
+      },
+      {
+        "word": "change",
+        "pos": "v",
+        "def": "o'zgarmoq",
+        "ex": "The weather is changing — bring a jacket."
+      },
+      {
+        "word": "stay",
+        "pos": "v",
+        "def": "qolmoq, turmoq",
+        "ex": "I'm staying with my cousin this week."
+      },
+      {
+        "word": "move",
+        "pos": "v",
+        "def": "ko'chmoq, harakatlanmoq",
+        "ex": "They're moving to a new house next month."
+      },
+      {
+        "word": "carry out",
+        "pos": "phrase",
+        "def": "bajarmoq, amalga oshirmoq",
+        "ex": "We are carrying out repairs in the office."
+      },
+      {
+        "word": "look into",
+        "pos": "phrase",
+        "def": "tekshirmoq, o'rganib chiqmoq",
+        "ex": "I'm looking into better study methods."
+      },
+      {
+        "word": "noisy",
+        "pos": "adj",
+        "def": "shovqinli",
+        "ex": "It's too noisy here — I can't study."
+      },
+      {
+        "word": "rush",
+        "pos": "v",
+        "def": "shoshmoq",
+        "ex": "Everyone is rushing to catch the last bus."
+      },
+      {
+        "word": "wait",
+        "pos": "v",
+        "def": "kutmoq",
+        "ex": "She's waiting for a reply from her boss."
+      },
+      {
+        "word": "check",
+        "pos": "v",
+        "def": "tekshirmoq",
+        "ex": "I'm just checking my emails — one second."
+      },
+      {
+        "word": "appointment",
+        "pos": "n",
+        "def": "uchrashuv, qabulxona vaqti",
+        "ex": "I have an appointment with the dentist at 5."
+      },
+      {
+        "word": "interview",
+        "pos": "n",
+        "def": "suhbat (ish uchun)",
+        "ex": "She is preparing for a job interview."
+      },
+      {
+        "word": "apply",
+        "pos": "v",
+        "def": "ariza bermoq, murojaat qilmoq",
+        "ex": "I'm applying for a new job this week."
+      },
+      {
+        "word": "pack",
+        "pos": "v",
+        "def": "yig'ishtirib solmoq (sumka)",
+        "ex": "I'm packing my bags — we leave tomorrow."
+      },
+      {
+        "word": "launch",
+        "pos": "v",
+        "def": "ishga tushirilmoq, joriy qilmoq",
+        "ex": "They're launching a new app next month."
+      },
+      {
+        "word": "charge",
+        "pos": "v",
+        "def": "zaryadlash (telefon)",
+        "ex": "My phone is charging right now."
+      },
+      {
+        "word": "notice",
+        "pos": "v",
+        "def": "payqamoq, e'tibor bermoq",
+        "ex": "I'm noticing a big change in his attitude."
+      },
+      {
+        "word": "pick up",
+        "pos": "phrase",
+        "def": "o'rganib olmoq",
+        "ex": "She is picking up Spanish really fast."
+      },
+      {
+        "word": "commute",
+        "pos": "v",
+        "def": "ish joyiga borish-kelish",
+        "ex": "He's commuting by metro while his car is repaired."
+      }
+    ],
+    "speaking": [
+      "Hozir nima qilyapsiz? Atrofingizda nima bo'lyapti?",
+      "Bu hafta odatdagidan farqli nima qilyapsiz?",
+      "Kelasi hafta uchun qanday rejalaringiz bor?"
+    ],
+    "modelAnswer": "Right now, I am sitting in my room and studying English. I am reading a lesson about Present Continuous. My mother is cooking in the kitchen, and my father is watching TV. I am not working at the moment because I am a student. I am trying to improve my English skills every day.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Continuous. Rules: 1) Explain in Uzbek. 2) Focus on am/is/are + verb-ing structure. 3) Contrast with Present Simple (now vs usually). 4) Cover -ing spelling rules. 5) Signal words: now, right now, at the moment, today, this week. 6) Ask what the student is doing now. 7) Correct 'I am know' type mistakes by explaining state verbs."
+  },
+  {
+    "id": 4,
+    "month": 1,
+    "week": "2-hafta",
+    "level": "A2",
+    "duration": "90 min",
+    "icon": "🏛️",
+    "title": "Articles (a/an/the)",
+    "uzbekTitle": "Artikllar (a/an/the)",
+    "color": "amber",
+    "objectives": [
+      "a/an va the artikllarining farqini tushunish",
+      "Birinchi marta eslatishda a/an, takrorlaganda the ishlatishni o'rganish",
+      "Zero article (artiklsiz) qachon ishlatilishini bilish",
+      "Eng keng tarqalgan article xatolarini tuzatish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  O'zbek tilida <strong>artikl (article)</strong> tushunchasi yo'q. Shuning uchun o'zbek o'quvchilari uchun <strong>a, an, the</strong> ni to'g'ri ishlatish eng qiyin mavzulardan biri. Artikllar — bu ot oldidan kelib, u ot haqida qanchalik ma'lumot borligini ko'rsatadigan so'zlar.\n</div>\n<div class=\"section-label\">📌 Artikl turlari</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">A / AN</div>\n    <div class=\"use-title\">Noaniq (indefinite) artikl</div>\n    <div class=\"use-desc\">Birinchi marta eslatilayotgan narsa yoki odam. <strong>a</strong> — undosh tovush oldidan, <strong>an</strong> — unli tovush oldidan.</div>\n    <span class=\"ex-sentence\">I saw <strong>a</strong> dog. (birinchi marta)</span>\n    <span class=\"ex-sentence\">She ate <strong>an</strong> apple. (unli: a-e-i-o-u)</span>\n    <span class=\"ex-sentence\">He is <strong>a</strong> teacher. (kash-hunar)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">THE</div>\n    <div class=\"use-title\">Aniq (definite) artikl</div>\n    <div class=\"use-desc\">Suhbatdoshga ma'lum bo'lgan narsa yoki ilgari eslatilgan. Yagona va o'ziga xos narsalar.</div>\n    <span class=\"ex-sentence\">I saw a dog. <strong>The</strong> dog was black. (takror)</span>\n    <span class=\"ex-sentence\"><strong>The</strong> sun is bright. (yagona)</span>\n    <span class=\"ex-sentence\">Close <strong>the</strong> door. (ma'lum eshik)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero Article (∅)</div>\n    <div class=\"use-title\">Artiklsiz</div>\n    <div class=\"use-desc\">Ko'plikdagi umumiy narsalar, ismlar, mamlakatlar, mavhum tushunchalar.</div>\n    <span class=\"ex-sentence\"><strong>∅</strong> Dogs are animals. (umumiy)</span>\n    <span class=\"ex-sentence\">I live in <strong>∅</strong> Tashkent. (shahar nomi)</span>\n    <span class=\"ex-sentence\">She likes <strong>∅</strong> music. (mavhum)</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 a vs an — Qaysi birini tanlash?</div>\n<table class=\"structure-table\">\n  <tr><th>Artikl</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>a</strong></td><td>Undosh tovush oldidan</td><td>a book, a car, a university (yoo-ni-ver-si-ti), a European</td></tr>\n  <tr><td><strong>an</strong></td><td>Unli tovush oldidan</td><td>an apple, an hour (our — unli), an elephant, an honest man</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim: tovushga qarang, harfga EMAS!</strong><br>\n  ✅ <strong>a university</strong> — 'university' u bilan boshlansa ham, tovushi 'yoo' (undosh)<br>\n  ✅ <strong>an hour</strong> — 'hour' h bilan boshlansa ham, tovushi 'our' (unli)<br>\n  ❌ <strong>a apple</strong> → an apple<br>\n  ❌ <strong>an university</strong> → a university</div>\n</div>\n<div class=\"section-label\">📌 The qachon ishlatiladi va ishlatilmaydi</div>\n<table class=\"structure-table\">\n  <tr><th>The ishlatiladi</th><th>The ishlatilmaydi</th></tr>\n  <tr><td>Yagona narsalar: <em>the sun, the moon</em></td><td>Ismlar: <em>∅ Akbar, ∅ London</em></td></tr>\n  <tr><td>Ilgari aytilgan: <em>a cat → the cat</em></td><td>Mamlakatlar (ko'pchilik): <em>∅ Uzbekistan, ∅ France</em></td></tr>\n  <tr><td>Superlativ: <em>the best, the tallest</em></td><td>Ko'plik umumiy: <em>∅ Cats are cute</em></td></tr>\n  <tr><td>Dengiz/daryo: <em>the Nile, the Atlantic</em></td><td>Mavhum: <em>∅ Love is beautiful</em></td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Oltin qoida:</strong> Birinchi marta eslatish → <strong>a/an</strong>. Takrorlash → <strong>the</strong>. Umumiy gapirish → <strong>artiklsiz</strong>.</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "I saw a dog. A dog was big.",
+        "correction": "I saw a dog. The dog was big.",
+        "explanation": "Birinchi marta a, ikkinchi marta the ishlatiladi."
+      },
+      {
+        "mistake": "She is a engineer.",
+        "correction": "She is an engineer.",
+        "explanation": "engineer unli tovush (e) bilan boshlanadi, shuning uchun an ishlatiladi."
+      },
+      {
+        "mistake": "The cats are animals.",
+        "correction": "Cats are animals.",
+        "explanation": "Umumiy haqiqat uchun (hamma mushuklar) the ishlatilmaydi."
+      }
+    ],
+    "tips": [
+      "a — undosh tovush oldidan, an — unli tovush oldidan (harfga emas, tovushga qarang!)",
+      "Birinchi marta a/an, keyingi marta the",
+      "Mamlakatlar, ismlar va ko'plik umumiy otlar bilan artikl ishlatilmaydi"
+    ],
+    "formulas": [
+      {
+        "label": "Noaniq",
+        "text": "a + undosh tovush | an + unli tovush"
+      },
+      {
+        "label": "Aniq",
+        "text": "the + any noun (specific/known)"
+      },
+      {
+        "label": "Zero",
+        "text": "∅ + ko'plik umumiy / ismlar / mavhum otlar"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "I saw a great film last night."
+      },
+      {
+        "speaker": "B",
+        "text": "What was the film about?"
+      },
+      {
+        "speaker": "A",
+        "text": "It was about a detective who solves a mystery in London."
+      },
+      {
+        "speaker": "B",
+        "text": "Was the ending surprising?"
+      },
+      {
+        "speaker": "A",
+        "text": "Yes! The ending was completely unexpected."
+      }
+    ],
+    "writingPrompts": [
+      "O'zingizning sevimli filmingiz haqida yozing — birinchi marta a/an, takrorlaganda the ishlatib",
+      "Shahringizdagi bir joyni tasvirlang — the va zero article ga e'tibor bering"
+    ],
+    "examples": [
+      {
+        "en": "I have a car. The car is red.",
+        "uz": "Mening mashinam bor. Mashina qizil.",
+        "note": "a (birinchi) → the (takror)"
+      },
+      {
+        "en": "She is an honest woman.",
+        "uz": "U halol ayol.",
+        "note": "honest — h undosh harf, lekin 'onest' (unli tovush) → an"
+      },
+      {
+        "en": "The sun rises in the east.",
+        "uz": "Quyosh sharqdan chiqadi.",
+        "note": "the — yagona narsalar (sun, east)"
+      },
+      {
+        "en": "Uzbekistan is a beautiful country.",
+        "uz": "O'zbekiston go'zal mamlakat.",
+        "note": "mamlakat nomi — artiklsiz; country — a + sifat"
+      },
+      {
+        "en": "I need an umbrella — it's raining.",
+        "uz": "Menga soyabon kerak — yomg'ir yog'yapti.",
+        "note": "umbrella — unli tovush (u) → an"
+      },
+      {
+        "en": "Dogs are loyal animals.",
+        "uz": "Itlar sodiq hayvonlardir.",
+        "note": "Zero article — umumiy ko'plik"
+      },
+      {
+        "en": "He is the best student in the class.",
+        "uz": "U sinfdagi eng yaxshi o'quvchi.",
+        "note": "the — superlativ (best)"
+      },
+      {
+        "en": "I went to the market. The market was crowded.",
+        "uz": "Bozorga bordim. Bozor gavjum edi.",
+        "note": "a market → the market (takror)"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "a, an yoki the?",
+        "desc": "Bo'sh joyga to'g'ri artiklni qo'ying (agar kerak bo'lmasa — chiziqcha qo'ying).",
+        "questions": [
+          {
+            "q": "I saw ___ elephant at the zoo.",
+            "a": "an"
+          },
+          {
+            "q": "She is ___ teacher at my school.",
+            "a": "a"
+          },
+          {
+            "q": "___ sun is very hot today.",
+            "a": "The"
+          },
+          {
+            "q": "I like ___ cats. (umumiy)",
+            "a": "—"
+          },
+          {
+            "q": "He bought ___ car. ___ car is blue.",
+            "a": "a / The"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping va tuzating",
+        "desc": "Har bir gapdagi article xatosini toping.",
+        "questions": [
+          {
+            "q": "She is a engineer. → She is ___ engineer.",
+            "a": "an"
+          },
+          {
+            "q": "I saw a dog. A dog was big. → I saw a dog. ___ dog was big.",
+            "a": "The"
+          },
+          {
+            "q": "An university is a place. → ___ university is a place.",
+            "a": "A"
+          },
+          {
+            "q": "The cats are animals. → ___ cats are animals.",
+            "a": "—"
+          },
+          {
+            "q": "He is an best student. → He is ___ best student.",
+            "a": "the"
+          }
+        ]
+      },
+      {
+        "title": "Zero article — artikel kerakmi?",
+        "desc": "Qaysi gaplarda artikel kerak emas (—)? a/an/the yoki — qo'ying.",
+        "questions": [
+          {
+            "q": "___ breakfast is ready.",
+            "a": "—"
+          },
+          {
+            "q": "I go to ___ school by bus.",
+            "a": "—"
+          },
+          {
+            "q": "___ Mount Everest is very high.",
+            "a": "—"
+          },
+          {
+            "q": "She loves ___ cats. (umumiy)",
+            "a": "—"
+          },
+          {
+            "q": "He is in ___ hospital. (bemor sifatida)",
+            "a": "—"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'a' qachon ishlatiladi?",
+        "opts": [
+          "Unli tovush oldidan",
+          "Undosh tovush oldidan",
+          "Har doim",
+          "Faqat ko'plikda"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'She ate ___ apple.' To'g'ri variant:",
+        "opts": [
+          "an",
+          "a",
+          "the",
+          "artiklsiz"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'I have a cat. ___ cat is black.' To'g'ri variant:",
+        "opts": [
+          "The",
+          "A",
+          "An",
+          "—"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Qaysi gapda article to'g'ri ishlatilgan?",
+        "opts": [
+          "She is a honest girl",
+          "She is honest girl",
+          "She is the honest girl",
+          "She is an honest girl"
+        ],
+        "a": 3
+      },
+      {
+        "q": "Mamlakat nomlari bilan qaysi artikel ishlatiladi?",
+        "opts": [
+          "a",
+          "an",
+          "odatda artiklsiz",
+          "the"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'___ water is necessary for life.' To'g'ri variant:",
+        "opts": [
+          "A",
+          "An",
+          "The",
+          "— (artiklsiz)"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'He is ___ tallest in the class.' To'g'ri variant:",
+        "opts": [
+          "a",
+          "an",
+          "the",
+          "—"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'university' so'zi nima uchun 'a' bilan keladi?",
+        "opts": [
+          "U harfi unli",
+          "Tovushi 'yoo' (undosh)",
+          "Chunki 'the' kelmaydi",
+          "Bu istisno"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "article",
+        "pos": "n",
+        "def": "artikl, so'z oldidan keladigan yordamchi",
+        "ex": "English has three articles: a, an, and the."
+      },
+      {
+        "word": "definite",
+        "pos": "adj",
+        "def": "aniq, ma'lum",
+        "ex": "'The' is the definite article."
+      },
+      {
+        "word": "indefinite",
+        "pos": "adj",
+        "def": "noaniq, ma'lum emas",
+        "ex": "'A' and 'an' are indefinite articles."
+      },
+      {
+        "word": "specific",
+        "pos": "adj",
+        "def": "aniq, muayyan",
+        "ex": "Use 'the' for a specific thing."
+      },
+      {
+        "word": "general",
+        "pos": "adj",
+        "def": "umumiy, hammaga tegishli",
+        "ex": "Use no article for general statements."
+      },
+      {
+        "word": "mention",
+        "pos": "v",
+        "def": "eslatmoq, aytmoq",
+        "ex": "First mention uses 'a', second uses 'the'."
+      },
+      {
+        "word": "unique",
+        "pos": "adj",
+        "def": "yagona, o'ziga xos",
+        "ex": "The sun is unique — there's only one."
+      },
+      {
+        "word": "common",
+        "pos": "adj",
+        "def": "keng tarqalgan, oddiy",
+        "ex": "This is a common mistake for Uzbek learners."
+      },
+      {
+        "word": "countable",
+        "pos": "adj",
+        "def": "sanaluvchi, son bilan o'lchanadigan",
+        "ex": "'Book' is a countable noun."
+      },
+      {
+        "word": "uncountable",
+        "pos": "adj",
+        "def": "sanalmaydigan",
+        "ex": "'Water' is an uncountable noun."
+      },
+      {
+        "word": "superlative",
+        "pos": "adj",
+        "def": "eng yuqori daraja",
+        "ex": "Use 'the' before superlatives: the best."
+      },
+      {
+        "word": "comparison",
+        "pos": "n",
+        "def": "solishtirish, taqqoslash",
+        "ex": "Articles help with comparison."
+      },
+      {
+        "word": "noun",
+        "pos": "n",
+        "def": "ot, narsa yoki shaxs nomi",
+        "ex": "Articles always come before nouns."
+      },
+      {
+        "word": "sound",
+        "pos": "n",
+        "def": "tovush, ovoz",
+        "ex": "Choose 'a' or 'an' based on sound."
+      },
+      {
+        "word": "vowel",
+        "pos": "n",
+        "def": "unli tovush (a,e,i,o,u)",
+        "ex": "Use 'an' before vowel sounds."
+      },
+      {
+        "word": "consonant",
+        "pos": "n",
+        "def": "undosh tovush",
+        "ex": "Use 'a' before consonant sounds."
+      },
+      {
+        "word": "expression",
+        "pos": "n",
+        "def": "ibora, ifoda",
+        "ex": "Some expressions always use 'the'."
+      },
+      {
+        "word": "trick",
+        "pos": "n",
+        "def": "hiyla, qiyin qism",
+        "ex": "The trick is to listen to the sound."
+      },
+      {
+        "word": "rule",
+        "pos": "n",
+        "def": "qoida",
+        "ex": "Learn the rules for each article."
+      },
+      {
+        "word": "mistake",
+        "pos": "n",
+        "def": "xato, yanglish",
+        "ex": "Article mistakes are very common."
+      },
+      {
+        "word": "practice",
+        "pos": "v/n",
+        "def": "mashq / amaliyot",
+        "ex": "Practice makes perfect with articles."
+      },
+      {
+        "word": "exception",
+        "pos": "n",
+        "def": "istisno, qoidadan tashqari",
+        "ex": "There are some exceptions to the rules."
+      },
+      {
+        "word": "zero",
+        "pos": "adj",
+        "def": "nol, yo'q",
+        "ex": "Zero article means no article."
+      },
+      {
+        "word": "first",
+        "pos": "adj",
+        "def": "birinchi",
+        "ex": "First mention: a/an."
+      },
+      {
+        "word": "second",
+        "pos": "adj",
+        "def": "ikkinchi, keyingi",
+        "ex": "Second mention: the."
+      },
+      {
+        "word": "world",
+        "pos": "n",
+        "def": "dunyo, jahon",
+        "ex": "There are unique things in the world: the sun."
+      },
+      {
+        "word": "planet",
+        "pos": "n",
+        "def": "sayyora",
+        "ex": "The Earth is our planet."
+      },
+      {
+        "word": "continent",
+        "pos": "n",
+        "def": "qit'a",
+        "ex": "Asia is the largest continent."
+      },
+      {
+        "word": "ocean",
+        "pos": "n",
+        "def": "okean",
+        "ex": "The Pacific is the largest ocean."
+      },
+      {
+        "word": "mountain",
+        "pos": "n",
+        "def": "tog'",
+        "ex": "The Himalayas are in Asia."
+      }
+    ],
+    "speaking": [
+      "O'zingizning xonangizni tasvirlang — a/an va the ishlatib",
+      "Sevimli mashg'ulotingiz haqida gapiring — article qoidalariga e'tibor bering",
+      "Biror joyga sayohatingiz haqida gapiring — birinchi va ikkinchi marta eslatishga e'tibor bering"
+    ],
+    "modelAnswer": "Yesterday I went to a park. The park was very beautiful. There was a lake in the park. The water in the lake was clean. I saw a dog and the dog was playing with a ball. The weather was nice. I had a great time at the park.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Articles (a/an/the/zero). Rules: 1) Explain in Uzbek. 2) Teach: a/an for first mention, the for known items, zero for generalizations. 3) Cover the 'a vs an' rule (vowel/consonant sound). 4) Common mistakes: omitting articles, using 'the' for general categories. 5) Give examples with food, animals, places. 6) Ask student to describe things around them."
+  },
+  {
+    "id": 5,
+    "month": 1,
+    "week": "2–3-hafta",
+    "level": "A2",
+    "duration": "90 min",
+    "icon": "⏪",
+    "title": "Past Simple",
+    "uzbekTitle": "Oddiy O'tgan Zamon",
+    "color": "amber",
+    "objectives": [
+      "Tugallangan o'tgan zamon voqealarini ifodalash",
+      "Regular fe'llarda -ed qoidasini bilish",
+      "Eng ko'p ishlatiladigan 50 ta irregular fe'lni o'rganish",
+      "Did yordamida inkor va so'roq yasash"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Past Simple</strong> — aniq bir vaqtda tugallangan o'tgan voqealarni ifodalaydi. \"Kecha,\" \"o'tgan yili,\" \"2020-yilda\" kabi aniq vaqt ko'rsatgichlari bilan birga ishlatiladi. Ingliz tilini o'rganuvchilar uchun eng muhim zamonlardan biri.\n</div>\n<div class=\"section-label\">📌 Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 1</div>\n    <div class=\"use-title\">Tugallangan o'tgan voqea</div>\n    <div class=\"use-desc\">Aniq vaqtda tugallangan harakat. Signal so'zlar: <em>yesterday, last year, in 2020, ago, when I was a child</em></div>\n    <span class=\"ex-sentence\">I watched a great movie last night.</span>\n    <span class=\"ex-sentence\">She graduated from university in 2019.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 2</div>\n    <div class=\"use-title\">Ketma-ket o'tgan voqealar</div>\n    <div class=\"use-desc\">Bir-biridan keyin sodir bo'lgan bir necha harakat.</div>\n    <span class=\"ex-sentence\">I woke up, had breakfast, and went to work.</span>\n    <span class=\"ex-sentence\">She walked in, sat down, and started working.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 3</div>\n    <div class=\"use-title\">O'tmishdagi doimiy odatlar + used to</div>\n    <div class=\"use-desc\">O'tmishda muntazam takrorlanadigan, lekin hozir bo'lmaydigan odatlar. <strong>Used to</strong> ham shu ma'noda ishlatiladi.</div>\n    <span class=\"ex-sentence\">We played football every day when we were young.</span>\n    <span class=\"ex-sentence\">I used to live in a small village.</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th>Tur</th><th>Tuzilma</th><th>Misol</th></tr>\n  <tr><td>✅ Tasdiq</td><td><code>S + V-ed / irregular form</code></td><td>I worked. She went.</td></tr>\n  <tr><td>❌ Inkor</td><td><code>S + didn't + V (asl shakl)</code></td><td>I didn't work. She didn't go.</td></tr>\n  <tr><td>❓ So'roq</td><td><code>Did + S + V (asl shakl)?</code></td><td>Did you work? Did she go?</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim qoida:</strong> didn't va did so'rog'ida asl shakl (base form) ishlatiladi — hech qachon +ed qo'shmang!<br>\n  ❌ He didn't worked → ✅ He didn't work<br>\n  ❌ Did she went? → ✅ Did she go?</div>\n</div>\n<div class=\"section-label\">✏️ Regular fe'llarga -ed qo'shish</div>\n<table class=\"structure-table\">\n  <tr><th>Holat</th><th>Qoida</th><th>Misol</th></tr>\n  <tr><td>Oddiy fe'llar</td><td>+ ed</td><td>work→worked, play→played</td></tr>\n  <tr><td>-e bilan tugasa</td><td>+ d</td><td>love→loved, live→lived</td></tr>\n  <tr><td>Undosh + y bilan tugasa</td><td>y → ied</td><td>study→studied, try→tried</td></tr>\n  <tr><td>Qisqa, CVC</td><td>oxirgi undosh ikkilanadi</td><td>stop→stopped, plan→planned</td></tr>\n</table>\n<div class=\"section-label\">💡 used to — O'tmishdagi odatlar</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Used to + V1</strong> — o'tmishda muntazam bo'lgan, hozir bo'lmaydigan odat yoki holat uchun ishlatiladi.<br>\n  ✅ I <strong>used to play</strong> football every weekend. (hozir o'ynamayman)<br>\n  ✅ She <strong>used to live</strong> in a small town. (hozir katta shaharda)<br>\n  ❌ I <strong>use to play</strong> → I <strong>used to play</strong></div>\n</div>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">yesterday</span>\n  <span class=\"signal-chip\">last night/week/year</span>\n  <span class=\"signal-chip\">ago (2 hours ago)</span>\n  <span class=\"signal-chip\">in 2020</span>\n  <span class=\"signal-chip\">when I was a child</span>\n  <span class=\"signal-chip\">on Monday</span>\n  <span class=\"signal-chip\">used to</span>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "She didn't went to school.",
+        "correction": "She didn't go to school.",
+        "explanation": "didn't dan keyin fe'l asl shaklda (go) ishlatiladi, Past Simple emas."
+      },
+      {
+        "mistake": "Did he ate breakfast?",
+        "correction": "Did he eat breakfast?",
+        "explanation": "Did so'rog'ida fe'l asl shaklda (eat) bo'ladi, ate emas."
+      },
+      {
+        "mistake": "I buyed a new phone.",
+        "correction": "I bought a new phone.",
+        "explanation": "buy — irregular fe'l, Past Simple shakli bought."
+      }
+    ],
+    "tips": [
+      "Regular fe'llarga -ed qo'shiladi, irregular fe'llarni yod oling",
+      "didn't va did dan keyin fe'l asl shaklda ishlatiladi",
+      "used to — o'tmishdagi odatlar uchun (hozir emas)"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "S + V-ed (regular) / V2 (irregular)"
+      },
+      {
+        "label": "Inkor",
+        "text": "S + didn't + V1 (asl shakl)"
+      },
+      {
+        "label": "So'roq",
+        "text": "Did + S + V1 (asl shakl)?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "What did you do yesterday?"
+      },
+      {
+        "speaker": "B",
+        "text": "I went to the new shopping mall with my family."
+      },
+      {
+        "speaker": "A",
+        "text": "Did you buy anything?"
+      },
+      {
+        "speaker": "B",
+        "text": "Yes, I bought a new jacket. My sister didn't buy anything though."
+      },
+      {
+        "speaker": "A",
+        "text": "Nice! Did you eat at the food court?"
+      }
+    ],
+    "writingPrompts": [
+      "O'tgan dam olish kunlaringiz haqida 5-6 gap yozing",
+      "Bolaligingizda nima qilishni yaxshi ko'rardingiz? (used to ishlatib)",
+      "Eng yaxshi sayohatingizdagi voqeani yozing (ketma-ket harakatlar bilan)"
+    ],
+    "examples": [
+      {
+        "en": "I visited my grandparents last weekend.",
+        "uz": "O'tgan dam olish kunlarida buvalarimni ziyorat qildim.",
+        "note": "visited = regular (-ed), last weekend — signal so'z"
+      },
+      {
+        "en": "She didn't come to class yesterday.",
+        "uz": "U kecha darsga kelmadi.",
+        "note": "didn't + asl shakl (come)"
+      },
+      {
+        "en": "Did you enjoy the concert last night?",
+        "uz": "Kechagi kontsertdan qoniqtingizmi?",
+        "note": "Did + shaxs + asl shakl"
+      },
+      {
+        "en": "We went to Samarkand two years ago.",
+        "uz": "Biz ikki yil oldin Samarqandga bordik.",
+        "note": "went = go ning Past Simple shakli"
+      },
+      {
+        "en": "He got up, had a shower, and made breakfast.",
+        "uz": "U o'rnidan turdi, dush oldi va nonushta tayyorladi.",
+        "note": "Ketma-ket voqealar"
+      },
+      {
+        "en": "She studied medicine at a university in Russia.",
+        "uz": "U Rossiyada universitetda tibbiyot o'qidi.",
+        "note": "studied = study + ied"
+      },
+      {
+        "en": "I used to play football every day when I was 10.",
+        "uz": "10 yoshimda har kuni futbol o'ynardim.",
+        "note": "used to — o'tmishdagi odat"
+      },
+      {
+        "en": "They met at a conference in 2018 and fell in love.",
+        "uz": "Ular 2018-yilda konferentsiyada uchrashdi va sevishib qoldi.",
+        "note": "met (meet), fell (fall) — irregular"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Past Simple yasang",
+        "desc": "Fe'lni Past Simple shaklida yozing.",
+        "questions": [
+          {
+            "q": "She ___ (go) to the market yesterday.",
+            "a": "went"
+          },
+          {
+            "q": "We ___ (not/see) that film.",
+            "a": "didn't see"
+          },
+          {
+            "q": "___ you ___ (enjoy) the party?",
+            "a": "Did/enjoy"
+          },
+          {
+            "q": "He ___ (study) all night for the exam.",
+            "a": "studied"
+          },
+          {
+            "q": "They ___ (stop) working at 6 PM.",
+            "a": "stopped"
+          }
+        ]
+      },
+      {
+        "title": "Xatoni toping va tuzating",
+        "desc": "Har bir gapdagi xatoni toping.",
+        "questions": [
+          {
+            "q": "She didn't went to school. → She didn't ___ to school.",
+            "a": "go"
+          },
+          {
+            "q": "Did he ate breakfast? → Did he ___ breakfast?",
+            "a": "eat"
+          },
+          {
+            "q": "I buyed a new phone. → I ___ a new phone.",
+            "a": "bought"
+          },
+          {
+            "q": "They telled me the truth. → They ___ me the truth.",
+            "a": "told"
+          },
+          {
+            "q": "She feeled very tired. → She ___ very tired.",
+            "a": "felt"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'I studyed hard' — noto'g'ri shakl. To'g'risi:",
+        "opts": [
+          "studed",
+          "studyed",
+          "studied",
+          "studeid"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Past Simple uchun signal so'z qaysi?",
+        "opts": [
+          "now",
+          "yesterday",
+          "at the moment",
+          "currently"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'She didn't came to work.' Xato nima?",
+        "opts": [
+          "She o'rniga He bo'lishi kerak",
+          "Gapda xato yo'q",
+          "work so'zi noto'g'ri",
+          "didn't yonida past shakl → came o'rniga come"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'go' ning Past Simple shakli:",
+        "opts": [
+          "goed",
+          "went",
+          "gone",
+          "going"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'stop' + ed = ?",
+        "opts": [
+          "stopped",
+          "stoped",
+          "stopping",
+          "stopd"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'Did you enjoyed the meal?' — xato nima?",
+        "opts": [
+          "enjoyed o'rniga asl shakl enjoy bo'lishi kerak",
+          "Did o'rnida Was bo'lishi kerak",
+          "Gapda xato yo'q",
+          "enjoyed to'g'ri"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'I ___ a letter to my friend last month.' To'g'ri variant:",
+        "opts": [
+          "write",
+          "am writing",
+          "am written",
+          "wrote"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'I used to ___ football every weekend.' To'g'ri variant:",
+        "opts": [
+          "played",
+          "playing",
+          "play",
+          "plays"
+        ],
+        "a": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "graduate",
+        "pos": "v",
+        "def": "bitirmoq",
+        "ex": "She graduated from medical school in 2022."
+      },
+      {
+        "word": "conference",
+        "pos": "n",
+        "def": "konferentsiya",
+        "ex": "We met at an international conference."
+      },
+      {
+        "word": "arrive",
+        "pos": "v",
+        "def": "yetib kelmoq",
+        "ex": "When did you arrive in London?"
+      },
+      {
+        "word": "stuck",
+        "pos": "adj",
+        "def": "qolib ketgan, tiqilinchda",
+        "ex": "I was stuck in traffic for two hours."
+      },
+      {
+        "word": "once",
+        "pos": "adv",
+        "def": "bir marta, bir vaqtlar",
+        "ex": "I once visited New York."
+      },
+      {
+        "word": "decide",
+        "pos": "v",
+        "def": "qaror qilmoq",
+        "ex": "She decided to change her career."
+      },
+      {
+        "word": "discover",
+        "pos": "v",
+        "def": "kashf etmoq",
+        "ex": "They discovered a new route."
+      },
+      {
+        "word": "realize",
+        "pos": "v",
+        "def": "anglamoq",
+        "ex": "I realized I had forgotten my wallet."
+      },
+      {
+        "word": "fail",
+        "pos": "v",
+        "def": "muvaffaqiyatsiz bo'lmoq",
+        "ex": "He failed the exam the first time."
+      },
+      {
+        "word": "succeed",
+        "pos": "v",
+        "def": "muvaffaqiyatga erishmoq",
+        "ex": "She succeeded after years of hard work."
+      },
+      {
+        "word": "win",
+        "pos": "v",
+        "def": "g'alaba qozonmoq",
+        "ex": "Our team won the championship."
+      },
+      {
+        "word": "lose",
+        "pos": "v",
+        "def": "yutqazmoq, yo'qotmoq",
+        "ex": "I lost my keys somewhere."
+      },
+      {
+        "word": "forget",
+        "pos": "v",
+        "def": "unutmoq",
+        "ex": "I forgot to call him back."
+      },
+      {
+        "word": "remember",
+        "pos": "v",
+        "def": "eslamoq",
+        "ex": "Do you remember your first day at school?"
+      },
+      {
+        "word": "meet",
+        "pos": "v",
+        "def": "uchrashmoq, tanishmoq",
+        "ex": "We met for the first time in 2019."
+      },
+      {
+        "word": "begin",
+        "pos": "v",
+        "def": "boshlash, boshlanmoq",
+        "ex": "The company began operations in 2010."
+      },
+      {
+        "word": "spend",
+        "pos": "v",
+        "def": "sarflamoq (pul/vaqt)",
+        "ex": "We spent a whole day at the beach."
+      },
+      {
+        "word": "find out",
+        "pos": "phrase",
+        "def": "bilib olmoq",
+        "ex": "I found out the truth later."
+      },
+      {
+        "word": "give up",
+        "pos": "phrase",
+        "def": "voz kechmoq",
+        "ex": "He gave up smoking five years ago."
+      },
+      {
+        "word": "childhood",
+        "pos": "n",
+        "def": "bolalik",
+        "ex": "He spent his childhood in a small village."
+      },
+      {
+        "word": "event",
+        "pos": "n",
+        "def": "voqea, tadbir",
+        "ex": "The event attracted thousands."
+      },
+      {
+        "word": "journey",
+        "pos": "n",
+        "def": "sayohat, yo'l",
+        "ex": "The journey took three hours."
+      },
+      {
+        "word": "experience",
+        "pos": "n",
+        "def": "tajriba, kechirma",
+        "ex": "It was an experience I'll never forget."
+      },
+      {
+        "word": "memory",
+        "pos": "n",
+        "def": "xotira, esdalik",
+        "ex": "I have good memories of that summer."
+      },
+      {
+        "word": "achieve",
+        "pos": "v",
+        "def": "erishmoq",
+        "ex": "She achieved her goal after years of effort."
+      },
+      {
+        "word": "run into",
+        "pos": "phrase",
+        "def": "tasodifan uchratmoq",
+        "ex": "I ran into my old teacher at the market."
+      },
+      {
+        "word": "carry on",
+        "pos": "phrase",
+        "def": "davom ettirmoq",
+        "ex": "They carried on working despite the rain."
+      },
+      {
+        "word": "set off",
+        "pos": "phrase",
+        "def": "yo'lga chiqmoq",
+        "ex": "We set off early to avoid traffic."
+      },
+      {
+        "word": "turn up",
+        "pos": "phrase",
+        "def": "paydo bo'lmoq",
+        "ex": "She didn't turn up to the meeting."
+      },
+      {
+        "word": "used to",
+        "pos": "phrase",
+        "def": "o'tmishda ... edi (hozir emas)",
+        "ex": "I used to live in a small village."
+      }
+    ],
+    "speaking": [
+      "O'tgan hafta nima qildingiz? Batafsil gapiring",
+      "Bolaligingizda nima qilishni yaxshi ko'rardingiz? (used to ishlatib)",
+      "Eng yaxshi sayohatingizdagi voqeani gapiring"
+    ],
+    "modelAnswer": "Last week, I studied English every day. On Monday, I read a book about grammar. On Tuesday, I watched an English movie with my friends. On Wednesday, I visited my grandmother. I used to play football every day when I was a child. It was a really good week.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Past Simple. Rules: 1) Explain in Uzbek. 2) Cover regular -ed and common irregular verbs. 3) Focus on: did + base form for questions/negatives. 4) Signal words: yesterday, last, ago, in 2010. 5) 'Used to' for past habits. 6) Ask about yesterday/last weekend. 7) Correct 'didn't + -ed' mistakes."
+  },
+  {
+    "id": 6,
+    "month": 1,
+    "week": "3-hafta",
+    "level": "A2+",
+    "duration": "90 min",
+    "icon": "⏯",
+    "title": "Past Continuous",
+    "uzbekTitle": "Davom Etayotgan O'tgan Zamon",
+    "color": "amber",
+    "objectives": [
+      "Past Continuous ni qachon ishlatishni o'rganish",
+      "was/were + V-ing shaklini yasash",
+      "when va while bilan murakkab gaplar tuzish",
+      "Past Simple bilan Past Continuous farqini tushunish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Past Continuous</strong> — o'tmishda ma'lum bir vaqtda davom etayotgan harakatni ifodalaydi. Ko'pincha Past Simple bilan birga ishlatiladi: biri \"fon\" vazifasini bajarsa (PC), ikkinchisi \"main voqea\" bo'ladi (PS).\n</div>\n<div class=\"section-label\">📌 Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 1</div>\n    <div class=\"use-title\">O'tmishdagi aniq vaqtda davom etgan harakat</div>\n    <div class=\"use-desc\">Ma'lum bir paytda (kecha 8 da, tushlikda) davom etayotgan harakat.</div>\n    <span class=\"ex-sentence\">At 8 PM yesterday, I was watching a film.</span>\n    <span class=\"ex-sentence\">This time last year, she was living in London.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 2</div>\n    <div class=\"use-title\">Fon harakat (when bilan)</div>\n    <div class=\"use-desc\">PC = davomiy fon harakat. PS = qisqa kesib o'tuvchi harakat. <strong>when</strong> — qisqa harakat oldida.</div>\n    <span class=\"ex-sentence\">I was sleeping WHEN the alarm went off.</span>\n    <span class=\"ex-sentence\">She was cooking WHEN her phone rang.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 3</div>\n    <div class=\"use-title\">Parallel harakatlar (while bilan)</div>\n    <div class=\"use-desc\"><strong>while</strong> — ikkita harakat parallel davom etayotganda ishlatiladi.</div>\n    <span class=\"ex-sentence\">I was studying WHILE she was watching TV.</span>\n    <span class=\"ex-sentence\">He was driving WHILE I was reading the map.</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th>Shaxs</th><th>Tasdiq</th><th>Inkor</th><th>So'roq</th></tr>\n  <tr><td>I / He / She / It</td><td><code>was + V-ing</code></td><td><code>wasn't + V-ing</code></td><td><code>Was ... V-ing?</code></td></tr>\n  <tr><td>You / We / They</td><td><code>were + V-ing</code></td><td><code>weren't + V-ing</code></td><td><code>Were ... V-ing?</code></td></tr>\n</table>\n<div class=\"section-label\">⚖️ PS va PC qo'llanishi</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Klassik formula:</strong><br>\n  \"I was [doing something] WHEN [something happened].\"<br>\n  → PC (fon) + when + PS (voqea)<br><br>\n  \"WHILE I was [doing], he was [doing].\"<br>\n  → while + PC + PC (parallel)</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "They was watching TV when I arrived.",
+        "correction": "They were watching TV when I arrived.",
+        "explanation": "They (ko'plik) bilan were ishlatiladi, was emas."
+      },
+      {
+        "mistake": "I was study when she called.",
+        "correction": "I was studying when she called.",
+        "explanation": "Past Continuous da V-ing shakli kerak, V1 emas."
+      },
+      {
+        "mistake": "While I cooked dinner, she was reading.",
+        "correction": "While I was cooking dinner, she was reading.",
+        "explanation": "while bilan ikkala harakat parallel bo'lsa, ikkalasi ham PC da bo'ladi."
+      }
+    ],
+    "tips": [
+      "Past Continuous 'fon' harakat uchun, Past Simple 'asosiy voqea' uchun",
+      "when + PS (qisqa harakat), while + PC (davomiy harakat)",
+      "was/were ni to'g'ri tanlashga e'tibor bering"
+    ],
+    "formulas": [
+      {
+        "label": "Tasdiq",
+        "text": "I/He/She/It was + V-ing | You/We/They were + V-ing"
+      },
+      {
+        "label": "Inkor",
+        "text": "I/He/She/It wasn't + V-ing | You/We/They weren't + V-ing"
+      },
+      {
+        "label": "So'roq",
+        "text": "Was I/he/she/it + V-ing? | Were you/we/they + V-ing?"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "What were you doing when I called you last night?"
+      },
+      {
+        "speaker": "B",
+        "text": "I was reading a book. I didn't hear my phone ringing."
+      },
+      {
+        "speaker": "A",
+        "text": "That's OK! I was just checking if you wanted to go for a walk."
+      },
+      {
+        "speaker": "B",
+        "text": "Sorry, it was raining heavily here. Were you outside?"
+      },
+      {
+        "speaker": "A",
+        "text": "No, I was staying home too. It was too cold anyway!"
+      }
+    ],
+    "writingPrompts": [
+      "Kecha bir vaqtda nima qilayotganingiz haqida yozing (Past Continuous ishlatib)",
+      "Bir voqeani tasvirlang: biror narsa qilayotgan edingiz, shunda nimadir sodir bo'ldi (PC + when + PS)"
+    ],
+    "examples": [
+      {
+        "en": "It was raining when I left the house.",
+        "uz": "Men uydan chiqqanimda yomg'ir yog'ayotgan edi.",
+        "note": "PC (fon) + when + PS (voqea)"
+      },
+      {
+        "en": "What were you doing at 9 o'clock last night?",
+        "uz": "Kecha soat 9 da nima qilyotgan edingiz?",
+        "note": "Past Continuous so'rovi"
+      },
+      {
+        "en": "While I was studying, my sister was playing video games.",
+        "uz": "Men o'qiyotganimda singlim video o'yin o'ynayotgan edi.",
+        "note": "while + PC + PC (parallel)"
+      },
+      {
+        "en": "She was talking to her manager when I walked in.",
+        "uz": "Men kirganimda u menejer bilan gaplashayotgan edi.",
+        "note": "PC bilan PS aralashishi"
+      },
+      {
+        "en": "I wasn't sleeping — I was just resting my eyes.",
+        "uz": "Men uxlamayotgan edim — faqat ko'zlarimni dam oldirayotgan edim.",
+        "note": "PC inkor + tasdiq"
+      },
+      {
+        "en": "They were having dinner when the power went out.",
+        "uz": "Ular kechki ovqat yeyayotganda elektr o'chib qoldi.",
+        "note": "PC + when + PS"
+      },
+      {
+        "en": "The sun was shining and the birds were singing.",
+        "uz": "Quyosh porlayotgan edi va qushlar sayrayotgan edi.",
+        "note": "Ikki parallel PC"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Past Continuous yasang",
+        "desc": "Fe'lni Past Continuous shaklida yozing.",
+        "questions": [
+          {
+            "q": "She ___ (read) a novel at 10 PM.",
+            "a": "was reading"
+          },
+          {
+            "q": "They ___ (not/sleep) when I called.",
+            "a": "weren't sleeping"
+          },
+          {
+            "q": "I ___ (cook) dinner when he arrived.",
+            "a": "was cooking"
+          },
+          {
+            "q": "___ you ___ (study) all evening?",
+            "a": "Were/studying"
+          },
+          {
+            "q": "While she ___ (run), it started to rain.",
+            "a": "was running"
+          }
+        ]
+      },
+      {
+        "title": "when yoki while?",
+        "desc": "To'g'ri bog'lovchini yozing: when yoki while.",
+        "questions": [
+          {
+            "q": "I was walking home ___ I saw an accident.",
+            "a": "when"
+          },
+          {
+            "q": "___ she was cooking, she cut her finger.",
+            "a": "While"
+          },
+          {
+            "q": "He was playing football ___ it started snowing.",
+            "a": "when"
+          },
+          {
+            "q": "___ I was waiting for the bus, I met an old friend.",
+            "a": "While"
+          },
+          {
+            "q": "They were having dinner ___ the guests arrived.",
+            "a": "when"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "'When' + PC qo'llanishi qanday?",
+        "opts": [
+          "when + PC + PC",
+          "PS + when + PC",
+          "PC + when + PS",
+          "PC + when + PC"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'They was working all night.' Xato nima?",
+        "opts": [
+          "working o'rnida worked",
+          "was o'rnida were",
+          "Gapda xato yo'q",
+          "They o'rnida He"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'While I ___ driving, she ___.' To'g'ri variant:",
+        "opts": [
+          "was / slept",
+          "were / was sleeping",
+          "am / was sleeping",
+          "was / was sleeping"
+        ],
+        "a": 3
+      },
+      {
+        "q": "PC + PS qo'llanishi qaysi gapda to'g'ri?",
+        "opts": [
+          "I slept when the phone rang",
+          "I sleeping when the phone rang",
+          "I was sleeping when the phone rang",
+          "I was sleep when the phone rang"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'What were you doing yesterday at 8?' — to'g'ri javob:",
+        "opts": [
+          "I was studying",
+          "I studied",
+          "I am studying",
+          "I studying"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'Was' qaysi shaxslar bilan ishlatiladi?",
+        "opts": [
+          "I, You, We, They",
+          "You, We, They",
+          "He, She, It, You",
+          "I, He, She, It"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'We ___ watching TV when the lights went out.' To'g'ri:",
+        "opts": [
+          "were",
+          "was",
+          "are",
+          "is"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Past Continuous bilan 'while' nima uchun ishlatiladi?",
+        "opts": [
+          "Qisqa harakat uchun",
+          "Ikki parallel davomiy harakatni birlashtirish",
+          "Faqat natija uchun",
+          "Faqat so'roqda"
+        ],
+        "a": 1
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "meanwhile",
+        "pos": "adv",
+        "def": "shu paytda, bir vaqtda",
+        "ex": "She was cooking. Meanwhile, he was setting the table."
+      },
+      {
+        "word": "interrupt",
+        "pos": "v",
+        "def": "to'xtatib yubormoq",
+        "ex": "Sorry to interrupt — can I ask something?"
+      },
+      {
+        "word": "background",
+        "pos": "n",
+        "def": "fon, orqa ko'rinish",
+        "ex": "PC gives the background of a story."
+      },
+      {
+        "word": "overlap",
+        "pos": "v",
+        "def": "bir-biriga to'g'ri kelmoq",
+        "ex": "The two meetings were overlapping."
+      },
+      {
+        "word": "argue",
+        "pos": "v",
+        "def": "bahslashmoq",
+        "ex": "They were arguing when I arrived."
+      },
+      {
+        "word": "stare",
+        "pos": "v",
+        "def": "tikilib qarmoq",
+        "ex": "Everyone was staring at the strange man."
+      },
+      {
+        "word": "whisper",
+        "pos": "v",
+        "def": "shivirlash",
+        "ex": "She was whispering so I couldn't hear her."
+      },
+      {
+        "word": "laugh",
+        "pos": "v",
+        "def": "kulmoq",
+        "ex": "We were laughing the whole time."
+      },
+      {
+        "word": "shake",
+        "pos": "v",
+        "def": "titramoq",
+        "ex": "His hands were shaking when he spoke."
+      },
+      {
+        "word": "hide",
+        "pos": "v",
+        "def": "yashirinmoq",
+        "ex": "The children were hiding behind the curtain."
+      },
+      {
+        "word": "chase",
+        "pos": "v",
+        "def": "quvmoq",
+        "ex": "A dog was chasing us down the street."
+      },
+      {
+        "word": "repair",
+        "pos": "v",
+        "def": "ta'mir qilmoq",
+        "ex": "The plumber was repairing the pipe."
+      },
+      {
+        "word": "search for",
+        "pos": "phrase",
+        "def": "qidirmoq",
+        "ex": "I was searching for my keys for an hour."
+      },
+      {
+        "word": "get ready",
+        "pos": "phrase",
+        "def": "tayyorlanmoq",
+        "ex": "She was getting ready when the taxi arrived."
+      },
+      {
+        "word": "hang out",
+        "pos": "phrase",
+        "def": "birga vaqt o'tkazmoq",
+        "ex": "We were hanging out in the park."
+      },
+      {
+        "word": "drive",
+        "pos": "v",
+        "def": "haydamoq",
+        "ex": "She was driving home when the accident happened."
+      },
+      {
+        "word": "chat",
+        "pos": "v",
+        "def": "suhbatlashmoq",
+        "ex": "We were chatting when the power cut."
+      },
+      {
+        "word": "complain",
+        "pos": "v",
+        "def": "shikoyat qilmoq",
+        "ex": "He was complaining about the food."
+      },
+      {
+        "word": "celebrate",
+        "pos": "v",
+        "def": "nishonlamoq",
+        "ex": "They were celebrating when we arrived."
+      },
+      {
+        "word": "storm",
+        "pos": "n",
+        "def": "bo'ron",
+        "ex": "A big storm was brewing while we drove."
+      },
+      {
+        "word": "notice",
+        "pos": "v",
+        "def": "payqamoq",
+        "ex": "I didn't notice the time."
+      },
+      {
+        "word": "surround",
+        "pos": "v",
+        "def": "o'rab olmoq",
+        "ex": "People were surrounding the fallen man."
+      },
+      {
+        "word": "explore",
+        "pos": "v",
+        "def": "o'rganib chiqmoq",
+        "ex": "They were exploring the market."
+      },
+      {
+        "word": "pretend",
+        "pos": "v",
+        "def": "ko'z-ko'z qilmoq",
+        "ex": "She was pretending to sleep."
+      },
+      {
+        "word": "perform",
+        "pos": "v",
+        "def": "ijro etmoq",
+        "ex": "The band was performing."
+      },
+      {
+        "word": "prepare",
+        "pos": "v",
+        "def": "tayyorlamoq",
+        "ex": "I was preparing a speech all morning."
+      },
+      {
+        "word": "concentrate",
+        "pos": "v",
+        "def": "diqqatini jamlash",
+        "ex": "I was concentrating when someone knocked."
+      },
+      {
+        "word": "lie down",
+        "pos": "phrase",
+        "def": "yotib olmoq",
+        "ex": "He was lying down when the earthquake started."
+      },
+      {
+        "word": "sunset",
+        "pos": "n",
+        "def": "quyosh botishi",
+        "ex": "We were watching the sunset."
+      },
+      {
+        "word": "thunder",
+        "pos": "n",
+        "def": "momaqaldiroq",
+        "ex": "It was thundering when we left."
+      }
+    ],
+    "speaking": [
+      "Kecha soat 9 da nima qilyotgan edingiz?",
+      "Bir voqeani gapiring — biror narsa qilyotgan edingiz, shunda nimadir sodir bo'ldi (PC + when + PS)",
+      "Kecha bir vaqtning o'zida ikki ish qilayotgan paytingizni tasvirlang (while bilan)"
+    ],
+    "modelAnswer": "Yesterday at 9 PM, I was doing my homework. My sister was watching a film in the living room. My parents were having dinner together. At that time, I was also listening to music. Suddenly, my friend called me, and we talked for about 15 minutes.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Past Continuous. Rules: 1) Explain in Uzbek. 2) Focus on was/were + verb-ing. 3) Contrast with Past Simple (ongoing vs completed). 4) Teach the 'when + PS, while + PC' pattern. 5) Common mistake: 'was + V' instead of 'was + V-ing'. 6) Ask what they were doing yesterday at a specific time."
+  },
+  {
+    "id": 7,
+    "month": 1,
+    "week": "4-hafta",
+    "level": "A2+",
+    "duration": "90 min",
+    "icon": "📍",
+    "title": "Prepositions of Time & Place",
+    "uzbekTitle": "O'rin va Vaqt Predloglari",
+    "color": "amber",
+    "objectives": [
+      "in, on, at predloglarining vaqt va o'rin uchun ishlatilishini o'rganish",
+      "to, for, since, during, by kabi predloglarni farqlash",
+      "O'zbek tilidagi predloglar bilan ingliz tilidagi farqni tushunish",
+      "Predloglarni gapda to'g'ri ishlatish"
+    ],
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Prepositions</strong> (predloglar) — ingliz tilida eng qiyin mavzulardan biri, chunki ular o'zbek tilidagi kelishiklar bilan to'liq mos kelmaydi. <strong>In, on, at</strong> — eng asosiy uchtasi. Ular vaqt va o'rin uchun ishlatiladi.\n</div>\n<div class=\"section-label\">📌 VAQT predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq vaqt, soat, kun vaqti</td><td>at 5 o'clock, at midnight, at lunchtime</td></tr>\n  <tr><td><strong>in</strong></td><td>Oy, yil, fasl, kun qismi, davr</td><td>in June, in 2024, in summer, in the morning</td></tr>\n  <tr><td><strong>on</strong></td><td>Kun, sana, hafta kuni</td><td>on Monday, on 5 March, on my birthday</td></tr>\n  <tr><td><strong>by</strong></td><td>...gacha (ma'lum vaqtgacha)</td><td>by 6 PM, by Friday</td></tr>\n  <tr><td><strong>since</strong></td><td>...dan beri (boshlanish vaqti)</td><td>since 2020, since Monday</td></tr>\n  <tr><td><strong>for</strong></td><td>...davomida (muddat)</td><td>for 3 years, for a week</td></tr>\n  <tr><td><strong>during</strong></td><td>...davomida (voqea oralig'i)</td><td>during the lesson, during summer</td></tr>\n  <tr><td><strong>until/till</strong></td><td>...gacha (davom etish)</td><td>until 5 PM, till tomorrow</td></tr>\n</table>\n<div class=\"section-label\">📌 O'RIN predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq nuqta, bino, manzil</td><td>at the door, at the bus stop, at home</td></tr>\n  <tr><td><strong>in</strong></td><td>Ichida, hudud, shahar, mamlakat</td><td>in Tashkent, in a room, in Uzbekistan</td></tr>\n  <tr><td><strong>on</strong></td><td>Ustida, sirt, ko'cha, qavat</td><td>on the table, on Broadway, on page 5</td></tr>\n  <tr><td><strong>under</strong></td><td>Tagida, ostida</td><td>under the bed, under the tree</td></tr>\n  <tr><td><strong>next to / beside</strong></td><td>Yonida</td><td>next to the bank, beside the river</td></tr>\n  <tr><td><strong>between</strong></td><td>Orasida (ikki narsa)</td><td>between the school and the park</td></tr>\n  <tr><td><strong>behind</strong></td><td>Orqasida</td><td>behind the house</td></tr>\n  <tr><td><strong>in front of</strong></td><td>Oldida</td><td>in front of the cinema</td></tr>\n  <tr><td><strong>across from</strong></td><td>Qarshisida, ro'parasida</td><td>across from the supermarket</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xatolar:</strong><br>\n  ❌ \"I will meet you <strong>on</strong> Monday morning\" → ✅ on Monday morning (kun + vaqt qismi)<br>\n  ❌ \"I am <strong>in</strong> home\" → ✅ I am <strong>at</strong> home<br>\n  ❌ \"We discussed <strong>about</strong> the problem\" → ✅ We discussed the problem (about kerak emas!)<br><br>\n  <strong>Eslab qoling:</strong> at → nuqta, in → ichki hudud, on → sirt/yuza</div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>at vs in vs on — Oson eslab qolish uchun:</strong><br>\n  🎯 <strong>at</strong> = aniq nuqta (at the bus stop, at 5 PM)<br>\n  📦 <strong>in</strong> = ichida (in Tashkent, in the box, in summer)<br>\n  📄 <strong>on</strong> = ustida/sirtda (on the table, on Monday)</div>\n</div>\n",
+    "commonMistakes": [
+      {
+        "mistake": "I will meet you in Monday.",
+        "correction": "I will meet you on Monday.",
+        "explanation": "Hafta kunlari bilan on ishlatiladi, in emas."
+      },
+      {
+        "mistake": "She is in home.",
+        "correction": "She is at home.",
+        "explanation": "'Home' bilan at ishlatiladi — 'at home' deb yodda saqlang."
+      },
+      {
+        "mistake": "We discussed about the problem.",
+        "correction": "We discussed the problem.",
+        "explanation": "'Discuss' — bu o'timli fe'l, to'g'ridan-to'g'ri object oladi: discuss something (about qo'shimcha predlog kerak emas)."
+      }
+    ],
+    "tips": [
+      "Vaqt: at + soat, in + oy/yil/fasl, on + kun/sana",
+      "O'rin: at + nuqta, in + shahar/xona, on + sirt/ko'cha",
+      "'At home', 'at work', 'at school' — bularni tayyor ibora sifatida yod oling"
+    ],
+    "formulas": [
+      {
+        "label": "Vaqt (Time)",
+        "text": "at + clock time | in + month/year/season | on + day/date"
+      },
+      {
+        "label": "O'rin (Place)",
+        "text": "at + point | in + enclosed space | on + surface"
+      },
+      {
+        "label": "Davomiylik",
+        "text": "for + duration | since + start point | until + end point"
+      }
+    ],
+    "dialogues": [
+      {
+        "speaker": "A",
+        "text": "Where do you live?"
+      },
+      {
+        "speaker": "B",
+        "text": "I live in Tashkent, near the city center."
+      },
+      {
+        "speaker": "A",
+        "text": "When do you usually wake up?"
+      },
+      {
+        "speaker": "B",
+        "text": "I wake up at 7 in the morning. What about you?"
+      },
+      {
+        "speaker": "A",
+        "text": "I wake up at 6 on weekdays, but at 9 on weekends."
+      }
+    ],
+    "writingPrompts": [
+      "O'zingizning xonangizni tasvirlang — narsalar qayerda joylashganini ayting (in, on, under, next to ishlatib)",
+      "Bir kunningizni tasvirlang — vaqt predloglarini (at, in, on, by, until) ishlatib"
+    ],
+    "examples": [
+      {
+        "en": "The book is on the table.",
+        "uz": "Kitob stol ustida.",
+        "note": "on — sirt"
+      },
+      {
+        "en": "She lives in Tashkent.",
+        "uz": "U Toshkentda yashaydi.",
+        "note": "in — shahar"
+      },
+      {
+        "en": "I'll meet you at the bus stop.",
+        "uz": "Sizni avtobus bekatida kutaman.",
+        "note": "at — aniq nuqta"
+      },
+      {
+        "en": "The meeting is at 3 PM on Monday.",
+        "uz": "Yig'ilish dushanba kuni soat 3 da.",
+        "note": "at + soat, on + kun"
+      },
+      {
+        "en": "I have lived here for 5 years.",
+        "uz": "Men bu yerda 5 yildan beri yashayman.",
+        "note": "for + muddat"
+      },
+      {
+        "en": "I have known her since 2019.",
+        "uz": "Men uni 2019-yildan beri bilaman.",
+        "note": "since + boshlanish vaqti"
+      },
+      {
+        "en": "Please finish the report by Friday.",
+        "uz": "Iltimos, hisobotni jumagacha tugating.",
+        "note": "by + muddat (deadline)"
+      },
+      {
+        "en": "The cat is under the bed.",
+        "uz": "Mushuk karavot tagida.",
+        "note": "under — ostida"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "in, on yoki at?",
+        "desc": "Vaqt va o'rin predloglaridan to'g'risini tanlang.",
+        "questions": [
+          {
+            "q": "I wake up ___ 7 o'clock.",
+            "a": "at"
+          },
+          {
+            "q": "She was born ___ June.",
+            "a": "in"
+          },
+          {
+            "q": "We have a meeting ___ Monday.",
+            "a": "on"
+          },
+          {
+            "q": "The pen is ___ the desk.",
+            "a": "on"
+          },
+          {
+            "q": "He lives ___ Tashkent.",
+            "a": "in"
+          }
+        ]
+      },
+      {
+        "title": "for yoki since?",
+        "desc": "To'g'ri predlogni tanlang.",
+        "questions": [
+          {
+            "q": "I've studied English ___ three years.",
+            "a": "for"
+          },
+          {
+            "q": "She has worked here ___ 2020.",
+            "a": "since"
+          },
+          {
+            "q": "They've been married ___ last year.",
+            "a": "since"
+          },
+          {
+            "q": "We waited ___ two hours.",
+            "a": "for"
+          },
+          {
+            "q": "He's been ill ___ Monday.",
+            "a": "since"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Hafta kuni bilan qaysi predlog ishlatiladi?",
+        "opts": [
+          "at",
+          "on",
+          "in",
+          "by"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Soat bilan qaysi predlog ishlatiladi?",
+        "opts": [
+          "at",
+          "in",
+          "on",
+          "for"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Oy va yil bilan qaysi predlog ishlatiladi?",
+        "opts": [
+          "in",
+          "at",
+          "on",
+          "since"
+        ],
+        "a": 0
+      },
+      {
+        "q": "'She is ___ home.' To'g'ri variant:",
+        "opts": [
+          "in",
+          "on",
+          "to",
+          "at"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'___ the morning' — to'g'ri variant:",
+        "opts": [
+          "At",
+          "On",
+          "In",
+          "By"
+        ],
+        "a": 2
+      },
+      {
+        "q": "'for' va 'since' farqi:",
+        "opts": [
+          "for=boshlanish, since=muddat",
+          "for=muddat, since=boshlanish vaqti",
+          "farq yo'q",
+          "for=vaqt, since=o'rin"
+        ],
+        "a": 1
+      },
+      {
+        "q": "'The restaurant is ___ the cinema and the bank.' To'g'ri:",
+        "opts": [
+          "among",
+          "next",
+          "behind",
+          "between"
+        ],
+        "a": 3
+      },
+      {
+        "q": "'I need this ___ Friday.' (deadline) To'g'ri:",
+        "opts": [
+          "since",
+          "for",
+          "by",
+          "until"
+        ],
+        "a": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "preposition",
+        "pos": "n",
+        "def": "predlog, old ko'makchi",
+        "ex": "Prepositions show time, place, or direction."
+      },
+      {
+        "word": "location",
+        "pos": "n",
+        "def": "joylashuv, o'rin",
+        "ex": "'In' and 'on' show location."
+      },
+      {
+        "word": "direction",
+        "pos": "n",
+        "def": "yo'nalish, tomon",
+        "ex": "'To' shows direction."
+      },
+      {
+        "word": "surface",
+        "pos": "n",
+        "def": "sirt, yuza",
+        "ex": "'On' is used for surfaces."
+      },
+      {
+        "word": "point",
+        "pos": "n",
+        "def": "nuqta, aniq joy",
+        "ex": "'At' is for specific points."
+      },
+      {
+        "word": "enclosed",
+        "pos": "adj",
+        "def": "yopiq, o'ralgan",
+        "ex": "'In' is for enclosed spaces."
+      },
+      {
+        "word": "duration",
+        "pos": "n",
+        "def": "davomiylik, muddat",
+        "ex": "'For' shows duration."
+      },
+      {
+        "word": "deadline",
+        "pos": "n",
+        "def": "muddat, oxirgi sana",
+        "ex": "'By' means before the deadline."
+      },
+      {
+        "word": "corner",
+        "pos": "n",
+        "def": "burchak",
+        "ex": "The shop is at the corner."
+      },
+      {
+        "word": "middle",
+        "pos": "n",
+        "def": "o'rta, markaz",
+        "ex": "She sat in the middle of the room."
+      },
+      {
+        "word": "opposite",
+        "pos": "adj/prep",
+        "def": "qarshi, ro'para",
+        "ex": "The bank is opposite the station."
+      },
+      {
+        "word": "between",
+        "pos": "prep",
+        "def": "orasida (ikki)",
+        "ex": "Between you and me."
+      },
+      {
+        "word": "among",
+        "pos": "prep",
+        "def": "orasida (uch+), ichida",
+        "ex": "Among the crowd."
+      },
+      {
+        "word": "through",
+        "pos": "prep",
+        "def": "orqali, ichidan",
+        "ex": "Through the tunnel."
+      },
+      {
+        "word": "across",
+        "pos": "prep",
+        "def": "bo'ylab, narigi tomon",
+        "ex": "Across the street."
+      },
+      {
+        "word": "along",
+        "pos": "prep",
+        "def": "bo'ylab",
+        "ex": "Walk along the river."
+      },
+      {
+        "word": "around",
+        "pos": "prep",
+        "def": "atrofida, aylana",
+        "ex": "Around the world."
+      },
+      {
+        "word": "past",
+        "pos": "prep",
+        "def": "yonidan o'tib, ... dan keyin",
+        "ex": "It's ten past five."
+      },
+      {
+        "word": "to",
+        "pos": "prep",
+        "def": "...ga, ... tomon",
+        "ex": "Go to the station."
+      },
+      {
+        "word": "into",
+        "pos": "prep",
+        "def": "...ga (ichiga)",
+        "ex": "Come into the room."
+      },
+      {
+        "word": "out of",
+        "pos": "phrase",
+        "def": "...dan (tashqariga)",
+        "ex": "Get out of the car."
+      },
+      {
+        "word": "onto",
+        "pos": "prep",
+        "def": "...ga (ustiga)",
+        "ex": "Jump onto the bed."
+      },
+      {
+        "word": "off",
+        "pos": "prep",
+        "def": "...dan (tushmoq)",
+        "ex": "Get off the bus."
+      },
+      {
+        "word": "above",
+        "pos": "prep",
+        "def": "yuqorida, tepasida",
+        "ex": "Above the clouds."
+      },
+      {
+        "word": "below",
+        "pos": "prep",
+        "def": "pastda, ostida",
+        "ex": "Below the surface."
+      },
+      {
+        "word": "inside",
+        "pos": "prep",
+        "def": "ichida",
+        "ex": "Inside the house."
+      },
+      {
+        "word": "outside",
+        "pos": "prep",
+        "def": "tashqarisida",
+        "ex": "Outside the building."
+      },
+      {
+        "word": "near",
+        "pos": "prep",
+        "def": "yaqinida",
+        "ex": "Near the station."
+      },
+      {
+        "word": "beside",
+        "pos": "prep",
+        "def": "yonida, yonma-yon",
+        "ex": "Beside the river."
+      },
+      {
+        "word": "behind",
+        "pos": "prep",
+        "def": "orqasida, keyin",
+        "ex": "Behind the curtain."
+      }
+    ],
+    "speaking": [
+      "Xonangizni tasvirlang — narsalar qayerda? (prepositions of place ishlatib)",
+      "Bir kundalik tartibingizni ayting — vaqt predloglariga e'tibor bering (at, in, on)",
+      "Shahringizdagi 3 ta joyni tasvirlang — ular qayerda joylashgan?"
+    ],
+    "modelAnswer": "I live in Tashkent. My house is on Amir Timur street. I wake up at 7 o'clock in the morning. I study English for one hour every day. My university is near the city center. The library is between the main building and the park. I have classes from 9 AM until 2 PM.",
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Prepositions of Time & Place. Rules: 1) Explain in Uzbek. 2) Teach: in (months/years/morning), on (days/dates), at (time/place). 3) Cover 'for' (duration) vs 'since' (starting point). 4) Fix 'in school/University' type mistakes. 5) Ask about daily schedule using prepositions. 6) Give location-based examples."
+  }
+]
