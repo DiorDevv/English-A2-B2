@@ -189,31 +189,31 @@
         "q": "'Always' qayerda keladi?",
         "opts": [
           "Gap oxirida",
-          "Fe'ldan oldin",
           "Fe'ldan keyin",
+          "Fe'ldan oldin",
           "Gap boshida"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'He like tea' — xato nima?",
         "opts": [
-          "like o'rniga likes bo'lishi kerak",
           "tea o'rniga water bo'lishi kerak",
           "He o'rniga Him bo'lishi kerak",
-          "Gapda xato yo'q"
+          "Gapda xato yo'q",
+          "like o'rniga likes bo'lishi kerak"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "'Do they speak English?' — bu qanday gap?",
         "opts": [
           "Tasdiq",
           "Inkor",
-          "So'roq",
-          "Buyruq"
+          "Buyruq",
+          "So'roq"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "'We not like cold weather' — to'g'ri shakli:",
@@ -228,22 +228,22 @@
       {
         "q": "'Does she works here?' — xato nima?",
         "opts": [
-          "works o'rniga work",
           "Does o'rniga Do",
           "she o'rniga her",
+          "works o'rniga work",
           "Gapda xato yo'q"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "Qaysi gapda so'z tartibi to'g'ri?",
         "opts": [
+          "I read books every day",
           "I every day read books",
           "I read every day books",
-          "I read books every day",
           "I every day books read"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "'She always is happy.' — xato nima?",
@@ -595,21 +595,21 @@
         "q": "'I am knowing the answer' noto'g'ri. Nega?",
         "opts": [
           "Chunki I bilan is ishlatilmaydi",
-          "Chunki know — state verb, -ing bo'lmaydi",
           "Chunki bu past simple",
-          "Chunki answer so'z noto'g'ri"
+          "Chunki answer so'z noto'g'ri",
+          "Chunki know — state verb, -ing bo'lmaydi"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Qaysi gapda Present Simple to'g'ri ishlatilgan?",
         "opts": [
           "She is studying every day",
-          "She study every day",
           "She studies every day",
+          "She study every day",
           "She studys every day"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "'He doesn't works here' gapidagi xato nima?",
@@ -625,31 +625,31 @@
         "q": "'The train ___ at 9:15 tomorrow.' Qaysi variant to'g'ri?",
         "opts": [
           "is leaving",
-          "leaves",
           "will leave",
+          "leaves",
           "left"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "Signal so'z: 'always'. Qaysi zamon ishlatilishi kerak?",
         "opts": [
           "Present Continuous",
           "Past Simple",
-          "Present Simple",
-          "Future"
+          "Future",
+          "Present Simple"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "'Water boil at 100°C.' Xatoni tuzating:",
         "opts": [
           "Water is boiling at 100°C",
-          "Water boils at 100°C",
           "Water did boil at 100°C",
+          "Water boils at 100°C",
           "Water will boil at 100°C"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'Does she knows your address?' — xato nima?",
@@ -1046,22 +1046,22 @@
       {
         "q": "'She works at home this week.' Qaysi gap to'g'riroq?",
         "opts": [
-          "She is working at home this week",
           "She working at home this week",
           "She work at home this week",
+          "She is working at home this week",
           "Birinchi variant to'g'ri"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "'Look! The children ___ in the garden.' To'g'ri variant:",
         "opts": [
           "play",
-          "played",
           "are playing",
+          "played",
           "plays"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "Present Continuous signal so'zi qaysi?",
@@ -1076,32 +1076,32 @@
       {
         "q": "'run' + ing = ?",
         "opts": [
-          "runing",
           "running",
+          "runing",
           "runeing",
           "runs"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "'write' + ing = ?",
         "opts": [
           "writeing",
           "writting",
-          "writing",
-          "writes"
+          "writes",
+          "writing"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "Qaysi gap to'g'ri?",
         "opts": [
           "I am needing a doctor",
-          "I need a doctor",
           "I needing a doctor",
-          "I am need a doctor"
+          "I am need a doctor",
+          "I need a doctor"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'We ___ a new office next month.' (rejalashtirilgan) To'g'ri variant:",
@@ -1493,42 +1493,42 @@
       {
         "q": "'She ate ___ apple.' To'g'ri variant:",
         "opts": [
-          "a",
           "an",
+          "a",
           "the",
           "artiklsiz"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "'I have a cat. ___ cat is black.' To'g'ri variant:",
         "opts": [
+          "The",
           "A",
           "An",
-          "The",
           "—"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "Qaysi gapda article to'g'ri ishlatilgan?",
         "opts": [
           "She is a honest girl",
-          "She is an honest girl",
           "She is honest girl",
-          "She is the honest girl"
+          "She is the honest girl",
+          "She is an honest girl"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Mamlakat nomlari bilan qaysi artikel ishlatiladi?",
         "opts": [
           "a",
           "an",
-          "the",
-          "odatda artiklsiz"
+          "odatda artiklsiz",
+          "the"
         ],
-        "a": 3
+        "a": 2
       },
       {
         "q": "'___ water is necessary for life.' To'g'ri variant:",
@@ -1932,51 +1932,51 @@
         "q": "'I studyed hard' — noto'g'ri shakl. To'g'risi:",
         "opts": [
           "studed",
-          "studied",
           "studyed",
+          "studied",
           "studeid"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "Past Simple uchun signal so'z qaysi?",
         "opts": [
           "now",
-          "at the moment",
           "yesterday",
+          "at the moment",
           "currently"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "'She didn't came to work.' Xato nima?",
         "opts": [
-          "didn't yonida past shakl → came o'rniga come",
           "She o'rniga He bo'lishi kerak",
           "Gapda xato yo'q",
-          "work so'zi noto'g'ri"
+          "work so'zi noto'g'ri",
+          "didn't yonida past shakl → came o'rniga come"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "'go' ning Past Simple shakli:",
         "opts": [
           "goed",
-          "gone",
           "went",
+          "gone",
           "going"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "'stop' + ed = ?",
         "opts": [
+          "stopped",
           "stoped",
           "stopping",
-          "stopd",
-          "stopped"
+          "stopd"
         ],
-        "a": 3
+        "a": 0
       },
       {
         "q": "'Did you enjoyed the meal?' — xato nima?",
@@ -1993,10 +1993,10 @@
         "opts": [
           "write",
           "am writing",
-          "wrote",
-          "am written"
+          "am written",
+          "wrote"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "'I used to ___ football every weekend.' To'g'ri variant:",
@@ -2374,41 +2374,41 @@
         "q": "'When' + PC qo'llanishi qanday?",
         "opts": [
           "when + PC + PC",
-          "PC + when + PS",
           "PS + when + PC",
+          "PC + when + PS",
           "PC + when + PC"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'They was working all night.' Xato nima?",
         "opts": [
-          "was o'rnida were",
           "working o'rnida worked",
+          "was o'rnida were",
           "Gapda xato yo'q",
           "They o'rnida He"
         ],
-        "a": 0
+        "a": 1
       },
       {
         "q": "'While I ___ driving, she ___.' To'g'ri variant:",
         "opts": [
           "was / slept",
-          "was / was sleeping",
           "were / was sleeping",
-          "am / was sleeping"
+          "am / was sleeping",
+          "was / was sleeping"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "PC + PS qo'llanishi qaysi gapda to'g'ri?",
         "opts": [
           "I slept when the phone rang",
-          "I was sleeping when the phone rang",
           "I sleeping when the phone rang",
+          "I was sleeping when the phone rang",
           "I was sleep when the phone rang"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'What were you doing yesterday at 8?' — to'g'ri javob:",
@@ -2424,21 +2424,21 @@
         "q": "'Was' qaysi shaxslar bilan ishlatiladi?",
         "opts": [
           "I, You, We, They",
-          "I, He, She, It",
           "You, We, They",
-          "He, She, It, You"
+          "He, She, It, You",
+          "I, He, She, It"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'We ___ watching TV when the lights went out.' To'g'ri:",
         "opts": [
-          "was",
           "were",
+          "was",
           "are",
           "is"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Past Continuous bilan 'while' nima uchun ishlatiladi?",
@@ -2821,11 +2821,11 @@
         "q": "Hafta kuni bilan qaysi predlog ishlatiladi?",
         "opts": [
           "at",
-          "in",
           "on",
+          "in",
           "by"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "Soat bilan qaysi predlog ishlatiladi?",
@@ -2840,62 +2840,62 @@
       {
         "q": "Oy va yil bilan qaysi predlog ishlatiladi?",
         "opts": [
-          "at",
           "in",
+          "at",
           "on",
           "since"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "'She is ___ home.' To'g'ri variant:",
         "opts": [
           "in",
-          "at",
           "on",
-          "to"
+          "to",
+          "at"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'___ the morning' — to'g'ri variant:",
         "opts": [
           "At",
-          "In",
           "On",
+          "In",
           "By"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'for' va 'since' farqi:",
         "opts": [
-          "for=muddat, since=boshlanish vaqti",
           "for=boshlanish, since=muddat",
+          "for=muddat, since=boshlanish vaqti",
           "farq yo'q",
           "for=vaqt, since=o'rin"
         ],
-        "a": 0
+        "a": 1
       },
       {
         "q": "'The restaurant is ___ the cinema and the bank.' To'g'ri:",
         "opts": [
-          "between",
           "among",
           "next",
-          "behind"
+          "behind",
+          "between"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "'I need this ___ Friday.' (deadline) To'g'ri:",
         "opts": [
           "since",
           "for",
-          "until",
-          "by"
+          "by",
+          "until"
         ],
-        "a": 3
+        "a": 2
       }
     ],
     "vocabulary": [
@@ -3268,61 +3268,61 @@
         "q": "'Going to' qachon ishlatiladi?",
         "opts": [
           "Spontan qaror",
-          "Oldindan rejalashtirilgan niyat",
           "Hozirgi harakat",
+          "Oldindan rejalashtirilgan niyat",
           "O'tgan voqea"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "'will' ning inkor shakli:",
         "opts": [
           "willn't",
-          "will not / won't",
           "willn't not",
-          "don't will"
+          "don't will",
+          "will not / won't"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'Look at the clouds! It ___ rain.' To'g'ri variant:",
         "opts": [
           "will",
-          "is going to",
           "going to",
-          "goes to"
+          "goes to",
+          "is going to"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'I'll help you.' — bu qanday ma'no?",
         "opts": [
           "Reja",
-          "Bashorat",
           "Va'da",
+          "Bashorat",
           "O'tmish"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "'won't' = ?",
         "opts": [
-          "will not",
           "will not to",
           "willn't",
+          "will not",
           "will not going"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "Qaysi gapda 'going to' to'g'ri ishlatilgan?",
         "opts": [
-          "I going to study",
           "I am going to study",
+          "I going to study",
           "I go to study",
           "I will going to study"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "'She ___ a doctor when she grows up.' (bashorat, dalilsiz) To'g'ri:",
@@ -3491,7 +3491,7 @@
       "might bilan ehtimollik bildirishni o'rganish",
       "Modal fe'llarning asosiy qoidalarini tushunish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, imkon, zaruriyat, ruxsat, ehtimol va maslahat kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli keladi.\n</div>\n<div class=\"section-label\">Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish yoki bilish.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n  </div>\n</div>\n<div class=\"section-label\">Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyim</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy</td><td>May I come in?</td></tr>\n</table>\n<div class=\"section-label\">Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Zaif (30-40%)</td><td>It might rain later.</td></tr>\n  <tr><td>may</td><td>O'rtacha (50%)</td><td>I may be late.</td></tr>\n  <tr><td>could</td><td>Mumkin (50-60%)</td><td>She could be at home.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">Modal fe'llardan keyin <strong>hech qachon -s, -ed, -ing qo'shimchasi qo'shilmaydi</strong> va <strong>to ishlatilmaydi</strong><br>\n  ✅ He can swim. ❌ He cans swim. ❌ He can to swim.</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (PP).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Zaif (30-40%)</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>O'rtacha (50%)</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Mumkin (50-60%)</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "She can speaks three languages.",
@@ -3660,81 +3660,81 @@
         "q": "Can qanday manoda ishlatilmaydi?",
         "opts": [
           "Ruxsat",
-          "Qobiliyat",
           "Otmishdagi qobiliyat",
+          "Qobiliyat",
           "Taklif"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "Muloyim so'rov uchun qaysi modal eng mos?",
         "opts": [
           "can",
-          "could",
           "might",
+          "could",
           "must"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "May I come in? — bu qanday mano?",
         "opts": [
           "Qobiliyat",
-          "Ruxsat",
           "Majburiyat",
-          "Ehtimol"
+          "Ehtimol",
+          "Ruxsat"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "might va may farqi:",
         "opts": [
-          "Farqi yoq",
           "might kuchsizroq ehtimol",
+          "Farqi yoq",
           "may kuchsizroq",
           "might o'tmish"
-        ],
-        "a": 1
-      },
-      {
-        "q": "He can to drive. Xato nima?",
-        "opts": [
-          "can dan keyin to kerak emas",
-          "drive noto'g'ri",
-          "can orniga could",
-          "Xato yoq"
         ],
         "a": 0
       },
       {
+        "q": "He can to drive. Xato nima?",
+        "opts": [
+          "drive noto'g'ri",
+          "can orniga could",
+          "Xato yoq",
+          "can dan keyin to kerak emas"
+        ],
+        "a": 3
+      },
+      {
         "q": "Could you help me? — bu ___",
         "opts": [
-          "Qobiliyat so'rovi",
           "Muloyim so'rov",
+          "Qobiliyat so'rovi",
           "O'tmish so'rovi",
           "Rasmiy buyruq"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Qaysi modal felga -s qoshiladi?",
         "opts": [
           "can",
           "could",
-          "may",
-          "hech qaysi"
+          "hech qaysi",
+          "may"
         ],
-        "a": 3
+        "a": 2
       },
       {
         "q": "She ___ be at work — I'm not sure. (50% ehtimol)",
         "opts": [
           "might",
+          "may",
           "can't",
-          "must",
-          "may"
+          "must"
         ],
-        "a": 3
+        "a": 1
       }
     ],
     "vocabulary": [
@@ -3833,6 +3833,66 @@
         "pos": "v",
         "def": "ruxsat bermoq",
         "ex": "Smoking is not permitted here."
+      },
+      {
+        "word": "probable",
+        "pos": "adj",
+        "def": "ehtimol, bolishi mumkin",
+        "ex": "It's probable that she will come."
+      },
+      {
+        "word": "unable",
+        "pos": "adj",
+        "def": "qodir emas",
+        "ex": "He is unable to attend the meeting."
+      },
+      {
+        "word": "skilful",
+        "pos": "adj",
+        "def": "mahoratli, usta",
+        "ex": "She is a skilful negotiator."
+      },
+      {
+        "word": "eligible",
+        "pos": "adj",
+        "def": "haqli, munosib",
+        "ex": "You are eligible to apply."
+      },
+      {
+        "word": "barely",
+        "pos": "adv",
+        "def": "zorga, arang",
+        "ex": "I could barely hear the speaker."
+      },
+      {
+        "word": "dare",
+        "pos": "v",
+        "def": "jur'at etmoq",
+        "ex": "How dare you say that?"
+      },
+      {
+        "word": "uncertain",
+        "pos": "adj",
+        "def": "noaniq, ishonchsiz",
+        "ex": "The outcome is still uncertain."
+      },
+      {
+        "word": "potential",
+        "pos": "adj/n",
+        "def": "potensial, salohiyatli",
+        "ex": "He has the potential to lead."
+      },
+      {
+        "word": "likely",
+        "pos": "adj",
+        "def": "ehtimoli bor",
+        "ex": "It's likely to rain today."
+      },
+      {
+        "word": "confident",
+        "pos": "adj",
+        "def": "ishonchli",
+        "ex": "She is confident she can win."
       }
     ],
     "speaking": [
@@ -3859,7 +3919,7 @@
       "mustn't va don't have to farqini bilish",
       "Vaziyatga mos modal fe'lni tanlash"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Must, have to, should</strong> — majburiyat, zaruriyat va maslahat bildiruvchi modal fe'llar. Ularning farqini bilish B1 darajasida to'g'ri va tabiiy ingliz tilida gapirish uchun muhim.\n</div>\n<div class=\"section-label\">Majburiyat (Obligation)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">MUST</div>\n    <div class=\"use-title\">Ichki zaruriyat</div>\n    <div class=\"use-desc\">So'zlovchining o'z fikri — kuchli tavsiya.</div>\n    <span class=\"ex-sentence\">I must finish this project tonight.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">HAVE TO</div>\n    <div class=\"use-title\">Tashqi zaruriyat</div>\n    <div class=\"use-desc\">Qonun, qoida, boshqa odamning talabi.</div>\n    <span class=\"ex-sentence\">I have to wear a uniform at work.</span>\n  </div>\n</div>\n<div class=\"section-label\">Taqiq vs Majburiy emas</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>mustn't</td><td>Taqiqlangan — qilish mumkin emas!</td><td>You mustn't smoke here.</td></tr>\n  <tr><td>don't have to</td><td>Majburiy emas — qilish shart emas</td><td>You don't have to come.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>must vs have to:</strong> must = ichki (men shunday deyman), have to = tashqi (qonun/qoida)<br>\n  <strong>mustn't vs don't have to:</strong> mustn't = taqiq, don't have to = majburiy emas<br>\n  <strong>should</strong> = maslahat (yaxshi bo'lardi)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Must, have to, should</strong> — majburiyat, zaruriyat va maslahat bildiruvchi modal fe'llar. <strong>Must</strong> — ichki majburiyat, <strong>have to</strong> — tashqi majburiyat, <strong>should</strong> — maslahat.\n</div>\n\n<div class=\"section-label\">1. Kuchli majburiyat (Strong Obligation)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">MUST</div>\n    <div class=\"use-title\">Ichki zaruriyat (internal)</div>\n    <div class=\"use-desc\">So'zlovchining shaxsiy fikri. O'zi uchun muhim deb bilgan narsa.</div>\n    <span class=\"ex-sentence\">I must finish this project tonight.</span>\n    <span class=\"ex-sentence\">You must see that film — it's amazing!</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">HAVE TO</div>\n    <div class=\"use-title\">Tashqi zaruriyat (external)</div>\n    <div class=\"use-desc\">Qonun, qoida, boshqa odam talabi. So'zlovchining ixtiyorida emas.</div>\n    <span class=\"ex-sentence\">I have to wear a uniform at work.</span>\n    <span class=\"ex-sentence\">She has to wake up at 5 AM for her job.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">2. Taqiq vs Majburiy emas</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>mustn't</td><td>Taqiqlangan — qilish mumkin emas</td><td>You mustn't smoke here. It's forbidden.</td></tr>\n  <tr><td>don't have to</td><td>Majburiy emas — ixtiyoriy</td><td>You don't have to come if you're busy.</td></tr>\n</table>\n\n<div class=\"section-label\">3. Maslahat (Advice)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">SHOULD</div>\n    <div class=\"use-title\">Tavsiya va maslahat</div>\n    <div class=\"use-desc\">\"Yaxshi bo'lardi\" ma'nosida. Kuchli majburiyat emas.</div>\n    <span class=\"ex-sentence\">You should study more for the exam.</span>\n    <span class=\"ex-sentence\">You shouldn't eat so much sugar.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">OUGHT TO</div>\n    <div class=\"use-title\">Axloqiy majburiyat</div>\n    <div class=\"use-desc\">Should bilan bir xil, lekin rasmiyroq. \"To\" qo'shiladi.</div>\n    <span class=\"ex-sentence\">You ought to apologize to her.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">HAD BETTER</div>\n    <div class=\"use-title\">Kuchli ogohlantirish</div>\n    <div class=\"use-desc\">\"Qilmasang yomon bo'ladi\" — salbiy oqibat bor.</div>\n    <span class=\"ex-sentence\">You'd better hurry, or you'll miss the bus.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">4. O'tgan zamon</div>\n<table class=\"structure-table\">\n  <tr><th>Zamon</th><th>Modal</th><th>Misol</th></tr>\n  <tr><td>Hozirgi</td><td>must</td><td>I must go now.</td></tr>\n  <tr><td>O'tgan</td><td>had to</td><td>I had to go yesterday.</td></tr>\n  <tr><td>Maslahat (o'tgan)</td><td>should have + V3</td><td>I should have studied more.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Muhim farq:</strong> must — shaxsiy fikr, have to — tashqi qoidalar.<br>\n    <strong>O'tgan zamonda</strong> must ishlatilmaydi — had to ishlatiladi.<br>\n    <strong>mustn't ≠ don't have to</strong> — bu eng keng tarqalgan xato!\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "You must to wear a seatbelt.",
@@ -4022,32 +4082,32 @@
       {
         "q": "must va have to farqi:",
         "opts": [
-          "must=ichki, have to=tashqi",
           "must=tashqi, have to=ichki",
           "farqi yoq",
+          "must=ichki, have to=tashqi",
           "must=o'tmish"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "You ___ smoke here — it's prohibited.",
         "opts": [
           "don't have to",
-          "mustn't",
           "shouldn't",
+          "mustn't",
           "can't"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "You ___ come if youre busy.",
         "opts": [
-          "mustn't",
           "don't have to",
+          "mustn't",
           "shouldn't",
           "can't"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "must ning otgan zamon shakli:",
@@ -4064,40 +4124,40 @@
         "opts": [
           "must",
           "have to",
-          "should",
-          "can"
+          "can",
+          "should"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "You should study more. — bu ___",
         "opts": [
-          "buyruq",
           "maslahat",
+          "buyruq",
           "taqiq",
           "majburiyat"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "He doesn't has to work. Xato nima?",
         "opts": [
-          "doesn't has→doesn't have",
           "has→must",
           "work→works",
-          "Xato yoq"
+          "Xato yoq",
+          "doesn't has→doesn't have"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "Kuchli tavsiya uchun qaysi modal eng mos?",
         "opts": [
           "should",
-          "might",
           "must",
+          "might",
           "could"
         ],
-        "a": 2
+        "a": 1
       }
     ],
     "vocabulary": [
@@ -4196,6 +4256,66 @@
         "pos": "v",
         "def": "tayinlamoq, topshirmoq",
         "ex": "The teacher assigned homework."
+      },
+      {
+        "word": "essential",
+        "pos": "adj",
+        "def": "zaruriy, muhim",
+        "ex": "Water is essential for life."
+      },
+      {
+        "word": "voluntary",
+        "pos": "adj",
+        "def": "ixtiyoriy",
+        "ex": "Participation is voluntary."
+      },
+      {
+        "word": "mandatory",
+        "pos": "adj",
+        "def": "majburiy",
+        "ex": "Attendance is mandatory."
+      },
+      {
+        "word": "advisable",
+        "pos": "adj",
+        "def": "tavsiya etiladigan",
+        "ex": "It's advisable to book early."
+      },
+      {
+        "word": "neglect",
+        "pos": "v",
+        "def": "e'tiborsiz qoldirmoq",
+        "ex": "Don't neglect your duties."
+      },
+      {
+        "word": "oblige",
+        "pos": "v",
+        "def": "majbur qilmoq",
+        "ex": "We are obliged to follow rules."
+      },
+      {
+        "word": "enforce",
+        "pos": "v",
+        "def": "tatbiq etmoq",
+        "ex": "The law must be enforced."
+      },
+      {
+        "word": "deadline",
+        "pos": "n",
+        "def": "muddat, oxirgi kun",
+        "ex": "The deadline is next Friday."
+      },
+      {
+        "word": "requirement",
+        "pos": "n",
+        "def": "talab, shart",
+        "ex": "English is a requirement for this job."
+      },
+      {
+        "word": "responsible",
+        "pos": "adj",
+        "def": "mas'uliyatli",
+        "ex": "He is responsible for the project."
       }
     ],
     "speaking": [
@@ -4383,21 +4503,21 @@
         "q": "Present Perfect qanday yasaladi?",
         "opts": [
           "V2",
-          "have/has + V3",
           "will + V1",
+          "have/has + V3",
           "am/is/are + Ving"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "yet qanday gapda ishlatiladi?",
         "opts": [
-          "Tasdiq",
           "Inkor/Soroq",
+          "Tasdiq",
           "Faqat so'roq",
           "Faqat inkor"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "already ning manosi:",
@@ -4413,11 +4533,11 @@
         "q": "for va since farqi:",
         "opts": [
           "for+nuqta, since+davom",
-          "for+davom, since+nuqta",
           "farqi yoq",
+          "for+davom, since+nuqta",
           "for=o'tmish, since=hozir"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "I have went to the store. Xato nima?",
@@ -4432,22 +4552,22 @@
       {
         "q": "Present Perfect ning signal wordlaridan biri emas?",
         "opts": [
-          "yesterday",
           "just",
           "already",
-          "ever"
+          "ever",
+          "yesterday"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "I have lived here ___ 2019.",
         "opts": [
           "for",
-          "since",
           "from",
-          "ago"
+          "ago",
+          "since"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "She ___ (never/be) to the new museum yet.",
@@ -4550,6 +4670,66 @@
         "pos": "phrase",
         "def": "hozingacha, hozirgacha",
         "ex": "So far, everything is going well."
+      },
+      {
+        "word": "acquire",
+        "pos": "v",
+        "def": "qolga kiritmoq",
+        "ex": "I have acquired new skills."
+      },
+      {
+        "word": "undergo",
+        "pos": "v",
+        "def": "boshdan kechirmoq",
+        "ex": "She has undergone surgery twice."
+      },
+      {
+        "word": "witness",
+        "pos": "v",
+        "def": "guvoh bolmoq",
+        "ex": "Have you witnessed an accident?"
+      },
+      {
+        "word": "commit",
+        "pos": "v",
+        "def": "qilmoq, ozini bagishlamoq",
+        "ex": "He has committed a mistake."
+      },
+      {
+        "word": "prepare",
+        "pos": "v",
+        "def": "tayyorlanmoq",
+        "ex": "I have prepared everything."
+      },
+      {
+        "word": "arrange",
+        "pos": "v",
+        "def": "uyushtirmoq",
+        "ex": "We have arranged a meeting."
+      },
+      {
+        "word": "prove",
+        "pos": "v",
+        "def": "isbotlamoq",
+        "ex": "She has proved herself."
+      },
+      {
+        "word": "deserve",
+        "pos": "v",
+        "def": "sazovor bolmoq",
+        "ex": "You have deserved this award."
+      },
+      {
+        "word": "establish",
+        "pos": "v",
+        "def": "tashkil etmoq",
+        "ex": "They have established a company."
+      },
+      {
+        "word": "occur",
+        "pos": "v",
+        "def": "sodir bolmoq",
+        "ex": "Has the event occurred yet?"
       }
     ],
     "writingPrompts": [
@@ -4579,7 +4759,7 @@
       "Aniq vaqt vs noaniq vaqt tushunchasini o'rganish",
       "Amaliy gaplarda ikkalasini to'g'ri ishlatish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  Bu ingliz o'rganuvchilar uchun <strong>eng qiyin mavzulardan biri</strong>. Asosiy farq: <strong>Past Simple</strong> = aniq tugallangan o'tmish, <strong>Present Perfect</strong> = hozirgi zamonga aloqador o'tmish.\n</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Present Perfect</th><th>Past Simple</th></tr>\n  <tr><td>Vaqt</td><td>Noaniq (hayotda bir marta)</td><td>Aniq (kecha, 1999-yilda)</td></tr>\n  <tr><td>Hozir bilan bog'liq?</td><td>Ha — natijasi hozir ko'rinadi</td><td>Yo'q — butunlay tugallangan</td></tr>\n  <tr><td>Misol</td><td>I've seen that film.</td><td>I saw it yesterday.</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"warning-text\"><strong>Oltin qoida:</strong> Aniq vaqt (yesterday, in 2015, ago) → <strong>Past Simple</strong>.<br>\n  Vaqt ko'rsatilmagan, lekin natijasi hozir muhim → <strong>Present Perfect</strong>.<br><br>\n  <strong>Muhim nuance:</strong> Ba'zi vaqt so'zlari ikkala zamonda ham ishlatiladi — kalit so'z emas, <strong>vaqt davri tugaganmi yoki tugamaganmi</strong> muhim:<br>\n  <em>I saw him today.</em> (today hali tugamagan, lekin so'zlovchi bugun ko'rgan vaqtni aniq eslaydi — PS)<br>\n  <em>I've seen him today.</em> (today hali tugamagan — PP, natija muhim)<br>\n  <em>I saw him this morning.</em> (ertalab allaqachon o'tdi — PS)<br>\n  <em>I've seen him this morning.</em> (ertalab hali tugamagan — PP, hozir ertalab bo'lsa)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  Bu ingliz o'rganuvchilar uchun <strong>eng qiyin mavzulardan biri</strong>. Asosiy farq: <strong>Past Simple</strong> = aniq tugallangan o'tmish, <strong>Present Perfect</strong> = hozirgi zamonga aloqador o'tmish.\n</div>\n\n<div class=\"section-label\">Asosiy farq — bir sahifada</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Present Perfect</th><th>Past Simple</th></tr>\n  <tr><td>Vaqt</td><td>Noaniq — vaqt aytilmaydi</td><td>Aniq — vaqt aytiladi yoki ma'lum</td></tr>\n  <tr><td>Hozir bilan bog'liq?</td><td>Ha — natijasi hozir muhim</td><td>Yo'q — butunlay o'tmish</td></tr>\n  <tr><td>Signal so'zlar</td><td>never, ever, just, already, yet, for, since</td><td>yesterday, ago, last, in 2015, when</td></tr>\n  <tr><td>Misol</td><td>I've seen that film. (men bilaman)</td><td>I saw it yesterday. (qachon? kecha)</td></tr>\n</table>\n\n<div class=\"section-label\">1. Present Perfect — hayotiy tajribalar</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">I have visited Paris three times.</div><div class=\"ex-uz\">Vaqt muhim emas — hayotda uch marta borganman.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">She has never eaten sushi.</div><div class=\"ex-uz\">U hayotida hech qachon sushi yemagan.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Have you ever seen a whale?</div><div class=\"ex-uz\">Hech qachon kit korgansanmi? (hayotiy tajriba)</div></div></div>\n</div>\n\n<div class=\"section-label\">2. Past Simple — aniq o'tmish voqealari</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">I visited Paris in 2019.</div><div class=\"ex-uz\">2019 yilda borganman — aniq yil.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">She ate sushi yesterday.</div><div class=\"ex-uz\">Kecha yegan — aniq vaqt.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Did you see the whale? When was it?</div><div class=\"ex-uz\">Kordingmi? Qachon? — aniq vaqt so'ralyapti.</div></div></div>\n</div>\n\n<div class=\"section-label\">3. Natija hozir ko'rinadi (PP) vs Tugagan voqea (PS)</div>\n<table class=\"structure-table\">\n  <tr><th>Situatsiya</th><th>PP — natija hozir muhim</th><th>PS — voqea o'tmishda</th></tr>\n  <tr><td>Kalit yo'qoldi</td><td>I've lost my keys. (hozir topolmayapman)</td><td>I lost my keys yesterday. (hozir topdim)</td></tr>\n  <tr><td>Mashina</td><td>He has bought a car. (hozir masha bor)</td><td>He bought a car last month. (o'tmishdagi voqea)</td></tr>\n  <tr><td>Film</td><td>I've seen that film. (bilaman, gapira olaman)</td><td>I saw that film on Friday. (qachon korganim aniq)</td></tr>\n</table>\n\n<div class=\"section-label\">4. Murakkab nuance: \"today\" va \"this morning\"</div>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"warning-text\">\n    Kalit so'zga qarab emas, <strong>vaqt davri tugaganmi yoki tugamaganmi</strong> ga qarab tanlang:<br>\n    <em>I saw him today.</em> — PS (bugun ko'rgan vaqtni eslayman)<br>\n    <em>I've seen him today.</em> — PP (natija: u hozir bu yerda)<br>\n    <em>I saw him this morning.</em> — PS (ertalab allaqachon o'tdi)<br>\n    <em>I've seen him this morning.</em> — PP (ertalab hali tugamagan)\n  </div>\n</div>\n\n<div class=\"section-label\">5. \"Been\" vs \"Gone\"</div>\n<table class=\"structure-table\">\n  <tr><th>So'z</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td>have been to</td><td>Borgan va qaytgan</td><td>She has been to London. (hozir qaytib kelgan)</td></tr>\n  <tr><td>have gone to</td><td>Borib, hali qaytmagan</td><td>She has gone to London. (hozir u London-da)</td></tr>\n</table>\n\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    <strong>Oltin qoida:</strong> Aniq vaqt (yesterday, in 2015, last week, when, ago) → <strong>Past Simple</strong>.<br>\n    Vaqt muhim emas, natija hozir muhim → <strong>Present Perfect</strong>.\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "I have seen him yesterday.",
@@ -4739,22 +4919,22 @@
       {
         "q": "Past Simple qachon ishlatiladi?",
         "opts": [
-          "Hozirgi natija",
           "Aniq o'tmish vaqt",
+          "Hozirgi natija",
           "Kelajak",
           "Davomiy harakat"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "I have seen that film. — bu qaysi zaman?",
         "opts": [
           "PS",
-          "PP",
           "PC",
-          "PF"
+          "PF",
+          "PP"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "'Ago' qaysi zamon bilan ishlatiladi?",
@@ -4771,40 +4951,40 @@
         "opts": [
           "PP",
           "will",
-          "PS",
-          "PC"
+          "PC",
+          "PS"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "She ___ in London since 2020.",
         "opts": [
-          "lived",
           "has lived",
+          "lived",
           "was living",
           "lives"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "I ___ (work) here since 2015 — qaysi zamon?",
         "opts": [
           "worked",
-          "have worked",
           "was working",
+          "have worked",
           "had worked"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "She ___ (graduate) in 2018 — qaysi zamon?",
         "opts": [
           "has graduated",
-          "graduated",
           "was graduating",
+          "graduated",
           "had graduated"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "___ you ___ (eat) breakfast yet?",
@@ -4907,6 +5087,66 @@
         "pos": "n",
         "def": "kontekst",
         "ex": "Choose the tense based on context."
+      },
+      {
+        "word": "indicate",
+        "pos": "v",
+        "def": "korsatmoq, bildirmoq",
+        "ex": "The sign indicates the exit."
+      },
+      {
+        "word": "contrast",
+        "pos": "n/v",
+        "def": "farq, taqqoslamoq",
+        "ex": "There's a clear contrast."
+      },
+      {
+        "word": "period",
+        "pos": "n",
+        "def": "davr, vaqt oraligi",
+        "ex": "She lived there for a short period."
+      },
+      {
+        "word": "duration",
+        "pos": "n",
+        "def": "davomiylik",
+        "ex": "The duration is 4 months."
+      },
+      {
+        "word": "signal",
+        "pos": "n/v",
+        "def": "signal, belgi",
+        "ex": "The word ago signals past simple."
+      },
+      {
+        "word": "emphasize",
+        "pos": "v",
+        "def": "ta'kidlamoq",
+        "ex": "He emphasized the importance."
+      },
+      {
+        "word": "relevant",
+        "pos": "adj",
+        "def": "tegishli, aloqador",
+        "ex": "Is this still relevant?"
+      },
+      {
+        "word": "aware",
+        "pos": "adj",
+        "def": "xabardor, biladigan",
+        "ex": "Are you aware of the difference?"
+      },
+      {
+        "word": "previous",
+        "pos": "adj",
+        "def": "oldingi, avvalgi",
+        "ex": "In my previous job I was a teacher."
+      },
+      {
+        "word": "event",
+        "pos": "n",
+        "def": "voqea, hodisa",
+        "ex": "Describe a past event."
       }
     ],
     "writingPrompts": [
@@ -4936,7 +5176,7 @@
       "Noto'g'ri (irregular) solishtirish shakllarini bilish",
       "as...as va enough/too bilan solishtirishni o'rganish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Adjectives</strong> (sifatlar) — otlarni ta'riflaydi: <em>a beautiful city, a tall man</em>.<br>\n  <strong>Adverbs</strong> (ravishlar) — fe'llarni, sifatlarni yoki boshqa ravishlarni ta'riflaydi: <em>runs quickly, very beautiful</em>.\n</div>\n<div class=\"section-label\">Sifat vs Ravish</div>\n<table class=\"structure-table\">\n  <tr><th>Sifat (Adjective)</th><th>Ravish (Adverb)</th></tr>\n  <tr><td>Noun ni ta'riflaydi</td><td>Verb ni ta'riflaydi</td></tr>\n  <tr><td>She is a <strong>careful</strong> driver.</td><td>She drives <strong>carefully</strong>.</td></tr>\n  <tr><td>This is an <strong>easy</strong> test.</td><td>I passed it <strong>easily</strong>.</td></tr>\n</table>\n<div class=\"section-label\">Solishtirish darajalari</div>\n<table class=\"structure-table\">\n  <tr><th>Daraja</th><th>Qisqa sif.</th><th>Uzoq sif.</th><th>Irregular</th></tr>\n  <tr><td>Oddiy</td><td>tall</td><td>beautiful</td><td>good / bad</td></tr>\n  <tr><td>Comparative (-roq)</td><td>tall<strong>er</strong></td><td><strong>more</strong> beautiful</td><td>better / worse</td></tr>\n  <tr><td>Superlative (eng)</td><td><strong>the</strong> tall<strong>est</strong></td><td><strong>the most</strong> beautiful</td><td>best / worst</td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Qisqa qoida:</strong> 1-2 bo'g'inli so'zlarga -er/-est qo'shiladi. 3+ bo'g'inli so'zlar bilan more/most ishlatiladi.<br>\n  <strong>Irregular:</strong> good → better → best, bad → worse → worst, far → further → furthest</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Adjectives</strong> (sifatlar) — otlarni ta'riflaydi. <strong>Adverbs</strong> (ravishlar) — fe'llarni, sifatlarni yoki boshqa ravishlarni ta'riflaydi. Bu ikki so'z turkumini adashtirish eng keng tarqalgan xatolardan biri.\n</div>\n\n<div class=\"section-label\">Sifat (Adjective) vs Ravish (Adverb)</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Sifat (Adjective)</th><th>Ravish (Adverb)</th></tr>\n  <tr><td>Nimani ta'riflaydi?</td><td>Noun (ot) ni</td><td>Verb (fe'l), adjective, adverb ni</td></tr>\n  <tr><td>Misol</td><td>She is a <strong>careful</strong> driver.</td><td>She drives <strong>carefully</strong>.</td></tr>\n  <tr><td>Misol</td><td>This is an <strong>easy</strong> test.</td><td>I passed it <strong>easily</strong>.</td></tr>\n  <tr><td>Savol</td><td>What kind? (qanday?)</td><td>How? (qanday qilib?)</td></tr>\n</table>\n\n<div class=\"section-label\">Ravish yasash qoidasi</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    Ko'p sifatlarga <strong>-ly</strong> qo'shiladi: quick → quickly, careful → carefully, bad → badly<br>\n    <strong>Istisnolar:</strong> good → well (❌ goodly), fast → fast (o'zgarmaydi), hard → hard (o'zgarmaydi), early → early\n  </div>\n</div>\n\n<div class=\"section-label\">Solishtirish darajalari — 3 xil usul</div>\n\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">1</div>\n    <div class=\"use-title\">Qisqa sifatlar (1-2 bo'g'in) → -er/-est</div>\n    <span class=\"ex-sentence\">tall → taller → the tallest</span>\n    <span class=\"ex-sentence\">big → bigger → the biggest (undosh harf ikkilanadi)</span>\n    <span class=\"ex-sentence\">happy → happier → the happiest (y → i)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">2</div>\n    <div class=\"use-title\">Uzoq sifatlar (3+ bo'g'in) → more/most</div>\n    <span class=\"ex-sentence\">beautiful → <strong>more</strong> beautiful → <strong>the most</strong> beautiful</span>\n    <span class=\"ex-sentence\">expensive → <strong>more</strong> expensive → <strong>the most</strong> expensive</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">3</div>\n    <div class=\"use-title\">Irregular (qoidaga bo'ysunmaydi)</div>\n    <span class=\"ex-sentence\">good → better → the best</span>\n    <span class=\"ex-sentence\">bad → worse → the worst</span>\n    <span class=\"ex-sentence\">far → farther/further → the farthest/furthest</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Boshqa solishtirish konstruksiyalari</div>\n<table class=\"structure-table\">\n  <tr><th>Konstruksiya</th><th>Formula</th><th>Misol</th></tr>\n  <tr><td>Tenglik</td><td>as + adjective + as</td><td>He is <strong>as tall as</strong> his brother.</td></tr>\n  <tr><td>No-tenglik</td><td>not as + adj + as</td><td>She is <strong>not as tall as</strong> her sister.</td></tr>\n  <tr><td>Kuchayib borish</td><td>the + comp, the + comp</td><td><strong>The more</strong> you study, <strong>the better</strong> you get.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>\"hard\" vs \"hardly\":</strong> She works hard (ko'p ishlaydi). She <strong>hardly</strong> works (zo'rg'a ishlaydi).<br>\n    <strong>Ikki ma'noli ravishlar:</strong> late (kech) — lately (oxirgi paytda); near (yaqin) — nearly (deyarli)\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "She is more taller than me.",
@@ -5105,12 +5345,12 @@
       {
         "q": "Ravish (adverb) nimani tasvirlaydi?",
         "opts": [
-          "Otni",
           "Felni",
+          "Otni",
           "Sifatni",
           "Sondan keyin"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Qaysi so'z ravish?",
@@ -5135,12 +5375,12 @@
       {
         "q": "good ning comparative shakli:",
         "opts": [
+          "better",
           "gooder",
           "more good",
-          "better",
           "best"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "Qaysi qoidadan ozod (irregular)?",
@@ -5156,31 +5396,31 @@
         "q": "She dances ___ (beautiful) — to'g'ri shakl:",
         "opts": [
           "beautiful",
-          "beautifully",
           "more beautiful",
-          "most beautiful"
+          "most beautiful",
+          "beautifully"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "This is ___ (bad) film I have ever seen.",
         "opts": [
           "worse",
-          "the worst",
           "badly",
+          "the worst",
           "baddest"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "He is not as tall ___ his brother.",
         "opts": [
           "than",
-          "as",
           "like",
+          "as",
           "then"
         ],
-        "a": 1
+        "a": 2
       }
     ],
     "vocabulary": [
@@ -5273,6 +5513,66 @@
         "pos": "adj",
         "def": "nazokatli, zebo",
         "ex": "She wore an elegant dress."
+      },
+      {
+        "word": "gradually",
+        "pos": "adv",
+        "def": "asta-sekin",
+        "ex": "The weather gradually improved."
+      },
+      {
+        "word": "extremely",
+        "pos": "adv",
+        "def": "juda, nihoyatda",
+        "ex": "It's extremely hot today."
+      },
+      {
+        "word": "slightly",
+        "pos": "adv",
+        "def": "biroz, salgina",
+        "ex": "She is slightly taller than me."
+      },
+      {
+        "word": "significantly",
+        "pos": "adv",
+        "def": "sezilarli darajada",
+        "ex": "The price increased significantly."
+      },
+      {
+        "word": "superior",
+        "pos": "adj",
+        "def": "ustun, yuqori",
+        "ex": "This is superior to that."
+      },
+      {
+        "word": "inferior",
+        "pos": "adj",
+        "def": "past, sifatsiz",
+        "ex": "Don't feel inferior to anyone."
+      },
+      {
+        "word": "identical",
+        "pos": "adj",
+        "def": "bir xil, aynan",
+        "ex": "They are wearing identical coats."
+      },
+      {
+        "word": "efficient",
+        "pos": "adj",
+        "def": "samarali, unumli",
+        "ex": "This method is more efficient."
+      },
+      {
+        "word": "appropriate",
+        "pos": "adj",
+        "def": "mos, munosib",
+        "ex": "Choose the appropriate word."
+      },
+      {
+        "word": "frequent",
+        "pos": "adj",
+        "def": "tez-tez boladigan",
+        "ex": "She is a frequent visitor."
       }
     ],
     "writingPrompts": [
@@ -5472,11 +5772,11 @@
         "q": "Sanalmaydigan ot qaysi?",
         "opts": [
           "Apple",
-          "Water",
           "Chair",
+          "Water",
           "Dog"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "Uncountable noun qanday xususiyatga ega?",
@@ -5491,12 +5791,12 @@
       {
         "q": "Would you like some tea? — nima uchun some?",
         "opts": [
-          "Taklif uchun",
           "Inkor",
           "Savol",
-          "Shart"
+          "Shart",
+          "Taklif uchun"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "Much qaysi otlar bilan keladi?",
@@ -5511,42 +5811,42 @@
       {
         "q": "There is a few water. — bu xato, chunki:",
         "opts": [
-          "a few → a little",
           "a few → much",
+          "a few → a little",
           "a few → many",
           "water → waters"
         ],
-        "a": 0
+        "a": 1
       },
       {
         "q": "___ students are waiting outside.",
         "opts": [
           "A little",
-          "A few",
           "Much",
-          "Less"
+          "Less",
+          "A few"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "There isn't ___ milk in the fridge.",
         "opts": [
+          "much",
           "some",
           "many",
-          "much",
           "a few"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "I need ___ information about the course.",
         "opts": [
-          "a few",
           "some",
+          "a few",
           "many",
           "a"
         ],
-        "a": 1
+        "a": 0
       }
     ],
     "vocabulary": [
@@ -5639,6 +5939,72 @@
         "pos": "n",
         "def": "stakan, qadah",
         "ex": "A glass of orange juice."
+      },
+      {
+        "word": "portion",
+        "pos": "n",
+        "def": "qism, bolak",
+        "ex": "She ate a small portion."
+      },
+      {
+        "word": "sufficient",
+        "pos": "adj",
+        "def": "yetarli",
+        "ex": "We have sufficient time."
+      },
+      {
+        "word": "adequate",
+        "pos": "adj",
+        "def": "yetarli, kifoya",
+        "ex": "Is the supply adequate?"
+      },
+      {
+        "word": "scarce",
+        "pos": "adj",
+        "def": "kam, taqchil",
+        "ex": "Resources are scarce."
+      },
+      {
+        "word": "lack",
+        "pos": "n/v",
+        "def": "yetishmaslik",
+        "ex": "There is a lack of evidence."
+      },
+      {
+        "word": "various",
+        "pos": "adj",
+        "def": "har xil, turli",
+        "ex": "We have various options."
+      },
+      {
+        "word": "handful",
+        "pos": "n",
+        "def": "bir hovuch, ozgina",
+        "ex": "A handful of people attended."
+      },
+      {
+        "word": "pile",
+        "pos": "n",
+        "def": "uyum, to'p",
+        "ex": "There's a pile of laundry."
+      },
+      {
+        "word": "flock",
+        "pos": "n",
+        "def": "to'da (qushlar)",
+        "ex": "A flock of birds flew by."
+      },
+      {
+        "word": "crowd",
+        "pos": "n",
+        "def": "olomon",
+        "ex": "A crowd gathered outside."
+      },
+      {
+        "word": "massive",
+        "pos": "adj",
+        "def": "ulkan, katta",
+        "ex": "There's a massive amount of work."
       }
     ],
     "writingPrompts": [
@@ -5669,7 +6035,7 @@
       "Active gapni passive ga o'tkazishni bilish",
       "by + agent ishlatishni o'rganish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Passive Voice</strong> — harakat qiluvchi emas, <em>harakat qilinayotgan narsa yoki shaxs</em> muhim bo'lganda ishlatiladi.\n</div>\n<div class=\"section-label\">Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">1</div>\n    <div class=\"use-title\">Kim qilgani noma'lum yoki muhim emas</div>\n    <span class=\"ex-sentence\">My car was stolen last night. (kim o'g'irladi — noma'lum)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">2</div>\n    <div class=\"use-title\">Ilmiy va rasmiy uslub</div>\n    <span class=\"ex-sentence\">The experiment was conducted over six months.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">3</div>\n    <div class=\"use-title\">Mavzu (ob'ekt) muhimroq</div>\n    <span class=\"ex-sentence\">The Mona Lisa was painted by Leonardo da Vinci.</span>\n  </div>\n</div>\n<div class=\"section-label\">Barcha zamonlarda Passive</div>\n<table class=\"structure-table\">\n  <tr><th>Zamon</th><th>Active</th><th>Passive</th></tr>\n  <tr><td>Present Simple</td><td>They make cars here.</td><td>Cars are made here.</td></tr>\n  <tr><td>Past Simple</td><td>They built the bridge.</td><td>The bridge was built.</td></tr>\n  <tr><td>Future</td><td>They will repair it.</td><td>It will be repaired.</td></tr>\n  <tr><td>Present Continuous</td><td>They are building a road.</td><td>A road is being built.</td></tr>\n  <tr><td>Present Perfect</td><td>They have fixed it.</td><td>It has been fixed.</td></tr>\n  <tr><td>Modal</td><td>You must sign here.</td><td>This must be signed.</td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Active → Passive:</strong> 1. Ob'ekt → subyekt. 2. be (to'g'ri shakl) + V3. 3. Agar subyekt muhim bo'lsa → by + agent</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Passive Voice</strong> (majhul nisbat) — harakat qiluvchi emas, <em>harakat qilinayotgan narsa yoki shaxs</em> muhim bo'lganda ishlatiladi. Formula: <strong>be + V3 (past participle)</strong>\n</div>\n\n<div class=\"section-label\">Qachon Passive ishlatiladi?</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">1</div>\n    <div class=\"use-title\">Kim qilgani noma'lum yoki muhim emas</div>\n    <span class=\"ex-sentence\">My car was stolen last night. (kim o'g'irlagani noma'lum)</span>\n    <span class=\"ex-sentence\">English is spoken all over the world.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">2</div>\n    <div class=\"use-title\">Ilmiy va rasmiy uslub</div>\n    <span class=\"ex-sentence\">The experiment was conducted over six months.</span>\n    <span class=\"ex-sentence\">The data were collected from 500 participants.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">3</div>\n    <div class=\"use-title\">Ob'ekt muhimroq bo'lganda</div>\n    <span class=\"ex-sentence\">The Mona Lisa was painted by Leonardo da Vinci.</span>\n    <span class=\"ex-sentence\">The new hospital will be opened by the president.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Barcha zamonlarda Passive — qiyosiy jadval</div>\n<table class=\"structure-table\">\n  <tr><th>Zamon</th><th>Active</th><th>Passive (be + V3)</th></tr>\n  <tr><td>Present Simple</td><td>They make cars here.</td><td>Cars <strong>are made</strong> here.</td></tr>\n  <tr><td>Past Simple</td><td>They built the bridge in 1990.</td><td>The bridge <strong>was built</strong> in 1990.</td></tr>\n  <tr><td>Future (will)</td><td>They will repair it.</td><td>It <strong>will be repaired</strong>.</td></tr>\n  <tr><td>Present Continuous</td><td>They are building a road.</td><td>A road <strong>is being built</strong>.</td></tr>\n  <tr><td>Past Continuous</td><td>They were painting the house.</td><td>The house <strong>was being painted</strong>.</td></tr>\n  <tr><td>Present Perfect</td><td>They have fixed it.</td><td>It <strong>has been fixed</strong>.</td></tr>\n  <tr><td>Modal verbs</td><td>You must sign this.</td><td>This <strong>must be signed</strong>.</td></tr>\n</table>\n\n<div class=\"section-label\">Active → Passive ga o'tkazish qadamlari</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    1. Active gapdagi <strong>ob'ektni</strong> ga boshiga o'tkazing (yangi ega)<br>\n    2. <strong>be</strong> felini zamon shaklida qo'ying + V3<br>\n    3. Agar subyekt muhim bo'lsa, <strong>by + subyekt</strong> qo'shing<br><br>\n    <em>Shakespeare wrote Hamlet.</em> → <em>Hamlet <strong>was written</strong> by Shakespeare.</em>\n  </div>\n</div>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>\"by\" faqat agent muhim bo'lganda ishlatiladi.</strong><br>\n    ✅ The window was broken. (kim singani muhim emas)<br>\n    ✅ The window was broken <strong>by the storm</strong>. (sabab muhim)<br><br>\n    <strong>Intransitive fe'llar (V + ob'ekt kerakmas) passive bo'lmaydi:</strong><br>\n    ❌ She was slept. (sleep intransitive) — noto'g'ri<br>\n    ❌ It was happened. (happen intransitive) — noto'g'ri\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "The window was broke yesterday.",
@@ -5833,42 +6199,42 @@
       {
         "q": "Passive Voice qanday yasaladi?",
         "opts": [
-          "V2",
           "be + V3",
+          "V2",
           "have + V3",
           "will + V1"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Active: She wrote a letter. → Passive?",
         "opts": [
           "A letter wrote",
-          "A letter was written",
           "A letter is written",
-          "A letter has written"
+          "A letter has written",
+          "A letter was written"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "by kim uchun ishlatiladi?",
         "opts": [
           "Harakatni ko'rsatish",
-          "Kim bajarganini ko'rsatish",
           "Vaqtni ko'rsatish",
-          "Joyni ko'rsatish"
+          "Joyni ko'rsatish",
+          "Kim bajarganini ko'rsatish"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Qaysi gap passive?",
         "opts": [
-          "She sings a song",
           "The song is sung",
+          "She sings a song",
           "She sang",
           "She will sing"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Present Perfect Passive qanday tuziladi?",
@@ -5883,22 +6249,22 @@
       {
         "q": "The letters ___ (deliver) every morning.",
         "opts": [
-          "are delivered",
           "deliver",
           "were delivered",
+          "are delivered",
           "is delivered"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "This song ___ (write) by a famous artist.",
         "opts": [
           "wrote",
-          "was written",
           "is writing",
+          "was written",
           "has written"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "The window ___ (break) yesterday.",
@@ -6001,6 +6367,66 @@
         "pos": "v",
         "def": "tashkil qilmoq",
         "ex": "The event was organized by students."
+      },
+      {
+        "word": "announce",
+        "pos": "v",
+        "def": "e'lon qilmoq",
+        "ex": "The results will be announced."
+      },
+      {
+        "word": "perform",
+        "pos": "v",
+        "def": "bajarmoq, ijro etmoq",
+        "ex": "The surgery was performed."
+      },
+      {
+        "word": "approve",
+        "pos": "v",
+        "def": "tasdiqlamoq",
+        "ex": "The proposal was approved."
+      },
+      {
+        "word": "expect",
+        "pos": "v",
+        "def": "kutmoq",
+        "ex": "Results are expected next week."
+      },
+      {
+        "word": "schedule",
+        "pos": "v",
+        "def": "rejalashtirmoq",
+        "ex": "The meeting is scheduled Friday."
+      },
+      {
+        "word": "consider",
+        "pos": "v",
+        "def": "kob chiqmoq",
+        "ex": "He is considered an expert."
+      },
+      {
+        "word": "damage",
+        "pos": "v/n",
+        "def": "shikast yetkazmoq",
+        "ex": "The house was damaged."
+      },
+      {
+        "word": "elect",
+        "pos": "v",
+        "def": "saylamoq",
+        "ex": "He was elected president."
+      },
+      {
+        "word": "manufacture",
+        "pos": "v",
+        "def": "ishlab chiqarmoq",
+        "ex": "These cars are manufactured."
+      },
+      {
+        "word": "locate",
+        "pos": "v",
+        "def": "joylashmoq",
+        "ex": "The office is located downtown."
       }
     ],
     "writingPrompts": [
@@ -6030,7 +6456,7 @@
       "If + Present/Past + would shakllarini to'g'ri yasash",
       "Kundalik nutqda conditional larni ishlatish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Conditionals</strong> — \"agar... bo'lsa...\" gaplar. Uch turi: Zero (doim haqiqat), Type 1 (mumkin kelajak), Type 2 (xayoliy hozirgi).\n</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero</div>\n    <div class=\"use-title\">Doim haqiqat</div>\n    <span class=\"ex-sentence\">If you heat water to 100°C, it boils.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Type 1</div>\n    <div class=\"use-title\">Haqiqiy ehtimol (kelajak)</div>\n    <span class=\"ex-sentence\">If I study hard, I will pass the exam.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Type 2</div>\n    <div class=\"use-title\">Xayoliy (hozir yoki kelajak)</div>\n    <span class=\"ex-sentence\">If I had a million dollars, I would travel the world.</span>\n  </div>\n</div>\n<div class=\"section-label\">Qiyosiy jadval</div>\n<table class=\"structure-table\">\n  <tr><th>Tur</th><th>If qismi</th><th>Natija qismi</th><th>Ma'nosi</th></tr>\n  <tr><td>Zero</td><td>if + Present S.</td><td>Present S.</td><td>Doim haqiqat</td></tr>\n  <tr><td>Type 1</td><td>if + Present S.</td><td>will/can + V</td><td>Haqiqiy ehtimol</td></tr>\n  <tr><td>Type 2</td><td>if + Past S.</td><td>would/could + V</td><td>Xayoliy</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Type 2 da:</strong> \"If I were...\" — barcha shaxslar uchun <strong>were</strong> ishlatiladi (was emas).<br>\n  <strong>Muhim:</strong> if qismida hech qachon will yoki would ishlatilmaydi!</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Conditionals</strong> (shart gaplar) — \"agar... bo'lsa...\" ma'nosidagi gaplar. Uch turi bor: Zero (umumiy haqiqat), Type 1 (haqiqiy ehtimol), Type 2 (xayoliy holat).\n</div>\n\n<div class=\"section-label\">Zero Conditional — doim haqiqat</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero</div>\n    <div class=\"use-title\">Ilmiy haqiqatlar va odatlar</div>\n    <div class=\"use-desc\">If + Present Simple, Present Simple. Natija doim bir xil — 100% haqiqat.</div>\n    <span class=\"ex-sentence\">If you heat water to 100°C, it boils.</span>\n    <span class=\"ex-sentence\">If I wake up late, I miss the bus. (odat)</span>\n    <span class=\"ex-sentence\">When it rains, the grass grows. (when = if bilan bir xil)</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Type 1 — haqiqiy ehtimol (kelajak)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Type 1</div>\n    <div class=\"use-title\">Mumkin bo'lgan kelajak</div>\n    <div class=\"use-desc\">If + Present Simple, will/can/may + V. Ehtimol 50%+ — ro'y berishi mumkin.</div>\n    <span class=\"ex-sentence\">If I study hard, I will pass the exam.</span>\n    <span class=\"ex-sentence\">If you don't hurry, you'll miss the train.</span>\n    <span class=\"ex-sentence\">If she calls, I can tell her the news.</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Type 2 — xayoliy holat (hozir yoki kelajak)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Type 2</div>\n    <div class=\"use-title\">Xayoliy, haqiqatga zid</div>\n    <div class=\"use-desc\">If + Past Simple, would/could/might + V. Hozirgi haqiqatga zid faraz.</div>\n    <span class=\"ex-sentence\">If I had a million dollars, I would travel the world. (lekin menda yo'q)</span>\n    <span class=\"ex-sentence\">If I were you, I would accept the offer. (men sening o'rningda bo'lsam)</span>\n    <span class=\"ex-sentence\">If she had more time, she could learn piano. (lekin vaqti yo'q)</span>\n  </div>\n</div>\n\n<div class=\"section-label\">Qiyosiy jadval</div>\n<table class=\"structure-table\">\n  <tr><th>Tur</th><th>If qismi</th><th>Natija qismi</th><th>Haqiqatmi?</th></tr>\n  <tr><td>Zero</td><td>if + Present Simple</td><td>Present Simple</td><td>✅ Doim haqiqat</td></tr>\n  <tr><td>Type 1</td><td>if + Present Simple</td><td>will/can + V</td><td>🔶 Mumkin (50%+)</td></tr>\n  <tr><td>Type 2</td><td>if + Past Simple</td><td>would/could + V</td><td>❌ Xayoliy (0%)</td></tr>\n</table>\n\n<div class=\"section-label\">\"Unless\" va boshqa alternativlar</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Unless you try, you'll never know. (= If you don't try...)</div><div class=\"ex-uz\">Unless = if not. Har doim ijobiy shaklda keladi.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">As long as you study, you'll pass. (= agar sharti bilan)</div><div class=\"ex-uz\">Shart bajarilsa, natija bo'ladi.</div></div></div>\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">Even if it rains, I will go. (= hatto agar bo'lsa ham)</div><div class=\"ex-uz\">To'siqqa qaramay, harakat bajariladi.</div></div></div>\n</div>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Type 2 da:</strong> \"If I <strong>were</strong>...\" (was emas!) — barcha shaxslar uchun were ishlatiladi.<br>\n    <strong>Muhim qoida:</strong> if qismida hech qachon will yoki would ishlatilmaydi!<br>\n    ❌ If I will study... ✅ If I study...\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "If I will have time, I will come.",
@@ -6195,31 +6621,31 @@
         "q": "Zero Conditional qanday hodisa uchun?",
         "opts": [
           "Unreal",
-          "Umumiy haqiqat",
           "Real kelajak",
+          "Umumiy haqiqat",
           "Otgan zamon"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "First Conditional qanday tuziladi?",
         "opts": [
           "if+V2, would+V1",
-          "if+V1, will+V1",
           "if+was, would+V1",
-          "if+have+V3, will+V1"
+          "if+have+V3, will+V1",
+          "if+V1, will+V1"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Second Conditional da \"to be\" qanday?",
         "opts": [
-          "was",
           "were (hamma shaxs)",
+          "was",
           "is",
           "been"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Unless = ?",
@@ -6265,11 +6691,11 @@
         "q": "If she calls, I ___ (tell) her the news.",
         "opts": [
           "would tell",
-          "will tell",
           "told",
-          "tell"
+          "tell",
+          "will tell"
         ],
-        "a": 1
+        "a": 3
       }
     ],
     "vocabulary": [
@@ -6362,6 +6788,66 @@
         "pos": "adv",
         "def": "aks holda",
         "ex": "Study hard; otherwise you will fail."
+      },
+      {
+        "word": "dependent",
+        "pos": "adj",
+        "def": "bogliq",
+        "ex": "The result is dependent on you."
+      },
+      {
+        "word": "unless",
+        "pos": "conj",
+        "def": "bolmasa",
+        "ex": "You won't succeed unless you try."
+      },
+      {
+        "word": "consequence",
+        "pos": "n",
+        "def": "oqibat, natija",
+        "ex": "Every action has a consequence."
+      },
+      {
+        "word": "whether",
+        "pos": "conj",
+        "def": "yoki yoqmi",
+        "ex": "I wonder whether he will come."
+      },
+      {
+        "word": "assuming",
+        "pos": "conj",
+        "def": "agar deb faraz qilsak",
+        "ex": "Assuming it rains, what will we do?"
+      },
+      {
+        "word": "on condition",
+        "pos": "phrase",
+        "def": "sharti bilan",
+        "ex": "I'll go on condition you come too."
+      },
+      {
+        "word": "in case",
+        "pos": "phrase",
+        "def": "agar bo'lib qolsa",
+        "ex": "Take an umbrella in case it rains."
+      },
+      {
+        "word": "but for",
+        "pos": "phrase",
+        "def": "bo'lmaganida",
+        "ex": "But for your help I would have failed."
+      },
+      {
+        "word": "even though",
+        "pos": "conj",
+        "def": "bo'lishiga qaramay",
+        "ex": "Even though it rains I will go."
+      },
+      {
+        "word": "only if",
+        "pos": "phrase",
+        "def": "faqat agar",
+        "ex": "I'll come only if you invite me."
       }
     ],
     "writingPrompts": [
@@ -6567,32 +7053,32 @@
       {
         "q": "Past Perfect qachon ishlatiladi?",
         "opts": [
-          "Otmishdagi odat",
           "Otmishdan oldingi o'tmish",
+          "Otmishdagi odat",
           "Hozirgi natija",
           "Kelajak"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "After she had eaten, she left. — bu nimani anglatadi?",
         "opts": [
-          "Bir vaqtda",
           "Avval yegan, keyin ketgan",
+          "Bir vaqtda",
           "Avval ketgan, keyin yegan",
           "Faqat yegan"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "By the time qanday ma'no beradi?",
         "opts": [
-          "...ga qadar",
           "...dan keyin",
           "...davomida",
-          "...uchun"
+          "...uchun",
+          "...ga qadar"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "She had went. Xato nima?",
@@ -6608,31 +7094,31 @@
         "q": "By the time we arrived, the show ___.",
         "opts": [
           "started",
-          "had started",
           "has started",
-          "was starting"
+          "was starting",
+          "had started"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "She ___ (cook) dinner before the guests came.",
         "opts": [
           "cooked",
-          "had cooked",
           "has cooked",
+          "had cooked",
           "was cooking"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "After he ___ (finish) his work, he went home.",
         "opts": [
           "finished",
-          "had finished",
           "has finished",
+          "had finished",
           "was finishing"
         ],
-        "a": 1
+        "a": 2
       }
     ],
     "vocabulary": [
@@ -6725,6 +7211,66 @@
         "pos": "adj",
         "def": "keyingi",
         "ex": "Subsequent events proved me right."
+      },
+      {
+        "word": "eventually",
+        "pos": "adv",
+        "def": "oxir-oqibat",
+        "ex": "She eventually found the key."
+      },
+      {
+        "word": "narrative",
+        "pos": "n",
+        "def": "hikoya",
+        "ex": "Use past perfect in a narrative."
+      },
+      {
+        "word": "realize",
+        "pos": "v",
+        "def": "anglamoq",
+        "ex": "I realized I had made a mistake."
+      },
+      {
+        "word": "expectation",
+        "pos": "n",
+        "def": "kutish, taxmin",
+        "ex": "Beyond our expectation."
+      },
+      {
+        "word": "completed",
+        "pos": "adj",
+        "def": "tugallangan",
+        "ex": "The work was completed before noon."
+      },
+      {
+        "word": "afterwards",
+        "pos": "adv",
+        "def": "keyin, so'ngra",
+        "ex": "Afterwards we went home."
+      },
+      {
+        "word": "meanwhile",
+        "pos": "adv",
+        "def": "shu orada",
+        "ex": "Meanwhile the sun had set."
+      },
+      {
+        "word": "subsequently",
+        "pos": "adv",
+        "def": "keyinchalik",
+        "ex": "Subsequently he admitted the truth."
+      },
+      {
+        "word": "thereafter",
+        "pos": "adv",
+        "def": "undan keyin",
+        "ex": "Thereafter nothing was the same."
+      },
+      {
+        "word": "immediately",
+        "pos": "adv",
+        "def": "darhol, zudlik bilan",
+        "ex": "Immediately after the call I left."
       }
     ],
     "writingPrompts": [
@@ -6755,7 +7301,7 @@
       "Reporting verbs bilan turli ma'nolarni ifodalash",
       "So'roq va buyruqlarni Reported Speech ga o'tkazish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Reported Speech</strong> (bilvosita nutq) — boshqa birovning so'zlarini aynan takrorlamasdan, o'z tilimizda yetkazish usuli. \"He said, 'I am tired'\" → \"He said he was tired.\" Bu grammatikada <strong>backshift</strong> (zamon orqaga surish) muhim.\n</div>\n<div class=\"section-label\">Backshift qoidasi — Zamonlar orqaga suriladi</div>\n<table class=\"structure-table\">\n  <tr><th>Direct (asl nutq)</th><th>Reported (bilvosita)</th><th>Misol</th></tr>\n  <tr><td>Present Simple</td><td>Past Simple</td><td>\"I work\" → He said he worked.</td></tr>\n  <tr><td>Present Continuous</td><td>Past Continuous</td><td>\"I am leaving\" → She said she was leaving.</td></tr>\n  <tr><td>Past Simple</td><td>Past Perfect</td><td>\"I saw it\" → He said he had seen it.</td></tr>\n  <tr><td>Present Perfect</td><td>Past Perfect</td><td>\"I have finished\" → She said she had finished.</td></tr>\n  <tr><td>will</td><td>would</td><td>\"I will call\" → He said he would call.</td></tr>\n  <tr><td>can</td><td>could</td><td>\"I can help\" → She said she could help.</td></tr>\n  <tr><td>must</td><td>had to</td><td>\"I must go\" → He said he had to go.</td></tr>\n</table>\n<div class=\"section-label\">So'roqlarni Reported Speech ga o'tkazish</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">So'roqni bilvositaga o'tkazganda: <strong>so'roq tartibi o'zgaradi (SVO bo'ladi)</strong><br>\n  ✅ \"Where do you live?\" → She asked where I <strong>lived</strong>.<br>\n  ✅ \"Are you happy?\" → He asked <strong>if</strong> I was happy.<br>\n  ❌ She asked where <strong>did I live</strong>. (xato — did olib tashlanmadi)<br><br>\n  <strong>Say vs Tell:</strong> tell + object (tell me), say + that (say that) — object kerak emas.</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Reported Speech</strong> (bilvosita nutq) — boshqa birovning so'zlarini aynan takrorlamasdan (\"\") yetkazish usuli. Muhim qoida: <strong>backshift</strong> (zamon orqaga suriladi).\n</div>\n\n<div class=\"section-label\">1. Backshift — zamonlar qanday o'zgaradi?</div>\n<table class=\"structure-table\">\n  <tr><th>Direct (aynan)</th><th>Reported (bilvosita)</th><th>Misol</th></tr>\n  <tr><td>Present Simple</td><td>Past Simple</td><td>\"I work\" → He said he <strong>worked</strong>.</td></tr>\n  <tr><td>Present Continuous</td><td>Past Continuous</td><td>\"I am leaving\" → She said she <strong>was leaving</strong>.</td></tr>\n  <tr><td>Past Simple</td><td>Past Perfect</td><td>\"I saw it\" → He said he <strong>had seen</strong> it.</td></tr>\n  <tr><td>Present Perfect</td><td>Past Perfect</td><td>\"I have finished\" → She said she <strong>had finished</strong>.</td></tr>\n  <tr><td>will</td><td>would</td><td>\"I will call\" → He said he <strong>would</strong> call.</td></tr>\n  <tr><td>can</td><td>could</td><td>\"I can help\" → She said she <strong>could</strong> help.</td></tr>\n  <tr><td>must</td><td>had to</td><td>\"I must go\" → He said he <strong>had to</strong> go.</td></tr>\n  <tr><td>may</td><td>might</td><td>\"I may come\" → He said he <strong>might</strong> come.</td></tr>\n</table>\n\n<div class=\"section-label\">2. So'roqlarni o'tkazish</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\">\n    <strong>WH- so'roqlar:</strong> so'roq so'zi saqlanadi, <strong>so'roq tartibi oddiy gap tartibiga o'zgaradi</strong><br>\n    \"Where do you live?\" → She asked where I <strong>lived</strong>. (❌ ...where did I live)<br>\n    \"What do you want?\" → He asked what I <strong>wanted</strong>.<br><br>\n    <strong>Yes/No so'roqlar:</strong> if/whether ishlatiladi<br>\n    \"Do you like coffee?\" → He asked <strong>if</strong> I liked coffee.<br>\n    \"Is she coming?\" → She asked <strong>whether</strong> she was coming.\n  </div>\n</div>\n\n<div class=\"section-label\">3. Buyruq va iltimoslarni o'tkazish</div>\n<table class=\"structure-table\">\n  <tr><th>Direct</th><th>Reported</th><th>Formula</th></tr>\n  <tr><td>\"Sit down.\"</td><td>He told me <strong>to</strong> sit down.</td><td>tell + obj + to + V</td></tr>\n  <tr><td>\"Don't go.\"</td><td>She told me <strong>not to</strong> go.</td><td>tell + obj + not to + V</td></tr>\n  <tr><td>\"Please help me.\"</td><td>He asked me <strong>to</strong> help him.</td><td>ask + obj + to + V</td></tr>\n</table>\n\n<div class=\"section-label\">4. Say vs Tell — muhim farq</div>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>say + (that):</strong> He said <strong>(that)</strong> he was tired. (object kerak emas)<br>\n    <strong>tell + object + (that):</strong> He told <strong>me</strong> (that) he was tired. (object kerak)<br>\n    ❌ He said me... / ❌ He told that... — ikkalasi ham xato\n  </div>\n</div>\n\n<div class=\"section-label\">5. Zamon o'zgarmaydigan holatlar</div>\n<div class=\"example-list\">\n  <div class=\"example-item\"><div class=\"ex-body\"><div class=\"ex-en\">\"I live in Tashkent.\" → He said he lives in Tashkent. (agar haqiqat hali ham o'zgarmagan bo'lsa)</div><div class=\"ex-uz\">Agar ma'lumot hali ham haqiqiy bo'lsa, backshift shart emas.</div></div></div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "He said he is tired.",
@@ -6924,52 +7470,52 @@
       {
         "q": "Reported Speechda zamon qanday o'zgaradi?",
         "opts": [
-          "Oldinga suriladi",
           "Orqaga suriladi",
+          "Oldinga suriladi",
           "Ozarmaydi",
           "Tushib qoladi"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Say va Tell farqi:",
         "opts": [
           "tell+that, say+kishi",
-          "say+that, tell+kishi+that",
           "farqi yoq",
-          "say=rasmiy, tell=norasmiy"
+          "say=rasmiy, tell=norasmiy",
+          "say+that, tell+kishi+that"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Direct: \"I can help.\" → Reported:",
         "opts": [
           "He said he can help",
-          "He said he could help",
           "He said he will help",
+          "He said he could help",
           "He said he helps"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "Yes/No sorogida nima ishlatiladi?",
         "opts": [
-          "if/whether",
           "that",
           "to",
-          "why"
+          "why",
+          "if/whether"
         ],
-        "a": 0
+        "a": 3
       },
       {
         "q": "Direct: \"Go away!\" → Reported:",
         "opts": [
-          "He told go away",
           "He told me to go away",
+          "He told go away",
           "He said go away",
           "He told that go away"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "She told me that she ___ (live) in London.",
@@ -6985,11 +7531,11 @@
         "q": "He asked where I ___ (work).",
         "opts": [
           "work",
-          "worked",
           "am working",
+          "worked",
           "will work"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "She said she ___ (can) swim well.",
@@ -7092,6 +7638,72 @@
         "pos": "v",
         "def": "ogohlantirmoq",
         "ex": "She warned me not to go there."
+      },
+      {
+        "word": "claim",
+        "pos": "v",
+        "def": "davo qilmoq",
+        "ex": "He claimed he had seen it."
+      },
+      {
+        "word": "admit",
+        "pos": "v",
+        "def": "tan olmoq",
+        "ex": "She admitted she had made a mistake."
+      },
+      {
+        "word": "deny",
+        "pos": "v",
+        "def": "inkor qilmoq",
+        "ex": "He denied he had taken the money."
+      },
+      {
+        "word": "suggest",
+        "pos": "v",
+        "def": "taklif qilmoq",
+        "ex": "He suggested we should wait."
+      },
+      {
+        "word": "complain",
+        "pos": "v",
+        "def": "shikoyat qilmoq",
+        "ex": "He complained the food was cold."
+      },
+      {
+        "word": "reply",
+        "pos": "v/n",
+        "def": "javob bermoq",
+        "ex": "She replied she was busy."
+      },
+      {
+        "word": "instruct",
+        "pos": "v",
+        "def": "buyruq bermoq",
+        "ex": "He instructed me to wait."
+      },
+      {
+        "word": "persuade",
+        "pos": "v",
+        "def": "ko'ndirmoq",
+        "ex": "She persuaded me to stay."
+      },
+      {
+        "word": "remind",
+        "pos": "v",
+        "def": "eslatmoq",
+        "ex": "He reminded me to call."
+      },
+      {
+        "word": "request",
+        "pos": "v",
+        "def": "iltimos qilmoq",
+        "ex": "She requested that I help."
+      },
+      {
+        "word": "insist",
+        "pos": "v",
+        "def": "talab qilmoq, turib olmoq",
+        "ex": "He insisted that I join."
       }
     ],
     "writingPrompts": [
@@ -7295,71 +7907,71 @@
         "q": "Odamlar uchun qaysi relative pronoun ishlatiladi?",
         "opts": [
           "which",
-          "who",
           "where",
+          "who",
           "when"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "Narsalar uchun qaysi pronoun ishlatiladi?",
         "opts": [
           "who",
           "whom",
-          "which/that",
-          "whose"
+          "whose",
+          "which/that"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "Whose qanday ma'lumot beradi?",
         "opts": [
+          "Egalik",
           "Vaqt",
           "Joy",
-          "Egalik",
           "Sabab"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "Where qanday ma'lumot uchun?",
         "opts": [
+          "Joy",
           "Odam",
           "Narsa",
-          "Joy",
           "Vaqt"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "That qaysi pronoun ornini bosa oladi?",
         "opts": [
-          "who va which",
           "faqat who",
+          "who va which",
           "faqat which",
           "whose"
         ],
-        "a": 0
+        "a": 1
       },
       {
         "q": "The person ___ called is my brother.",
         "opts": [
           "which",
-          "who",
           "where",
+          "who",
           "when"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "The reason ___ I was late is traffic.",
         "opts": [
           "which",
           "that",
-          "why",
-          "where"
+          "where",
+          "why"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "The company ___ I work is very successful.",
@@ -7462,6 +8074,66 @@
         "pos": "adv",
         "def": "uning yordamida, orqali",
         "ex": "A system whereby students can learn."
+      },
+      {
+        "word": "additional",
+        "pos": "adj",
+        "def": "qoshimcha",
+        "ex": "Non-defining clauses add info."
+      },
+      {
+        "word": "possess",
+        "pos": "v",
+        "def": "ega bolmoq",
+        "ex": "Whose shows possession."
+      },
+      {
+        "word": "replace",
+        "pos": "v",
+        "def": "ornini egallamoq",
+        "ex": "That can replace who or which."
+      },
+      {
+        "word": "combine",
+        "pos": "v",
+        "def": "birlashtirmoq",
+        "ex": "Combine these two sentences."
+      },
+      {
+        "word": "omit",
+        "pos": "v",
+        "def": "tashlab ketmoq",
+        "ex": "You can omit the pronoun here."
+      },
+      {
+        "word": "refer",
+        "pos": "v",
+        "def": "ishora qilmoq",
+        "ex": "The word refers to the noun."
+      },
+      {
+        "word": "wherein",
+        "pos": "adv",
+        "def": "unda, uning ichida",
+        "ex": "The situation wherein we found ourselves."
+      },
+      {
+        "word": "whoever",
+        "pos": "pron",
+        "def": "kim bo'lsa ham",
+        "ex": "Whoever calls, tell them I'm busy."
+      },
+      {
+        "word": "whatever",
+        "pos": "pron",
+        "def": "nima bo'lsa ham",
+        "ex": "Whatever you decide is fine."
+      },
+      {
+        "word": "whenever",
+        "pos": "conj",
+        "def": "qachon bo'lsa ham",
+        "ex": "Whenever you need help, call me."
       }
     ],
     "writingPrompts": [
@@ -7661,52 +8333,52 @@
       {
         "q": "Qarshi qoyish (contrast) uchun qaysi bog'lovchi?",
         "opts": [
-          "so",
           "but",
+          "so",
           "because",
           "and"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "Natijani ko'rsatish uchun qaysi bog'lovchi?",
         "opts": [
           "but",
-          "because",
           "so/therefore",
+          "because",
           "although"
         ],
-        "a": 2
+        "a": 1
       },
       {
         "q": "Although qanday ma'no beradi?",
         "opts": [
-          "...ga qaramay",
           "...uchun",
           "...shuning uchun",
+          "...ga qaramay",
           "...va"
         ],
-        "a": 0
+        "a": 2
       },
       {
         "q": "However qayerda ishlatiladi?",
         "opts": [
+          "Ikkala gap orasida",
           "Gap boshida",
           "Gap ortida",
-          "Ikkala gap orasida",
           "Faqat yozma"
         ],
-        "a": 2
+        "a": 0
       },
       {
         "q": "Qoshimcha fikr uchun qaysi bog'lovchi eng mos?",
         "opts": [
           "but",
           "so",
-          "moreover",
-          "because"
+          "because",
+          "moreover"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "She was tired, ___ she kept working.",
@@ -7722,21 +8394,21 @@
         "q": "___ he is rich, he is not happy.",
         "opts": [
           "Because",
-          "Although",
           "So",
+          "Although",
           "And"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "He didn't study; ___, he failed the exam.",
         "opts": [
           "however",
-          "therefore",
           "moreover",
-          "nevertheless"
+          "nevertheless",
+          "therefore"
         ],
-        "a": 1
+        "a": 3
       }
     ],
     "vocabulary": [
@@ -7829,6 +8501,66 @@
         "pos": "conj",
         "def": "holbuki, esa",
         "ex": "I like tea whereas she prefers coffee."
+      },
+      {
+        "word": "cause",
+        "pos": "n/v",
+        "def": "sabab",
+        "ex": "Because shows cause."
+      },
+      {
+        "word": "meanwhile",
+        "pos": "adv",
+        "def": "shu orada",
+        "ex": "Meanwhile the situation changed."
+      },
+      {
+        "word": "otherwise",
+        "pos": "adv",
+        "def": "aks holda",
+        "ex": "Hurry up otherwise we'll be late."
+      },
+      {
+        "word": "accordingly",
+        "pos": "adv",
+        "def": "shunga mos ravishda",
+        "ex": "The rules changed and we acted accordingly."
+      },
+      {
+        "word": "besides",
+        "pos": "adv/prep",
+        "def": "bundan tashqari",
+        "ex": "Besides being late, he was rude."
+      },
+      {
+        "word": "hence",
+        "pos": "adv",
+        "def": "shuning uchun",
+        "ex": "The project failed; hence the losses."
+      },
+      {
+        "word": "moreover",
+        "pos": "adv",
+        "def": "bundan tashqari",
+        "ex": "Moreover the cost is too high."
+      },
+      {
+        "word": "nonetheless",
+        "pos": "adv",
+        "def": "shunday bo'lsa ham",
+        "ex": "It was difficult; nonetheless we finished."
+      },
+      {
+        "word": "similarly",
+        "pos": "adv",
+        "def": "xuddi shunday",
+        "ex": "Similarly the second group improved."
+      },
+      {
+        "word": "thus",
+        "pos": "adv",
+        "def": "shunday qilib",
+        "ex": "Thus the problem was solved."
       }
     ],
     "writingPrompts": [
@@ -8038,11 +8770,11 @@
         "q": "Third Conditional nimani ifodalaydi?",
         "opts": [
           "Kelajak reja",
-          "Otmishdagi afsus",
           "Hozirgi qobiliyat",
-          "Umumiy haqiqat"
+          "Umumiy haqiqat",
+          "Otmishdagi afsus"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "Mixed Conditional qanday tuziladi?",
@@ -8078,31 +8810,31 @@
         "q": "If I ___ (know) earlier, I would have helped.",
         "opts": [
           "knew",
-          "had known",
           "have known",
+          "had known",
           "know"
         ],
-        "a": 1
+        "a": 2
       },
       {
         "q": "If she hadn't missed the bus, she ___ (be) here now.",
         "opts": [
           "would have been",
-          "would be",
           "was",
-          "had been"
+          "had been",
+          "would be"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "I wish I ___ (study) medicine when I was young.",
         "opts": [
           "studied",
-          "had studied",
           "would study",
+          "had studied",
           "study"
         ],
-        "a": 1
+        "a": 2
       }
     ],
     "vocabulary": [
@@ -8195,6 +8927,66 @@
         "pos": "phrase",
         "def": "koshki, agar ... edi",
         "ex": "If only I had known the truth."
+      },
+      {
+        "word": "opportunity",
+        "pos": "n",
+        "def": "imkoniyat",
+        "ex": "I missed a golden opportunity."
+      },
+      {
+        "word": "blame",
+        "pos": "v",
+        "def": "ayblamoq",
+        "ex": "I blame myself for not trying."
+      },
+      {
+        "word": "provided",
+        "pos": "conj",
+        "def": "agar bo'lsa",
+        "ex": "Provided I had known, I would have helped."
+      },
+      {
+        "word": "supposing",
+        "pos": "conj",
+        "def": "faraz qilaylik",
+        "ex": "Supposing it had been true?"
+      },
+      {
+        "word": "even if",
+        "pos": "conj",
+        "def": "hatto agar bo'lsa ham",
+        "ex": "Even if I had tried, I couldn't have done it."
+      },
+      {
+        "word": "conceivably",
+        "pos": "adv",
+        "def": "taxmin qilish mumkin",
+        "ex": "He could conceivably have forgotten."
+      },
+      {
+        "word": "unfortunate",
+        "pos": "adj",
+        "def": "baxtsiz, achinarlik",
+        "ex": "It was an unfortunate mistake."
+      },
+      {
+        "word": "could have",
+        "pos": "phrase",
+        "def": "qilishi mumkin edi",
+        "ex": "I could have been a doctor."
+      },
+      {
+        "word": "would have",
+        "pos": "phrase",
+        "def": "qilgan bo'lardi",
+        "ex": "She would have come if invited."
+      },
+      {
+        "word": "should have",
+        "pos": "phrase",
+        "def": "qilishi kerak edi",
+        "ex": "You should have told me earlier."
       }
     ],
     "writingPrompts": [
@@ -8398,11 +9190,11 @@
         "q": "must have + V3 qanday mahoni beradi?",
         "opts": [
           "Ehtimol",
-          "Ishonchli xulosa",
           "Afsus",
-          "Imkoniyat"
+          "Imkoniyat",
+          "Ishonchli xulosa"
         ],
-        "a": 1
+        "a": 3
       },
       {
         "q": "should have + V3 qachon ishlatiladi?",
@@ -8427,42 +9219,42 @@
       {
         "q": "can't have + V3 qanday ma'no beradi?",
         "opts": [
-          "...bolishi mumkin",
           "...bolishi mumkin emas",
+          "...bolishi mumkin",
           "...kerak edi",
           "...bolishi aniq"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "He ___ taken the keys. They're still here. → Togri qaysi?",
         "opts": [
           "must have",
           "should have",
-          "can't have",
-          "might have"
+          "might have",
+          "can't have"
         ],
-        "a": 2
+        "a": 3
       },
       {
         "q": "The lights are on. He ___ left.",
         "opts": [
-          "must have",
           "can't have",
+          "must have",
           "might have",
           "should have"
         ],
-        "a": 1
+        "a": 0
       },
       {
         "q": "She looks tired. She ___ worked all night.",
         "opts": [
           "must have",
+          "might have",
           "should have",
-          "can't have",
-          "might have"
+          "can't have"
         ],
-        "a": 3
+        "a": 1
       },
       {
         "q": "I feel bad. I ___ helped him more.",
@@ -8565,6 +9357,66 @@
         "pos": "adj",
         "def": "ishonchli, aniq",
         "ex": "I am confident she must have succeeded."
+      },
+      {
+        "word": "liable",
+        "pos": "adj",
+        "def": "javobgar, bo'lishi mumkin",
+        "ex": "He is liable to forget."
+      },
+      {
+        "word": "bound",
+        "pos": "adj",
+        "def": "albatta bo'ladigan",
+        "ex": "It's bound to happen."
+      },
+      {
+        "word": "due to",
+        "pos": "phrase",
+        "def": "sababli",
+        "ex": "The delay was due to traffic."
+      },
+      {
+        "word": "inevitable",
+        "pos": "adj",
+        "def": "muqarrar",
+        "ex": "Change is inevitable."
+      },
+      {
+        "word": "feasible",
+        "pos": "adj",
+        "def": "amalga oshirish mumkin",
+        "ex": "Is that feasible?"
+      },
+      {
+        "word": "plausible",
+        "pos": "adj",
+        "def": "ishonarli, mumkin",
+        "ex": "That's a plausible explanation."
+      },
+      {
+        "word": "hardly",
+        "pos": "adv",
+        "def": "deyarli ... emas",
+        "ex": "He can hardly have finished."
+      },
+      {
+        "word": "surely",
+        "pos": "adv",
+        "def": "albatta, shubhasiz",
+        "ex": "Surely you can't be serious."
+      },
+      {
+        "word": "arguably",
+        "pos": "adv",
+        "def": "munozarali ravishda",
+        "ex": "This is arguably the best option."
+      },
+      {
+        "word": "definitely",
+        "pos": "adv",
+        "def": "aniq, albatta",
+        "ex": "She definitely knew the truth."
       }
     ],
     "writingPrompts": [
