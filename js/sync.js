@@ -105,7 +105,8 @@ async function fetchProgress(){
     const wasDone = isDone(id);
     _sD(id);markDirty();
     if (!wasDone) {
-      xpAward('lessonDone', ALL_LESSONS.find(l=>l.id===id)?.title + ' — dars tugatildi');
+      var les=(window.ALL_LESSONS_DATA||[]).find(function(l){return l.id===id});
+      xpAward('lessonDone', (les?les.title:'') + ' — dars tugatildi');
       const sl = parseInt(localStorage.getItem('eng_startLesson')) || 1;
       if (sl > 0 && id >= sl) {
         const next = id + 1;

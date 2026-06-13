@@ -154,19 +154,23 @@ function toggleDone(){
       const next=id+1;
       localStorage.setItem('eng_startLesson',String(next));
       af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).catch(()=>{});
-      markDirty();updateNavBtns();nextLesson();window.toast('Dars tugatildi! 🎉','success');
+      markDirty();updateNavBtns();nextLesson();
+      try{window.toast('Dars tugatildi! 🎉','success');}catch(e){}
     }else{
       const done=getDone(),idx=done.indexOf(id);
       if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done));}
       markDirty();
       updateProgress();renderLessonHeader();updateNavBtns();
       const btn=document.querySelector('.mark-done-btn');
-      if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';window.toast('Belgi olib tashlandi','warning');}
+      if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash';}
+      try{window.toast('Belgi olib tashlandi','warning');}catch(e){}
     }
   }else{
-    if(!setDone(id))return;
+    try{var ok=setDone(id);}catch(e){console.error('setDone error:',e);ok=false}
+    if(!ok)return;
     if(id<22)nextLesson();
-    const btn=document.querySelector('.mark-done-btn');
-    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';window.toast('Dars tugatildi! 🎉','success');}
+    var btn=document.querySelector('.mark-done-btn');
+    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash';}
+    try{window.toast('Dars tugatildi! 🎉','success');}catch(e){}
   }
 }
