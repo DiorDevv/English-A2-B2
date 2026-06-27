@@ -9,7 +9,7 @@ window.renderAI=function(){
   const hasSA=('webkitSpeechRecognition' in window)||('SpeechRecognition' in window);
   if(!panel||!l) return;
   try {
-  panel.innerHTML=`
+    panel.innerHTML=`
     <div class="ai-intro">
       <div class="ai-avatar">🤖</div>
       <div class="ai-intro-text">
@@ -22,8 +22,14 @@ window.renderAI=function(){
       <button class="mode-btn ${aiMode==='speaking'?'active':''}" onclick="switchAIMode('speaking')"${hasSA?'':' title="Brauzeringiz ovozni qo\'llamaydi"'}>🎙️ Speaking</button>
     </div>
     ${aiMode==='speaking'?renderSpeakingMode(l):renderChatMode(l)}`;
+  } catch(e) {
+    console.error('AI render error (template):', e);
+    panel.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)"><p>⚠️ AI o\'qituvchini yuklashda xatolik</p><p style="font-size:12px;opacity:0.6">'+e.message+'</p></div>';
+    return;
+  }
   if(aiMode==='speaking')setTimeout(renderSpeakProgress,50);
   if(aiMode==='chat'){
+    try {
     const inp=document.getElementById('chatInput');
     if(inp){
       inp.replaceWith(inp.cloneNode(true));
@@ -44,10 +50,9 @@ window.renderAI=function(){
     } else if(area&&chatHistory.length===0){
       area.innerHTML='<div class="ai-empty-state"><div class="empty-icon">🤖</div>Salom! Savol bering yoki tugmalardan birini bosing.</div>';
     }
-  }
-  } catch(e) {
-    console.error('AI render error:', e);
-    panel.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)"><p>⚠️ AI o\'qituvchini yuklashda xatolik</p><p style="font-size:12px;opacity:0.6">'+e.message+'</p></div>';
+    } catch(e) {
+      console.error('AI render error (chat):', e);
+    }
   }
 };
 
@@ -302,7 +307,7 @@ window.getAudioExt=function(mime){
 
 window.startMediaRecorder=function(){
   if(typeof MediaRecorder==='undefined') return;
-  if(!navigator.mediaDevices?.getUserMedia){window.toast('Brauzeringiz mikrofonni qo'llab-quvvatlamaydi','error');return}
+  if(!navigator.mediaDevices?.getUserMedia){window.toast("Brauzeringiz mikrofonni qo'llab-quvvatlamaydi",'error');return}
   navigator.mediaDevices.getUserMedia({audio:true}).catch(()=>{}).then(stream=>{
     if(!stream) return;
     audioChunks=[];
