@@ -7,7 +7,8 @@ let shadowSentences=[],shadowIdx=0,shadowScores=[];
 window.renderAI=function(){
   const l=currentLesson,panel=document.getElementById('panel-ai');
   const hasSA=('webkitSpeechRecognition' in window)||('SpeechRecognition' in window);
-  if(!panel) return;
+  if(!panel||!l) return;
+  try {
   panel.innerHTML=`
     <div class="ai-intro">
       <div class="ai-avatar">🤖</div>
@@ -44,13 +45,17 @@ window.renderAI=function(){
       area.innerHTML='<div class="ai-empty-state"><div class="empty-icon">🤖</div>Salom! Savol bering yoki tugmalardan birini bosing.</div>';
     }
   }
+  } catch(e) {
+    console.error('AI render error:', e);
+    panel.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)"><p>⚠️ AI o\'qituvchini yuklashda xatolik</p><p style="font-size:12px;opacity:0.6">'+e.message+'</p></div>';
+  }
 };
 
 function renderChatMode(l){
   const cats=[
     {label:'📚 Grammatika',prompts:[`${l.title} nima va qachon ishlatiladi?`,`Keng tarqalgan xatolar va ulardan qochish yo'llari`,`${l.title} uchun qoida jadvalini ko'rsating`]},
     {label:'✏️ Mashq',prompts:['Menga 5 ta bo\'sh joy to\'ldirish mashqi bering','Men yozgan gaplarni tekshiring va tuzating','O\'zimni sinab ko\'rish uchun test savol bering']},
-    {label:'💬 Suhbat',prompts:[`"${l.examples[0]?.en||'I am learning English'}" gapini tahlil qiling`,'Inglizcha gapira boshlayman, tekshiring','Real hayotdan misol bering']},
+    {label:'💬 Suhbat',prompts:[`"${(l.examples||[])[0]?.en||'I am learning English'}" gapini tahlil qiling`,'Inglizcha gapira boshlayman, tekshiring','Real hayotdan misol bering']},
   ];
   const hasMic=('webkitSpeechRecognition' in window)||('SpeechRecognition' in window);
   return `
@@ -362,13 +367,13 @@ window.loadDrill=function(type){
   const btn=document.querySelector('.speak-record-btn');
   _drillActiveType = type;
   if(type==='repeat'){
-    const text=l.examples[0]?.en||'I am learning English';
+    const text=(l.examples||[])[0]?.en||'I am learning English';
     speakText(text,null);
     if(status)status.textContent='🔄 Takrorlang: "'+text+'"';
     if(inp)inp.value='Repeat drill — takrorlash: "'+text+'"';
     if(btn)btn.click();
   }else if(type==='read'){
-    const text=l.examples.slice(0,2).map(e=>e.en).join('. ');
+    const text=(l.examples||[]).slice(0,2).map(e=>e.en).join('. ');
     if(status)status.textContent='📖 O\'qing: "'+text.slice(0,60)+'..."';
     if(inp)inp.value='Read-aloud — o\'qish: "'+text+'"';
     if(btn)btn.click();
