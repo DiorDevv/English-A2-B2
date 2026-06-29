@@ -1,11 +1,16 @@
 # 🎯 English A2 → B2
 
 > Ingliz tilini A2 dan B2 darajasigacha o'rganish uchun to'liq interaktiv platforma.
+> Sun'iy intellekt yordamida — real-time suhbat, grammar tahlili va speaking score.
 
-![Version](https://img.shields.io/badge/version-2.0-gold)
-![Stack](https://img.shields.io/badge/stack-Express%2BPostgreSQL%2BNginx-2DD4B0)
-![PWA](https://img.shields.io/badge/PWA-Ready-9B8FE8)
-![Mobile](https://img.shields.io/badge/Responsive-Yes-4ADE80)
+[![Version](https://img.shields.io/badge/version-2.0-gold)](https://github.com/your-username/english-a2-b2/releases)
+[![Stack](https://img.shields.io/badge/stack-Express%2BPostgreSQL%2BNginx-2DD4B0)]()
+[![PWA](https://img.shields.io/badge/PWA-Ready-9B8FE8)]()
+[![Mobile](https://img.shields.io/badge/Responsive-Yes-4ADE80)]()
+[![License](https://img.shields.io/badge/license-MIT-blue)]()
+[![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker)]()
+[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)]()
+[![Code style](https://img.shields.io/badge/code_style-standard-ff69b4)]()
 
 ---
 
@@ -26,6 +31,67 @@
 | 🔑 | **Google/Telegram auth** | Google va Telegram orqali bir klikda kirish |
 | 🛡️ | **Admin panel** | Foydalanuvchilar, statistika, CSV export, bulk actions |
 | 🐳 | **Docker** | 1 buyruqda deploy — PostgreSQL + API + Nginx |
+
+---
+
+## 📸 Screenshots
+
+> *Tez orada — loyiha interfeysidan skrinshotlar*
+
+| Dashboard | AI Chat | Speaking |
+|:---:|:---:|:---:|
+| Progress tracking | Real-time suhbat | Voice recording |
+| Statistika | Grammatika tahlili | AI score |
+
+---
+
+## 🎯 Features in Detail
+
+### 🤖 AI O'qituvchi
+- **Claude Haiku API** orqali real-time suhbat
+- Grammatik xatolarni aniqlash va tushuntirish
+- Kontekstga mos javoblar (dars mavzusiga asoslangan)
+- Chat tarixi saqlanadi
+
+### 🎤 Speaking Practice
+- Mikrofon orqali ovoz yozish
+- AI tomonidan talaffuz va grammatikani baholash
+- Transcript avtomat yaratiladi
+- Natijalar tarixi va chart ko'rinishida
+
+### 🧠 SRS Flashcards (Leitner System)
+- Aqlli interval takrorlash
+- Har dars uchun maxsus kartochkalar
+- Progressga qarab takrorlash chastotasi o'zgaradi
+
+### 📊 Dashboard
+- Umumiy statistika: bajarilgan darslar, ball, streak
+- Oylik progress chart
+- Speaking, writing, quiz natijalari
+- So'nggi faoliyat timeline
+
+### 🏆 Test & Quiz Tizimi
+- Har darsda 10+ savol (multiple choice, true/false)
+- Darhol natija va to'g'ri javob tahlili
+- Ballar umumiy reytingga qo'shiladi
+
+### ✍️ Writing Practice
+- Mavzuli yozma mashqlar
+- AI tomonidan grammatika va uslub tahlili
+- Xatolarni batafsil tushuntirish
+
+---
+
+## ⚙️ Requirements
+
+| Requirement | Version |
+|-------------|---------|
+| **Node.js** | 20 LTS+ |
+| **Docker** | 24+ |
+| **Docker Compose** | 2.20+ |
+| **PostgreSQL** | 16+ (Docker orqali) |
+| **RAM** | ≥1 GB |
+| **Disk** | ≥512 MB |
 
 ---
 
@@ -122,11 +188,24 @@ cd english-a2-b2
 
 ### 2. Environment variables
 
+`.env` faylida quyidagi o'zgaruvchilarni sozlang:
+
+| Variable | Talab | Default | Tavsif |
+|----------|-------|---------|--------|
+| `PORT` | ❌ | `3001` | Backend port |
+| `DATABASE_URL` | ✅ | — | PostgreSQL connection string |
+| `POSTGRES_PASSWORD` | ✅ | — | PostgreSQL paroli (Docker) |
+| `JWT_SECRET` | ✅ | — | Kamida 32 belgi random string |
+| `ANTHROPIC_API_KEY` | ❌ | — | Claude AI uchun (agar ishlatilsa) |
+| `GOOGLE_CLIENT_ID` | ❌ | — | Google auth uchun |
+| `TELEGRAM_BOT_TOKEN` | ❌ | — | Telegram auth uchun |
+| `NODE_ENV` | ❌ | `production` | `development` yoki `production` |
+
+> ⚠️ **Productionda** `JWT_SECRET` va `POSTGRES_PASSWORD` kuchli va noyob bo'lishi kerak!
+
 ```bash
 cp .env.example .env
-# .env faylini ochib secretlarni yozing:
-#   POSTGRES_PASSWORD=your_strong_password
-#   JWT_SECRET=your_random_secret_key
+# .env faylini ochib secretlarni yozing
 ```
 
 ### 3. Ishga tushirish
@@ -187,6 +266,78 @@ JWT_SECRET=...(kamida 32 belgi)...
 6. PostgreSQL Dashboard → **Connections** → `Internal Database URL` ni copy
 7. Web Service → **Environment** → `DATABASE_URL` ga pastga `Internal Database URL` ni qo'ying
 8. **Manual Deploy** → **Deploy latest commit**
+
+---
+
+## 🛠 Development
+
+### Local development (without Docker)
+
+```bash
+# 1. PostgreSQL'ni ishga tushiring (local yoki Docker)
+docker run -d --name pg \
+  -e POSTGRES_PASSWORD=devpass \
+  -e POSTGRES_DB=english_a2_b2 \
+  -p 5432:5432 \
+  postgres:16-alpine
+
+# 2. Backend'ni ishga tushiring
+cd backend
+cp .env.example .env   # DATABASE_URL ni sozlang
+npm install
+npm run dev            # Nodemon bilan hot-reload
+
+# 3. Frontend — oddiy HTTP server
+cd ..
+npx serve .
+```
+
+### Code quality
+
+```bash
+# ESLint tekshiruvi (agar sozlangan bo'lsa)
+npm run lint
+
+# Format tekshiruvi
+npx prettier --check .
+
+# Security audit
+npm audit
+```
+
+### Test (agar yozilgan bo'lsa)
+
+```bash
+npm test
+```
+
+---
+
+## 🤝 Hissa qo'shish (Contributing)
+
+1. Fork qiling
+2. Feature branch yarating: `git checkout -b feature/my-feature`
+3. O'zgarishlarni commit qiling: `git commit -am 'Add new feature'`
+4. Branch'ni push qiling: `git push origin feature/my-feature`
+5. **Pull Request** yarating
+
+### Qoidalar
+- Kod style'ga rioya qiling (existing patterns)
+- `esc()`, `escAttr()`, `textContent` — XSS himoyasi majburiy
+- Parameterized queries — SQL injection oldini olish
+- Environment variables orqali secretlar (hardcode yo'q)
+
+---
+
+## 📚 Qo'shimcha resurslar
+
+- [Claude Haiku API docs](https://docs.anthropic.com/)
+- [Express.js dokumentatsiyasi](https://expressjs.com/)
+- [PostgreSQL JSONB](https://www.postgresql.org/docs/16/datatype-json.html)
+- [PWA documentation](https://web.dev/learn/pwa/)
+- [Docker Compose docs](https://docs.docker.com/compose/)
+
+---
 
 ### Yoki VPS / Railway
 
@@ -280,6 +431,25 @@ MIT License. Erkin foydalaning, oʻzgartiring, tarqating.
 
 ---
 
+## 📬 Aloqa
+
+| Platforma | Havola |
+|-----------|--------|
+| GitHub Issues | [Yangi masala ochish](https://github.com/your-username/english-a2-b2/issues/new) |
+| Telegram | [@english_uz_bot](https://t.me/english_uz_bot) |
+
+---
+
+## ⭐ Statistika
+
+![GitHub stars](https://img.shields.io/github/stars/your-username/english-a2-b2?style=social)
+![GitHub forks](https://img.shields.io/github/forks/your-username/english-a2-b2?style=social)
+![GitHub watchers](https://img.shields.io/github/watchers/your-username/english-a2-b2?style=social)
+
+---
+
 <p align="center">
   <sub>Built with ❤️ for Uzbek students · English A2 → B2</sub>
+  <br>
+  <sub>Agar loyiha foydali bo'lsa, ⭐ bosing!</sub>
 </p>
