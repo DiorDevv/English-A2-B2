@@ -20,7 +20,7 @@
 
 | | Imkoniyat | Tavsif |
 |---|---|---|
-| 🎓 | **16 ta to'liq dars** | 4 oy, A2→B2. Present Simpledan Advanced Modalsgacha |
+| 🎓 | **22 ta to'liq dars** | 4 oy, A1→B2. Gap tuzilishidan Advanced Modalsgacha |
 | 🤖 | **AI o'qituvchi** | OpenRouter orqali AI bilan real-time suhbat, grammatika tahlili |
 | 🎤 | **Speaking practice** | Voice recording, AI score, transcript, audio saqlash |
 | 📝 | **Writing practice** | Yozma mashqlar, AI tekshiruvi |
@@ -403,10 +403,10 @@ docker compose up -d
 
 | Oy | Darslar | Daraja |
 |---|---|---|
-| **1-oy** Poydevor | Present Simple, Continuous, Past Simple/Continuous, Future, Modals | A2→B1 |
-| **2-oy** Qurilish | Present Perfect, PP vs Past Simple, Passive Voice, Conditionals 0,1,2 | B1 |
-| **3-oy** Tezlashtirish | Linking (Contrast/Cause), Reported Speech, Relative Clauses | B1+→B2 |
-| **4-oy** B2 Mustahkamlash | Type 3 + Mixed, Advanced Modals | B2 |
+| **1-oy** Asos (7) | Sentence Structure, Present Simple/Continuous, Articles, Past Simple/Continuous, Prepositions | A1→A2 |
+| **2-oy** Rivojlanish (6) | Future, Modal Verbs 1–2, Present Perfect, PP vs Past Simple, Adjectives & Adverbs | A2→B1 |
+| **3-oy** Chuqurlashtirish (5) | Countable/Uncountable, Passive Voice, Conditionals 0–2, Past Perfect, Reported Speech | B1→B1+ |
+| **4-oy** Mustahkamlash (4) | Relative Clauses, Linking Words, Type 3 + Mixed, Advanced Modals | B1+→B2 |
 
 Har bir darsda: Nazariya + Misollar + Mashqlar + AI Chat + Test + Speaking + Flashcards.
 

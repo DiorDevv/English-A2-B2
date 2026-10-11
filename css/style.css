@@ -1788,3 +1788,42 @@ input[type="button"]:active,
   }
   html { scroll-behavior: auto !important; }
 }
+
+[hidden]{display:none!important}
+
+/* Features that need server configuration */
+.no-ai #tutorFab,.no-ai [data-requires-ai]{display:none!important}
+
+/* ═══════════════════════════════════
+   MOBILE BOTTOM NAVIGATION
+   ═══════════════════════════════════ */
+.bottom-nav{display:none}
+@media(max-width:768px){
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:1000;
+    display:flex;justify-content:space-around;align-items:stretch;
+    padding:6px calc(6px + var(--sar)) calc(6px + var(--sab)) calc(6px + var(--sal));
+    background:color-mix(in srgb,var(--bg2) 88%,transparent);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+    border-top:1px solid var(--border);
+  }
+  .bn-item{
+    flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:48px;padding:4px 2px;border:none;border-radius:12px;background:none;cursor:pointer;
+    color:var(--text3);font-family:var(--font-sans);font-size:10px;font-weight:500;
+    transition:color var(--transition),background var(--transition),transform .15s ease;
+  }
+  .bn-item:active{transform:scale(.94)}
+  .bn-icon{font-size:19px;line-height:1;filter:grayscale(.6);transition:filter var(--transition),transform var(--transition)}
+  .bn-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .bn-item.active{color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+  .bn-item.active .bn-icon{filter:none;transform:translateY(-1px)}
+  .bn-item:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+  /* Make room for the bar and lift floating elements above it */
+  body.has-bottom-nav{padding-bottom:calc(64px + var(--sab))}
+  body.has-bottom-nav .tutor-fab{bottom:calc(76px + var(--sab))}
+  body.has-bottom-nav .toast-container{bottom:calc(76px + var(--sab))}
+  /* The side tab overlapped lesson cards on phones — the bar's "Menyu" opens the sidebar instead */
+  body.has-bottom-nav .sidebar-toggle:not(.open){display:none}
+}

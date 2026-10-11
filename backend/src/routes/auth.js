@@ -247,8 +247,16 @@ r.post('/logout',async(req,res)=>{
   }
 });
 
+// Public feature flags so the UI only shows what is actually configured.
 r.get('/config',(req,res)=>{
-  res.json({googleClientId:process.env.GOOGLE_CLIENT_ID||''});
+  res.json({
+    googleClientId:process.env.GOOGLE_CLIENT_ID||'',
+    features:{
+      otp:Boolean(env('SMTP_USER')&&env('SMTP_PASS')),
+      ai:Boolean(process.env.OPENROUTER_API_KEY),
+      google:Boolean(process.env.GOOGLE_CLIENT_ID),
+    },
+  });
 });
 
 r.get('/me',auth,async(req,res)=>{

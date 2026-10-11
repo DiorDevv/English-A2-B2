@@ -46,6 +46,34 @@ function su(u){sll('user',u)}
 function gcl(){return gll('cl')}
 function scl(l){sll('cl',l)}
 
+/* Public app config / feature flags (cached per page load) */
+let _appConfigPromise=null;
+function getAppConfig(){
+  if(!_appConfigPromise){
+    _appConfigPromise=fetch(API+'/auth/config').then(r=>r.ok?r.json():{}).catch(()=>({}));
+  }
+  return _appConfigPromise;
+}
+window.getAppConfig=getAppConfig;
+
+/* Google Identity Services: injected only when a client ID is configured.
+   No SRI hash — Google updates this script in place, so a pinned hash breaks sign-in. */
+function loadGoogleSignIn(el,clientId,callback,text){
+  if(!el||!clientId)return;
+  const render=()=>{
+    google.accounts.id.initialize({client_id:clientId,callback});
+    google.accounts.id.renderButton(el,{theme:'outline',size:'large',width:el.clientWidth||320,shape:'pill',text:text||'signin_with',locale:'uz'});
+  };
+  if(window.google?.accounts?.id){render();return}
+  const s=document.createElement('script');
+  s.src='https://accounts.google.com/gsi/client';
+  s.async=true;
+  s.onload=render;
+  s.onerror=()=>{el.closest('#socialBlock')?.setAttribute('hidden','')};
+  document.head.appendChild(s);
+}
+window.loadGoogleSignIn=loadGoogleSignIn;
+
 function toast(msg,type='info',duration=3500){
   let container=document.getElementById('toastContainer');
   if(!container){

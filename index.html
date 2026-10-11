@@ -9,11 +9,11 @@
 <link rel="manifest" href="manifest.json">
 <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('eng_theme')||'gold')</script>
 <script src="/version.js"></script>
-<script src="js/config.js?v=21"></script>
+<script src="js/config.js?v=22"></script>
 <link rel="apple-touch-icon" href="icon.png">
 <title>LinguaLevel | Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#C9A96E;--gold-l:#E8C98A;--gold-d:#A67C42;--bg:#08090C;--bg2:#0E1015;--bg3:#151820;--bg4:#1C1F2B;--br:rgba(201,169,110,0.1);--br2:rgba(255,255,255,0.04);--br3:rgba(255,255,255,0.07);--t:#EEEBE3;--t2:#9E9890;--t3:#605A53;--teal:#2DD4B0;--coral:#F07A5A;--purple:#9B8FE8;--amber:#F0B429;--green:#4ADE80;--red:#F87171;--ff-s:'Playfair Display',serif;--ff-d:'DM Sans',sans-serif;--ff-m:'JetBrains Mono',monospace;--r:12px;--rl:18px;--sh:0 8px 40px rgba(0,0,0,.5)}
@@ -228,8 +228,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 <div id="home" style="display:none">
 <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
 <div class="home-hero">
-  <div class="eyebrow">◆ 1-oy: Poydevor</div>
-  <h1>A2 dan B1 ga<br>6 ta asosiy dars</h1>
+  <div class="eyebrow"></div>
+  <h1></h1>
   <p></p>
   <div class="month-nav" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem"></div>
 </div>
@@ -256,7 +256,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   <button class="tab active" onclick="switchTab('theory',this)">📖 Nazariya</button>
   <button class="tab" onclick="switchTab('examples',this)">💡 Misollar</button>
   <button class="tab" onclick="switchTab('exercises',this)">✏️ Mashqlar</button>
-  <button class="tab" onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
+  <button class="tab" data-requires-ai onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
   <button class="tab" onclick="switchTab('quiz',this)">🎯 Test</button>
 </div>
 <div class="panel active" id="panel-theory"></div>
@@ -267,30 +267,31 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </div>
 </div>
 
-<script src="js/api.js?v=21"></script>
-<script src="js/store.js?v=21"></script>
-<script src="js/modal.js?v=21"></script>
-<script src="js/achievements.js?v=21"></script>
-<script src="js/xp-system.js?v=21"></script>
-<script src="js/lessons-data.js?v=21"></script>
-<script src="js/lesson-view.js?v=21"></script>
-<script src="js/speaking-view.js?v=21"></script>
-<script src="js/state.js?v=21"></script>
-<script src="js/progress.js?v=21"></script>
-<script src="js/sync.js?v=21"></script>
-<script src="js/navigation.js?v=21"></script>
-<script src="js/sidebar.js?v=21"></script>
-<script src="js/reminders.js?v=21"></script>
-<script src="js/theme.js?v=21"></script>
-<script src="js/srs-flashcards.js?v=21"></script>
-<script src="js/drills.js?v=21"></script>
-<script src="js/grammar-checker.js?v=21"></script>
-<script src="js/writing.js?v=21"></script>
-<script src="js/goals.js?v=21"></script>
-<script src="js/ielts.js?v=21"></script>
-<script src="js/dashboard.js?v=21"></script>
-<script src="js/ai-tutor.js?v=21"></script>
-<script src="js/router.js?v=21"></script>
+<script src="js/api.js?v=22"></script>
+<script src="js/store.js?v=22"></script>
+<script src="js/modal.js?v=22"></script>
+<script src="js/achievements.js?v=22"></script>
+<script src="js/xp-system.js?v=22"></script>
+<script src="js/lessons-data.js?v=22"></script>
+<script src="js/lesson-view.js?v=22"></script>
+<script src="js/speaking-view.js?v=22"></script>
+<script src="js/state.js?v=22"></script>
+<script src="js/progress.js?v=22"></script>
+<script src="js/sync.js?v=22"></script>
+<script src="js/navigation.js?v=22"></script>
+<script src="js/sidebar.js?v=22"></script>
+<script src="js/reminders.js?v=22"></script>
+<script src="js/theme.js?v=22"></script>
+<script src="js/srs-flashcards.js?v=22"></script>
+<script src="js/drills.js?v=22"></script>
+<script src="js/grammar-checker.js?v=22"></script>
+<script src="js/writing.js?v=22"></script>
+<script src="js/goals.js?v=22"></script>
+<script src="js/ielts.js?v=22"></script>
+<script src="js/dashboard.js?v=22"></script>
+<script src="js/ai-tutor.js?v=22"></script>
+<script src="js/router.js?v=22"></script>
+<script src="js/bottom-nav.js?v=22"></script>
 <script>
 if(!gt()){window.location='/login.html'}
 
@@ -314,6 +315,12 @@ function handleLogout(){
   cu();
   window.location='/login.html';
 }
+
+/* ── Hide features the server has not configured (e.g. AI without OPENROUTER_API_KEY) ── */
+getAppConfig().then(function(cfg){
+  var f=(cfg&&cfg.features)||{};
+  document.documentElement.classList.toggle('no-ai',f.ai===false);
+});
 
 /* ── Service Worker registratsiya (har safar chaqiriladi, brauzer avtomatik yangilanishni tekshiradi) ── */
 if('serviceWorker'in navigator){

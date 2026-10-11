@@ -44,10 +44,10 @@ function xpAward(key, detail, pct) {
 }
 
 const months=[
-  {n:1,cls:'mh-1',title:'Asos — Gap tuzilishi, Present, Past, Articles',goal:'A1 → A2'},
-  {n:2,cls:'mh-2',title:'Rivojlanish — Future, Modals, Perfect, Adjectives',goal:'A2+ → B1'},
-  {n:3,cls:'mh-3',title:'Chuqurlashtirish — Quantifiers, Passive, Conditionals',goal:'B1'},
-  {n:4,cls:'mh-4',title:'B2 Mustahkamlash — Advanced, Yakuniy',goal:'B2 / IELTS 5.5+'},
+  {n:1,cls:'mh-1',title:CFG.MONTHS[1].name+' — Gap tuzilishi, Present, Past, Articles',goal:CFG.MONTHS[1].levels},
+  {n:2,cls:'mh-2',title:CFG.MONTHS[2].name+' — Future, Modals, Perfect, Adjectives',goal:CFG.MONTHS[2].levels},
+  {n:3,cls:'mh-3',title:CFG.MONTHS[3].name+' — Quantifiers, Passive, Conditionals',goal:CFG.MONTHS[3].levels},
+  {n:4,cls:'mh-4',title:CFG.MONTHS[4].name+' — Advanced, Yakuniy',goal:CFG.MONTHS[4].levels+' / IELTS 5.5+'},
 ];
 
 const ALL_LESSONS=window.ALL_LESSONS_DATA||[];

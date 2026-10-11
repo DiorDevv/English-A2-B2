@@ -293,7 +293,7 @@ function _showDialogue(){
       <div style="display:flex;gap:4px">
         <button class="toolbar-btn" style="font-size:10px" onclick="speakDialogue()">🔊 Tinglash</button>
         <button class="toolbar-btn" style="font-size:10px" onclick="recordDialogue()">🎤 Gapirish</button>
-        <button class="toolbar-btn" style="font-size:10px;color:var(--teal)" onclick="window.__dialogueEval()">🤖 Baholash</button>
+        <button class="toolbar-btn" data-requires-ai style="font-size:10px;color:var(--teal)" onclick="window.__dialogueEval()">🤖 Baholash</button>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:.5rem">

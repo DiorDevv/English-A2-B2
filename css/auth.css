@@ -218,3 +218,5 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .d3-orb{width:24px;height:24px}
   .d3-cosmos{transform:scale(.4)!important}
 }
+
+[hidden]{display:none!important}

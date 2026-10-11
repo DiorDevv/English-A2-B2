@@ -31,11 +31,11 @@ function renderSidebar(){
           <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
         </button>
         <div class="sidebar-sub" id="darslarSub">
-          ${[{n:1,t:'1-oy: Asos',p:'#month-1'},{n:2,t:'2-oy: Rivojlanish',p:'#month-2'},{n:3,t:'3-oy: Chuqurlashtirish',p:'#month-3'},{n:4,t:'4-oy: Mustahkamlash',p:'#month-4'}].map(m=>{
+          ${[1,2,3,4].map(n=>({n,t:CFG.monthTitle(n),p:'#month-'+n})).map(m=>{
             const unlocked=isMonthUnlocked(m.n);
             const lastId=[0,7,13,18,22][m.n-1];
             return unlocked
-              ? `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${['📗','📗','📕','📙'][m.n-1]}</span>${m.t}</a>`
+              ? `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${CFG.MONTHS[m.n].icon}</span>${m.t}</a>`
               : `<a class="sidebar-sub-item sb-locked" onclick="event.preventDefault();window.toast('🔒 Avval ${lastId}-darsni tugating','warning')" href="#"><span style="font-size:14px">🔒</span>${m.t}</a>`
           }).join('')}
         </div>

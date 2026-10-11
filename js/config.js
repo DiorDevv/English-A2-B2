@@ -15,6 +15,17 @@ const CFG = {
     { id: 'ruby', label: 'Yoqut', clr: '#FB7185', icon: '❤️' },
     { id: 'sapphire', label: 'Safir', clr: '#60A5FA', icon: '💙' },
   ],
+  // Single source of truth for the 4-month course structure.
+  MONTHS: {
+    1: { name: 'Asos', icon: '📘', levels: 'A1 → A2', color: 'amber', lessons: 7 },
+    2: { name: 'Rivojlanish', icon: '📗', levels: 'A2 → B1', color: 'coral', lessons: 6 },
+    3: { name: 'Chuqurlashtirish', icon: '📕', levels: 'B1 → B1+', color: 'teal', lessons: 5 },
+    4: { name: 'Mustahkamlash', icon: '📙', levels: 'B1+ → B2', color: 'purple', lessons: 4 },
+  },
+  monthTitle(n) {
+    const m = this.MONTHS[n];
+    return m ? `${n}-oy: ${m.name}` : '';
+  },
   get API_BASE() {
     return window.location.origin + this.API_PREFIX;
   },
