@@ -2,7 +2,6 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
-import rateLimit from 'express-rate-limit';
 import path from 'path';
 import fs from 'fs';
 import {fileURLToPath} from 'url';
@@ -13,6 +12,7 @@ import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
 import lessonRoutes from './routes/lessons.js';
 import logger, {requestLogger} from './lib/logger.js';
+import {limiter} from './lib/rate-limit.js';
 import {API_PREFIX, RATE_LIMITS, CORS} from './config/index.js';
 const app=express();
 app.set('trust proxy', 1);
@@ -35,14 +35,14 @@ app.use(express.json({limit:'5mb'}));
 app.use(requestLogger);
 
 const applyRateLimit=(paths,limiter)=>paths.forEach(p=>app.use(p,limiter));
-applyRateLimit([API_PREFIX+'/'],rateLimit(RATE_LIMITS.global));
-applyRateLimit([API_PREFIX+'/auth/login'],rateLimit({...RATE_LIMITS.login,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/auth/register'],rateLimit({...RATE_LIMITS.register,message:{error:'1 soat kuting'}}));
-applyRateLimit([API_PREFIX+'/auth/send-otp'],rateLimit({...RATE_LIMITS.sendOtp,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/auth/verify-otp'],rateLimit({...RATE_LIMITS.verifyOtp,message:{error:'15 daqiqa kuting'}}));
-applyRateLimit([API_PREFIX+'/speaking/upload'],rateLimit({...RATE_LIMITS.speakingUpload,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit([API_PREFIX+'/admin'],rateLimit({...RATE_LIMITS.admin,message:{error:'Ko\'p so\'rov yubordingiz'}}));
-applyRateLimit([API_PREFIX+'/progress'],rateLimit({...RATE_LIMITS.progress,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/'],limiter('global',RATE_LIMITS.global));
+applyRateLimit([API_PREFIX+'/auth/login'],limiter('login',{...RATE_LIMITS.login,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/register'],limiter('register',{...RATE_LIMITS.register,message:{error:'1 soat kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/send-otp'],limiter('sendOtp',{...RATE_LIMITS.sendOtp,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/auth/verify-otp'],limiter('verifyOtp',{...RATE_LIMITS.verifyOtp,message:{error:'15 daqiqa kuting'}}));
+applyRateLimit([API_PREFIX+'/speaking/upload'],limiter('speakingUpload',{...RATE_LIMITS.speakingUpload,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/admin'],limiter('admin',{...RATE_LIMITS.admin,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/progress'],limiter('progress',{...RATE_LIMITS.progress,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
@@ -52,7 +52,8 @@ if(fs.existsSync(dataDir)) app.use('/data',express.static(dataDir));
 
 app.use('/api',(req,res,next)=>{
   if(req.path.startsWith('/v1/')||req.path==='/v1')return next();
-  const target=API_PREFIX+req.path;
+  const qs=req.originalUrl.indexOf('?');
+  const target=API_PREFIX+req.path+(qs>=0?req.originalUrl.slice(qs):'');
   if(req.method==='GET')return res.redirect(301,target);
   res.status(308).set('Location',target).end();
 });

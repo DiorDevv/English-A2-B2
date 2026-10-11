@@ -4,3 +4,8 @@
 *.md
 node_modules
 .gitattributes
+.agents
+.claude
+skills-lock.json
+tests
+backend/tests

@@ -13,6 +13,8 @@ const GOOGLE_CLIENT_ID=process.env.GOOGLE_CLIENT_ID;
 const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
 function env(name,def=''){return process.env[name]||def}
 const JWT_EXPIRY=process.env.JWT_EXPIRY||'24h';
+// Columns that are safe to send to the client. Never return password hashes or provider IDs.
+const PUBLIC_USER_COLUMNS='id,email,name,role,level,created_at';
 
 function signToken(user){
   return jwt.sign({
@@ -35,7 +37,7 @@ r.post('/register',[
     const ex=await pool.query('SELECT id FROM users WHERE email=$1',[email]);
     if(ex.rows.length) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const hash=await bcrypt.hash(password,10);
-    const u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,hash,name]);
+    const u=await pool.query(`INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING ${PUBLIC_USER_COLUMNS}`,[email,hash,name]);
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
   }catch(e){
@@ -52,11 +54,12 @@ r.post('/login',[
     const err=validationResult(req);
     if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
     const {email,password}=req.body;
-    const u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    const u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS},password FROM users WHERE email=$1`,[email]);
     if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
       return res.status(401).json({error:'Email yoki parol xato'});
-    const token=signToken(u.rows[0]);
-    res.json({user:u.rows[0],token});
+    const {password:_hash,...user}=u.rows[0];
+    const token=signToken(user);
+    res.json({user,token});
   }catch(e){
     logger.error('Login error:',e);
     res.status(500).json({error:'Server xatoligi'});
@@ -74,13 +77,14 @@ r.post('/google',async(req,res)=>{
       const ticket=await client.verifyIdToken({idToken:credential,audience:GOOGLE_CLIENT_ID});
       googleUser=ticket.getPayload();
     }catch(e){return res.status(401).json({error:'Google token yaroqsiz'})}
-    const {sub:googleId,email,name}=googleUser;
-    let u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    const {sub:googleId,email,name,email_verified}=googleUser;
+    if(!email||!email_verified) return res.status(401).json({error:'Google email tasdiqlanmagan'});
+    let u=await pool.query('SELECT id FROM users WHERE email=$1',[email]);
     if(u.rows.length){
-      u=await pool.query('UPDATE users SET google_id=$1,updated_at=NOW() WHERE id=$2 RETURNING id,email,name,role,level,created_at',[googleId,u.rows[0].id]);
+      u=await pool.query(`UPDATE users SET google_id=$1,updated_at=NOW() WHERE id=$2 RETURNING ${PUBLIC_USER_COLUMNS}`,[googleId,u.rows[0].id]);
     }else{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
-      u=await pool.query('INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,name||email.split('@')[0],googleId]);
+      u=await pool.query(`INSERT INTO users(email,password,name,google_id) VALUES($1,$2,$3,$4) RETURNING ${PUBLIC_USER_COLUMNS}`,[email,password,name||email.split('@')[0],googleId]);
     }
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
@@ -90,26 +94,39 @@ r.post('/google',async(req,res)=>{
   }
 });
 
+// Telegram Login Widget check: https://core.telegram.org/widgets/login#checking-authorization
+// The data-check-string uses every received field except `hash`, sorted by key.
+export function verifyTelegramAuth(data,botToken){
+  const {hash,...fields}=data||{};
+  if(typeof hash!=='string'||!/^[a-f0-9]{64}$/i.test(hash)) return false;
+  const dataCheckString=Object.keys(fields)
+    .filter(k=>fields[k]!==undefined&&fields[k]!==null)
+    .sort()
+    .map(k=>`${k}=${fields[k]}`)
+    .join('\n');
+  const secretKey=crypto.createHash('sha256').update(botToken).digest();
+  const computed=crypto.createHmac('sha256',secretKey).update(dataCheckString).digest();
+  return crypto.timingSafeEqual(computed,Buffer.from(hash,'hex'));
+}
+
 r.post('/telegram',async(req,res)=>{
   try{
-    const {id,first_name,username,photo_url,auth_date,hash}=req.body;
-    if(!id||!hash||!TELEGRAM_BOT_TOKEN) return res.status(400).json({error:'Telegram login not configured'});
-    const dataCheckArr=[`id=${id}`,`first_name=${first_name||''}`,`username=${username||''}`,`photo_url=${photo_url||''}`,`auth_date=${auth_date}`].sort().join('\n');
-    const secretKey=crypto.createHash('sha256').update(TELEGRAM_BOT_TOKEN).digest();
-    const computedHash=crypto.createHmac('sha256',secretKey).update(dataCheckArr).digest('hex');
-    if(computedHash!==hash) return res.status(401).json({error:'Telegram ma\'lumotlari yaroqsiz'});
+    const {id,first_name,username,auth_date,hash}=req.body;
+    if(!id||typeof hash!=='string'||!TELEGRAM_BOT_TOKEN) return res.status(400).json({error:'Telegram login not configured'});
+    if(!verifyTelegramAuth(req.body,TELEGRAM_BOT_TOKEN)) return res.status(401).json({error:'Telegram ma\'lumotlari yaroqsiz'});
     const now=Math.floor(Date.now()/1000);
-    if(now-parseInt(auth_date)>86400) return res.status(401).json({error:'Telegram login expired'});
+    const authDate=Number(auth_date);
+    if(!Number.isFinite(authDate)||now-authDate>86400) return res.status(401).json({error:'Telegram login expired'});
     const telegramId=id.toString();
     const email=`tg_${telegramId}@telegram.uz`;
     const displayName=first_name||username||'Telegram User';
-    let u=await pool.query('SELECT * FROM users WHERE telegram_id=$1',[telegramId]);
-    if(!u.rows.length) u=await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+    let u=await pool.query('SELECT id FROM users WHERE telegram_id=$1',[telegramId]);
+    if(!u.rows.length) u=await pool.query('SELECT id FROM users WHERE email=$1',[email]);
     if(u.rows.length){
-      u=await pool.query('UPDATE users SET telegram_id=$1,updated_at=NOW() WHERE id=$2 RETURNING id,email,name,role,level,created_at',[telegramId,u.rows[0].id]);
+      u=await pool.query(`UPDATE users SET telegram_id=$1,updated_at=NOW() WHERE id=$2 RETURNING ${PUBLIC_USER_COLUMNS}`,[telegramId,u.rows[0].id]);
     }else{
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
-      u=await pool.query('INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING id,email,name,role,level,created_at',[email,password,displayName,telegramId]);
+      u=await pool.query(`INSERT INTO users(email,password,name,telegram_id) VALUES($1,$2,$3,$4) RETURNING ${PUBLIC_USER_COLUMNS}`,[email,password,displayName,telegramId]);
     }
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
@@ -166,11 +183,11 @@ r.post('/verify-otp',[body('email').isEmail().normalizeEmail(),body('code').isLe
     const {email,code}=req.body;
     const otp=await pool.query("UPDATE otp_codes SET used=true WHERE email=$1 AND code=$2 AND used=false AND expires_at>NOW() RETURNING id,email",[email,code]);
     if(!otp.rows.length) return res.status(401).json({error:'Kod xato yoki muddati o\'tgan'});
-    let u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE email=$1',[email]);
+    let u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS} FROM users WHERE email=$1`,[email]);
     if(!u.rows.length){
       const name=email.split('@')[0];
       const password=await bcrypt.hash(crypto.randomBytes(16).toString('hex'),10);
-      u=await pool.query('INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING id,email,name,role,level,created_at',[email,password,name]);
+      u=await pool.query(`INSERT INTO users(email,password,name) VALUES($1,$2,$3) RETURNING ${PUBLIC_USER_COLUMNS}`,[email,password,name]);
     }
     const token=signToken(u.rows[0]);
     res.json({user:u.rows[0],token});
@@ -236,7 +253,7 @@ r.get('/config',(req,res)=>{
 
 r.get('/me',auth,async(req,res)=>{
   try{
-    const u=await pool.query('SELECT id,email,name,role,level,created_at FROM users WHERE id=$1',[req.user.id]);
+    const u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS} FROM users WHERE id=$1`,[req.user.id]);
     if(!u.rows.length) return res.json({user:null});
     res.json({user:u.rows[0]});
   }catch{res.json({user:null})}

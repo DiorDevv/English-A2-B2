@@ -1,9 +1,15 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "",
+  "buildCommand": "node backend/scripts/migrate.js",
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/(.*)", "destination": "/$1" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
   ]
 }

@@ -1,9 +1,11 @@
-# 🎯 English A2 → B2
+# 🎯 LinguaLevel — English A2 → B2
+
+🌐 **Live:** https://lingualevel.vercel.app
 
 > Ingliz tilini A2 dan B2 darajasigacha o'rganish uchun to'liq interaktiv platforma.
 > Sun'iy intellekt yordamida — real-time suhbat, grammar tahlili va speaking score.
 
-[![Version](https://img.shields.io/badge/version-2.0-gold)](https://github.com/your-username/english-a2-b2/releases)
+[![Version](https://img.shields.io/badge/version-2.0-gold)](https://github.com/DiorDevv/English-A2-B2/releases)
 [![Stack](https://img.shields.io/badge/stack-Express%2BPostgreSQL%2BNginx-2DD4B0)]()
 [![PWA](https://img.shields.io/badge/PWA-Ready-9B8FE8)]()
 [![Mobile](https://img.shields.io/badge/Responsive-Yes-4ADE80)]()
@@ -19,7 +21,7 @@
 | | Imkoniyat | Tavsif |
 |---|---|---|
 | 🎓 | **16 ta to'liq dars** | 4 oy, A2→B2. Present Simpledan Advanced Modalsgacha |
-| 🤖 | **AI o'qituvchi** | Claude Haiku API orqali real-time suhbat, grammatika tahlili |
+| 🤖 | **AI o'qituvchi** | OpenRouter orqali AI bilan real-time suhbat, grammatika tahlili |
 | 🎤 | **Speaking practice** | Voice recording, AI score, transcript, audio saqlash |
 | 📝 | **Writing practice** | Yozma mashqlar, AI tekshiruvi |
 | 🧠 | **SRS Flashcards** | Smart interval takrorlash (leitner system) |
@@ -48,7 +50,7 @@
 ## 🎯 Features in Detail
 
 ### 🤖 AI O'qituvchi
-- **Claude Haiku API** orqali real-time suhbat
+- **OpenRouter** (model `AI_MODEL` orqali tanlanadi) bilan real-time suhbat
 - Grammatik xatolarni aniqlash va tushuntirish
 - Kontekstga mos javoblar (dars mavzusiga asoslangan)
 - Chat tarixi saqlanadi
@@ -109,7 +111,7 @@
 │  Node.js 20 · Express.js · ESM modules             │
 │  PostgreSQL 16 · JSONB · pg (node-postgres)        │
 │  JWT (jsonwebtoken) · bcryptjs · express-validator │
-│  Claude Haiku API (Anthropic) · Google Auth Library │
+│  OpenRouter AI · Google Auth · Vercel Blob (audio)  │
 └─────────────────────────────────────────────────────┘
 ┌─────────────────────────────────────────────────────┐
 │                    Infrastructure                   │
@@ -124,7 +126,9 @@
 ## 📂 Loyiha tuzilishi
 
 ```
-OpenAIEnglish/
+English-A2-B2/
+├── vercel.json               # Vercel: static + /api serverless, build = migrate
+├── api/index.js              # Vercel serverless entry (backend/src/app.js)
 ├── docker-compose.yml        # Services: db, api, web
 ├── Dockerfile                # Nginx static server
 ├── nginx.conf                # Reverse proxy /api → api:3001
@@ -142,18 +146,22 @@ OpenAIEnglish/
 │   └── style.css             # Dark theme, responsive (494+ satr)
 │
 ├── js/
-│   ├── api.js                # Shared API calls, esc(), auth helpers
-│   ├── app.js                # Main app (1766 satr) — lessons, quiz,
-│   │                         #   speaking, AI chat, vocab, progress
-│   ├── dashboard.js          # Statistics dashboard
-│   ├── lessons-data.js       # 16 dars to'liq kontenti (2392 satr)
-│   ├── grammar-checker.js    # Grammar validation
-│   ├── writing.js            # Writing exercises
-│   └── goals.js              # Goal tracking
+│   ├── config.js, api.js     # Sozlamalar, API chaqiruvlari, esc()
+│   ├── router.js, state.js   # SPA routing va holat
+│   ├── lesson-view.js        # Dars, mashq, test
+│   ├── speaking-view.js      # Speaking (ovoz yozish, baho)
+│   ├── ai-tutor.js           # AI o'qituvchi
+│   ├── srs-flashcards.js     # Leitner kartochkalar
+│   ├── dashboard.js          # Statistika
+│   └── ...                   # writing, drills, ielts, goals, xp, achievements
+│
+├── data/                     # Darslar kontenti (JSON, oylar bo'yicha)
 │
 └── backend/
     ├── Dockerfile            # Node.js 20 Alpine
     ├── package.json          # Express, pg, bcryptjs, JWT, etc.
+    ├── scripts/migrate.js    # Migratsiya (Vercel build va `npm run migrate`)
+    ├── tests/                # Vitest + supertest
     └── src/
         ├── server.js         # Entry point, migrate + listen
         ├── db/
@@ -161,13 +169,15 @@ OpenAIEnglish/
         │   └── migrate.js    # Schema migration + admin seed
         ├── middleware/
         │   └── auth.js       # JWT auth, adminOnly
-        ├── config/
-        │   └── lessons.js    # Backend metadata (16 lessons)
+        ├── config/           # API prefix, rate limit, CORS
+        ├── lib/
+        │   ├── rate-limit.js # Rate limit (Vercel'da PostgreSQL store)
+        │   └── audio-storage.js # Audio: Vercel Blob yoki lokal disk
         └── routes/
             ├── auth.js       # Login, register, OTP, Google, Telegram
             ├── progress.js   # User progress CRUD, current-lesson
             ├── admin.js      # Stats, users CRUD, CSV, analytics
-            ├── ai.js         # Claude Haiku chat
+            ├── ai.js         # OpenRouter AI chat / grammar
             └── speaking.js   # Audio upload, score, history
 ```
 
@@ -182,7 +192,7 @@ OpenAIEnglish/
 ### 1. Clone va sozlash
 
 ```bash
-git clone https://github.com/your-username/english-a2-b2.git
+git clone https://github.com/DiorDevv/English-A2-B2.git
 cd english-a2-b2
 ```
 
@@ -196,7 +206,13 @@ cd english-a2-b2
 | `DATABASE_URL` | ✅ | — | PostgreSQL connection string |
 | `POSTGRES_PASSWORD` | ✅ | — | PostgreSQL paroli (Docker) |
 | `JWT_SECRET` | ✅ | — | Kamida 32 belgi random string |
-| `ANTHROPIC_API_KEY` | ❌ | — | Claude AI uchun (agar ishlatilsa) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | ✅ | — | Birinchi admin (migratsiyada yaratiladi) |
+| `OPENROUTER_API_KEY` | ❌ | — | AI o'qituvchi uchun |
+| `AI_MODEL` | ❌ | `openrouter/free` | OpenRouter modeli |
+| `SMTP_HOST` / `SMTP_USER` / `SMTP_PASS` | ❌ | — | OTP va parolni tiklash emaillari |
+| `BLOB_READ_WRITE_TOKEN` | ❌ | — | Vercel Blob (bo'lmasa audio diskka yoziladi) |
+| `ALLOWED_ORIGINS` | ❌ | — | CORS uchun domenlar (vergul bilan) |
+| `APP_URL` | ❌ | `https://lingualevel.vercel.app` | AI so'rovlaridagi Referer |
 | `GOOGLE_CLIENT_ID` | ❌ | — | Google auth uchun |
 | `TELEGRAM_BOT_TOKEN` | ❌ | — | Telegram auth uchun |
 | `NODE_ENV` | ❌ | `production` | `development` yoki `production` |
@@ -227,45 +243,27 @@ docker compose up -d
 
 | Field | Value |
 |---|---|
-| Email | `admin@english.uz` |
-| Parol | `admin123` |
+| Email | `.env` dagi `ADMIN_EMAIL` |
+| Parol | `.env` dagi `ADMIN_PASSWORD` |
 
-> ⚠️ Productionda `JWT_SECRET` va `POSTGRES_PASSWORD` ni o'zgartiring!
+> ⚠️ Productionda `JWT_SECRET`, `POSTGRES_PASSWORD` va `ADMIN_PASSWORD` kuchli va noyob bo'lishi kerak!
 
 ---
 
-## 🌐 Deployment (Render — tavsiya)
+## 🌐 Deployment (Vercel — hozirgi production)
 
-**0$ — karta kerak emas, 10 user bemalol sigʻadi.**
+Frontend statik fayllar sifatida, backend esa `api/index.js` orqali serverless funksiya sifatida ishlaydi.
 
-### Blueprint orqali (auto-deploy, 2 daqiqa)
+1. Loyihani ulash: `vercel link`
+2. Baza: `vercel integration add neon` (`DATABASE_URL` avtomatik qo'shiladi)
+3. Audio uchun: `vercel blob create-store <nom> --access private`
+4. O'zgaruvchilar: `vercel env add JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DB_SSL_REJECT_UNAUTHORIZED=false`, `ALLOWED_ORIGINS`
+5. Deploy: `vercel --prod`
 
-1. GitHub repo yarating, push qiling
-2. [Render.com](https://render.com) → GitHub login → **New Blueprint**
-3. Repo'ni tanlang → `render.yaml` ni avtomat topadi
-4. **Blueprint Name** → `english-a2-b2`
-5. **Create Blueprint** → Render avtomat hamma narsani yaratadi:
-   - PostgreSQL database
-   - Web service (Docker)
-   - `JWT_SECRET` avtomat generatsiya qilinadi
-6. Waiting... **Done!** URL ochiladi
+Migratsiyalar har deployda build bosqichida (`node backend/scripts/migrate.js`) avtomatik ishlaydi.
+Vercel'da rate limit hisoblagichlari PostgreSQL'da saqlanadi (`rate_limits` jadvali).
 
-### Qo'lda (render.yaml bo'lmasa)
-
-1. **Dashboard** → **New +** → **Web Service**
-2. Connect GitHub repo → **Dockerfile** (yo'l: `Dockerfile.render`)
-3. **Name**: `english-api`, **Plan**: Free
-4. Environment variables:
-
-```
-PORT=3001
-JWT_SECRET=...(kamida 32 belgi)...
-```
-
-5. **New +** → **PostgreSQL** → Free plan → Create
-6. PostgreSQL Dashboard → **Connections** → `Internal Database URL` ni copy
-7. Web Service → **Environment** → `DATABASE_URL` ga pastga `Internal Database URL` ni qo'ying
-8. **Manual Deploy** → **Deploy latest commit**
+Muqobil: `render.yaml` (Render Blueprint) yoki quyidagi VPS / Docker usuli.
 
 ---
 
@@ -305,10 +303,11 @@ npx prettier --check .
 npm audit
 ```
 
-### Test (agar yozilgan bo'lsa)
+### Testlar
 
 ```bash
-npm test
+npm test              # frontend + backend (Vitest)
+cd backend && npm test  # faqat backend
 ```
 
 ---
@@ -331,7 +330,7 @@ npm test
 
 ## 📚 Qo'shimcha resurslar
 
-- [Claude Haiku API docs](https://docs.anthropic.com/)
+- [OpenRouter docs](https://openrouter.ai/docs)
 - [Express.js dokumentatsiyasi](https://expressjs.com/)
 - [PostgreSQL JSONB](https://www.postgresql.org/docs/16/datatype-json.html)
 - [PWA documentation](https://web.dev/learn/pwa/)
@@ -347,8 +346,6 @@ cp .env.example .env
 nano .env
 docker compose up -d
 
-# Railway (karta kerak, trial tugagan bo'lsa)
-# railway.com → New Project → Deploy from GitHub → Add PostgreSQL
 ```
 
 ---
@@ -360,8 +357,11 @@ docker compose up -d
 | SQL injection | Allowlist sort params, parameterized queries |
 | XSS | `esc()`, `escAttr()`, `textContent` (3 qatlam) |
 | CSV injection | `escCsv()` — formula prefix, quote escaping |
-| JWT expiry | 30 kun, middleware orqali verifikatsiya |
-| OTP rate-limit | 3 ta/5 daqiqa, 6 xonali kod, 5 daqiqa amal |
+| JWT expiry | `JWT_EXPIRY` (default 24 soat), middleware orqali verifikatsiya |
+| Rate limit | Login/OTP/register cheklovlari; serverlessda PostgreSQL store |
+| Ma'lumot sizishi | API javoblarida parol hash va provider ID'lar qaytarilmaydi |
+| Telegram / Google | To'liq HMAC tekshiruvi (timing-safe), `email_verified` majburiy |
+| Audio | Private Vercel Blob, faqat egasi yoki vaqtinchalik token bilan |
 | Auth required | Barcha API route'lar (admin bundan mustasno) |
 | Input validation | `express-validator` + custom regex |
 | No hardcoded secrets | Barchasi environment variables |
@@ -435,16 +435,16 @@ MIT License. Erkin foydalaning, oʻzgartiring, tarqating.
 
 | Platforma | Havola |
 |-----------|--------|
-| GitHub Issues | [Yangi masala ochish](https://github.com/your-username/english-a2-b2/issues/new) |
+| GitHub Issues | [Yangi masala ochish](https://github.com/DiorDevv/English-A2-B2/issues/new) |
 | Telegram | [@english_uz_bot](https://t.me/english_uz_bot) |
 
 ---
 
 ## ⭐ Statistika
 
-![GitHub stars](https://img.shields.io/github/stars/your-username/english-a2-b2?style=social)
-![GitHub forks](https://img.shields.io/github/forks/your-username/english-a2-b2?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/your-username/english-a2-b2?style=social)
+![GitHub stars](https://img.shields.io/github/stars/DiorDevv/English-A2-B2?style=social)
+![GitHub forks](https://img.shields.io/github/forks/DiorDevv/English-A2-B2?style=social)
+![GitHub watchers](https://img.shields.io/github/watchers/DiorDevv/English-A2-B2?style=social)
 
 ---
 

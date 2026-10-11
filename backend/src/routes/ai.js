@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import rateLimit from 'express-rate-limit';
+import {limiter} from '../lib/rate-limit.js';
 import {auth} from '../middleware/auth.js';
 import logger from '../lib/logger.js';
 const r=Router();
@@ -15,7 +15,7 @@ async function callOpenRouter(body,signal){
     headers:{
       'Content-Type':'application/json',
       'Authorization':'Bearer '+OR_KEY,
-      'HTTP-Referer':'https://english-a2-b2.vercel.app',
+      'HTTP-Referer':process.env.APP_URL||'https://lingualevel.vercel.app',
       'X-Title':'English A2-B2'
     },
     signal:signal||null,
@@ -39,7 +39,7 @@ function parseResponse(data){
   return data?.choices?.[0]?.message?.content||null;
 }
 
-r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
+r.post('/chat',limiter('ai-chat',{windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
   try{
     if(!OR_KEY) return res.status(400).json({error:'AI sozlanmagan'});
     const {messages,system}=req.body;
@@ -63,7 +63,7 @@ r.post('/chat',rateLimit({windowMs:60*1000,max:20,message:{error:'Ko\'p so\'rov 
   }catch(e){logger.error('AI error:',e);res.status(500).json({error:'Server xatoligi'})}
 });
 
-r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
+r.post('/chat/stream',limiter('ai-stream',{windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
   try{
     if(!OR_KEY) return res.status(400).json({error:'AI sozlanmagan'});
     const {messages,system}=req.body;
@@ -117,7 +117,7 @@ r.post('/chat/stream',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p s
   }catch(e){logger.error('AI stream error:',e);if(!res.headersSent) res.status(500).json({error:'Server xatoligi'})}
 });
 
-r.post('/grammar',rateLimit({windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
+r.post('/grammar',limiter('ai-grammar',{windowMs:60*1000,max:10,message:{error:'Ko\'p so\'rov yubordingiz'}}),async(req,res)=>{
   try{
     if(!OR_KEY) return res.status(400).json({error:'AI sozlanmagan'});
     const {text}=req.body;
