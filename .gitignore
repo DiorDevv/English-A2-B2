@@ -8,3 +8,4 @@ backend/audio/
 .agents/
 .claude/
 skills-lock.json
+public/
