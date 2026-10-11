@@ -1,4 +1,4 @@
-const CACHE='eng-v22';
+const CACHE='eng-v26';
 const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
