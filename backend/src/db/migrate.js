@@ -128,6 +128,12 @@ const migrations=[
         reset_at TIMESTAMPTZ NOT NULL
       );
       CREATE INDEX IF NOT EXISTS idx_rate_limits_reset_at ON rate_limits(reset_at);`
+  },
+  {
+    version:8,name:'username login',
+    up:`
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS username VARCHAR(30);
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower ON users(LOWER(username)) WHERE username IS NOT NULL;`
   }
 ];
 

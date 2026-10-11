@@ -14,7 +14,8 @@ const TELEGRAM_BOT_TOKEN=process.env.TELEGRAM_BOT_TOKEN;
 function env(name,def=''){return process.env[name]||def}
 const JWT_EXPIRY=process.env.JWT_EXPIRY||'24h';
 // Columns that are safe to send to the client. Never return password hashes or provider IDs.
-const PUBLIC_USER_COLUMNS='id,email,name,role,level,created_at';
+const PUBLIC_USER_COLUMNS='id,email,username,name,role,level,created_at';
+export const USERNAME_RE=/^[a-zA-Z0-9_.]{3,30}$/;
 
 function signToken(user){
   return jwt.sign({
@@ -46,17 +47,30 @@ r.post('/register',[
   }
 });
 
+// Login accepts an email or a username in the `email` field (or `login`).
 r.post('/login',[
-  body('email').isEmail().normalizeEmail(),
+  body('email').optional().isString().trim(),
+  body('login').optional().isString().trim(),
   body('password').notEmpty()
 ],async(req,res)=>{
   try{
     const err=validationResult(req);
     if(!err.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
-    const {email,password}=req.body;
-    const u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS},password FROM users WHERE email=$1`,[email]);
+    const identifier=String(req.body.login||req.body.email||'').trim();
+    const {password}=req.body;
+    let u;
+    if(identifier.includes('@')){
+      // Same normalisation as /register, so stored emails match
+      const probe={body:{identifier}};
+      const check=await body('identifier').isEmail().normalizeEmail().run(probe);
+      if(!check.isEmpty()) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
+      u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS},password FROM users WHERE email=$1`,[probe.body.identifier]);
+    }else{
+      if(!USERNAME_RE.test(identifier)) return res.status(400).json({error:'Ma\'lumotlar noto\'g\'ri'});
+      u=await pool.query(`SELECT ${PUBLIC_USER_COLUMNS},password FROM users WHERE LOWER(username)=LOWER($1)`,[identifier]);
+    }
     if(!u.rows.length||!await bcrypt.compare(password,u.rows[0].password))
-      return res.status(401).json({error:'Email yoki parol xato'});
+      return res.status(401).json({error:'Login yoki parol xato'});
     const {password:_hash,...user}=u.rows[0];
     const token=signToken(user);
     res.json({user,token});

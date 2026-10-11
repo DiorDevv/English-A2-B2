@@ -96,3 +96,23 @@ describe('/api redirect', () => {
     expect(res.headers.location).toBe('/api/v1/speaking/audio/x.webm?at=abc');
   });
 });
+
+describe('POST /api/v1/auth/login with a username', () => {
+  it('looks the user up by username (case-insensitive) and returns a token', async () => {
+    const hash = await bcrypt.hash('Secret123', 4);
+    query.mockResolvedValueOnce({
+      rows: [{ id: 7, email: 'x@admin.local', username: 'axmadjonov', name: 'A', role: 'admin', level: 'A2', created_at: new Date(), password: hash }],
+    });
+    const res = await request(app).post('/api/v1/auth/login').send({ email: 'AxmadJonov', password: 'Secret123' });
+    expect(res.status).toBe(200);
+    expect(res.body.user.role).toBe('admin');
+    expect(res.body.user).not.toHaveProperty('password');
+    expect(query.mock.calls[0][0]).toMatch(/LOWER\(username\)=LOWER\(\$1\)/);
+  });
+
+  it('rejects identifiers that are neither an email nor a valid username', async () => {
+    const res = await request(app).post('/api/v1/auth/login').send({ email: "x' OR 1=1 --", password: 'Secret123' });
+    expect(res.status).toBe(400);
+    expect(query).not.toHaveBeenCalled();
+  });
+});
