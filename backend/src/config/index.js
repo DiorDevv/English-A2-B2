@@ -36,6 +36,7 @@ export const SPEAKING = {
 };
 
 export const ALLOWED_ORIGINS_DEFAULT = [
+  'https://lingualevel.vercel.app',
   'https://english-a2-b2.vercel.app',
   'https://openai-english.vercel.app',
   'https://openaienglish.vercel.app',

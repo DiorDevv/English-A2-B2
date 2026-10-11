@@ -20,20 +20,24 @@
       `Har kuni 15 daqiqa — natija 30 kunda seziladi. Bugun boshlang! ⏰`,
     ];
     const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-    try {
-      const n = new Notification('📚 LinguaLevel — Eslatma', {
-        body: phrase,
-        icon: '/icon-192.png',
-        tag: 'study-reminder',
-      });
-      n.onclick = () => { window.focus(); if (n.close) n.close(); };
-    } catch(e) { /* ignore */ }
+    const opts = { body: phrase, icon: '/icon-192.png', badge: '/icon-192.png', tag: 'study-reminder', data: { url: '/#dashboard' } };
+    // Android Chrome does not allow `new Notification()`; go through the service worker when possible.
+    const viaSw = navigator.serviceWorker && navigator.serviceWorker.ready
+      ? navigator.serviceWorker.ready.then(reg => reg.showNotification('📚 LinguaLevel — Eslatma', opts))
+      : Promise.reject();
+    viaSw.catch(() => {
+      try {
+        const n = new Notification('📚 LinguaLevel — Eslatma', opts);
+        n.onclick = () => { window.focus(); if (n.close) n.close(); };
+      } catch(e) { /* ignore */ }
+    });
     localStorage.setItem(REMINDER_KEY, today);
   }
   function checkReminder() {
     const settings = (() => { try { return JSON.parse(localStorage.getItem('eng_settings') || '{}') } catch { return {} } })();
     if (settings.reminders === false) return;
-    requestReminderPermission();
+    const done = typeof getDone === 'function' ? getDone().length : 0;
+    if (done > 0) requestReminderPermission();
     if ('Notification' in window && Notification.permission === 'granted') {
       const lastCheck = localStorage.getItem(REMINDER_KEY);
       const today = new Date().toISOString().split('T')[0];

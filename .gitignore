@@ -3,3 +3,9 @@ node_modules/
 backend/audio/
 *.log
 .DS_Store
+.vercel
+.env*
+.agents/
+.claude/
+skills-lock.json
+public/

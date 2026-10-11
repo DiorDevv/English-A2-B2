@@ -6,7 +6,8 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY *.html /usr/share/nginx/html/
 COPY *.json /usr/share/nginx/html/
-COPY sw.js /usr/share/nginx/html/
+COPY sw.js version.js /usr/share/nginx/html/
+COPY data/ /usr/share/nginx/html/data/
 COPY icon-*.png /usr/share/nginx/html/
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/

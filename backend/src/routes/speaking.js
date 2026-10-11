@@ -1,17 +1,14 @@
 import express,{Router} from 'express';
-import path from 'path';
-import fs from 'fs';
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
-import {fileURLToPath} from 'url';
 import pool from '../db/pool.js';
-import {auth,SECRET} from '../middleware/auth.js';
+import {auth,SECRET,JWT_ISSUER,JWT_AUDIENCE} from '../middleware/auth.js';
 import logger from '../lib/logger.js';
+import {API_PREFIX} from '../config/index.js';
+import {saveAudio,readAudio,isSafeFilename} from '../lib/audio-storage.js';
 const r=Router();
-const __dirname=path.dirname(fileURLToPath(import.meta.url));
-const AUDIO_DIR=process.env.VERCEL ? '/tmp/audio' : path.join(__dirname,'../../audio');
-if(!fs.existsSync(AUDIO_DIR)) try{fs.mkdirSync(AUDIO_DIR,{recursive:true})}catch(e){logger.error('Audio dir:',e.message)}
 const MAX_AUDIO_BYTES=2*1024*1024;
+const audioUrlFor=fn=>API_PREFIX+'/speaking/audio/'+fn;
 
 async function handleAudioUpload(req,res,buf,ext){
   const lessonId=req.query.lessonId||req.body?.lessonId;
@@ -26,11 +23,9 @@ async function handleAudioUpload(req,res,buf,ext){
     return res.status(400).json({error:'Noto\'g\'ri dars ID'});
   const fileExt=(ext&&['.webm','.mp4','.aac','.ogg','.m4a'].includes(ext))?ext:'.webm';
   const fn=`u${req.user.id}_l${safeLessonId||0}_${Date.now()}${fileExt}`;
-  const filePath=path.join(AUDIO_DIR,fn);
-  if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
-  await fs.promises.writeFile(filePath,buf);
+  await saveAudio(fn,buf);
   const audioToken=crypto.randomUUID();
-  const audioUrl='/api/speaking/audio/'+fn;
+  const audioUrl=audioUrlFor(fn);
   const h=await pool.query(
     'INSERT INTO speaking_history(user_id,lesson_id,transcript,duration,words,score,audio_url,audio_token) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
     [req.user.id,safeLessonId,(transcript||'').substring(0,2000),Math.min(Math.round(duration||0),600),Math.min(Math.round(words||0),2000),score,audioUrl,audioToken]
@@ -80,13 +75,13 @@ r.post('/score',auth,async(req,res)=>{
 async function resolveAudioUser(fn,token,audioToken){
   if(token){
     try{
-      const user=jwt.verify(token,SECRET,{algorithms:['HS256']});
-      const allowed=await pool.query('SELECT id FROM speaking_history WHERE audio_url LIKE $1 AND user_id=$2',[fn,user.id]);
+      const user=jwt.verify(token,SECRET,{algorithms:['HS256'],issuer:JWT_ISSUER,audience:JWT_AUDIENCE});
+      const allowed=await pool.query('SELECT id FROM speaking_history WHERE audio_url=$1 AND user_id=$2',[audioUrlFor(fn),user.id]);
       if(allowed.rows.length) return user;
     }catch{}
   }
   if(audioToken){
-    const allowed=await pool.query('SELECT user_id,created_at FROM speaking_history WHERE audio_token=$1 AND audio_url LIKE $2',[audioToken,fn]);
+    const allowed=await pool.query('SELECT user_id,created_at FROM speaking_history WHERE audio_token=$1 AND audio_url=$2',[audioToken,audioUrlFor(fn)]);
     if(allowed.rows.length){
       const age=Date.now()-new Date(allowed.rows[0].created_at).getTime();
       if(age<24*60*60*1000) return {id:allowed.rows[0].user_id};
@@ -98,14 +93,16 @@ async function resolveAudioUser(fn,token,audioToken){
 r.get('/audio/:filename',async(req,res)=>{
   try{
     const fn=req.params.filename;
-    const filePath=path.join(AUDIO_DIR,fn);
-    if(!filePath.startsWith(AUDIO_DIR)) return res.status(400).json({error:'Xatolik'});
-    if(!fs.existsSync(filePath)) return res.status(404).json({error:'Audio topilmadi'});
+    if(!isSafeFilename(fn)) return res.status(400).json({error:'Xatolik'});
     const token=req.headers.authorization?.split(' ')[1];
-    const audioToken=req.query.at;
-    const user=await resolveAudioUser('%'+fn,token,audioToken);
+    const audioToken=typeof req.query.at==='string'?req.query.at:null;
+    const user=await resolveAudioUser(fn,token,audioToken);
     if(!user) return res.status(403).json({error:'Ruxsat yo\'q'});
-    res.sendFile(filePath);
+    const audio=await readAudio(fn);
+    if(!audio) return res.status(404).json({error:'Audio topilmadi'});
+    res.set({'Content-Type':audio.contentType,'Cache-Control':'private, max-age=3600'});
+    audio.stream.on('error',e=>{logger.error('Audio stream error:',e.message);res.destroy()});
+    audio.stream.pipe(res);
   }catch(e){
     logger.error('Audio serve error:',e);
     res.status(500).json({error:'Server xatoligi'});

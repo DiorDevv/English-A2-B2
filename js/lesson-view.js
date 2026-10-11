@@ -72,9 +72,41 @@ window.switchTab=function(tab,btn){
       else if(tab==='ai')renderAI();
       else if(tab==='quiz')renderQuiz();
       cache[tab]=true;
+      appendPanelNav(tab);
     });
   });
 };
+
+/* ── Step-by-step navigation between lesson sections ── */
+const TAB_ORDER=['theory','examples','exercises','ai','quiz'];
+function visibleTabs(){
+  const noAi=document.documentElement.classList.contains('no-ai');
+  return TAB_ORDER.filter(t=>!(t==='ai'&&noAi));
+}
+function tabButton(tab){return document.querySelector(`#lessonTabs .tab[onclick*="'${tab}'"]`)}
+window.goToSection=function(tab){
+  switchTab(tab,tabButton(tab));
+  const tabs=document.getElementById('lessonTabs');
+  if(tabs){
+    const top=tabs.getBoundingClientRect().top+window.scrollY-72;
+    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  }
+};
+function appendPanelNav(tab){
+  const panel=document.getElementById('panel-'+tab);
+  if(!panel||panel.querySelector('.panel-nav'))return;
+  const order=visibleTabs(),i=order.indexOf(tab);
+  if(i<0)return;
+  const prev=order[i-1],next=order[i+1];
+  if(!prev&&!next)return;
+  const nav=document.createElement('div');
+  nav.className='panel-nav';
+  nav.innerHTML=
+    (prev?`<button type="button" class="pn-btn pn-prev" onclick="goToSection('${prev}')">← ${tabLabels[prev]}</button>`:'<span></span>')+
+    `<span class="pn-step">${i+1} / ${order.length}</span>`+
+    (next?`<button type="button" class="pn-btn pn-next" onclick="goToSection('${next}')">${tabLabels[next]} →</button>`:'<span></span>');
+  panel.appendChild(nav);
+}
 
 function renderTheory(){
   const l=currentLesson,panel=document.getElementById('panel-theory');
@@ -191,6 +223,7 @@ window.checkExercise=function(ei){
     const accepted=q.a.split('/').map(s=>normalizeAnswer(s));
     const isCorrect=accepted.some(a=>val===a);
     input.classList.remove('correct','wrong');
+    void input.offsetWidth; // restart the feedback animation on re-check
     input.classList.add(isCorrect?'correct':'wrong');
     const hint=document.getElementById(`hint-${ei}-${qi}`);
     if(!isCorrect&&hint) hint.style.display='block';else if(hint) hint.style.display='none';

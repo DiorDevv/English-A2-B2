@@ -8,12 +8,6 @@ window.applyTtsSettings=function(){
 };
 
 window.toggleTheme = function() {
-  const current = localStorage.getItem('eng_theme') || 'gold';
-  if (current === 'light') {
-    localStorage.setItem('eng_theme', 'gold');
-    document.documentElement.setAttribute('data-theme', 'gold');
-  } else {
-    localStorage.setItem('eng_theme', 'light');
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
+  const resolved = document.documentElement.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
+  window.setMode(resolved === 'light' ? 'dark' : 'light');
 };

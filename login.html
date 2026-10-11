@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#08090C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('eng_theme')||'gold')</script>
+<script>/* theme (accent) + mode (light/dark/auto) before first paint */(function(){try{var d=document.documentElement,t=localStorage.getItem('eng_theme')||'gold',m=localStorage.getItem('eng_mode');if(t==='light'){t='gold';m=m||'light';localStorage.setItem('eng_theme',t);localStorage.setItem('eng_mode',m)}m=m||'dark';var r=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;d.setAttribute('data-theme',t);d.setAttribute('data-mode',r)}catch(e){}})()</script>
 <script src="/version.js"></script>
-<script src="js/config.js?v=20"></script>
+<script src="js/config.js?v=29"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Kirish | LinguaLevel</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/auth.css?v=20">
+<link rel="stylesheet" href="css/auth.css?v=29">
 </head>
 <body>
 <canvas id="particles-canvas"></canvas>
@@ -119,24 +119,25 @@
         </button>
       </form>
 
-      <div class="auth-divider"><span>yoki</span></div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div id="gSignIn" style="width:100%"></div>
+      <div id="socialBlock" hidden>
+        <div class="auth-divider"><span>yoki</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div id="gSignIn" style="width:100%"></div>
+        </div>
       </div>
 
       <div class="auth-footer">
-        <button id="modeToggle" class="link-btn" onclick="toggleMode()">📧 Kod bilan kirish</button>
+        <button id="modeToggle" class="link-btn" onclick="toggleMode()" hidden>📧 Kod bilan kirish</button>
         <div class="auth-link">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></div>
       </div>
     </div>
   </div>
 </div>
 
-<script src="https://accounts.google.com/gsi/client" async defer crossorigin="anonymous" integrity="sha384-UwW2UK6a/L7B6AeEQZV1547Tkdyrd3wEQL1oteZh+TLtGpxhUwvaaPbV9/cI1v76"></script>
-<script src="js/api.js?v=20"></script>
-<script src="js/store.js?v=20"></script>
-<script src="js/achievements.js?v=20"></script>
-<script src="js/xp-system.js?v=20"></script>
+<script src="js/api.js?v=29"></script>
+<script src="js/store.js?v=29"></script>
+<script src="js/achievements.js?v=29"></script>
+<script src="js/xp-system.js?v=29"></script>
 <script>
 // ── Premium particle background ──
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('particles-canvas'),ctx=c.getContext('2d');let w,h,p=[];const COUNT=80;const COLORS=['hsla(42,55%,55%','hsla(38,50%,65%','hsla(260,40%,65%','hsla(170,40%,55%','hsla(42,60%,45%'];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=1+Math.random()*2.2;this.dx=(Math.random()-.5)*.35;this.dy=(Math.random()-.5)*.35;this.o=.1+Math.random()*.25;this.c=COLORS[Math.random()*COLORS.length|0]}rs();for(let i=0;i<COUNT;i++)p.push(new P);function dr(){ctx.clearRect(0,0,w,h);for(let i=0;i<p.length;i++){const pi=p[i];pi.x+=pi.dx;pi.y+=pi.dy;if(pi.x<-10||pi.x>w+10)pi.dx*=-1;if(pi.y<-10||pi.y>h+10)pi.dy*=-1;ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r,0,Math.PI*2);ctx.fillStyle=pi.c+','+pi.o+')';ctx.fill();if(pi.r>1.8){ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r*2.5,0,Math.PI*2);ctx.fillStyle=pi.c+','+(pi.o*.08)+')';ctx.fill()}for(let j=i+1;j<p.length;j++){const pj=p[j];const dx=pi.x-pj.x,dy=pi.y-pj.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<150){const alpha=(.03*(1-dist/150));ctx.beginPath();ctx.moveTo(pi.x,pi.y);ctx.lineTo(pj.x,pj.y);ctx.strokeStyle=pi.c+','+alpha+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(dr)}dr();addEventListener('resize',()=>{rs()})})();
@@ -218,18 +219,12 @@ document.getElementById('otpCode').addEventListener('input',function(){
 
 if(gt()){window.location='/'}else{
   fetch(API+'/auth/config').then(r=>r.json()).then(cfg=>{
+    const f=cfg.features||{};
+    document.getElementById('modeToggle').hidden=!f.otp;
     GOOGLE_CLIENT_ID=cfg.googleClientId||'';
-    const gs=document.getElementById('gSignIn');
-    if(gs)gs.style.display=GOOGLE_CLIENT_ID?'block':'none';
     if(GOOGLE_CLIENT_ID){
-      const gi=document.getElementById('gSignIn');
-      const ci=setInterval(()=>{
-        if(typeof google!=='undefined'&&google.accounts&&google.accounts.id){
-          clearInterval(ci);
-          google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin});
-          google.accounts.id.renderButton(gi,{theme:'outline',size:'large',width:'100%',shape:'pill',text:'signin_with',locale:'uz'});
-        }
-      },300);
+      document.getElementById('socialBlock').hidden=false;
+      loadGoogleSignIn(document.getElementById('gSignIn'),GOOGLE_CLIENT_ID,handleGoogleLogin,'signin_with');
     }
   }).catch(()=>{});
 }

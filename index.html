@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('eng_theme')||'gold')</script>
+<script>/* theme (accent) + mode (light/dark/auto) before first paint */(function(){try{var d=document.documentElement,t=localStorage.getItem('eng_theme')||'gold',m=localStorage.getItem('eng_mode');if(t==='light'){t='gold';m=m||'light';localStorage.setItem('eng_theme',t);localStorage.setItem('eng_mode',m)}m=m||'dark';var r=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;d.setAttribute('data-theme',t);d.setAttribute('data-mode',r)}catch(e){}})()</script>
 <script src="/version.js"></script>
-<script src="js/config.js?v=21"></script>
+<script src="js/config.js?v=29"></script>
 <link rel="apple-touch-icon" href="icon.png">
 <title>LinguaLevel | Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=29">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#C9A96E;--gold-l:#E8C98A;--gold-d:#A67C42;--bg:#08090C;--bg2:#0E1015;--bg3:#151820;--bg4:#1C1F2B;--br:rgba(201,169,110,0.1);--br2:rgba(255,255,255,0.04);--br3:rgba(255,255,255,0.07);--t:#EEEBE3;--t2:#9E9890;--t3:#605A53;--teal:#2DD4B0;--coral:#F07A5A;--purple:#9B8FE8;--amber:#F0B429;--green:#4ADE80;--red:#F87171;--ff-s:'Playfair Display',serif;--ff-d:'DM Sans',sans-serif;--ff-m:'JetBrains Mono',monospace;--r:12px;--rl:18px;--sh:0 8px 40px rgba(0,0,0,.5)}
@@ -177,7 +177,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .lesson-card:active{transform:perspective(800px) rotateX(2deg) scale(.97)!important;transition-duration:.1s!important}
 
 /* ── Tab animations ── */
-.tabs{position:relative;gap:0!important;padding:3px!important;background:rgba(14,16,21,.4)!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.03)!important}
+.tabs{position:relative;gap:0!important;padding:3px!important;background:color-mix(in srgb,var(--bg3) 70%,transparent)!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.03)!important}
 .tab{border-radius:11px!important;padding:9px 18px!important;font-size:12px!important;transition:all .3s cubic-bezier(.4,0,.2,1)!important;position:relative!important}
 .tab.active{background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(155,143,232,.08))!important;color:var(--gold-l)!important;box-shadow:0 2px 12px rgba(201,169,110,.08)!important}
 .tab:not(.active):hover{background:rgba(255,255,255,.03)!important}
@@ -207,7 +207,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 <div class="d3-sparkle-dash"></div>
 <div class="d3-sparkle-dash"></div>
 <div class="d3-sparkle-dash"></div>
-<div class="top-bar" style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1.5rem;border-bottom:1px solid rgba(201,169,110,.06);background:rgba(8,9,12,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:sticky;top:0;box-shadow:0 1px 0 rgba(255,255,255,.02)">
+<div class="top-bar">
   <div style="display:flex;align-items:center;gap:10px">
     <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#C9A96E,#7A5F2E);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(201,169,110,.2)">
       <svg viewBox="0 0 28 28" fill="none" style="width:18px;height:18px">
@@ -215,10 +215,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
         <circle cx="23.5" cy="6" r="1.5" fill="#E8C98A"/>
       </svg>
     </div>
-    <span style="font-family:var(--ff-s);font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#F0EDE6,#E8C98A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em">LinguaLevel</span>
-    <span id="userBadge" style="font-size:11px;color:var(--t3);display:none;padding-left:8px;border-left:1px solid rgba(255,255,255,.06)"> <span id="userName"></span></span>
+    <span class="brand-name">LinguaLevel</span>
+    <span id="userBadge" style="font-size:11px;color:var(--t3);display:none;padding-left:8px;border-left:1px solid var(--br2)"> <span id="userName"></span></span>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
+    <button type="button" class="mode-toggle" onclick="toggleTheme()" aria-label="Yorug'/Qorong'i rejimni almashtirish" title="Yorug'/Qorong'i rejim"><span class="mt-sun" aria-hidden="true">☀️</span><span class="mt-moon" aria-hidden="true">🌙</span></button>
     <a id="resumeBtn" href="#" style="display:none;font-size:11px;color:var(--gold);text-decoration:none;padding:5px 14px;border:1px solid rgba(201,169,110,.15);border-radius:20px;transition:all .25s cubic-bezier(.4,0,.2,1);white-space:nowrap;font-weight:500" onmouseover="this.style.background='rgba(201,169,110,.08)';this.style.borderColor='rgba(201,169,110,.3)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(201,169,110,.15)'">▶ Davom ettirish</a>
     <a id="adminLink" href="admin.html" style="display:none;font-size:11px;color:var(--t3);text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.04);border-radius:20px;transition:all .25s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='var(--gold)';this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.color='var(--t3)';this.style.borderColor='rgba(255,255,255,.04)'">⚙️ Admin</a>
   </div>
@@ -228,8 +229,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 <div id="home" style="display:none">
 <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
 <div class="home-hero">
-  <div class="eyebrow">◆ 1-oy: Poydevor</div>
-  <h1>A2 dan B1 ga<br>6 ta asosiy dars</h1>
+  <div class="eyebrow"></div>
+  <h1></h1>
   <p></p>
   <div class="month-nav" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem"></div>
 </div>
@@ -256,7 +257,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   <button class="tab active" onclick="switchTab('theory',this)">📖 Nazariya</button>
   <button class="tab" onclick="switchTab('examples',this)">💡 Misollar</button>
   <button class="tab" onclick="switchTab('exercises',this)">✏️ Mashqlar</button>
-  <button class="tab" onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
+  <button class="tab" data-requires-ai onclick="switchTab('ai',this)">🤖 AI O'qituvchi</button>
   <button class="tab" onclick="switchTab('quiz',this)">🎯 Test</button>
 </div>
 <div class="panel active" id="panel-theory"></div>
@@ -267,30 +268,33 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 </div>
 </div>
 
-<script src="js/api.js?v=21"></script>
-<script src="js/store.js?v=21"></script>
-<script src="js/modal.js?v=21"></script>
-<script src="js/achievements.js?v=21"></script>
-<script src="js/xp-system.js?v=21"></script>
-<script src="js/lessons-data.js?v=21"></script>
-<script src="js/lesson-view.js?v=21"></script>
-<script src="js/speaking-view.js?v=21"></script>
-<script src="js/state.js?v=21"></script>
-<script src="js/progress.js?v=21"></script>
-<script src="js/sync.js?v=21"></script>
-<script src="js/navigation.js?v=21"></script>
-<script src="js/sidebar.js?v=21"></script>
-<script src="js/reminders.js?v=21"></script>
-<script src="js/theme.js?v=21"></script>
-<script src="js/srs-flashcards.js?v=21"></script>
-<script src="js/drills.js?v=21"></script>
-<script src="js/grammar-checker.js?v=21"></script>
-<script src="js/writing.js?v=21"></script>
-<script src="js/goals.js?v=21"></script>
-<script src="js/ielts.js?v=21"></script>
-<script src="js/dashboard.js?v=21"></script>
-<script src="js/ai-tutor.js?v=21"></script>
-<script src="js/router.js?v=21"></script>
+<script src="js/api.js?v=29"></script>
+<script src="js/store.js?v=29"></script>
+<script src="js/modal.js?v=29"></script>
+<script src="js/achievements.js?v=29"></script>
+<script src="js/xp-system.js?v=29"></script>
+<script src="js/lessons-data.js?v=29"></script>
+<script src="js/lesson-view.js?v=29"></script>
+<script src="js/speaking-view.js?v=29"></script>
+<script src="js/state.js?v=29"></script>
+<script src="js/progress.js?v=29"></script>
+<script src="js/sync.js?v=29"></script>
+<script src="js/navigation.js?v=29"></script>
+<script src="js/sidebar.js?v=29"></script>
+<script src="js/reminders.js?v=29"></script>
+<script src="js/theme.js?v=29"></script>
+<script src="js/srs-flashcards.js?v=29"></script>
+<script src="js/drills.js?v=29"></script>
+<script src="js/grammar-checker.js?v=29"></script>
+<script src="js/writing.js?v=29"></script>
+<script src="js/goals.js?v=29"></script>
+<script src="js/ielts.js?v=29"></script>
+<script src="js/dashboard.js?v=29"></script>
+<script src="js/ai-tutor.js?v=29"></script>
+<script src="js/router.js?v=29"></script>
+<script src="js/daily-challenge.js?v=29"></script>
+<script src="js/certificate.js?v=29"></script>
+<script src="js/bottom-nav.js?v=29"></script>
 <script>
 if(!gt()){window.location='/login.html'}
 
@@ -314,6 +318,12 @@ function handleLogout(){
   cu();
   window.location='/login.html';
 }
+
+/* ── Hide features the server has not configured (e.g. AI without OPENROUTER_API_KEY) ── */
+getAppConfig().then(function(cfg){
+  var f=(cfg&&cfg.features)||{};
+  document.documentElement.classList.toggle('no-ai',f.ai===false);
+});
 
 /* ── Service Worker registratsiya (har safar chaqiriladi, brauzer avtomatik yangilanishni tekshiradi) ── */
 if('serviceWorker'in navigator){

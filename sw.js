@@ -1,4 +1,4 @@
-const CACHE='eng-v21';
+const CACHE='eng-v29';
 const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
@@ -9,7 +9,8 @@ const PRECACHE=[
   '/js/lessons-data.js','/js/xp-system.js','/js/achievements.js',
   '/js/goals.js','/js/writing.js','/js/grammar-checker.js','/js/ai-tutor.js',
   '/js/drills.js','/js/srs-flashcards.js','/js/ielts.js',
-  '/js/speaking-view.js','/js/lesson-view.js','/js/config.js','/js/store.js'
+  '/js/speaking-view.js','/js/lesson-view.js','/js/config.js','/js/store.js',
+  '/js/bottom-nav.js','/js/daily-challenge.js','/js/certificate.js'
 ];
 self.addEventListener('install',e=>{
   self.skipWaiting();
@@ -42,4 +43,14 @@ self.addEventListener('fetch',e=>{
       })
     )
   );
+});
+
+/* Open (or focus) the app when a reminder notification is clicked */
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  const url=(e.notification.data&&e.notification.data.url)||'/';
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
+    for(const c of list){if('focus'in c){c.navigate(url).catch(()=>{});return c.focus()}}
+    return clients.openWindow(url);
+  }));
 });

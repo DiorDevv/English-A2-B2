@@ -118,6 +118,16 @@ const migrations=[
         name VARCHAR(255) NOT NULL,
         applied_at TIMESTAMP DEFAULT NOW()
       )`
+  },
+  {
+    version:7,name:'rate_limits (shared counters for serverless)',
+    up:`
+      CREATE TABLE IF NOT EXISTS rate_limits(
+        key VARCHAR(255) PRIMARY KEY,
+        hits INTEGER NOT NULL DEFAULT 0,
+        reset_at TIMESTAMPTZ NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_rate_limits_reset_at ON rate_limits(reset_at);`
   }
 ];
 

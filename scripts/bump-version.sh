@@ -1,16 +1,14 @@
-#!/bin/bash
-# Usage: ./scripts/bump-version.sh
-# Updates version, commits, and pushes
-set -e
-MSG="${1:-yangilanish}"
-OLD=$(cat VERSION)
-NEW=$((OLD + 1))
+#!/usr/bin/env bash
+# Bumps the asset version everywhere (cache busting for browsers and the service worker).
+# Usage: ./scripts/bump-version.sh [new-version]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+OLD=$(sed -n "s/.*var v='\([0-9]*\)'.*/\1/p" version.js)
+NEW="${1:-$((OLD + 1))}"
+
 echo "$NEW" > VERSION
 sed -i "s/var v='$OLD'/var v='$NEW'/" version.js
-for f in sw.js *.html; do
-  sed -i "s/?v=$OLD/?v=$NEW/g" "$f"
-done
-git add -A
-git commit -m "v$NEW: $MSG"
-git push
-echo "✅ v$NEW deployed: $MSG"
+sed -i "s/const CACHE='eng-v[0-9]*'/const CACHE='eng-v$NEW'/" sw.js
+sed -i -E "s/\?v=[0-9]+/?v=$NEW/g" *.html sw.js
+echo "Version: $OLD -> $NEW"
