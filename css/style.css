@@ -1906,3 +1906,57 @@ html[data-mode="light"] .pn-next,html[data-mode="light"] .pn-next:hover{color:#f
 html[data-mode="light"] .dp-start-btn{color:#fff}
 @keyframes startPulse{0%,100%{box-shadow:0 6px 20px color-mix(in srgb,var(--gold) 28%,transparent)}50%{box-shadow:0 6px 28px color-mix(in srgb,var(--gold) 55%,transparent)}}
 @media(max-width:768px){.dp-start{justify-content:center;text-align:center}}
+
+/* ═══════════════════════════════════
+   DAILY CHALLENGE
+   ═══════════════════════════════════ */
+.daily-card{display:flex;align-items:center;gap:14px;margin-bottom:1.2rem;padding:1rem 1.25rem;border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--bg2)),var(--bg2));border:1px solid var(--border);
+  box-shadow:var(--shadow);animation:dgi .5s both}
+.daily-card.done{background:var(--bg2)}
+.daily-ic{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.daily-body{flex:1;min-width:0}
+.daily-title{font-weight:700;font-size:15px;color:var(--text)}
+.daily-sub{font-size:12.5px;color:var(--text2);margin-top:2px}
+.daily-sub strong{color:var(--gold)}
+.daily-streak{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--amber);padding:4px 10px;border-radius:20px;background:color-mix(in srgb,var(--amber) 12%,transparent);white-space:nowrap}
+.daily-btn{flex-shrink:0;padding:10px 18px;border-radius:12px;border:none;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#0C0D10;transition:transform .15s ease,filter .2s}
+.daily-btn:hover{filter:brightness(1.07)}.daily-btn:active{transform:scale(.97)}
+html[data-mode="light"] .daily-btn{color:#fff}
+.daily-card.done .daily-btn{background:var(--bg4);color:var(--text2)}
+@media(max-width:600px){.daily-card{flex-wrap:wrap}.daily-btn{width:100%}}
+
+.daily-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .2s ease}
+.daily-modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:20px;
+  padding:1.25rem 1.4rem 1.4rem;box-shadow:var(--shadow-lg);animation:modalIn .3s cubic-bezier(.34,1.56,.64,1)}
+.daily-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.daily-dots{display:flex;gap:6px}
+.daily-dots span{width:28px;height:5px;border-radius:3px;background:var(--bg4);transition:background .3s}
+.daily-dots span.past{background:var(--gold-d)}.daily-dots span.cur{background:var(--gold)}
+.daily-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--bg3);color:var(--text2);cursor:pointer;font-size:14px}
+.daily-lesson{font-size:11px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.daily-q{font-size:17px;font-weight:600;color:var(--text);line-height:1.45;margin-bottom:1rem}
+.daily-opts{display:flex;flex-direction:column;gap:8px}
+.daily-opt{width:100%;text-align:left;cursor:pointer;font-family:var(--font-sans);background:var(--bg3);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--text)}
+.daily-opt:disabled{cursor:default;opacity:.55;color:var(--text2);transform:none}
+.daily-opt.correct-ans,.daily-opt.wrong-ans{opacity:1}
+.daily-opt.correct-ans{background:color-mix(in srgb,var(--green) 14%,var(--bg3));color:var(--green)}
+.daily-opt.wrong-ans{background:color-mix(in srgb,var(--red) 14%,var(--bg3));color:var(--red)}
+.daily-foot{display:flex;justify-content:flex-end;margin-top:1rem;min-height:42px}
+.daily-loading{padding:2rem 0;text-align:center;color:var(--text2);font-size:14px}
+.daily-result{text-align:center;padding:1rem 0 .25rem}
+.daily-score{font-family:var(--font-serif);font-size:3rem;font-weight:800;color:var(--gold);line-height:1}
+.daily-msg{font-size:16px;color:var(--text);margin:.6rem 0 .3rem}
+.daily-note{font-size:12px;color:var(--text3);margin-bottom:1.2rem}
+
+/* Certificates */
+.dg-cert{position:relative;margin-top:10px;width:100%;padding:8px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);font-family:var(--font-sans);font-size:12px;font-weight:600;cursor:pointer;transition:background .2s}
+.dg-cert:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.dg-cert-all{margin:0 0 1.2rem;padding:12px;font-size:14px}
+.cert-modal{width:min(760px,100%)}
+.cert-img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow);margin-bottom:1rem}
+.cert-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.cert-actions .daily-btn{text-decoration:none;display:inline-flex;align-items:center}

@@ -222,6 +222,7 @@ const xpEngine = (() => {
     writingScore: { amount: 3, source: 'writing_score', desc: 'Writing baholash', scalePerf: true },
     grammarCheck: { amount: 3, source: 'grammar', desc: 'Grammatikani tekshirish' },
     streak: { amount: 2, source: 'streak', desc: 'Streak bonusi' },
+    daily: { amount: 5, source: 'daily', desc: 'Kunlik topshiriq' },
   };
 
   return {
