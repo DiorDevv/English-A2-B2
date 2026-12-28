@@ -31,14 +31,6 @@ function parseRoute(hash){
 function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?'/'+step:'')}
 
 (function(){
-  const monthMeta={
-    1:{title:CFG.monthTitle(1),heading:'A1 dan A2 ga<br>7 ta asosiy dars',desc:'Gap tuzilishi, Present, Past zamonlari, Articles va Prepositions — ingliz tilining poydevori.'},
-    2:{title:CFG.monthTitle(2),heading:'A2 dan B1 ga<br>6 ta muhim dars',desc:'Future, Modal fe\'llar, Present Perfect, Adjectives — B1 darajasiga qadam.'},
-    3:{title:CFG.monthTitle(3),heading:'B1 dan B1+ ga<br>5 ta puxta dars',desc:'Quantifiers, Passive Voice, Conditionals, Past Perfect, Reported Speech — grammatikani puxtalash.'},
-    4:{title:CFG.monthTitle(4),heading:'B1+ dan B2 ga<br>4 ta yakunlovchi dars',desc:'Relative Clauses, Linking Words, Type 3 Conditional, Advanced Modals — yakuniy daraja.'}
-  };
-  const navLinks={1:['','#month-2'],2:['#month-1','#month-3'],3:['#month-2','#month-4'],4:['#month-3','']};
-  const safeMonthMeta=(n)=>monthMeta[n]||{title:''};
   let _lastMonth=0,_seq=0,_routing=false,_again=false,_lockPulled='';
 
   function getLessonMonth(id){
@@ -73,26 +65,6 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     try{_applyRoute()}finally{_routing=false;if(_again){_again=false;applyRoute()}}
   }
 
-  function updateHero(month){
-    const home=document.getElementById('home');
-    if(!home)return;
-    const meta=monthMeta[month];
-    const ey=home.querySelector('.eyebrow');
-    if(ey)ey.textContent=meta.title;
-    const h1=home.querySelector('h1');
-    if(h1)h1.innerHTML=meta.heading;
-    const p=home.querySelector('.home-hero>p');
-    if(p)p.textContent=meta.desc;
-    const nav=home.querySelector('.month-nav');
-    if(nav){
-      const links=navLinks[month];
-      nav.innerHTML=
-        (links[0]?`<a href="${links[0]}" class="month-nav-btn">${icon('prev')}${safeMonthMeta(month-1).title}</a>`:'')+
-        `<a href="#dashboard" data-go="home" class="month-nav-btn">Bosh sahifa</a>`+
-        (links[1]?`<a href="${links[1]}" class="month-nav-btn">${safeMonthMeta(month+1).title}${icon('next')}</a>`:'');
-    }
-  }
-
   function _applyRoute(){
     /* Har o'tish yangi raqam oladi: oldingi o'tishning kechikkan ishi (dars yuklanishi, animatsiya,
        dashboard javobi) alive() orqali o'zini to'xtatadi */
@@ -102,9 +74,9 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     const redirect=hash=>window.location.replace(hash);
     if(route.redirect){redirect(route.redirect);return}
 
-    if(route.view==='review'||route.view==='stats'){redirect('#dashboard');return} // bu ekranlar hali yo'q
+    if(route.view==='review'){redirect('#dashboard');return} // bu ekran hali yo'q
 
-    if(route.view==='dashboard'||route.view==='admin'){
+    if(route.view==='dashboard'||route.view==='stats'||route.view==='admin'){
       if(route.view==='admin'&&typeof rA==='function'){if(typeof viewTransition==='function')viewTransition('root');rA()}
       else if(typeof rD==='function')rD(alive);
       if(typeof updateSidebarActive==='function')updateSidebarActive();
@@ -147,8 +119,10 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
       if(typeof showLesson==='function')showLesson(lessonId,route.step,alive);
     }else{
       if(typeof viewTransition==='function')viewTransition('home');
-      updateHero(month);
-      if(typeof renderLessonCards==='function')renderLessonCards();
+      renderMonth(month);
+      window.scrollTo(0,0);
+      // initApp server nusxasini so'ragan: kelgach qatorlar yangilanadi
+      if(needsInit)fetchProgress().then(()=>{if(alive())renderMonth(month)});
     }
   }
 

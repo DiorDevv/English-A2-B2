@@ -4,7 +4,7 @@ const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
   '/icon-192.png',
-  '/css/tokens.css?v=31','/css/base.css?v=31','/css/components.css?v=31','/css/shell.css?v=31','/css/legacy.css?v=31','/css/auth.css?v=31',
+  '/css/tokens.css?v=31','/css/base.css?v=31','/css/components.css?v=31','/css/shell.css?v=31','/css/legacy.css?v=31','/css/home.css?v=31','/css/auth.css?v=31',
   '/css/fonts/ll-sans.woff2','/css/fonts/ll-mark.woff2','/css/fonts/ll-ipa.woff2', // shrift manzilida ?v= yo'q: fayl o'zgarsa nomi o'zgaradi
   '/js/config.js?v=31','/js/api.js?v=31','/js/store.js?v=31','/js/icons.js?v=31','/js/ui.js?v=31',
   '/js/achievements.js?v=31','/js/xp-system.js?v=31','/js/lessons-data.js?v=31',
@@ -12,7 +12,7 @@ const PRECACHE=[
   '/js/state.js?v=31','/js/progress.js?v=31','/js/sync.js?v=31','/js/navigation.js?v=31',
   '/js/sidebar.js?v=31','/js/reminders.js?v=31','/js/theme.js?v=31',
   '/js/srs-flashcards.js?v=31','/js/drills.js?v=31','/js/grammar-checker.js?v=31',
-  '/js/writing.js?v=31','/js/goals.js?v=31','/js/ielts.js?v=31','/js/dashboard.js?v=31',
+  '/js/writing.js?v=31','/js/goals.js?v=31','/js/ielts.js?v=31','/js/dashboard.js?v=31','/js/home.js?v=31','/js/month-view.js?v=31','/js/stats-view.js?v=31',
   '/js/ai-tutor.js?v=31','/js/router.js?v=31','/js/daily-challenge.js?v=31',
   '/js/certificate.js?v=31','/js/bottom-nav.js?v=31',
   '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'

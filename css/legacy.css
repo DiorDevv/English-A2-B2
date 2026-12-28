@@ -17,49 +17,23 @@
 @keyframes _spn{to{transform:rotate(360deg)}}
 
 /* ── Umumiy tugmalar ── */
-.check-btn,.submit-quiz-btn,.send-btn,.daily-btn,.dp-start-btn,.speak-record-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border:1px solid var(--c-accent-line);border-radius:var(--r-m);background:var(--c-accent);color:var(--c-on-accent);font-weight:650;font-stretch:108%;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--d-fast)}
-:is(.check-btn,.submit-quiz-btn,.send-btn,.daily-btn,.dp-start-btn,.speak-record-btn):hover{background:var(--c-accent-hover)}
-.toolbar-btn,.pn-btn,.back-btn,.month-nav-btn,.speak-2-btn,.qp-btn,.mode-btn,.tts-btn,.msg-action-btn,.dg-cert,.mic-btn,.mark-done-btn,.vocab-btn,.srs-btn,.mode-opt,.tutor-mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:8px 16px;border:1px solid var(--c-line-strong);border-radius:var(--r-s);background:none;color:var(--c-text);font-size:var(--fs-s);font-weight:550;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--d-fast),border-color var(--d-fast)}
-:is(.toolbar-btn,.pn-btn,.back-btn,.month-nav-btn,.speak-2-btn,.qp-btn,.mode-btn,.tts-btn,.msg-action-btn,.dg-cert,.mic-btn,.mark-done-btn,.vocab-btn,.srs-btn,.mode-opt,.tutor-mode-btn):not(:disabled):hover{border-color:var(--c-text);background:var(--c-surface-2)}
+.check-btn,.submit-quiz-btn,.send-btn,.daily-btn,.speak-record-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border:1px solid var(--c-accent-line);border-radius:var(--r-m);background:var(--c-accent);color:var(--c-on-accent);font-weight:650;font-stretch:108%;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--d-fast)}
+:is(.check-btn,.submit-quiz-btn,.send-btn,.daily-btn,.speak-record-btn):hover{background:var(--c-accent-hover)}
+.toolbar-btn,.pn-btn,.back-btn,.speak-2-btn,.qp-btn,.mode-btn,.tts-btn,.msg-action-btn,.mic-btn,.mark-done-btn,.vocab-btn,.srs-btn,.mode-opt,.tutor-mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:8px 16px;border:1px solid var(--c-line-strong);border-radius:var(--r-s);background:none;color:var(--c-text);font-size:var(--fs-s);font-weight:550;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--d-fast),border-color var(--d-fast)}
+:is(.toolbar-btn,.pn-btn,.back-btn,.speak-2-btn,.qp-btn,.mode-btn,.tts-btn,.msg-action-btn,.mic-btn,.mark-done-btn,.vocab-btn,.srs-btn,.mode-opt,.tutor-mode-btn):not(:disabled):hover{border-color:var(--c-text);background:var(--c-surface-2)}
 :is(.toolbar-btn,.mode-btn,.mode-opt,.tutor-mode-btn).active{border-color:var(--c-text);background:var(--c-text);color:var(--c-bg)}
 :is(.check-btn,.submit-quiz-btn,.toolbar-btn,.pn-btn,.send-btn):disabled{cursor:not-allowed;border-color:var(--c-line);background:none;color:var(--c-text-3)}
 .toolbar-btn,.tab{min-width:var(--tap)}
 summary{min-height:var(--tap);padding:8px 0}
 label:has(>input[type=radio],>input[type=checkbox]){min-height:var(--tap)}
-.pn-btn .ic,.back-btn .ic,.month-nav-btn .ic{width:1.1em;height:1.1em}
+.pn-btn .ic,.back-btn .ic{width:1.1em;height:1.1em}
 
 /* ── Sahifalar joylashuvi ── */
-#home{max-width:var(--w-page);margin:0 auto;padding:36px var(--gutter) 72px}
 #lesson{padding-bottom:72px}
 .lesson-nav,.lesson-header,.objectives,.tabs,.panel{width:calc(100% - 2*var(--gutter));max-width:var(--w-lesson);margin-inline:auto}
 .section-label{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:var(--fs-l);font-weight:600;font-stretch:112%;line-height:1.3}
 .progress-bar{height:4px;background:var(--c-line);overflow:hidden}
 .progress-fill{height:100%;background:var(--c-accent-text);transition:width var(--d-base)}
-
-/* ── Oy sahifasi ── */
-.home-hero{margin-top:28px}
-.home-hero .eyebrow{color:var(--c-accent-text);font-weight:600}
-.home-hero h1{margin:8px 0 14px;font-size:var(--fs-3xl);font-stretch:var(--fx-wide);letter-spacing:-.03em;line-height:1.04}
-.home-hero>p{max-width:62ch;color:var(--c-text-2)}
-.month-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.month-section{margin-top:44px}
-.month-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--c-line)}
-.mh-badge{color:var(--c-accent-text);font-weight:600}
-.mh-title{font-size:var(--fs-l);font-weight:600;font-stretch:112%}
-.mh-goal{margin-left:auto;color:var(--c-text-2);font-size:var(--fs-s)}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:16px}
-.lesson-card{position:relative;padding:20px 22px;border-radius:var(--r-l);background:var(--c-surface);cursor:pointer;transition:background-color var(--d-fast)}
-.lesson-card:hover{background:var(--c-surface-2)}
-.lc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--c-text-2);font-size:var(--fs-s)}
-.lc-icon{font-size:22px;line-height:1.3}
-.lc-done{display:none;margin-left:auto;color:var(--c-ok);font-weight:650}
-.lc-done.show{display:block}
-.lc-title{font-size:19px;font-weight:600;font-stretch:108%;line-height:1.3}
-.lc-sub{color:var(--c-text-2);font-size:var(--fs-s)}
-.lc-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:12px;color:var(--c-text-2);font-size:var(--fs-s)}
-.lc-locked{background:none;box-shadow:inset 0 0 0 1px var(--c-line)}
-.lc-locked .lc-title{color:var(--c-text-2)}
-.lc-lock-overlay{margin-top:12px;color:var(--c-text-2);font-size:var(--fs-s)}
 
 /* ── Dars sahifasi ── */
 .lesson-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 0}
@@ -221,7 +195,7 @@ label:has(>input[type=radio],>input[type=checkbox]){min-height:var(--tap)}
 input[type=range]{min-height:var(--tap);accent-color:var(--c-accent-text)}
 :is(input[type=checkbox],input[type=radio]){accent-color:var(--c-accent-text)}
 
-/* ── Bosh sahifa va statistika ── */
+/* ── Ilova ichidagi admin ── */
 .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
 .page-head h1{font-size:var(--fs-2xl)}
 .stat-row{display:flex;flex-wrap:wrap;gap:20px 0;margin-bottom:32px}
@@ -229,29 +203,6 @@ input[type=range]{min-height:var(--tap);accent-color:var(--c-accent-text)}
 .stat-item:first-child{padding-left:0;border:0}
 .stat-item dd{font-size:34px;font-weight:600;font-stretch:var(--fx-title);line-height:1.15}
 .stat-item dt{color:var(--c-text-2)}
-.dp{margin-bottom:28px;padding:8px 0 28px;border-bottom:1px solid var(--c-line)}
-.dp-body{display:flex;align-items:center;gap:36px}
-.dp-ring-w{position:relative;flex:none;width:120px;height:120px}
-.dp-ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;font-stretch:112%}
-.dp-ring-pct span{font-size:var(--fs-m);color:var(--c-text-2)}
-.dp-info{flex:1;min-width:0}
-.dp-nm{font-size:var(--fs-2xl);font-weight:600;font-stretch:var(--fx-title);letter-spacing:-.018em;line-height:var(--lh-tight)}
-.dp-badges,.dp-qs{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px;color:var(--c-text-2)}
-.dp-badges{color:var(--c-text);font-weight:550}
-.dp-dot{display:none}
-.dp-start{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px}
-.dp-start-btn{min-height:54px}
-.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:28px}
-.dg-c{position:relative;padding:20px 22px;border-radius:var(--r-l);background:var(--c-surface);transition:background-color var(--d-fast)}
-.dg-c:hover{background:var(--c-surface-2)}
-.dg-ct{font-size:19px;font-weight:600;font-stretch:108%;text-decoration:none}
-.dg-ct::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.dg-cs{color:var(--c-text-2);font-size:var(--fs-s)}
-.dg-cbar{height:4px;margin-top:18px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
-.dg-cbar div,.dm-f{height:100%;border-radius:inherit;background:var(--c-accent-text)}
-.dg-cst{display:flex;justify-content:space-between;margin-top:8px;color:var(--c-text-2);font-size:var(--fs-s)}
-.dg-cert{position:relative;width:100%;margin-top:14px}
-.dg-cert-all{margin:0 0 28px}
 .dx{margin-bottom:16px;padding:26px 28px 28px;border-radius:var(--r-xl);background:var(--c-surface)}
 .dx2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:16px}
 .dx2 .dx{margin:0;min-width:0}
@@ -262,26 +213,6 @@ input[type=range]{min-height:var(--tap);accent-color:var(--c-accent-text)}
 .dch-f{width:100%;max-width:48px;min-height:3px;border-radius:6px 6px 0 0;background:var(--c-accent-text)}
 .dch-l,.dch-v{color:var(--c-text-2);font-size:var(--fs-xs)}
 .dch-l{margin-top:8px}
-.dm{display:flex;align-items:center;gap:14px;min-height:40px}
-.dm-l{min-width:44px;font-weight:550}
-.dm-bg{flex:1;height:6px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
-.dm-v{min-width:44px;text-align:right}
-.dm-s{min-width:36px;color:var(--c-text-2);text-align:right}
-.dt-i,.da-i,.ds-i{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--c-line)}
-.dt-v{font-weight:600}
-.da-good span:first-child{color:var(--c-ok)}
-.da-warn span:first-child{color:var(--c-warn)}
-.ds-i{cursor:pointer}
-.ds-c{min-width:52px;padding:3px 8px;border-radius:var(--r-s);font-size:var(--fs-xs);font-weight:600;text-align:center}
-.ds-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ds-m{color:var(--c-text-2);font-size:var(--fs-s)}
-.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 32px}
-.dl-d{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--c-line);color:var(--c-text);text-decoration:none}
-.dl-d:hover .dl-n{text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:.3em}
-.dl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl-s{display:flex;color:var(--c-ok)}
-.tile{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;padding:16px 18px;border:0;border-radius:var(--r-l);background:var(--c-surface-2);color:var(--c-text);text-align:left}
-.tile:hover{background:var(--c-surface-3)}
 .th-btn{display:inline-flex;min-width:var(--tap);gap:6px;min-height:var(--tap);align-items:center;padding:0;border:0;background:none;font-weight:inherit;white-space:nowrap}
 .table td{overflow-wrap:normal}
 .table td{white-space:nowrap;vertical-align:middle}
@@ -295,35 +226,10 @@ input[type=range]{min-height:var(--tap);accent-color:var(--c-accent-text)}
 .bar-row b{font-weight:600}
 .bar-row .progress{grid-column:1/-1}
 
-/* Bugungi maqsad */
-.goal{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--c-line)}
-.goal-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 28px}
-.goal-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--c-text-2);font-size:var(--fs-s)}
-.goal-row b{color:var(--c-text);font-weight:600}
-.goal-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-
-/* Kunlik topshiriq */
-.daily-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:28px;padding:20px 24px;border-radius:var(--r-xl);background:var(--c-surface)}
-.daily-ic{display:none}
-.daily-body{flex:1;min-width:200px}
+/* Sertifikat oynasi */
 .daily-title{font-size:var(--fs-l);font-weight:600;font-stretch:112%;line-height:1.3}
-.daily-sub{color:var(--c-text-2)}
-.daily-streak{font-weight:600}
 .daily-modal{padding:20px 24px 24px}
 .daily-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 -10px 14px 0}
-.daily-dots{display:flex;flex:1;gap:4px}
-.daily-dots span{flex:1;height:4px;border-radius:var(--r-full);background:var(--c-line)}
-.daily-dots .past{background:var(--c-line-strong)}
-.daily-dots .cur{background:var(--c-accent-text)}
-.daily-lesson{color:var(--c-text-2);font-size:var(--fs-s)}
-.daily-q{margin:4px 0 20px;font-size:var(--fs-l);font-weight:600;line-height:1.35}
-.daily-opts{display:grid;gap:10px}
-.daily-foot{display:flex;justify-content:flex-end;min-height:48px;margin-top:20px}
-.daily-loading{padding:32px 0;color:var(--c-text-2);text-align:center}
-.daily-result{padding:16px 0 4px;text-align:center}
-.daily-score{font-size:var(--fs-3xl);font-weight:600;font-stretch:var(--fx-wide);line-height:1.1}
-.daily-msg{margin-top:8px;font-size:var(--fs-l)}
-.daily-note{margin-bottom:24px;color:var(--c-text-2)}
 .cert-img{display:block;width:100%;height:auto;margin-bottom:20px;border-radius:var(--r-s)}
 .cert-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
 
@@ -400,9 +306,6 @@ body>[id$="Modal"] :is(input,select,textarea){min-width:0;max-width:100%}
 @keyframes xp-pop{0%{opacity:0;transform:translate(-50%,-12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 
 @media(max-width:760px){
-  #home{padding-top:20px}
-  .home-hero h1{font-size:var(--fs-3xl)}
-  .mh-goal{margin-left:0}
   .lesson-breadcrumb{display:none} /* oy va hafta sarlavha ostida ham bor */
   .lesson-counter{margin-left:auto}
   .prev-next{flex:1 0 100%}.prev-next .pn-btn{flex:1}
@@ -412,15 +315,9 @@ body>[id$="Modal"] :is(input,select,textarea){min-width:0;max-width:100%}
   .ex-input{width:100%}
   .panel-nav{grid-template-columns:1fr 1fr}.pn-step{display:none}.panel-nav .pn-btn{width:100%}
   .mark-done-btn,.vocab-btn,.srs-btn,.submit-quiz-btn{width:100%}
-  .dp-body{align-items:flex-start;gap:18px}
-  .dp-ring-w{width:84px;height:84px}.dp-ring-w svg{width:84px;height:84px}.dp-ring-pct{font-size:22px}
-  .dp-start-btn{width:100%}
   .dx{padding:22px 18px 24px}
-  .dg{grid-template-columns:1fr}
   .stat-row{display:grid;grid-template-columns:1fr 1fr}
   .stat-item{min-width:0;padding:0;border:0}
-  .daily-card{padding:20px 18px}
-  .daily-card .daily-btn{width:100%}
   body>[id$="Modal"]:not(.modal,.tutor-modal),body>.daily-overlay{padding:0!important;align-items:flex-end!important}
   body>[id$="Modal"]:not(.modal,.tutor-modal)>div,.daily-modal{max-width:none!important;max-height:92dvh!important;border-radius:var(--r-xl) var(--r-xl) 0 0!important;padding-bottom:var(--sab)}
   body>#ieltsModal>div{max-width:none!important}
