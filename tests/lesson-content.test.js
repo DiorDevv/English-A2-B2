@@ -126,6 +126,17 @@ describe('to\'liq gapni tekshirish', () => {
     ['We went home.', 'We went home home', false],
   ])('%s <- %s: %s', (a, text, ok) => expect(sentence(a, text).ok).toBe(ok));
 
+  it('gotten va darslardagi boshqa V3 lar: had qisqaradi, would + V1 bilan adashmaydi', () => {
+    const verbs = { get: 'gotten', take: 'taken', wake: 'woken', eat: 'eaten', drive: 'driven', see: 'seen', forget: 'forgotten', know: 'known', tell: 'told', lose: 'lost', sleep: 'slept', buy: 'bought', write: 'written' };
+    for (const [v1, v3] of Object.entries(verbs)) {
+      const had = `I had ${v3} it.`, would = `I would ${v1} it.`;
+      expect([[had, v3], [would, v1], [had, v1], [would, v3]].map(([right, v]) => sentence(right, `I'd ${v} it`).ok), v3).toEqual([true, true, false, false]);
+    }
+    expect(sentence('They might have gotten lost.', "They might've gotten lost").ok).toBe(true);
+    expect(sentence('She has gotten up.', "She's gotten up").ok).toBe(true);
+    expect(sentence('If I had gotten up earlier, I would go.', "If I'd get up earlier, I'd go").ok).toBe(false);
+  });
+
   it('xatoda farq qilgan so\'zlar ikki tomonda ham belgilanadi, qisqartma belgilanmaydi', () => {
     const r = sentence("She didn't go to school.", 'She did not went to school'), off = list => list.filter(w => w.off).map(w => w.t);
     expect([off(r.diff.given), off(r.diff.right)]).toEqual([['went'], ['go']]);

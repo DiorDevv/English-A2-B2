@@ -149,7 +149,7 @@ const setOf=s=>new Set(s.split(' '));
 const NOT_VERBS=setOf('is are was were do does did have has had would should could must might need');
 const PRONOUNS=setOf('i you he she it we they that there who');
 const S_WORDS=setOf('he she it that there here who what where when how why this everyone everybody someone somebody');
-const PERFECT=setOf('been gone done got had made seen taken given written known come become begun broken brought built bought caught chosen cost cut drawn driven drunk eaten fallen felt found flown forgotten grown heard held hit hurt kept left lent let lost meant met paid put read ridden risen run said sent set shown shut sung sat slept spoken spent stood stolen swum taught told thought thrown understood woken worn won');
+const PERFECT=setOf('been gone done got gotten had made seen taken given written known come become begun broken brought built bought caught chosen cost cut drawn driven drunk eaten fallen felt found flown forgotten grown heard held hit hurt kept left lent let lost meant met paid put read ridden risen run said sent set shown shut sung sat slept spoken spent stood stolen swum taught told thought thrown understood woken worn won');
 const SAME_FORM=setOf('come become cost cut hit hurt let put read run set shut'); // asl shakli ham shu
 const BETWEEN=setOf('not never just already always recently ever also only still');
 
