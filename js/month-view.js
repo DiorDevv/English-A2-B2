@@ -6,12 +6,13 @@ const MONTH_ABOUT={
   4:'Nisbiy gaplar, bog\'lovchilar, shart gaplarning 3-turi va murakkab modal fe\'llar.'
 };
 
+const placeText=p=>p.retry?'Mashq: xatolarni qaytarish':p.name+(p.of?` ${p.got}/${p.of}`:' bosqichida');
 function monthRow(l,now,a){
   const st=lessonStatus(l.id),place=lessonPlace(l.id),score=(getStats().scores||{})[l.id],lock=st==='lock';
   const state={
     done:()=>`${icon('check')}Tugatildi`,
     lock:()=>`${icon('lock')}Avval ${l.id-1}-darsni tugating`,
-    now:()=>l.id===now&&a.retake?'Test 80% ga yetmadi':place.retry?'Mashq: xatolarni qaytarish':place.name+(place.of?` ${place.got}/${place.of}`:' bosqichida'),
+    now:()=>l.id===now&&a.retake?'Test 80% ga yetmadi':`<span data-place="${l.id}">${placeText(place)}</span>`,
     todo:()=>l.id===now?'Keyingi dars':'Ochiq'
   }[st]();
   const inner=`<span class="mo-n">${l.id}</span>
@@ -40,5 +41,6 @@ function renderMonth(n){
   <nav class="mo-nav" aria-label="Boshqa oylar">${side(n-1,'prev')}${side(n+1,'next')}</nav>`;
   if(el._html===html)return;
   el._html=html;el.innerHTML=html;
-  fillMinutes(el);
+  // daqiqalar uchun oy yuklangach savollar soni ham ma'lum bo'ladi
+  fillMinutes(el).then(()=>el.querySelectorAll('[data-place]').forEach(x=>{const p=lessonPlace(+x.dataset.place);if(p)x.textContent=placeText(p)}));
 }

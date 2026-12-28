@@ -10,14 +10,27 @@ function lessonStatus(id){
   if(isLessonLocked(id))return'lock';
   return LessonState.view(id).exists?'now':'todo';
 }
-/* Boshlangan darsning joyi: {step, name:'Mashq', got:6, of:10, retry}. Sonlar faqat mashq va testda bor.
+/* Yuklangan darslardagi savollar soni: {id:{ex,qz}}. Dars yoki oy qayerdadir yuklanganda to'ladi, o'zi so'rov yubormaydi */
+const _questionCounts={};
+function noteCounts(l){
+  if(l&&Array.isArray(l.exercises))_questionCounts[l.id]={ex:l.exercises.reduce((n,e)=>n+(e.questions||[]).length,0),qz:(l.quiz||[]).length};
+  return l;
+}
+(function(){
+  const one=window.getLesson,month=window.getLessonMonth;
+  window.getLesson=id=>one(id).then(noteCounts);
+  window.getLessonMonth=n=>month(n).then(list=>{list.forEach(noteCounts);return list});
+})();
+
+/* Boshlangan darsning joyi: {step, name:'Mashq', got:6, of:25, retry}. Sonlar faqat mashq va testda bor.
+   of haqiqiy darsdan olinadi: saqlangan ex eski, qisqa bo'lishi mumkin (savollar 10 → 25). Dars yuklanmagan bo'lsa mashqda of=0: umumiy son aytilmaydi.
    retry: pleyer xato savollarni qaytaryapti (at.mashq = 1000 + savol raqami) */
 function lessonPlace(id){
-  const v=LessonState.view(id);
+  const counts=_questionCounts[id],v=LessonState.view(id,counts);
   if(!v.exists)return null;
   const step=v.step||'boshlash';
   const [marks,blank]=step==='mashq'?[v.ex||'','0']:step==='test'?[v.qz||'','-']:['',''];
-  return{step,name:STEP_NAME[step],got:[...marks].filter(c=>c!==blank).length,of:marks.length,retry:step==='mashq'&&((v.at||{}).mashq||0)>=1000};
+  return{step,name:STEP_NAME[step],got:[...marks].filter(c=>c!==blank).length,of:step==='mashq'&&!counts?0:marks.length,retry:step==='mashq'&&((v.at||{}).mashq||0)>=1000};
 }
 
 /* So'nggi 7 kun: tugagan dars, o'tilgan test va gapirish mashqlari */
