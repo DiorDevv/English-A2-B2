@@ -184,6 +184,240 @@
             "why": "will + not = won't, undan keyin be asl shaklda turadi: We won't be late."
           }
         ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men tug'ilgan kuningizni unutmayman. (va'da)",
+            "a": "I won't forget your birthday.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [],
+            "why": "Kelajakdagi inkor: won't + asl shakl. I don't forget odatni bildiradi, bu yerda esa va'da."
+          },
+          {
+            "q": "Ular qayerda yashamoqchi?",
+            "a": "Where are they going to live?",
+            "extra": [
+              "do"
+            ],
+            "alt": [],
+            "why": "Tartib: Where + are + ega + going to + asl fe'l. going to bilan do emas, are kerak."
+          },
+          {
+            "q": "U (erkak) mashinasini sotmoqchi.",
+            "a": "He is going to sell his car.",
+            "extra": [
+              "selling"
+            ],
+            "alt": [],
+            "why": "going to dan keyin asl shakl keladi: going to sell. selling ortiqcha."
+          },
+          {
+            "q": "Menimcha, jamoamiz yutadi.",
+            "a": "I think our team will win.",
+            "extra": [
+              "wins"
+            ],
+            "alt": [
+              "Our team will win I think"
+            ],
+            "rule": 1,
+            "why": "Shaxsiy taxmin: I think + will. will dan keyin fe'lga -s qo'shilmaydi: will win."
+          },
+          {
+            "q": "Ertaga bizga qo'ng'iroq qilasizmi?",
+            "a": "Will you call us tomorrow?",
+            "extra": [
+              "to"
+            ],
+            "alt": [
+              "Tomorrow will you call us"
+            ],
+            "why": "So'roq: Will + ega + asl fe'l. will dan keyin to kelmaydi: Will you call?"
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Biz ehtimol kech yetib kelamiz.",
+            "a": "We will probably arrive late.",
+            "alt": [
+              "We will probably be late",
+              "We will probably come late",
+              "We will probably get there late",
+              "Probably we will arrive late",
+              "Probably we will be late",
+              "Probably we will come late",
+              "Maybe we will arrive late",
+              "Maybe we will be late",
+              "Maybe we will come late",
+              "Perhaps we will arrive late",
+              "Perhaps we will be late",
+              "Perhaps we will come late",
+              "We will likely arrive late",
+              "We will likely be late",
+              "We are probably going to arrive late",
+              "We are probably going to be late"
+            ],
+            "rule": 1,
+            "why": "Taxmin: will. probably odatda will dan keyin, asosiy fe'ldan oldin turadi."
+          },
+          {
+            "q": "Ular turmush qurmoqchi.",
+            "a": "They are going to get married.",
+            "alt": [
+              "They are going to marry",
+              "They are getting married",
+              "They are planning to get married"
+            ],
+            "rule": 1,
+            "why": "Oldindan qilingan reja: are going to + asl shakl. Tez nutqda going to ko'pincha \"gonna\" bo'lib eshitiladi."
+          },
+          {
+            "q": "Men hech kimga aytmayman.",
+            "a": "I won't tell anyone.",
+            "alt": [
+              "I won't tell anyone about it",
+              "I won't tell anyone about this",
+              "I won't tell anybody",
+              "I won't tell anybody about it",
+              "I won't tell anybody about this",
+              "I will tell no one",
+              "I will tell nobody",
+              "I'm not going to tell anyone",
+              "I'm not going to tell anybody"
+            ],
+            "why": "won't = will not. Uni want bilan adashtirmang: won't dan keyin darrov asl fe'l keladi."
+          },
+          {
+            "q": "Bugun kechqurun ovqat pishirmoqchimisiz?",
+            "a": "Are you going to cook tonight?",
+            "alt": [
+              "Are you going to cook this evening",
+              "Are you going to cook dinner tonight",
+              "Are you going to cook dinner this evening",
+              "Are you going to make dinner tonight",
+              "Are you going to make dinner this evening",
+              "Are you going to cook a meal tonight",
+              "Are you going to cook a meal this evening",
+              "Are you going to cook food tonight",
+              "Are you going to cook food this evening"
+            ],
+            "why": "So'roq Are bilan boshlanadi: Are you going to cook? to dan keyin cooking emas, cook keladi."
+          },
+          {
+            "q": "Poyezd o'n daqiqadan keyin jo'naydi.",
+            "a": "The train will leave in ten minutes.",
+            "alt": [
+              "The train will leave in 10 minutes",
+              "The train will depart in ten minutes",
+              "The train will depart in 10 minutes",
+              "The train leaves in ten minutes",
+              "The train leaves in 10 minutes",
+              "The train departs in ten minutes",
+              "The train departs in 10 minutes",
+              "The train is leaving in ten minutes",
+              "The train is leaving in 10 minutes",
+              "The train is departing in ten minutes",
+              "The train is departing in 10 minutes",
+              "The train is going to leave in ten minutes",
+              "The train is going to leave in 10 minutes",
+              "In ten minutes the train will leave",
+              "In ten minutes the train leaves",
+              "In 10 minutes the train will leave",
+              "In 10 minutes the train leaves"
+            ],
+            "why": "will + asl shakl: will leave. \"o'n daqiqadan keyin\" bu yerda in ten minutes bo'ladi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalanib, will yoki going to bilan yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Ular ertaga kelmaydi. (will, come)",
+            "a": "They won't come tomorrow.",
+            "alt": [
+              "Tomorrow they won't come",
+              "They won't be coming tomorrow",
+              "Tomorrow they won't be coming"
+            ],
+            "why": "Kelajakdagi inkor: won't + asl shakl. They don't come odatni bildiradi, bitta kelajak voqeani emas."
+          },
+          {
+            "q": "Biz yangi uy sotib olmoqchimiz. (going to, buy)",
+            "a": "We are going to buy a new house.",
+            "alt": [
+              "We are going to buy a new home"
+            ],
+            "why": "\"-moqchi\" niyatni bildiradi: are going to + buy. are ni tushirib qoldirish — tipik xato."
+          },
+          {
+            "q": "U bizga yordam beradimi? (will, help)",
+            "a": "Will he help us?",
+            "alt": [
+              "Will he help us out",
+              "Will she help us",
+              "Will she help us out"
+            ],
+            "why": "So'roqda Will egadan oldin keladi, fe'l asl shaklda: help. helps deyilmaydi."
+          },
+          {
+            "q": "U shifokor bo'lmoqchi emas. (going to, be)",
+            "a": "He isn't going to be a doctor.",
+            "alt": [
+              "He isn't going to become a doctor",
+              "She isn't going to be a doctor",
+              "She isn't going to become a doctor",
+              "He's not going to be a doctor",
+              "He's not going to become a doctor",
+              "She's not going to be a doctor",
+              "She's not going to become a doctor"
+            ],
+            "why": "Inkor: isn't + going to + asl shakl. Kasb oldidan a kerak: a doctor."
+          },
+          {
+            "q": "Menimcha, bu film sizga yoqadi. (will, like)",
+            "a": "I think you will like this movie.",
+            "alt": [
+              "I think you will like this film",
+              "I think you will enjoy this movie",
+              "I think you will enjoy this film",
+              "I think you will love this movie",
+              "I think you will love this film",
+              "I think that you will like this movie",
+              "I think that you will like this film",
+              "I think that you will enjoy this movie",
+              "I think that you will enjoy this film",
+              "I think that you will love this movie",
+              "I think that you will love this film",
+              "You will like this movie I think",
+              "You will like this film I think",
+              "You will enjoy this movie I think",
+              "You will enjoy this film I think",
+              "In my opinion you will like this movie",
+              "In my opinion you will like this film",
+              "In my opinion you will enjoy this movie",
+              "In my opinion you will enjoy this film"
+            ],
+            "rule": 1,
+            "why": "Dalilsiz shaxsiy fikr: I think + will. Inglizchada ega — you: you will like, this movie will like you emas."
+          }
+        ]
       }
     ],
     "quiz": [
@@ -412,7 +646,95 @@
       "Biror kishiga va'da bering va taklif qiling (will ishlatib)"
     ],
     "modelAnswer": "Next year, I am going to enter university. I am going to study computer science. I will work hard to get good grades. I will practice English every day. I think I will achieve all my goals.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Future — will vs going to. Rules: 1) Explain in Uzbek. 2) 'going to' = plans/evidence, 'will' = spontaneous/predictions. 3) Cover 'shall' for offers/suggestions. 4) Contrast: 'I'll help' (spontaneous) vs 'I'm going to help' (planned). 5) Ask about future plans and spontaneous decisions."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Future — will vs going to. Rules: 1) Explain in Uzbek. 2) 'going to' = plans/evidence, 'will' = spontaneous/predictions. 3) Cover 'shall' for offers/suggestions. 4) Contrast: 'I'll help' (spontaneous) vs 'I'm going to help' (planned). 5) Ask about future plans and spontaneous decisions.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "Kimdir eshikni taqillatdi. Siz shu zahoti: \"Men ochaman!\" deysiz. Qaysi gap to'g'ri?",
+        "opts": [
+          "I open it!",
+          "I'll open it!",
+          "I opening it!"
+        ],
+        "a": 1,
+        "why": "Shu zahoti qilingan qaror will bilan aytiladi: I'll open it! O'zbekcha \"ochaman\" ni I open deb tarjima qilish — tipik xato."
+      },
+      {
+        "rule": 1,
+        "q": "Look! The glass is going to fall! Nega bu gapda going to ishlatilgan?",
+        "opts": [
+          "Gapiruvchi va'da beryapti",
+          "Gapiruvchi oldindan reja qilgan",
+          "Stakan tushib ketishi ko'rinib turibdi"
+        ],
+        "a": 2,
+        "why": "Ko'z oldida aniq dalil bor, shuning uchun going to. Dalilsiz shaxsiy taxminda odatda will ishlatiladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Biz yutqazmaymiz\" (kelajak) inglizcha qanday bo'ladi?",
+        "opts": [
+          "We won't lose.",
+          "We don't will lose.",
+          "We will don't lose."
+        ],
+        "a": 0,
+        "why": "will ning inkori won't (will not), undan keyin asl shakl: won't lose. don't bilan will birga kelmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz uni taklif qilmoqchimisiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Do you going to invite her?",
+          "Are you going to invite her?",
+          "Are you going invite her?"
+        ],
+        "a": 1,
+        "why": "So'roqda am/is/are oldinga chiqadi: Are you going to. Do ishlatilmaydi, to ni ham tushirib bo'lmaydi."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Qaror qachon qilingan?",
+        "now": 45,
+        "rows": [
+          {
+            "en": "I'm going to visit my aunt on Sunday.",
+            "uz": "Yakshanba kuni xolamnikiga bormoqchiman (oldin qaror qilganman).",
+            "marks": [
+              {
+                "type": "point",
+                "at": 15,
+                "label": "qaror"
+              },
+              {
+                "type": "point",
+                "at": 80,
+                "label": "on Sunday"
+              }
+            ]
+          },
+          {
+            "en": "Wait, I'll help you!",
+            "uz": "To'xtang, men yordam beraman! (hozir qaror qildim)",
+            "marks": [
+              {
+                "type": "point",
+                "at": 45,
+                "label": "qaror"
+              },
+              {
+                "type": "point",
+                "at": 72,
+                "label": "help"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 9,
@@ -622,6 +944,314 @@
             ],
             "rule": 3,
             "why": "Birovdan yordam so'rashda Can you yoki Could you ishlatiladi. May bilan esa o'zimizga ruxsat so'raymiz: May I...?"
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U (erkak) gitara chala oladi.",
+            "a": "He can play the guitar.",
+            "extra": [
+              "plays"
+            ],
+            "alt": [],
+            "why": "can dan keyin asl shakl keladi: can play. Ega he bo'lsa ham -s qo'shilmaydi."
+          },
+          {
+            "q": "Men kecha kechasi uxlay olmadim.",
+            "a": "I couldn't sleep last night.",
+            "extra": [
+              "can't"
+            ],
+            "alt": [
+              "Last night I couldn't sleep"
+            ],
+            "why": "last night — o'tgan vaqt, shuning uchun couldn't. can't hozirgi zamon."
+          },
+          {
+            "q": "Sekinroq gapirsangiz bo'ladimi?",
+            "a": "Could you speak more slowly?",
+            "extra": [
+              "to"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Muloyim so'rov: Could you + asl shakl. Modal fe'ldan keyin to kelmaydi."
+          },
+          {
+            "q": "Ular bugun kelmasligi mumkin.",
+            "a": "They might not come today.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [
+              "Today they might not come"
+            ],
+            "rule": 4,
+            "why": "Ehtimolning inkori: might not + asl shakl. Modal fe'l bilan don't ishlatilmaydi."
+          },
+          {
+            "q": "Sumkalarimizni shu yerda qoldirsak bo'ladimi?",
+            "a": "Can we leave our bags here?",
+            "extra": [
+              "do"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Ruxsat so'rash: Can + ega + asl fe'l. can o'zi so'roq yasaydi, do kerak emas."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Meni eshityapsizmi?",
+            "a": "Can you hear me?",
+            "alt": [
+              "Do you hear me",
+              "Are you able to hear me"
+            ],
+            "why": "Eshitish, ko'rish haqida ko'pincha can bilan so'raladi: Can you hear me? Do you can deyilmaydi."
+          },
+          {
+            "q": "Ruchkangizni olib tursam maylimi?",
+            "a": "May I borrow your pen?",
+            "alt": [
+              "May I borrow your pen please",
+              "May I take your pen",
+              "May I take your pen please",
+              "May I use your pen",
+              "May I use your pen please",
+              "Can I borrow your pen",
+              "Can I borrow your pen please",
+              "Can I take your pen",
+              "Can I take your pen please",
+              "Can I use your pen",
+              "Can I use your pen please",
+              "Could I borrow your pen",
+              "Could I borrow your pen please",
+              "Could I take your pen",
+              "Could I take your pen please",
+              "Could I use your pen",
+              "Could I use your pen please"
+            ],
+            "rule": 2,
+            "why": "May I...? — rasmiy ruxsat so'rash. Undan keyin asl shakl: borrow."
+          },
+          {
+            "q": "Biz bugun kechqurun uyda qolishimiz mumkin.",
+            "a": "We might stay at home tonight.",
+            "alt": [
+              "We might stay home tonight",
+              "We might stay home this evening",
+              "We might stay at home this evening",
+              "We may stay home tonight",
+              "We may stay home this evening",
+              "We may stay at home tonight",
+              "We may stay at home this evening",
+              "We could stay home tonight",
+              "We could stay home this evening",
+              "We could stay at home tonight",
+              "We could stay at home this evening",
+              "Tonight we might stay home",
+              "Tonight we might stay at home",
+              "Tonight we may stay home",
+              "Tonight we may stay at home",
+              "Tonight we could stay home",
+              "Tonight we could stay at home",
+              "This evening we might stay home",
+              "This evening we might stay at home",
+              "This evening we may stay home",
+              "This evening we may stay at home",
+              "This evening we could stay home",
+              "This evening we could stay at home"
+            ],
+            "rule": 4,
+            "why": "might — balki, aniq emas. Undan keyin asl shakl keladi, to qo'yilmaydi: might stay."
+          },
+          {
+            "q": "Bobom to'rt tilda gapira olardi.",
+            "a": "My grandfather could speak four languages.",
+            "alt": [
+              "My grandfather could speak 4 languages",
+              "My grandfather could speak in four languages",
+              "My grandfather could speak in 4 languages",
+              "My grandfather was able to speak four languages",
+              "My grandfather was able to speak 4 languages",
+              "My grandfather was able to speak in four languages",
+              "My grandfather was able to speak in 4 languages",
+              "My grandpa could speak four languages",
+              "My grandpa could speak 4 languages",
+              "My grandpa could speak in four languages",
+              "My grandpa could speak in 4 languages",
+              "My grandpa was able to speak four languages",
+              "My grandpa was able to speak 4 languages",
+              "My grandpa was able to speak in four languages",
+              "My grandpa was able to speak in 4 languages",
+              "My granddad could speak four languages",
+              "My granddad could speak 4 languages",
+              "My granddad could speak in four languages",
+              "My granddad could speak in 4 languages",
+              "My granddad was able to speak four languages",
+              "My granddad was able to speak 4 languages",
+              "My granddad was able to speak in four languages",
+              "My granddad was able to speak in 4 languages"
+            ],
+            "why": "O'tmishdagi qobiliyat: could + asl shakl. could dagi l talaffuz qilinmaydi."
+          },
+          {
+            "q": "Eshikni yopib yuborsangiz bo'ladimi?",
+            "a": "Could you close the door, please?",
+            "alt": [
+              "Could you close the door",
+              "Could you close the door please",
+              "Could you shut the door",
+              "Could you shut the door please",
+              "Can you close the door",
+              "Can you close the door please",
+              "Can you shut the door",
+              "Can you shut the door please",
+              "Would you close the door",
+              "Would you close the door please",
+              "Would you shut the door",
+              "Would you shut the door please",
+              "Could you please close the door",
+              "Could you please shut the door",
+              "Can you please close the door",
+              "Can you please shut the door",
+              "Would you please close the door",
+              "Would you please shut the door"
+            ],
+            "rule": 3,
+            "why": "Could you...? — muloyim so'rov, please uni yanada yumshatadi. Could you to close deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi modal fe'l va so'zdan foydalanib yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Men bu savolga javob bera olmayman. (can, answer)",
+            "a": "I can't answer this question.",
+            "alt": [
+              "I cannot answer this question",
+              "I can not answer this question",
+              "I can't answer that question",
+              "I can't answer the question",
+              "I can't give an answer to this question"
+            ],
+            "why": "Inkor: can't + asl shakl. answer fe'lidan keyin to kelmaydi: answer this question."
+          },
+          {
+            "q": "U besh yoshida o'qiy olardi. (could, read)",
+            "a": "He could read when he was five.",
+            "alt": [
+              "He could read when he was five years old",
+              "He could read when he was 5",
+              "He could read when he was 5 years old",
+              "She could read when she was five",
+              "She could read when she was five years old",
+              "She could read when she was 5",
+              "She could read when she was 5 years old",
+              "When he was five he could read",
+              "When he was five years old he could read",
+              "When he was 5 he could read",
+              "When he was 5 years old he could read",
+              "When she was five she could read",
+              "When she was five years old she could read",
+              "When she was 5 she could read",
+              "When she was 5 years old she could read",
+              "He could read at five",
+              "He could read at 5",
+              "He could read at the age of five",
+              "He could read at the age of 5",
+              "He could read at age five",
+              "He could read at age 5",
+              "She could read at five",
+              "She could read at 5",
+              "She could read at the age of five",
+              "She could read at the age of 5",
+              "She could read at age five",
+              "She could read at age 5",
+              "At five he could read",
+              "At 5 he could read",
+              "At the age of five he could read",
+              "At the age of 5 he could read",
+              "At age five he could read",
+              "At age 5 he could read",
+              "At five she could read",
+              "At 5 she could read",
+              "At the age of five she could read",
+              "At the age of 5 she could read",
+              "At age five she could read",
+              "At age 5 she could read",
+              "He could read at five years old",
+              "He could read at 5 years old",
+              "She could read at five years old",
+              "She could read at 5 years old"
+            ],
+            "why": "O'tmishdagi qobiliyat: could + asl shakl. Yosh have bilan emas, be bilan aytiladi: was five."
+          },
+          {
+            "q": "Ismingizni yozsangiz bo'ladimi? (could, write)",
+            "a": "Could you write your name?",
+            "alt": [
+              "Could you write your name please",
+              "Could you write down your name",
+              "Could you write down your name please",
+              "Could you please write your name",
+              "Could you please write your name please",
+              "Could you please write down your name",
+              "Could you please write down your name please",
+              "Could you write your name down",
+              "Could you write your name down please",
+              "Could you please write your name down",
+              "Could you please write your name down please",
+              "Could you write your name here",
+              "Could you write your name for me",
+              "Please could you write your name",
+              "Please could you write down your name",
+              "Could you write your name here please",
+              "Could you please write your name here"
+            ],
+            "rule": 3,
+            "why": "Muloyim so'rov: Could you + asl shakl. Could you to write yoki Do you could deyilmaydi."
+          },
+          {
+            "q": "U band bo'lishi mumkin. (might, busy)",
+            "a": "He might be busy.",
+            "alt": [
+              "She might be busy"
+            ],
+            "rule": 4,
+            "why": "might dan keyin be keladi: might be busy. He might busy da fe'l yetishmaydi, might is esa xato."
+          },
+          {
+            "q": "Derazani yopsam maylimi? (may, close)",
+            "a": "May I close the window?",
+            "alt": [
+              "May I close the window please",
+              "May I shut the window",
+              "May I shut the window please",
+              "May I please close the window",
+              "May I please close the window please",
+              "May I please shut the window",
+              "May I please shut the window please"
+            ],
+            "rule": 2,
+            "why": "Rasmiy ruxsat so'rash: May I + asl shakl. May I to close deyilmaydi."
           }
         ]
       }
@@ -870,7 +1500,98 @@
       "Ruxsat so'rang (can, could, may)"
     ],
     "modelAnswer": "I can speak English and a little Russian. I can't play any musical instruments. I could run very fast when I was at school. Could you help me practice my English? I might visit an English-speaking country next year.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 1 — can, could, may, might. Rules: 1) Explain in Uzbek. 2) can = ability/ informal permission, could = past ability/polite. 3) may = formal permission, might = weak possibility. 4) Emphasize: no -s/-ed after modals. 5) 'be able to' = can in other tenses. 6) Ask about abilities and possibilities."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 1 — can, could, may, might. Rules: 1) Explain in Uzbek. 2) can = ability/ informal permission, could = past ability/polite. 3) may = formal permission, might = weak possibility. 4) Emphasize: no -s/-ed after modals. 5) 'be able to' = can in other tenses. 6) Ask about abilities and possibilities.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Men bolaligimda suza olmasdim\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I couldn't swim as a child.",
+          "I didn't could swim as a child.",
+          "I can't swim as a child."
+        ],
+        "a": 0,
+        "why": "O'tmishdagi qobiliyatning inkori couldn't. could bilan didn't ishlatilmaydi, can't esa hozirgi zamon."
+      },
+      {
+        "rule": 1,
+        "q": "\"U kelasi yili mashina hayday oladi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She will can drive next year.",
+          "She will able to drive next year.",
+          "She will be able to drive next year."
+        ],
+        "a": 2,
+        "why": "will dan keyin can kelmaydi, o'rniga be able to ishlatiladi. be ni tushirib qoldirib bo'lmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "Rasmiy majlisda savol bermoqchisiz. Qaysi gap eng rasmiy?",
+        "opts": [
+          "Can I ask a question?",
+          "May I ask a question?",
+          "I can ask a question?"
+        ],
+        "a": 1,
+        "why": "May I...? — ruxsat so'rashning rasmiy shakli. Can I...? kundalik nutqqa xos."
+      },
+      {
+        "rule": 2,
+        "q": "\"Suratga olsam bo'ladimi?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Can I take a photo?",
+          "Do I can take a photo?",
+          "Can I to take a photo?"
+        ],
+        "a": 0,
+        "why": "So'roqda can o'zi oldinga chiqadi, do kerak emas. can dan keyin to ham kelmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "Suhbatdoshingizdan gapini takrorlashni muloyim so'ramoqchisiz. Qaysi gap to'g'ri?",
+        "opts": [
+          "May you repeat that, please?",
+          "Could you to repeat that, please?",
+          "Could you repeat that, please?"
+        ],
+        "a": 2,
+        "why": "Muloyim so'rov: Could you + asl shakl. May you bilan so'rov aytilmaydi, may bilan o'zingizga ruxsat so'raysiz: May I...?"
+      },
+      {
+        "rule": 3,
+        "q": "Mehmonning sumkasi og'ir. Siz: Can I carry your bag? deysiz. Bu nima?",
+        "opts": [
+          "Qobiliyat haqida savol",
+          "Yordam taklifi",
+          "Ehtimollik"
+        ],
+        "a": 1,
+        "why": "Can I...? bilan yordam taklif qilinadi: \"Sumkangizni ko'tarib beraymi?\""
+      },
+      {
+        "rule": 4,
+        "q": "\"U kasal bo'lishi mumkin\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "He might is sick.",
+          "He mights be sick.",
+          "He might be sick."
+        ],
+        "a": 2,
+        "why": "might dan keyin asl shakl keladi, is ning asl shakli esa be: might be. Modal fe'lga -s qo'shilmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "The store may be closed. Bu gap nimani bildiradi?",
+        "opts": [
+          "Do'kon yopiq bo'lishi mumkin",
+          "Do'kon aniq yopiq",
+          "Do'kon kecha yopiq edi"
+        ],
+        "a": 0,
+        "why": "may be — ehtimol, gapiruvchi aniq bilmaydi. Aniq bo'lsa is closed deyiladi."
+      }
+    ]
   },
   {
     "id": 10,
@@ -1066,6 +1787,318 @@
             "q": "You ___ use your phone while driving.",
             "a": "mustn't",
             "why": "Haydash paytida telefon ishlatish taqiqlangan, shuning uchun mustn't. Bu ixtiyoriy ish emas."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U (ayol) erta uyg'onishi shart emas.",
+            "a": "She doesn't have to wake up early.",
+            "extra": [
+              "has"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Shart emas — doesn't have to. doesn't bor joyda has emas, asl shakl have keladi."
+          },
+          {
+            "q": "Bu eshikni ochish mumkin emas.",
+            "a": "You mustn't open this door.",
+            "extra": [
+              "to"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Taqiq: mustn't + asl shakl. must va mustn't dan keyin to qo'yilmaydi, shuning uchun to ortiqcha."
+          },
+          {
+            "q": "Biz ikki soat kutishga majbur bo'ldik.",
+            "a": "We had to wait for two hours.",
+            "extra": [
+              "must"
+            ],
+            "alt": [
+              "For two hours we had to wait",
+              "We had to wait two hours"
+            ],
+            "rule": 4,
+            "why": "O'tgan zamondagi majburiyat had to bilan aytiladi. must hozirgi zamon uchun, shuning uchun u ortiqcha."
+          },
+          {
+            "q": "Taksi olaylikmi?",
+            "a": "Shall we take a taxi?",
+            "extra": [
+              "to"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Taklif: Shall we + asl shakl. Shall modal fe'l, undan keyin to kelmaydi."
+          },
+          {
+            "q": "Siz burchlaringizni e'tiborsiz qoldirmasligingiz kerak.",
+            "a": "You shouldn't neglect your duties.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "should ning inkori shouldn't bo'ladi. don't should deyilmaydi, shuning uchun don't ortiqcha."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Biz qoidalarga amal qilishimiz kerak.",
+            "a": "We have to follow the rules.",
+            "alt": [
+              "We have to follow rules",
+              "We have to obey the rules",
+              "We have to obey rules",
+              "We must follow the rules",
+              "We must follow rules",
+              "We must obey the rules",
+              "We must obey rules",
+              "We need to follow the rules",
+              "We need to follow rules",
+              "We need to obey the rules",
+              "We need to obey rules",
+              "We have got to follow the rules",
+              "We have got to follow rules",
+              "We have got to obey the rules",
+              "We have got to obey rules",
+              "We should follow the rules",
+              "We should follow rules",
+              "We should obey the rules",
+              "We should obey rules"
+            ],
+            "rule": 1,
+            "why": "have to + asl shakl: have to follow. Tez aytilganda have to \"hafta\"ga o'xshab eshitiladi, lekin ikki so'z qilib yoziladi."
+          },
+          {
+            "q": "Hozir to'lashingiz shart emas.",
+            "a": "You don't have to pay now.",
+            "alt": [
+              "You don't have to pay right now",
+              "You don't need to pay now",
+              "You don't need to pay right now",
+              "You needn't pay now",
+              "You needn't pay right now",
+              "Now you don't have to pay",
+              "Now you don't need to pay",
+              "Now you needn't pay",
+              "Right now you don't have to pay",
+              "Right now you don't need to pay",
+              "Right now you needn't pay"
+            ],
+            "rule": 2,
+            "why": "Shart emas — don't have to. mustn't pay desangiz, \"to'lash mumkin emas\" degan ma'no chiqadi."
+          },
+          {
+            "q": "U yakshanba kuni ishlashi kerak bo'ldi.",
+            "a": "She had to work on Sunday.",
+            "alt": [
+              "She had to work this Sunday",
+              "She had to work last Sunday",
+              "She needed to work on Sunday",
+              "She needed to work this Sunday",
+              "She needed to work last Sunday",
+              "He had to work on Sunday",
+              "He had to work this Sunday",
+              "He had to work last Sunday",
+              "He needed to work on Sunday",
+              "He needed to work this Sunday",
+              "He needed to work last Sunday",
+              "On Sunday she had to work",
+              "On Sunday she needed to work",
+              "On Sunday he had to work",
+              "On Sunday he needed to work",
+              "Last Sunday she had to work",
+              "Last Sunday she needed to work",
+              "Last Sunday he had to work",
+              "Last Sunday he needed to work"
+            ],
+            "rule": 4,
+            "why": "had to — have to ning o'tgan shakli. Undan keyin asl shakl keladi: work, worked emas."
+          },
+          {
+            "q": "O'qituvchingizdan so'rashingiz kerak. (maslahat)",
+            "a": "You should ask your teacher.",
+            "alt": [
+              "You should ask the teacher",
+              "You ought to ask your teacher",
+              "You ought to ask the teacher"
+            ],
+            "rule": 3,
+            "why": "Maslahat: should + asl shakl. should ask to siz aytiladi."
+          },
+          {
+            "q": "Imtihonga kech qolishingiz mumkin emas.",
+            "a": "You mustn't be late for the exam.",
+            "alt": [
+              "You mustn't be late for your exam",
+              "You mustn't be late to the exam",
+              "You mustn't be late to your exam",
+              "You can't be late for the exam",
+              "You can't be late for your exam",
+              "You can't be late to the exam",
+              "You can't be late to your exam",
+              "You cannot be late for the exam",
+              "You cannot be late for your exam",
+              "You cannot be late to the exam",
+              "You cannot be late to your exam",
+              "You mustn't come late to the exam",
+              "You mustn't come late to your exam",
+              "You mustn't come late for the exam",
+              "You mustn't come late for your exam",
+              "You mustn't arrive late to the exam",
+              "You mustn't arrive late to your exam",
+              "You mustn't arrive late for the exam",
+              "You mustn't arrive late for your exam",
+              "You can't come late to the exam",
+              "You can't come late to your exam",
+              "You can't come late for the exam",
+              "You can't come late for your exam",
+              "You can't arrive late to the exam",
+              "You can't arrive late to your exam",
+              "You can't arrive late for the exam",
+              "You can't arrive late for your exam",
+              "You cannot come late to the exam",
+              "You cannot come late to your exam",
+              "You cannot come late for the exam",
+              "You cannot come late for your exam",
+              "You cannot arrive late to the exam",
+              "You cannot arrive late to your exam",
+              "You cannot arrive late for the exam",
+              "You cannot arrive late for your exam"
+            ],
+            "rule": 2,
+            "why": "Taqiq: mustn't + be. mustn't dagi birinchi t talaffuz qilinmaydi, lekin yoziladi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni inglizcha yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Men ertaga erta turishim kerak. (have to, get up)",
+            "a": "I have to get up early tomorrow.",
+            "alt": [
+              "I will have to get up early tomorrow",
+              "I have got to get up early tomorrow",
+              "Tomorrow I have to get up early",
+              "Tomorrow I will have to get up early",
+              "Tomorrow I have got to get up early",
+              "I have to get up early tomorrow morning",
+              "Tomorrow morning I have to get up early"
+            ],
+            "rule": 1,
+            "why": "I bilan have to + asl shakl: have to get up. have get up deb to ni tushirib bo'lmaydi."
+          },
+          {
+            "q": "U shanba kuni ishlashi shart emas. (have to, work)",
+            "a": "He doesn't have to work on Saturday.",
+            "alt": [
+              "He doesn't have to work on Saturdays",
+              "He doesn't have to work this Saturday",
+              "He doesn't have to work Saturday",
+              "He doesn't have to work Saturdays",
+              "He doesn't need to work on Saturday",
+              "He doesn't need to work on Saturdays",
+              "He doesn't need to work this Saturday",
+              "He doesn't need to work Saturday",
+              "He doesn't need to work Saturdays",
+              "She doesn't have to work on Saturday",
+              "She doesn't have to work on Saturdays",
+              "She doesn't have to work this Saturday",
+              "She doesn't have to work Saturday",
+              "She doesn't have to work Saturdays",
+              "She doesn't need to work on Saturday",
+              "She doesn't need to work on Saturdays",
+              "She doesn't need to work this Saturday",
+              "She doesn't need to work Saturday",
+              "She doesn't need to work Saturdays",
+              "On Saturday he doesn't have to work",
+              "On Saturday he doesn't need to work",
+              "On Saturday she doesn't have to work",
+              "On Saturday she doesn't need to work",
+              "On Saturdays he doesn't have to work",
+              "On Saturdays he doesn't need to work",
+              "On Saturdays she doesn't have to work",
+              "On Saturdays she doesn't need to work",
+              "This Saturday he doesn't have to work",
+              "This Saturday he doesn't need to work",
+              "This Saturday she doesn't have to work",
+              "This Saturday she doesn't need to work",
+              "He won't have to work on Saturday",
+              "He won't have to work this Saturday",
+              "She won't have to work on Saturday",
+              "She won't have to work this Saturday",
+              "On Saturday he won't have to work",
+              "On Saturday she won't have to work",
+              "This Saturday he won't have to work",
+              "This Saturday she won't have to work"
+            ],
+            "rule": 2,
+            "why": "Shart emas — doesn't have to. doesn't dan keyin has emas, have keladi; mustn't esa taqiq bo'lib qoladi."
+          },
+          {
+            "q": "Bu yerga mashina qo'yish taqiqlangan. (you, mustn't, park)",
+            "a": "You mustn't park here.",
+            "alt": [
+              "You mustn't park a car here",
+              "You mustn't park the car here",
+              "You mustn't park your car here",
+              "You mustn't park cars here",
+              "You mustn't park your cars here"
+            ],
+            "rule": 2,
+            "why": "mustn't — qilish mumkin emas. don't have to desangiz, \"shart emas\" bo'lib, taqiq ma'nosi yo'qoladi."
+          },
+          {
+            "q": "Biz kecha uyda qolishimiz kerak bo'ldi. (have to, stay)",
+            "a": "We had to stay home yesterday.",
+            "alt": [
+              "We had to stay at home yesterday",
+              "Yesterday we had to stay home",
+              "Yesterday we had to stay at home",
+              "We had to stay in yesterday",
+              "We had to stay inside yesterday",
+              "We had to stay indoors yesterday",
+              "We had to stay in the house yesterday",
+              "Yesterday we had to stay in",
+              "Yesterday we had to stay inside",
+              "Yesterday we had to stay indoors",
+              "Yesterday we had to stay in the house"
+            ],
+            "rule": 4,
+            "why": "yesterday — o'tgan zamon, shuning uchun had to. must ning o'tgan shakli o'rnida ham had to ishlatiladi."
+          },
+          {
+            "q": "Siz ko'proq dam olishingiz kerak. (should, rest)",
+            "a": "You should rest more.",
+            "alt": [
+              "You should get more rest",
+              "You should take more rest",
+              "You should have more rest",
+              "You should rest some more",
+              "You should get some more rest",
+              "You should rest more often"
+            ],
+            "rule": 3,
+            "why": "Maslahat: should + asl shakl. should to rest deyilmaydi."
           }
         ]
       }
@@ -1332,7 +2365,98 @@
       "Nima taqiqlangan? (mustn't)"
     ],
     "modelAnswer": "I have to wake up early every morning because my classes start at 8 AM. I must finish my homework before evening. I should exercise more to stay healthy. I must not use my phone during lessons. You don't have to come if you're busy.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 2 — must, have to, should. Rules: 1) Explain in Uzbek. 2) must = internal obligation, have to = external, should = advice. 3) mustn't = prohibition, don't have to = not necessary. 4) 'should' is weaker than 'must'. 5) 'had to' for past of must. 6) Ask about rules and give advice scenarios."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Modal Verbs 2 — must, have to, should. Rules: 1) Explain in Uzbek. 2) must = internal obligation, have to = external, should = advice. 3) mustn't = prohibition, don't have to = not necessary. 4) 'should' is weaker than 'must'. 5) 'had to' for past of must. 6) Ask about rules and give advice scenarios.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"U (ayol) shanba kuni ishlashi kerak\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She have to work on Saturday.",
+          "She has to work on Saturday.",
+          "She has to works on Saturday."
+        ],
+        "a": 1,
+        "why": "she bilan has to keladi, undan keyin esa asl shakl: has to work. work ga -s qo'shilmaydi, chunki shaxsni has ko'rsatib turibdi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Biz bu ishni bugun tugatishimiz kerak\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "We must finish this work today.",
+          "We must to finish this work today.",
+          "We must finishing this work today."
+        ],
+        "a": 0,
+        "why": "must dan keyin darrov asl shakl keladi: must finish. have to da to bor, must da esa yo'q."
+      },
+      {
+        "rule": 2,
+        "q": "Ertaga dam olish kuni, erta turish shart emas. Qaysi gap shu ma'noni beradi?",
+        "opts": [
+          "You mustn't get up early.",
+          "You don't must get up early.",
+          "You don't have to get up early."
+        ],
+        "a": 2,
+        "why": "Shart emas — don't have to. mustn't esa taqiq: \"erta turish mumkin emas\" degan boshqa ma'no chiqadi."
+      },
+      {
+        "rule": 2,
+        "q": "You mustn't swim here. Bu gap nimani bildiradi?",
+        "opts": [
+          "Bu yerda suzish shart emas",
+          "Bu yerda suzish taqiqlangan",
+          "Bu yerda suzsangiz yaxshi bo'lardi"
+        ],
+        "a": 1,
+        "why": "mustn't — taqiq, ya'ni qilish mumkin emas. \"Shart emas\" uchun don't have to ishlatiladi."
+      },
+      {
+        "rule": 3,
+        "q": "Do'stingiz kasal. Unga qanday maslahat berasiz?",
+        "opts": [
+          "You should see a doctor.",
+          "You should to see a doctor.",
+          "You should seeing a doctor."
+        ],
+        "a": 0,
+        "why": "should dan keyin asl shakl to siz keladi: should see. should to deyilmaydi, seeing shakli ham kerak emas."
+      },
+      {
+        "rule": 3,
+        "q": "You'd better hurry. Bu gap nimani bildiradi?",
+        "opts": [
+          "Siz yaxshiroq shoshildingiz",
+          "Shoshilishingiz shart emas",
+          "Shoshiling, bo'lmasa yomon bo'ladi"
+        ],
+        "a": 2,
+        "why": "had better — kuchli ogohlantirish: qilmasangiz, yomon oqibat bo'ladi. Bu yerda better \"yaxshiroq\" deb so'zma-so'z tarjima qilinmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Kecha men kechgacha ishlashim kerak bo'ldi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I must worked late yesterday.",
+          "I had to work late yesterday.",
+          "I had to worked late yesterday."
+        ],
+        "a": 1,
+        "why": "O'tgan zamondagi majburiyat had to + asl shakl: had to work. O'tgan zamonni had ko'rsatadi, shuning uchun work ga -ed qo'shilmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Men unga aytishim kerak edi, lekin aytmadim\". Birinchi qism inglizcha qanday bo'ladi?",
+        "opts": [
+          "I should told him.",
+          "I should have tell him.",
+          "I should have told him."
+        ],
+        "a": 2,
+        "why": "O'tgan ishga afsus: should have + V3, ya'ni should have told. have tushib qolmaydi, tell esa V3 shaklda turadi."
+      }
+    ]
   },
   {
     "id": 11,
@@ -1550,6 +2674,264 @@
             "q": "you / ever / meet / a celebrity → ___",
             "a": "Have you ever met a celebrity",
             "why": "you bilan Have keladi, meet ning V3 shakli met. Did bilan boshlasak, Past Simple bo'lib qoladi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "Present Perfect dagi gapni tuzing: so'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men hech qachon samolyotda uchmaganman.",
+            "a": "I have never flown on a plane.",
+            "extra": [
+              "flew"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "have dan keyin V3 keladi: fly — flew — flown. flew bu V2, shuning uchun ortiqcha."
+          },
+          {
+            "q": "Siz loyihani tugatdingizmi?",
+            "a": "Have you finished the project yet?",
+            "extra": [
+              "finish"
+            ],
+            "alt": [
+              "Have you yet finished the project"
+            ],
+            "rule": 2,
+            "why": "So'roq: Have + ega + V3, ya'ni Have you finished? yet odatda gap oxirida turadi."
+          },
+          {
+            "q": "U (ayol) hozirgina uydan chiqdi.",
+            "a": "She has just left the house.",
+            "extra": [
+              "have"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "she bilan has keladi, just esa has va V3 orasida turadi: has just left. Amerika og'zaki nutqida She just left ham aytiladi, lekin bu darsda Present Perfect kerak."
+          },
+          {
+            "q": "Biz uch yildan beri birga ishlaymiz.",
+            "a": "We have worked together for three years.",
+            "extra": [
+              "since"
+            ],
+            "alt": [
+              "For three years we have worked together"
+            ],
+            "rule": 1,
+            "why": "three years — muddat, shuning uchun for. since boshlanish nuqtasi bilan keladi, masalan since 2020."
+          },
+          {
+            "q": "Ular hali chiptalarni sotib olmadi.",
+            "a": "They haven't bought the tickets yet.",
+            "extra": [
+              "didn't"
+            ],
+            "alt": [
+              "They haven't yet bought the tickets"
+            ],
+            "rule": 2,
+            "why": "Bu darsda yet bilan Present Perfect inkorini tuzamiz: haven't + V3. didn't dan keyin bought kelmaydi, shuning uchun u ortiqcha."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men telefonimni yo'qotib qo'ydim.",
+            "a": "I have lost my phone.",
+            "alt": [
+              "I have lost my cell phone",
+              "I have lost my telephone",
+              "I lost my phone",
+              "I lost my cell phone",
+              "I lost my telephone"
+            ],
+            "rule": 1,
+            "why": "Natija hozir muhim: telefon yo'q. lose ning V3 shakli lost, losed emas."
+          },
+          {
+            "q": "U hech qachon qor ko'rmagan.",
+            "a": "She has never seen snow.",
+            "alt": [
+              "She has never seen the snow",
+              "He has never seen snow",
+              "He has never seen the snow"
+            ],
+            "rule": 1,
+            "why": "never ning o'zi inkor, shuning uchun has never seen deyiladi, hasn't never emas. see ning V3 shakli seen."
+          },
+          {
+            "q": "Biz maktabdan beri do'stmiz.",
+            "a": "We have been friends since school.",
+            "alt": [
+              "We have been friends since high school",
+              "We have been friends since we were in school",
+              "We have been friends since we were at school",
+              "We have been friends since our school days"
+            ],
+            "rule": 1,
+            "why": "O'tmishda boshlangan va davom etayotgan holat: have been. Boshlanish nuqtasi oldida since turadi."
+          },
+          {
+            "q": "U sizga qo'ng'iroq qildimi?",
+            "a": "Has he called you yet?",
+            "alt": [
+              "Has he called you",
+              "Has he called you already",
+              "Has she called you",
+              "Has she called you yet",
+              "Has she called you already",
+              "Did he call you",
+              "Did he call you yet",
+              "Did he call you already",
+              "Did she call you",
+              "Did she call you yet",
+              "Did she call you already",
+              "Has he phoned you",
+              "Has he phoned you yet",
+              "Has he phoned you already",
+              "Has she phoned you",
+              "Has she phoned you yet",
+              "Has she phoned you already"
+            ],
+            "rule": 2,
+            "why": "So'roqda Has egadan oldin turadi, fe'l esa V3 shaklda: called. yet gap oxirida keladi."
+          },
+          {
+            "q": "Ular allaqachon kechki ovqatni yeb bo'lishdi.",
+            "a": "They have already eaten dinner.",
+            "alt": [
+              "They have already eaten their dinner",
+              "They have already had dinner",
+              "They have already had their dinner",
+              "They have already finished dinner",
+              "They have already finished their dinner",
+              "They have eaten dinner already",
+              "They have eaten their dinner already",
+              "They have had dinner already",
+              "They have had their dinner already",
+              "They have finished dinner already",
+              "They have finished their dinner already",
+              "They already ate dinner",
+              "They already ate their dinner",
+              "They already had dinner",
+              "They already had their dinner",
+              "They already finished dinner",
+              "They already finished their dinner"
+            ],
+            "rule": 1,
+            "why": "already odatda have va V3 orasida turadi: have already eaten. eat ning V3 shakli eaten, ate emas."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni faqat Present Perfect da (have/has + V3) yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "U hech qachon mashina haydamagan. (never, drive)",
+            "a": "He has never driven a car.",
+            "alt": [
+              "He has never driven a car before",
+              "He has never driven cars",
+              "He has never driven any car",
+              "She has never driven a car",
+              "She has never driven a car before",
+              "She has never driven cars",
+              "She has never driven any car",
+              "He has never driven",
+              "He has never driven before",
+              "She has never driven",
+              "She has never driven before"
+            ],
+            "rule": 1,
+            "why": "Hayotiy tajriba: has never + V3. drive ning V3 shakli driven, drove esa V2."
+          },
+          {
+            "q": "Men uni besh yildan beri taniyman. (know)",
+            "a": "I have known him for five years.",
+            "alt": [
+              "I have known him for 5 years",
+              "I have known him for the past five years",
+              "I have known him for the past 5 years",
+              "I have known him for the last five years",
+              "I have known him for the last 5 years",
+              "I have known her for five years",
+              "I have known her for 5 years",
+              "I have known her for the past five years",
+              "I have known her for the past 5 years",
+              "I have known her for the last five years",
+              "I have known her for the last 5 years",
+              "For five years I have known him",
+              "For five years I have known her",
+              "For 5 years I have known him",
+              "For 5 years I have known her",
+              "For the past five years I have known him",
+              "For the past five years I have known her",
+              "For the past 5 years I have known him",
+              "For the past 5 years I have known her",
+              "For the last five years I have known him",
+              "For the last five years I have known her",
+              "For the last 5 years I have known him",
+              "For the last 5 years I have known her"
+            ],
+            "rule": 1,
+            "why": "Tanishlik hali davom etyapti, shuning uchun have known. I know him for five years deyilmaydi; muddat oldida for turadi."
+          },
+          {
+            "q": "Siz hech qachon ot minganmisiz? (ever, ride; Present Perfect)",
+            "a": "Have you ever ridden a horse?",
+            "alt": [
+              "Have you ever ridden a horse before",
+              "Have you ever ridden on a horse",
+              "Have you ever ridden horses"
+            ],
+            "rule": 1,
+            "why": "Bu darsda Present Perfect kerak: Have you ever + V3. ride ning V3 shakli ridden, rode esa V2."
+          },
+          {
+            "q": "Avtobus hozirgina ketdi. (just, leave; Present Perfect)",
+            "a": "The bus has just left.",
+            "alt": [
+              "The bus has just left the station",
+              "The bus has just left the stop",
+              "The bus has only just left",
+              "The bus has only just left the station",
+              "The bus has only just left the stop",
+              "A bus has just left"
+            ],
+            "rule": 1,
+            "why": "Bu darsda Present Perfect kerak: has just + V3, ya'ni has just left. Amerika og'zaki nutqida The bus just left ham aytiladi, u Past Simple."
+          },
+          {
+            "q": "Biz hali kechki ovqat tayyorlamadik. (prepare, yet; Present Perfect)",
+            "a": "We haven't prepared dinner yet.",
+            "alt": [
+              "We haven't prepared the dinner yet",
+              "We haven't prepared our dinner yet",
+              "We haven't prepared supper yet",
+              "We haven't prepared a dinner yet",
+              "We haven't yet prepared dinner",
+              "We haven't yet prepared the dinner",
+              "We haven't yet prepared our dinner",
+              "We haven't yet prepared supper",
+              "We haven't yet prepared a dinner"
+            ],
+            "rule": 2,
+            "why": "Bu darsda Present Perfect kerak: haven't + V3, yet gap oxirida. Amerika og'zaki nutqida didn't prepare ... yet ham uchraydi, u Past Simple."
           }
         ]
       }
@@ -1814,7 +3196,148 @@
       "Qanday ovqat hech qachon yemagansiz? (never)"
     ],
     "modelAnswer": "I have visited many interesting places in my life. I have been to Istanbul twice. I have never been to Europe. I have tried many different foods. I have also learned two foreign languages so far.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect. Rules: 1) Explain in Uzbek. 2) have/has + V3 for life experiences and recent events. 3) Signal words: ever, never, just, already, yet, for, since. 4) Emphasize: no specific time mentioned. 5) 'been' vs 'gone' difference. 6) Ask about life experiences. 7) Correct 'I have went' type mistakes."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect. Rules: 1) Explain in Uzbek. 2) have/has + V3 for life experiences and recent events. 3) Signal words: ever, never, just, already, yet, for, since. 4) Emphasize: no specific time mentioned. 5) 'been' vs 'gone' difference. 6) Ask about life experiences. 7) Correct 'I have went' type mistakes.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "She has worked here for ten years. Bu gap nimani bildiradi?",
+        "opts": [
+          "U oldin shu yerda ishlagan, hozir ishlamaydi",
+          "U o'n yildan keyin shu yerda ishlaydi",
+          "U hozir ham shu yerda ishlaydi"
+        ],
+        "a": 2,
+        "why": "has worked + for — o'tmishda boshlangan va hali davom etayotgan ish. Tugagan bo'lsa, worked deyiladi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Men uni 2018 yildan beri taniyman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I know him since 2018.",
+          "I have known him since 2018.",
+          "I have known him for 2018."
+        ],
+        "a": 1,
+        "why": "O'tmishda boshlanib hozirgacha davom etsa, have + V3 keladi. 2018 — boshlanish nuqtasi, shuning uchun since; for esa muddat bilan keladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Biz hali ovqatlanmadik\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "We haven't eaten yet.",
+          "We haven't ate yet.",
+          "We don't have eaten yet."
+        ],
+        "a": 0,
+        "why": "Inkor: haven't + V3, ya'ni haven't eaten. ate — V2 shakl, don't esa bu zamonda kerak emas."
+      },
+      {
+        "rule": 2,
+        "q": "\"U (ayol) bu kitobni o'qiganmi?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Does she has read this book?",
+          "Has she read this book?",
+          "Have she read this book?"
+        ],
+        "a": 1,
+        "why": "So'roqda has egadan oldinga chiqadi: Has she read? she bilan have emas, has keladi, does esa kerak emas."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Hayotiy tajriba: qachonligi aytilmaydi",
+        "now": 80,
+        "rows": [
+          {
+            "en": "I have visited Paris three times.",
+            "uz": "Men Parijga uch marta borganman.",
+            "marks": [
+              {
+                "type": "repeat",
+                "from": 12,
+                "to": 62,
+                "n": 3,
+                "label": "three times"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Davom etyapti yoki tugagan",
+        "now": 80,
+        "rows": [
+          {
+            "en": "She has known him since 2020.",
+            "uz": "U uni 2020 yildan beri taniydi.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 30,
+                "to": 80,
+                "label": "since 2020"
+              }
+            ]
+          },
+          {
+            "en": "I have lived here for five years.",
+            "uz": "Men bu yerda besh yildan beri yashayman.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 25,
+                "to": 80,
+                "label": "for five years"
+              }
+            ]
+          },
+          {
+            "en": "I lived there for five years.",
+            "uz": "Men u yerda besh yil yashaganman, hozir yashamayman.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 10,
+                "to": 50,
+                "label": "tugagan"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Yaqinda bo'ldi, natijasi hozir ko'rinadi",
+        "now": 80,
+        "rows": [
+          {
+            "en": "She has just finished her homework.",
+            "uz": "U hozirgina uy vazifasini tugatdi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 73,
+                "label": "just"
+              }
+            ]
+          },
+          {
+            "en": "He has already left for work.",
+            "uz": "U allaqachon ishga ketdi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 58,
+                "label": "already"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 12,
@@ -2028,6 +3551,251 @@
             "q": "I ___ (see) that movie last week.",
             "a": "saw",
             "why": "last week — tugagan aniq vaqt, shuning uchun saw. have seen vaqt aytilmaganda keladi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Biz ikki kun oldin uchrashdik.",
+            "a": "We met two days ago.",
+            "extra": [
+              "have"
+            ],
+            "alt": [
+              "Two days ago we met"
+            ],
+            "rule": 3,
+            "why": "ago — tugagan aniq vaqt, shuning uchun Past Simple: met. have ortiqcha."
+          },
+          {
+            "q": "U (erkak) hech qachon chet elda bo'lmagan. (Present Perfect)",
+            "a": "He has never been abroad.",
+            "extra": [
+              "was"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Hayotiy tajriba: has never been. was bilan been birga kelmaydi, shuning uchun was ortiqcha."
+          },
+          {
+            "q": "Siz qachon ish boshladingiz?",
+            "a": "When did you start your job?",
+            "extra": [
+              "started"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "When bilan aniq vaqt so'ralyapti: did + ega + asl shakl. did bor joyda started emas, start keladi."
+          },
+          {
+            "q": "Kimdir derazani sindirib qo'yibdi. (deraza hozir ham siniq, Present Perfect)",
+            "a": "Somebody has broken the window.",
+            "extra": [
+              "broke"
+            ],
+            "alt": [],
+            "rule": 4,
+            "why": "Natija hozir ko'rinib turibdi, shuning uchun bu darsda Present Perfect kerak: has + V3. break ning V3 shakli broken, broke esa V2."
+          },
+          {
+            "q": "Ota-onam Buxoroga ketishgan. (hozir o'sha yerda)",
+            "a": "My parents have gone to Bukhara.",
+            "extra": [
+              "been"
+            ],
+            "alt": [],
+            "rule": 6,
+            "why": "Hali qaytishmagan bo'lsa, have gone. have been borib qaytganini bildiradi, shuning uchun been ortiqcha."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Biz bu yerda oldin bo'lganmiz.",
+            "a": "We have been here before.",
+            "alt": [
+              "We have been to this place before",
+              "We have been in this place before",
+              "We were here before"
+            ],
+            "rule": 2,
+            "why": "Vaqti aniq emas, faqat tajriba: have been. before \"oldin\" ma'nosida gap oxirida turadi."
+          },
+          {
+            "q": "U bu yerga o'tgan yozda ko'chib keldi.",
+            "a": "She moved here last summer.",
+            "alt": [
+              "He moved here last summer",
+              "Last summer she moved here",
+              "Last summer he moved here"
+            ],
+            "rule": 3,
+            "why": "last summer — tugagan vaqt, shuning uchun moved. has moved last summer deyilmaydi."
+          },
+          {
+            "q": "Ko'zoynagimni ko'rdingizmi?",
+            "a": "Have you seen my glasses?",
+            "alt": [
+              "Have you seen my eyeglasses",
+              "Did you see my glasses",
+              "Did you see my eyeglasses"
+            ],
+            "rule": 4,
+            "why": "Ko'zoynak hozir kerak, vaqt aytilmagan: Have you + V3. saw emas, seen keladi."
+          },
+          {
+            "q": "Poyezd bir soat oldin ketdi.",
+            "a": "The train left an hour ago.",
+            "alt": [
+              "The train left one hour ago",
+              "The train left 1 hour ago",
+              "The train departed an hour ago",
+              "The train departed one hour ago",
+              "The train departed 1 hour ago",
+              "An hour ago the train left",
+              "An hour ago the train departed",
+              "One hour ago the train left",
+              "One hour ago the train departed",
+              "1 hour ago the train left",
+              "1 hour ago the train departed"
+            ],
+            "rule": 3,
+            "why": "ago bilan Past Simple keladi: left. hour dagi h o'qilmaydi, shuning uchun an hour."
+          },
+          {
+            "q": "Mehmonlar allaqachon yetib kelishdi.",
+            "a": "The guests have already arrived.",
+            "alt": [
+              "The guests have already come",
+              "Guests have already arrived",
+              "Guests have already come",
+              "The guests have arrived already",
+              "The guests have come already",
+              "Guests have arrived already",
+              "Guests have come already",
+              "The guests already arrived",
+              "The guests already came",
+              "Guests already arrived",
+              "Guests already came"
+            ],
+            "rule": 4,
+            "why": "Natija hozir bor: mehmonlar shu yerda. already have va V3 orasida turadi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Vaqti aniq aytilgan bo'lsa Past Simple, aytilmagan bo'lsa (hali, hech qachon, ikki marta) Present Perfect da yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Biz bu uyni uch yil oldin sotib oldik. (buy)",
+            "a": "We bought this house three years ago.",
+            "alt": [
+              "We bought this house 3 years ago",
+              "We bought this home three years ago",
+              "We bought this home 3 years ago",
+              "We bought the house three years ago",
+              "We bought the house 3 years ago",
+              "We bought the home three years ago",
+              "We bought the home 3 years ago",
+              "Three years ago we bought this house",
+              "Three years ago we bought this home",
+              "Three years ago we bought the house",
+              "Three years ago we bought the home",
+              "3 years ago we bought this house",
+              "3 years ago we bought this home",
+              "3 years ago we bought the house",
+              "3 years ago we bought the home"
+            ],
+            "rule": 3,
+            "why": "ago — aniq tugagan vaqt, shuning uchun bought. have bought three years ago deyilmaydi."
+          },
+          {
+            "q": "Men hech qachon ishga kech qolmaganman. (never, be late)",
+            "a": "I have never been late for work.",
+            "alt": [
+              "I have never been late for my work",
+              "I have never been late for my job",
+              "I have never been late to work",
+              "I have never been late to my work",
+              "I have never been late to my job"
+            ],
+            "rule": 2,
+            "why": "Hozirgacha bo'lgan tajriba, vaqti aytilmagan: have never been. never bor, shuning uchun haven't kerak emas."
+          },
+          {
+            "q": "Siz kecha qayerga bordingiz? (go)",
+            "a": "Where did you go yesterday?",
+            "alt": [
+              "Where did you go to yesterday",
+              "Yesterday where did you go",
+              "Yesterday where did you go to"
+            ],
+            "rule": 3,
+            "why": "yesterday — tugagan vaqt: did + ega + asl shakl. Where have you gone yesterday deyilmaydi."
+          },
+          {
+            "q": "U hali qaytib kelmadi. (come back, yet; Present Perfect)",
+            "a": "He hasn't come back yet.",
+            "alt": [
+              "He hasn't come back home yet",
+              "He hasn't come back here yet",
+              "She hasn't come back yet",
+              "She hasn't come back home yet",
+              "She hasn't come back here yet",
+              "He hasn't yet come back",
+              "He hasn't yet come back home",
+              "He hasn't yet come back here",
+              "She hasn't yet come back",
+              "She hasn't yet come back home",
+              "She hasn't yet come back here"
+            ],
+            "rule": 1,
+            "why": "Bu darsda yet bilan Present Perfect kerak: hasn't + V3, come ning V3 shakli ham come. Amerika og'zaki nutqida didn't come back yet ham uchraydi, u Past Simple."
+          },
+          {
+            "q": "Men Turkiyada ikki marta bo'lganman. (be)",
+            "a": "I have been to Turkey twice.",
+            "alt": [
+              "I have been to Turkey two times",
+              "I have been to Turkey 2 times",
+              "I have been to Turkiye twice",
+              "I have been to Turkiye two times",
+              "I have been to Turkiye 2 times",
+              "I have been to Türkiye twice",
+              "I have been to Türkiye two times",
+              "I have been to Türkiye 2 times",
+              "I have been in Turkey twice",
+              "I have been in Turkey two times",
+              "I have been in Turkey 2 times",
+              "I have been in Turkiye twice",
+              "I have been in Turkiye two times",
+              "I have been in Turkiye 2 times",
+              "I have been in Türkiye twice",
+              "I have been in Türkiye two times",
+              "I have been in Türkiye 2 times",
+              "I have twice been to Turkey",
+              "I have twice been to Turkiye",
+              "I have twice been to Türkiye",
+              "I have twice been in Turkey",
+              "I have twice been in Turkiye",
+              "I have twice been in Türkiye",
+              "I have been twice to Turkey"
+            ],
+            "rule": 6,
+            "why": "Borib qaytgan: have been to. have gone to desangiz, hozir ham o'sha yerda degan ma'no chiqadi."
           }
         ]
       }
@@ -2291,7 +4059,169 @@
       "O'tgan oyingizni tasvirlang (Present Perfect va Past Simple)"
     ],
     "modelAnswer": "The best experience I have ever had was traveling to the mountains. I have never seen such beautiful scenery. Last summer, I went there with my family. The worst experience was when I lost my phone last month.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect vs Past Simple. Rules: 1) Explain in Uzbek — this is the hardest topic. 2) PS = finished past with specific time. 3) PP = past connected to present, no specific time. 4) The 'today/this morning' nuance with completed vs ongoing time periods. 5) Signal words comparison: ago/yesterday → PS, ever/never/yet → PP. 6) Ask to choose correct tense for given sentences. 7) Give pairs of sentences showing the difference."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Present Perfect vs Past Simple. Rules: 1) Explain in Uzbek — this is the hardest topic. 2) PS = finished past with specific time. 3) PP = past connected to present, no specific time. 4) The 'today/this morning' nuance with completed vs ongoing time periods. 5) Signal words comparison: ago/yesterday → PS, ever/never/yet → PP. 6) Ask to choose correct tense for given sentences. 7) Give pairs of sentences showing the difference.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "Qaysi vaqt ifodasi bilan Present Perfect ishlatib bo'lmaydi?",
+        "opts": [
+          "since Monday",
+          "two days ago",
+          "so far"
+        ],
+        "a": 1,
+        "why": "ago tugagan aniq vaqtni ko'rsatadi, u bilan Past Simple keladi: I saw him two days ago. since va so far esa hozirgacha davom etadi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Men bu shaharda ikki marta bo'lganman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I was visited this city twice.",
+          "I have visit this city twice.",
+          "I have visited this city twice."
+        ],
+        "a": 2,
+        "why": "Vaqti aytilmagan tajriba: have + V3, ya'ni have visited. \"Bo'lganman\"ni was deb so'zma-so'z o'girmang."
+      },
+      {
+        "rule": 3,
+        "q": "\"Siz bu velosipedni qachon sotib oldingiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "When did you buy this bike?",
+          "When have you bought this bike?",
+          "When did you bought this bike?"
+        ],
+        "a": 0,
+        "why": "When aniq vaqtni so'raydi, shuning uchun Past Simple: did + asl shakl. When have you bought deyilmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "She has broken her leg. Bu gap nimani bildiradi?",
+        "opts": [
+          "Oyog'i o'tgan yili singan, hozir sog'",
+          "Oyog'i singan, hozir ham tuzalmagan",
+          "Oyog'i sinishi mumkin"
+        ],
+        "a": 1,
+        "why": "has broken — natija hozir bor: oyog'i hali siniq. Tuzalib ketgan eski voqea uchun She broke her leg last year deyiladi."
+      },
+      {
+        "rule": 5,
+        "q": "Hozir kechqurun. Siz uni ertalab ko'rgansiz. Qaysi gap to'g'ri?",
+        "opts": [
+          "I have seen him this morning.",
+          "I have saw him this morning.",
+          "I saw him this morning."
+        ],
+        "a": 2,
+        "why": "Kechqurun uchun ertalab tugagan vaqt, shuning uchun Past Simple: saw. have seen faqat ertalab hali tugamagan bo'lsa to'g'ri."
+      },
+      {
+        "rule": 6,
+        "q": "Akangiz Germaniyaga ketgan va hozir o'sha yerda. Qaysi gap to'g'ri?",
+        "opts": [
+          "My brother has gone to Germany.",
+          "My brother has been to Germany.",
+          "My brother has went to Germany."
+        ],
+        "a": 0,
+        "why": "has gone — ketgan va hali qaytmagan. has been esa borib qaytgan degani, went V3 shakl emas."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Vaqti aniq yoki aytilmagan",
+        "now": 80,
+        "rows": [
+          {
+            "en": "I saw that film yesterday.",
+            "uz": "Men bu filmni kecha ko'rdim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 58,
+                "label": "yesterday"
+              }
+            ]
+          },
+          {
+            "en": "I have seen that film already.",
+            "uz": "Men bu filmni allaqachon ko'rganman.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 40,
+                "label": "vaqti noma'lum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Tugagan davr va davom etayotgan davr",
+        "now": 80,
+        "rows": [
+          {
+            "en": "She lived in New York for 3 years.",
+            "uz": "U Nyu-Yorkda 3 yil yashadi, hozir yashamaydi.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 12,
+                "to": 50,
+                "label": "tugagan"
+              }
+            ]
+          },
+          {
+            "en": "She has lived in New York for 3 years.",
+            "uz": "U 3 yildan beri Nyu-Yorkda yashaydi.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 40,
+                "to": 80,
+                "label": "davom etyapti"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 6,
+        "title": "been: qaytgan, gone: hali o'sha yerda",
+        "now": 80,
+        "rows": [
+          {
+            "en": "She has been to London.",
+            "uz": "U Londonda bo'lgan va qaytib kelgan.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 25,
+                "to": 50,
+                "label": "Londonda edi"
+              }
+            ]
+          },
+          {
+            "en": "She has gone to London.",
+            "uz": "U Londonga ketgan, hozir o'sha yerda.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 50,
+                "to": 80,
+                "label": "hozir Londonda"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 13,
@@ -2548,6 +4478,301 @@
             "q": "___ more you eat, ___ fatter you become.",
             "a": "The/the",
             "why": "Ko'proq yegan sari semirish ham kuchayadi: The more..., the fatter... the ikki marta takrorlanadi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 3,
+        "questions": [
+          {
+            "q": "U (erkak) savolga to'g'ri javob berdi.",
+            "a": "He answered the question correctly.",
+            "extra": [
+              "correct"
+            ],
+            "alt": [
+              "He correctly answered the question"
+            ],
+            "rule": 1,
+            "why": "Qanday javob berdi? Fe'lni ravish ta'riflaydi: correctly. correct sifat, shuning uchun ortiqcha."
+          },
+          {
+            "q": "Mening telefonim siznikidan arzonroq.",
+            "a": "My phone is cheaper than yours.",
+            "extra": [
+              "more"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "cheap qisqa sifat: cheaper. -er bor joyda more qo'shilmaydi."
+          },
+          {
+            "q": "Bu — shahardagi eng baland bino.",
+            "a": "This is the tallest building in the city.",
+            "extra": [
+              "most"
+            ],
+            "alt": [
+              "This building is the tallest in the city"
+            ],
+            "rule": 3,
+            "why": "tall qisqa sifat: the tallest. -est o'zi \"eng\" ma'nosini beradi, most ortiqcha."
+          },
+          {
+            "q": "Bu test unisichalik qiyin emas.",
+            "a": "This test is not as difficult as that one.",
+            "extra": [
+              "than"
+            ],
+            "alt": [
+              "This one is not as difficult as that test"
+            ],
+            "rule": 4,
+            "why": "Tengsizlik: not as + sifat + as. than faqat more difficult than kabi qiyoslashda keladi."
+          },
+          {
+            "q": "Siz juda yaxshi raqsga tushasiz.",
+            "a": "You dance very well.",
+            "extra": [
+              "good"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "dance — fe'l, uni ravish ta'riflaydi: well. good sifat, shuning uchun ortiqcha."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 3,
+        "questions": [
+          {
+            "q": "U juda past ovozda gapiradi.",
+            "a": "She speaks very quietly.",
+            "alt": [
+              "She speaks very softly",
+              "She speaks really quietly",
+              "She speaks really softly",
+              "She talks very quietly",
+              "She talks very softly",
+              "She talks really quietly",
+              "She talks really softly",
+              "He speaks very quietly",
+              "He speaks very softly",
+              "He speaks really quietly",
+              "He speaks really softly",
+              "He talks very quietly",
+              "He talks very softly",
+              "He talks really quietly",
+              "He talks really softly",
+              "She speaks in a very quiet voice",
+              "She speaks in a very low voice",
+              "She speaks in a very soft voice",
+              "She talks in a very quiet voice",
+              "She talks in a very low voice",
+              "She talks in a very soft voice",
+              "He speaks in a very quiet voice",
+              "He speaks in a very low voice",
+              "He speaks in a very soft voice",
+              "He talks in a very quiet voice",
+              "He talks in a very low voice",
+              "He talks in a very soft voice"
+            ],
+            "rule": 1,
+            "why": "Qanday gapiradi? Ravish kerak: quiet + -ly = quietly. She speaks quiet deyilmaydi."
+          },
+          {
+            "q": "Mening sumkam siznikidan og'irroq.",
+            "a": "My bag is heavier than yours.",
+            "alt": [
+              "My bag is heavier than your bag",
+              "My bag is heavier than your handbag",
+              "My bag is heavier than your purse",
+              "My handbag is heavier than yours",
+              "My handbag is heavier than your bag",
+              "My handbag is heavier than your handbag",
+              "My handbag is heavier than your purse",
+              "My purse is heavier than yours",
+              "My purse is heavier than your bag",
+              "My purse is heavier than your handbag",
+              "My purse is heavier than your purse"
+            ],
+            "rule": 3,
+            "why": "heavy da y o'rniga i keladi: heavier. Qiyoslashda than ishlatiladi."
+          },
+          {
+            "q": "Bu hayotimdagi eng yomon kun edi.",
+            "a": "That was the worst day of my life.",
+            "alt": [
+              "That was the worst day in my life",
+              "This was the worst day of my life",
+              "This was the worst day in my life",
+              "It was the worst day of my life",
+              "It was the worst day in my life"
+            ],
+            "rule": 3,
+            "why": "bad — worse — the worst. the baddest yoki the most bad deyilmaydi."
+          },
+          {
+            "q": "Ingliz tili xitoy tilichalik qiyin emas.",
+            "a": "English is not as hard as Chinese.",
+            "alt": [
+              "English is not as difficult as Chinese",
+              "English is not so hard as Chinese",
+              "English is not so difficult as Chinese",
+              "English is less hard than Chinese",
+              "English is less difficult than Chinese"
+            ],
+            "rule": 4,
+            "why": "not as + oddiy sifat + as. Orada harder kelmaydi, chunki as...as sifatni o'zgartirmaydi."
+          },
+          {
+            "q": "Biz kun bo'yi qattiq ishladik.",
+            "a": "We worked hard all day.",
+            "alt": [
+              "We worked hard all day long",
+              "We worked hard the whole day",
+              "We worked hard the entire day",
+              "We worked hard throughout the day",
+              "We worked very hard all day",
+              "We worked very hard all day long",
+              "We worked very hard the whole day",
+              "We worked very hard the entire day",
+              "We worked very hard throughout the day",
+              "We worked really hard all day",
+              "We worked really hard all day long",
+              "We worked really hard the whole day",
+              "We worked really hard the entire day",
+              "We worked really hard throughout the day",
+              "All day we worked hard",
+              "All day long we worked hard",
+              "The whole day we worked hard"
+            ],
+            "rule": 2,
+            "why": "hard ravish bo'lganda ham o'zgarmaydi: worked hard. hardly \"deyarli ... emas\" degan boshqa so'z."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zni kerakli shaklga qo'yib, gapni inglizcha yozing.",
+        "rule": 3,
+        "questions": [
+          {
+            "q": "Iltimos, diqqat bilan tinglang. (listen, careful)",
+            "a": "Please listen carefully.",
+            "alt": [
+              "Please listen to me carefully",
+              "Please, listen carefully",
+              "Please, listen to me carefully",
+              "Listen carefully, please",
+              "Listen carefully please",
+              "Listen to me carefully, please",
+              "Listen to me carefully please",
+              "Please listen very carefully",
+              "Please carefully listen"
+            ],
+            "rule": 1,
+            "why": "listen — fe'l, uni ravish ta'riflaydi: careful + -ly = carefully. listen careful deyilmaydi."
+          },
+          {
+            "q": "Bu mashina unisidan qimmatroq. (expensive)",
+            "a": "This car is more expensive than that one.",
+            "alt": [
+              "This car is more expensive than that car",
+              "This car is more expensive than that",
+              "This car is more expensive than the other one",
+              "This car is more expensive than the other car",
+              "This car is more expensive than the other"
+            ],
+            "rule": 3,
+            "why": "expensive uzun sifat, shuning uchun more expensive. expensiver degan shakl yo'q."
+          },
+          {
+            "q": "Ukam juda tez yuguradi. (run, fast)",
+            "a": "My brother runs very fast.",
+            "alt": [
+              "My brother runs really fast",
+              "My brother runs so fast",
+              "My brother can run very fast",
+              "My brother can run really fast",
+              "My brother can run so fast",
+              "My younger brother runs very fast",
+              "My younger brother runs really fast",
+              "My younger brother runs so fast",
+              "My younger brother can run very fast",
+              "My younger brother can run really fast",
+              "My younger brother can run so fast",
+              "My little brother runs very fast",
+              "My little brother runs really fast",
+              "My little brother runs so fast",
+              "My little brother can run very fast",
+              "My little brother can run really fast",
+              "My little brother can run so fast",
+              "My kid brother runs very fast",
+              "My kid brother runs really fast",
+              "My kid brother runs so fast",
+              "My kid brother can run very fast",
+              "My kid brother can run really fast",
+              "My kid brother can run so fast"
+            ],
+            "rule": 2,
+            "why": "fast ravish bo'lganda ham o'zgarmaydi: runs fast. fastly degan so'z yo'q."
+          },
+          {
+            "q": "Singlimning bo'yi menchalik baland emas. (tall)",
+            "a": "My sister is not as tall as me.",
+            "alt": [
+              "My sister is not as tall as I am",
+              "My sister is not as tall as I",
+              "My sister is not as tall as myself",
+              "My sister is not so tall as me",
+              "My sister is not so tall as I am",
+              "My sister is not so tall as I",
+              "My sister is not so tall as myself",
+              "My younger sister is not as tall as me",
+              "My younger sister is not as tall as I am",
+              "My younger sister is not as tall as I",
+              "My younger sister is not as tall as myself",
+              "My younger sister is not so tall as me",
+              "My younger sister is not so tall as I am",
+              "My younger sister is not so tall as I",
+              "My younger sister is not so tall as myself",
+              "My little sister is not as tall as me",
+              "My little sister is not as tall as I am",
+              "My little sister is not as tall as I",
+              "My little sister is not as tall as myself",
+              "My little sister is not so tall as me",
+              "My little sister is not so tall as I am",
+              "My little sister is not so tall as I",
+              "My little sister is not so tall as myself",
+              "My kid sister is not as tall as me",
+              "My kid sister is not as tall as I am",
+              "My kid sister is not as tall as I",
+              "My kid sister is not as tall as myself",
+              "My kid sister is not so tall as me",
+              "My kid sister is not so tall as I am",
+              "My kid sister is not so tall as I",
+              "My kid sister is not so tall as myself"
+            ],
+            "rule": 4,
+            "why": "not as + oddiy sifat + as. as taller as deyilmaydi, sifat o'z shaklida qoladi."
+          },
+          {
+            "q": "Mening inglizcham siznikidan yaxshiroq. (good)",
+            "a": "My English is better than yours.",
+            "alt": [
+              "My English is better than your English",
+              "My English is better than yours is"
+            ],
+            "rule": 3,
+            "why": "good — better — the best. gooder yoki more good deyilmaydi."
           }
         ]
       }
@@ -2811,6 +5036,97 @@
       "Shahringizdagi eng yaxshi va eng yomon narsalar haqida gapiring"
     ],
     "modelAnswer": "My father is taller than me. My mother is the best cook in our family. English is easier than mathematics for me. The most beautiful place in my city is the park near my house. I run faster than my younger brother. This is the most interesting lesson so far!",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Adjectives, Adverbs & Comparison. Rules: 1) Explain in Uzbek. 2) Adj describes nouns, adverbs describe verbs. 3) -ly rule and exceptions (good/well, fast, hard). 4) Comparative: -er/more, Superlative: -est/most. 5) Irregular: good/better/best, bad/worse/worst. 6) 'as...as' for equality. 7) Ask to compare things. 8) Correct 'more easy' → 'easier' type mistakes."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Adjectives, Adverbs & Comparison. Rules: 1) Explain in Uzbek. 2) Adj describes nouns, adverbs describe verbs. 3) -ly rule and exceptions (good/well, fast, hard). 4) Comparative: -er/more, Superlative: -est/most. 5) Irregular: good/better/best, bad/worse/worst. 6) 'as...as' for equality. 7) Ask to compare things. 8) Correct 'more easy' → 'easier' type mistakes.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Uning ovozi mayin\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Her voice is softly.",
+          "She has a softly voice.",
+          "Her voice is soft."
+        ],
+        "a": 2,
+        "why": "Bu yerda ot (voice) ta'riflanyapti, shuning uchun sifat kerak: soft. softly esa ish qanday bajarilishini aytadi."
+      },
+      {
+        "rule": 1,
+        "q": "\"U muammoni oson hal qildi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "He solved the problem easily.",
+          "He solved the problem easy.",
+          "He easy solved the problem."
+        ],
+        "a": 0,
+        "why": "Qanday hal qildi? Fe'l ta'riflanyapti, shuning uchun ravish: easily. easy esa sifat, u otni ta'riflaydi: an easy problem."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz yaxshi qo'shiq aytasiz\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "You sing good.",
+          "You sing well.",
+          "You sing goodly."
+        ],
+        "a": 1,
+        "why": "good ning ravishi — well. sing fe'l bo'lgani uchun good emas, well keladi."
+      },
+      {
+        "rule": 2,
+        "q": "angry sifatidan ravish qanday yasaladi?",
+        "opts": [
+          "angryly",
+          "angrly",
+          "angrily"
+        ],
+        "a": 2,
+        "why": "y bilan tugagan sifatda y o'rniga i keladi va -ly qo'shiladi: angrily."
+      },
+      {
+        "rule": 3,
+        "q": "\"Bugun kechagidan issiqroq\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Today is hotter than yesterday.",
+          "Today is more hotter than yesterday.",
+          "Today is hoter than yesterday."
+        ],
+        "a": 0,
+        "why": "hot qisqa sifat: -er qo'shiladi va t ikkilanadi, hotter. more bilan -er birga ishlatilmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Bu kitobdagi eng qiziqarli hikoya\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "the interestingest story in the book",
+          "the most interesting story in the book",
+          "the most interestingest story in the book"
+        ],
+        "a": 1,
+        "why": "interesting uzun sifat, shuning uchun the most interesting. -est uzun sifatga qo'shilmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "\"U akasidek kuchli\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "He is as strong as his brother.",
+          "He is as stronger as his brother.",
+          "He is as strong than his brother."
+        ],
+        "a": 0,
+        "why": "Tenglik: as + oddiy sifat + as. Orada stronger kelmaydi, than esa stronger bilan keladi: stronger than."
+      },
+      {
+        "rule": 4,
+        "q": "I hardly slept last night. Bu gap nimani bildiradi?",
+        "opts": [
+          "Kecha kechasi qattiq uxladim",
+          "Kecha kechasi kech uxladim",
+          "Kecha kechasi deyarli uxlamadim"
+        ],
+        "a": 2,
+        "why": "hardly — \"deyarli ... emas\", ya'ni juda kam. U hard (qattiq) so'zining ravishi emas, ma'nosi butunlay boshqa."
+      }
+    ]
   }
 ]

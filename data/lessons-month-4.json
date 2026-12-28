@@ -256,6 +256,322 @@
             "why": "book — narsa, shuning uchun which yoki that. who odamlar uchun, where esa joy uchun."
           }
         ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U (ayol) pishirgan ovqat mazali edi.",
+            "a": "The food that she cooked was delicious.",
+            "extra": [
+              "it"
+            ],
+            "alt": [
+              "The food she cooked was delicious"
+            ],
+            "rule": 2,
+            "why": "that ovqatning o'rnida turibdi, shuning uchun cooked dan keyin it qo'shilmaydi."
+          },
+          {
+            "q": "Men o'qigan maktab yopiq.",
+            "a": "The school where I studied is closed.",
+            "extra": [
+              "which"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "\"O'sha joyda o'qiganman\" ma'nosi: where I studied. which bo'lsa, in ham kerak bo'lardi: which I studied in."
+          },
+          {
+            "q": "Otasi shifokor bo'lgan qiz menga yordam berdi.",
+            "a": "The girl whose father is a doctor helped me.",
+            "extra": [
+              "who"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "\"Qizning otasi\" — egalik, shuning uchun whose father. who dan keyin ot bunday qo'yilmaydi."
+          },
+          {
+            "q": "Yonimda o'tirgan qiz jim edi.",
+            "a": "The girl who sat next to me was quiet.",
+            "extra": [
+              "she"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "Asosiy gapning egasi — The girl. Uni she bilan takrorlash kerak emas."
+          },
+          {
+            "q": "Akam (u shifokor) Londonda yashaydi.",
+            "a": "My brother, who is a doctor, lives in London.",
+            "extra": [
+              "that"
+            ],
+            "alt": [
+              "My brother, who lives in London, is a doctor"
+            ],
+            "rule": 2,
+            "why": "Bu qo'shimcha ma'lumot, vergul bilan ajratiladi. Bunday gapda that emas, who keladi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Qo'ng'iroq qilgan kishining juda jahli chiqqan edi.",
+            "a": "The man who called was very angry.",
+            "alt": [
+              "The man that called was very angry",
+              "The person who called was very angry",
+              "The person that called was very angry"
+            ],
+            "rule": 1,
+            "why": "Odam uchun who. U called ning egasi, shuning uchun tushirib bo'lmaydi."
+          },
+          {
+            "q": "Bu biz turgan mehmonxona.",
+            "a": "This is the hotel where we stayed.",
+            "alt": [
+              "This is the hotel that we stayed at",
+              "This is the hotel that we stayed in",
+              "This is the hotel which we stayed at",
+              "This is the hotel which we stayed in",
+              "This is the hotel we stayed at",
+              "This is the hotel we stayed in",
+              "This is the hotel at which we stayed",
+              "This is the hotel in which we stayed"
+            ],
+            "rule": 1,
+            "why": "Joy uchun where: \"o'sha joyda turganmiz\"."
+          },
+          {
+            "q": "Musiqani yaxshi ko'radigan do'stim bor.",
+            "a": "I have a friend who loves music.",
+            "alt": [
+              "I have a friend who likes music",
+              "I have a friend that loves music",
+              "I have a friend that likes music"
+            ],
+            "rule": 1,
+            "why": "who bitta do'stni bildiradi, shuning uchun fe'lga -s qo'shiladi: who loves."
+          },
+          {
+            "q": "Men sotib olgan poyabzal juda kichik.",
+            "a": "The shoes that I bought are too small.",
+            "alt": [
+              "The shoes that I bought are very small",
+              "The shoes which I bought are too small",
+              "The shoes which I bought are very small",
+              "The shoes I bought are too small",
+              "The shoes I bought are very small"
+            ],
+            "rule": 2,
+            "why": "that — bought ning to'ldiruvchisi. shoes ko'plikda, shuning uchun are."
+          },
+          {
+            "q": "Bu biz turmush qurgan yil edi.",
+            "a": "That was the year when we got married.",
+            "alt": [
+              "That was the year when we married",
+              "That was the year that we got married",
+              "That was the year that we married",
+              "That was the year we got married",
+              "That was the year we married",
+              "This was the year when we got married",
+              "This was the year when we married",
+              "This was the year that we got married",
+              "This was the year that we married",
+              "This was the year we got married",
+              "This was the year we married",
+              "It was the year when we got married",
+              "It was the year when we married",
+              "It was the year that we got married",
+              "It was the year that we married",
+              "It was the year we got married",
+              "It was the year we married"
+            ],
+            "rule": 1,
+            "why": "Vaqt uchun when. Undan keyin ega va fe'l keladi: when we got married."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, ikki fikrni bitta gapda bog'lang (who, which, that, where, whose).",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Bu men kecha sotib olgan kitob. (buy)",
+            "a": "This is the book that I bought yesterday.",
+            "alt": [
+              "This is the book which I bought yesterday",
+              "This is the book I bought yesterday",
+              "This is a book that I bought yesterday",
+              "This is a book which I bought yesterday",
+              "This is a book I bought yesterday",
+              "It is the book that I bought yesterday",
+              "It is the book which I bought yesterday",
+              "It is the book I bought yesterday",
+              "It is a book that I bought yesterday",
+              "It is a book which I bought yesterday",
+              "It is a book I bought yesterday"
+            ],
+            "rule": 2,
+            "why": "that yoki which — bought ning to'ldiruvchisi, uni tushirish ham mumkin. bought dan keyin it qo'shilmaydi."
+          },
+          {
+            "q": "Bu yerda ishlaydigan ayol mening qo'shnim. (work)",
+            "a": "The woman who works here is my neighbor.",
+            "alt": [
+              "The woman who works here is my neighbour",
+              "The woman that works here is my neighbor",
+              "The woman that works here is my neighbour",
+              "The lady who works here is my neighbor",
+              "The lady who works here is my neighbour",
+              "The lady that works here is my neighbor",
+              "The lady that works here is my neighbour",
+              "The woman working here is my neighbor",
+              "The woman working here is my neighbour",
+              "The lady working here is my neighbor",
+              "The lady working here is my neighbour",
+              "My neighbor is the woman who works here",
+              "My neighbor is the woman that works here",
+              "My neighbor is the lady who works here",
+              "My neighbor is the lady that works here",
+              "My neighbour is the woman who works here",
+              "My neighbour is the woman that works here",
+              "My neighbour is the lady who works here",
+              "My neighbour is the lady that works here"
+            ],
+            "rule": 1,
+            "why": "Odam uchun who yoki that. The woman birlikda, shuning uchun works."
+          },
+          {
+            "q": "Biz yashaydigan ko'cha juda tinch. (where)",
+            "a": "The street where we live is very quiet.",
+            "alt": [
+              "The street where we live is very calm",
+              "The street where we live is very peaceful",
+              "The street where we live is really quiet",
+              "The street where we live is really calm",
+              "The street where we live is really peaceful",
+              "The street where we live is so quiet",
+              "The street where we live is so calm",
+              "The street where we live is so peaceful",
+              "The street that we live on is very quiet",
+              "The street that we live on is very calm",
+              "The street that we live on is very peaceful",
+              "The street that we live on is really quiet",
+              "The street that we live on is really calm",
+              "The street that we live on is really peaceful",
+              "The street that we live on is so quiet",
+              "The street that we live on is so calm",
+              "The street that we live on is so peaceful",
+              "The street which we live on is very quiet",
+              "The street which we live on is very calm",
+              "The street which we live on is very peaceful",
+              "The street which we live on is really quiet",
+              "The street which we live on is really calm",
+              "The street which we live on is really peaceful",
+              "The street which we live on is so quiet",
+              "The street which we live on is so calm",
+              "The street which we live on is so peaceful",
+              "The street we live on is very quiet",
+              "The street we live on is very calm",
+              "The street we live on is very peaceful",
+              "The street we live on is really quiet",
+              "The street we live on is really calm",
+              "The street we live on is really peaceful",
+              "The street we live on is so quiet",
+              "The street we live on is so calm",
+              "The street we live on is so peaceful",
+              "The street on which we live is very quiet",
+              "The street on which we live is very calm",
+              "The street on which we live is very peaceful",
+              "The street on which we live is really quiet",
+              "The street on which we live is really calm",
+              "The street on which we live is really peaceful",
+              "The street on which we live is so quiet",
+              "The street on which we live is so calm",
+              "The street on which we live is so peaceful",
+              "The street that we live in is very quiet",
+              "The street that we live in is very calm",
+              "The street that we live in is very peaceful",
+              "The street that we live in is really quiet",
+              "The street that we live in is really calm",
+              "The street that we live in is really peaceful",
+              "The street that we live in is so quiet",
+              "The street that we live in is so calm",
+              "The street that we live in is so peaceful",
+              "The street which we live in is very quiet",
+              "The street which we live in is very calm",
+              "The street which we live in is very peaceful",
+              "The street which we live in is really quiet",
+              "The street which we live in is really calm",
+              "The street which we live in is really peaceful",
+              "The street which we live in is so quiet",
+              "The street which we live in is so calm",
+              "The street which we live in is so peaceful",
+              "The street we live in is very quiet",
+              "The street we live in is very calm",
+              "The street we live in is very peaceful",
+              "The street we live in is really quiet",
+              "The street we live in is really calm",
+              "The street we live in is really peaceful",
+              "The street we live in is so quiet",
+              "The street we live in is so calm",
+              "The street we live in is so peaceful",
+              "The street in which we live is very quiet",
+              "The street in which we live is very calm",
+              "The street in which we live is very peaceful",
+              "The street in which we live is really quiet",
+              "The street in which we live is really calm",
+              "The street in which we live is really peaceful",
+              "The street in which we live is so quiet",
+              "The street in which we live is so calm",
+              "The street in which we live is so peaceful"
+            ],
+            "rule": 1,
+            "why": "Joy uchun where. Undan keyin oddiy tartib keladi: where we live, where do we live emas."
+          },
+          {
+            "q": "Onasi o'qituvchi bo'lgan do'stim bor. (whose)",
+            "a": "I have a friend whose mother is a teacher.",
+            "alt": [
+              "I have a friend whose mom is a teacher",
+              "I have a friend whose mum is a teacher",
+              "I have got a friend whose mother is a teacher",
+              "I have got a friend whose mom is a teacher",
+              "I have got a friend whose mum is a teacher"
+            ],
+            "rule": 1,
+            "why": "\"Do'stimning onasi\" — egalik, shuning uchun whose mother. whose dan keyin the yoki his qo'yilmaydi."
+          },
+          {
+            "q": "Menga yordam bergan odam shifokor edi. (help)",
+            "a": "The man who helped me was a doctor.",
+            "alt": [
+              "The man that helped me was a doctor",
+              "The person who helped me was a doctor",
+              "The person that helped me was a doctor",
+              "The woman who helped me was a doctor",
+              "The woman that helped me was a doctor",
+              "The guy who helped me was a doctor",
+              "The guy that helped me was a doctor"
+            ],
+            "rule": 1,
+            "why": "who — helped ning egasi, shuning uchun tushirib bo'lmaydi. The man he helped me deyilmaydi."
+          }
+        ]
       }
     ],
     "quiz": [
@@ -518,7 +834,54 @@
       "Bolalik uyingizni tasvirlang (where bilan)"
     ],
     "modelAnswer": "My best friend, who lives next door, is a very kind person. He is someone whose advice I always trust. The film which we watched last night was amazing. The park where I used to play as a child has been renovated. The teacher who taught me English is from the UK.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Relative Clauses. Rules: 1) Explain in Uzbek. 2) who → people, which → things, that → both. 3) whose → possession, where → place, when → time. 4) Defining vs non-defining clauses. 5) Omitting pronoun when it's the object. 6) 'whom' for formal. 7) Ask to combine two sentences using a relative pronoun."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Relative Clauses. Rules: 1) Explain in Uzbek. 2) who → people, which → things, that → both. 3) whose → possession, where → place, when → time. 4) Defining vs non-defining clauses. 5) Omitting pronoun when it's the object. 6) 'whom' for formal. 7) Ask to combine two sentences using a relative pronoun.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "The man ___ fixed my car is very kind. Qaysi so'z mos?",
+        "opts": [
+          "which",
+          "whose",
+          "who"
+        ],
+        "a": 2,
+        "why": "Odam haqida gap ketyapti va u ishni o'zi bajargan: who. which narsalar uchun, whose egalik uchun."
+      },
+      {
+        "rule": 1,
+        "q": "\"Bu biz uchrashgan kafe\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "This is the cafe where we met.",
+          "This is the cafe which we met.",
+          "This is the cafe who we met."
+        ],
+        "a": 0,
+        "why": "\"O'sha joyda\" ma'nosi kerak: where we met. which bilan \"kafeni uchratdik\" degan ma'no chiqib qoladi."
+      },
+      {
+        "rule": 2,
+        "q": "Qaysi gapda who yoki that ni tushirib qoldirish mumkin?",
+        "opts": [
+          "The boy who won is my friend.",
+          "The cake that she made was delicious.",
+          "My sister, who is 20, studies law."
+        ],
+        "a": 1,
+        "why": "that dan keyin o'z egasi bor (she made), demak u to'ldiruvchi: The cake she made was delicious. Birinchi gapda who ega, uchinchisida esa vergulli qo'shimcha ma'lumot, shuning uchun tushmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "Vergulli qo'shimcha ma'lumot. Qaysi gap to'g'ri?",
+        "opts": [
+          "Tashkent, that is a big city, has a metro.",
+          "Tashkent, who is a big city, has a metro.",
+          "Tashkent, which is a big city, has a metro."
+        ],
+        "a": 2,
+        "why": "Vergulli (non-defining) gapda that ishlatilmaydi. Shahar odam emas, shuning uchun which."
+      }
+    ]
   },
   {
     "id": 20,
@@ -765,6 +1128,296 @@
             "a": "Meanwhile",
             "rule": 3,
             "why": "Ikki ish bir vaqtda ketgan: biri ovqat pishirgan, biri dasturxon tuzagan. Bu Meanwhile."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "O'yin yomg'ir tufayli bekor qilindi.",
+            "a": "The game was canceled because of the rain.",
+            "extra": [
+              "rained"
+            ],
+            "alt": [
+              "Because of the rain the game was canceled"
+            ],
+            "rule": 3,
+            "why": "because of dan keyin ot keladi: the rain. rained fe'l, u bu yerga tushmaydi."
+          },
+          {
+            "q": "Charchagan bo'lsam ham, ishni tugatdim.",
+            "a": "Although I was tired, I finished the work.",
+            "extra": [
+              "Despite"
+            ],
+            "alt": [
+              "I finished the work although I was tired"
+            ],
+            "rule": 1,
+            "why": "Although dan keyin to'liq gap keladi: I was tired. Despite dan keyin bunday gap qo'yilmaydi."
+          },
+          {
+            "q": "U (erkak) kasal edi, shuning uchun ishga bormadi.",
+            "a": "He was sick, so he didn't go to work.",
+            "extra": [
+              "went"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "so natijani bog'laydi. didn't dan keyin asl shakl: go, went emas."
+          },
+          {
+            "q": "Sovuqqa qaramay, biz tashqarida o'ynadik.",
+            "a": "We played outside despite the cold.",
+            "extra": [
+              "of"
+            ],
+            "alt": [
+              "Despite the cold we played outside"
+            ],
+            "rule": 1,
+            "why": "despite dan keyin darhol ot keladi. despite of deyilmaydi, of in spite of birikmasida bo'ladi."
+          },
+          {
+            "q": "Singlim pianino ham chala oladi.",
+            "a": "My sister can also play the piano.",
+            "extra": [
+              "plays"
+            ],
+            "alt": [
+              "My sister also can play the piano"
+            ],
+            "rule": 3,
+            "why": "also modal fe'ldan keyin, asosiy fe'ldan oldin turadi: can also play. can dan keyin -s qo'shilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Havo sovuq edi, lekin biz cho'milishga bordik.",
+            "a": "It was cold, but we went swimming.",
+            "alt": [
+              "It was cold but we went for a swim",
+              "The weather was cold but we went swimming",
+              "The weather was cold but we went for a swim"
+            ],
+            "rule": 1,
+            "why": "but ikki zid fikrni bitta gapda bog'laydi, undan oldin vergul qo'yiladi."
+          },
+          {
+            "q": "Men tirbandlik tufayli kechikdim.",
+            "a": "I was late because of the traffic.",
+            "alt": [
+              "I was late because of traffic",
+              "I was late because of the traffic jam",
+              "I was late because of a traffic jam",
+              "Because of the traffic I was late",
+              "Because of traffic I was late",
+              "Because of the traffic jam I was late",
+              "Because of a traffic jam I was late"
+            ],
+            "rule": 3,
+            "why": "because of + ot: because of the traffic. To'liq gap kelsa, faqat because bo'lardi."
+          },
+          {
+            "q": "U och edi, shuning uchun tushlik tayyorladi.",
+            "a": "She was hungry, so she made lunch.",
+            "alt": [
+              "He was hungry so he made lunch",
+              "He was hungry so he cooked lunch",
+              "He was hungry so he prepared lunch",
+              "She was hungry so she cooked lunch",
+              "She was hungry so she prepared lunch"
+            ],
+            "rule": 2,
+            "why": "so natijadan oldin keladi: hungry — sabab, made lunch — natija."
+          },
+          {
+            "q": "Bizga non ham kerak.",
+            "a": "We also need some bread.",
+            "alt": [
+              "We also need bread",
+              "We need some bread too",
+              "We need some bread as well",
+              "We need some bread also",
+              "We need bread too",
+              "We need bread as well",
+              "We need bread also"
+            ],
+            "rule": 3,
+            "why": "also asosiy fe'ldan oldin turadi: also need. too esa gap oxirida keladi."
+          },
+          {
+            "q": "Kuchli yomg'irga qaramay, biz tashqariga chiqdik.",
+            "a": "We went out despite the heavy rain.",
+            "alt": [
+              "We went out in spite of the heavy rain",
+              "We went outside despite the heavy rain",
+              "We went outside in spite of the heavy rain",
+              "Despite the heavy rain we went out",
+              "Despite the heavy rain we went outside",
+              "In spite of the heavy rain we went out",
+              "In spite of the heavy rain we went outside"
+            ],
+            "rule": 1,
+            "why": "despite + ot: despite the heavy rain. despite of deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi bog'lovchidan foydalanib yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Men charchaganim uchun erta uxladim. (because, go to bed)",
+            "a": "I went to bed early because I was tired.",
+            "alt": [
+              "I went to bed earlier because I was tired",
+              "I went to sleep early because I was tired",
+              "I went to sleep earlier because I was tired",
+              "I slept early because I was tired",
+              "I slept earlier because I was tired",
+              "I fell asleep early because I was tired",
+              "I fell asleep earlier because I was tired",
+              "Because I was tired I went to bed early",
+              "Because I was tired I went to bed earlier",
+              "Because I was tired I went to sleep early",
+              "Because I was tired I went to sleep earlier",
+              "Because I was tired I slept early",
+              "Because I was tired I slept earlier",
+              "Because I was tired I fell asleep early",
+              "Because I was tired I fell asleep earlier"
+            ],
+            "rule": 2,
+            "why": "because + to'liq gap: because I was tired. because of bu yerda xato, chunki undan keyin ot keladi."
+          },
+          {
+            "q": "Havo sovuq bo'lsa ham, biz sayrga chiqdik. (although, go for a walk)",
+            "a": "Although it was cold, we went for a walk.",
+            "alt": [
+              "Although it was cold we went on a walk",
+              "Although it was cold we went out for a walk",
+              "Although it was cold we took a walk",
+              "Although the weather was cold we went for a walk",
+              "Although the weather was cold we went on a walk",
+              "Although the weather was cold we went out for a walk",
+              "Although the weather was cold we took a walk",
+              "Even though it was cold we went for a walk",
+              "Even though it was cold we went on a walk",
+              "Even though it was cold we went out for a walk",
+              "Even though it was cold we took a walk",
+              "Even though the weather was cold we went for a walk",
+              "Even though the weather was cold we went on a walk",
+              "Even though the weather was cold we went out for a walk",
+              "Even though the weather was cold we took a walk",
+              "Though it was cold we went for a walk",
+              "Though it was cold we went on a walk",
+              "Though it was cold we went out for a walk",
+              "Though it was cold we took a walk",
+              "Though the weather was cold we went for a walk",
+              "Though the weather was cold we went on a walk",
+              "Though the weather was cold we went out for a walk",
+              "Though the weather was cold we took a walk",
+              "We went for a walk although it was cold",
+              "We went for a walk although the weather was cold",
+              "We went for a walk even though it was cold",
+              "We went for a walk even though the weather was cold",
+              "We went for a walk though it was cold",
+              "We went for a walk though the weather was cold",
+              "We went on a walk although it was cold",
+              "We went on a walk although the weather was cold",
+              "We went on a walk even though it was cold",
+              "We went on a walk even though the weather was cold",
+              "We went on a walk though it was cold",
+              "We went on a walk though the weather was cold",
+              "We went out for a walk although it was cold",
+              "We went out for a walk although the weather was cold",
+              "We went out for a walk even though it was cold",
+              "We went out for a walk even though the weather was cold",
+              "We went out for a walk though it was cold",
+              "We went out for a walk though the weather was cold",
+              "We took a walk although it was cold",
+              "We took a walk although the weather was cold",
+              "We took a walk even though it was cold",
+              "We took a walk even though the weather was cold",
+              "We took a walk though it was cold",
+              "We took a walk though the weather was cold"
+            ],
+            "rule": 1,
+            "why": "although ning o'zi zidlikni bildiradi, ikkinchi gapga but qo'shilmaydi."
+          },
+          {
+            "q": "Avtobus kechikdi, shuning uchun men taksi oldim. (so, take a taxi)",
+            "a": "The bus was late, so I took a taxi.",
+            "alt": [
+              "The bus was late so I took a cab",
+              "The bus came late so I took a taxi",
+              "The bus came late so I took a cab",
+              "The bus arrived late so I took a taxi",
+              "The bus arrived late so I took a cab",
+              "The bus was delayed so I took a taxi",
+              "The bus was delayed so I took a cab",
+              "The bus got delayed so I took a taxi",
+              "The bus got delayed so I took a cab",
+              "The bus was running late so I took a taxi",
+              "The bus was running late so I took a cab"
+            ],
+            "rule": 2,
+            "why": "so natijadan oldin turadi: avtobus kechikdi — sabab, taksi — natija."
+          },
+          {
+            "q": "Shovqin tufayli men uxlay olmadim. (because of)",
+            "a": "I couldn't sleep because of the noise.",
+            "alt": [
+              "I couldn't sleep because of noise",
+              "I couldn't fall asleep because of the noise",
+              "I couldn't fall asleep because of noise",
+              "I couldn't get to sleep because of the noise",
+              "I couldn't get to sleep because of noise",
+              "I wasn't able to sleep because of the noise",
+              "I wasn't able to sleep because of noise",
+              "I wasn't able to fall asleep because of the noise",
+              "I wasn't able to fall asleep because of noise",
+              "I wasn't able to get to sleep because of the noise",
+              "I wasn't able to get to sleep because of noise",
+              "Because of the noise I couldn't sleep",
+              "Because of the noise I couldn't fall asleep",
+              "Because of the noise I couldn't get to sleep",
+              "Because of the noise I wasn't able to sleep",
+              "Because of the noise I wasn't able to fall asleep",
+              "Because of the noise I wasn't able to get to sleep",
+              "Because of noise I couldn't sleep",
+              "Because of noise I couldn't fall asleep",
+              "Because of noise I couldn't get to sleep",
+              "Because of noise I wasn't able to sleep",
+              "Because of noise I wasn't able to fall asleep",
+              "Because of noise I wasn't able to get to sleep"
+            ],
+            "rule": 3,
+            "why": "because of + ot: because of the noise. because the noise deyilmaydi."
+          },
+          {
+            "q": "Film uzun, lekin qiziqarli edi. (but)",
+            "a": "The movie was long, but it was interesting.",
+            "alt": [
+              "The movie was long but interesting",
+              "The film was long but it was interesting",
+              "The film was long but interesting"
+            ],
+            "rule": 1,
+            "why": "but bir gap ichida ikki zid fikrni bog'laydi. but it was o'rniga qisqa but interesting ham bo'ladi."
           }
         ]
       }
@@ -1028,7 +1681,76 @@
       "Sevimli va sevmagan mashg'ulotingizni solishtiring (whereas, but, however bilan)"
     ],
     "modelAnswer": "I like studying English, but I don't like exams. Although grammar is difficult, I try to practice every day. I was tired, so I went to bed early. I have studied English for three years. However, I still make mistakes. Moreover, I want to improve my speaking skills. I read books in English because they help me learn new words.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Linking Words. Rules: 1) Explain in Uzbek. 2) Contrast: but, however, although, whereas. 3) Cause/result: because, so, therefore, consequently. 4) Addition: and, moreover, furthermore. 5) Sequence: first, then, next, finally. 6) 'however' vs 'although' position in sentence. 7) Ask to connect ideas using appropriate linking words."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Linking Words. Rules: 1) Explain in Uzbek. 2) Contrast: but, however, although, whereas. 3) Cause/result: because, so, therefore, consequently. 4) Addition: and, moreover, furthermore. 5) Sequence: first, then, next, finally. 6) 'however' vs 'although' position in sentence. 7) Ask to connect ideas using appropriate linking words.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Kech bo'lsa ham, ishlashda davom etdik.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "Although it was late, but we kept working.",
+          "Although it was late, we kept working.",
+          "Despite it was late, we kept working."
+        ],
+        "a": 1,
+        "why": "although ning o'zi yetarli, but qo'shilmaydi. despite dan keyin esa to'liq gap emas, ot yoki V-ing keladi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Kasal bo'lishiga qaramay, u ishga bordi.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "He went to work despite being sick.",
+          "He went to work despite he was sick.",
+          "He went to work despite of being sick."
+        ],
+        "a": 0,
+        "why": "despite + ot yoki V-ing: despite being sick. despite of deyilmaydi, of in spite of da bo'ladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Avtobus kelmadi, shuning uchun piyoda ketdik.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "The bus didn't come, because we walked.",
+          "So the bus didn't come, we walked.",
+          "The bus didn't come, so we walked."
+        ],
+        "a": 2,
+        "why": "so natijadan oldin turadi: sabab, so + natija. because esa sababdan oldin keladi."
+      },
+      {
+        "rule": 2,
+        "q": "Natija rasmiyroq uslubda aytilgan. Qaysi variant to'g'ri?",
+        "opts": [
+          "I forgot my umbrella. As a result, I got wet.",
+          "I forgot my umbrella. As result, I got wet.",
+          "As a result I forgot my umbrella, I got wet."
+        ],
+        "a": 0,
+        "why": "Birikma to'liq yoziladi: As a result. U natija gapining boshida turadi, sabab oldida emas."
+      },
+      {
+        "rule": 3,
+        "q": "\"Qor tufayli uyda qoldik.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "We stayed home because the snow.",
+          "We stayed home because of it was snowing.",
+          "We stayed home because of the snow."
+        ],
+        "a": 2,
+        "why": "because of + ot: because of the snow. because dan keyin esa to'liq gap keladi: because it was snowing."
+      },
+      {
+        "rule": 3,
+        "q": "I was cooking. Meanwhile, my brother was cleaning. Meanwhile bu yerda nimani bildiradi?",
+        "opts": [
+          "Ikkinchi ish birinchisining natijasi ekanini",
+          "Ikki ish bir vaqtda bo'lganini",
+          "Ikki ish bir-biriga zid ekanini"
+        ],
+        "a": 1,
+        "why": "meanwhile — \"shu orada\": ikki ish bir vaqtda ketmoqda. Natija uchun as a result, zidlik uchun however ishlatiladi."
+      }
+    ]
   },
   {
     "id": 21,
@@ -1264,6 +1986,283 @@
             "q": "She didn't apply because she wasn't confident. → If she ___ been confident, she would have applied.",
             "a": "had",
             "why": "wasn't confident farazda had been confident bo'ladi. Type 3 da were emas, had + V3 kerak."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Agar bilganimda, kutgan bo'lardim.",
+            "a": "If I had known, I would have waited.",
+            "extra": [
+              "knew"
+            ],
+            "alt": [
+              "I would have waited if I had known"
+            ],
+            "rule": 1,
+            "why": "if qismida had + V3 keladi: had known. knew — ikkinchi shakl, had dan keyin turmaydi."
+          },
+          {
+            "q": "Koshki ko'proq pul yig'gan bo'lsam edi.",
+            "a": "I wish I had saved more money.",
+            "extra": [
+              "have"
+            ],
+            "alt": [
+              "I wish I had more money saved"
+            ],
+            "rule": 3,
+            "why": "O'tmishga afsus: wish + had + V3. have saved bu yerda xato."
+          },
+          {
+            "q": "Nonushta qilganimda, hozir och bo'lmasdim.",
+            "a": "If I had eaten breakfast, I wouldn't be hungry now.",
+            "extra": [
+              "been"
+            ],
+            "alt": [
+              "I wouldn't be hungry now if I had eaten breakfast",
+              "If I had eaten breakfast, now I wouldn't be hungry",
+              "Now I wouldn't be hungry if I had eaten breakfast"
+            ],
+            "rule": 2,
+            "why": "Natija hozirga tegishli: wouldn't + asl fe'l, wouldn't be. Bu yerda been ortiqcha: wouldn't dan keyin be turadi."
+          },
+          {
+            "q": "Qani endi siz hozir shu yerda bo'lsangiz.",
+            "a": "I wish you were here now.",
+            "extra": [
+              "are"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Hozirgi istak ham Past Simple bilan aytiladi: wish you were. are ishlatilmaydi."
+          },
+          {
+            "q": "Yomg'ir yog'maganida, biz borgan bo'lardik.",
+            "a": "If it hadn't rained, we would have gone.",
+            "extra": [
+              "went"
+            ],
+            "alt": [
+              "We would have gone if it hadn't rained"
+            ],
+            "rule": 1,
+            "why": "would have dan keyin V3 keladi: gone. went — ikkinchi shakl."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Qani endi vaqtim ko'proq bo'lsa.",
+            "a": "I wish I had more time.",
+            "alt": [
+              "If only I had more time"
+            ],
+            "rule": 3,
+            "why": "Hozirgi istak: wish + Past Simple, had. I wish I have deyilmaydi."
+          },
+          {
+            "q": "So'raganingizda, yordam bergan bo'lardim.",
+            "a": "If you had asked, I would have helped.",
+            "alt": [
+              "If you had asked me I would have helped you",
+              "If you had asked me I would have helped",
+              "If you had asked I would have helped you",
+              "I would have helped you if you had asked me",
+              "I would have helped you if you had asked",
+              "I would have helped if you had asked me",
+              "I would have helped if you had asked"
+            ],
+            "rule": 1,
+            "why": "Shart: had + V3. Natija: would have + V3."
+          },
+          {
+            "q": "Koshki uyda qolgan bo'lsam edi.",
+            "a": "I wish I had stayed at home.",
+            "alt": [
+              "I wish I had stayed home",
+              "If only I had stayed at home",
+              "If only I had stayed home"
+            ],
+            "rule": 3,
+            "why": "O'tmishga afsus: wish + had + V3, had stayed."
+          },
+          {
+            "q": "Koshki chiptalarni sotib olgan bo'lsak!",
+            "a": "If only we had bought the tickets!",
+            "alt": [
+              "If only we had bought tickets",
+              "If only we had gotten the tickets",
+              "If only we had gotten tickets",
+              "If only we had got the tickets",
+              "If only we had got tickets",
+              "I wish we had bought the tickets",
+              "I wish we had bought tickets",
+              "I wish we had gotten the tickets",
+              "I wish we had gotten tickets",
+              "I wish we had got the tickets",
+              "I wish we had got tickets"
+            ],
+            "rule": 3,
+            "why": "If only — kuchli afsus. O'tgan ish uchun undan keyin had + V3 keladi."
+          },
+          {
+            "q": "Siz o'ynaganingizda, ular yutgan bo'lardi.",
+            "a": "They would have won if you had played.",
+            "alt": [
+              "If you had played they would have won"
+            ],
+            "rule": 1,
+            "why": "if qismi ikkinchi o'rinda ham kela oladi, bunda vergul kerak emas. if dan keyin would emas, had played."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalanib, shart gap yoki wish bilan yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Erta uyg'onganimda, kechikmagan bo'lardim. (if, wake up, be late)",
+            "a": "If I had woken up early, I wouldn't have been late.",
+            "alt": [
+              "If I had woken up earlier I wouldn't have been late",
+              "If I had gotten up early I wouldn't have been late",
+              "If I had gotten up earlier I wouldn't have been late",
+              "If I had got up early I wouldn't have been late",
+              "If I had got up earlier I wouldn't have been late",
+              "I wouldn't have been late if I had woken up early",
+              "I wouldn't have been late if I had woken up earlier",
+              "I wouldn't have been late if I had gotten up early",
+              "I wouldn't have been late if I had gotten up earlier",
+              "I wouldn't have been late if I had got up early",
+              "I wouldn't have been late if I had got up earlier",
+              "If I'd gotten up early I wouldn't have been late",
+              "I wouldn't have been late if I'd gotten up early",
+              "If I'd gotten up earlier I wouldn't have been late",
+              "I wouldn't have been late if I'd gotten up earlier"
+            ],
+            "rule": 1,
+            "why": "Shart: had + V3 (had woken up). Natija: wouldn't have + V3 (wouldn't have been)."
+          },
+          {
+            "q": "Qani endi mashinam bo'lsa. (wish, have)",
+            "a": "I wish I had a car.",
+            "alt": [
+              "If only I had a car",
+              "I wish that I had a car"
+            ],
+            "rule": 3,
+            "why": "Hozirgi istak: wish + Past Simple. Ma'no hozir haqida bo'lsa ham, had yoziladi."
+          },
+          {
+            "q": "Koshki unga haqiqatni aytgan bo'lsam edi. (wish, tell the truth)",
+            "a": "I wish I had told him the truth.",
+            "alt": [
+              "I wish I had told her the truth",
+              "If only I had told him the truth",
+              "If only I had told her the truth",
+              "I wish I had told the truth to him",
+              "I wish I had told the truth to her",
+              "If only I had told the truth to him",
+              "If only I had told the truth to her",
+              "I wish that I had told him the truth",
+              "I wish that I had told her the truth"
+            ],
+            "rule": 3,
+            "why": "O'tmishga afsus: wish + had + V3. told o'zi yetmaydi, had told kerak."
+          },
+          {
+            "q": "U kecha dori ichganida, hozir kasal bo'lmasdi. (if, take medicine, be sick)",
+            "a": "If he had taken medicine yesterday, he wouldn't be sick now.",
+            "alt": [
+              "If he had taken the medicine yesterday he wouldn't be sick now",
+              "If he had taken the medicine yesterday now he wouldn't be sick",
+              "If he had taken the medicine yesterday he wouldn't be ill now",
+              "If he had taken the medicine yesterday now he wouldn't be ill",
+              "If he had taken some medicine yesterday he wouldn't be sick now",
+              "If he had taken some medicine yesterday now he wouldn't be sick",
+              "If he had taken some medicine yesterday he wouldn't be ill now",
+              "If he had taken some medicine yesterday now he wouldn't be ill",
+              "If he had taken his medicine yesterday he wouldn't be sick now",
+              "If he had taken his medicine yesterday now he wouldn't be sick",
+              "If he had taken his medicine yesterday he wouldn't be ill now",
+              "If he had taken his medicine yesterday now he wouldn't be ill",
+              "If he had taken medicine yesterday now he wouldn't be sick",
+              "If he had taken medicine yesterday he wouldn't be ill now",
+              "If he had taken medicine yesterday now he wouldn't be ill",
+              "If she had taken the medicine yesterday she wouldn't be sick now",
+              "If she had taken the medicine yesterday now she wouldn't be sick",
+              "If she had taken the medicine yesterday she wouldn't be ill now",
+              "If she had taken the medicine yesterday now she wouldn't be ill",
+              "If she had taken some medicine yesterday she wouldn't be sick now",
+              "If she had taken some medicine yesterday now she wouldn't be sick",
+              "If she had taken some medicine yesterday she wouldn't be ill now",
+              "If she had taken some medicine yesterday now she wouldn't be ill",
+              "If she had taken her medicine yesterday she wouldn't be sick now",
+              "If she had taken her medicine yesterday now she wouldn't be sick",
+              "If she had taken her medicine yesterday she wouldn't be ill now",
+              "If she had taken her medicine yesterday now she wouldn't be ill",
+              "If she had taken medicine yesterday she wouldn't be sick now",
+              "If she had taken medicine yesterday now she wouldn't be sick",
+              "If she had taken medicine yesterday she wouldn't be ill now",
+              "If she had taken medicine yesterday now she wouldn't be ill",
+              "He wouldn't be sick now if he had taken the medicine yesterday",
+              "He wouldn't be sick now if he had taken some medicine yesterday",
+              "He wouldn't be sick now if he had taken his medicine yesterday",
+              "He wouldn't be sick now if he had taken medicine yesterday",
+              "He wouldn't be ill now if he had taken the medicine yesterday",
+              "He wouldn't be ill now if he had taken some medicine yesterday",
+              "He wouldn't be ill now if he had taken his medicine yesterday",
+              "He wouldn't be ill now if he had taken medicine yesterday",
+              "She wouldn't be sick now if she had taken the medicine yesterday",
+              "She wouldn't be sick now if she had taken some medicine yesterday",
+              "She wouldn't be sick now if she had taken her medicine yesterday",
+              "She wouldn't be sick now if she had taken medicine yesterday",
+              "She wouldn't be ill now if she had taken the medicine yesterday",
+              "She wouldn't be ill now if she had taken some medicine yesterday",
+              "She wouldn't be ill now if she had taken her medicine yesterday",
+              "She wouldn't be ill now if she had taken medicine yesterday",
+              "If yesterday he had taken the medicine he wouldn't be sick now",
+              "If yesterday he had taken the medicine he wouldn't be ill now",
+              "If yesterday he had taken some medicine he wouldn't be sick now",
+              "If yesterday he had taken some medicine he wouldn't be ill now",
+              "If yesterday he had taken his medicine he wouldn't be sick now",
+              "If yesterday he had taken his medicine he wouldn't be ill now",
+              "If yesterday he had taken medicine he wouldn't be sick now",
+              "If yesterday he had taken medicine he wouldn't be ill now",
+              "If yesterday she had taken the medicine she wouldn't be sick now",
+              "If yesterday she had taken the medicine she wouldn't be ill now",
+              "If yesterday she had taken some medicine she wouldn't be sick now",
+              "If yesterday she had taken some medicine she wouldn't be ill now",
+              "If yesterday she had taken her medicine she wouldn't be sick now",
+              "If yesterday she had taken her medicine she wouldn't be ill now",
+              "If yesterday she had taken medicine she wouldn't be sick now",
+              "If yesterday she had taken medicine she wouldn't be ill now"
+            ],
+            "rule": 2,
+            "why": "Shart o'tmishda: had taken. Natija hozir: wouldn't be, wouldn't have been emas."
+          },
+          {
+            "q": "Menga aytganingizda, men kelgan bo'lardim. (if, tell, come)",
+            "a": "If you had told me, I would have come.",
+            "alt": [
+              "I would have come if you had told me"
+            ],
+            "rule": 1,
+            "why": "if qismida had told, natijada would have come. If you would have told deyilmaydi."
           }
         ]
       }
@@ -1527,7 +2526,153 @@
       "Agar boshqa joyda tug'ilgan bo'lsangiz, hozir qayerda bo'lar edingiz?"
     ],
     "modelAnswer": "If I had studied English more seriously when I was younger, I would be fluent now. I wish I had started learning earlier. If I hadn't spent so much time on social media, I would have achieved more. I wish I were more disciplined. If I had chosen a different career, my life would be completely different now.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Type 3 & Mixed Conditionals. Rules: 1) Explain in Uzbek. 2) Type 3: if + had + V3, would have + V3 (impossible past). 3) Mixed: if + had + V3, would + V (past condition, present result). 4) 'I wish / If only' + past perfect for regrets. 5) Emphasize: these express regret or imaginary past. 6) Ask about past regrets and alternative scenarios."
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Type 3 & Mixed Conditionals. Rules: 1) Explain in Uzbek. 2) Type 3: if + had + V3, would have + V3 (impossible past). 3) Mixed: if + had + V3, would + V (past condition, present result). 4) 'I wish / If only' + past perfect for regrets. 5) Emphasize: these express regret or imaginary past. 6) Ask about past regrets and alternative scenarios.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Siz qo'ng'iroq qilganingizda, men kelgan bo'lardim.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "If you would have called, I would have come.",
+          "If you had called, I would had come.",
+          "If you had called, I would have come."
+        ],
+        "a": 2,
+        "why": "if qismida had + V3, natijada would have + V3. if qismiga would have qo'yilmaydi."
+      },
+      {
+        "rule": 1,
+        "q": "If she had taken a taxi, she wouldn't have been late. Aslida nima bo'lgan?",
+        "opts": [
+          "U taksi olmagan va kechikkan",
+          "U taksi olgan va kechikmagan",
+          "U taksi olgan, lekin kechikkan"
+        ],
+        "a": 0,
+        "why": "Type 3 bo'lmagan ishni tasavvur qiladi, haqiqat esa teskarisi: taksi olmagan, kechikkan."
+      },
+      {
+        "rule": 2,
+        "q": "If I had slept well last night, I ___ tired now. Qaysi variant mos?",
+        "opts": [
+          "won't be",
+          "wouldn't be",
+          "wouldn't have been"
+        ],
+        "a": 1,
+        "why": "Shart o'tmishda, natija esa hozir (now): would + asl fe'l. wouldn't have been o'tmishdagi natija uchun."
+      },
+      {
+        "rule": 2,
+        "q": "\"U dangasa bo'lmaganida (u doim shunday), o'tgan yili imtihondan o'tgan bo'lardi.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "If he weren't lazy, he would have passed the exam last year.",
+          "If he isn't lazy, he would have passed the exam last year.",
+          "If he wouldn't be lazy, he would have passed the exam last year."
+        ],
+        "a": 0,
+        "why": "Doimiy holat: if + Past Simple (weren't), o'tmishdagi natija: would have + V3. if qismida wouldn't be bo'lmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Qani endi bog'im bo'lsa\" (hozir yo'q). Qaysi gap to'g'ri?",
+        "opts": [
+          "I wish I have a garden.",
+          "I wish I would have a garden.",
+          "I wish I had a garden."
+        ],
+        "a": 2,
+        "why": "Hozirgi holat haqidagi istak: wish + Past Simple. wish dan keyin have emas, had keladi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Kecha kelmaganimdan afsusdaman.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "I wish I would come yesterday.",
+          "I wish I had come yesterday.",
+          "I wish I have come yesterday."
+        ],
+        "a": 1,
+        "why": "O'tmishga afsus: wish + Past Perfect, had come. would o'tgan ish uchun ishlatilmaydi."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Type 3: shart ham, natija ham o'tmishda",
+        "now": 85,
+        "rows": [
+          {
+            "en": "If I had set an alarm, I wouldn't have overslept.",
+            "uz": "Budilnik qo'yganimda, uxlab qolmagan bo'lardim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 20,
+                "label": "had set"
+              },
+              {
+                "type": "point",
+                "at": 55,
+                "label": "wouldn't have"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 2,
+        "title": "Mixed: shart o'tmishda, natija hozir",
+        "now": 80,
+        "rows": [
+          {
+            "en": "If I had saved money, I would have a car now.",
+            "uz": "Pul yig'ganimda, hozir mashinam bo'lardi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 25,
+                "label": "had saved"
+              },
+              {
+                "type": "point",
+                "at": 80,
+                "label": "would have a car"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 3,
+        "title": "wish: hozirga va o'tmishga",
+        "now": 80,
+        "rows": [
+          {
+            "en": "I wish I had a dog.",
+            "uz": "Qani endi itim bo'lsa.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 80,
+                "label": "had"
+              }
+            ]
+          },
+          {
+            "en": "I wish I had called her.",
+            "uz": "Koshki unga qo'ng'iroq qilgan bo'lsam edi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 35,
+                "label": "had called"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 22,
@@ -1777,6 +2922,231 @@
             "q": "The traffic was bad. We ___ taken the train instead. (imkoniyat bor edi)",
             "a": "could have",
             "why": "Poyezdga chiqish imkoni bor edi, lekin foydalanilmagan: could have. must have xulosa uchun."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U (ayol) kalitini yo'qotgan bo'lishi aniq.",
+            "a": "She must have lost her key.",
+            "extra": [
+              "lose"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "must have dan keyin V3 keladi: lost. lose — asl shakl."
+          },
+          {
+            "q": "Siz menga qo'ng'iroq qilishingiz kerak edi.",
+            "a": "You should have called me.",
+            "extra": [
+              "call"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "Qilinmagan ish haqida: should have + V3, called. have dan keyin asl shakl turmaydi."
+          },
+          {
+            "q": "U (erkak) buni aytgan bo'lishi mumkin emas.",
+            "a": "He can't have said that.",
+            "extra": [
+              "has"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "can't dan keyin has emas, have keladi, ega he bo'lsa ham: can't have said."
+          },
+          {
+            "q": "Biz uzoq kutishimiz kerak bo'ldi.",
+            "a": "We had to wait for a long time.",
+            "extra": [
+              "must"
+            ],
+            "alt": [
+              "We had to wait a long time",
+              "For a long time we had to wait"
+            ],
+            "rule": 2,
+            "why": "O'tgan zamondagi majburiyat: had to. must bunday ma'noda o'tgan zamonga o'zgarmaydi."
+          },
+          {
+            "q": "Men ertaga kela olaman.",
+            "a": "I will be able to come tomorrow.",
+            "extra": [
+              "came"
+            ],
+            "alt": [
+              "Tomorrow I will be able to come"
+            ],
+            "rule": 2,
+            "why": "will be able to dan keyin asl shakl: come. came — o'tgan zamon shakli."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U yig'ilishni unutgan bo'lishi aniq.",
+            "a": "He must have forgotten about the meeting.",
+            "alt": [
+              "He must have forgotten the meeting",
+              "She must have forgotten about the meeting",
+              "She must have forgotten the meeting"
+            ],
+            "rule": 1,
+            "why": "Ishonchli xulosa: must have + V3. forget ning V3 shakli — forgotten."
+          },
+          {
+            "q": "Kurtka olib kelishim kerak edi.",
+            "a": "I should have brought a jacket.",
+            "alt": [
+              "I should have brought a coat",
+              "I should have brought my jacket",
+              "I should have brought my coat",
+              "I should have brought the jacket",
+              "I should have brought the coat",
+              "I should have taken a jacket",
+              "I should have taken a coat",
+              "I should have taken my jacket",
+              "I should have taken my coat",
+              "I should have taken the jacket",
+              "I should have taken the coat"
+            ],
+            "rule": 1,
+            "why": "Qilinmagan ishga afsus: should have + V3. bring ning V3 shakli — brought."
+          },
+          {
+            "q": "Ular taksi olgan bo'lishi mumkin.",
+            "a": "They might have taken a taxi.",
+            "alt": [
+              "They might have taken a cab",
+              "They may have taken a taxi",
+              "They may have taken a cab",
+              "They could have taken a taxi",
+              "They could have taken a cab"
+            ],
+            "rule": 1,
+            "why": "Taxmin: might have + V3. take ning V3 shakli — taken, took emas."
+          },
+          {
+            "q": "Siz o'zingizga shikast yetkazishingiz mumkin edi.",
+            "a": "You could have hurt yourself.",
+            "alt": [
+              "You could have hurt yourselves",
+              "You could have injured yourself",
+              "You could have injured yourselves",
+              "You might have hurt yourself",
+              "You might have hurt yourselves",
+              "You might have injured yourself",
+              "You might have injured yourselves"
+            ],
+            "rule": 1,
+            "why": "could have + V3: mumkin edi, lekin bo'lmadi. hurt ning uchala shakli bir xil."
+          },
+          {
+            "q": "Biz safarni bekor qilishimizga to'g'ri keldi.",
+            "a": "We had to cancel the trip.",
+            "alt": [
+              "We had to cancel our trip",
+              "We had to call off the trip",
+              "We had to call off our trip"
+            ],
+            "rule": 2,
+            "why": "O'tgan zamondagi majburiyat: had to + asl shakl, had to cancel."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalanib, modal fe'l bilan o'tgan zamon haqida yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Men ko'proq mashq qilishim kerak edi. (should, practice)",
+            "a": "I should have practiced more.",
+            "alt": [
+              "I should have practised more"
+            ],
+            "rule": 1,
+            "why": "Qilinmagan ishga afsus: should have + V3. should practiced deyilmaydi, have kerak."
+          },
+          {
+            "q": "U uxlab qolgan bo'lishi kerak. (must, fall asleep)",
+            "a": "He must have fallen asleep.",
+            "alt": [
+              "She must have fallen asleep"
+            ],
+            "rule": 1,
+            "why": "Ishonchli xulosa: must have + V3. fall ning V3 shakli — fallen, fell emas."
+          },
+          {
+            "q": "Ular adashib qolgan bo'lishi mumkin. (might, get lost)",
+            "a": "They might have gotten lost.",
+            "alt": [
+              "They might have got lost",
+              "They may have gotten lost",
+              "They may have got lost",
+              "They could have gotten lost",
+              "They could have got lost",
+              "They might've gotten lost",
+              "They could've gotten lost"
+            ],
+            "rule": 1,
+            "why": "Taxmin: might have + V3. Amerika inglizchasida gotten, Britaniyada got."
+          },
+          {
+            "q": "U bu xatni yozgan bo'lishi mumkin emas. (can't, write)",
+            "a": "He can't have written this letter.",
+            "alt": [
+              "He can't have written the letter",
+              "He couldn't have written this letter",
+              "He couldn't have written the letter",
+              "She can't have written this letter",
+              "She can't have written the letter",
+              "She couldn't have written this letter",
+              "She couldn't have written the letter"
+            ],
+            "rule": 1,
+            "why": "can't have + V3: bo'lishi mumkin emas. write ning V3 shakli — written, wrote emas."
+          },
+          {
+            "q": "Kecha shifokorga borishimga to'g'ri keldi. (have to, go to the doctor)",
+            "a": "I had to go to the doctor yesterday.",
+            "alt": [
+              "I had to go to a doctor yesterday",
+              "I had to see the doctor yesterday",
+              "I had to see a doctor yesterday",
+              "I had to visit the doctor yesterday",
+              "I had to visit a doctor yesterday",
+              "I had to go see the doctor yesterday",
+              "I had to go see a doctor yesterday",
+              "I had to go and see the doctor yesterday",
+              "I had to go and see a doctor yesterday",
+              "Yesterday I had to go to the doctor",
+              "Yesterday I had to go to a doctor",
+              "Yesterday I had to see the doctor",
+              "Yesterday I had to see a doctor",
+              "Yesterday I had to visit the doctor",
+              "Yesterday I had to visit a doctor",
+              "Yesterday I had to go see the doctor",
+              "Yesterday I had to go see a doctor",
+              "Yesterday I had to go and see the doctor",
+              "Yesterday I had to go and see a doctor",
+              "I had to go to the doctor's yesterday",
+              "Yesterday I had to go to the doctor's"
+            ],
+            "rule": 2,
+            "why": "have to ning o'tgan shakli — had to. Undan keyin asl shakl: go, went emas."
           }
         ]
       }
@@ -2042,6 +3412,140 @@
       "Kurs haqida fikrlaringiz — eng foydali mavzu nima bo'ldi?"
     ],
     "modelAnswer": "I should have started learning English earlier. I must have left my keys at work — I can't find them anywhere. I might have forgotten to lock the door. I needn't have bought a new dictionary — there are good online resources. I have learned so much from this course! I have improved my grammar, vocabulary, and confidence. I will continue practicing every day.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Advanced Modal Verbs & Course Review. Rules: 1) Explain in Uzbek. 2) must/might/can't + have + V3 for past deduction. 3) should/ought to + have + V3 for past regret/criticism. 4) could/may + have + V3 for past possibility. 5) 'needn't have' vs 'didn't need to' difference. 6) Review key B1-B2 grammar points. 7) Ask the student to reflect on what they have learned in the course."
+    "aiPrompt": "You are an expert English teacher for Uzbek B2 students. Topic: Advanced Modal Verbs & Course Review. Rules: 1) Explain in Uzbek. 2) must/might/can't + have + V3 for past deduction. 3) should/ought to + have + V3 for past regret/criticism. 4) could/may + have + V3 for past possibility. 5) 'needn't have' vs 'didn't need to' difference. 6) Review key B1-B2 grammar points. 7) Ask the student to reflect on what they have learned in the course.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "Chiroqlar o'chiq, eshik qulf. \"Ular aniq ketgan.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "They must left.",
+          "They must have left.",
+          "They must have leave."
+        ],
+        "a": 1,
+        "why": "O'tmish haqida ishonchli xulosa: must have + V3. leave ning V3 shakli — left."
+      },
+      {
+        "rule": 1,
+        "q": "I needn't have cooked dinner. Aslida nima bo'lgan?",
+        "opts": [
+          "Ovqat pishirdim, lekin bu shart emas ekan",
+          "Ovqat pishirmadim, chunki shart emas edi",
+          "Ovqat pishirishim kerak edi, lekin pishirmadim"
+        ],
+        "a": 0,
+        "why": "needn't have + V3: ish qilingan, lekin keraksiz bo'lib chiqqan. Kerak edi-yu, qilinmagan ish uchun should have bo'ladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Kecha kechgacha ishlashim kerak bo'ldi.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "I must worked late yesterday.",
+          "I must to work late yesterday.",
+          "I had to work late yesterday."
+        ],
+        "a": 2,
+        "why": "Majburiyat ma'nosidagi must o'tgan zamonda had to bo'ladi. had to dan keyin asl shakl: work."
+      },
+      {
+        "rule": 2,
+        "q": "\"Keyingi yil mashina hayday olaman.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "I will be able to drive next year.",
+          "I will can drive next year.",
+          "I will able to drive next year."
+        ],
+        "a": 0,
+        "why": "Ikki modal yonma-yon kelmaydi, will can xato. Kelasi zamonda will be able to, be ham tushmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Men bu shaharda 2020-yildan beri yashayman.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "I live in this city since 2020.",
+          "I am living in this city since 2020.",
+          "I have lived in this city since 2020."
+        ],
+        "a": 2,
+        "why": "O'tmishda boshlanib, hozir ham davom etayotgan holat, since bilan: Present Perfect. O'zbekchada hozirgi zamon bo'lgani chalg'itadi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Bu uy 1990-yilda qurilgan.\" Qaysi gap to'g'ri?",
+        "opts": [
+          "This house built in 1990.",
+          "This house was built in 1990.",
+          "This house was build in 1990."
+        ],
+        "a": 1,
+        "why": "Uy o'zi qurmaydi, uni qurishgan: Passive, was + V3. build ning V3 shakli — built."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "must have: dalil hozir, voqea o'tmishda",
+        "now": 80,
+        "rows": [
+          {
+            "en": "The cup is broken. The cat must have dropped it.",
+            "uz": "Piyola singan. Uni aniq mushuk tushirib yuborgan.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 35,
+                "label": "must have"
+              },
+              {
+                "type": "point",
+                "at": 80,
+                "label": "is broken"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 2,
+        "title": "have to: uch zamonda",
+        "now": 50,
+        "rows": [
+          {
+            "en": "I had to work yesterday.",
+            "uz": "Kecha ishlashim kerak bo'ldi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 20,
+                "label": "had to"
+              }
+            ]
+          },
+          {
+            "en": "I have to work today.",
+            "uz": "Bugun ishlashim kerak.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 50,
+                "label": "have to"
+              }
+            ]
+          },
+          {
+            "en": "I will have to work tomorrow.",
+            "uz": "Ertaga ishlashim kerak bo'ladi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 80,
+                "label": "will have to"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

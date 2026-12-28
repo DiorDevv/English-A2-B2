@@ -243,6 +243,236 @@
             "why": "information sanalmaydi, unga a few qo'shilmaydi. Bir oz ma'lumot — a little information."
           }
         ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Menda ko'p vaqt yo'q.",
+            "a": "I don't have much time.",
+            "extra": [
+              "many"
+            ],
+            "alt": [],
+            "why": "time bu yerda sanalmaydi, shuning uchun much time. many faqat sanaladigan otlar bilan keladi."
+          },
+          {
+            "q": "Savatda bir nechta olma bor.",
+            "a": "There are a few apples in the basket.",
+            "extra": [
+              "little"
+            ],
+            "alt": [
+              "In the basket there are a few apples"
+            ],
+            "why": "apples sanaladi, demak a few. a little sanalmaydigan otlar bilan keladi: a little water."
+          },
+          {
+            "q": "U (ayol) menga yaxshi maslahat berdi.",
+            "a": "She gave me some good advice.",
+            "extra": [
+              "an"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "advice sanalmaydi, shuning uchun a yoki an olmaydi: some good advice."
+          },
+          {
+            "q": "Bizga qancha non kerak?",
+            "a": "How much bread do we need?",
+            "extra": [
+              "many"
+            ],
+            "alt": [],
+            "why": "bread sanalmaydi, shuning uchun how much. Bo'laklab sanasak: how many slices of bread."
+          },
+          {
+            "q": "Biz ikki stakan sharbat ichdik.",
+            "a": "We drank two glasses of juice.",
+            "extra": [
+              "glass"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "juice ning o'zi sanalmaydi, stakan esa sanaladi. two dan keyin ko'plik kerak: two glasses of juice."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Bizda shakar yo'q.",
+            "a": "We don't have any sugar.",
+            "alt": [
+              "We don't have sugar",
+              "We have no sugar",
+              "We haven't got any sugar",
+              "We have got no sugar"
+            ],
+            "why": "Inkorda \"hech qancha\" ma'nosida any keladi: don't have any sugar."
+          },
+          {
+            "q": "Bugun uy vazifam ko'p.",
+            "a": "I have a lot of homework today.",
+            "alt": [
+              "I have a lot of homework for today",
+              "I have lots of homework today",
+              "I have lots of homework for today",
+              "I have got a lot of homework today",
+              "I have got a lot of homework for today",
+              "I have got lots of homework today",
+              "I have got lots of homework for today",
+              "I've got a lot of homework today",
+              "I've got a lot of homework for today",
+              "I've got lots of homework today",
+              "I've got lots of homework for today",
+              "Today I have a lot of homework",
+              "Today I have lots of homework",
+              "Today I have got a lot of homework",
+              "Today I have got lots of homework",
+              "Today I've got a lot of homework",
+              "Today I've got lots of homework"
+            ],
+            "why": "homework sanalmaydi, oxiriga -s qo'shilmaydi. a lot of sanaladigan otga ham, sanalmaydiganiga ham mos."
+          },
+          {
+            "q": "Sizga nechta tuxum kerak?",
+            "a": "How many eggs do you need?",
+            "alt": [],
+            "why": "eggs sanaladi, shuning uchun how many. how much sanalmaydigan otlar bilan keladi: how much milk."
+          },
+          {
+            "q": "Yangilik juda yaxshi edi.",
+            "a": "The news was very good.",
+            "alt": [
+              "The news was really good",
+              "It was very good news",
+              "It was really good news",
+              "That was very good news",
+              "That was really good news"
+            ],
+            "rule": 1,
+            "why": "news -s bilan tugasa ham, sanalmaydigan ot. Shuning uchun fe'l birlikda: was, were emas."
+          },
+          {
+            "q": "Bizga yana ozgina vaqt kerak.",
+            "a": "We need a little more time.",
+            "alt": [
+              "We need a bit more time",
+              "We need a little bit more time",
+              "We need some more time",
+              "We need just a little more time"
+            ],
+            "why": "time sanalmaydi, shuning uchun a little more time. a few faqat sanaladigan otlar bilan: a few more minutes."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni to'liq yozing. Miqdor so'ziga e'tibor bering. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Uning do'stlari ko'p emas. (many)",
+            "a": "He doesn't have many friends.",
+            "alt": [
+              "He doesn't have very many friends",
+              "He doesn't have that many friends",
+              "He doesn't have so many friends",
+              "He hasn't got many friends",
+              "He hasn't got very many friends",
+              "He hasn't got that many friends",
+              "He hasn't got so many friends",
+              "She doesn't have many friends",
+              "She doesn't have very many friends",
+              "She doesn't have that many friends",
+              "She doesn't have so many friends",
+              "She hasn't got many friends",
+              "She hasn't got very many friends",
+              "She hasn't got that many friends",
+              "She hasn't got so many friends"
+            ],
+            "why": "friends sanaladi, shuning uchun many. much friends deyilmaydi."
+          },
+          {
+            "q": "Menga bir oz maslahat kerak. (advice)",
+            "a": "I need some advice.",
+            "alt": [
+              "I need a little advice",
+              "I need a bit of advice",
+              "I need a little bit of advice",
+              "I need a piece of advice"
+            ],
+            "rule": 1,
+            "why": "advice sanalmaydi: some advice yoki a little advice. an advice va advices xato."
+          },
+          {
+            "q": "Siz har kuni qancha suv ichasiz? (water)",
+            "a": "How much water do you drink every day?",
+            "alt": [
+              "How much water do you drink each day",
+              "How much water do you drink a day",
+              "How much water do you drink per day",
+              "How much water do you drink daily",
+              "How much water do you drink in a day",
+              "Every day how much water do you drink",
+              "Each day how much water do you drink"
+            ],
+            "why": "water sanalmaydi, shuning uchun how much water. how many water deyilmaydi."
+          },
+          {
+            "q": "Men ikki tilim non yedim. (slice, bread)",
+            "a": "I ate two slices of bread.",
+            "alt": [
+              "I ate two pieces of bread",
+              "I ate 2 slices of bread",
+              "I ate 2 pieces of bread",
+              "I had two slices of bread",
+              "I had two pieces of bread",
+              "I had 2 slices of bread",
+              "I had 2 pieces of bread",
+              "I have eaten two slices of bread",
+              "I have eaten two pieces of bread",
+              "I have eaten 2 slices of bread",
+              "I have eaten 2 pieces of bread",
+              "I have had two slices of bread",
+              "I have had two pieces of bread",
+              "I have had 2 slices of bread",
+              "I have had 2 pieces of bread"
+            ],
+            "rule": 1,
+            "why": "bread sanalmaydi, tilim esa sanaladi: two slices of bread. two breads bu ma'noni bermaydi."
+          },
+          {
+            "q": "Xonada bir nechta stul bor. (chair)",
+            "a": "There are a few chairs in the room.",
+            "alt": [
+              "There are a few chairs in a room",
+              "There are several chairs in the room",
+              "There are several chairs in a room",
+              "There are some chairs in the room",
+              "There are some chairs in a room",
+              "In the room there are a few chairs",
+              "In the room there are several chairs",
+              "In the room there are some chairs",
+              "In a room there are a few chairs",
+              "In a room there are several chairs",
+              "In a room there are some chairs",
+              "The room has a few chairs",
+              "The room has several chairs",
+              "The room has some chairs"
+            ],
+            "why": "chairs sanaladi: a few chairs, are bilan. a little chairs deyilmaydi."
+          }
+        ]
       }
     ],
     "quiz": [
@@ -511,7 +741,54 @@
       "Pul va vaqt haqida gapiring (much/many)"
     ],
     "modelAnswer": "I have some apples and a little milk in my fridge. I bought a lot of rice and a few vegetables at the market. How much money did you spend? I don't have much free time these days. There isn't any bread left. Can you give me some advice? I have a few questions about the lesson.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Countable/Uncountable & Quantifiers. Rules: 1) Explain in Uzbek. 2) Countable = a/an, many, few. Uncountable = much, little, some. 3) Some/any rule (positive vs negative/questions). 4) 'a few' (positive) vs 'few' (negative). 5) 'a little' vs 'little' same concept. 6) Ask about food/items using quantifiers."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Countable/Uncountable & Quantifiers. Rules: 1) Explain in Uzbek. 2) Countable = a/an, many, few. Uncountable = much, little, some. 3) Some/any rule (positive vs negative/questions). 4) 'a few' (positive) vs 'few' (negative). 5) 'a little' vs 'little' same concept. 6) Ask about food/items using quantifiers.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Menga ma'lumot kerak\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I need an information.",
+          "I need informations.",
+          "I need some information."
+        ],
+        "a": 2,
+        "why": "information sanalmaydi: oldidan an qo'yilmaydi, oxiriga -s qo'shilmaydi. \"Bir oz\" ma'nosida some ishlatiladi."
+      },
+      {
+        "rule": 1,
+        "q": "Qaysi so'z oldidan a qo'yish mumkin?",
+        "opts": [
+          "furniture",
+          "chair",
+          "homework"
+        ],
+        "a": 1,
+        "why": "chair sanaladi: a chair, two chairs. furniture va homework sanalmaydi, shuning uchun a olmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Stakanda ozgina suv bor\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "There is a little water in the glass.",
+          "There is a few water in the glass.",
+          "There are a few waters in the glass."
+        ],
+        "a": 0,
+        "why": "water sanalmaydi, shuning uchun a little va is. a few faqat sanaladigan otning ko'pligi bilan keladi: a few glasses."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz nechta til bilasiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "How much languages do you know?",
+          "How many language do you know?",
+          "How many languages do you know?"
+        ],
+        "a": 2,
+        "why": "Tillarni sanash mumkin, demak how many. many dan keyin ot ko'plikda turadi: languages."
+      }
+    ]
   },
   {
     "id": 15,
@@ -729,6 +1006,246 @@
             "q": "The company employs 500 people. → 500 people ___ by the company.",
             "a": "are employed",
             "why": "500 people — ko'plik, employs esa hozirgi zamon. Shuning uchun are employed, is emas."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Bu telefonlar Xitoyda ishlab chiqariladi.",
+            "a": "These phones are made in China.",
+            "extra": [
+              "make"
+            ],
+            "alt": [
+              "In China these phones are made"
+            ],
+            "why": "Present Simple Passive: are + V3, ya'ni are made. are dan keyin make kelmaydi."
+          },
+          {
+            "q": "Bu kitob qachon nashr etilgan?",
+            "a": "When was this book published?",
+            "extra": [
+              "did"
+            ],
+            "alt": [],
+            "why": "Passive so'roqda be egadan oldin chiqadi: When was this book published? did bu yerda kerak emas."
+          },
+          {
+            "q": "Uchrashuv hali tashkil qilinmagan.",
+            "a": "The meeting hasn't been organized yet.",
+            "extra": [
+              "organize"
+            ],
+            "alt": [
+              "The meeting hasn't yet been organized"
+            ],
+            "why": "Present Perfect Passive: hasn't been + V3, ya'ni organized. Asl shakl organize bu yerga to'g'ri kelmaydi."
+          },
+          {
+            "q": "Ko'prik bo'rondan shikastlandi.",
+            "a": "The bridge was damaged by the storm.",
+            "extra": [
+              "from"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Passive da ishni bajargan kuch by bilan keladi: by the storm. O'zbekcha \"-dan\" ga qarab from qo'yilmaydi."
+          },
+          {
+            "q": "Bu ariza bugun imzolanishi shart.",
+            "a": "This form must be signed today.",
+            "extra": [
+              "is"
+            ],
+            "alt": [
+              "Today this form must be signed"
+            ],
+            "why": "Modal fe'ldan keyin be asl shaklda turadi: must be signed. must is deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Reja kecha tasdiqlandi.",
+            "a": "The plan was approved yesterday.",
+            "alt": [
+              "Yesterday the plan was approved",
+              "The plan got approved yesterday"
+            ],
+            "why": "Past Simple Passive: was + V3. approved oxiridagi -d tez aytilganda sezilmasligi mumkin, lekin yoziladi."
+          },
+          {
+            "q": "Eshik kechasi qulflanadi.",
+            "a": "The door is locked at night.",
+            "alt": [
+              "At night the door is locked",
+              "At night the door gets locked",
+              "The door is locked every night",
+              "The door gets locked at night",
+              "The door gets locked every night"
+            ],
+            "why": "Odatiy ish: Present Simple Passive, is locked. is lock deyilmaydi."
+          },
+          {
+            "q": "Mashina shikastlanganmi?",
+            "a": "Was the car damaged?",
+            "alt": [
+              "Is the car damaged",
+              "Has the car been damaged",
+              "Did the car get damaged"
+            ],
+            "why": "So'roqda was egadan oldin keladi, damaged esa V3 shaklida qoladi."
+          },
+          {
+            "q": "Uy hozir bo'yalyapti.",
+            "a": "The house is being painted now.",
+            "alt": [
+              "The house is being painted right now",
+              "The house is being painted at the moment",
+              "The house is being painted",
+              "Now the house is being painted",
+              "Right now the house is being painted",
+              "At the moment the house is being painted",
+              "The house is now being painted",
+              "The house is currently being painted"
+            ],
+            "why": "Hozir davom etayotgan ish: is being + V3. being tushib qolsa, ma'no o'zgaradi."
+          },
+          {
+            "q": "Meni ziyofatga taklif qilishmadi.",
+            "a": "I wasn't invited to the party.",
+            "alt": [
+              "I wasn't invited to a party",
+              "They didn't invite me to a party",
+              "They didn't invite me to the party",
+              "Nobody invited me to a party",
+              "Nobody invited me to the party",
+              "No one invited me to a party",
+              "No one invited me to the party",
+              "I haven't been invited to the party",
+              "I didn't get invited to the party"
+            ],
+            "why": "Kim taklif qilmagani muhim emas, shuning uchun Passive: wasn't invited. didn't invited deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni Passive da yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Bu maktab 2010-yilda qurilgan. (build)",
+            "a": "This school was built in 2010.",
+            "alt": [
+              "This school was built in the year 2010",
+              "That school was built in 2010",
+              "That school was built in the year 2010",
+              "The school was built in 2010",
+              "The school was built in the year 2010",
+              "In 2010 this school was built",
+              "In 2010 that school was built",
+              "In 2010 the school was built"
+            ],
+            "why": "in 2010 tugagan vaqt, shuning uchun was built. build ning V3 shakli built, builded emas."
+          },
+          {
+            "q": "Derazalar har hafta yuviladi. (wash)",
+            "a": "The windows are washed every week.",
+            "alt": [
+              "The windows are washed each week",
+              "The windows are washed weekly",
+              "The windows are washed once a week",
+              "The windows get washed every week",
+              "The windows get washed each week",
+              "The windows get washed weekly",
+              "The windows get washed once a week",
+              "Windows are washed every week",
+              "Windows are washed each week",
+              "Windows are washed weekly",
+              "Windows are washed once a week",
+              "Windows get washed every week",
+              "Windows get washed each week",
+              "Windows get washed weekly",
+              "Windows get washed once a week",
+              "Every week the windows are washed",
+              "Every week the windows get washed",
+              "Every week windows are washed",
+              "Every week windows get washed",
+              "Each week the windows are washed",
+              "Each week the windows get washed",
+              "Each week windows are washed",
+              "Each week windows get washed"
+            ],
+            "why": "Takrorlanadigan ish: are + V3. windows ko'plikda, shuning uchun is emas, are."
+          },
+          {
+            "q": "Mening velosipedim hali topilmagan. (find)",
+            "a": "My bike hasn't been found yet.",
+            "alt": [
+              "My bike hasn't yet been found",
+              "My bike still hasn't been found",
+              "My bike has still not been found",
+              "My bike hasn't been found",
+              "My bike hasn't been found still",
+              "My bicycle hasn't been found yet",
+              "My bicycle hasn't yet been found",
+              "My bicycle still hasn't been found",
+              "My bicycle has still not been found",
+              "My bicycle hasn't been found",
+              "My bicycle hasn't been found still"
+            ],
+            "why": "\"Hali ...magan\" Present Perfect bilan beriladi: hasn't been + V3. find ning V3 shakli found."
+          },
+          {
+            "q": "Hisobot ertaga tekshiriladi. (check)",
+            "a": "The report will be checked tomorrow.",
+            "alt": [
+              "The report is going to be checked tomorrow",
+              "The report is being checked tomorrow",
+              "The report will get checked tomorrow",
+              "The report is to be checked tomorrow",
+              "Tomorrow the report will be checked",
+              "Tomorrow the report is going to be checked",
+              "Tomorrow the report is being checked",
+              "Tomorrow the report will get checked",
+              "Tomorrow the report is to be checked"
+            ],
+            "why": "Kelasi zamon Passive: will be + V3. will check desak, hisobotning o'zi tekshiradigan bo'lib chiqadi."
+          },
+          {
+            "q": "Tort opam tomonidan pishirilgan. (cake, bake, my sister)",
+            "a": "The cake was baked by my sister.",
+            "alt": [
+              "The cake was baked by my older sister",
+              "The cake was baked by my elder sister",
+              "The cake was baked by my big sister",
+              "The cake has been baked by my sister",
+              "The cake has been baked by my older sister",
+              "The cake has been baked by my elder sister",
+              "The cake has been baked by my big sister",
+              "A cake was baked by my sister",
+              "A cake was baked by my older sister",
+              "A cake was baked by my elder sister",
+              "A cake was baked by my big sister",
+              "A cake has been baked by my sister",
+              "A cake has been baked by my older sister",
+              "A cake has been baked by my elder sister",
+              "A cake has been baked by my big sister"
+            ],
+            "rule": 3,
+            "why": "Ishni kim bajargani by bilan qo'shiladi: by my sister. be ham kerak: was baked."
           }
         ]
       }
@@ -992,7 +1509,76 @@
       "Sevimli filmingiz qachon va kim tomonidan yozilgan? (passive)"
     ],
     "modelAnswer": "Many new buildings are being built in my city. A new shopping center was opened last month. English is taught in almost every school. The city center is visited by many tourists every year. The book was written by a famous author.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Passive Voice. Rules: 1) Explain in Uzbek. 2) Formula: be + V3. 3) When to use: agent unknown/unimportant, scientific writing. 4) All tenses: is made, was made, will be made, has been made. 5) 'by' for agent. 6) Intransitive verbs cannot be passive. 7) Convert active sentences to passive together."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Passive Voice. Rules: 1) Explain in Uzbek. 2) Formula: be + V3. 3) When to use: agent unknown/unimportant, scientific writing. 4) All tenses: is made, was made, will be made, has been made. 5) 'by' for agent. 6) Intransitive verbs cannot be passive. 7) Convert active sentences to passive together.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Mening velosipedim o'g'irlandi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "My bike stole.",
+          "My bike was stolen.",
+          "My bike was stole."
+        ],
+        "a": 1,
+        "why": "Passive: be + V3, ya'ni was stolen. My bike stole desak, velosipedning o'zi nimadir o'g'irlagan bo'lib chiqadi."
+      },
+      {
+        "rule": 1,
+        "q": "My wallet was stolen on the bus. Nega bu yerda Passive ishlatilgan?",
+        "opts": [
+          "O'g'irlik hozir bo'layotgani uchun",
+          "Hamyonni men o'g'irlaganim uchun",
+          "Kim o'g'irlagani noma'lum bo'lgani uchun"
+        ],
+        "a": 2,
+        "why": "Muhimi hamyonga nima bo'lgani, o'g'ri esa noma'lum. Shunday paytda gap Passive da tuziladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Yo'l hozir ta'mirlanyapti\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The road is repairing now.",
+          "The road is being repaired now.",
+          "The road is been repaired now."
+        ],
+        "a": 1,
+        "why": "Present Continuous Passive: am/is/are + being + V3. is repairing desak, yo'lning o'zi nimanidir ta'mirlayotgan bo'ladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Natijalar ertaga e'lon qilinadi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The results will be announced tomorrow.",
+          "The results will announced tomorrow.",
+          "The results will be announce tomorrow."
+        ],
+        "a": 0,
+        "why": "will dan keyin be + V3 keladi: will be announced. be ni ham, -ed ni ham tushirib bo'lmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "My brother fixed the computer. Bu gapning Passive shakli qaysi?",
+        "opts": [
+          "The computer fixed by my brother.",
+          "The computer is fixed by my brother.",
+          "The computer was fixed by my brother."
+        ],
+        "a": 2,
+        "why": "fixed — Past Simple, demak be ham o'tgan zamonda: was fixed. Zamon o'zgarmaydi, faqat gap qurilishi o'zgaradi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Avariya kechasi yuz berdi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The accident happened at night.",
+          "The accident was happened at night.",
+          "The accident is happened at night."
+        ],
+        "a": 0,
+        "why": "happen to'ldiruvchi olmaydi, shuning uchun Passive bo'lmaydi. was happened degan shakl yo'q."
+      }
+    ]
   },
   {
     "id": 16,
@@ -1222,6 +1808,284 @@
             "q": "If he ___ (not/hurry), he will miss the train.",
             "a": "doesn't hurry",
             "why": "he will miss — Type 1, if qismida Present Simple inkori: doesn't hurry. won't hurry deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Agar u (erkak) kelmasa, usiz boshlaymiz.",
+            "a": "If he doesn't come, we will start without him.",
+            "extra": [
+              "won't"
+            ],
+            "alt": [
+              "We will start without him if he doesn't come"
+            ],
+            "why": "if qismida Present Simple: doesn't come. Ma'no kelajakda bo'lsa ham, bu qismga won't qo'yilmaydi."
+          },
+          {
+            "q": "Sening o'rningda bo'lsam, shifokorga borardim.",
+            "a": "If I were you, I would see a doctor.",
+            "extra": [
+              "am"
+            ],
+            "alt": [
+              "I would see a doctor if I were you"
+            ],
+            "rule": 3,
+            "why": "Xayoliy holat: If I were you. Hozirgi zamondagi am bu yerda ishlatilmaydi."
+          },
+          {
+            "q": "Qahva ichsam, uxlay olmayman. (odat)",
+            "a": "If I drink coffee, I can't sleep.",
+            "extra": [
+              "drank"
+            ],
+            "alt": [
+              "I can't sleep if I drink coffee"
+            ],
+            "rule": 1,
+            "why": "Odat haqida gap: ikkala qism ham hozirgi zamonda. drank o'tgan zamon, can't bilan mos kelmaydi."
+          },
+          {
+            "q": "Shoshilmasang, avtobusdan qolib ketasan.",
+            "a": "Unless you hurry, you will miss the bus.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [
+              "You will miss the bus unless you hurry"
+            ],
+            "rule": 5,
+            "why": "unless = if not, inkor uning o'zida bor. Shuning uchun don't ortiqcha."
+          },
+          {
+            "q": "U (ayol) yaqinroq yashasa edi, uni tez-tez ko'rgani borardik.",
+            "a": "If she lived closer, we would visit her often.",
+            "extra": [
+              "lives"
+            ],
+            "alt": [
+              "We would visit her often if she lived closer",
+              "If she lived closer, we would often visit her",
+              "We would often visit her if she lived closer"
+            ],
+            "rule": 3,
+            "why": "Aslida u uzoqda yashaydi, demak Type 2: if qismida lived, natijada would visit."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Undan (erkak) so'rasangiz, yordam beradi.",
+            "a": "If you ask him, he will help.",
+            "alt": [
+              "If you ask him, he will help you",
+              "He will help you if you ask him",
+              "He will help if you ask him"
+            ],
+            "why": "if qismida Present Simple (ask), natijada will. If you will ask deyilmaydi."
+          },
+          {
+            "q": "Qo'limdan kelsa edi, sizga yordam berardim.",
+            "a": "I would help you if I could.",
+            "alt": [
+              "If I could, I would help you",
+              "If I were able to, I would help you",
+              "I would help you if I were able to"
+            ],
+            "rule": 3,
+            "why": "Xayoliy holat: natijada would, if qismida could. Yordam bergim bor, lekin qo'limdan kelmaydi."
+          },
+          {
+            "q": "Yong'oq yesam, mazam qochadi. (odat)",
+            "a": "If I eat nuts, I get sick.",
+            "alt": [
+              "If I eat nuts, I get ill",
+              "If I eat nuts, I get unwell",
+              "If I eat nuts, I feel sick",
+              "If I eat nuts, I feel ill",
+              "If I eat nuts, I feel unwell",
+              "When I eat nuts, I get sick",
+              "When I eat nuts, I get ill",
+              "When I eat nuts, I get unwell",
+              "When I eat nuts, I feel sick",
+              "When I eat nuts, I feel ill",
+              "When I eat nuts, I feel unwell",
+              "Whenever I eat nuts, I get sick",
+              "Whenever I eat nuts, I get ill",
+              "Whenever I eat nuts, I get unwell",
+              "Whenever I eat nuts, I feel sick",
+              "Whenever I eat nuts, I feel ill",
+              "Whenever I eat nuts, I feel unwell",
+              "I get sick if I eat nuts",
+              "I get sick when I eat nuts",
+              "I get sick whenever I eat nuts",
+              "I get ill if I eat nuts",
+              "I get ill when I eat nuts",
+              "I get ill whenever I eat nuts",
+              "I get unwell if I eat nuts",
+              "I get unwell when I eat nuts",
+              "I get unwell whenever I eat nuts",
+              "I feel sick if I eat nuts",
+              "I feel sick when I eat nuts",
+              "I feel sick whenever I eat nuts",
+              "I feel ill if I eat nuts",
+              "I feel ill when I eat nuts",
+              "I feel ill whenever I eat nuts",
+              "I feel unwell if I eat nuts",
+              "I feel unwell when I eat nuts",
+              "I feel unwell whenever I eat nuts"
+            ],
+            "rule": 1,
+            "why": "Har safar shunday bo'ladi, shuning uchun ikkala qism ham Present Simple da: eat, get."
+          },
+          {
+            "q": "Yutqazsam ham, xursand bo'laman.",
+            "a": "Even if I lose, I will be happy.",
+            "alt": [
+              "Even if I lose, I will be glad",
+              "I will be happy even if I lose",
+              "I will be glad even if I lose"
+            ],
+            "rule": 5,
+            "why": "even if — \"...sa ham\". Undan keyin ham Present Simple keladi: I lose, I will lose emas."
+          },
+          {
+            "q": "Bilsam edi, sizga aytardim.",
+            "a": "If I knew, I would tell you.",
+            "alt": [
+              "If I knew it, I would tell you",
+              "If I knew that, I would tell you",
+              "I would tell you if I knew it",
+              "I would tell you if I knew that",
+              "I would tell you if I knew"
+            ],
+            "rule": 3,
+            "why": "Aslida bilmayman, shuning uchun Type 2: knew va would tell. knew dagi k o'qilmaydi, lekin yoziladi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalanib, gapni if yoki unless bilan yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Yomg'ir to'xtasa, parkka boramiz. (stop, go to the park)",
+            "a": "If the rain stops, we will go to the park.",
+            "alt": [
+              "If the rain stops, we are going to go to the park",
+              "If the rain stops, we are going to the park",
+              "If the rain stops, then we will go to the park",
+              "If the rain stops, then we are going to go to the park",
+              "If the rain stops, then we are going to the park",
+              "If it stops raining, we will go to the park",
+              "If it stops raining, we are going to go to the park",
+              "If it stops raining, we are going to the park",
+              "If it stops raining, then we will go to the park",
+              "If it stops raining, then we are going to go to the park",
+              "If it stops raining, then we are going to the park",
+              "We will go to the park if the rain stops",
+              "We will go to the park if it stops raining",
+              "We are going to go to the park if the rain stops",
+              "We are going to go to the park if it stops raining",
+              "We are going to the park if the rain stops",
+              "We are going to the park if it stops raining"
+            ],
+            "why": "Haqiqiy ehtimol: if qismida Present Simple (stops), natijada will go. If the rain will stop deyilmaydi."
+          },
+          {
+            "q": "Vaqtim ko'proq bo'lsa edi, har kuni kitob o'qirdim. (have, read)",
+            "a": "If I had more time, I would read books every day.",
+            "alt": [
+              "If I had more time, I would read books each day",
+              "If I had more time, I would read a book every day",
+              "If I had more time, I would read a book each day",
+              "If I had more time, I would read every day",
+              "If I had more time, I would read each day",
+              "If I had more time, I would read daily",
+              "If I had more time, I would read books daily",
+              "I would read daily if I had more time",
+              "I would read books daily if I had more time",
+              "If I had more time, then I would read books every day",
+              "If I had more time, then I would read books each day",
+              "If I had more time, then I would read a book every day",
+              "If I had more time, then I would read a book each day",
+              "If I had more time, then I would read every day",
+              "If I had more time, then I would read each day",
+              "I would read books every day if I had more time",
+              "I would read books each day if I had more time",
+              "I would read a book every day if I had more time",
+              "I would read a book each day if I had more time",
+              "I would read every day if I had more time",
+              "I would read each day if I had more time",
+              "If I had more time, every day I would read books",
+              "If I had more time, every day I would read a book",
+              "If I had more time, each day I would read books",
+              "If I had more time, each day I would read a book"
+            ],
+            "rule": 3,
+            "why": "Aslida vaqtim kam, demak Type 2: had va would read. If I would have deyilmaydi."
+          },
+          {
+            "q": "U seni taklif qilsa, borasanmi? (invite, go)",
+            "a": "If he invites you, will you go?",
+            "alt": [
+              "If he invites you, are you going to go",
+              "If he invites you, are you going",
+              "If he invites you, then will you go",
+              "If she invites you, will you go",
+              "If she invites you, are you going to go",
+              "If she invites you, are you going",
+              "If she invites you, then will you go",
+              "Will you go if he invites you",
+              "Will you go if she invites you",
+              "Are you going to go if he invites you",
+              "Are you going to go if she invites you",
+              "Are you going if he invites you",
+              "Are you going if she invites you"
+            ],
+            "why": "So'roq faqat natija qismida tuziladi: will you go? if qismi oddiy tartibda qoladi: he invites."
+          },
+          {
+            "q": "Kech yotsam, charchab uyg'onaman. (odat: go to bed late, wake up tired)",
+            "a": "If I go to bed late, I wake up tired.",
+            "alt": [
+              "When I go to bed late, I wake up tired",
+              "Whenever I go to bed late, I wake up tired",
+              "I wake up tired if I go to bed late",
+              "I wake up tired when I go to bed late",
+              "I wake up tired whenever I go to bed late"
+            ],
+            "rule": 1,
+            "why": "Odat bo'lgani uchun ikkala qism ham Present Simple da: go, wake up."
+          },
+          {
+            "q": "Mashq qilmasang, yutmaysan. (unless, practice, win)",
+            "a": "Unless you practice, you won't win.",
+            "alt": [
+              "Unless you practice, you aren't going to win",
+              "Unless you practise, you won't win",
+              "Unless you practise, you aren't going to win",
+              "You won't win unless you practice",
+              "You won't win unless you practise",
+              "You aren't going to win unless you practice",
+              "You aren't going to win unless you practise"
+            ],
+            "rule": 5,
+            "why": "unless dan keyin fe'l inkorsiz turadi: unless you practice. unless you don't practice teskari ma'no beradi."
           }
         ]
       }
@@ -1486,7 +2350,98 @@
       "Qanday qoida doim ishlaydi? (Zero)"
     ],
     "modelAnswer": "If I had one million dollars, I would buy a big house for my family. If I have enough money, I will help poor people. If you heat ice, it melts. If I were a millionaire, I would start my own business.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Conditionals (Type 0, 1, 2). Rules: 1) Explain in Uzbek. 2) Zero: general truth (if + present, present). 3) Type 1: real possibility (if + present, will + V). 4) Type 2: unreal (if + past, would + V). 5) Emphasize: 'If I were' not 'If I was'. 6) 'unless' = if not. 7) No will/would in if-clause. 8) Ask to complete conditional sentences."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1 students. Topic: Conditionals (Type 0, 1, 2). Rules: 1) Explain in Uzbek. 2) Zero: general truth (if + present, present). 3) Type 1: real possibility (if + present, will + V). 4) Type 2: unreal (if + past, would + V). 5) Emphasize: 'If I were' not 'If I was'. 6) 'unless' = if not. 7) No will/would in if-clause. 8) Ask to complete conditional sentences.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"O'simliklarga suv bermasangiz, ular quriydi\" (doimiy haqiqat) inglizcha qanday bo'ladi?",
+        "opts": [
+          "If you don't water plants, they die.",
+          "If you won't water plants, they die.",
+          "If you don't water plants, they died."
+        ],
+        "a": 0,
+        "why": "Doimiy haqiqatda ikkala qism ham Present Simple da: don't water, die. if qismiga won't qo'yilmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Vaqtim bo'lsa, senga yordam beraman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "If I will have time, I help you.",
+          "If I had time, I will help you.",
+          "If I have time, I will help you."
+        ],
+        "a": 2,
+        "why": "Haqiqiy ehtimol: if qismida Present Simple, natijada will. will faqat natija qismida turadi."
+      },
+      {
+        "rule": 2,
+        "q": "If you leave now, you ___ the bus.",
+        "opts": [
+          "caught",
+          "will catch",
+          "will to catch"
+        ],
+        "a": 1,
+        "why": "Shart hozirgi zamonda (leave), natija esa kelajakda: will + asl shakl. will dan keyin to qo'yilmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Mashinam bo'lsa edi, seni olib borardim\" (mashinam yo'q) inglizcha qanday bo'ladi?",
+        "opts": [
+          "If I have a car, I would drive you.",
+          "If I had a car, I would drive you.",
+          "If I would have a car, I would drive you."
+        ],
+        "a": 1,
+        "why": "Xayoliy holat: if qismida Past Simple (had), natijada would. would ni if qismiga qo'yish — tipik xato."
+      },
+      {
+        "rule": 3,
+        "q": "If I knew her number, I would call her. Bu gap nimani bildiradi?",
+        "opts": [
+          "Raqamini bilaman va qo'ng'iroq qilaman",
+          "Kecha raqamini bilganman va qo'ng'iroq qilganman",
+          "Raqamini hozir bilmayman, shuning uchun qo'ng'iroq qilmayapman"
+        ],
+        "a": 2,
+        "why": "knew bu yerda o'tgan zamonni emas, hozirgi xayoliy holatni bildiradi: aslida raqamni bilmayman."
+      },
+      {
+        "rule": 4,
+        "q": "Qaysi gap xayoliy holatni bildiradi?",
+        "opts": [
+          "If I won, I would buy a house.",
+          "If I win, I will buy a house.",
+          "If you win, you get a prize."
+        ],
+        "a": 0,
+        "why": "won va would — Type 2, ya'ni xayoliy. win + will haqiqiy ehtimol, win + get esa doimiy qoida."
+      },
+      {
+        "rule": 5,
+        "q": "Unless we hurry, we'll be late. Bu gap nimani bildiradi?",
+        "opts": [
+          "Shoshilsak, kechikamiz",
+          "Shoshilmasak, kechikamiz",
+          "Shoshilsak ham, kechikamiz"
+        ],
+        "a": 1,
+        "why": "unless = if not, ya'ni \"...masa\". \"Shoshilsak ham\" uchun even if ishlatiladi."
+      },
+      {
+        "rule": 5,
+        "q": "\"So'ramasangiz, hech kim yordam bermaydi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Unless you don't ask, nobody will help.",
+          "Unless you will ask, nobody will help.",
+          "Unless you ask, nobody will help."
+        ],
+        "a": 2,
+        "why": "unless ning o'zida inkor bor, shuning uchun don't qo'shilmaydi. Undan keyin will ham kelmaydi, Present Simple turadi."
+      }
+    ]
   },
   {
     "id": 17,
@@ -1711,6 +2666,283 @@
               "realised"
             ],
             "why": "Kalit avval unutilgan (had forgotten), buni anglash keyin bo'lgan: realized, Past Simple."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Biz kelishimizdan oldin u (ayol) uxlab qolgan edi.",
+            "a": "She had fallen asleep before we came.",
+            "extra": [
+              "fell"
+            ],
+            "alt": [
+              "Before we came, she had fallen asleep"
+            ],
+            "why": "had dan keyin V3 keladi: fall — fell — fallen. fell V2, had bilan ishlatilmaydi."
+          },
+          {
+            "q": "Men bu taomni oldin hech qachon yemagan edim.",
+            "a": "I had never eaten this dish before.",
+            "extra": [
+              "ate"
+            ],
+            "alt": [
+              "I had never before eaten this dish"
+            ],
+            "why": "had never + V3: eaten. ate V2 shakli, had bilan kelmaydi."
+          },
+          {
+            "q": "Siz oldin samolyotda uchganmidingiz?",
+            "a": "Had you flown on a plane before?",
+            "extra": [
+              "flew"
+            ],
+            "alt": [],
+            "why": "So'roq: Had + ega + V3. fly ning V3 shakli flown, flew esa V2."
+          },
+          {
+            "q": "Tushgacha ular hali kelmagan edi.",
+            "a": "They hadn't arrived by noon.",
+            "extra": [
+              "didn't"
+            ],
+            "alt": [
+              "By noon they hadn't arrived"
+            ],
+            "why": "Past Perfect da inkor hadn't + V3 bilan tuziladi: hadn't arrived. didn't dan keyin arrived kelmaydi."
+          },
+          {
+            "q": "Poyezd ketib qolgan edi, shuning uchun avtobusga chiqdik.",
+            "a": "The train had left, so we took a bus.",
+            "extra": [
+              "has"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "Poyezd biz avtobusga chiqishimizdan oldin ketgan: had left. has left o'tmishdagi took bilan mos kelmaydi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Biz allaqachon ovqatlanib bo'lgan edik.",
+            "a": "We had already eaten.",
+            "alt": [
+              "We had eaten already",
+              "We had already finished eating",
+              "We had already had our meal",
+              "We had already had a meal",
+              "We had already eaten our meal"
+            ],
+            "why": "had + already + V3: eaten. ate emas, chunki had dan keyin V3 kerak."
+          },
+          {
+            "q": "Men oldin hech qachon mashina haydamagan edim.",
+            "a": "I had never driven before.",
+            "alt": [
+              "I had never driven a car before",
+              "I had never before driven a car",
+              "I had never before driven",
+              "I had never driven a car",
+              "I hadn't ever driven a car before",
+              "I hadn't ever driven before",
+              "I hadn't driven a car before",
+              "I hadn't driven before"
+            ],
+            "why": "drive — drove — driven. had never dan keyin V3 shakli driven keladi."
+          },
+          {
+            "q": "Ertalabgacha yomg'ir to'xtagan edi.",
+            "a": "The rain had stopped by morning.",
+            "alt": [
+              "The rain had stopped by the morning",
+              "It had stopped raining by morning",
+              "It had stopped raining by the morning",
+              "By morning the rain had stopped",
+              "By morning it had stopped raining",
+              "By the morning the rain had stopped",
+              "By the morning it had stopped raining"
+            ],
+            "rule": 1,
+            "why": "by morning — ertalabgacha. Shu paytgacha tugagan ish had + V3 bilan aytiladi."
+          },
+          {
+            "q": "Ular ziyofatdan oldin tanishganmidi?",
+            "a": "Had they met before the party?",
+            "alt": [
+              "Had they met each other before the party",
+              "Had they known each other before the party",
+              "Before the party had they met",
+              "Before the party had they met each other",
+              "Before the party had they known each other",
+              "Did they meet before the party",
+              "Did they meet each other before the party",
+              "Did they know each other before the party"
+            ],
+            "why": "So'roqda had birinchi chiqadi: Had they met? met bu yerda V3 shakli."
+          },
+          {
+            "q": "U (ayol) yaxshi uxlamagan edi.",
+            "a": "She hadn't slept well.",
+            "alt": [
+              "She had slept badly"
+            ],
+            "why": "Inkor: hadn't + V3. sleep ning V3 shakli slept, sleeped degan so'z yo'q."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalaning, oldinroq bo'lgan ishni Past Perfect da yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men uning ismini unutib qo'ygan edim. (forget)",
+            "a": "I had forgotten his name.",
+            "alt": [
+              "I had forgotten her name"
+            ],
+            "why": "had + V3: forget — forgot — forgotten. had forget deyilmaydi."
+          },
+          {
+            "q": "Biz yetib borganimizda, konsert tugagan edi. (arrive, finish)",
+            "a": "When we arrived, the concert had finished.",
+            "alt": [
+              "When we arrived, the concert had already finished",
+              "When we arrived, the concert had ended",
+              "When we arrived, the concert had already ended",
+              "When we arrived, the concert had finished already",
+              "When we arrived there, the concert had finished",
+              "When we arrived there, the concert had already finished",
+              "When we arrived there, the concert had ended",
+              "When we arrived there, the concert had already ended",
+              "When we arrived there, the concert had finished already",
+              "When we got there, the concert had finished",
+              "When we got there, the concert had already finished",
+              "When we got there, the concert had ended",
+              "When we got there, the concert had already ended",
+              "When we got there, the concert had finished already",
+              "By the time we arrived, the concert had finished",
+              "By the time we arrived, the concert had already finished",
+              "By the time we arrived, the concert had ended",
+              "By the time we arrived, the concert had already ended",
+              "By the time we arrived, the concert had finished already",
+              "By the time we arrived there, the concert had finished",
+              "By the time we arrived there, the concert had already finished",
+              "By the time we arrived there, the concert had ended",
+              "By the time we arrived there, the concert had already ended",
+              "By the time we arrived there, the concert had finished already",
+              "By the time we got there, the concert had finished",
+              "By the time we got there, the concert had already finished",
+              "By the time we got there, the concert had ended",
+              "By the time we got there, the concert had already ended",
+              "By the time we got there, the concert had finished already",
+              "The concert had finished when we arrived",
+              "The concert had finished when we arrived there",
+              "The concert had finished when we got there",
+              "The concert had finished by the time we arrived",
+              "The concert had finished by the time we arrived there",
+              "The concert had finished by the time we got there",
+              "The concert had already finished when we arrived",
+              "The concert had already finished when we arrived there",
+              "The concert had already finished when we got there",
+              "The concert had already finished by the time we arrived",
+              "The concert had already finished by the time we arrived there",
+              "The concert had already finished by the time we got there",
+              "The concert had ended when we arrived",
+              "The concert had ended when we arrived there",
+              "The concert had ended when we got there",
+              "The concert had ended by the time we arrived",
+              "The concert had ended by the time we arrived there",
+              "The concert had ended by the time we got there",
+              "The concert had already ended when we arrived",
+              "The concert had already ended when we arrived there",
+              "The concert had already ended when we got there",
+              "The concert had already ended by the time we arrived",
+              "The concert had already ended by the time we arrived there",
+              "The concert had already ended by the time we got there"
+            ],
+            "rule": 1,
+            "why": "Konsert avval tugagan, demak had finished. Keyingi voqea Past Simple da: arrived."
+          },
+          {
+            "q": "U oldin hech qachon dengizni ko'rmagan edi. (see, sea)",
+            "a": "She had never seen the sea before.",
+            "alt": [
+              "He had never seen the sea before",
+              "He had never seen the sea",
+              "He had never seen a sea before",
+              "He had never seen a sea",
+              "She had never seen the sea",
+              "She had never seen a sea before",
+              "She had never seen a sea",
+              "He had never before seen the sea",
+              "She had never before seen the sea",
+              "He hadn't ever seen the sea before",
+              "He hadn't seen the sea before",
+              "She hadn't ever seen the sea before",
+              "She hadn't seen the sea before"
+            ],
+            "why": "had never + V3: seen. saw V2 shakli, had bilan ishlatilmaydi."
+          },
+          {
+            "q": "Siz darsdan oldin uy vazifangizni tugatganmidingiz? (finish, homework)",
+            "a": "Had you finished your homework before the lesson?",
+            "alt": [
+              "Had you finished your homework before class",
+              "Had you finished your homework before the class",
+              "Had you finished your homework before your lesson",
+              "Had you finished your homework before your class",
+              "Had you finished the homework before the lesson",
+              "Had you finished the homework before class",
+              "Had you finished the homework before the class",
+              "Had you finished the homework before your lesson",
+              "Had you finished the homework before your class",
+              "Before the lesson had you finished your homework",
+              "Before the lesson had you finished the homework",
+              "Before class had you finished your homework",
+              "Before class had you finished the homework",
+              "Before the class had you finished your homework",
+              "Before the class had you finished the homework",
+              "Before your lesson had you finished your homework",
+              "Before your lesson had you finished the homework",
+              "Before your class had you finished your homework",
+              "Before your class had you finished the homework"
+            ],
+            "why": "So'roq: Had + ega + V3. Did you had finished deyilmaydi."
+          },
+          {
+            "q": "Kalitlarimni yo'qotib qo'yganim uchun eshikni ocholmadim. (lose, open)",
+            "a": "I couldn't open the door because I had lost my keys.",
+            "alt": [
+              "I couldn't open the door as I had lost my keys",
+              "I couldn't open the door since I had lost my keys",
+              "I wasn't able to open the door because I had lost my keys",
+              "I wasn't able to open the door as I had lost my keys",
+              "I wasn't able to open the door since I had lost my keys",
+              "Because I had lost my keys, I couldn't open the door",
+              "Because I had lost my keys, I wasn't able to open the door",
+              "As I had lost my keys, I couldn't open the door",
+              "As I had lost my keys, I wasn't able to open the door",
+              "Since I had lost my keys, I couldn't open the door",
+              "Since I had lost my keys, I wasn't able to open the door",
+              "I had lost my keys, so I couldn't open the door",
+              "I had lost my keys, so I wasn't able to open the door"
+            ],
+            "rule": 1,
+            "why": "Kalitlar oldinroq yo'qolgan: had lost. Eshikni ocha olmaslik keyin bo'lgan, shuning uchun couldn't."
           }
         ]
       }
@@ -1975,7 +3207,142 @@
       "O'tmishda biror narsani unutganingiz haqida gapiring ('I had forgotten... when...')"
     ],
     "modelAnswer": "Yesterday I went to the cinema. When I arrived, the film had already started. I had forgotten to buy tickets beforehand, so I had to wait. My friend had already bought his ticket before I came. By the time I got inside, I had missed the first 10 minutes of the film. Before that day, I had never been late to a movie.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Past Perfect. Rules: 1) Explain in Uzbek. 2) had + V3 for action before another past action. 3) Signal words: by the time, after, before, already, never. 4) Contrast with Past Simple (which happened first). 5) Correct 'had went' → 'had gone'. 6) Ask to describe a sequence of past events with proper tense."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Past Perfect. Rules: 1) Explain in Uzbek. 2) had + V3 for action before another past action. 3) Signal words: by the time, after, before, already, never. 4) Contrast with Past Simple (which happened first). 5) Correct 'had went' → 'had gone'. 6) Ask to describe a sequence of past events with proper tense.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "When I got home, my parents had gone to bed. Avval nima bo'lgan?",
+        "opts": [
+          "Men uyga kelganman",
+          "Ota-onam uxlagani yotgan",
+          "Ikkalasi bir paytda bo'lgan"
+        ],
+        "a": 1,
+        "why": "had gone — Past Perfect, u oldinroq bo'lgan ishni ko'rsatadi. got esa undan keyingi voqea."
+      },
+      {
+        "rule": 1,
+        "q": "\"Biz yetib borganimizda, do'kon allaqachon yopilgan edi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "When we got there, the shop had already closed.",
+          "When we got there, the shop has already closed.",
+          "When we got there, the shop had already close."
+        ],
+        "a": 0,
+        "why": "Do'kon biz borishimizdan oldin yopilgan: had + V3. has closed hozirgi paytga bog'lanadi, got there bilan mos kelmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"U nonushta qilmagan edi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She hadn't ate breakfast.",
+          "She didn't had eaten breakfast.",
+          "She hadn't eaten breakfast."
+        ],
+        "a": 2,
+        "why": "Inkor: hadn't + V3. eat ning V3 shakli eaten, ate esa V2. didn't bu yerda kerak emas."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz uni oldin uchratganmidingiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Did you had met him before?",
+          "Had you met him before?",
+          "Had you meet him before?"
+        ],
+        "a": 1,
+        "why": "So'roqda had egadan oldin chiqadi, fe'l V3 da qoladi: Had you met? did qo'shilmaydi."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Avval va keyin",
+        "now": 88,
+        "rows": [
+          {
+            "en": "When I arrived, the train had already left.",
+            "uz": "Men kelganimda, poyezd allaqachon ketgan edi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 25,
+                "label": "had left"
+              },
+              {
+                "type": "point",
+                "at": 60,
+                "label": "arrived"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "O'tmishdagi paytgacha bo'lgan davr",
+        "now": 88,
+        "rows": [
+          {
+            "en": "I had never seen such a beautiful city before I visited Samarkand.",
+            "uz": "Samarqandga borgunimcha bunday go'zal shaharni hech ko'rmagan edim.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 8,
+                "to": 52,
+                "label": "had never seen"
+              },
+              {
+                "type": "point",
+                "at": 62,
+                "label": "visited"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 2,
+        "title": "left yoki had left?",
+        "now": 88,
+        "rows": [
+          {
+            "en": "When she came, I left.",
+            "uz": "U keldi, shundan keyin men ketdim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 42,
+                "label": "came"
+              },
+              {
+                "type": "point",
+                "at": 66,
+                "label": "left"
+              }
+            ]
+          },
+          {
+            "en": "When she came, I had left.",
+            "uz": "U kelganida, men ketib bo'lgan edim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 16,
+                "label": "had left"
+              },
+              {
+                "type": "point",
+                "at": 42,
+                "label": "came"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 18,
@@ -2207,6 +3574,224 @@
             "a": "not",
             "rule": 3,
             "why": "Inkor buyruqda don't o'rniga not to keladi: She told me not to go there."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U (ayol) menga kasal ekanini aytdi.",
+            "a": "She told me that she was sick.",
+            "extra": [
+              "said"
+            ],
+            "alt": [
+              "She told me she was sick"
+            ],
+            "rule": 4,
+            "why": "tell dan keyin kishi keladi: told me. said dan keyin me to'g'ridan-to'g'ri qo'yilmaydi."
+          },
+          {
+            "q": "U (erkak) mendan qayerda ishlashimni so'radi.",
+            "a": "He asked me where I worked.",
+            "extra": [
+              "did"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Bilvosita so'roqda tartib oddiy: where I worked. did ortiqcha."
+          },
+          {
+            "q": "Shifokor menga chekmaslikni aytdi.",
+            "a": "The doctor told me not to smoke.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Inkor buyruq: told + kishi + not to + asl fe'l. don't bu yerda ishlatilmaydi."
+          },
+          {
+            "q": "Ular keyinroq kelishini aytdi.",
+            "a": "They said they would come later.",
+            "extra": [
+              "came"
+            ],
+            "alt": [],
+            "rule": 1,
+            "why": "will → would, undan keyin asl shakl: would come. would came deyilmaydi."
+          },
+          {
+            "q": "U (erkak) mendan inglizcha gapirasizmi, deb so'radi.",
+            "a": "He asked me if I spoke English.",
+            "extra": [
+              "do"
+            ],
+            "alt": [],
+            "rule": 2,
+            "why": "Ha/yo'q so'rog'i if bilan ulanadi va oddiy tartibda keladi: if I spoke. do kerak emas."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U och ekanini aytdi.",
+            "a": "He said he was hungry.",
+            "alt": [
+              "He said that he was hungry",
+              "She said that she was hungry",
+              "She said she was hungry"
+            ],
+            "rule": 1,
+            "why": "Zamon orqaga suriladi: \"I am hungry\" → he was hungry."
+          },
+          {
+            "q": "U mendan yoshim nechadaligini so'radi.",
+            "a": "She asked me how old I was.",
+            "alt": [
+              "He asked me how old I was",
+              "He asked how old I was",
+              "She asked how old I was"
+            ],
+            "rule": 2,
+            "why": "So'roq so'zidan keyin oddiy tartib: how old I was. how old was I bu yerda xato."
+          },
+          {
+            "q": "Onam menga ehtiyot bo'lishni aytdi.",
+            "a": "My mother told me to be careful.",
+            "alt": [
+              "My mom told me to be careful",
+              "My mum told me to be careful"
+            ],
+            "rule": 3,
+            "why": "Buyruq: told + kishi + to + asl fe'l. am/is/are ning asl shakli be: to be careful."
+          },
+          {
+            "q": "Ular bizga yordam bera olishini aytdi.",
+            "a": "They said they could help us.",
+            "alt": [
+              "They said that they could help us",
+              "They told us that they could help us",
+              "They told us that they could help",
+              "They told us they could help us",
+              "They told us they could help",
+              "They said that they were able to help us",
+              "They said they were able to help us"
+            ],
+            "rule": 1,
+            "why": "can → could. could dan keyin asl shakl keladi: could help."
+          },
+          {
+            "q": "U bizga kechikmaslikni aytdi.",
+            "a": "He told us not to be late.",
+            "alt": [
+              "She told us not to be late"
+            ],
+            "rule": 3,
+            "why": "Inkor buyruq: told us + not to + asl fe'l. to don't be deyilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni bilvosita nutqda yozing va zamonni orqaga suring. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "U menga uyda ekanini aytdi. (tell)",
+            "a": "He told me that he was at home.",
+            "alt": [
+              "He told me that he was home",
+              "He told me he was at home",
+              "He told me he was home",
+              "She told me that she was at home",
+              "She told me that she was home",
+              "She told me she was at home",
+              "She told me she was home"
+            ],
+            "rule": 4,
+            "why": "tell + kishi + that: told me that. Zamon suriladi: am → was."
+          },
+          {
+            "q": "U mendan qayerda o'qishimni so'radi. (ask, study)",
+            "a": "He asked me where I studied.",
+            "alt": [
+              "He asked me where I was studying",
+              "He asked where I studied",
+              "He asked where I was studying",
+              "She asked me where I studied",
+              "She asked me where I was studying",
+              "She asked where I studied",
+              "She asked where I was studying"
+            ],
+            "rule": 2,
+            "why": "So'roq so'zidan keyin ega va fe'l oddiy tartibda: where I studied. where did I study bu yerda xato."
+          },
+          {
+            "q": "Ular bizga yordam berishini aytdi. (say, would help)",
+            "a": "They said they would help us.",
+            "alt": [
+              "They said that they would help us",
+              "They said to us that they would help us",
+              "They said to us that they would help",
+              "They said to us they would help us",
+              "They said to us they would help"
+            ],
+            "rule": 1,
+            "why": "will → would. say dan keyin that qo'yish ham, tushirish ham mumkin."
+          },
+          {
+            "q": "Onam menga eshikni ochmaslikni aytdi. (tell, open)",
+            "a": "My mother told me not to open the door.",
+            "alt": [
+              "My mother told me to not open the door",
+              "My mom told me not to open the door",
+              "My mom told me to not open the door",
+              "My mum told me not to open the door",
+              "My mum told me to not open the door",
+              "Mom told me not to open the door",
+              "Mom told me to not open the door",
+              "Mother told me not to open the door"
+            ],
+            "rule": 3,
+            "why": "Inkor buyruq: told me + not to + asl fe'l. to don't open deyilmaydi."
+          },
+          {
+            "q": "U mendan bandmisan, deb so'radi. (ask, busy)",
+            "a": "He asked me if I was busy.",
+            "alt": [
+              "He asked me if I was busy or not",
+              "He asked me whether I was busy or not",
+              "He asked me whether I was busy",
+              "He asked if I was busy or not",
+              "He asked if I was busy",
+              "He asked whether I was busy or not",
+              "He asked whether I was busy",
+              "She asked me if I was busy or not",
+              "She asked me if I was busy",
+              "She asked me whether I was busy or not",
+              "She asked me whether I was busy",
+              "She asked if I was busy or not",
+              "She asked if I was busy",
+              "She asked whether I was busy or not",
+              "She asked whether I was busy",
+              "He asked me whether or not I was busy",
+              "He asked whether or not I was busy",
+              "She asked me whether or not I was busy",
+              "She asked whether or not I was busy"
+            ],
+            "rule": 2,
+            "why": "Ha/yo'q so'rog'i if yoki whether bilan ulanadi, keyin oddiy tartib: I was busy."
           }
         ]
       }
@@ -2476,6 +4061,156 @@
       "O'qituvchingiz kecha darsda nimalar dedi? 3-4 gapni bilvosita nutqda ayting"
     ],
     "modelAnswer": "Yesterday, my friend told me that he was going to start a new job. He said that he had found a good position. My mother asked me if I had done my homework. My father said that he would buy a new car next month. My teacher told us that we should practice English every day.",
-    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Reported Speech. Rules: 1) Explain in Uzbek. 2) Backshift: present→past, past→past perfect, will→would, can→could. 3) Say vs Tell: say + (that), tell + object + (that). 4) Questions: WH-word stays, yes/no → if/whether. 5) Commands: told + to + V. 6) Time/place changes: today→that day, here→there. 7) Ask to convert direct to reported speech."
+    "aiPrompt": "You are an expert English teacher for Uzbek B1+ students. Topic: Reported Speech. Rules: 1) Explain in Uzbek. 2) Backshift: present→past, past→past perfect, will→would, can→could. 3) Say vs Tell: say + (that), tell + object + (that). 4) Questions: WH-word stays, yes/no → if/whether. 5) Commands: told + to + V. 6) Time/place changes: today→that day, here→there. 7) Ask to convert direct to reported speech.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "U (erkak): \"I work in a bank.\" Buni qanday yetkazamiz?",
+        "opts": [
+          "He said he work in a bank.",
+          "He said he worked in a bank.",
+          "He said I worked in a bank."
+        ],
+        "a": 1,
+        "why": "Zamon bir pog'ona orqaga suriladi: work → worked. Olmosh ham o'zgaradi: I → he, chunki gap o'sha odam haqida."
+      },
+      {
+        "rule": 1,
+        "q": "U (erkak): \"I lost my phone.\" Buni qanday yetkazamiz?",
+        "opts": [
+          "He said he had lost his phone.",
+          "He said he had lose his phone.",
+          "He said he did lost his phone."
+        ],
+        "a": 0,
+        "why": "Past Simple → Past Perfect: lost → had lost. had dan keyin fe'lning uchinchi shakli (V3) keladi, lose emas."
+      },
+      {
+        "rule": 2,
+        "q": "U (ayol): \"Where do you work?\" Buni qanday yetkazamiz?",
+        "opts": [
+          "She asked me where did I work.",
+          "She asked me where I did worked.",
+          "She asked me where I worked."
+        ],
+        "a": 2,
+        "why": "Bilvosita so'roqda tartib oddiy gapdagidek: where + I + worked. did kerak emas."
+      },
+      {
+        "rule": 2,
+        "q": "U (erkak): \"Are you busy?\" Buni qanday yetkazamiz?",
+        "opts": [
+          "He asked that I was busy.",
+          "He asked if I was busy.",
+          "He asked if was I busy."
+        ],
+        "a": 1,
+        "why": "Ha/yo'q so'rog'i if yoki whether bilan ulanadi. Undan keyin tartib oddiy: I was busy."
+      },
+      {
+        "rule": 3,
+        "q": "U (ayol): \"Don't open the window.\" Buni qanday yetkazamiz?",
+        "opts": [
+          "She told me not to open the window.",
+          "She told me to don't open the window.",
+          "She told me not open the window."
+        ],
+        "a": 0,
+        "why": "Inkor buyruq: tell + kishi + not to + asl fe'l. don't bu yerda not to ga aylanadi."
+      },
+      {
+        "rule": 3,
+        "q": "U (erkak): \"Please wait for me.\" Buni qanday yetkazamiz?",
+        "opts": [
+          "He asked me wait for him.",
+          "He asked to me wait for him.",
+          "He asked me to wait for him."
+        ],
+        "a": 2,
+        "why": "Iltimos: ask + kishi + to + asl fe'l. to kishidan keyin, fe'ldan oldin turadi: asked me to wait."
+      },
+      {
+        "rule": 4,
+        "q": "\"U menga band ekanini aytdi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She said me that she was busy.",
+          "She told me that she was busy.",
+          "She told to me that she was busy."
+        ],
+        "a": 1,
+        "why": "tell dan keyin kishi darhol keladi: told me. said me ham, told to me ham xato."
+      },
+      {
+        "rule": 4,
+        "q": "Kimga aytilgani ko'rsatilmagan. Qaysi gap to'g'ri?",
+        "opts": [
+          "They said that they were ready.",
+          "They told that they were ready.",
+          "They said us that they were ready."
+        ],
+        "a": 0,
+        "why": "Kishi aytilmasa, say ishlatiladi: said that. tell esa kishini talab qiladi: told us that."
+      },
+      {
+        "rule": 5,
+        "q": "He said he lives in Samarkand. Nega bu yerda lives o'zgarmagan?",
+        "opts": [
+          "said dan keyin zamon hech qachon o'zgarmaydi",
+          "U endi Samarqandda yashamaydi",
+          "U hozir ham Samarqandda yashaydi"
+        ],
+        "a": 2,
+        "why": "Ma'lumot hozir ham to'g'ri bo'lsa, zamonni o'zgartirmasa ham bo'ladi. He said he lived in Samarkand ham to'g'ri."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Oldin bo'lgan ish: had + V3",
+        "now": 85,
+        "rows": [
+          {
+            "en": "He said he had lost his phone.",
+            "uz": "U telefonini yo'qotganini aytdi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 20,
+                "label": "had lost"
+              },
+              {
+                "type": "point",
+                "at": 55,
+                "label": "said"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Keyin bo'ladigan ish: would",
+        "now": 85,
+        "rows": [
+          {
+            "en": "She said she would come later.",
+            "uz": "U keyinroq kelishini aytdi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 25,
+                "label": "said"
+              },
+              {
+                "type": "point",
+                "at": 60,
+                "label": "would come"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

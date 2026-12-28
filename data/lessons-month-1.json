@@ -187,6 +187,184 @@
             "why": "So'roqda Does dan keyin fe'l asl shaklda qoladi: Does she speak? speaks dagi -s ortiqcha."
           }
         ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Ular har kuni ertalab choy ichishadi.",
+            "a": "They drink tea every morning.",
+            "extra": [
+              "drinks"
+            ],
+            "alt": [
+              "Every morning they drink tea"
+            ],
+            "rule": 1,
+            "why": "Tartib: ega + fe'l + to'ldiruvchi + vaqt. They bilan fe'lga -s qo'shilmaydi, drinks ortiqcha."
+          },
+          {
+            "q": "Akam go'sht yemaydi.",
+            "a": "My brother doesn't eat meat.",
+            "extra": [
+              "eats"
+            ],
+            "alt": [],
+            "why": "Inkor: doesn't + asl fe'l. -s doesn't ning o'zida bor, shuning uchun eats emas, eat."
+          },
+          {
+            "q": "Siz bu qoidani eslaysizmi?",
+            "a": "Do you remember this rule?",
+            "extra": [
+              "Does"
+            ],
+            "alt": [],
+            "why": "So'roq: Do + ega + fe'l + to'ldiruvchi. you bilan Does emas, Do keladi."
+          },
+          {
+            "q": "U (ayol) odatda uyda dars qiladi.",
+            "a": "She usually studies at home.",
+            "extra": [
+              "study"
+            ],
+            "alt": [
+              "Usually she studies at home"
+            ],
+            "rule": 3,
+            "why": "usually fe'ldan oldin, joy esa fe'ldan keyin keladi. She bilan studies bo'ladi, study emas."
+          },
+          {
+            "q": "U (erkak) hech qachon kech qolmaydi.",
+            "a": "He is never late.",
+            "extra": [
+              "doesn't"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "is bor gapda never undan keyin turadi. never o'zi inkor, shuning uchun doesn't ortiqcha."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Biz darsda doim ingliz tilida gaplashamiz.",
+            "a": "We always speak English in class.",
+            "alt": [
+              "We always speak English in the class",
+              "We always speak English in our class",
+              "We always speak in English in class",
+              "We always speak English during class",
+              "We always speak English in the lesson",
+              "We always speak English in lessons"
+            ],
+            "rule": 3,
+            "why": "always fe'ldan oldin turadi: always speak. Joy (in class) gap oxirida keladi."
+          },
+          {
+            "q": "Bu kitob sizga yoqadimi?",
+            "a": "Do you like this book?",
+            "alt": [
+              "Do you enjoy this book"
+            ],
+            "why": "So'roq: Do + ega + fe'l + to'ldiruvchi. Inglizchada \"yoqtiradigan\" odam ega bo'ladi: you like."
+          },
+          {
+            "q": "Men javobni bilmayman.",
+            "a": "I don't know the answer.",
+            "alt": [],
+            "why": "Inkor: don't + fe'l, undan keyin to'ldiruvchi. know dagi k o'qilmaydi, lekin yoziladi."
+          },
+          {
+            "q": "Ota-onam shaharda ishlaydi.",
+            "a": "My parents work in the city.",
+            "alt": [
+              "My parents work in a city",
+              "My parents work in town"
+            ],
+            "rule": 1,
+            "why": "Tartib: ega + fe'l + joy. parents ko'plikda, shuning uchun work ga -s qo'shilmaydi."
+          },
+          {
+            "q": "U (erkak) hech qachon nonushta qilmaydi.",
+            "a": "He never eats breakfast.",
+            "alt": [
+              "He never has breakfast"
+            ],
+            "rule": 3,
+            "why": "never fe'ldan oldin turadi. never bilan doesn't ishlatilmagani uchun -s fe'lda qoladi: eats."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni to'g'ri tartibda yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men har kuni kitob o'qiyman. (read a book)",
+            "a": "I read a book every day.",
+            "alt": [
+              "Every day I read a book",
+              "I read books every day",
+              "Every day I read books",
+              "I read a book each day",
+              "Each day I read a book"
+            ],
+            "rule": 1,
+            "why": "Fe'l to'ldiruvchidan oldin keladi: read a book. every day gap oxirida yoki boshida turadi, o'rtasida emas."
+          },
+          {
+            "q": "Ular bu yerda ishlamaydi. (work)",
+            "a": "They don't work here.",
+            "alt": [],
+            "why": "Inkor: They + don't + work. They not work deyilmaydi, do yordamchi fe'li kerak."
+          },
+          {
+            "q": "U har doim savol beradi. (ask questions)",
+            "a": "He always asks questions.",
+            "alt": [
+              "She always asks questions",
+              "He always asks a question",
+              "She always asks a question",
+              "He asks questions all the time",
+              "She asks questions all the time"
+            ],
+            "rule": 3,
+            "why": "always fe'ldan oldin keladi, fe'l esa he/she bilan -s oladi: always asks."
+          },
+          {
+            "q": "Singlingiz choyni yoqtiradimi? (like tea)",
+            "a": "Does your sister like tea?",
+            "alt": [
+              "Does your younger sister like tea",
+              "Does your little sister like tea"
+            ],
+            "why": "your sister = she, shuning uchun Does. Does dan keyin fe'l -s siz: like."
+          },
+          {
+            "q": "Biz kechqurun televizor ko'rmaymiz. (watch TV)",
+            "a": "We don't watch TV in the evening.",
+            "alt": [
+              "We don't watch TV in the evenings",
+              "In the evening we don't watch TV",
+              "In the evenings we don't watch TV",
+              "We don't watch television in the evening",
+              "We don't watch television in the evenings",
+              "In the evening we don't watch television",
+              "In the evenings we don't watch television"
+            ],
+            "why": "Tartib: ega + don't + fe'l + to'ldiruvchi + vaqt. TV fe'ldan oldinga o'tmaydi."
+          }
+        ]
       }
     ],
     "quiz": [
@@ -414,7 +592,98 @@
       "Har kuni nima qilishingizni ayting (chastota ravishlarini ishlatib: always, usually, sometimes)"
     ],
     "modelAnswer": "My name is Akbar. I live in Tashkent. I study English every day. I usually wake up at 7 o'clock. I always have breakfast in the morning. My mother works in a hospital. My father doesn't like coffee.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A1-A2 students. Topic: Sentence Structure & Word Order (SVO vs SOV). Rules: 1) Always explain in Uzbek first, then give English examples. 2) Emphasize the difference between Uzbek SOV and English SVO. 3) Correct student mistakes by showing them the SVO pattern. 4) Give 2-3 simple example sentences per explanation. 5) Ask the student to form simple SVO sentences. 6) Use very basic vocabulary (A1 level). 7) Keep responses under 5 sentences of explanation."
+    "aiPrompt": "You are an expert English teacher for Uzbek A1-A2 students. Topic: Sentence Structure & Word Order (SVO vs SOV). Rules: 1) Always explain in Uzbek first, then give English examples. 2) Emphasize the difference between Uzbek SOV and English SVO. 3) Correct student mistakes by showing them the SVO pattern. 4) Give 2-3 simple example sentences per explanation. 5) Ask the student to form simple SVO sentences. 6) Use very basic vocabulary (A1 level). 7) Keep responses under 5 sentences of explanation.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Men choy ichaman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I tea drink.",
+          "I drink tea.",
+          "Drink I tea."
+        ],
+        "a": 1,
+        "why": "Ingliz tilida tartib: ega + fe'l + to'ldiruvchi, I drink tea. O'zbekchadagi kabi fe'lni oxiriga qo'yib bo'lmaydi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Onam palov pishiradi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "My mother cooks plov.",
+          "My mother plov cooks.",
+          "Cooks my mother plov."
+        ],
+        "a": 0,
+        "why": "Avval ega (My mother), keyin fe'l (cooks), undan keyin to'ldiruvchi (plov) keladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Ular go'sht yemaydi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "They not eat meat.",
+          "They eat not meat.",
+          "They don't eat meat."
+        ],
+        "a": 2,
+        "why": "Inkor: ega + don't + fe'l. Faqat not qo'yish yetmaydi, do yordamchi fe'li ham kerak."
+      },
+      {
+        "rule": 2,
+        "q": "\"U shu yerda yashaydimi?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Lives she here?",
+          "Does she live here?",
+          "Does she lives here?"
+        ],
+        "a": 1,
+        "why": "So'roq Does bilan boshlanadi, keyin ega va asl fe'l: Does she live. -s endi fe'lga qo'shilmaydi, u does da bor."
+      },
+      {
+        "rule": 3,
+        "q": "\"U doim band\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "He is always busy.",
+          "He always busy.",
+          "He busy always is."
+        ],
+        "a": 0,
+        "why": "is bor gapda always undan keyin turadi: is always. O'zbekchada \"bo'lmoq\" aytilmasa ham, inglizchada is tushib qolmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Men har kuni ingliz tilini mashq qilaman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I practice every day English.",
+          "I every day practice English.",
+          "I practice English every day."
+        ],
+        "a": 2,
+        "why": "Fe'l va to'ldiruvchi yonma-yon turadi: practice English. every day esa gap oxiriga boradi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Biz odatda uyda ovqatlanamiz\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "We at home usually eat.",
+          "We usually eat at home.",
+          "We usually at home eat."
+        ],
+        "a": 1,
+        "why": "usually fe'ldan oldin, at home fe'ldan keyin keladi: usually eat at home."
+      },
+      {
+        "rule": 4,
+        "q": "\"U hech qachon choy ichmaydi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She never drinks tea.",
+          "She doesn't never drink tea.",
+          "She drinks never tea."
+        ],
+        "a": 0,
+        "why": "never fe'ldan oldin turadi va o'zi inkor ma'no beradi. Shuning uchun yoniga doesn't qo'shilmaydi."
+      }
+    ]
   },
   {
     "id": 2,
@@ -625,6 +894,247 @@
             "q": "___ you and your brother study together?",
             "a": "Do",
             "why": "you and your brother — ikki kishi, ya'ni ko'plikdagi you. you bilan har doim Do keladi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Otam har kuni erta uyg'onadi.",
+            "a": "My father wakes up early every day.",
+            "extra": [
+              "wake"
+            ],
+            "alt": [
+              "Every day my father wakes up early"
+            ],
+            "rule": 3,
+            "why": "My father = he, shuning uchun wakes. wake bu yerda ortiqcha."
+          },
+          {
+            "q": "Men dam olish kunlari ishlamayman.",
+            "a": "I don't work on weekends.",
+            "extra": [
+              "doesn't"
+            ],
+            "alt": [
+              "On weekends I don't work"
+            ],
+            "why": "I bilan don't ishlatiladi, doesn't faqat he/she/it bilan keladi."
+          },
+          {
+            "q": "Narx nonushtani ham o'z ichiga oladimi?",
+            "a": "Does the price include breakfast?",
+            "extra": [
+              "includes"
+            ],
+            "alt": [],
+            "why": "the price = it, so'roq Does bilan boshlanadi. Undan keyin asl fe'l keladi: include, includes emas."
+          },
+          {
+            "q": "Bu sumka menga tegishli.",
+            "a": "This bag belongs to me.",
+            "extra": [
+              "belong"
+            ],
+            "alt": [],
+            "rule": 4,
+            "why": "This bag = it, shuning uchun belongs. belong holat fe'li, u -ing bilan emas, oddiy shaklda keladi."
+          },
+          {
+            "q": "Ular qayerda yashaydi?",
+            "a": "Where do they live?",
+            "extra": [
+              "does"
+            ],
+            "alt": [],
+            "why": "Tartib: Where + do + ega + fe'l. they bilan does emas, do keladi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "U (ayol) uydan ishlaydi.",
+            "a": "She works from home.",
+            "alt": [
+              "She works at home"
+            ],
+            "rule": 3,
+            "why": "She bilan fe'l -s oladi: works. Eshitganda oxirgi -s ni o'tkazib yubormang."
+          },
+          {
+            "q": "Men kechasi kofe ichmayman.",
+            "a": "I don't drink coffee at night.",
+            "alt": [
+              "At night I don't drink coffee"
+            ],
+            "why": "I bilan inkor: don't + asl fe'l. kechasi — at night, in night emas."
+          },
+          {
+            "q": "Siz har kuni sport bilan shug'ullanasizmi?",
+            "a": "Do you exercise every day?",
+            "alt": [
+              "Do you work out every day",
+              "Do you do sports every day",
+              "Do you play sports every day",
+              "Do you do exercise every day",
+              "Do you train every day",
+              "Do you do sport every day"
+            ],
+            "why": "you bilan so'roq Do bilan boshlanadi. Are you exercise deyilmaydi."
+          },
+          {
+            "q": "Akam universitetda o'qiydi.",
+            "a": "My brother studies at university.",
+            "alt": [
+              "My brother studies at the university",
+              "My brother studies at a university",
+              "My brother studies in university",
+              "My brother studies in the university",
+              "My brother studies in a university",
+              "My older brother studies at university",
+              "My older brother studies at the university",
+              "My older brother studies at a university",
+              "My older brother studies in university",
+              "My older brother studies in the university",
+              "My older brother studies in a university",
+              "My elder brother studies at university",
+              "My elder brother studies at the university",
+              "My elder brother studies at a university",
+              "My elder brother studies in university",
+              "My elder brother studies in the university",
+              "My elder brother studies in a university",
+              "My big brother studies at university",
+              "My big brother studies at the university",
+              "My big brother studies at a university",
+              "My big brother studies in university",
+              "My big brother studies in the university",
+              "My big brother studies in a university"
+            ],
+            "rule": 3,
+            "why": "study undosh + y bilan tugaydi, shuning uchun studies. studys deb yozilmaydi."
+          },
+          {
+            "q": "Do'kon soat to'qqizda yopiladi.",
+            "a": "The store closes at nine.",
+            "alt": [
+              "The store closes at 9",
+              "The store closes at nine o'clock",
+              "The store closes at 9 o'clock",
+              "The shop closes at nine",
+              "The shop closes at 9",
+              "The shop closes at nine o'clock",
+              "The shop closes at 9 o'clock"
+            ],
+            "rule": 1,
+            "why": "Ish vaqti jadval kabi Present Simple da aytiladi: closes. Soat oldidan at keladi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni Present Simple da yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "U har kuni ertalab choy ichadi. (drink tea)",
+            "a": "He drinks tea every morning.",
+            "alt": [
+              "Every morning he drinks tea",
+              "He drinks tea every day in the morning",
+              "He drinks tea in the morning every day",
+              "Every day in the morning he drinks tea",
+              "She drinks tea every morning",
+              "Every morning she drinks tea",
+              "She drinks tea every day in the morning",
+              "She drinks tea in the morning every day",
+              "Every day in the morning she drinks tea"
+            ],
+            "rule": 3,
+            "why": "Har kungi odat, he/she bilan fe'l -s oladi: drinks. He drink deyilmaydi."
+          },
+          {
+            "q": "Men bu so'zni tushunmayman. (understand)",
+            "a": "I don't understand this word.",
+            "alt": [],
+            "rule": 4,
+            "why": "understand — holat fe'li, shuning uchun I'm not understanding emas, I don't understand."
+          },
+          {
+            "q": "Onangiz qayerda ishlaydi? (work)",
+            "a": "Where does your mother work?",
+            "alt": [
+              "Where does your mom work",
+              "Where does your mum work"
+            ],
+            "why": "Where + does + ega + asl fe'l. does turgani uchun works emas, work."
+          },
+          {
+            "q": "Ular odatda soat o'n birda uxlaydi. (go to bed)",
+            "a": "They usually go to bed at eleven.",
+            "alt": [
+              "They usually go to bed at 11",
+              "They usually go to bed at eleven o'clock",
+              "They usually go to bed at 11 o'clock",
+              "They usually go to bed at 11 PM",
+              "They usually go to bed at 11 p.m.",
+              "They usually go to bed at 11pm",
+              "They usually go to bed at eleven PM",
+              "They usually go to bed at eleven p.m.",
+              "Usually they go to bed at eleven",
+              "Usually they go to bed at 11",
+              "Usually they go to bed at eleven o'clock",
+              "Usually they go to bed at 11 o'clock",
+              "Usually they go to bed at 11 PM",
+              "Usually they go to bed at 11 p.m.",
+              "Usually they go to bed at 11pm",
+              "Usually they go to bed at eleven PM",
+              "Usually they go to bed at eleven p.m.",
+              "They usually go to bed at 11:00",
+              "Usually they go to bed at 11:00",
+              "They normally go to bed at eleven",
+              "They normally go to bed at 11",
+              "They normally go to bed at eleven o'clock",
+              "They normally go to bed at 11 o'clock",
+              "They normally go to bed at 11:00",
+              "Normally they go to bed at eleven",
+              "Normally they go to bed at 11",
+              "Normally they go to bed at eleven o'clock",
+              "Normally they go to bed at 11 o'clock",
+              "Normally they go to bed at 11:00",
+              "They usually go to sleep at eleven",
+              "They usually go to sleep at 11",
+              "They usually go to sleep at eleven o'clock",
+              "They usually go to sleep at 11 o'clock",
+              "They usually go to sleep at 11:00",
+              "Usually they go to sleep at eleven",
+              "Usually they go to sleep at 11",
+              "Usually they go to sleep at eleven o'clock",
+              "Usually they go to sleep at 11 o'clock",
+              "Usually they go to sleep at 11:00"
+            ],
+            "rule": 5,
+            "why": "usually fe'ldan oldin turadi, vaqt esa oxirida. They bilan go, goes emas."
+          },
+          {
+            "q": "U ingliz tilida gapirmaydi. (speak English)",
+            "a": "He doesn't speak English.",
+            "alt": [
+              "He doesn't speak in English",
+              "She doesn't speak English",
+              "She doesn't speak in English"
+            ],
+            "why": "he/she bilan doesn't + asl fe'l: doesn't speak. don't yoki speaks bu yerda xato."
           }
         ]
       }
@@ -915,7 +1425,168 @@
       "Shaharingizda nima o'zgarmaydi, doim shunday bo'ladi?"
     ],
     "modelAnswer": "I usually wake up at 7 o'clock. I have breakfast and then I go to university. I study there until 2 PM. After that, I come back home and have lunch. In the evening, I do my homework and watch TV. I always read a book before I sleep.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Simple. Rules: 1) Explain in Uzbek. 2) Focus on -s ending for he/she/it and do/does for questions/negatives. 3) Correct mistakes by repeating the correct form. 4) Give daily routine examples. 5) Signal words: always, usually, often, sometimes, never. 6) Ask the student to describe their daily routine. 7) Keep responses short and clear."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Simple. Rules: 1) Explain in Uzbek. 2) Focus on -s ending for he/she/it and do/does for questions/negatives. 3) Correct mistakes by repeating the correct form. 4) Give daily routine examples. 5) Signal words: always, usually, often, sometimes, never. 6) Ask the student to describe their daily routine. 7) Keep responses short and clear.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "The bank opens at 9. Bu gap nimani bildiradi?",
+        "opts": [
+          "Bank hozir ochilyapti",
+          "Bankning ish vaqti 9 da boshlanadi",
+          "Bank kecha soat 9 da ochildi"
+        ],
+        "a": 1,
+        "why": "Jadval va ish vaqti Present Simple bilan aytiladi: opens. Hozir ochilayotgan bo'lsa, is opening deyiladi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Men har hafta sport bilan shug'ullanaman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I exercise every week.",
+          "I am exercise every week.",
+          "I exercising every week."
+        ],
+        "a": 0,
+        "why": "Takrorlanadigan odat: ega + fe'l, I exercise. Oddiy fe'l oldidan am qo'yilmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"U go'shtni yoqtirmaydi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "She don't like meat.",
+          "She doesn't likes meat.",
+          "She doesn't like meat."
+        ],
+        "a": 2,
+        "why": "She bilan doesn't keladi, undan keyin fe'l asl shaklda: like. -s ikki marta qo'yilmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Akangiz uydan ishlaydimi?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Does your brother work from home?",
+          "Do your brother work from home?",
+          "Does your brother works from home?"
+        ],
+        "a": 0,
+        "why": "your brother = he, shuning uchun Does. Fe'l asl shaklda qoladi: work."
+      },
+      {
+        "rule": 3,
+        "q": "watch fe'li he/she bilan qanday yoziladi?",
+        "opts": [
+          "watchs",
+          "watches",
+          "watchies"
+        ],
+        "a": 1,
+        "why": "watch -ch bilan tugaydi, shuning uchun -es qo'shiladi: watches."
+      },
+      {
+        "rule": 3,
+        "q": "enjoy fe'li he/she bilan qanday yoziladi?",
+        "opts": [
+          "enjoies",
+          "enjoyes",
+          "enjoys"
+        ],
+        "a": 2,
+        "why": "enjoy da y dan oldin unli (o) turibdi, shuning uchun faqat -s: enjoys. -ies undosh + y da bo'ladi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Men senga ishonaman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I believe you.",
+          "I'm believing you.",
+          "I'm believe you."
+        ],
+        "a": 0,
+        "why": "believe — holat fe'li, odatda -ing olmaydi: I believe you."
+      },
+      {
+        "rule": 4,
+        "q": "\"Hozir tushlik qilyapman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I'm have lunch now.",
+          "I having lunch now.",
+          "I'm having lunch now."
+        ],
+        "a": 2,
+        "why": "Bu yerda have \"yemoq\" ma'nosida, egalik emas. Shuning uchun -ing mumkin: am + having."
+      },
+      {
+        "rule": 5,
+        "q": "\"Biz oyiga bir marta uchrashamiz\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "We once a month meet.",
+          "We meet once a month.",
+          "We are meet once a month."
+        ],
+        "a": 1,
+        "why": "once a month odat belgisi va gap oxirida keladi. Fe'l oldidan are kerak emas."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Odat: qayta-qayta",
+        "now": 50,
+        "rows": [
+          {
+            "en": "She goes to the gym three times a week.",
+            "uz": "U haftasiga uch marta sport zaliga boradi.",
+            "marks": [
+              {
+                "type": "repeat",
+                "from": 8,
+                "to": 92,
+                "n": 8,
+                "label": "3 times a week"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Doimiy holat",
+        "now": 50,
+        "rows": [
+          {
+            "en": "She lives in Tashkent.",
+            "uz": "U Toshkentda yashaydi.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 8,
+                "to": 92,
+                "label": "lives"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Jadvaldagi kelajak",
+        "now": 35,
+        "rows": [
+          {
+            "en": "The train leaves at 9:15 tomorrow.",
+            "uz": "Poyezd ertaga 9:15 da jo'naydi.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 75,
+                "label": "9:15 tomorrow"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 3,
@@ -1106,6 +1777,209 @@
             "q": "The sun ___ (rise) in the east.",
             "a": "rises",
             "why": "Quyosh har doim sharqdan chiqadi. Doimiy haqiqat Present Simple da aytiladi: rises."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Bolalar parkda o'ynashyapti.",
+            "a": "The children are playing in the park.",
+            "extra": [
+              "play"
+            ],
+            "alt": [
+              "In the park the children are playing"
+            ],
+            "why": "children ko'plikda: are + playing. are dan keyin play emas, playing keladi."
+          },
+          {
+            "q": "Men hozir televizor ko'rmayapman.",
+            "a": "I'm not watching TV right now.",
+            "extra": [
+              "don't"
+            ],
+            "alt": [
+              "Right now I'm not watching TV"
+            ],
+            "why": "Inkor: am + not + -ing. -ing bilan don't ishlatilmaydi."
+          },
+          {
+            "q": "Siz kimni kutyapsiz?",
+            "a": "Who are you waiting for?",
+            "extra": [
+              "do"
+            ],
+            "alt": [],
+            "why": "So'roq: Who + are + ega + -ing. waiting bor, shuning uchun do emas, are kerak. for gap oxirida qoladi."
+          },
+          {
+            "q": "Biz ertaga yangi uyga ko'chyapmiz.",
+            "a": "We are moving to a new house tomorrow.",
+            "extra": [
+              "move"
+            ],
+            "alt": [
+              "Tomorrow we are moving to a new house",
+              "We are moving tomorrow to a new house"
+            ],
+            "rule": 1,
+            "why": "Aniq reja: are + moving. Bu yerda move ortiqcha."
+          },
+          {
+            "q": "Bu oy narxlar ko'tarilyapti.",
+            "a": "Prices are rising this month.",
+            "extra": [
+              "is"
+            ],
+            "alt": [
+              "This month prices are rising"
+            ],
+            "rule": 1,
+            "why": "O'zgarayotgan holat: are + rising. Prices ko'plikda, shuning uchun is emas, are."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men telefonimni zaryadlayapman.",
+            "a": "I'm charging my phone.",
+            "alt": [
+              "I'm charging my phone now"
+            ],
+            "rule": 3,
+            "why": "charge -e bilan tugaydi: e tushadi, charging. chargeing deb yozilmaydi."
+          },
+          {
+            "q": "U (ayol) chamadonini yig'yapti.",
+            "a": "She is packing her suitcase.",
+            "alt": [
+              "She is packing her bag",
+              "She is packing a suitcase",
+              "She is packing the suitcase"
+            ],
+            "why": "She + is + packing. is ni tushirib, She packing deb bo'lmaydi."
+          },
+          {
+            "q": "Ular o'qituvchini tinglamayapti.",
+            "a": "They aren't listening to the teacher.",
+            "alt": [
+              "They're not listening to the teacher",
+              "They are not listening to their teacher",
+              "They aren't listening to their teacher",
+              "They're not listening to their teacher"
+            ],
+            "why": "Inkor: aren't + -ing. listen dan keyin to keladi: listening to the teacher."
+          },
+          {
+            "q": "Siz avtobusni kutyapsizmi?",
+            "a": "Are you waiting for the bus?",
+            "alt": [
+              "Are you waiting for a bus"
+            ],
+            "why": "So'roqda Are egadan oldin keladi. Do you waiting deyilmaydi."
+          },
+          {
+            "q": "Singlim kechki ovqat pishiryapti.",
+            "a": "My sister is cooking dinner.",
+            "alt": [
+              "My sister is making dinner",
+              "My sister is preparing dinner",
+              "My younger sister is cooking dinner",
+              "My younger sister is making dinner",
+              "My younger sister is preparing dinner",
+              "My little sister is cooking dinner",
+              "My little sister is making dinner",
+              "My little sister is preparing dinner"
+            ],
+            "why": "My sister = she, shuning uchun is + cooking. is tez aytilsa ham, yozuvda tushib qolmaydi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni Present Continuous da yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men hozir kitob o'qiyapman. (read a book)",
+            "a": "I'm reading a book now.",
+            "alt": [
+              "I'm reading a book right now",
+              "I'm reading a book at the moment",
+              "I'm reading a book currently",
+              "Now I'm reading a book",
+              "Right now I'm reading a book",
+              "At the moment I'm reading a book",
+              "Currently I'm reading a book",
+              "I'm now reading a book",
+              "I'm currently reading a book"
+            ],
+            "rule": 1,
+            "why": "Hozirgi ish: am + reading. I reading yoki I am read deyilmaydi."
+          },
+          {
+            "q": "Ular bugun ishlamayapti. (work)",
+            "a": "They aren't working today.",
+            "alt": [
+              "They're not working today",
+              "Today they aren't working",
+              "Today they're not working"
+            ],
+            "why": "Inkor: aren't + -ing. don't working deyilmaydi, -ing yonida are kerak."
+          },
+          {
+            "q": "Siz nima qilyapsiz? (do)",
+            "a": "What are you doing?",
+            "alt": [
+              "What are you doing now",
+              "What are you doing right now",
+              "What are you doing at the moment",
+              "What are you doing currently",
+              "What are you currently doing",
+              "What're you doing"
+            ],
+            "why": "are egadan oldin keladi: What are you doing? are ni tushirib bo'lmaydi."
+          },
+          {
+            "q": "U derazani yopyapti. (close the window)",
+            "a": "He is closing the window.",
+            "alt": [
+              "He is closing the window now",
+              "He is closing the window right now",
+              "He is closing the window at the moment",
+              "She is closing the window",
+              "She is closing the window now",
+              "She is closing the window right now",
+              "She is closing the window at the moment"
+            ],
+            "rule": 3,
+            "why": "close -e bilan tugaydi: e tushadi, closing. he/she bilan is keladi."
+          },
+          {
+            "q": "Biz ertaga Samarqandga ketyapmiz. (go)",
+            "a": "We are going to Samarkand tomorrow.",
+            "alt": [
+              "Tomorrow we are going to Samarkand",
+              "We are going to go to Samarkand tomorrow",
+              "Tomorrow we are going to go to Samarkand",
+              "We are going to Samarqand tomorrow",
+              "Tomorrow we are going to Samarqand",
+              "We are going to go to Samarqand tomorrow",
+              "Tomorrow we are going to go to Samarqand"
+            ],
+            "rule": 1,
+            "why": "Ertangi aniq reja Present Continuous bilan aytiladi: are going. We going deyilmaydi, are kerak."
           }
         ]
       }
@@ -1396,7 +2270,187 @@
       "Kelasi hafta uchun qanday rejalaringiz bor?"
     ],
     "modelAnswer": "Right now, I am sitting in my room and studying English. I am reading a lesson about Present Continuous. My mother is cooking in the kitchen, and my father is watching TV. I am not working at the moment because I am a student. I am trying to improve my English skills every day.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Continuous. Rules: 1) Explain in Uzbek. 2) Focus on am/is/are + verb-ing structure. 3) Contrast with Present Simple (now vs usually). 4) Cover -ing spelling rules. 5) Signal words: now, right now, at the moment, today, this week. 6) Ask what the student is doing now. 7) Correct 'I am know' type mistakes by explaining state verbs."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Present Continuous. Rules: 1) Explain in Uzbek. 2) Focus on am/is/are + verb-ing structure. 3) Contrast with Present Simple (now vs usually). 4) Cover -ing spelling rules. 5) Signal words: now, right now, at the moment, today, this week. 6) Ask what the student is doing now. 7) Correct 'I am know' type mistakes by explaining state verbs.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Men hozir avtobus kutyapman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I wait for the bus now.",
+          "I'm waiting for the bus now.",
+          "I waiting for the bus now."
+        ],
+        "a": 1,
+        "why": "Ayni shu paytdagi ish: am + waiting. am ni ham, -ing ni ham tushirib bo'lmaydi."
+      },
+      {
+        "rule": 1,
+        "q": "We're moving next month. Bu gap nimani bildiradi?",
+        "opts": [
+          "Biz hozir ko'chyapmiz",
+          "Biz har oy ko'chamiz",
+          "Keyingi oy ko'chamiz, reja aniq"
+        ],
+        "a": 2,
+        "why": "next month bor, demak bu kelajakdagi aniq reja. Present Continuous faqat \"hozir\" uchun emas."
+      },
+      {
+        "rule": 2,
+        "q": "\"U telefoniga qaramayapti\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "He isn't looking at his phone.",
+          "He doesn't looking at his phone.",
+          "He not looking at his phone."
+        ],
+        "a": 0,
+        "why": "Inkor: isn't + -ing. -ing shakli bilan doesn't emas, am/is/are keladi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Ular nima qilishyapti?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "What do they doing?",
+          "What are they doing?",
+          "What they doing are?"
+        ],
+        "a": 1,
+        "why": "So'roqda are egadan oldin keladi: What are they doing? -ing bilan do ishlatilmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "stop + -ing qanday yoziladi?",
+        "opts": [
+          "stopping",
+          "stoping",
+          "stopeing"
+        ],
+        "a": 0,
+        "why": "stop qisqa va undosh + unli + undosh bilan tugaydi, shuning uchun p ikkilanadi: stopping."
+      },
+      {
+        "rule": 3,
+        "q": "take + -ing qanday yoziladi?",
+        "opts": [
+          "takeing",
+          "takking",
+          "taking"
+        ],
+        "a": 2,
+        "why": "take -e bilan tugaydi: e tushadi va -ing qo'shiladi, taking. k ikkilanmaydi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Menga yordam kerak\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I'm needing help.",
+          "I need help.",
+          "I'm need help."
+        ],
+        "a": 1,
+        "why": "need — holat fe'li, hozirgi payt haqida bo'lsa ham oddiy shaklda keladi: I need."
+      },
+      {
+        "rule": 4,
+        "q": "\"Odatda avtobusda boraman, lekin bugun piyoda ketyapman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I usually go by bus, but today I'm walking.",
+          "I'm usually go by bus, but today I walking.",
+          "I usually going by bus, but today I'm walk."
+        ],
+        "a": 0,
+        "why": "Odat — Present Simple (usually go), faqat bugungi ish — Present Continuous (I'm walking)."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Ayni shu paytda",
+        "now": 50,
+        "rows": [
+          {
+            "en": "She is talking on the phone at the moment.",
+            "uz": "U hozir telefonda gaplashyapti.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 40,
+                "to": 60,
+                "label": "at the moment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Vaqtinchalik holat",
+        "now": 50,
+        "rows": [
+          {
+            "en": "She's working from home this month.",
+            "uz": "U bu oy uydan ishlayapti.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 28,
+                "to": 74,
+                "label": "this month"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Kelajakdagi aniq reja",
+        "now": 30,
+        "rows": [
+          {
+            "en": "I'm meeting my doctor tomorrow at 3 PM.",
+            "uz": "Ertaga soat 15:00 da shifokorim bilan uchrashaman.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 74,
+                "label": "tomorrow, 3 PM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 4,
+        "title": "Doimiy yoki faqat bugun",
+        "now": 50,
+        "rows": [
+          {
+            "en": "I work in a bank.",
+            "uz": "Men bankda ishlayman.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 6,
+                "to": 94,
+                "label": "har doim"
+              }
+            ]
+          },
+          {
+            "en": "I'm working late today.",
+            "uz": "Bugun kechgacha ishlayapman.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 40,
+                "to": 62,
+                "label": "today"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 4,
@@ -1634,6 +2688,266 @@
             "q": "He is in ___ hospital. (bemor, Britaniya inglizchasi)",
             "a": "—",
             "why": "Bemor bo'lib yotish Britaniya inglizchasida artiklsiz: in hospital. Amerikaliklar in the hospital deydi."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Akam aktyor.",
+            "a": "My brother is an actor.",
+            "extra": [
+              "a"
+            ],
+            "alt": [],
+            "why": "actor unli tovush bilan boshlanadi, shuning uchun a emas, an actor."
+          },
+          {
+            "q": "Quyosh — yulduz.",
+            "a": "The sun is a star.",
+            "extra": [
+              "an"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Quyosh yagona: the sun. Yulduzlar ko'p, u ulardan biri: a star. star undosh tovush bilan boshlanadi, an ortiqcha."
+          },
+          {
+            "q": "Bu dunyodagi eng uzun daryo.",
+            "a": "This is the longest river in the world.",
+            "extra": [
+              "a"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Eng yuqori daraja oldidan the keladi: the longest. Dunyo ham yagona: the world."
+          },
+          {
+            "q": "Iltimos, eshikni oching.",
+            "a": "Please open the door.",
+            "extra": [
+              "a"
+            ],
+            "alt": [
+              "Open the door please"
+            ],
+            "rule": 3,
+            "why": "Qaysi eshik ekani ikkalangizga ma'lum, shuning uchun the door. a door \"istalgan bitta eshik\" bo'lib qoladi."
+          },
+          {
+            "q": "Olma bolalar uchun foydali. (umuman)",
+            "a": "Apples are good for children.",
+            "extra": [
+              "the"
+            ],
+            "alt": [],
+            "rule": 3,
+            "why": "Umumiy gapda ko'plikdagi ot artiklsiz keladi: apples, children. the qo'yilsa, ma'lum bolalar haqida bo'lib qoladi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Mening akam bor.",
+            "a": "I have an older brother.",
+            "alt": [
+              "I have a brother",
+              "I have an elder brother",
+              "I have a big brother",
+              "I've got an older brother",
+              "I've got a brother",
+              "I've got an elder brother",
+              "I've got a big brother"
+            ],
+            "why": "an keyingi so'zga qaraydi: older unli tovush bilan boshlanadi. a older deb bo'lmaydi."
+          },
+          {
+            "q": "Kalitlar stolda.",
+            "a": "The keys are on the table.",
+            "alt": [
+              "The keys are on the desk"
+            ],
+            "rule": 3,
+            "why": "Qaysi kalit va qaysi stol ekani ma'lum, shuning uchun ikkalasida ham the."
+          },
+          {
+            "q": "U (ayol) yaxshi shifokor.",
+            "a": "She is a good doctor.",
+            "alt": [],
+            "rule": 1,
+            "why": "Kasb oldidan artikl kerak. Sifat bo'lsa, artikl sifatdan oldin turadi: a good doctor."
+          },
+          {
+            "q": "Menga bir soat kerak.",
+            "a": "I need an hour.",
+            "alt": [
+              "I need one hour"
+            ],
+            "why": "hour da h o'qilmaydi, so'z unli tovush bilan boshlanadi: an hour. a hour xato."
+          },
+          {
+            "q": "Farzandlarim hayvonlarni yaxshi ko'radi.",
+            "a": "My children love animals.",
+            "alt": [
+              "My kids love animals",
+              "My children like animals",
+              "My kids like animals"
+            ],
+            "rule": 3,
+            "why": "Umuman hayvonlar haqida, ko'plikda artikl qo'yilmaydi: animals."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zlardan foydalanib, gapni yozing. Artikl kerak yoki kerakmasligini o'zingiz hal qiling. \"U\" he ham, she ham bo'ladi.",
+        "rule": 3,
+        "questions": [
+          {
+            "q": "U talaba. (student)",
+            "a": "He is a student.",
+            "alt": [
+              "She is a student"
+            ],
+            "rule": 1,
+            "why": "Kim ekanini aytganda ot oldidan a kerak: a student. He is student deyilmaydi."
+          },
+          {
+            "q": "Menda it bor. It juda aqlli. (dog, smart)",
+            "a": "I have a dog. The dog is very smart.",
+            "alt": [
+              "I have a dog. It is very smart",
+              "I have a dog. It's very smart",
+              "I have a dog. He is very smart",
+              "I have a dog. He's very smart",
+              "I have a dog. She is very smart",
+              "I have a dog. She's very smart",
+              "I have a dog and the dog is very smart",
+              "I have a dog and it is very smart",
+              "I have a dog and it's very smart",
+              "I have a dog and he is very smart",
+              "I have a dog and she is very smart",
+              "I have a dog. The dog is really smart",
+              "I have a dog. It is really smart",
+              "I have a dog. It's really smart",
+              "I have a dog. He is really smart",
+              "I have a dog. He's really smart",
+              "I have a dog. She is really smart",
+              "I have a dog. She's really smart",
+              "I have a dog and the dog is really smart",
+              "I have a dog and it is really smart",
+              "I have a dog and it's really smart",
+              "I have a dog and he is really smart",
+              "I have a dog and she is really smart",
+              "I've got a dog. The dog is very smart",
+              "I've got a dog. It is very smart",
+              "I've got a dog. It's very smart",
+              "I've got a dog. He is very smart",
+              "I've got a dog. He's very smart",
+              "I've got a dog. She is very smart",
+              "I've got a dog. She's very smart",
+              "I've got a dog and the dog is very smart",
+              "I've got a dog and it is very smart",
+              "I've got a dog and it's very smart",
+              "I've got a dog and he is very smart",
+              "I've got a dog and she is very smart",
+              "I've got a dog. The dog is really smart",
+              "I've got a dog. It is really smart",
+              "I've got a dog. It's really smart",
+              "I've got a dog. He is really smart",
+              "I've got a dog. He's really smart",
+              "I've got a dog. She is really smart",
+              "I've got a dog. She's really smart",
+              "I've got a dog and the dog is really smart",
+              "I've got a dog and it is really smart",
+              "I've got a dog and it's really smart",
+              "I've got a dog and he is really smart",
+              "I've got a dog and she is really smart",
+              "I have got a dog. The dog is very smart",
+              "I have got a dog. It is very smart",
+              "I have got a dog. It's very smart",
+              "I have got a dog. He is very smart",
+              "I have got a dog. He's very smart",
+              "I have got a dog. She is very smart",
+              "I have got a dog. She's very smart",
+              "I have got a dog and the dog is very smart",
+              "I have got a dog and it is very smart",
+              "I have got a dog and it's very smart",
+              "I have got a dog and he is very smart",
+              "I have got a dog and she is very smart",
+              "I have got a dog. The dog is really smart",
+              "I have got a dog. It is really smart",
+              "I have got a dog. It's really smart",
+              "I have got a dog. He is really smart",
+              "I have got a dog. He's really smart",
+              "I have got a dog. She is really smart",
+              "I have got a dog. She's really smart",
+              "I have got a dog and the dog is really smart",
+              "I have got a dog and it is really smart",
+              "I have got a dog and it's really smart",
+              "I have got a dog and he is really smart",
+              "I have got a dog and she is really smart",
+              "I have a dog. The dog is so smart",
+              "I have a dog. It is so smart",
+              "I have a dog. It's so smart",
+              "I have a dog. He is so smart",
+              "I have a dog. He's so smart",
+              "I have a dog. She is so smart",
+              "I have a dog. She's so smart",
+              "I've got a dog. The dog is so smart",
+              "I've got a dog. It is so smart",
+              "I've got a dog. It's so smart",
+              "I've got a dog. He is so smart",
+              "I've got a dog. He's so smart",
+              "I've got a dog. She is so smart",
+              "I've got a dog. She's so smart"
+            ],
+            "rule": 1,
+            "why": "Birinchi marta a dog, ikkinchi marta o'sha it ma'lum: the dog."
+          },
+          {
+            "q": "Mushuklar sutni yaxshi ko'radi. (cats, love, milk)",
+            "a": "Cats love milk.",
+            "alt": [
+              "Cats like milk",
+              "Cats really like milk",
+              "Cats really love milk"
+            ],
+            "why": "Umuman mushuklar va umuman sut haqida, shuning uchun ikkalasida ham artikl yo'q."
+          },
+          {
+            "q": "Bu eng yaxshi javob. (best, answer)",
+            "a": "This is the best answer.",
+            "alt": [
+              "It is the best answer",
+              "That is the best answer",
+              "This answer is the best",
+              "That's the best answer"
+            ],
+            "why": "best — eng yuqori daraja, uning oldidan the keladi. a best deyilmaydi."
+          },
+          {
+            "q": "Stolda bitta olma bor. (apple, table)",
+            "a": "There is an apple on the table.",
+            "alt": [
+              "There is one apple on the table",
+              "On the table there is an apple",
+              "On the table there is one apple",
+              "An apple is on the table",
+              "One apple is on the table"
+            ],
+            "rule": 2,
+            "why": "apple unli tovush bilan boshlanadi: an apple. Stol ma'lum, shuning uchun the table."
           }
         ]
       }
@@ -1924,7 +3238,75 @@
       "Biror joyga sayohatingiz haqida gapiring — birinchi va ikkinchi marta eslatishga e'tibor bering"
     ],
     "modelAnswer": "Yesterday I went to a park. The park was very beautiful. There was a lake in the park. The water in the lake was clean. I saw a dog and the dog was playing with a ball. The weather was nice. I had a great time at the park.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Articles (a/an/the/zero). Rules: 1) Explain in Uzbek. 2) Teach: a/an for first mention, the for known items, zero for generalizations. 3) Cover the 'a vs an' rule (vowel/consonant sound). 4) Common mistakes: omitting articles, using 'the' for general categories. 5) Give examples with food, animals, places. 6) Ask student to describe things around them."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2 students. Topic: Articles (a/an/the/zero). Rules: 1) Explain in Uzbek. 2) Teach: a/an for first mention, the for known items, zero for generalizations. 3) Cover the 'a vs an' rule (vowel/consonant sound). 4) Common mistakes: omitting articles, using 'the' for general categories. 5) Give examples with food, animals, places. 6) Ask student to describe things around them.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Men o'qituvchiman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I am teacher.",
+          "I am a teacher.",
+          "I am an teacher."
+        ],
+        "a": 1,
+        "why": "Kasb oldidan a/an qo'yiladi: a teacher. O'zbekchada artikl yo'q, shuning uchun u ko'p tushib qoladi."
+      },
+      {
+        "rule": 1,
+        "q": "\"Men xat oldim. Xat uzun edi.\" Qaysi biri to'g'ri?",
+        "opts": [
+          "I got a letter. A letter was long.",
+          "I got letter. Letter was long.",
+          "I got a letter. The letter was long."
+        ],
+        "a": 2,
+        "why": "Birinchi marta — a letter. Ikkinchi marta o'sha xat endi ma'lum, shuning uchun the letter."
+      },
+      {
+        "rule": 2,
+        "q": "\"Bu eski mashina\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "It's an old car.",
+          "It's a old car.",
+          "It's old car."
+        ],
+        "a": 0,
+        "why": "a/an o'zidan keyingi so'zning tovushiga qaraydi. old unli tovush bilan boshlanadi: an old car."
+      },
+      {
+        "rule": 2,
+        "q": "Qaysi biri to'g'ri: uniform (forma) oldidan nima keladi?",
+        "opts": [
+          "an uniform",
+          "a uniform"
+        ],
+        "a": 1,
+        "why": "uniform u harfi bilan yozilsa ham, \"yu\" tovushi bilan boshlanadi. Bu undosh tovush, shuning uchun a."
+      },
+      {
+        "rule": 3,
+        "q": "\"Bugun oy juda yorug'\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Moon is very bright tonight.",
+          "A moon is very bright tonight.",
+          "The moon is very bright tonight."
+        ],
+        "a": 2,
+        "why": "Osmonimizdagi oy bitta, yagona narsa oldidan the keladi: the moon."
+      },
+      {
+        "rule": 3,
+        "q": "\"Men O'zbekistonda yashayman\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I live in Uzbekistan.",
+          "I live in the Uzbekistan.",
+          "I live in an Uzbekistan."
+        ],
+        "a": 0,
+        "why": "Ko'pchilik mamlakat nomlari artiklsiz keladi: in Uzbekistan."
+      }
+    ]
   },
   {
     "id": 5,
@@ -2991,6 +4373,313 @@
             "why": "arrived — qisqa voqea, ovqatlanish esa davom etayotgan fon. Shuning uchun arrived tomonda when turadi."
           }
         ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Ular bog'da suhbatlashayotgan edi.",
+            "a": "They were chatting in the garden.",
+            "extra": [
+              "was"
+            ],
+            "alt": [
+              "In the garden they were chatting"
+            ],
+            "why": "They bilan were keladi: They were chatting. was birlikdagi ega bilan keladi (I, he, she, it)."
+          },
+          {
+            "q": "Siz nimani qidirayotgan edingiz?",
+            "a": "What were you searching for?",
+            "extra": [
+              "did"
+            ],
+            "alt": [],
+            "why": "Tartib: What + were + ega + V-ing. searching turgani uchun did emas, were kerak. for gap oxirida qoladi."
+          },
+          {
+            "q": "Men sizdan kulmayotgan edim.",
+            "a": "I wasn't laughing at you.",
+            "extra": [
+              "didn't"
+            ],
+            "alt": [],
+            "why": "Inkor: wasn't + V-ing. didn't dan keyin laughing emas, laugh kelardi, shuning uchun u ortiqcha."
+          },
+          {
+            "q": "Men kirganimda ular shivirlashayotgan edi.",
+            "a": "They were whispering when I came in.",
+            "extra": [
+              "whisper"
+            ],
+            "alt": [
+              "When I came in they were whispering"
+            ],
+            "rule": 1,
+            "why": "Fon harakat were + V-ing: were whispering. Qisqa voqea came in esa when dan keyin Past Simple da."
+          },
+          {
+            "q": "U (ayol) ovqat pishirayotganda men uyni yig'ishtirayotgan edim.",
+            "a": "I was cleaning the house while she was cooking.",
+            "extra": [
+              "is"
+            ],
+            "alt": [
+              "While she was cooking I was cleaning the house",
+              "She was cooking while I was cleaning the house",
+              "While I was cleaning the house she was cooking"
+            ],
+            "rule": 3,
+            "why": "while ikki parallel harakatni bog'laydi, ikkalasi ham o'tmishda: was cleaning, was cooking. is hozirgi zamon."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Yarim tunda chaqaloq yig'layotgan edi.",
+            "a": "The baby was crying at midnight.",
+            "alt": [
+              "At midnight the baby was crying",
+              "The baby was crying in the middle of the night",
+              "A baby was crying in the middle of the night",
+              "In the middle of the night the baby was crying",
+              "A baby was crying at midnight",
+              "At midnight a baby was crying"
+            ],
+            "rule": 1,
+            "why": "at midnight — aniq payt, harakat shu paytda davom etgan: was crying."
+          },
+          {
+            "q": "Ular stol tagida yashirinib turgan edimi?",
+            "a": "Were they hiding under the table?",
+            "alt": [
+              "Were they hiding under the desk"
+            ],
+            "why": "So'roq were bilan boshlanadi: Were they hiding? hide ga -ing qo'shilganda e tushadi."
+          },
+          {
+            "q": "Biz o'qituvchini tinglamayotgan edik.",
+            "a": "We weren't listening to the teacher.",
+            "alt": [
+              "We weren't listening to our teacher"
+            ],
+            "why": "We bilan weren't keladi. weren't dagi t juda qisqa eshitiladi, listen dan keyin esa to turadi."
+          },
+          {
+            "q": "Bo'ron boshlanganda men mashina haydayotgan edim.",
+            "a": "I was driving when the storm started.",
+            "alt": [
+              "I was driving when the storm began",
+              "I was driving a car when the storm started",
+              "I was driving a car when the storm began",
+              "I was driving the car when the storm started",
+              "I was driving the car when the storm began",
+              "I was driving my car when the storm started",
+              "I was driving my car when the storm began",
+              "When the storm started I was driving",
+              "When the storm started I was driving a car",
+              "When the storm started I was driving the car",
+              "When the storm started I was driving my car",
+              "When the storm began I was driving",
+              "When the storm began I was driving a car",
+              "When the storm began I was driving the car",
+              "When the storm began I was driving my car"
+            ],
+            "rule": 1,
+            "why": "Fon: was driving. when dan keyingi qisqa voqea Past Simple da: started."
+          },
+          {
+            "q": "Men qo'shiq aytayotganimda hamma kulayotgan edi.",
+            "a": "Everyone was laughing while I was singing.",
+            "alt": [
+              "Everyone was laughing when I was singing",
+              "Everyone was laughing as I was singing",
+              "Everybody was laughing while I was singing",
+              "Everybody was laughing when I was singing",
+              "Everybody was laughing as I was singing",
+              "While I was singing everyone was laughing",
+              "While I was singing everybody was laughing",
+              "When I was singing everyone was laughing",
+              "When I was singing everybody was laughing",
+              "As I was singing everyone was laughing",
+              "As I was singing everybody was laughing"
+            ],
+            "rule": 3,
+            "why": "Ikki harakat parallel davom etgan. everyone birlikda keladi, shuning uchun was laughing."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib yozing: davomiy harakat Past Continuous da, qisqa voqea Past Simple da. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Soat beshda yomg'ir yog'ayotgan edi. (rain)",
+            "a": "It was raining at five o'clock.",
+            "alt": [
+              "It was raining at five",
+              "It was raining at five PM",
+              "It was raining at five in the afternoon",
+              "It was raining at 5",
+              "It was raining at 5 o'clock",
+              "It was raining at 5 PM",
+              "It was raining at 5 in the afternoon",
+              "At five it was raining",
+              "At five o'clock it was raining",
+              "At five PM it was raining",
+              "At five in the afternoon it was raining",
+              "At 5 it was raining",
+              "At 5 o'clock it was raining",
+              "At 5 PM it was raining",
+              "At 5 in the afternoon it was raining",
+              "It was raining at 5:00",
+              "At 5:00 it was raining"
+            ],
+            "rule": 1,
+            "why": "Ob-havoda ega it bo'ladi: It was raining. Aniq paytda davom etgani uchun was + V-ing."
+          },
+          {
+            "q": "Siz nega yig'layotgan edingiz? (cry)",
+            "a": "Why were you crying?",
+            "alt": [
+              "What were you crying for",
+              "What were you crying about",
+              "Why were you crying then"
+            ],
+            "why": "Why dan keyin were + ega + V-ing keladi: were you crying. Why you were crying — tartib xato."
+          },
+          {
+            "q": "U meni tinglamayotgan edi. (listen to)",
+            "a": "He wasn't listening to me.",
+            "alt": [
+              "She wasn't listening to me"
+            ],
+            "why": "Inkor: wasn't + V-ing. listen dan keyin odam yoki narsa kelsa, to kerak: listening to me."
+          },
+          {
+            "q": "U yugurayotganda yiqildi. (run, fall)",
+            "a": "He fell while he was running.",
+            "alt": [
+              "He fell when he was running",
+              "He fell as he was running",
+              "He fell down while he was running",
+              "He fell down when he was running",
+              "He fell down as he was running",
+              "He fell over while he was running",
+              "He fell over when he was running",
+              "He fell over as he was running",
+              "She fell while she was running",
+              "She fell when she was running",
+              "She fell as she was running",
+              "She fell down while she was running",
+              "She fell down when she was running",
+              "She fell down as she was running",
+              "She fell over while she was running",
+              "She fell over when she was running",
+              "She fell over as she was running",
+              "While he was running he fell",
+              "While he was running he fell down",
+              "While he was running he fell over",
+              "When he was running he fell",
+              "When he was running he fell down",
+              "When he was running he fell over",
+              "As he was running he fell",
+              "As he was running he fell down",
+              "As he was running he fell over",
+              "While she was running she fell",
+              "While she was running she fell down",
+              "While she was running she fell over",
+              "When she was running she fell",
+              "When she was running she fell down",
+              "When she was running she fell over",
+              "As she was running she fell",
+              "As she was running she fell down",
+              "As she was running she fell over",
+              "He fell while running",
+              "He fell when running",
+              "He fell down while running",
+              "He fell down when running",
+              "He fell over while running",
+              "He fell over when running",
+              "She fell while running",
+              "She fell when running",
+              "She fell down while running",
+              "She fell down when running",
+              "She fell over while running",
+              "She fell over when running",
+              "While running he fell",
+              "While running he fell down",
+              "While running he fell over",
+              "When running he fell",
+              "When running he fell down",
+              "When running he fell over",
+              "While running she fell",
+              "While running she fell down",
+              "While running she fell over",
+              "When running she fell",
+              "When running she fell down",
+              "When running she fell over",
+              "He was running when he fell",
+              "He was running when he fell down",
+              "He was running when he fell over",
+              "She was running when she fell",
+              "She was running when she fell down",
+              "She was running when she fell over",
+              "He was running and fell",
+              "He was running and fell down",
+              "He was running and fell over",
+              "He was running and he fell",
+              "He was running and he fell down",
+              "He was running and he fell over",
+              "She was running and fell",
+              "She was running and fell down",
+              "She was running and fell over",
+              "She was running and she fell",
+              "She was running and she fell down",
+              "She was running and she fell over"
+            ],
+            "rule": 1,
+            "why": "Davomiy harakat was running, qisqa voqea esa Past Simple da: fell. falled degan so'z yo'q."
+          },
+          {
+            "q": "Men dars qilayotganimda u uxlayotgan edi. (study, sleep)",
+            "a": "While I was studying, he was sleeping.",
+            "alt": [
+              "While I was studying he was sleeping",
+              "When I was studying he was sleeping",
+              "As I was studying he was sleeping",
+              "While I was studying she was sleeping",
+              "When I was studying she was sleeping",
+              "As I was studying she was sleeping",
+              "He was sleeping while I was studying",
+              "He was sleeping when I was studying",
+              "He was sleeping as I was studying",
+              "She was sleeping while I was studying",
+              "She was sleeping when I was studying",
+              "She was sleeping as I was studying",
+              "I was studying while he was sleeping",
+              "I was studying when he was sleeping",
+              "I was studying as he was sleeping",
+              "I was studying while she was sleeping",
+              "I was studying when she was sleeping",
+              "I was studying as she was sleeping",
+              "I was studying and he was sleeping",
+              "I was studying and she was sleeping"
+            ],
+            "rule": 3,
+            "why": "Ikki parallel harakat, ikkalasi ham was + V-ing da. Birida was ni tushirib qoldirmang."
+          }
+        ]
       }
     ],
     "quiz": [
@@ -3279,7 +4968,156 @@
       "Kecha bir vaqtning o'zida ikki ish qilayotgan paytingizni tasvirlang (while bilan)"
     ],
     "modelAnswer": "Yesterday at 9 PM, I was doing my homework. My sister was watching a film in the living room. My parents were having dinner together. At that time, I was also listening to music. Suddenly, my friend called me, and we talked for about 15 minutes.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Past Continuous. Rules: 1) Explain in Uzbek. 2) Focus on was/were + verb-ing. 3) Contrast with Past Simple (ongoing vs completed). 4) Teach the 'when + PS, while + PC' pattern. 5) Common mistake: 'was + V' instead of 'was + V-ing'. 6) Ask what they were doing yesterday at a specific time."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Past Continuous. Rules: 1) Explain in Uzbek. 2) Focus on was/were + verb-ing. 3) Contrast with Past Simple (ongoing vs completed). 4) Teach the 'when + PS, while + PC' pattern. 5) Common mistake: 'was + V' instead of 'was + V-ing'. 6) Ask what they were doing yesterday at a specific time.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Kecha soat 7 da men kitob o'qiyotgan edim\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I am reading a book at 7 yesterday.",
+          "I was read a book at 7 yesterday.",
+          "I was reading a book at 7 yesterday."
+        ],
+        "a": 2,
+        "why": "O'tmishdagi aniq paytda davom etgan harakat: was + V-ing. am reading hozirgi zamon, was read da esa -ing yetishmaydi."
+      },
+      {
+        "rule": 1,
+        "q": "We were chatting when the teacher came in. Qaysi harakat uzoqroq davom etgan (fon)?",
+        "opts": [
+          "were chatting",
+          "came in",
+          "ikkalasi ham qisqa"
+        ],
+        "a": 0,
+        "why": "Fon harakat Past Continuous da turadi: were chatting. came in esa uni kesib o'tgan qisqa voqea."
+      },
+      {
+        "rule": 2,
+        "q": "\"Bolalar uxlamayotgan edi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The children didn't sleeping.",
+          "The children weren't sleeping.",
+          "The children wasn't sleeping."
+        ],
+        "a": 1,
+        "why": "children — ko'plik, shuning uchun weren't + V-ing. didn't dan keyin -ing shakli kelmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz kimni kutayotgan edingiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "Who were you waiting for?",
+          "Who you were waiting for?",
+          "Who did you waiting for?"
+        ],
+        "a": 0,
+        "why": "So'roqda were egadan oldin keladi: were you waiting. V-ing bilan did emas, was/were ishlatiladi."
+      },
+      {
+        "rule": 3,
+        "q": "\"Men ovqat pishirayotganimda u musiqa tinglayotgan edi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "While I am cooking, he was listening to music.",
+          "While I was cooking, he is listening to music.",
+          "While I was cooking, he was listening to music."
+        ],
+        "a": 2,
+        "why": "Ikki parallel harakat o'tmishda bo'lgan, shuning uchun ikkala qismda ham was + V-ing turadi."
+      },
+      {
+        "rule": 3,
+        "q": "We were driving home when the storm ___.",
+        "opts": [
+          "starts",
+          "started",
+          "was start"
+        ],
+        "a": 1,
+        "why": "when dan keyin qisqa voqea Past Simple da keladi: started. starts hozirgi zamon, was start degan shakl esa yo'q."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Aniq paytda davom etgan harakat",
+        "now": 85,
+        "rows": [
+          {
+            "en": "At 8 PM yesterday, I was watching a film.",
+            "uz": "Kecha soat 20:00 da film ko'rayotgan edim.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 20,
+                "to": 65
+              },
+              {
+                "type": "point",
+                "at": 42,
+                "label": "8 PM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "when: fon va qisqa voqea",
+        "now": 90,
+        "rows": [
+          {
+            "en": "I was sleeping when the alarm went off.",
+            "uz": "Budilnik jiringlaganda uxlayotgan edim.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 4,
+                "to": 74,
+                "label": "was sleeping"
+              },
+              {
+                "type": "point",
+                "at": 74,
+                "label": "alarm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "while: parallel harakatlar",
+        "now": 85,
+        "rows": [
+          {
+            "en": "I was studying",
+            "uz": "Men dars qilayotgan edim",
+            "marks": [
+              {
+                "type": "span",
+                "from": 15,
+                "to": 65,
+                "label": "was studying"
+              }
+            ]
+          },
+          {
+            "en": "while she was watching TV.",
+            "uz": "u televizor ko'rayotgan paytda.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 15,
+                "to": 65,
+                "label": "was watching"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 7,
@@ -3475,6 +5313,242 @@
             "q": "He's been ill ___ Monday.",
             "a": "since",
             "why": "Monday — kasallik boshlangan kun: dushanbadan beri. Shuning uchun since, for emas."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Mashg'ulotlar sentabrda boshlanadi.",
+            "a": "The classes start in September.",
+            "extra": [
+              "on"
+            ],
+            "alt": [
+              "In September the classes start"
+            ],
+            "why": "Oy nomi bilan in ishlatiladi: in September. on kun va sana uchun kerak bo'ladi."
+          },
+          {
+            "q": "Imtihon seshanba kuni ertalab bo'ladi.",
+            "a": "The exam is on Tuesday morning.",
+            "extra": [
+              "in"
+            ],
+            "alt": [],
+            "why": "Kun nomi bor, shuning uchun on: on Tuesday morning. in the morning faqat kun aytilmaganda keladi."
+          },
+          {
+            "q": "Kutubxona soat sakkizgacha ochiq.",
+            "a": "The library is open until eight o'clock.",
+            "extra": [
+              "by"
+            ],
+            "alt": [],
+            "why": "Kutubxona 8 gacha uzluksiz ochiq turadi: until. by oxirgi muddatni bildiradi, bu yerda mos emas."
+          },
+          {
+            "q": "Bog' maktabning orqasida.",
+            "a": "The garden is behind the school.",
+            "extra": [
+              "of"
+            ],
+            "alt": [
+              "Behind the school is the garden"
+            ],
+            "rule": 2,
+            "why": "behind dan keyin of kelmaydi: behind the school. of in front of iborasida kerak bo'ladi."
+          },
+          {
+            "q": "Biz dars davomida savollar berdik.",
+            "a": "We asked questions during the lesson.",
+            "extra": [
+              "while"
+            ],
+            "alt": [
+              "During the lesson we asked questions"
+            ],
+            "why": "Ot oldida during keladi: during the lesson. while dan keyin esa gap keladi: while we were studying."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Kalitlar sumkamda.",
+            "a": "The keys are in my bag.",
+            "alt": [
+              "The keys are in my handbag",
+              "The keys are in my purse",
+              "The keys are inside my bag"
+            ],
+            "why": "Narsa sumka ichida, shuning uchun in my bag."
+          },
+          {
+            "q": "Biz yarim tunda yetib keldik.",
+            "a": "We arrived at midnight.",
+            "alt": [
+              "At midnight we arrived",
+              "We got here at midnight",
+              "We got there at midnight",
+              "We arrived here at midnight",
+              "We arrived there at midnight",
+              "We arrived in the middle of the night"
+            ],
+            "rule": 1,
+            "why": "midnight — aniq vaqt nuqtasi: at midnight. in midnight deyilmaydi."
+          },
+          {
+            "q": "Ofisim ikkinchi qavatda.",
+            "a": "My office is on the second floor.",
+            "alt": [
+              "My office is on the 2nd floor"
+            ],
+            "why": "Qavat bilan on ishlatiladi: on the second floor. in the second floor — tipik xato."
+          },
+          {
+            "q": "Men bu yerda yanvardan beri ishlayman.",
+            "a": "I have worked here since January.",
+            "alt": [
+              "I have been working here since January",
+              "Since January I have worked here",
+              "Since January I have been working here"
+            ],
+            "rule": 1,
+            "why": "January — boshlanish vaqti, shuning uchun since. for muddat bilan keladi: for six months."
+          },
+          {
+            "q": "Dorixona mehmonxona yonida.",
+            "a": "The pharmacy is next to the hotel.",
+            "alt": [
+              "The pharmacy is beside the hotel",
+              "The pharmacy is by the hotel",
+              "The pharmacy is near the hotel",
+              "The drugstore is next to the hotel",
+              "The drugstore is beside the hotel",
+              "The drugstore is by the hotel",
+              "The drugstore is near the hotel"
+            ],
+            "why": "next to — yonida. next dan keyin to ni tushirib qoldirmang: next the hotel xato."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib yozing. Predlogga e'tibor bering. \"U\" he ham, she ham bo'ladi.",
+        "rule": 1,
+        "questions": [
+          {
+            "q": "Men 1995-yilda tug'ilganman. (born)",
+            "a": "I was born in 1995.",
+            "alt": [
+              "In 1995 I was born",
+              "I was born in the year 1995"
+            ],
+            "why": "Yil bilan in ishlatiladi: in 1995. tug'ilganman — was born, faqat born yetarli emas."
+          },
+          {
+            "q": "U uyda emas. (home)",
+            "a": "He isn't at home.",
+            "alt": [
+              "He isn't home",
+              "She isn't home",
+              "She isn't at home",
+              "He's not home",
+              "He's not at home",
+              "She's not home",
+              "She's not at home",
+              "He is not home",
+              "He is not at home",
+              "She is not home",
+              "She is not at home",
+              "He isn't in the house",
+              "She isn't in the house"
+            ],
+            "rule": 2,
+            "why": "uyda — at home. in home deyilmaydi, home oldidan the ham qo'yilmaydi."
+          },
+          {
+            "q": "Mushuk divanda uxlayapti. (cat, sofa)",
+            "a": "The cat is sleeping on the sofa.",
+            "alt": [
+              "The cat is sleeping on the couch",
+              "The cat is sleeping on a sofa",
+              "The cat is sleeping on a couch",
+              "The cat is asleep on the sofa",
+              "The cat is asleep on the couch",
+              "The cat is asleep on a sofa",
+              "The cat is asleep on a couch",
+              "A cat is sleeping on the sofa",
+              "A cat is sleeping on the couch",
+              "My cat is sleeping on the sofa",
+              "My cat is sleeping on the couch",
+              "The cat's sleeping on the sofa",
+              "The cat's sleeping on the couch",
+              "A cat is sleeping on a sofa",
+              "A cat is sleeping on a couch",
+              "My cat is asleep on the sofa",
+              "My cat is asleep on the couch"
+            ],
+            "rule": 2,
+            "why": "Divan usti — sirt, shuning uchun on the sofa. Hozir bo'layotgan ish: is sleeping."
+          },
+          {
+            "q": "Men seni ikki soat kutdim. (wait for)",
+            "a": "I waited for you for two hours.",
+            "alt": [
+              "I waited for you two hours",
+              "I waited for you 2 hours",
+              "I waited for you for 2 hours",
+              "I waited two hours for you",
+              "I waited 2 hours for you",
+              "I waited for two hours for you",
+              "I waited for 2 hours for you",
+              "For two hours I waited for you",
+              "For 2 hours I waited for you",
+              "I was waiting for you for two hours",
+              "I was waiting for you two hours",
+              "I have been waiting for you for two hours",
+              "I have been waiting for you two hours",
+              "I've been waiting for you for two hours",
+              "I've been waiting for you two hours",
+              "I have waited for you for two hours",
+              "I have waited for you two hours",
+              "I've waited for you for two hours",
+              "I've waited for you two hours",
+              "I was waiting for you for 2 hours",
+              "I was waiting for you 2 hours",
+              "I have been waiting for you for 2 hours",
+              "I have been waiting for you 2 hours",
+              "I've been waiting for you for 2 hours",
+              "I've been waiting for you 2 hours",
+              "I have waited for you for 2 hours",
+              "I have waited for you 2 hours",
+              "I've waited for you for 2 hours",
+              "I've waited for you 2 hours"
+            ],
+            "why": "Birinchi for wait fe'liga tegishli: wait for you. Ikkinchisi muddat bildiradi: for two hours. since bu yerda mos emas."
+          },
+          {
+            "q": "Mashina uyning oldida. (car, front)",
+            "a": "The car is in front of the house.",
+            "alt": [
+              "The car's in front of the house",
+              "The car is in front of the home",
+              "The car is in front of my house",
+              "The car is in front of our house"
+            ],
+            "rule": 2,
+            "why": "oldida — in front of, uchta so'z birga yodlanadi. in front the house da of yetishmaydi."
           }
         ]
       }
@@ -3765,6 +5839,125 @@
       "Shahringizdagi 3 ta joyni tasvirlang — ular qayerda joylashgan?"
     ],
     "modelAnswer": "I live in Tashkent. My house is on Amir Timur street. I wake up at 7 o'clock in the morning. I study English for one hour every day. My university is near the city center. The library is between the main building and the park. I have classes from 9 AM until 2 PM.",
-    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Prepositions of Time & Place. Rules: 1) Explain in Uzbek. 2) Teach: in (months/years/morning), on (days/dates), at (time/place). 3) Cover 'for' (duration) vs 'since' (starting point). 4) Fix 'in school/University' type mistakes. 5) Ask about daily schedule using prepositions. 6) Give location-based examples."
+    "aiPrompt": "You are an expert English teacher for Uzbek A2+ students. Topic: Prepositions of Time & Place. Rules: 1) Explain in Uzbek. 2) Teach: in (months/years/morning), on (days/dates), at (time/place). 3) Cover 'for' (duration) vs 'since' (starting point). 4) Fix 'in school/University' type mistakes. 5) Ask about daily schedule using prepositions. 6) Give location-based examples.",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "\"Juma kuni ertalab\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "in Friday morning",
+          "on Friday morning",
+          "at Friday morning"
+        ],
+        "a": 1,
+        "why": "Hafta kuni bor bo'lsa on ishlatiladi: on Friday morning. in faqat kunsiz aytilganda keladi: in the morning."
+      },
+      {
+        "rule": 1,
+        "q": "\"Do'kon soat 9 gacha ochiq turadi\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The store is open until 9.",
+          "The store is open by 9.",
+          "The store is open since 9."
+        ],
+        "a": 0,
+        "why": "Holat 9 gacha davom etadi, shuning uchun until. by esa ish shu vaqtdan kechikmay tugashini bildiradi. O'zbekchada ikkalasi ham \"-gacha\"."
+      },
+      {
+        "rule": 2,
+        "q": "\"Rasm devorda osilgan\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The picture is in the wall.",
+          "The picture is at the wall.",
+          "The picture is on the wall."
+        ],
+        "a": 2,
+        "why": "Devor — sirt, sirtdagi narsa uchun on ishlatiladi. O'zbekcha \"-da\" har doim in degani emas."
+      },
+      {
+        "rule": 2,
+        "q": "\"Bank maktab va kasalxona orasida\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "The bank is among the school and the hospital.",
+          "The bank is between the school and the hospital.",
+          "The bank is between the school with the hospital."
+        ],
+        "a": 1,
+        "why": "Ikki narsa orasida: between A and B. among uch va undan ko'p narsa orasida ishlatiladi."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "since: boshlanish vaqti, for: muddat",
+        "now": 82,
+        "rows": [
+          {
+            "en": "She has been sick since Monday.",
+            "uz": "U dushanbadan beri kasal.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 28,
+                "label": "Monday"
+              },
+              {
+                "type": "span",
+                "from": 28,
+                "to": 82
+              }
+            ]
+          },
+          {
+            "en": "She has been sick for three days.",
+            "uz": "U uch kundan beri kasal.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 28,
+                "to": 82,
+                "label": "three days"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "until va by: ikkalasi ham -gacha",
+        "now": 12,
+        "rows": [
+          {
+            "en": "I will work until 5 PM.",
+            "uz": "Soat 17:00 gacha ishlayman (ish davom etadi).",
+            "marks": [
+              {
+                "type": "span",
+                "from": 12,
+                "to": 75,
+                "label": "until 5 PM"
+              }
+            ]
+          },
+          {
+            "en": "Call me by 5 PM.",
+            "uz": "Menga soat 17:00 gacha qo'ng'iroq qiling (bir marta, kechikmay).",
+            "marks": [
+              {
+                "type": "point",
+                "at": 45,
+                "label": "call"
+              },
+              {
+                "type": "point",
+                "at": 75,
+                "label": "5 PM"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
