@@ -1,112 +1,109 @@
-/* ── Grammatikani tekshirish: brauzerning o'zida, AI'siz ── */
-const baseForm=v=>/ies$/i.test(v)?v.replace(/ies$/i,'y'):/(ch|sh|ss|x|z|o)es$/i.test(v)?v.slice(0,-2):v.replace(/s$/i,'');
-const sForm=v=>({have:'has',do:'does',are:'is',were:'was',go:'goes'}[v.toLowerCase()]||v+'s');
-const addIng=v=>/ie$/i.test(v)?v.slice(0,-2)+'ying':/[^eoy]e$/i.test(v)?v.slice(0,-1)+'ing':/^[^aeiou]*[aeiou][^aeiouwxy]$/i.test(v)?v+v.slice(-1)+'ing':v+'ing';
-const E_STEMS=new Set('mak tak liv hav giv writ driv com us danc rid smok clos mov lov chang practic prepar leav arriv exercis invit hop bak bik decid shar sav car hid ris los choos believ receiv serv argu continu manag imagin'.split(' '));
-const unIng=v=>{const b=v.replace(/ing$/i,'');return E_STEMS.has(b.toLowerCase())?b+'e':/([^aeiouls])\1$/i.test(b)?b.slice(0,-1):b};
-const GRAMMAR_RULES = [
-  { pattern: /\b(he|she|it)\s+(don't|doesn't)\s+(?!always\b|\w*(?:ss|us)\b)\w+s\b/i, fix: (m) => m[0].replace(/don't|doesn't/i, "doesn't").replace(/\w+$/, baseForm), msg: 'doesn\'t dan keyin fe\'l asl shaklda (-s qo\'shilmaydi): "he doesn\'t go"' },
-  { pattern: /\b(he|she|it)\s+(?!is|was|has|had|doesn't|does\snot|wants|needs|likes|knows|thinks|works|plays|goes|does|has)\w+ing\s/i, fix: null, msg: 'He/She/It bilan Present Continuous da "is/am/are" kerak: "he is working"' },
-  { pattern: /\b(he|she|it)\s+do\s+not\s/i, fix: (m) => m[0].replace(/\bdo\s+not\b/i, 'does not'), msg: '"He does not" bo\'lishi kerak, "He do not" emas' },
-  { pattern: /\b(he|she|it)\s+don't\s/i, fix: (m) => m[0].replace(/\bdon't\b/i, "doesn't"), msg: '"He doesn\'t" bo\'lishi kerak (3-shaxs birlik)' },
-  { pattern: /\bi\s+is\s/i, fix: (m) => m[0].replace(/\bi\s+is\b/i, 'I am'), msg: '"I am" bo\'lishi kerak, "I is" emas' },
-  { pattern: /\byou\s+is\s/i, fix: (m) => m[0].replace(/\byou\s+is\b/i, 'you are'), msg: '"you are" bo\'lishi kerak' },
-  { pattern: /\b(he|she|it)\s+am\s/i, fix: (m) => m[0].replace(/\b(he|she|it)\s+am\b/i, '$1 is'), msg: 'He/She/It bilan "is" ishlatiladi' },
-  { pattern: /\b(we|they)\s+is\s/i, fix: (m) => m[0].replace(/\b(we|they)\s+is\b/i, '$1 are'), msg: 'We/They bilan "are" ishlatiladi' },
-  { pattern: /\b(you|we|they)\s+was\s/i, fix: (m) => m[0].replace(/\b(you|we|they)\s+was\b/i, '$1 were'), msg: 'You/We/They bilan "were" ishlatiladi (Past)' },
-  { pattern: /\b(he|she|it)\s+were\s/i, fix: (m) => m[0].replace(/\b(he|she|it)\s+were\b/i, '$1 was'), msg: 'He/She/It bilan "was" ishlatiladi' },
-  { pattern: /\bmany\s+\w+\s+is\b/i, fix: null, msg: '"Many" dan keyin ko\'plik keladi: "many people are"' },
-  { pattern: /\bmuch\s+\w+\s+are\b/i, fix: null, msg: '"Much" dan keyin birlik keladi: "much water is"' },
-  { pattern: /\b(i|you|we|they)\s+has\s/i, fix: (m) => m[0].replace(/\b(i|you|we|they)\s+has\b/i, '$1 have'), msg: 'I/You/We/They bilan "have" ishlatiladi' },
-  { pattern: /(?<!\b(?:do|does|did|will|would|can|could|should|must|may|might|let|make|makes)\s)\b(he|she|it)\s+have\s+\w+/i, fix: (m) => m[0].replace(/\bhave\b/i, 'has'), msg: 'He/She/It bilan "has" ishlatiladi: "he has ___"' },
-  { pattern: /\b(he|she|it)\s+don't\s+have\s/i, fix: (m) => m[0].replace(/\bdon't\b/i, "doesn't"), msg: '"He doesn\'t have" bo\'lishi kerak' },
-  { pattern: /\b(i|you|we|they)\s+doesn't\s/i, fix: (m) => m[0].replace(/\bdoesn't\b/i, "don't"), msg: 'I/You/We/They bilan "don\'t" ishlatiladi' },
-  { pattern: /\bmore\s+\w+\s+then\s/i, fix: (m) => m[0].replace(/\bthen\b/i, 'than'), msg: 'Taqqoslashda "than" ishlatiladi (then = keyin)' },
-  { pattern: /\bwould\s+of\s/i, fix: (m) => m[0].replace(/\bof\b/i, 'have'), msg: '"would have" bo\'lishi kerak, "would of" emas' },
-  { pattern: /\bcould\s+of\s/i, fix: (m) => m[0].replace(/\bof\b/i, 'have'), msg: '"could have" bo\'lishi kerak' },
-  { pattern: /\bshould\s+of\s/i, fix: (m) => m[0].replace(/\bof\b/i, 'have'), msg: '"should have" bo\'lishi kerak' },
-  { pattern: /\bmust\s+of\s/i, fix: (m) => m[0].replace(/\bof\b/i, 'have'), msg: '"must have" bo\'lishi kerak' },
-  { pattern: /\bcan\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bcan\s+to\b/i, 'can'), msg: '"can" dan keyin "to" qo\'yilmaydi: "I can go"' },
-  { pattern: /\bmust\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bmust\s+to\b/i, 'must'), msg: '"must" dan keyin "to" qo\'yilmaydi: "I must go"' },
-  { pattern: /\bshould\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bshould\s+to\b/i, 'should'), msg: '"should" dan keyin "to" qo\'yilmaydi: "you should study"' },
-  { pattern: /\bwould\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bwould\s+to\b/i, 'would'), msg: '"would" dan keyin "to" qo\'yilmaydi' },
-  { pattern: /\bam\s+go\s+to\s/i, fix: (m) => m[0].replace(/\bam\s+go\s+to\b/i, 'am going to'), msg: '"I am going to" bo\'lishi kerak' },
-  { pattern: /\bis\s+go\s+to\s/i, fix: (m) => m[0].replace(/\bis\s+go\s+to\b/i, 'is going to'), msg: '"is going to" bo\'lishi kerak' },
-  { pattern: /\bare\s+go\s+to\s/i, fix: (m) => m[0].replace(/\bare\s+go\s+to\b/i, 'are going to'), msg: '"are going to" bo\'lishi kerak' },
-  { pattern: /\bi\s+have\s+\w+ed\s+since\s/i, fix: null, msg: 'Present Perfect da "since" aniq vaqt uchun: "since Monday"' },
-  { pattern: /\bi\s+have\s+\w+ed\s+for\s+\w+ago\b/i, fix: null, msg: '"for" va "ago" birga ishlatilmaydi: "for 2 years" yoki "2 years ago"' },
-  { pattern: /\byesterday\s+i\s+(?!was\b)\w+s\b/i, fix: null, msg: 'Past Simple da fe\'l o\'tgan zamonda: "yesterday I went" (goes emas)' },
-  { pattern: /\blast\s+\w+\s+i\s+(?!was\b)\w+s\b/i, fix: null, msg: 'O\'tgan zamon signali (last week) bilan Past Simple ishlatiladi' },
-  { pattern: /\balways\s+\w+ing\b/i, fix: null, msg: '"Always" Present Simple bilan ishlatiladi: "I always wake up"' },
-  { pattern: /\bnow\s+i\s+(?!was\b)\w+s\b/i, fix: null, msg: '"Now" Present Continuous bilan ishlatiladi: "I am studying now"' },
-  { pattern: /\bat\s+the\s+moment\s+\w+[s]\b/i, fix: null, msg: '"At the moment" Present Continuous bilan: "I am working"' },
-  { pattern: /\b(?:yesterday|last\s+\w+|ago)\s+.*\s+am\s+\w+ing\b/i, fix: null, msg: 'O\'tgan zamon signali bilan Past Continuous ishlatiladi: "was/were + -ing"' },
-  { pattern: /\btomorrow\s+.*\s+\w+ed\b/i, fix: null, msg: '"Tomorrow" kelasi zamon (will/going to) bilan ishlatiladi' },
-  { pattern: /\bnext\s+\w+\s+.*\s+\w+ed\b/i, fix: null, msg: '"Next week/month" kelasi zamon bilan ishlatiladi' },
-  { pattern: /\b(the\s+|\w+'s\s+)?\w+(er|est)\s+then\s/i, fix: (m) => m[0].replace(/\bthen\b/i, 'than'), msg: 'Solishtirishda "than" ishlatiladi: "better than"' },
-  { pattern: /\ba\s+(?!uni(?!n)|us[eu]|eu|one\b|once\b|ukr|uk\b)[aeiou]\w+/i, fix: null, msg: 'Unli tovush bilan boshlangan so\'zdan oldin "an" ishlatiladi: "an apple"' },
-  { pattern: /\ban\s+(?!hour|honest|hono|heir|[fhlmnrsx]-)[^aeiou\s\W]\w+/i, fix: null, msg: 'Undosh tovush bilan boshlangan so\'zdan oldin "a" ishlatiladi: "a book"' },
-  { pattern: /\byour\s+welcome\b/i, fix: (m) => m[0].replace(/\byour\s+welcome\b/i, "you're welcome"), msg: '"You\'re welcome" bo\'lishi kerak, "your welcome" emas' },
-  { pattern: /\bits\s+a\s+pity\b/i, fix: null, msg: '"It\'s a pity" — "its" emas, "it\'s" (it is) yoziladi' },
-  { pattern: /\bits\s+a\s+good\b/i, fix: null, msg: '"It\'s a good" — "its" egalik shakli, "it\'s" = "it is"' },
-  { pattern: /\btheirs?\s+(is|are)\s/i, fix: null, msg: '"There is/are" bo\'lishi kerak, "theirs" egalik olmoshi' },
-  { pattern: /\bi\s+look\s+forward\s+for\s/i, fix: (m) => m[0].replace(/\bfor\b/i, 'to'), msg: '"Look forward to" bo\'lishi kerak, "for" emas' },
-  { pattern: /\bdespite\s+of\s/i, fix: (m) => m[0].replace(/\bof\b/i, ''), msg: '"Despite" dan keyin "of" qo\'yilmaydi: "despite the rain"' },
-  { pattern: /\balthough\s+of\s/i, fix: null, msg: '"Although" dan keyin "of" qo\'yilmaydi' },
-  { pattern: /(?<!(?:\b(?:am|is|are|was|were|be|been|get|getting|got)|'m|'s|'re)\s)\bused\s+to\s+\w+ing\b/i, fix: (m) => m[0].replace(/\w+ing/, unIng), msg: '"Used to + infinitive": "I used to live here"' },
-  { pattern: /\bi\s+was\s+used\s+to\s+\w+\s+every\b/i, fix: null, msg: '"Used to + infinitive" o\'tgan odat: "I used to play"' },
-  { pattern: /\b(someone|somebody|everyone|everybody|no\s+one|nobody)\s+(have|do|are|were|go|like|want|know|need)\b/i, fix: (m) => m[0].replace(/\w+$/, sForm), msg: '"Someone", "everybody", "no one" birlikda keladi: "everybody knows"' },
-  { pattern: /\bnobody\s+don't\b/i, fix: null, msg: '"Nobody" bilan inkor qo\'shilmaydi: "nobody knows" (not "nobody don\'t know")' },
-  { pattern: /\bhave\s+to\s+\w+ing\b/i, fix: (m) => m[0].replace(/\w+ing/, unIng), msg: '"Have to + infinitive": "I have to go"' },
-  { pattern: /\bmust\s+have\s+\w+ing\b/i, fix: null, msg: '"Must have + V3/ed": "It must have been"' },
-  { pattern: /\bcan\s+have\s+\w+ing\b/i, fix: null, msg: '"Can have + V3/ed" qilgan bo\'lishi mumkin: "He can have done"' },
-  { pattern: /\bi\s+used\s+to\s+\w+ed\b/i, fix: (m) => m[0].replace(/\w+ed/, m => m.replace(/ed$/, '')), msg: '"Used to + V1": o\'tgan odat, "I used to play"' },
-  { pattern: /\bhas\s+been\s+\w+ed\s+for\s+\d+\s+years\s+ago\b/i, fix: null, msg: '"for" va "ago" birga ishlatilmaydi: "for 10 years" yoki "10 years ago"' },
-  { pattern: /\bi\s+have\s+been\s+\w+ing\s+since\s+\d+\s+years\b/i, fix: null, msg: '"Since" aniq vaqt bilan: "since 2020". "For 3 years" bo\'lishi kerak' },
-  { pattern: /\bif\s+i\s+will\s/i, fix: (m) => m[0].replace(/\bwill\b/i, '').replace(/\s+/, ' '), msg: 'Conditional (if) dan keyin "will" ishlatilmaydi: "if I go"' },
-  { pattern: /\bif\s+.*\s+would\s+\w+\s*,?\s+i\s+will\b/i, fix: null, msg: 'Second Conditional: "If ... would ..., I would ..."' },
-  { pattern: /\bwould\s+liked\s/i, fix: (m) => m[0].replace(/\bliked\b/i, 'like'), msg: '"Would like + V1": "I would like to go"' },
-  { pattern: /\bfew\s+of\s+the\s+\w+\s+is\s/i, fix: null, msg: '"Few of" dan keyin ko\'plik keladi: "few of them are"' },
-  { pattern: /\ba\s+little\s+\w+\s+are\b/i, fix: null, msg: '"A little" uncountable nouns bilan va birlik: "a little water is"' },
-  { pattern: /\ba\s+few\s+\w+\s+is\b/i, fix: null, msg: '"A few" countable plural bilan: "a few people are"' },
-  { pattern: /\bdo\s+you\s+like\s+to\s+\w+ing\b/i, fix: (m) => m[0].replace(/\w+ing/, unIng), msg: '"Do you like + -ing" yoki "would you like + to V1"' },
-  { pattern: /\bwould\s+you\s+like\s+\w+ing\b/i, fix: null, msg: '"Would you like + to V1": "Would you like to go?"' },
-  { pattern: /\benjoy\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bto\s+(\w+)/, (_, v) => addIng(v)), msg: '"Enjoy + -ing": "I enjoy reading"' },
-  { pattern: /\bavoid\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bto\s+(\w+)/, (_, v) => addIng(v)), msg: '"Avoid + -ing": "avoid making mistakes"' },
-  { pattern: /\bsuggest\s+\w+\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bto\s+(\w+)/, (_, v) => addIng(v)), msg: '"Suggest + -ing": "I suggest going"' },
-  { pattern: /\brecommend\s+to\s+\w+/i, fix: (m) => m[0].replace(/\bto\s+(\w+)/, (_, v) => addIng(v)), msg: '"Recommend + -ing": "I recommend studying"' },
-  { pattern: /\bdiscuss\s+about\s/i, fix: (m) => m[0].replace(/\babout\b/i, ''), msg: '"Discuss + sth" (about kerak emas): "discuss the topic"' },
-  { pattern: /\bemphasize\s+on\s/i, fix: (m) => m[0].replace(/\bon\b/i, ''), msg: '"Emphasize + sth" (on kerak emas): "emphasize the point"' },
-  { pattern: /\bmention\s+about\s/i, fix: (m) => m[0].replace(/\babout\b/i, ''), msg: '"Mention + sth" (about kerak emas): "mention the problem"' },
-  { pattern: /\brequest\s+for\s/i, fix: (m) => m[0].replace(/\bfor\b/i, ''), msg: '"Request + sth" (for kerak emas): "request a ticket"' },
-  { pattern: /\bthe\s+reason\s+why\s+is\s+because\b/i, fix: null, msg: '"The reason is that" — "why" va "because" birga ishlatilmaydi' },
-  { pattern: /\byou\s+and\s+me\s+is\s/i, fix: (m) => m[0].replace(/\bis\b/i, 'are'), msg: '"You and I are" bo\'lishi kerak' },
-  { pattern: /\bmy\s+self\b/i, fix: (m) => m[0].replace(/\bmy\s+self\b/i, 'myself'), msg: '"Myself" bitta so\'z: "I did it myself"' },
-  { pattern: /\byour\s+self\b/i, fix: (m) => m[0].replace(/\byour\s+self\b/i, 'yourself'), msg: '"Yourself" bitta so\'z' },
-  { pattern: /\bits\s+self\b/i, fix: (m) => m[0].replace(/\bits\s+self\b/i, 'itself'), msg: '"Itself" bitta so\'z' },
-  { pattern: /\bmore\s+better\b/i, fix: (m) => m[0].replace(/\bmore\s+better\b/i, 'better'), msg: '"Better" allaqachon comparative — "more" qo\'shilmaydi' },
-  { pattern: /\bmore\s+worse\b/i, fix: (m) => m[0].replace(/\bmore\s+worse\b/i, 'worse'), msg: '"Worse" allaqachon comparative' },
-  { pattern: /\bmost\s+best\b/i, fix: (m) => m[0].replace(/\bmost\s+best\b/i, 'best'), msg: '"Best" allaqachon superlative' },
-  { pattern: /\bthe\s+most\s+\w+est\b/i, fix: null, msg: '"The ...est" yoki "the most ...", ikkalasi birga emas' },
-  { pattern: /\bmore\s+easier\b/i, fix: (m) => m[0].replace(/\bmore\s+easier\b/i, 'easier'), msg: '"Easier" — "more" qo\'shilmaydi' },
-  { pattern: /\bmyself\s+i\s/i, fix: null, msg: '"Myself" o\'zlik olmoshi, egadan keyin: "I did it myself"' },
-  { pattern: /\byourself\s+you\s/i, fix: null, msg: '"Yourself" o\'zlik olmoshi' },
-  { pattern: /\bi\s+have\s+a\s+good\s+knowledges?\b/i, fix: null, msg: '"Knowledge" uncountable: "much knowledge", "a lot of knowledge"' },
-  { pattern: /\bi\s+have\s+a\s+good\s+news\b/i, fix: null, msg: '"News" uncountable: "good news", "some news"' },
-  { pattern: /\badvices\b/i, fix: null, msg: '"Advice" uncountable — "advices" deb bo\'lmaydi: "some advice"' },
-  { pattern: /\binformations\b/i, fix: null, msg: '"Information" uncountable — "informations" deb bo\'lmaydi' },
-  { pattern: /\bfurnitures\b/i, fix: null, msg: '"Furniture" uncountable' },
-  { pattern: /\bhomeworks\b/i, fix: null, msg: '"Homework" uncountable: "much homework"' },
-  { pattern: /\bstaffs\b/i, fix: null, msg: '"Staff" (xodimlar) ko\'plik: "the staff are"' },
-  { pattern: /\bequipments\b/i, fix: null, msg: '"Equipment" uncountable' },
-  { pattern: /\btraffics\b/i, fix: null, msg: '"Traffic" uncountable' },
-  { pattern: /\bpeoples\s+are\b/i, fix: null, msg: '"People" allaqachon ko\'plik: "people are"' },
-  { pattern: /\bchildrens\b/i, fix: null, msg: '"Children" allaqachon ko\'plik: "child" → "children"' },
-  { pattern: /\bwomans\b/i, fix: null, msg: '"Women" — "woman" (birlik) → "women" (ko\'plik)' },
-  { pattern: /\bmans\b/i, fix: null, msg: '"Men" — "man" (birlik) → "men" (ko\'plik)' },
+/* ── Grammatikani tekshirish: brauzerning o'zida, AI'siz ──
+   Tamoyil: to'g'ri gapni xato deyishdan ko'ra xatoni o'tkazib yuborgan yaxshi. Qoida faqat to'g'ri inglizchada
+   uchramaydigan ko'rinishga yoziladi; darslardagi hamma to'g'ri gap testda shu tekshiruvdan o'tadi
+   (tests/speaking-tools.test.js). Tuzatish (fix) faqat aniq bo'lsa beriladi. */
+const sForm=v=>({have:'has',are:'is'}[v.toLowerCase()]||v+'s');
+
+/* Fe'l shakllari: faqat shu ro'yxatdagilar tan olinadi, "need", "bring", "nothing" kabilar adashtirmaydi */
+const VERBS='play work watch walk talk cook clean help visit study learn listen start look call ask wait want jump paint travel live love like use make take have give write drive come dance ride smoke move close arrive leave go do eat drink sleep swim run read speak sit get buy see meet teach stop shop plan'.split(' ');
+const DOUBLE=['swim','run','sit','get','stop','shop','plan'];
+const PAST={went:'go',did:'do',ate:'eat',drank:'drink',slept:'sleep',swam:'swim',ran:'run',spoke:'speak',sat:'sit',got:'get',bought:'buy',saw:'see',met:'meet',taught:'teach',made:'make',took:'take',had:'have',gave:'give',wrote:'write',drove:'drive',came:'come',rode:'ride',left:'leave'};
+const addIng=v=>DOUBLE.includes(v)?v+v.slice(-1)+'ing':/[^e]e$/.test(v)?v.slice(0,-1)+'ing':v+'ing';
+const addEd=v=>DOUBLE.includes(v)?v+v.slice(-1)+'ed':/e$/.test(v)?v+'d':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':v+'ed';
+const ING=Object.fromEntries(VERBS.map(v=>[addIng(v),v]));
+const PASTS={...Object.fromEntries(VERBS.filter(v=>!Object.values(PAST).includes(v)&&v!=='read').map(v=>[addEd(v),v])),...PAST};
+const SFORMS={goes:'go',does:'do',has:'have',studies:'study',watches:'watch',teaches:'teach',...Object.fromEntries('play work walk talk cook clean help visit learn listen start look call ask wait want travel live love like use make take give write drive come leave eat drink sleep run read speak get buy see know need think'.split(' ').map(v=>[v+'s',v]))};
+const any=o=>'(?:'+Object.keys(o).join('|')+')';
+const lastTo=map=>m=>m[0].replace(/\w+$/,w=>map[w.toLowerCase()]);
+
+/* Gap boshi: "The man next to you is…" dagi "you is" xato emas */
+const START=String.raw`(?<=(?:^|[.!?,;:\n]|\b(?:because|so|when))\s*)`;
+const SENTENCE=String.raw`(?<=(?:^|[.!?\n])\s*)`;
+const NOT_AND=String.raw`(?<!\b(?:and|or|nor)\s+)`; // "He and she were" to'g'ri
+const AUX=String.raw`(?<!\b(?:do|does|did|will|would|can|could|should|must|may|might|shall)(?:n't|\snot)?\s+)(?<!\bcan't\s+|\bwon't\s+)`;
+const UNREAL=String.raw`(?<!\b(?:if|wish|wishes|wished|though|suppose|imagine|rather|unless|as|suggest\w*|insist\w*|recommend\w*|demand\w*)\b[^.!?]*)`;
+const ONES=String.raw`(?:i|you|he|she|it|we|they)`;
+const TAIL_NOUN=String.raw`(?![-\s]*(?:esteem|confiden|control|image|worth|respect|study|portrait|defen|care|employ|aware|discipline)|-)`;
+const COMPARE='(?:better|worse|older|younger|bigger|smaller|taller|shorter|faster|slower|cheaper|easier|harder|longer|larger|higher|lower|stronger|richer|happier|nicer)';
+const THAN_NEXT='(?=(?:i|you|he|she|it|we|they|me|him|her|us|them|the|my|his|your|our|their)\\b)';
+const rx=s=>new RegExp(s,'i');
+const swap=(a,b)=>m=>m[0].replace(new RegExp('\\b'+a+'\\b','i'),b);
+
+const GRAMMAR_RULES=[
+  // Ega va fe'l
+  {pattern:rx(String.raw`\b(?:he|she|it)\s+(?:don't|doesn't)\s+${any(SFORMS)}\b`),fix:m=>lastTo(SFORMS)([m[0].replace(/don't/i,"doesn't")]),msg:'doesn\'t dan keyin fe\'l asl shaklda (-s qo\'shilmaydi): "he doesn\'t go"'},
+  {pattern:rx(String.raw`(?:${NOT_AND}\b(?:he|she)|${START}it)\s+don't\b`),fix:swap("don't","doesn't"),msg:'He/She/It bilan "doesn\'t" ishlatiladi: "he doesn\'t know"'},
+  {pattern:rx(String.raw`(?:${NOT_AND}\b(?:he|she)|${START}it)\s+do\s+not\b`),fix:swap('do\\s+not','does not'),msg:'He/She/It bilan "does not" ishlatiladi'},
+  {pattern:rx(String.raw`${SENTENCE}(?:he|she|it)\s+${any(ING)}\b`),fix:m=>m[0].replace(/\s+/,' is '),msg:'Present Continuous\'da "is" kerak: "he is working"'},
+  {pattern:/\bi\s+is\b/i,fix:swap('is','am'),msg:'"I" bilan "am" ishlatiladi: "I am"'},
+  {pattern:rx(String.raw`(?:${START}you|\b(?:we|they))\s+is\b`),fix:swap('is','are'),msg:'You/We/They bilan "are" ishlatiladi'},
+  {pattern:rx(String.raw`(?:\b(?:he|she)|${START}it)\s+am\b`),fix:swap('am','is'),msg:'He/She/It bilan "is" ishlatiladi'},
+  {pattern:rx(String.raw`(?:${START}you|\b(?:we|they))\s+was\b`),fix:swap('was','were'),msg:'You/We/They bilan "were" ishlatiladi'},
+  {pattern:rx(String.raw`${UNREAL}(?:${NOT_AND}\b(?:he|she)|${START}it)\s+were\b`),fix:swap('were','was'),msg:'He/She/It bilan "was" ishlatiladi (faqat "if he were…" kabi xayoliy holatda "were")'},
+  {pattern:/\b(?:i|we|they)\s+has\b/i,fix:swap('has','have'),msg:'I/You/We/They bilan "have" ishlatiladi'},
+  {pattern:rx(String.raw`${START}you\s+has\b`),fix:swap('has','have'),msg:'I/You/We/They bilan "have" ishlatiladi'},
+  {pattern:rx(String.raw`${UNREAL}(?:${NOT_AND}${AUX}\b(?:he|she)|${START}it)\s+have\s+\w+`),fix:swap('have','has'),msg:'He/She/It bilan "has" ishlatiladi: "he has a car"'},
+  {pattern:rx(String.raw`(?:${START}you|\b(?:i|we|they))\s+doesn't\b`),fix:swap("doesn't","don't"),msg:'I/You/We/They bilan "don\'t" ishlatiladi'},
+  {pattern:rx(String.raw`${START}(?:someone|somebody|everyone|everybody|no\s+one|nobody)\s+(?:have|are|want|know)\b`),fix:m=>m[0].replace(/\w+$/,sForm),msg:'"Someone", "everybody", "no one" birlikda keladi: "everybody knows"'},
+  {pattern:/\bnobody\s+don't\b/i,fix:null,msg:'"Nobody" bilan inkor qo\'shilmaydi: "nobody knows"'},
+  {pattern:rx(String.raw`${START}many\s+(?!an?\b)\w+\s+is\b`),fix:swap('is','are'),msg:'"Many" dan keyin ko\'plik keladi: "many people are"'},
+  {pattern:/\bfew\s+of\s+(?:the\s+\w+|them|us)\s+is\b/i,fix:swap('is','are'),msg:'"Few of" dan keyin ko\'plik keladi: "few of them are"'},
+  {pattern:/\btheir\s+(?:is|are)\b/i,fix:swap('their','there'),msg:'"There is/are" bo\'lishi kerak, "their" egalik olmoshi'},
+
+  // Modal fe'llar
+  {pattern:rx(String.raw`${START}${ONES}\s+can\s+to\s+\w+`),fix:swap('can\\s+to','can'),msg:'"can" dan keyin "to" qo\'yilmaydi: "I can go"'},
+  ...['must','should','would'].map(v=>({pattern:rx(String.raw`\b${ONES}\s+${v}\s+to\s+\w+`),fix:swap(v+'\\s+to',v),msg:`"${v}" dan keyin "to" qo'yilmaydi: "I ${v} go"`})),
+  ...['would','could','should','must'].map(v=>({pattern:rx(String.raw`\b${v}\s+of\b(?!\s+(?:course|necessity))`),fix:swap('of','have'),msg:`"${v} have" bo'lishi kerak, "${v} of" emas`})),
+  {pattern:/\bwould\s+liked\b/i,fix:swap('liked','like'),msg:'"Would like": "I would like to go"'},
+
+  // Zamonlar
+  {pattern:/\b(?:i\s+am|(?:he|she|it)\s+is|(?:you|we|they)\s+are)\s+go\s+to\b/i,fix:swap('go','going'),msg:'"be going to" bo\'lishi kerak: "I am going to"'},
+  {pattern:rx(String.raw`\b(?:yesterday|last\s+(?:night|week|month|year))\s*,?\s+i\s+${any(SFORMS)}\b`),fix:null,msg:'O\'tgan zamon signali bilan fe\'l Past Simple\'da: "yesterday I went"'},
+  {pattern:/\b(?:have|has|'ve)\s[^.!?]*\bfor\s+\w+\s+(?:minutes?|hours?|days?|weeks?|months?|years?)\s+ago\b/i,fix:null,msg:'"for" va "ago" birga ishlatilmaydi: "for 2 years" yoki "2 years ago"'},
+  {pattern:/\b(?:have|has|'ve|'s)\s+been\s[^.!?]*\bsince\s+(?:\d{1,2}|two|three|four|five|ten|many|several)\s+(?:minutes|hours|days|weeks|months|years)\b(?!\s+ago)/i,fix:swap('since','for'),msg:'"Since" boshlanish nuqtasi bilan: "since 2020". Davomiylik uchun "for 3 years"'},
+  {pattern:rx(String.raw`${SENTENCE}if\s+i\s+will\b`),fix:m=>m[0].replace(/\s+will$/i,''),msg:'Shart bo\'lagida (if) "will" ishlatilmaydi: "if I go"'},
+
+  // Fe'ldan keyingi shakl
+  {pattern:rx(String.raw`(?<!\b(?:am|is|are|was|were)(?:n't)?\s+)\b${ONES}\s+used\s+to\s+${any(PASTS)}\b`),fix:lastTo(PASTS),msg:'"Used to" dan keyin fe\'l asl shaklda: "I used to play"'},
+  {pattern:rx(String.raw`(?<!\b(?:am|is|are|was|were)(?:n't)?\s+)\b${ONES}\s+used\s+to\s+${any(ING)}\b`),fix:lastTo(ING),msg:'O\'tgan odat: "I used to live here"'},
+  {pattern:rx(String.raw`\b${ONES}\s+(?:have|has|had)\s+to\s+${any(ING)}\b`),fix:lastTo(ING),msg:'"Have to" dan keyin fe\'l asl shaklda: "I have to go"'},
+  {pattern:rx(String.raw`\bdo\s+you\s+like\s+to\s+${any(ING)}\b`),fix:lastTo(ING),msg:'"Do you like playing" yoki "do you like to play"'},
+  ...['enjoy','avoid','recommend'].map(v=>({pattern:rx(String.raw`\b${v}\s+to\s+(?:${VERBS.join('|')})\b`),fix:m=>m[0].replace(/\bto\s+(\w+)$/i,(_,x)=>addIng(x.toLowerCase())),msg:`"${v[0].toUpperCase()+v.slice(1)}" dan keyin -ing keladi: "${v} reading"`})),
+  {pattern:/\bsuggest\s+(?:me|you|him|her|us|them)\s+to\s+\w+/i,fix:null,msg:'"Suggest" dan keyin -ing yoki to\'liq gap keladi: "I suggest going", "I suggest that you go"'},
+  {pattern:/\bi\s+look\s+forward\s+for\b/i,fix:swap('for','to'),msg:'"Look forward to" bo\'lishi kerak'},
+
+  // Ortiqcha yoki noto'g'ri predlog
+  {pattern:/\bdespite\s+of\b/i,fix:m=>m[0].replace(/\s+of$/i,''),msg:'"Despite" dan keyin "of" qo\'yilmaydi: "despite the rain"'},
+  {pattern:/\balthough\s+of\b/i,fix:null,msg:'"Although" dan keyin "of" qo\'yilmaydi'},
+  {pattern:/\bdiscuss\s+about\b(?!\s+\d)/i,fix:m=>m[0].replace(/\s+about$/i,''),msg:'"Discuss" dan keyin "about" kerak emas: "discuss the topic"'},
+  {pattern:/\bemphasize\s+on\b/i,fix:m=>m[0].replace(/\s+on$/i,''),msg:'"Emphasize" dan keyin "on" kerak emas: "emphasize the point"'},
+  {pattern:rx(String.raw`\b(?:${ONES}|to|didn't|don't)\s+mention\s+about\b`),fix:m=>m[0].replace(/\s+about$/i,''),msg:'"Mention" dan keyin "about" kerak emas: "mention the problem"'},
+  {pattern:rx(String.raw`${START}(?:i|we|they)\s+request\s+for\b`),fix:m=>m[0].replace(/\s+for$/i,''),msg:'"Request" fe\'lidan keyin "for" kerak emas: "I request a ticket"'},
+  {pattern:/\bthe\s+reason\s+why\s+is\s+because\b/i,fix:null,msg:'"The reason is that…": "why" va "because" birga ishlatilmaydi'},
+
+  // Taqqoslash
+  {pattern:rx(String.raw`(?:\b(?:is|are|was|were|am)|'s|'re|'m)\s+(?:much\s+)?(?:more\s+\w+|${COMPARE})\s+then\s+${THAN_NEXT}`),fix:swap('then','than'),msg:'Taqqoslashda "than" ishlatiladi: "better than" (then = keyin)'},
+  ...['better','worse','easier'].map(v=>({pattern:rx(`\\bmore\\s+${v}\\b`),fix:()=>v,msg:`"${v}" ning o'zi qiyosiy daraja, "more" qo'shilmaydi`})),
+  {pattern:/\bmost\s+best\b(?!-)/i,fix:()=>'best',msg:'"Best" ning o\'zi orttirma daraja'},
+  {pattern:/\bthe\s+most\s+(?:biggest|smallest|tallest|oldest|youngest|fastest|cheapest|easiest|hardest|happiest|worst|nicest|hottest|coldest|longest|shortest|richest|strongest|newest|highest|lowest)\b/i,fix:m=>m[0].replace(/most\s+/i,''),msg:'"The …est" yoki "the most …", ikkalasi birga emas'},
+
+  // Artikl. Katta "A" (Plan A is…) va qisqartmalar (an MP3) hisobga olinadi
+  {pattern:/(?:\ba|(?<=(?:^|[.!?\n])\s*)A)\s+(?!uni(?!n)|us[eu]|ut[io]|ub|ufo|eu|ew|one\b|once\b|ukr|uk\b|U[A-Z]|EU|U[kn]|Eu|Us[eu]|(?:is|and|or|in|of|on|at|it|as|an|are|if|a|i|u|e|o)\b)[aeiouAEIOU]\w+/,fix:m=>m[0].replace(/^(a)/i,'$1n'),msg:'Unli tovushdan oldin "an" ishlatiladi: "an apple"'},
+  {pattern:/\b[Aa]n\s+(?!hour|honest|hono|heir|herb|[a-z]-|(?:mp|sms|ssd|xml|mri|html|nft|fm)\b|(?:bilan|va|yoki)\b)[bcdfghjklmnpqrstvwxyz][a-z]+/,fix:m=>m[0].replace(/^(a)n/i,'$1'),msg:'Undosh tovushdan oldin "a" ishlatiladi: "a book"'},
+
+  // Yozilishi
+  {pattern:rx(String.raw`${START}your\s+welcome\b(?=\s*(?:[.!,]|$))`),fix:()=>"You're welcome",msg:'"You\'re welcome" bo\'lishi kerak'},
+  {pattern:/\bits\s+a\s+(?:pity|good)\b/i,fix:swap('its',"it's"),msg:'"It\'s" = "it is". "Its" egalik olmoshi'},
+  ...[['my','myself'],['your','yourself'],['its','itself']].map(([a,b])=>({pattern:rx(String.raw`\b${a}\s+self\b${TAIL_NOUN}`),fix:()=>b,msg:`"${b}" qo'shib yoziladi`})),
+
+  // Sanalmaydigan otlar
+  {pattern:/\ba\s+good\s+news\b(?=\s*(?:[.,!?]|$|for\b))/i,fix:()=>'good news',msg:'"News" sanalmaydi: "good news", "some news"'},
+  ...['knowledge','advice','information','furniture','homework','equipment','traffic'].map(v=>({pattern:rx(`\\b${v}s\\b`),fix:()=>v,msg:`"${v}" sanalmaydi, ko'plik -s olmaydi`})),
+  ...[['childrens','children'],['womans','women'],['mans','men']].map(([a,b])=>({pattern:rx(`\\b${a}\\b`),fix:()=>b,msg:`Ko'plik shakli: "${b}"`}))
 ];
 
 function grammarCheck(text) {
+  text = text.replace(/[’‘ʼ]/g, "'"); // telefon klaviaturasi qiya apostrof qo'yadi
   const results = [];
   GRAMMAR_RULES.forEach(rule => {
     const match = text.match(rule.pattern);

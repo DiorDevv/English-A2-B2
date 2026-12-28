@@ -5,7 +5,7 @@
 if(document.getElementById('tutorFab'))return;
 
 
-const KEY='eng_aiTutorHistory';
+const KEY='aiTutorHistory';
 const MODES=[
   ['free','Erkin suhbat','Istalgan mavzuda inglizcha yozing. Xatolaringizni yo\'l-yo\'lakay tuzataman.'],
   ['practice','Dars bo\'yicha','Tanlangan dars mavzusida savol bering yoki mashq so\'rang.'],
@@ -28,12 +28,12 @@ function openLessonNow(){
 }
 
 function loadHistory(){
-  const saved=gll(KEY);
+  const saved=loadStore(KEY);
   return Array.isArray(saved)?saved.filter(m=>m&&m.role&&typeof m.content==='string'&&m.content&&!m.isError):[];
 }
 function saveHistory(){
   if(!sameOwner())return;
-  try{sll(KEY,messages.slice(-100))}catch(e){console.warn('Suhbat saqlanmadi:',e)}
+  try{saveStore(KEY,messages.slice(-100))}catch(e){console.warn('Suhbat saqlanmadi:',e)}
 }
 
 /* Server 2000 belgidan uzunini kesadi: muhimi oldinda */
@@ -102,7 +102,7 @@ window.openTutor=function(){
   if(here&&seenLesson!==here.id){seenLesson=here.id;lessonId=here.id;mode='practice'}
   if(!sending)messages=loadHistory();
   if(typeof stopRecognition==='function')stopRecognition();
-  win=openModal({id:'tutorModal',title:"AI o'qituvchi",onClose(){win=null;if(typeof stopRecognition==='function')stopRecognition()},body:`
+  win=openModal({id:'tutorModal',title:"AI o'qituvchi",onClose(){win=null;stopSpeech();if(typeof stopRecognition==='function')stopRecognition()},body:`
     <div class="tutor-top"><div class="chips" role="group" aria-label="Suhbat turi">${MODES.map(([id,name])=>`<button type="button" class="chip" data-mode-id="${id}">${name}</button>`).join('')}</div>
       <div class="field"><label class="vh" for="tutorLessonSelect">Dars</label><select class="select" id="tutorLessonSelect"><option value="">Darsni tanlang</option>${lessons().map(l=>`<option value="${l.id}">${esc(lessonName(l.id))}</option>`).join('')}</select></div></div>
     <div class="chat-area" id="tutorChatArea" role="log" aria-label="Suhbat" tabindex="0"></div>

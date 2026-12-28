@@ -3,7 +3,7 @@
 /* Oyna: acts[amal](tugma) bosilganda ishlaydi; yopilganda yozuv va ovoz to'xtaydi */
 function drillModal(id,title,acts){
   let rec=null;
-  const quiet=()=>{if(rec)rec.destroy();rec=null;if(isSpeaking&&window.speechSynthesis){window.speechSynthesis.cancel();isSpeaking=false}};
+  const quiet=()=>{if(rec)rec.destroy();rec=null;stopSpeech()};
   const m=openModal({id,title,sheet:true,onClose:quiet});
   m.body.addEventListener('click',e=>{const b=e.target.closest('[data-dr]');if(b&&acts[b.dataset.dr])acts[b.dataset.dr](b)});
   /* Oynada bitta faol yozuv joyi: yangisi ochilganda oldingisi yopiladi */
@@ -120,34 +120,31 @@ function loadPronunciation(){
 }
 
 // ── INTONATION & STRESS TRAINING ──
+/* Bitta manba: "|" bo'g'inlarni ajratadi, "*" urg'uli bo'g'in oldida. Gap, nuqtalar va ajratish shundan yasaladi */
 const STRESS_PATTERNS = [
-  { sentence: 'I am learning English.', pattern: '· · ● · ● ·', stressed: ['learn', 'Eng'], tip: 'Asosiy urg\'u "learn" va "Eng" bo\'g\'inlarida' },
-  { sentence: 'What do you want to do?', pattern: '● · · ● · ●', stressed: ['What', 'want', 'do'], tip: '"What", "want", "do" urg\'uli' },
-  { sentence: 'I don\'t understand the question.', pattern: '● ● · ● · ●', stressed: ['I', 'don\'t', 'stand', 'ques'], tip: '"don\'t" va "stand" alohida urg\'u oladi' },
-  { sentence: 'Can you tell me the time?', pattern: '● · ● · · ●', stressed: ['Can', 'tell', 'time'], tip: '"Can", "tell", "time" urg\'uli' },
-  { sentence: 'She has been working here for years.', pattern: '· ● · ● · ● · ●', stressed: ['has', 'work', 'here', 'years'], tip: 'Content words urg\'u oladi (has, work, here, years)' },
-  { sentence: 'I would like to order a coffee.', pattern: '● · ● · · ● · ●', stressed: ['I', 'like', 'or', 'cof'], tip: '"I", "like", "order", "coffee" urg\'uli' },
-  { sentence: 'Could you please speak more slowly?', pattern: '● · ● ● · · ●', stressed: ['Could', 'please', 'speak', 'slow'], tip: '"Could", "please", "speak", "slowly" urg\'uli' },
-  { sentence: 'It is not as difficult as it seems.', pattern: '· · ● · ● · · ●', stressed: ['not', 'dif', 'seems'], tip: '"not", "difficult" (dif), "seems" urg\'uli' },
-  { sentence: 'I really enjoyed the movie last night.', pattern: '● ● ● · ● ● ●', stressed: ['I', 'real', 'joyed', 'mov', 'last', 'night'], tip: 'Ko\'p urg\'uli — hamma muhim so\'zlar' },
-  { sentence: 'The more you practice, the better you get.', pattern: '· ● · ● · ● · ● ·', stressed: ['more', 'prac', 'bet', 'get'], tip: 'Comparative urg\'u: more, practice, better, get' },
-];
-function stressMark(sentence, stressed) {
-  return sentence.split(' ').map(w => {
-    const clean = w.replace(/[^a-zA-Z']/g, '').toLowerCase();
-    // qisqa bo'laklar faqat so'z boshidan solishtiriladi: "or" urg'usi "for" ga, "I" esa "is" ga tushib qolmasin
-    const on = stressed.some(s => { s = s.toLowerCase(); return s.length < 3 ? clean === s || (s.length > 1 && clean.startsWith(s) && clean.length > 3) : clean.includes(s); });
-    return on ? `<strong>${esc(w)}</strong>` : esc(w);
-  }).join(' ');
-}
+  ['I am *learn|ing *Eng|lish.', 'Asosiy urg\'u "learn" va "Eng" bo\'g\'inlarida'],
+  ['*What do you *want to *do?', '"What", "want" va oxirgi "do" urg\'uli'],
+  ['I *don\'t un|der|*stand the *ques|tion.', '"don\'t", "stand" va "ques" urg\'u oladi'],
+  ['*Can you *tell me the *time?', '"Can", "tell", "time" urg\'uli'],
+  ['She *has been *work|ing *here for *years.', 'Urg\'u: has, work, here, years'],
+  ['I would *like to *or|der a *cof|fee.', '"like", "order", "coffee" urg\'uli, "I would" yengil aytiladi'],
+  ['*Could you *please *speak more *slow|ly?', '"Could", "please", "speak", "slowly" urg\'uli'],
+  ['It is *not as *dif|fi|cult as it *seems.', '"not", "difficult" (dif), "seems" urg\'uli'],
+  ['I *real|ly en|*joyed the *mov|ie *last *night.', 'Muhim so\'zlar urg\'uli: really, enjoyed, movie, last, night'],
+  ['The *more you *prac|tice, the *bet|ter you *get.', 'Taqqoslashda urg\'u: more, practice, better, get'],
+].map(([src, tip]) => ({
+  sentence: src.replace(/[*|]/g, ''), tip,
+  pattern: src.split(/[ |]/).map(x => x.startsWith('*') ? '●' : '·').join(' '),
+  html: src.split(' ').map(w => w.split('|').map(x => x.startsWith('*') ? `<strong>${esc(x.slice(1))}</strong>` : esc(x)).join('')).join(' ')
+}));
 let _stressIdx=0;
 function loadIntonation(){
   const go=i=>{_stressIdx=i;m.quiet();draw()};
   const m=drillModal('intonationModal',"Urg'u va ohang",{hear:drillHear,move(b){go(_stressIdx+Number(b.dataset.v))}});
   function draw(){
     const s=STRESS_PATTERNS[_stressIdx],n=STRESS_PATTERNS.length;
-    m.body.innerHTML=`<p class="muted num">${_stressIdx+1} / ${n}. Ajratilgan so'zlar kuchliroq aytiladi.</p>
-      <p class="sp-q stress" lang="en">${stressMark(s.sentence,s.stressed)}</p>
+    m.body.innerHTML=`<p class="muted num">${_stressIdx+1} / ${n}. Ajratilgan bo'g'inlar kuchliroq aytiladi.</p>
+      <p class="sp-q stress" lang="en">${s.html}</p>
       <p class="dots" role="img" aria-label="Urg'u chizmasi">${s.pattern.split(' ').map(p=>`<i${p==='●'?' class="is-on"':''}></i>`).join('')}</p>
       <p class="muted">${esc(s.tip)}</p>${hearBtn(s.sentence)}<div class="host"></div>
       <div class="sp-nav"><button type="button" class="btn-2 btn-s" data-dr="move" data-v="-1"${_stressIdx?'':' disabled'}>Oldingi</button><button type="button" class="btn-2 btn-s" data-dr="move" data-v="1"${_stressIdx<n-1?'':' disabled'}>Keyingi</button></div>`;

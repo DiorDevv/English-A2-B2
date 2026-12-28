@@ -482,6 +482,7 @@ function hush(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   if(t&&t.btn)t.btn.innerHTML=t.html;
 }
+window.stopSpeech=hush;
 window.speakText=function(text,btn){
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){window.toast("Bu brauzer matnni o'qib bera olmaydi",'warning');return}
   const same=isSpeaking&&tts&&tts.text===text;
@@ -655,6 +656,11 @@ window.sendQuickPrompt=function(text,scoreId){
   inp.value=text;sendMessage();
   $('chatArea').scrollIntoView({block:'center'});
 };
+/* Kechikkan javob o'quvchi boshqa bosqich yoki sahifaga o'tib ketgan bo'lsa ovoz chiqarmaydi */
+function chatShown(l){
+  const r=parseRoute(window.location.hash);
+  return!!$('chatArea')&&!!l&&r.view==='lesson'&&r.lessonId===l.id;
+}
 let sending=false;
 window.sendMessage=async function(){
   const inp=$('chatInput'),area=$('chatArea'),btn=$('sendBtn'),text=inp?.value.trim();
@@ -676,7 +682,7 @@ When evaluating speaking, score each line as "**Fluency:** 7/10 — comment" for
     hist.push({role:'assistant',content:reply});
     if(wait.isConnected)wait.replaceWith(aiBubble(reply));
     else if(hist===chatHistory)drawChat(); // kutish paytida ekran qayta chizilgan
-    if(autoRead&&hist===chatHistory)speakText(reply,null);
+    if(autoRead&&hist===chatHistory&&chatShown(lesson))speakText(reply,null);
     const sc=scoreId&&/Overall:?\**:?\s*(\d+)/i.exec(reply);
     if(sc)setSpeakScore(scoreId,Math.min(10,Math.max(1,parseInt(sc[1]))));
   }catch(e){
