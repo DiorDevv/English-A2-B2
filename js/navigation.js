@@ -21,6 +21,8 @@ async function showLesson(id,step,alive){
     LessonPlayer.mount(currentLesson,step);
     return;
   }
+  /* Boshqa dars ochilyapti: eskisi hali ko'rinib tursa ham to'xtaydi, aks holda uning test vaqti tugab Natijasiga qaytarardi */
+  if(currentLesson&&currentLesson.id!==id)LessonPlayer.leave();
   /* Dars odatda xotirada: skelet faqat kutish sezilarli bo'lsa chiqadi. 15 s da javob kelmasa qayta urinish taklif qilinadi */
   let lesson=null,timeout;
   const slow=setTimeout(()=>{
@@ -120,24 +122,9 @@ function updateNavBtns(){
 function toggleDone(){
   if(!currentLesson){try{window.toast('Dars ochilmagan','error')}catch(e){}return}
   const id=currentLesson.id;
-  if(isDone(id)){
-    if(isLessonLocked(id+1)){
-      const next=id+1;
-      localStorage.setItem('eng_startLesson',String(next));
-      af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).then(r=>{if(r&&r.saved)ackStart(next)}).catch(()=>{});
-      markDirty();updateNavBtns();nextLesson();
-      try{window.toast('Dars tugatildi','success')}catch(e){}
-    }else{
-      const done=getDone(),idx=done.indexOf(id);
-      if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done))}
-      markDirty();
-      updateProgress();renderLessonHeader();updateNavBtns();
-      try{window.toast('Belgi olib tashlandi','warning')}catch(e){}
-    }
-  }else{
-    try{var ok=setDone(id)}catch(e){console.error('setDone error:',e);ok=false}
-    if(!ok){try{window.toast('Darsni tugatishda xatolik','error')}catch(e){}return}
-    if(id<22)nextLesson();
-    try{window.toast('Dars tugatildi','success')}catch(e){}
-  }
+  if(isDone(id))return; // belgi olib tashlanmaydi: serverdagi ro'yxat birlashtirilganda baribir qaytardi
+  try{var ok=setDone(id)}catch(e){console.error('setDone error:',e);ok=false}
+  if(!ok){try{window.toast('Darsni tugatishda xatolik','error')}catch(e){}return}
+  if(id<22)nextLesson();
+  try{window.toast('Dars tugatildi','success')}catch(e){}
 }

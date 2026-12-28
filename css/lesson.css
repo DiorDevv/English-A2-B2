@@ -64,6 +64,7 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .pan>p{margin-top:10px}
 .pan-hint,.pan-count{color:var(--c-text-2)}
 .pan-act{display:grid;gap:10px;margin-top:24px}
+.done-row{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
 .pan-act .lp-main{width:100%}
 .sp2 .pan-act .btn-text{justify-self:start;align-self:flex-start}
 .pan-links{display:flex;flex-wrap:wrap;gap:0 24px}

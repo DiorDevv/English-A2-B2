@@ -81,10 +81,11 @@ function ruleBody(c){
   return `<div class="theory">${theoryHtml(c.html)}</div>`;
 }
 /* Savoldan chiqmasdan qoidani ko'rish */
-function showRule(n){
-  const c=rules(currentLesson)[n-1];
+function showRule(n,l=currentLesson){
+  const c=rules(l)[n-1];
   if(c)openModal({id:'lessonRuleModal',sheet:true,title:c.title,body:`<div class="rule-body">${ruleBody(c)}</div>`,actions:[{label:LessonPlayer.step==='natija'?'Natijaga qaytish':'Savolga qaytish',primary:true}]});
 }
+window.showLessonRule=(l,n)=>showRule(n,l); // Takrorlash ekrani (js/review-view.js)
 const ruleBtn=n=>n?textBtn("Qoidani ko'rish",'rule',`data-rule="${n}"`):'';
 const ruleAct=el=>showRule(Number(el.dataset.rule));
 
@@ -141,7 +142,10 @@ function exerciseSummary(l,flat,marks,ui){
       <span class="${look[marks[i]][0]}">${icon(look[marks[i]][1])}<span class="vh">${look[marks[i]][2]}</span></span>
       <span class="grow" lang="en">${esc(f.q.q.replace(/_{2,}/g,'…'))}</span><span class="track-m" lang="en">${esc(checkAnswer(f.q,[]).expected)}</span></button></li>`).join('')}</ol></div>
     ${foot(open?textBtn('Xatolarni qaytarish','redo'):'',mainBtn(goOn('gapirish')))}`;
-  return{html,on:{
+  /* Kunlik XP chegarasi to'lgan kuni mukofot berilmagan bo'lsa shu yerda olinadi (awardOnce takrorlamaydi). Olingan
+     mukofotlar ro'yxati qurilmada turadi, shuning uchun faqat mashq shu qurilmada ishlangan bo'lsa */
+  const ans=S.draft(l.id).ans,here=flat.every(f=>ans[f.key]);
+  return{html,ready(){if(here)finishExercises(l,marks)},on:{
     open(el){ui.look=true;S.setAt(l.id,'mashq',Number(el.dataset.i));redraw()},
     redo(){startRedo(l,flat,marks)}}};
 }
@@ -181,7 +185,7 @@ function drawExercises(l,ui){
         return `<span class="gap ${right?'is-ok':'is-bad'}">${esc(shown)}</span>`;
       }
       const label=info.kind==='sentence'?'To\'liq gap':info.blanks>1?`${n+1}-bo'sh joy`:'Javobingiz';
-      const attrs=`data-n="${n}" lang="en" aria-label="${label}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="${esc(values?values[n]||'':'')}" ${n?'':'data-focus'}`;
+      const attrs=`data-q="${key}" data-n="${n}" lang="en" aria-label="${label}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="${esc(values?values[n]||'':'')}" ${n?'':'data-focus'}`;
       return p.inline?`<input class="input-gap" size="8" ${attrs}>`:`<input class="input" placeholder="${label}" ${attrs}>`;
     };
     const wrong=marks.filter(m=>m==='2').length,nextWrong=marks.indexOf('2',i+1);
@@ -263,7 +267,9 @@ function startClock(l){
   stopClock();
   let left=Math.min(S.draft(l.id).left??Infinity,l.quiz.length*TEST_SECONDS);
   const end=Date.now()+left*1000;
-  saveClock=()=>S.saveDraft(l.id,{left});
+  /* Boshqa tabda user almashgan yoki dars qaytadan boshlangan bo'lsa bu vaqt endi begona */
+  const{r}=S.draft(l.id);
+  saveClock=()=>{if(ownerOk()&&S.draft(l.id).r===r)S.saveDraft(l.id,{left})};
   const tick=()=>{
     left=Math.max(0,Math.ceil((end-Date.now())/1000));
     const el=document.getElementById('quizTimer');
@@ -343,7 +349,7 @@ window.submitQuiz=function(){
   if(!Object.values(quizAnswers).some(a=>a!==undefined)){window.toast('Avval test savollariga javob bering!','warning');return}
   quizSubmitted=true;resetClock(l.id);
   const marks=quizMarks(l),pct=Math.round(marks.filter(Boolean).length/marks.length*100);
-  S.submitQuiz(l.id,marks.length);
+  S.submitQuiz(l.id,marks.length,quizAnswers);
   marks.forEach((ok,qi)=>qzTrack(l.id,qi,ok));
   if(typeof updateGoal==='function'){const g=getTodayGoals?.()||{quiz:0};updateGoal('quiz',(g.quiz||0)+1)}
   recordActivity('quiz');
@@ -412,7 +418,7 @@ function drawResult(l){
   const monthEnd=!(window.ALL_LESSONS_DATA||[]).some(x=>x.month===l.month&&x.id>l.id);
   const cert=last&&isCertificateEarned('all')?'all':monthEnd&&isCertificateEarned(l.month)?l.month:null;
   const certBtn=`<button type="button" class="btn-2 btn-block" data-act="cert">${icon('medal')}${cert==='all'?'Kurs sertifikati':l.month+'-oy sertifikati'}</button>`;
-  const doneBtn=textBtn(done?'«Tugatildi» belgisini olib tashlash':'Darsni tugatdim','done');
+  const doneRow=done?`<p class="done-row is-ok">${icon('check')}Dars tugatilgan</p>`:textBtn('Darsni tugatdim','done');
   const passed=done||(marks&&pct>=PASS);
 
   const title=marks?`${total} savoldan ${correct} tasi to'g'ri`:done?'Bu dars tugatilgan':scored?`Eng yaxshi natija ${best}%`:"Natija testdan keyin chiqadi";
@@ -437,7 +443,7 @@ function drawResult(l){
       ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>`:''}
       </div></div>
     <div class="sp2${errors?'':' is-bare'}">${errors?`<section class="res-err">${errors}</section>`:''}
-      <section class="pan"><h2>Keyingi qadam</h2><p>${nextText}</p><div class="pan-act">${act}</div><div class="pan-links">${doneBtn}</div></section></div>`;
+      <section class="pan"><h2>Keyingi qadam</h2><p>${nextText}</p><div class="pan-act">${act}</div><div class="pan-links">${doneRow}</div></section></div>`;
   return{html,
     ready(){if(marks)setTimeout(()=>LessonPlayer.announce(`${title}. ${lead}`),100)},
     on:{
@@ -491,6 +497,7 @@ function drawWords(l,ui){
   }
   const w=words[i],si=Math.floor(i/WORD_SET),inSet=i%WORD_SET;
   const rate=known=>{
+    if(Date.now()-ui.flippedAt<350)return; // «Ma'nosini ko'rish» ikki marta bosildi: ikkinchisi shu tugmaga tushgan
     markWord(l,w.word,known);
     S.setAt(l.id,'sozlar',i+1);
     ui.flipped=false;ui.setEnd=(i+1)%WORD_SET===0&&i+1<n;
@@ -504,7 +511,7 @@ function drawWords(l,ui){
         ${ui.flipped?`<div class="word-def" tabindex="-1" data-focus><p>${esc(w.def)}</p><p class="word-ex" lang="en">${esc(w.ex)}</p></div>`:''}</div></div>
     ${ui.flipped?foot(`<button type="button" class="btn-2" data-act="review">Takrorlayman</button>`,mainBtn('Bilaman','known','check'))
       :foot(i?textBtn("Oldingi so'z",'prevW'):'',mainBtn("Ma'nosini ko'rish",'flip',''))}`,
-    on:{...base,flip(){ui.flipped=true;redraw()},known(){rate(true)},review(){rate(false)},prevW(){jump(i-1)}}};
+    on:{...base,flip(){ui.flipped=true;ui.flippedAt=Date.now();redraw()},known(){rate(true)},review(){rate(false)},prevW(){jump(i-1)}}};
 }
 
 /* ── Misollar ── */

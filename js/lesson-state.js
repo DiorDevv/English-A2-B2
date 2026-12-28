@@ -86,13 +86,14 @@ function mergeLessons(a,b){
 const allLocal=()=>plain(plain(getStats()).lessons);
 function get(id){return validId(id)?cleanLessonPos(allLocal()[id]):null}
 const blank=()=>({r:1,t:0,step:STEPS[0],at:{},seen:[],qs:0});
+const doneBefore=id=>typeof isDone==='function'&&isDone(Number(id));
 const fits=(s,n,max)=>typeof s==='string'&&inRange(n,max)&&n>0&&s.length===n;
 
 /* Player uchun ko'rinish. counts={ex,qz}: savollar soni; uzunligi mos kelmagan maydon (data o'zgargan) bo'sh qaytadi.
    legacyDone: dars yangi player'dan oldin tugatilgan (done bor, yozuv yo'q) */
 function view(id,counts){
   const rec=get(id),c=plain(counts),v=rec||blank();
-  const out={...v,exists:!!rec,legacyDone:!rec&&typeof isDone==='function'&&isDone(Number(id))};
+  const out={...v,exists:!!rec,legacyDone:!rec&&doneBefore(id)};
   if(c.ex!==undefined)out.ex=fits(v.ex,c.ex,EX_MAX)?v.ex:'0'.repeat(inRange(c.ex,EX_MAX)?c.ex:0);
   if(c.qz!==undefined){
     const ok=fits(v.qz,c.qz,QZ_MAX);
@@ -111,7 +112,9 @@ function write(id,mutate){
   if(!validId(id))return null;
   try{
     const stats=plain(getStats()),all=plain(stats.lessons);
-    const old=cleanLessonPos(all[id]),base=old||blank();
+    const old=cleanLessonPos(all[id]);
+    /* Yangi pleyerdan oldin tugatilgan dars: birinchi yozuvda hamma bosqich tugagan bo'lib qoladi */
+    const base=old||{...blank(),seen:doneBefore(id)?[...STEPS]:[]};
     const draft=JSON.parse(JSON.stringify(base));
     mutate(draft);
     const next=cleanLessonPos({...draft,t:1});
@@ -154,9 +157,15 @@ function pickQuiz(id,index,choice,total){
   if(c===null)return get(id);
   return write(id,r=>{r.qz=setChar(fits(r.qz,total,QZ_MAX)?r.qz:'-'.repeat(total),index,c)});
 }
-function submitQuiz(id,total){
+/* choices = {savol:tanlov}, ball shundan hisoblangan. Saqlangan tanlovlar shu bilan almashadi: test paytida boshqa
+   qurilmadan boshqa tanlov kelgan bo'lsa ham Natija ekrani va ball bir xil chiqadi */
+function submitQuiz(id,total,choices){
   if(!inRange(total,QZ_MAX)||!total)return get(id);
-  return write(id,r=>{if(!fits(r.qz,total,QZ_MAX))r.qz='-'.repeat(total);r.qs=1});
+  return write(id,r=>{
+    if(choices)r.qz=Array.from({length:total},(_,i)=>inRange(choices[i],3)?choices[i]:'-').join('');
+    else if(!fits(r.qz,total,QZ_MAX))r.qz='-'.repeat(total);
+    r.qs=1;
+  });
 }
 /* Testni qayta topshirish: tanlovlar va belgi tozalanadi, urinish raqami o'zgarmaydi */
 function resetQuiz(id,total){

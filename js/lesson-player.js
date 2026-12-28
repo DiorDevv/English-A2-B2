@@ -45,10 +45,29 @@ window.renderLessonHeader=function(){
       <span class="ss-line">${items.map(s=>`<i class="${cls(s)}"></i>`).join('')}</span>
       <span class="ss-text"><b>${nameOf(step)}</b><span>${left?'yana '+left+' bosqich':'oxirgi bosqich'}</span></span>
     </button>`;
-  if(html!==headHtml||!head.firstChild){headHtml=html;head.innerHTML=html}
+  if(html!==headHtml||!head.firstChild){headHtml=html;keepFocus(head,()=>{head.innerHTML=html})}
 };
 
 /* ── Chizish ── */
+/* Joyida qayta chizish: fokusdagi element data-* belgilari bo'yicha topiladi, yozilayotgan matn va kursor qaytadi.
+   Element qolmagan bo'lsa fokus ekranning o'z boshiga ([data-focus] yoki sarlavha) o'tadi */
+const FOCUS_KEYS=['act','q','n','i','step','rule','text'];
+function keepFocus(root,paint){
+  const el=document.activeElement;
+  if(!root.contains(el)){paint();return}
+  const keys=FOCUS_KEYS.filter(k=>k in el.dataset),isText=el.matches('input');
+  const typed=[...root.querySelectorAll('input[data-q]')].map(x=>[x.dataset.q,x.dataset.n,x.value]),range=isText&&[el.selectionStart,el.selectionEnd];
+  paint();
+  root.querySelectorAll('input[data-q]').forEach(x=>{
+    const old=typed.find(([q,n])=>q===x.dataset.q&&n===x.dataset.n);
+    if(old&&old[2])x.value=old[2];
+  });
+  const same=el.id?$(el.id):keys.length?[...root.querySelectorAll(el.tagName)].find(x=>!x.disabled&&keys.every(k=>x.dataset[k]===el.dataset[k])):null;
+  const to=same||root.querySelector('[data-focus]')||root.querySelector('h1');
+  if(!to)return;
+  to.focus({preventScroll:true});
+  if(same&&isText)same.setSelectionRange(...range);
+}
 function shell(){
   const body=$('lessonBody');
   if(!$('lpHead'))body.innerHTML='<header class="lp-head" id="lpHead"></header><div class="vh" id="lpLive" role="status"></div><div class="lp-stage" id="lpStage"></div>';
@@ -57,6 +76,14 @@ function shell(){
 /* keep: ekran o'z joyida yangilanadi, fokus va surilish o'zgarmaydi */
 function draw(keep){
   const stage=shell();
+  if(keep){keepFocus(stage,()=>paint(stage));return}
+  paint(stage);
+  $('lpLive').textContent='';
+  window.scrollTo({top:0,behavior:'instant'});
+  const target=stage.querySelector('[data-focus]')||stage.querySelector('h1');
+  if(target)target.focus({preventScroll:true});
+}
+function paint(stage){
   screen&&screen.leave&&screen.leave();
   loadQuizState();
   screen=LessonSteps[step].draw(currentLesson,ui);
@@ -64,11 +91,6 @@ function draw(keep){
   stage.innerHTML=screen.html;
   renderLessonHeader();
   if(screen.ready)screen.ready(stage);
-  if(keep)return;
-  $('lpLive').textContent='';
-  window.scrollTo({top:0,behavior:'instant'});
-  const target=stage.querySelector('[data-focus]')||stage.querySelector('h1');
-  if(target)target.focus({preventScroll:true});
 }
 function leaveStep(){
   if(screen&&screen.leave)screen.leave();
@@ -110,7 +132,11 @@ function restart(){
   const id=currentLesson.id;
   const m=openModal({id:'lessonRestartModal',title:'Darsni boshidan boshlash',
     body:"<p>Shu darsdagi joyingiz, mashq va test javoblari tozalanadi. Eng yaxshi ball, tajriba (XP) va darsning tugatilgan belgisi saqlanadi.</p>",
-    actions:[{label:'Bekor qilish'},{label:'Boshidan boshlash',primary:true,onClick(close){close();S.restart(id);openLesson(id)}}]});
+    actions:[{label:'Bekor qilish'},{label:'Boshidan boshlash',primary:true,onClick(close){
+      close();
+      leaveStep(); // test soati eski urinishga yozilib to'xtaydi, keyin urinish almashadi
+      S.restart(id);openLesson(id);
+    }}]});
   return m;
 }
 /* Serverdan yangi holat keldi yoki oyna yopildi: savolga tegib ulgurmagan bo'lsa ekran yangilanadi */
@@ -128,7 +154,7 @@ function openTrack(){
     ${trackList(items)}
     <h3 class="track-h">Dars amallari</h3>
     <ul class="track">
-      ${act('done',done?"«Tugatildi» belgisini olib tashlash":'Darsni tugatdim',done?'x':'check')}
+      ${done?`<li><p class="row is-ok">${icon('check')}<span class="grow">Dars tugatilgan</span></p></li>`:act('done','Darsni tugatdim','check')}
       ${act('restart','Darsni boshidan boshlash','repeat')}
       ${act('mode',"Yorug' yoki qorong'i rejim",'contrast')}
       ${act('prev','Oldingi dars','prev','id="prevBtn"')}
