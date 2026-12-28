@@ -2371,6 +2371,7 @@
             "a": "We went home by bus.",
             "alt": [
               "We went home on the bus",
+              "We went home on a bus",
               "We took the bus home",
               "We took a bus home"
             ],
@@ -2379,7 +2380,9 @@
           {
             "q": "Kecha kechasi yaxshi uxladingizmi?",
             "a": "Did you sleep well last night?",
-            "alt": [],
+            "alt": [
+              "Last night did you sleep well"
+            ],
             "why": "Did dan keyin asl shakl: Did you sleep? slept emas."
           },
           {
@@ -2392,7 +2395,9 @@
             "q": "Ular kutubxonada dars qildi.",
             "a": "They studied in the library.",
             "alt": [
-              "They studied at the library"
+              "They studied at the library",
+              "They did their homework in the library",
+              "They did their homework at the library"
             ],
             "rule": 3,
             "why": "study undosh + y bilan tugaydi, shuning uchun studied. studyed deb yozilmaydi, talaffuzda esa farqi sezilmaydi."
@@ -2403,7 +2408,8 @@
             "alt": [
               "We didn't pick up the phone",
               "We didn't pick the phone up",
-              "We didn't answer the call"
+              "We didn't answer the call",
+              "We didn't answer the telephone"
             ],
             "why": "Inkor: didn't + asl shakl. Tez aytilganda didn't dagi t eshitilmay qolishi mumkin, yozuvda esa turadi."
           }
@@ -2438,21 +2444,32 @@
             "q": "Ular qachon uchrashdi? (meet)",
             "a": "When did they meet?",
             "alt": [
-              "When did they meet each other"
+              "When did they meet each other",
+              "When did they first meet",
+              "When did they meet for the first time",
+              "When did they meet up"
             ],
-            "why": "When dan keyin did + ega + asl fe'l keladi: did they meet. met so'roqda ishlatilmaydi."
+            "why": "When dan keyin did + ega + asl fe'l keladi: did they meet. did bor so'roqda met emas, meet keladi."
           },
           {
-            "q": "U kitobni yopdi va chiroqni o'chirdi. (close, turn off)",
+            "q": "U kitobni yopdi va chiroqni o'chirdi. (close the book, turn off the light)",
             "a": "He closed the book and turned off the light.",
             "alt": [
               "He closed the book and turned the light off",
-              "He closed the book and turned off the lights",
-              "He closed the book and turned the lights off",
+              "He closed the book and he turned off the light",
+              "He closed the book and he turned the light off",
+              "He closed the book and then turned off the light",
+              "He closed the book and then turned the light off",
+              "He closed the book and then he turned off the light",
+              "He closed the book and then he turned the light off",
               "She closed the book and turned off the light",
               "She closed the book and turned the light off",
-              "She closed the book and turned off the lights",
-              "She closed the book and turned the lights off"
+              "She closed the book and she turned off the light",
+              "She closed the book and she turned the light off",
+              "She closed the book and then turned off the light",
+              "She closed the book and then turned the light off",
+              "She closed the book and then she turned off the light",
+              "She closed the book and then she turned the light off"
             ],
             "rule": 1,
             "why": "Ketma-ket ikki ish, ikkala fe'l ham o'tgan shaklda: closed, turned off. Bittasini o'zgartirish yetmaydi."
@@ -2477,7 +2494,19 @@
               "My mum used to work at the school",
               "My mum used to work in the school",
               "My mum used to work at school",
-              "My mum used to work in school"
+              "My mum used to work in school",
+              "In the past my mother used to work at a school",
+              "In the past my mother used to work in a school",
+              "In the past my mom used to work at a school",
+              "In the past my mom used to work in a school",
+              "In the past my mum used to work at a school",
+              "In the past my mum used to work in a school",
+              "My mother used to work at a school before",
+              "My mother used to work in a school before",
+              "My mom used to work at a school before",
+              "My mom used to work in a school before",
+              "My mum used to work at a school before",
+              "My mum used to work in a school before"
             ],
             "rule": 4,
             "why": "used to — oldin bo'lgan, hozir yo'q holat. Undan keyin asl shakl: used to work, worked emas."
