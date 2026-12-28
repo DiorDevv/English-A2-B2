@@ -15,7 +15,7 @@
       "a few vs a little farqini bilish",
       "How much va How many bilan so'roq yasash"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  Ingliz tilida otlar ikki turga bo'linadi: <strong>countable</strong> (sanaluvchi — book, apple, car) va <strong>uncountable</strong> (sanalmaydigan — water, rice, information). Bularga qarab turli miqdor so'zlari (quantifiers) ishlatiladi.\n</div>\n<div class=\"section-label\">Countable vs Uncountable</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Countable</th><th>Uncountable</th></tr>\n  <tr><td>Shakli</td><td>Birlik va ko'plik: a book / books</td><td>Faqat birlik: water (waters emas)</td></tr>\n  <tr><td>Article</td><td>a/an ishlatsa bo'ladi</td><td>a/an ishlatilmaydi</td></tr>\n  <tr><td>Misol</td><td>one apple, two apples</td><td>some water (two waters — xato!)</td></tr>\n</table>\n<div class=\"section-label\">Miqdor so'zlari (Quantifiers)</div>\n<table class=\"structure-table\">\n  <tr><th>Quantifier</th><th>Countable</th><th>Uncountable</th></tr>\n  <tr><td>some (bir qancha)</td><td>some apples</td><td>some water</td></tr>\n  <tr><td>any (hech qanday / biror)</td><td>any apples</td><td>any water</td></tr>\n  <tr><td>many (ko'p)</td><td>many apples ✅</td><td>many water ❌</td></tr>\n  <tr><td>much (ko'p)</td><td>much apples ❌</td><td>much water ✅</td></tr>\n  <tr><td>a lot of (ko'p)</td><td>a lot of apples ✅</td><td>a lot of water ✅</td></tr>\n  <tr><td>few (oz, sanaluvchi)</td><td>few apples (ozgina)</td><td>few water ❌</td></tr>\n  <tr><td>little (oz, sanalmaydigan)</td><td>little apples ❌</td><td>little water (ozgina)</td></tr>\n  <tr><td>a few (bir necha)</td><td>a few apples ✅</td><td>—</td></tr>\n  <tr><td>a little (bir oz)</td><td>—</td><td>a little water ✅</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xatolar:</strong><br>\n  ❌ I have many money. → ✅ I have a lot of money / much money (money = uncountable)<br>\n  ❌ Give me an advice. → ✅ Give me some advice (advice = uncountable)<br>\n  ❌ I have a few water. → ✅ I have a little water (water = uncountable)<br><br>\n  <strong>Eslab qoling:</strong> information, advice, news, furniture, luggage, equipment, traffic, work, homework, money, water, rice, bread, music, weather — barchasi uncountable!</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  Ingliz tilida otlar ikki turga bo'linadi: <strong>countable</strong> (sanaluvchi — book, apple, car) va <strong>uncountable</strong> (sanalmaydigan — water, rice, information). Bularga qarab turli miqdor so'zlari (quantifiers) ishlatiladi.\n</div>\n<div class=\"section-label\">Countable vs Uncountable</div>\n<table class=\"structure-table\">\n  <tr><th></th><th>Countable</th><th>Uncountable</th></tr>\n  <tr><td>Shakli</td><td>Birlik va ko'plik: a book / books</td><td>Faqat birlik: water (waters emas)</td></tr>\n  <tr><td>Article</td><td>a/an ishlatsa bo'ladi</td><td>a/an ishlatilmaydi</td></tr>\n  <tr><td>Misol</td><td>one apple, two apples</td><td>some water (two waters — xato!)</td></tr>\n</table>\n<div class=\"section-label\">Miqdor so'zlari (Quantifiers)</div>\n<table class=\"structure-table\">\n  <tr><th>Quantifier</th><th>Countable</th><th>Uncountable</th></tr>\n  <tr><td>some (bir qancha)</td><td>some apples</td><td>some water</td></tr>\n  <tr><td>any (hech qanday / biror)</td><td>any apples</td><td>any water</td></tr>\n  <tr><td>many (ko'p)</td><td>many apples ✅</td><td>many water ❌</td></tr>\n  <tr><td>much (ko'p)</td><td>much apples ❌</td><td>much water ✅</td></tr>\n  <tr><td>a lot of (ko'p)</td><td>a lot of apples ✅</td><td>a lot of water ✅</td></tr>\n  <tr><td>few (oz, sanaluvchi)</td><td>few apples (ozgina)</td><td>few water ❌</td></tr>\n  <tr><td>little (oz, sanalmaydigan)</td><td>little apples ❌</td><td>little water (ozgina)</td></tr>\n  <tr><td>a few (bir necha)</td><td>a few apples ✅</td><td>—</td></tr>\n  <tr><td>a little (bir oz)</td><td>—</td><td>a little water ✅</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xatolar:</strong><br>\n  ❌ I have many money. → ✅ I have a lot of money / much money (money = uncountable)<br>\n  ❌ Give me an advice. → ✅ Give me some advice (advice = uncountable)<br>\n  ❌ I have a few water. → ✅ I have a little water (water = uncountable)<br><br>\n  <strong>Taklif:</strong> so'roq bo'lsa ham some ishlatiladi: ✅ Would you like some tea?<br><br>\n  <strong>Eslab qoling:</strong> information, advice, news, furniture, luggage, equipment, traffic, work, homework, money, water, rice, bread, music, weather — barchasi uncountable!</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "I don't have many money.",
@@ -138,23 +138,28 @@
         "questions": [
           {
             "q": "I need ___ water. (tasdiq)",
-            "a": "some"
+            "a": "some",
+            "why": "Tasdiq gapda some ishlatiladi: some water. any inkor va so'roq gaplar uchun."
           },
           {
-            "q": "Do you have ___ pens? (so'roq)",
-            "a": "any"
+            "q": "Do you have ___ pens? (oddiy so'roq, taklif emas)",
+            "a": "any",
+            "why": "Oddiy so'roqda any keladi: Do you have any pens? some tasdiq gap va taklif uchun."
           },
           {
             "q": "There isn't ___ milk left. (inkor)",
-            "a": "any"
+            "a": "any",
+            "why": "isn't — inkor, shuning uchun any milk. some inkor gapda ishlatilmaydi."
           },
           {
             "q": "She bought ___ apples. (tasdiq)",
-            "a": "some"
+            "a": "some",
+            "why": "Gap tasdiq: bir qancha olma sotib olgan, some apples. any bu yerda mos emas."
           },
           {
             "q": "Would you like ___ tea? (taklif)",
-            "a": "some"
+            "a": "some",
+            "why": "Shakli so'roq bo'lsa ham, bu choy taklifi. Taklifda any emas, some ishlatiladi."
           }
         ]
       },
@@ -169,23 +174,28 @@
         "questions": [
           {
             "q": "How ___ money do you have?",
-            "a": "much"
+            "a": "much",
+            "why": "money sanalmaydi, shuning uchun much. many money — eng ko'p uchraydigan xato."
           },
           {
             "q": "How ___ books did you read?",
-            "a": "many"
+            "a": "many",
+            "why": "books — sanaladigan ko'plik ot, shuning uchun many. much sanalmaydigan otlar uchun."
           },
           {
             "q": "There isn't ___ time left.",
-            "a": "much"
+            "a": "much",
+            "why": "time bu yerda sanalmaydi: much time. many ko'plikdagi sanaladigan otni talab qiladi."
           },
           {
             "q": "She has ___ friends.",
-            "a": "many"
+            "a": "many",
+            "why": "friends ni sanash mumkin, shuning uchun many friends. much friends deyilmaydi."
           },
           {
             "q": "I don't have ___ information.",
-            "a": "much"
+            "a": "much",
+            "why": "information sanalmaydi va ko'plik shakli yo'q, shuning uchun much information."
           }
         ]
       },
@@ -195,36 +205,42 @@
         "rule": 2,
         "questions": [
           {
-            "q": "There is a few water. → There is ___ water.",
+            "q": "There is a few water. (bir oz) → There is ___ water.",
             "a": "a little",
             "alt": [
               "some"
-            ]
+            ],
+            "why": "water sanalmaydi, a few esa sanaladigan otlar uchun. Bir oz suv — a little water."
           },
           {
-            "q": "I have much friends. → I have ___ friends.",
+            "q": "I have much friends. (ko'p) → I have ___ friends.",
             "a": "many",
             "alt": [
-              "a lot of"
-            ]
+              "a lot of",
+              "lots of"
+            ],
+            "why": "friends sanaladi, shuning uchun much o'rniga many kerak. a lot of ham to'g'ri bo'ladi."
           },
           {
             "q": "She ate too many bread. → She ate too ___ bread.",
-            "a": "much"
+            "a": "much",
+            "why": "bread sanalmaydi: too much bread. many bilan ko'plik ot kerak, breads esa deyilmaydi."
           },
           {
             "q": "There isn't some milk. → There isn't ___ milk.",
             "a": "any",
             "alt": [
               "much"
-            ]
+            ],
+            "why": "isn't — inkor, shuning uchun some o'rniga any. milk sanalmaydi, much ham to'g'ri bo'ladi."
           },
           {
-            "q": "I need a few information. → I need ___ information.",
+            "q": "I need a few information. (bir oz) → I need ___ information.",
             "a": "a little",
             "alt": [
               "some"
-            ]
+            ],
+            "why": "information sanalmaydi, unga a few qo'shilmaydi. Bir oz ma'lumot — a little information."
           }
         ]
       }
@@ -238,7 +254,9 @@
           "Water",
           "Dog"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Water sanalmaydi: two waters deyilmaydi. Apple, chair va dog ni esa sanash mumkin."
       },
       {
         "q": "Uncountable noun qanday xususiyatga ega?",
@@ -248,7 +266,9 @@
           "a/an bilan kelmaydi",
           "a/an bilan keladi"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Sanalmaydigan ot a/an olmaydi va ko'plik shakli yo'q: a water emas, some water."
       },
       {
         "q": "Would you like some tea? — nima uchun some?",
@@ -258,7 +278,9 @@
           "Shart",
           "Taklif uchun"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "Bu gapda choy taklif qilinyapti. Taklif so'roq shaklida bo'lsa ham some ishlatiladi."
       },
       {
         "q": "Much qaysi otlar bilan keladi?",
@@ -268,7 +290,9 @@
           "Har ikkala",
           "Faqat ko'plik"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "much sanalmaydigan otlar bilan keladi: much water. Sanaladigan otlar uchun many kerak."
       },
       {
         "q": "There is a few water. — bu xato, chunki:",
@@ -278,7 +302,9 @@
           "a few → many",
           "water → waters"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "a few sanaladigan ko'plik otlar bilan keladi, water esa sanalmaydi. Uning jufti a little: a little water."
       },
       {
         "q": "___ students are waiting outside.",
@@ -288,7 +314,9 @@
           "Less",
           "A few"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "students — sanaladigan ko'plik, shuning uchun A few. A little va Much sanalmaydigan otlar bilan keladi."
       },
       {
         "q": "There isn't ___ milk in the fridge.",
@@ -298,7 +326,9 @@
           "many",
           "a few"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 2,
+        "why": "Gap inkor va milk sanalmaydi: much milk. some tasdiq uchun, many va a few esa sanaladigan otlar uchun."
       },
       {
         "q": "I need ___ information about the course.",
@@ -308,7 +338,9 @@
           "many",
           "a"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 2,
+        "why": "information sanalmaydi: a, many va a few mos emas. Tasdiq gapda some information deyiladi."
       }
     ],
     "vocabulary": [
@@ -611,23 +643,28 @@
         "questions": [
           {
             "q": "The chef cooks dinner. → Dinner ___ by the chef.",
-            "a": "is cooked"
+            "a": "is cooked",
+            "why": "cooks — Present Simple, dinner birlikda: is + V3, is cooked. was desak, zamon o'zgarib ketadi."
           },
           {
             "q": "Shakespeare wrote Hamlet. → Hamlet ___ by Shakespeare.",
-            "a": "was written"
+            "a": "was written",
+            "why": "wrote — Past Simple, shuning uchun was + V3: was written. wrote — V2, passivda V3 kerak."
           },
           {
             "q": "The students will finish the project. → The project ___ by the students.",
-            "a": "will be finished"
+            "a": "will be finished",
+            "why": "will passivda will be + V3 bo'ladi: will be finished. be ni tushirib qoldirmang."
           },
           {
             "q": "Someone has stolen my phone. → My phone ___ stolen.",
-            "a": "has been"
+            "a": "has been",
+            "why": "has stolen — Present Perfect, passivi has been + V3. been tushsa, telefon o'zi o'g'irlagan bo'lib chiqadi."
           },
           {
             "q": "The teacher explains the lesson. → The lesson ___ by the teacher.",
-            "a": "is explained"
+            "a": "is explained",
+            "why": "explains — Present Simple, the lesson birlikda: is explained. Zamonni be fe'li ko'rsatadi."
           }
         ]
       },
@@ -638,23 +675,28 @@
         "questions": [
           {
             "q": "The book ___ (wrote/was written) in 1999.",
-            "a": "was written"
+            "a": "was written",
+            "why": "Kitob o'zi yozmaydi, uni kimdir yozgan. Shuning uchun passiv: was written."
           },
           {
             "q": "She ___ (writes/is written) emails every day.",
-            "a": "writes"
+            "a": "writes",
+            "why": "Xatni she o'zi yozadi, ega — bajaruvchi. Shuning uchun aktiv: writes."
           },
           {
             "q": "The car ___ (fixed/was fixed) yesterday.",
-            "a": "was fixed"
+            "a": "was fixed",
+            "why": "Mashinani kimdir tuzatgan, u o'zini tuzatmaydi. Passiv be + V3: was fixed."
           },
           {
             "q": "They ___ (built/were built) this house last year.",
-            "a": "built"
+            "a": "built",
+            "why": "Uyni they o'zi qurgan, shuning uchun aktiv: built. were built desak, ularni kimdir qurgan bo'ladi."
           },
           {
             "q": "Coffee ___ (grows/is grown) by farmers in Colombia.",
-            "a": "is grown"
+            "a": "is grown",
+            "why": "Qahvani dehqonlar yetishtiradi: by farmers bajaruvchini ko'rsatadi. Shuning uchun passiv: is grown."
           }
         ]
       },
@@ -664,24 +706,29 @@
         "rule": 3,
         "questions": [
           {
-            "q": "Shakespeare wrote Hamlet. → Hamlet ___ by Shakespeare.",
-            "a": "was written"
+            "q": "The police caught the thief. → The thief ___ by the police.",
+            "a": "was caught",
+            "why": "caught — Past Simple, the thief birlikda: was caught. caught ning o'zi aktiv bo'lib qoladi."
           },
           {
             "q": "The chef prepares the food. → The food ___ by the chef.",
-            "a": "is prepared"
+            "a": "is prepared",
+            "why": "prepares — Present Simple, the food birlikda: is prepared. -s o'rniga is va V3 keladi."
           },
           {
-            "q": "Someone has stolen my wallet. → My wallet ___ stolen.",
-            "a": "has been"
+            "q": "Someone has broken the vase. → The vase ___ broken.",
+            "a": "has been",
+            "why": "has broken passivda has been broken bo'ladi: V3 joyida qoladi, oldiga been qo'shiladi."
           },
           {
             "q": "They will build a new school. → A new school ___ built.",
-            "a": "will be"
+            "a": "will be",
+            "why": "will build passivda will be built bo'ladi. will dan keyin be asl shaklda turadi, is emas."
           },
           {
             "q": "The company employs 500 people. → 500 people ___ by the company.",
-            "a": "are employed"
+            "a": "are employed",
+            "why": "500 people — ko'plik, employs esa hozirgi zamon. Shuning uchun are employed, is emas."
           }
         ]
       }
@@ -695,7 +742,9 @@
           "have + V3",
           "will + V1"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "Passiv be + V3 bilan yasaladi: is made, was built. have + V3 esa Present Perfect (aktiv)."
       },
       {
         "q": "Active: She wrote a letter. → Passive?",
@@ -705,7 +754,9 @@
           "A letter has written",
           "A letter was written"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 3,
+        "why": "wrote — o'tgan zamon, shuning uchun was + V3: was written. is written zamonni o'zgartirib yuboradi."
       },
       {
         "q": "by kim uchun ishlatiladi?",
@@ -715,7 +766,9 @@
           "Joyni ko'rsatish",
           "Kim bajarganini ko'rsatish"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 3,
+        "why": "by dan keyin ishni bajargan shaxs keladi: Hamlet was written by Shakespeare."
       },
       {
         "q": "Qaysi gap passive?",
@@ -725,7 +778,9 @@
           "She sang",
           "She will sing"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "is sung — be + V3: qo'shiq kuylanadi. Qolgan gaplarda she o'zi kuylaydi, ular aktiv."
       },
       {
         "q": "Present Perfect Passive qanday tuziladi?",
@@ -735,17 +790,21 @@
           "am/is/are + being + V3",
           "was/were + V3"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "Qolip: have/has been + V3, masalan It has been fixed. been bo'lmasa, gap aktiv bo'ladi."
       },
       {
         "q": "The letters ___ (deliver) every morning.",
         "opts": [
           "deliver",
-          "were delivered",
+          "are deliver",
           "are delivered",
           "is delivered"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 2,
+        "why": "every morning — hozirgi odat, xatlar esa yetkaziladi: are delivered. letters ko'plik, is emas."
       },
       {
         "q": "This song ___ (write) by a famous artist.",
@@ -755,7 +814,9 @@
           "was written",
           "has written"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 3,
+        "why": "by a famous artist — bajaruvchi, qo'shiq esa yozilgan: was written. wrote — aktiv shakl."
       },
       {
         "q": "The window ___ (break) by the storm yesterday.",
@@ -765,7 +826,9 @@
           "is broken",
           "has broken"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 3,
+        "why": "Derazani bo'ron sindirgan (by the storm), vaqti yesterday: was broken. is broken hozirgi zamon."
       }
     ],
     "vocabulary": [
@@ -1066,79 +1129,99 @@
         "questions": [
           {
             "q": "If you heat snow, it melts. → ___",
-            "a": "Zero"
+            "a": "Zero",
+            "why": "Qor isitilsa, har doim eriydi. Ikkala qism ham Present Simple da, bu Zero."
           },
           {
             "q": "If I have time, I'll call you. → ___",
-            "a": "First"
+            "a": "First",
+            "why": "If + Present Simple, natijada I'll (will): kelajakda bo'lishi mumkin. Bu First."
           },
           {
             "q": "If I were you, I would study more. → ___",
-            "a": "Second"
+            "a": "Second",
+            "why": "were va would — xayoliy holat: men sizning o'rningizda emasman. Bu Second."
           },
           {
             "q": "If it snows tomorrow, we'll stay in. → ___",
-            "a": "First"
+            "a": "First",
+            "why": "tomorrow va we'll — kelajakdagi real ehtimol, bu First. Zero da will bo'lmaydi."
           },
           {
             "q": "If you mix red and blue, you get purple. → ___",
-            "a": "Zero"
+            "a": "Zero",
+            "why": "Qizil va ko'k aralashsa, natija doim bir xil. Ikkala qism Present Simple da: Zero."
           }
         ]
       },
       {
         "title": "Fe'lni to'g'ri shaklga qo'ying",
-        "desc": "Qavs ichidagi fe'lni to'g'ri zamon shaklida yozing.",
+        "desc": "Qavs ichidagi fe'lni rasmiy grammatika bo'yicha to'g'ri shaklda yozing.",
         "rule": 4,
         "questions": [
           {
             "q": "If she ___ (study), she will pass.",
-            "a": "studies"
+            "a": "studies",
+            "why": "Natijada will bor — Type 1, if qismida Present Simple: she studies. if dan keyin will kelmaydi."
           },
           {
             "q": "If I ___ (be) you, I would say yes.",
             "a": "were",
-            "rule": 3
+            "rule": 3,
+            "why": "would say — xayoliy holat, Type 2. Bunda be hamma shaxs bilan were bo'ladi: If I were you."
           },
           {
-            "q": "Water ___ (freeze) if it gets cold.",
-            "a": "freezes"
+            "q": "Water ___ (freeze) if it gets cold enough. (doimiy haqiqat)",
+            "a": "freezes",
+            "why": "Sovuqda suv har doim muzlaydi, bu doimiy haqiqat. Zero da natija ham Present Simple: freezes."
           },
           {
             "q": "If he ___ (come), we'll go out.",
-            "a": "comes"
+            "a": "comes",
+            "why": "we'll — Type 1, if qismida Present Simple kerak. he bilan -s qo'shiladi: comes, will come emas."
           },
           {
             "q": "If they had money, they ___ (buy) a car.",
-            "a": "would buy"
+            "a": "would buy",
+            "alt": [
+              "could buy",
+              "might buy"
+            ],
+            "why": "had — xayoliy shart: aslida pullari yo'q. Type 2 natijasida would + asl fe'l: would buy."
           }
         ]
       },
       {
         "title": "Gapni to'ldiring — shart gaplar",
-        "desc": "Fe'lni to'g'ri shaklga qo'ying.",
+        "desc": "Fe'lni rasmiy grammatika bo'yicha to'g'ri shaklga qo'ying.",
         "rule": 4,
         "questions": [
           {
             "q": "If I ___ (be) taller, I could play basketball.",
-            "a": "were"
+            "a": "were",
+            "rule": 3,
+            "why": "Shart xayoliy: aslida bo'yim baland emas. Type 2 da I bilan ham was emas, were ishlatiladi."
           },
           {
             "q": "She will help you if you ___ (ask) her.",
-            "a": "ask"
+            "a": "ask",
+            "why": "She will help — Type 1, if dan keyin Present Simple: you ask. will ask deyilmaydi."
           },
           {
-            "q": "If you freeze water, it ___ (become) ice.",
+            "q": "If you freeze water, it ___ (become) ice. (doimiy haqiqat)",
             "a": "becomes",
-            "rule": 1
+            "rule": 1,
+            "why": "Suv muzlasa, doim muzga aylanadi: Zero. it bilan Present Simple da -s qo'shiladi: becomes."
           },
           {
             "q": "They would travel more if they ___ (have) money.",
-            "a": "had"
+            "a": "had",
+            "why": "would travel — Type 2, shuning uchun if qismida Past Simple: had. have Type 1 da bo'lardi."
           },
           {
             "q": "If he ___ (not/hurry), he will miss the train.",
-            "a": "doesn't hurry"
+            "a": "doesn't hurry",
+            "why": "he will miss — Type 1, if qismida Present Simple inkori: doesn't hurry. won't hurry deyilmaydi."
           }
         ]
       }
@@ -1152,7 +1235,9 @@
           "Umumiy haqiqat",
           "O'tgan zamon"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Zero natijasi doim bir xil haqiqatlar uchun: If you heat water to 100°C, it boils."
       },
       {
         "q": "First Conditional qanday tuziladi?",
@@ -1162,17 +1247,21 @@
           "if+have+V3, will+V1",
           "if+V1, will+V1"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "if qismida Present Simple, natijada will + asl fe'l: If I study hard, I will pass."
       },
       {
         "q": "Second Conditional da \"to be\" qanday?",
         "opts": [
           "were (hamma shaxs)",
-          "was",
+          "was (hamma shaxs)",
           "is",
           "been"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 5,
+        "why": "Type 2 da hamma shaxs bilan were ishlatiladi: If I were you. was emas."
       },
       {
         "q": "Unless = ?",
@@ -1182,7 +1271,9 @@
           "because",
           "although"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 5,
+        "why": "Unless = if not: Unless you try = If you don't try. Undan keyin fe'l ijobiy shaklda keladi."
       },
       {
         "q": "If I am you... Xato nima?",
@@ -1192,37 +1283,45 @@
           "you→your",
           "Xato yo'q"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 3,
+        "why": "Men siz bo'la olmayman, bu xayoliy holat. Type 2 da am emas, were keladi: If I were you."
       },
       {
-        "q": "If you ___ (mix) oil and water, they don't mix.",
+        "q": "If you ___ (mix) oil and water, the oil floats. (doimiy haqiqat)",
         "opts": [
           "will mix",
           "mix",
           "mixed",
           "would mix"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "Moy suvda har doim yuzaga chiqadi, bu doimiy haqiqat. Zero da if qismi Present Simple: mix."
       },
       {
         "q": "If I ___ you, I would accept the offer.",
         "opts": [
           "am",
-          "was",
+          "will be",
           "were",
           "be"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 3,
+        "why": "would accept — Type 2 natijasi, if qismida were kerak. if dan keyin will ham, am ham mos emas."
       },
       {
-        "q": "If she calls, I ___ (tell) her the news.",
+        "q": "If she calls tomorrow, I ___ (tell) her the news.",
         "opts": [
           "would tell",
           "told",
           "tell",
           "will tell"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "If she calls — kelajakdagi real shart. Natijada will + asl fe'l: will tell. would tell Type 2 uchun."
       }
     ],
     "vocabulary": [
@@ -1426,7 +1525,7 @@
     "tips": [
       "Past Perfect — o'tmishdan oldingi o'tmish (had + V3)",
       "Ishlatiladi: when, after, before, by the time bilan",
-      "Past Perfect + Past Simple: PP oldin, PS keyin",
+      "Past Perfect — oldingi voqea, Past Simple — keyingi voqea",
       "Already, just, never, ever, by, before bilan qo'llanadi"
     ],
     "formulas": [
@@ -1469,17 +1568,17 @@
       {
         "en": "When she arrived, I had already left.",
         "uz": "U kelganida, men allaqachon ketgan edim.",
-        "note": "PP (had left) PS (arrived) — avval ketgan, keyin kelgan"
+        "note": "Past Perfect (had left) Past Simple (arrived) — avval ketgan, keyin kelgan"
       },
       {
         "en": "I had never seen such a beautiful sunset before.",
         "uz": "Men bundan oldin hech qachon bunday go'zal quyosh botishini ko'rmagan edim.",
-        "note": "PP + before — o'tmishdagi o'sha paytgacha bo'lgan tajriba"
+        "note": "Past Perfect + before — o'tmishdagi o'sha paytgacha bo'lgan tajriba"
       },
       {
         "en": "After he had finished work, he went home.",
         "uz": "Ishni tugatgandan keyin, u uyga ketdi.",
-        "note": "After + PP, PS"
+        "note": "After + Past Perfect, Past Simple"
       },
       {
         "en": "Had you eaten breakfast before you left?",
@@ -1489,108 +1588,129 @@
       {
         "en": "By the time we arrived, the movie had started.",
         "uz": "Biz kelganimizda, film boshlangan edi.",
-        "note": "By the time + PS, PP"
+        "note": "By the time + Past Simple, Past Perfect"
       },
       {
         "en": "She hadn't finished her project when the deadline came.",
         "uz": "Muddat kelganda u loyihasini tugatmagan edi.",
-        "note": "Inkor PP + when + PS"
+        "note": "Inkor Past Perfect + when + Past Simple"
       },
       {
         "en": "She had just left when I arrived.",
         "uz": "U hozirgina ketgan edi, men kelganimda.",
-        "note": "just + PP, when + PS"
+        "note": "just + Past Perfect, when + Past Simple"
       },
       {
         "en": "We had never seen such a big house before.",
         "uz": "Bundan oldin bunday katta uyni ko'rmagan edik.",
-        "note": "never + PP + before"
+        "note": "never + Past Perfect + before"
       },
       {
         "en": "He said he had already finished.",
         "uz": "U allaqachon tugatganini aytdi.",
-        "note": "PP in reported speech"
+        "note": "Past Perfect in reported speech"
       }
     ],
     "exercises": [
       {
         "title": "Past Perfect yasang",
-        "desc": "Fe'lni PP da yozing.",
+        "desc": "Fe'lni Past Perfect (had + V3) shaklida yozing.",
         "rule": 2,
         "questions": [
           {
             "q": "I ___ (already/eat) when she called.",
-            "a": "had already eaten"
+            "a": "had already eaten",
+            "why": "U qo'ng'iroq qilganda ovqat yeb bo'lingan edi: had already eaten. ate emas, had dan keyin V3."
           },
           {
             "q": "She ___ (not/visit) Paris before last year.",
-            "a": "hadn't visited"
+            "a": "hadn't visited",
+            "why": "Inkor hadn't + V3: hadn't visited. Gap o'tgan yildan ham oldingi davr haqida."
           },
           {
             "q": "___ he ___ (finish) the report before the meeting?",
-            "a": "Had/finished"
+            "a": "Had/finished",
+            "why": "So'roqda Had egadan oldin turadi, fe'l V3 da: Had he finished? Did bilan finish bo'lardi."
           },
           {
             "q": "They ___ (leave) by the time we got there.",
-            "a": "had left"
+            "a": "had left",
+            "why": "Biz yetib borgunimizcha ular ketib bo'lgan: had left. leave ning V3 shakli left."
           },
           {
             "q": "After I ___ (see) the film, I read the book.",
-            "a": "had seen"
+            "a": "had seen",
+            "why": "Avval film, keyin kitob. Avvalgi harakat had + V3: had seen, had saw emas."
           }
         ]
       },
       {
-        "title": "PP yoki PS?",
-        "desc": "To'g'ri zamonni yozing: avval bo'lgan harakat — Past Perfect, keyin bo'lgani — Past Simple.",
+        "title": "Qaysi harakat avval bo'lgan?",
+        "desc": "To'g'ri zamonni yozing: avval bo'lgan harakat — Past Perfect (had + V3), keyin bo'lgani — Past Simple (V2).",
         "rule": 1,
         "questions": [
           {
             "q": "When I ___ (arrive), the party had already started.",
-            "a": "arrived"
+            "a": "arrived",
+            "why": "Men keyin keldim, shuning uchun Past Simple: arrived. Avvalgi voqea had started bilan aytilgan."
           },
           {
             "q": "She ___ (never/be) to London before last summer.",
-            "a": "had never been"
+            "a": "had never been",
+            "why": "O'tgan yozdan oldingi tajriba: had never been. have emas, chunki gap o'tmishdagi nuqta haqida."
           },
           {
             "q": "After they ___ (finish) dinner, they watched TV.",
-            "a": "had finished"
+            "a": "had finished",
+            "why": "Avval ovqat tugagan, keyin televizor ko'rilgan. Avvalgi harakat Past Perfect da: had finished."
           },
           {
             "q": "He ___ (live) in New York before he moved to Chicago.",
-            "a": "had lived"
+            "a": "had lived",
+            "why": "New York da yashash ko'chishdan oldin bo'lgan: had lived. Keyingi voqea moved — Past Simple."
           },
           {
             "q": "By the time I ___ (wake up), my mom had left for work.",
-            "a": "woke up"
+            "a": "woke up",
+            "why": "Uyg'onish keyin bo'lgan, shuning uchun woke up. Onam undan oldin ketgan: had left."
           }
         ]
       },
       {
         "title": "Past Perfect yoki Past Simple?",
-        "desc": "Gapni to'ldiring: avval bo'lgan voqea — Past Perfect, keyin bo'lgani — Past Simple.",
+        "desc": "Gapni to'ldiring: avval bo'lgan voqea — Past Perfect (had + V3), keyin bo'lgani — Past Simple (V2).",
         "rule": 1,
         "questions": [
           {
             "q": "After she ___ (finish) work, she went home.",
-            "a": "had finished"
+            "a": "had finished",
+            "why": "Ish avval tugagan, uyga ketish keyin bo'lgan. Avvalgisi had finished, keyingisi went."
           },
           {
             "q": "By the time we arrived, the movie ___ (start).",
-            "a": "had started"
+            "a": "had started",
+            "alt": [
+              "had already started"
+            ],
+            "why": "Biz yetib borguncha film boshlanib bo'lgan: had started. arrived — keyingi voqea."
           },
           {
             "q": "He ___ (already/eat) when I came.",
-            "a": "had already eaten"
+            "a": "had already eaten",
+            "why": "Men kelgunimcha u ovqatlanib bo'lgan: had already eaten. Keyingi voqea — came."
           },
           {
             "q": "They ___ (live) there for 10 years before they moved.",
-            "a": "had lived"
+            "a": "had lived",
+            "why": "10 yil yashash ko'chishdan oldin bo'lgan, shuning uchun had lived. have lived hozir haqida bo'lardi."
           },
           {
             "q": "I suddenly ___ (realize) that I had forgotten my keys.",
-            "a": "realized"
+            "a": "realized",
+            "alt": [
+              "realised"
+            ],
+            "why": "Kalit avval unutilgan (had forgotten), buni anglash keyin bo'lgan: realized, Past Simple."
           }
         ]
       }
@@ -1604,7 +1724,9 @@
           "have + V3",
           "was + V3"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "Past Perfect = had + V3: had finished. have + V3 esa Present Perfect bo'ladi."
       },
       {
         "q": "Past Perfect qachon ishlatiladi?",
@@ -1614,7 +1736,9 @@
           "Hozirgi natija",
           "Kelajak"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "Past Perfect o'tmishdagi voqeadan ham oldingisini bildiradi: When I arrived, the train had left."
       },
       {
         "q": "After she had eaten, she left. — bu nimani anglatadi?",
@@ -1624,7 +1748,9 @@
           "Avval ketgan, keyin yegan",
           "Faqat yegan"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "had eaten — avvalgi harakat, left — keyingisi. Demak avval yegan, keyin ketgan."
       },
       {
         "q": "By the time qanday ma'no beradi?",
@@ -1634,7 +1760,9 @@
           "...uchun",
           "...ga qadar"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "By the time — ...ga qadar: By the time he arrived, everyone had left."
       },
       {
         "q": "She had went. Xato nima?",
@@ -1644,7 +1772,9 @@
           "She→Her",
           "Xato yo'q"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "had dan keyin V3 keladi: had gone. went — V2, u had bilan ishlatilmaydi."
       },
       {
         "q": "By the time we arrived, the show ___.",
@@ -1654,7 +1784,9 @@
           "was starting",
           "had started"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "Biz yetib borguncha shou boshlanib bo'lgan. Avvalgi voqea had + V3: had started."
       },
       {
         "q": "She ___ (cook) dinner before the guests came.",
@@ -1662,9 +1794,11 @@
           "cooks",
           "has cooked",
           "had cooked",
-          "was cooking"
+          "cooking"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Ovqat mehmonlar kelishidan oldin pishirilgan: had cooked. Keyingi voqea came — Past Simple."
       },
       {
         "q": "After he ___ (finish) his work, he went home.",
@@ -1674,7 +1808,9 @@
           "had finished",
           "was finishing"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Avval ish tugagan, keyin u ketgan (went). Avvalgisi Past Perfect da: had finished, has emas."
       }
     ],
     "vocabulary": [
@@ -1971,30 +2107,35 @@
     "exercises": [
       {
         "title": "Direct → Reported",
-        "desc": "Gaplarni reported speechga aylantiring.",
+        "desc": "Gaplarni reported speechga aylantiring. Zamonni bir pog'ona orqaga suring (backshift).",
         "rule": 1,
         "questions": [
           {
             "q": "\"I am happy.\" → She said that she ___ happy.",
-            "a": "was"
+            "a": "was",
+            "why": "said o'tgan zamonda, shuning uchun am bir pog'ona orqaga suriladi: was. is surilmagan shakl."
           },
           {
             "q": "\"We will come.\" → They said they ___ come.",
-            "a": "would"
+            "a": "would",
+            "why": "will bilvosita nutqda would ga aylanadi: they would come. come o'zgarmaydi."
           },
           {
             "q": "\"I have finished.\" → He said he ___ finished.",
-            "a": "had"
+            "a": "had",
+            "why": "Present Perfect bir pog'ona surilib, Past Perfect bo'ladi: have finished → had finished."
           },
           {
             "q": "\"Do you understand?\" → She asked if I ___.",
             "a": "understood",
-            "rule": 2
+            "rule": 2,
+            "why": "understand orqaga surilib understood bo'ladi. if dan keyin oddiy gap tartibi, did kerak emas."
           },
           {
             "q": "\"Sit down.\" → He told me ___ sit down.",
             "a": "to",
-            "rule": 3
+            "rule": 3,
+            "why": "Buyruq tell + kishi + to + fe'l bilan aytiladi: told me to sit down. that ishlatilmaydi."
           }
         ]
       },
@@ -2011,51 +2152,61 @@
         "questions": [
           {
             "q": "He ___ me that he was tired.",
-            "a": "told"
+            "a": "told",
+            "why": "Fe'ldan keyin darrov me kelgan, shuning uchun told. He said me — tipik xato."
           },
           {
             "q": "She ___ that she would arrive late.",
-            "a": "said"
+            "a": "said",
+            "why": "Kimga aytilgani yo'q, darrov that kelgan: said. told bo'lsa, told me that kerak edi."
           },
           {
             "q": "What did he ___ to you?",
-            "a": "say"
+            "a": "say",
+            "why": "tell dan keyin kishi darrov keladi: tell you. Bu yerda to you turibdi, shuning uchun say."
           },
           {
             "q": "Can you ___ me the truth?",
-            "a": "tell"
+            "a": "tell",
+            "why": "Fe'ldan keyin darrov me turibdi, bunga tell kerak. can dan keyin asl shakl, told emas."
           },
           {
-            "q": "They ___ that the exam was easy.",
-            "a": "said"
+            "q": "Yesterday they ___ that the exam was easy.",
+            "a": "said",
+            "why": "Kimga aytilgani yo'q, shuning uchun told emas. yesterday — o'tgan zamon, shuning uchun said."
           }
         ]
       },
       {
         "title": "Gaplarni Reported Speech ga o'tkazing",
-        "desc": "Direct nutqni bilvositaga aylantiring.",
+        "desc": "Direct nutqni bilvositaga aylantiring. Zamonni bir pog'ona orqaga suring (backshift).",
         "rule": 1,
         "questions": [
           {
             "q": "\"I am tired.\" → He said that he ___ tired.",
-            "a": "was"
+            "a": "was",
+            "why": "Gap o'tmishda aytilgan (said), shuning uchun am surilib was bo'ladi: he was tired."
           },
           {
             "q": "\"We don't like coffee.\" → They said they ___ like coffee.",
-            "a": "didn't"
+            "a": "didn't",
+            "why": "Present Simple Past Simple ga suriladi: don't → didn't. like asl shaklda qoladi."
           },
           {
             "q": "\"I will call you.\" → She said she ___ call me.",
-            "a": "would"
+            "a": "would",
+            "why": "will orqaga surilib would bo'ladi: she would call me. call o'zgarmaydi."
           },
           {
             "q": "\"Can you help me?\" → He asked if I ___ help him.",
-            "a": "could"
+            "a": "could",
+            "why": "can orqaga surilib could bo'ladi. if dan keyin ega oldin keladi: if I could, if could I emas."
           },
           {
             "q": "\"Don't go there!\" → She told me ___ to go there.",
             "a": "not",
-            "rule": 3
+            "rule": 3,
+            "why": "Inkor buyruqda don't o'rniga not to keladi: She told me not to go there."
           }
         ]
       }
@@ -2069,7 +2220,9 @@
           "O'zgarmaydi",
           "Tushib qoladi"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "Reported Speech da zamon bir pog'ona orqaga suriladi: \"I work\" → He said he worked."
       },
       {
         "q": "Say va Tell farqi:",
@@ -2079,17 +2232,21 @@
           "say=rasmiy, tell=norasmiy",
           "say+that, tell+kishi+that"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 4,
+        "why": "say dan keyin that, tell dan keyin avval kishi keladi: He said that..., He told me that..."
       },
       {
-        "q": "Direct: \"I can help.\" → Reported:",
+        "q": "Direct: \"I can help.\" → Reported (backshift bilan):",
         "opts": [
           "He said he can help",
           "He said he will help",
           "He said he could help",
           "He said he helps"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Backshift da can could ga aylanadi: he could help. can help va helps da zamon surilmagan."
       },
       {
         "q": "Yes/No so'rog'ida nima ishlatiladi?",
@@ -2099,7 +2256,9 @@
           "why",
           "if/whether"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "Yes/No so'roqda if yoki whether qo'yiladi: He asked if I liked coffee. that kelmaydi."
       },
       {
         "q": "Direct: \"Go away!\" → Reported:",
@@ -2109,7 +2268,9 @@
           "He said go away",
           "He told that go away"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 3,
+        "why": "Buyruq: tell + kishi + to + fe'l. Shuning uchun told dan keyin me ham, to ham kerak."
       },
       {
         "q": "She told me that she ___ (live) in London. (backshift)",
@@ -2119,7 +2280,9 @@
           "has lived",
           "is living"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "Backshift: live Present Simple dan Past Simple ga o'tadi: lived. lives surilmagan shakl."
       },
       {
         "q": "He asked where I ___ (work). (backshift)",
@@ -2129,7 +2292,9 @@
           "worked",
           "will work"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 2,
+        "why": "where dan keyin oddiy gap tartibi keladi, work esa orqaga suriladi: where I worked."
       },
       {
         "q": "She said she ___ (can) swim well. (backshift)",
@@ -2139,7 +2304,9 @@
           "can't",
           "couldn't"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "can backshift da could bo'ladi. Asl gap tasdiq edi, shuning uchun couldn't emas."
       }
     ],
     "vocabulary": [

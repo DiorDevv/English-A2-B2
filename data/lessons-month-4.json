@@ -15,7 +15,7 @@
       "Relative pronounlarni tushirib qoldirish qoidalarini bilish",
       "Murakkab gaplarni soddaroq qilib tuzish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun</td><td>The day when we met was rainy.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun</td><td>The day when we met was rainy.</td></tr>\n  <tr><td><strong>why</strong></td><td>Sabab uchun</td><td>The reason why I called is simple.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "The man which lives here is a doctor.",
@@ -146,26 +146,31 @@
         "questions": [
           {
             "q": "The woman ___ lives next door is a teacher.",
-            "a": "who/that"
+            "a": "who/that",
+            "why": "woman — odam, shuning uchun who yoki that. which odamlar uchun ishlatilmaydi."
           },
           {
             "q": "The car ___ is parked outside is expensive.",
-            "a": "which/that"
+            "a": "which/that",
+            "why": "car — narsa, shuning uchun which yoki that. who faqat odamlar uchun."
           },
           {
             "q": "That's the restaurant ___ we met.",
-            "a": "where"
+            "a": "where",
+            "why": "Uchrashuv shu restoranda, ya'ni joyda bo'lgan. Joy uchun where ishlatiladi."
           },
           {
             "q": "Do you remember the day ___ we first met?",
             "a": "when",
             "alt": [
               "that"
-            ]
+            ],
+            "why": "day — vaqt, shuning uchun when: the day when we met. where esa joy uchun."
           },
           {
             "q": "The boy ___ father is a pilot is in my class.",
-            "a": "whose"
+            "a": "whose",
+            "why": "Gap bolaning otasi haqida, bu egalik: whose father. who bu yerda egalikni bildirmaydi."
           }
         ]
       },
@@ -184,26 +189,31 @@
         "questions": [
           {
             "q": "I know a girl. She speaks five languages. → I know a girl ___ speaks five languages.",
-            "a": "who/that"
+            "a": "who/that",
+            "why": "she o'rnini who yoki that oladi, chunki girl — odam. who she speaks deb takrorlamang."
           },
           {
             "q": "This is a painting. It was sold for millions. → This is a painting ___ was sold for millions.",
-            "a": "which/that"
+            "a": "which/that",
+            "why": "it o'rnini which yoki that oladi, chunki painting — narsa. it ni qayta yozish kerak emas."
           },
           {
             "q": "That's the park. I played there as a child. → That's the park ___ I played as a child.",
-            "a": "where"
+            "a": "where",
+            "why": "there o'rnini where oladi, chunki park — joy. Oxirida there takrorlanmaydi."
           },
           {
             "q": "I met a woman. Her son is famous. → I met a woman ___ son is famous.",
-            "a": "whose"
+            "a": "whose",
+            "why": "Her son — egalik, uni whose almashtiradi: whose son is famous. who her son deyilmaydi."
           },
           {
             "q": "That was the summer. I learned to swim then. → That was the summer ___ I learned to swim.",
             "a": "when",
             "alt": [
               "that"
-            ]
+            ],
+            "why": "then o'rnini when oladi, chunki summer — vaqt. where joy uchun bo'lardi."
           }
         ]
       },
@@ -222,23 +232,28 @@
         "questions": [
           {
             "q": "The man ___ lives next door is a doctor.",
-            "a": "who/that"
+            "a": "who/that",
+            "why": "man — odam, shuning uchun who yoki that. The man which — tipik xato."
           },
           {
             "q": "The car ___ I bought is red.",
-            "a": "which/that"
+            "a": "which/that",
+            "why": "car — narsa, shuning uchun which yoki that. Bu yerda uni tushirib ham bo'lardi: The car I bought."
           },
           {
             "q": "The woman ___ bag was stolen cried.",
-            "a": "whose"
+            "a": "whose",
+            "why": "Sumka ayolniki, bu egalik: whose bag. The woman which bag — tipik xato."
           },
           {
             "q": "The restaurant ___ we ate was expensive.",
-            "a": "where"
+            "a": "where",
+            "why": "restaurant — biz ovqatlangan joy, shuning uchun where we ate. when vaqt uchun."
           },
           {
             "q": "The book ___ I'm reading is interesting.",
-            "a": "which/that"
+            "a": "which/that",
+            "why": "book — narsa, shuning uchun which yoki that. who odamlar uchun, where esa joy uchun."
           }
         ]
       }
@@ -252,7 +267,9 @@
           "who",
           "when"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Odamlar uchun who ishlatiladi: The woman who called. which narsa va hayvonlar uchun."
       },
       {
         "q": "Narsalar uchun qaysi pronoun ishlatiladi?",
@@ -262,7 +279,9 @@
           "whose",
           "which/that"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "Narsalar uchun which yoki that keladi: the book which I read. who odamlar uchun."
       },
       {
         "q": "Whose qanday ma'lumot beradi?",
@@ -272,7 +291,9 @@
           "Joy",
           "Sabab"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "whose — kimning degani, egalikni bildiradi: the girl whose brother won."
       },
       {
         "q": "Where qanday ma'lumot uchun?",
@@ -282,7 +303,9 @@
           "Narsa",
           "Vaqt"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "where joyni bildiradi: the city where I was born. Vaqt uchun when ishlatiladi."
       },
       {
         "q": "That qaysi pronoun o'rnini bosa oladi?",
@@ -292,7 +315,9 @@
           "faqat which",
           "whose"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "that odam uchun ham, narsa uchun ham keladi, ya'ni who va which o'rnida. Egalikda whose qoladi."
       },
       {
         "q": "The person ___ called is my brother.",
@@ -302,7 +327,9 @@
           "who",
           "when"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "person — odam, shuning uchun who called. which narsa va hayvonlar uchun."
       },
       {
         "q": "The reason ___ I was late is traffic.",
@@ -312,7 +339,9 @@
           "where",
           "why"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "reason — sabab, u bilan why keladi: the reason why I was late. where esa joy uchun."
       },
       {
         "q": "The company ___ I work is very successful.",
@@ -322,7 +351,9 @@
           "who",
           "that"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "company — men ishlaydigan joy, shuning uchun where I work. who odamlar uchun."
       }
     ],
     "vocabulary": [
@@ -631,27 +662,32 @@
         "rule": 1,
         "questions": [
           {
-            "q": "I wanted to go out, ___ I was too tired.",
-            "a": "but"
+            "q": "It was raining, ___ we went for a walk. (zidlov)",
+            "a": "but",
+            "why": "Yomg'ir yog'gan, lekin sayrga chiqilgan: ikki fikr zid, shuning uchun but. so natijani bildirardi."
           },
           {
             "q": "She studied hard, ___ she passed. (natija)",
             "a": "so",
-            "rule": 2
+            "rule": 2,
+            "why": "Imtihondan o'tish — yaxshi o'qish natijasi, shuning uchun so. because sabab oldida keladi."
           },
           {
             "q": "He stayed home ___ he was sick.",
             "a": "because",
-            "rule": 2
+            "rule": 2,
+            "why": "Kasallik — uyda qolish sababi, sabab oldida because turadi. so natija oldida kelardi."
           },
           {
             "q": "___ it was cold, she didn't wear a jacket.",
-            "a": "Although"
+            "a": "Although",
+            "why": "Sovuq bo'lsa ham kurtka kiymagan: zidlov. Gap boshida ikki qismni although bog'laydi."
           },
           {
             "q": "I like tea ___ coffee.",
             "a": "and",
-            "rule": 3
+            "rule": 3,
+            "why": "Ikki narsa shunchaki qo'shilyapti: tea and coffee. Zidlov yo'q, shuning uchun but emas."
           }
         ]
       },
@@ -663,25 +699,30 @@
           {
             "q": "He was tired. He went to bed. (so) → He was tired, ___ he went to bed.",
             "a": "so",
-            "rule": 2
+            "rule": 2,
+            "why": "Charchash — sabab, uxlashga ketish — natija. Natija oldida so keladi."
           },
           {
             "q": "She is rich. She is not happy. (but) → She is rich, ___ she is not happy.",
-            "a": "but"
+            "a": "but",
+            "why": "Boy, lekin baxtli emas: ikki fikr zid. Bir gap ichida ularni but bog'laydi."
           },
           {
             "q": "He didn't study. He failed. (therefore) → He didn't study; ___, he failed.",
             "a": "therefore",
-            "rule": 2
+            "rule": 2,
+            "why": "O'qimaganlik natijasi — yiqilish. therefore — so ning rasmiy shakli, undan keyin vergul qo'yiladi."
           },
           {
             "q": "It was expensive. I bought it. (although) → ___ it was expensive, I bought it.",
-            "a": "Although"
+            "a": "Although",
+            "why": "Qimmatligiga qaramay olingan. Although gap boshida turadi, ikkinchi qismga but qo'shilmaydi."
           },
           {
             "q": "She is smart. She works hard. (moreover) → She is smart; ___, she works hard.",
             "a": "moreover",
-            "rule": 3
+            "rule": 3,
+            "why": "Aqlli, buning ustiga mehnatkash: ikkinchi fikr qo'shilyapti. Bu ma'noni moreover beradi."
           }
         ]
       },
@@ -699,26 +740,31 @@
         "questions": [
           {
             "q": "She was tired; ___, she kept working.",
-            "a": "however"
+            "a": "however",
+            "why": "Charchagan, shunga qaramay ishlagan: zidlov. Undan keyin vergul turibdi, shuning uchun however."
           },
           {
             "q": "___ he studied hard, he failed the exam.",
-            "a": "Although"
+            "a": "Although",
+            "why": "Yaxshi o'qigan bo'lsa ham yiqilgan. Ikki qismni gap boshida although bog'laydi, however dan keyin vergul kerak edi."
           },
           {
             "q": "He didn't study; ___, he failed.",
             "a": "therefore",
-            "rule": 2
+            "rule": 2,
+            "why": "Yiqilish — o'qimaganlik natijasi, shuning uchun therefore. however zid fikr uchun."
           },
           {
             "q": "The project is over budget. ___, it's behind schedule.",
             "a": "Moreover",
-            "rule": 3
+            "rule": 3,
+            "why": "Byudjetdan oshgan, buning ustiga kechikkan: yana bir muammo qo'shilyapti. Shuning uchun Moreover."
           },
           {
             "q": "I was cooking dinner. ___, my brother was setting the table. (bir vaqtda)",
             "a": "Meanwhile",
-            "rule": 3
+            "rule": 3,
+            "why": "Ikki ish bir vaqtda ketgan: biri ovqat pishirgan, biri dasturxon tuzagan. Bu Meanwhile."
           }
         ]
       }
@@ -732,7 +778,9 @@
           "because",
           "and"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "but ikki zid fikrni bog'laydi: I like tea, but I don't like coffee. so — natija, because — sabab."
       },
       {
         "q": "Natijani ko'rsatish uchun qaysi bog'lovchi?",
@@ -742,7 +790,9 @@
           "because",
           "although"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 2,
+        "why": "so va therefore natijani ko'rsatadi: She was tired, so she stayed home. because esa sababni."
       },
       {
         "q": "Although qanday ma'no beradi?",
@@ -752,7 +802,9 @@
           "...ga qaramay",
           "...va"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Although — ...ga qaramay: Although it rained, she went out. Yomg'irga qaramay chiqqan."
       },
       {
         "q": "However qayerda ishlatiladi?",
@@ -762,7 +814,9 @@
           "Faqat gap oxirida",
           "Faqat so'roq gapda"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "However yangi gapni boshlaydi, undan keyin vergul qo'yiladi: It rained. However, she went out."
       },
       {
         "q": "Qo'shimcha fikr uchun qaysi bog'lovchi eng mos?",
@@ -772,7 +826,9 @@
           "because",
           "moreover"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 3,
+        "why": "moreover oldingi fikrga yana birini qo'shadi: He's smart. Moreover, he's hardworking."
       },
       {
         "q": "She was tired, ___ she kept working.",
@@ -782,7 +838,9 @@
           "because",
           "and"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "Charchagan, lekin ishlashda davom etgan: ikki fikr zid, shuning uchun but. so charchash natijasini aytardi."
       },
       {
         "q": "___ he is rich, he is not happy.",
@@ -792,7 +850,9 @@
           "Although",
           "And"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Boy bo'lishiga qaramay baxtli emas: zidlov, gap boshida Although. Because sababni bildirardi."
       },
       {
         "q": "He didn't study; ___, he failed the exam.",
@@ -802,7 +862,9 @@
           "nevertheless",
           "therefore"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "Yiqilish — o'qimaganlik natijasi: therefore. however va nevertheless zid fikr uchun."
       }
     ],
     "vocabulary": [
@@ -1103,26 +1165,31 @@
         "questions": [
           {
             "q": "If I ___ (study) more, I would have passed.",
-            "a": "had studied"
+            "a": "had studied",
+            "why": "would have passed — Type 3, if qismida had + V3: had studied. if dan keyin would have kelmaydi."
           },
           {
             "q": "She ___ (come) if she had known about the party.",
-            "a": "would have come"
+            "a": "would have come",
+            "why": "if qismida had known turibdi — Type 3. Natijada would have + V3: would have come, came emas."
           },
           {
             "q": "If they ___ (not/leave) early, they would have seen us.",
-            "a": "hadn't left"
+            "a": "hadn't left",
+            "why": "would have seen — Type 3, if qismida had + V3 inkori: hadn't left. didn't leave mos emas."
           },
           {
             "q": "We ___ (not/get) lost if we had taken a map.",
             "a": "wouldn't have gotten",
             "alt": [
               "wouldn't have got"
-            ]
+            ],
+            "why": "Natija inkorda: wouldn't have + V3. get ning V3 shakli — gotten yoki got."
           },
           {
             "q": "If he ___ (save) money, he could have bought a car.",
-            "a": "had saved"
+            "a": "had saved",
+            "why": "Pul yig'ilmagan, bu o'tmishdagi faraz: had + V3, had saved. saved ning o'zi yetarli emas."
           }
         ]
       },
@@ -1137,23 +1204,31 @@
         "questions": [
           {
             "q": "If I had studied, I would have passed. → ___",
-            "a": "Third"
+            "a": "Third",
+            "rule": 1,
+            "why": "Shart ham (had studied), natija ham (would have passed) o'tmishda. Bu Third."
           },
           {
             "q": "If I had studied, I would be a doctor now. → ___",
-            "a": "Mixed"
+            "a": "Mixed",
+            "why": "Shart o'tmishda (had studied), natija esa hozir (would be now). Vaqtlar aralash: Mixed."
           },
           {
             "q": "If she had left earlier, she wouldn't have missed us. → ___",
-            "a": "Third"
+            "a": "Third",
+            "rule": 1,
+            "why": "had left — o'tmishdagi shart, wouldn't have missed — o'tmishdagi natija. Ikkalasi o'tmish: Third."
           },
           {
             "q": "If you had invested, you would be rich. → ___",
-            "a": "Mixed"
+            "a": "Mixed",
+            "why": "Sarmoya o'tmishda qilinmagan, natija esa hozir haqida: would be rich. Shuning uchun Mixed."
           },
           {
             "q": "If we had booked, we would have gotten a discount. → ___",
-            "a": "Third"
+            "a": "Third",
+            "rule": 1,
+            "why": "would have gotten — natija ham o'tmishda, demak Third. Mixed da would + asl fe'l bo'lardi."
           }
         ]
       },
@@ -1164,26 +1239,31 @@
         "questions": [
           {
             "q": "I didn't study, so I failed. → If I ___ studied, I wouldn't have failed.",
-            "a": "had"
+            "a": "had",
+            "why": "Voqeaning aksi faraz qilinadi: didn't study → had studied. if qismida would have ishlatilmaydi."
           },
           {
             "q": "She didn't leave early, so she missed the bus. → If she ___ left early, she wouldn't have missed the bus.",
-            "a": "had"
+            "a": "had",
+            "why": "Aslida erta chiqmagan, farazda esa chiqqan: had left. if dan keyin would yoki has emas, had."
           },
           {
             "q": "He didn't save money. He couldn't buy a car. → If he had saved money, he ___ have bought a car.",
             "a": "could",
             "alt": [
               "would"
-            ]
+            ],
+            "why": "couldn't buy ning farazi — could have bought: sotib ola olardi. would have bought ham to'g'ri."
           },
           {
             "q": "We got lost because we didn't take a map. → If we ___ taken a map, we wouldn't have gotten lost.",
-            "a": "had"
+            "a": "had",
+            "why": "Xarita olinmagan, farazda esa olingan: had taken. taken — V3, uning oldida had kerak."
           },
           {
             "q": "She didn't apply because she wasn't confident. → If she ___ been confident, she would have applied.",
-            "a": "had"
+            "a": "had",
+            "why": "wasn't confident farazda had been confident bo'ladi. Type 3 da were emas, had + V3 kerak."
           }
         ]
       }
@@ -1197,7 +1277,9 @@
           "if+V1, will+V1",
           "if+had+V3, would+V1"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "Type 3: if + had + V3, natijada would have + V3. Ikkala qism ham o'tmish haqida."
       },
       {
         "q": "Third Conditional nimani ifodalaydi?",
@@ -1205,9 +1287,11 @@
           "Kelajak reja",
           "Hozirgi qobiliyat",
           "Umumiy haqiqat",
-          "O'tmishdagi afsus"
+          "O'tmishdagi xayoliy vaziyat"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "Type 3 o'tmishda bo'lmagan ishni faraz qiladi: If I had studied harder, I would have passed."
       },
       {
         "q": "Mixed Conditional qanday tuziladi?",
@@ -1217,7 +1301,9 @@
           "if+had+V3, would have+V3",
           "if+V1, will+V1"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 2,
+        "why": "Mixed: shart o'tmishda (had + V3), natija hozir (would + V1). would have + V3 bilan Type 3 bo'ladi."
       },
       {
         "q": "Mixed Conditional nima uchun?",
@@ -1227,7 +1313,9 @@
           "Hozirgi shart+kelajak",
           "Faqat hozirgi"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 2,
+        "why": "O'tmishdagi shart hozirga ta'sir qiladi: If I had studied medicine, I would be a doctor now."
       },
       {
         "q": "If I had known, I would have come. — qaysi conditional?",
@@ -1237,7 +1325,9 @@
           "Mixed",
           "First"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "had known va would have come — ikkala qism o'tmishda, bu Third. Mixed da natija hozirgi bo'ladi."
       },
       {
         "q": "If I ___ (know) earlier, I would have helped.",
@@ -1247,7 +1337,9 @@
           "had known",
           "know"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "would have helped — Type 3, if qismida had + V3 kerak: had known. knew bu yerda yetarli emas."
       },
       {
         "q": "If she hadn't missed the bus, she ___ (be) here now.",
@@ -1257,7 +1349,9 @@
           "had been",
           "would be"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 2,
+        "why": "now natija hozir ekanini bildiradi: would be. would have been o'tmishdagi natija bo'lardi."
       },
       {
         "q": "I wish I ___ (study) medicine when I was young.",
@@ -1267,7 +1361,9 @@
           "had studied",
           "study"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 3,
+        "why": "when I was young — o'tmishga pushaymon: wish + Past Perfect, had studied. studied hozirga pushaymon bo'lardi."
       }
     ],
     "vocabulary": [
@@ -1427,7 +1523,7 @@
       "Agar boshqa kasbni tanlagan bo'lsangiz, hozir hayotingiz qanday bo'lar edi? (Mixed conditional)"
     ],
     "speaking": [
-      "O'tmishda qanday bir qaroringizga pushaymonsiz? (wish + PP, Type 3)",
+      "O'tmishda qanday bir qaroringizga pushaymonsiz? (wish + Past Perfect, Type 3)",
       "Agar boshqa joyda tug'ilgan bo'lsangiz, hozir qayerda bo'lar edingiz?"
     ],
     "modelAnswer": "If I had studied English more seriously when I was younger, I would be fluent now. I wish I had started learning earlier. If I hadn't spent so much time on social media, I would have achieved more. I wish I were more disciplined. If I had chosen a different career, my life would be completely different now.",
@@ -1449,7 +1545,7 @@
       "Kurs davomida o'rganilgan barcha mavzularni takrorlash",
       "Kursni yakunlab, B2 darajasiga tayyorgarlik"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Advanced Modals</strong> — modal fe'llarning o'tgan zamon shakllari. \"Must have done\" (albatta qilgan), \"might have done\" (balki qilgandir), \"should have done\" (qilishi kerak edi, lekin qilmadi). Bu shakllar B2 darajasida juda muhim.\n</div>\n<div class=\"section-label\">Modal + have + V3 — O'tgan zamon xulosalari</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td><strong>must have + V3</strong></td><td>Albatta ...gan (kuchli ishonch)</td><td>She must have left — her bag is gone.</td></tr>\n  <tr><td><strong>might/may/could have + V3</strong></td><td>Balki ...gandir (ehtimol)</td><td>He might have forgotten the meeting.</td></tr>\n  <tr><td><strong>can't have + V3</strong></td><td>...gan bo'lishi mumkin emas</td><td>She can't have done it — she was with me.</td></tr>\n  <tr><td><strong>should have + V3</strong></td><td>...ishi kerak edi (lekin qilmadi) — pushaymon</td><td>I should have studied harder.</td></tr>\n  <tr><td><strong>would have + V3</strong></td><td>...gan bo'lar edi (Type 3)</td><td>I would have helped if you had asked.</td></tr>\n  <tr><td><strong>needn't have + V3</strong></td><td>...ishim shart emas edi (lekin qildim)</td><td>I needn't have brought an umbrella — it didn't rain.</td></tr>\n</table>\n<div class=\"section-label\">Modal fe'llar — Barcha zamonlar</div>\n<table class=\"structure-table\">\n  <tr><th>Hozirgi</th><th>O'tgan</th><th>Kelasi</th></tr>\n  <tr><td>I must work</td><td>I had to work</td><td>I will have to work</td></tr>\n  <tr><td>I can go</td><td>I could go</td><td>I will be able to go</td></tr>\n  <tr><td>I may go</td><td>I was allowed to go</td><td>I will be allowed to go</td></tr>\n  <tr><td>I should work</td><td>I should have worked</td><td>—</td></tr>\n</table>\n<div class=\"section-label\">✅ Kurs yakuni — Takrorlash</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">🎉</div>\n  <div class=\"tip-text\">Siz ushbu kurs davomida quyidagi mavzularni o'rgandingiz:<br><br>\n  <strong>Oy 1 (A1-A2+):</strong> Sentence Structure → Present Simple → Present Continuous → Articles → Past Simple → Past Continuous → Prepositions<br><br>\n  <strong>Oy 2 (A2+-B1):</strong> Future (will/going to) → Modals 1 (can/could/may/might) → Modals 2 (must/have to/should) → Present Perfect → PP vs PS → Adjectives/Adverbs<br><br>\n  <strong>Oy 3 (B1-B1+):</strong> Countable/Uncountable → Passive Voice → Conditionals (0,1,2) → Past Perfect → Reported Speech<br><br>\n  <strong>Oy 4 (B1+-B2):</strong> Relative Clauses → Linking Words → Conditionals Type 3/Mixed → Advanced Modals<br><br>\n  Tabriklaymiz! Endi siz B2 darajasiga tayyorsiz! 🚀</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Advanced Modals</strong> — modal fe'llarning o'tgan zamon shakllari. \"Must have done\" (albatta qilgan), \"might have done\" (balki qilgandir), \"should have done\" (qilishi kerak edi, lekin qilmadi). Bu shakllar B2 darajasida juda muhim.\n</div>\n<div class=\"section-label\">Modal + have + V3 — O'tgan zamon xulosalari</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ma'nosi</th><th>Misol</th></tr>\n  <tr><td><strong>must have + V3</strong></td><td>Albatta ...gan (kuchli ishonch)</td><td>She must have left — her bag is gone.</td></tr>\n  <tr><td><strong>might/may/could have + V3</strong></td><td>Balki ...gandir (ehtimol)</td><td>He might have forgotten the meeting.</td></tr>\n  <tr><td><strong>can't have + V3</strong></td><td>...gan bo'lishi mumkin emas</td><td>She can't have done it — she was with me.</td></tr>\n  <tr><td><strong>should have + V3</strong></td><td>...ishi kerak edi (lekin qilmadi) — pushaymon</td><td>I should have studied harder.</td></tr>\n  <tr><td><strong>would have + V3</strong></td><td>...gan bo'lar edi (Type 3)</td><td>I would have helped if you had asked.</td></tr>\n  <tr><td><strong>needn't have + V3</strong></td><td>...ishim shart emas edi (lekin qildim)</td><td>I needn't have brought an umbrella — it didn't rain.</td></tr>\n</table>\n<div class=\"section-label\">Modal fe'llar — Barcha zamonlar</div>\n<table class=\"structure-table\">\n  <tr><th>Hozirgi</th><th>O'tgan</th><th>Kelasi</th></tr>\n  <tr><td>I must work</td><td>I had to work</td><td>I will have to work</td></tr>\n  <tr><td>I can go</td><td>I could go</td><td>I will be able to go</td></tr>\n  <tr><td>I may go</td><td>I was allowed to go</td><td>I will be allowed to go</td></tr>\n  <tr><td>I should work</td><td>I should have worked</td><td>—</td></tr>\n</table>\n<div class=\"section-label\">✅ Kurs yakuni — Takrorlash</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">🎉</div>\n  <div class=\"tip-text\">Siz ushbu kurs davomida quyidagi mavzularni o'rgandingiz:<br><br>\n  <strong>Oy 1 (A1-A2+):</strong> Sentence Structure → Present Simple → Present Continuous → Articles → Past Simple → Past Continuous → Prepositions<br><br>\n  <strong>Oy 2 (A2+-B1):</strong> Future (will/going to) → Modals 1 (can/could/may/might) → Modals 2 (must/have to/should) → Present Perfect → Present Perfect vs Past Simple → Adjectives/Adverbs<br><br>\n  <strong>Oy 3 (B1-B1+):</strong> Countable/Uncountable → Passive Voice → Conditionals (0,1,2) → Past Perfect → Reported Speech<br><br>\n  <strong>Oy 4 (B1+-B2):</strong> Relative Clauses → Linking Words → Conditionals Type 3/Mixed → Advanced Modals<br><br>\n  Tabriklaymiz! Endi siz B2 darajasiga tayyorsiz! 🚀</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "She must be left early — her bag is gone.",
@@ -1572,23 +1668,28 @@
         "questions": [
           {
             "q": "He ___ (must) left. His coat is gone.",
-            "a": "must have"
+            "a": "must have",
+            "why": "Paltosi yo'q — kuchli dalil, u albatta ketgan: must have left. must be left deyilmaydi."
           },
           {
             "q": "She ___ (might) missed the train.",
-            "a": "might have"
+            "a": "might have",
+            "why": "Balki poyezdga kech qolgandir: might have missed. she bilan ham have turadi, has emas."
           },
           {
             "q": "I ___ (should) studied more.",
-            "a": "should have"
+            "a": "should have",
+            "why": "Ko'proq o'qish kerak edi, lekin o'qilmagan: should have studied. have ni tushirib qoldirmang."
           },
           {
             "q": "You ___ (could) warned me!",
-            "a": "could have"
+            "a": "could have",
+            "why": "Ogohlantirish imkoni bor edi, lekin qilinmagan: could have warned. could warned deyilmaydi."
           },
           {
             "q": "They ___ (can't) finished already.",
-            "a": "can't have"
+            "a": "can't have",
+            "why": "Tugatgan bo'lishlari mumkin emas: can't have finished. can't dan keyin ham have keladi, has emas."
           }
         ]
       },
@@ -1606,29 +1707,34 @@
         "questions": [
           {
             "q": "The lights are off. They ___ gone to bed. (ishonchli)",
-            "a": "must have"
+            "a": "must have",
+            "why": "Chiroqlar o'chiq — kuchli dalil, albatta uxlagan: must have. might have faqat balki degani."
           },
           {
-            "q": "She looks happy. She ___ passed the exam. (ehtimol)",
+            "q": "She looks happy. She ___ passed the exam. (balki, aniq emas)",
             "a": "might have/may have",
             "alt": [
               "could have"
-            ]
+            ],
+            "why": "Xursandligi aniq dalil emas, bu faqat taxmin: might have yoki may have. must have ishonchni bildiradi."
           },
           {
             "q": "I feel guilty. I ___ helped him. (afsus)",
-            "a": "should have"
+            "a": "should have",
+            "why": "Yordam berish kerak edi, lekin berilmagan. Bunday afsus should have bilan aytiladi."
           },
           {
             "q": "It's only 8 AM. He ___ arrived at work yet. (mumkin emas)",
-            "a": "can't have"
+            "a": "can't have",
+            "why": "Soat hali 8, ishga yetib borgan bo'lishi mumkin emas: can't have. must have teskari ma'no beradi."
           },
           {
             "q": "The road is empty. There ___ been an accident. (ehtimol 40%)",
             "a": "may have/might have",
             "alt": [
               "could have"
-            ]
+            ],
+            "why": "40% — balki avariya bo'lgandir: may have yoki might have. must have albatta degani bo'lardi."
           }
         ]
       },
@@ -1646,26 +1752,31 @@
         "questions": [
           {
             "q": "The ground is wet. It ___ rained last night. (ishonchli 95%)",
-            "a": "must have"
+            "a": "must have",
+            "why": "Yer ho'l — kuchli dalil, yomg'ir albatta yog'gan: must have. might have kuchsizroq ehtimol."
           },
           {
             "q": "She looks tired. She ___ worked late. (ehtimol 50%)",
             "a": "might have/could have",
             "alt": [
               "may have"
-            ]
+            ],
+            "why": "50% — balki kech ishlagandir: might have yoki could have. must have ishonchli xulosa uchun."
           },
           {
-            "q": "You ___ told me earlier. (afsus, qilmadingiz)",
-            "a": "should have"
+            "q": "You ___ told me earlier. (aytishingiz kerak edi)",
+            "a": "should have",
+            "why": "Aytish kerak edi, lekin aytilmagan: should have. could have faqat imkoniyat borligini bildiradi."
           },
           {
             "q": "He's only 5. He ___ eaten all the cake! (mumkin emas)",
-            "a": "can't have"
+            "a": "can't have",
+            "why": "5 yoshli bola butun tortni yegan bo'lishi mumkin emas: can't have. must have aksincha, ishonch bildiradi."
           },
           {
-            "q": "The traffic was bad. We ___ taken the train instead. (mumkin edi)",
-            "a": "could have"
+            "q": "The traffic was bad. We ___ taken the train instead. (imkoniyat bor edi)",
+            "a": "could have",
+            "why": "Poyezdga chiqish imkoni bor edi, lekin foydalanilmagan: could have. must have xulosa uchun."
           }
         ]
       }
@@ -1679,7 +1790,9 @@
           "Imkoniyat",
           "Ishonchli xulosa"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "must have + V3 — albatta ...gan: She must have left — her bag is gone. Ehtimol uchun might have."
       },
       {
         "q": "should have + V3 qachon ishlatiladi?",
@@ -1689,7 +1802,9 @@
           "Afsus/Maslahat",
           "Imkoniyat"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "should have + V3 — qilish kerak edi, lekin qilinmadi: I should have studied harder. Bu afsus."
       },
       {
         "q": "You could have told me earlier! — could have bu yerda qanday ma'no beradi?",
@@ -1699,7 +1814,9 @@
           "Imkoniyat bor edi",
           "Taqiq"
         ],
-        "a": 2
+        "a": 2,
+        "rule": 1,
+        "why": "Aytish imkoni bor edi, lekin aytilmadi: could have told. Ishonchli xulosa must have bilan beriladi."
       },
       {
         "q": "can't have + V3 qanday ma'no beradi?",
@@ -1709,7 +1826,9 @@
           "...kerak edi",
           "...bo'lishi aniq"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "can't have + V3 — ...gan bo'lishi mumkin emas: She can't have done it — she was with me."
       },
       {
         "q": "He ___ taken the keys. They're still here. → To'g'ri qaysi?",
@@ -1719,17 +1838,21 @@
           "might have",
           "can't have"
         ],
-        "a": 3
+        "a": 3,
+        "rule": 1,
+        "why": "Kalitlar joyida, demak ularni olgan bo'lishi mumkin emas: can't have taken. must have teskari ma'no beradi."
       },
       {
-        "q": "The lights are on. He ___ left.",
+        "q": "He ___ left — I can see him in his office. (mumkin emas)",
         "opts": [
           "can't have",
           "must have",
           "might have",
           "should have"
         ],
-        "a": 0
+        "a": 0,
+        "rule": 1,
+        "why": "Uni xonasida ko'rib turibmiz, demak ketgan bo'lishi mumkin emas: can't have left."
       },
       {
         "q": "She looks tired. She ___ worked all night. (ehtimol 50%)",
@@ -1739,17 +1862,21 @@
           "should have",
           "can't have"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "50% — balki tuni bilan ishlagandir: might have. must have albatta degan ishonchni bildiradi."
       },
       {
         "q": "I feel bad. I ___ helped him more. (afsus)",
         "opts": [
           "must have",
           "should have",
-          "could have",
+          "can't have",
           "might have"
         ],
-        "a": 1
+        "a": 1,
+        "rule": 1,
+        "why": "Yordam berish kerak edi, lekin berilmagan: should have. might have esa ehtimol uchun."
       }
     ],
     "vocabulary": [
