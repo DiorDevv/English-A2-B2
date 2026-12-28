@@ -150,43 +150,6 @@ const xpEngine = (() => {
     return result;
   }
 
-  /* ── Lesson-Scroll Detection for Theory ── */
-  let theoryScrollFired = {};
-  function observeTheoryScroll(lessonId) {
-    if (theoryScrollFired[lessonId]) return;
-    const panel = document.getElementById('panel-theory');
-    if (!panel) return;
-    let fired = false;
-    const handler = function() {
-      if (fired) return;
-      const scrollBottom = panel.scrollHeight - panel.scrollTop - panel.clientHeight;
-      if (scrollBottom < 60) {
-        fired = true;
-        theoryScrollFired[lessonId] = true;
-        awardOnce(lessonId, 'theory_scroll', 'theory', 2, 'Nazariya o\'qildi (scroll)');
-        panel.removeEventListener('scroll', handler);
-      }
-    };
-    panel.addEventListener('scroll', handler, { passive: true });
-    setTimeout(() => { if (!fired) { panel.removeEventListener('scroll', handler) } }, 60000);
-  }
-
-  /* ── Audio Click Tracking for Examples ── */
-  let examplesAudioFired = {};
-  function trackExampleAudio(lessonId) {
-    if (examplesAudioFired[lessonId]) return;
-    const handler = function(e) {
-      const btn = e.target.closest('[onclick*="speakText"]');
-      if (btn) {
-        examplesAudioFired[lessonId] = true;
-        awardOnce(lessonId, 'examples_audio', 'examples', 2, 'Misollar tinglandi');
-        document.removeEventListener('click', handler);
-      }
-    };
-    document.addEventListener('click', handler);
-    setTimeout(() => { document.removeEventListener('click', handler) }, 60000);
-  }
-
   const RULES = {
     theory: { amount: 2, source: 'theory', desc: 'Nazariyani o\'qish' },
     examples: { amount: 2, source: 'examples', desc: 'Misollarni ko\'rish' },
@@ -216,8 +179,7 @@ const xpEngine = (() => {
   return {
     getTotal, getLevel, getWeekly, getTodayXP, getStats, getSources, getLog,
     addTotal, award, awardOnce, RULES, LEVELS, getDaily, canEarn,
-    canClaim, isClaimed, markClaimed,
-    observeTheoryScroll, trackExampleAudio
+    canClaim, isClaimed, markClaimed
   }
 })();
 

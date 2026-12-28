@@ -12,7 +12,7 @@ function toggleVocabWord(lessonId,word){
     else if(cur==='review'){delete d[word]}
     else{d[word]='known';srsReview(lessonId,word,4)}
     localStorage.setItem(key,JSON.stringify(d));
-    renderTheory();
+    LessonPlayer.refresh(true);
   }catch(e){console.error('toggleVocabWord error:',e)}
 }
 function showVocabCards(){
@@ -47,7 +47,7 @@ function showVocabCards(){
           <button class="toolbar-btn" style="flex:1" onclick="window.__vocabNav(1)" ${idx>=total-1?'disabled':''}>Keyingi ▶</button>
         </div>
         <div style="margin-top:.5rem;height:4px;background:var(--c-line);border-radius:2px;overflow:hidden"><div style="height:100%;width:${(known/total*100)}%;background:var(--green);border-radius:2px;transition:width .3s"></div></div>
-        <button class="toolbar-btn" style="width:100%;margin-top:6px;color:var(--text3);font-size:var(--fs-xs)" onclick="document.getElementById('vocabModal')?.remove();renderTheory()">Darsga qaytish</button>
+        <button class="toolbar-btn" style="width:100%;margin-top:6px;color:var(--text3);font-size:var(--fs-xs)" onclick="document.getElementById('vocabModal')?.remove();LessonPlayer.refresh(true)">Darsga qaytish</button>
       </div>`;
     let modal=document.getElementById('vocabModal');
     if(!modal){modal=document.createElement('div');modal.id='vocabModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal);}
