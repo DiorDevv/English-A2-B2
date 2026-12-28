@@ -356,7 +356,10 @@ window.submitQuiz=function(){
   recordScore(l.id,pct);
   xpAward('quiz',l.title+' — test',pct);
   if(pct>=100)xpAward('quizPerfect',l.title+' — mukammal test');
-  if(pct>=PASS&&!isDone(l.id)){setDone(l.id);celebrate()} // Natija ekranining o'zi aytadi
+  if(pct>=PASS){
+    if(isDone(l.id))noteDone(l.id); // XP va tabrik takrorlanmaydi, faqat vaqti yoziladi
+    else{setDone(l.id);celebrate()} // Natija ekranining o'zi aytadi
+  }
   if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast(n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}
   S.complete(l.id,'test','natija');
   openLesson(l.id,'natija');

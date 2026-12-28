@@ -8,6 +8,7 @@ const SEC = 1000, MIN = 60 * SEC, DAY = '2026-01-15';
 const T0 = Date.parse(DAY + 'T09:00:00Z');
 const ACH = ['first_lesson', 'perfect_quiz', 'first_speak', 'streak_3'];
 const isPost = c => c.path === '/progress' && c.method === 'POST';
+const isStart = c => c.path === '/progress/update-start-lesson';
 const pos = (t, step = 'sozlar') => ({ r: 1, t, step, at: {}, seen: ['qoida'], qs: 0 });
 afterEach(closeAll);
 
@@ -22,9 +23,10 @@ function resetServer(state = {}) {
   const server = fakeServer({ 1: { startLesson: 4, xp: 40, achievements: ACH, ...state } });
   const s = server.state(1);
   server.intercept = c => {
-    if (!isPost(c)) return;
+    if (!isPost(c) && !isStart(c)) return;
     const at = s.progress?.stats?.resetAt, map = s.progress?.stats?.resetMap;
     if (at && !(c.body.resetAt >= at)) return { status: 409, body: { error: 'x', stale: true, resetAt: at } };
+    if (isStart(c)) return;
     const res = saveProgress(s, c.body);
     if (at && s.progress.stats) Object.assign(s.progress.stats, { resetAt: at }, map && { resetMap: map });
     return res;
@@ -169,6 +171,66 @@ describe('boshlash darsi o\'zgarganda', () => {
     expect(app.getJson('eng_xpClaims')).toEqual({ '1_quiz': 1 });
     expect([app.get('eng_xp'), app.get('eng_startLesson')]).toEqual(['5', '2']);
     expect(server.state(1).done).toEqual([1]);
+  });
+});
+
+describe('tozalashdan bexabar ochiq sahifa', () => {
+  const partial = (from, at) => ({ resetAt: at, resetMap: { all: 0, ...Object.fromEntries(Array.from({ length: 23 - from }, (_, i) => [from + i, at])) } });
+  const online = () => resetServer({ done: [1, 2, 3], progress: { done: [1, 2, 3], stats: OLD().eng_appStats } });
+
+  it('avval tugagan dars testi qayta topshirilsa: ball ham, done ham qoladi, XP takrorlanmaydi', async () => {
+    const server = online();
+    const app = await open(server, { ...OLD(), eng_xpClaims: { '1_quiz': 1, '1_quizPerfect': 1, '1_lessonDone': 1 } }, { hash: '#lesson-1/test' });
+    await app.advance(MIN);
+    server.reset(T0 + MIN);
+    await app.advance(SEC);
+    const xp = app.get('eng_xp');
+    app.run('currentLesson.quiz.forEach((q,i)=>selectQuiz(i,q.a));submitQuiz()');
+    expect(app.get('eng_xp')).toBe(xp);
+    await app.advance(2 * MIN);
+    expect(server.state(1).done).toEqual([1]);
+    expect(server.state(1).progress.stats.scores).toEqual({ 1: 100 });
+    expect(local(app).done).toEqual([1]);
+    expect(server.state(1).xp).toBe(40);
+  });
+
+  it('admin tushirgan boshlash darsini qayta ko\'tarmaydi va so\'rov aylanib qolmaydi', async () => {
+    const server = online(), s = server.state(1);
+    const app = await open(server);
+    await app.advance(MIN);
+    Object.assign(s, { done: [1], startLesson: 2, xp: 5, progress: { done: [1], stats: { scores: { 1: 90 }, ...partial(2, T0 + MIN) } } });
+    await app.advance(SEC);
+    app.run('setDone(4)');
+    await app.advance(10 * MIN);
+    expect(s.startLesson).toBe(2);
+    expect(app.get('eng_startLesson')).toBe('2');
+    expect(s.done.sort()).toEqual([1, 4]); // yangi harakat yo'qolmaydi
+    expect(app.calls.filter(isStart)).toHaveLength(1);
+  });
+
+  it('tozalashdan keyin boshlash darsining o\'zi tugatilsa, keyingisi serverda ham ochiladi', async () => {
+    const server = online();
+    const app = await open(server);
+    await app.advance(MIN);
+    server.reset(T0 + MIN);
+    await app.advance(SEC);
+    app.run('setDone(4)');
+    await app.advance(MIN);
+    expect(app.calls.filter(isStart).map(c => c.body)).toEqual([{ startLesson: 5 }, { startLesson: 5, resetAt: T0 + MIN }]);
+    expect(server.state(1).startLesson).toBe(5);
+  });
+
+  it('server doim 409 qaytarsa ham bir marta qayta uriniladi', async () => {
+    const server = online(), inner = server.intercept;
+    const app = await open(server);
+    await app.advance(MIN);
+    server.reset(T0 + MIN);
+    server.intercept = c => (isStart(c) ? { status: 409, body: { error: 'x', stale: true } } : inner(c));
+    await app.advance(SEC);
+    app.run('setDone(4)');
+    await app.advance(10 * MIN);
+    expect(app.calls.filter(isStart)).toHaveLength(2);
+    expect(server.state(1).done).toEqual([4]);
   });
 });
 

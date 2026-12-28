@@ -45,6 +45,8 @@ const { db, pool } = vi.hoisted(() => {
       u.achievements = [...new Set([...u.achievements, ...params.slice(1)])];
     } else if (sql.startsWith('UPDATE users SET xp')) {
       db.users[params[1]].xp = params[0];
+    } else if (sql.startsWith('UPDATE users SET start_lesson')) {
+      db.users[params[1]].startLesson = params[0];
     } else throw new Error('Kutilmagan SQL: ' + sql);
     return { rows: [] };
   };
@@ -154,6 +156,32 @@ describe('POST /progress: admin tozalagandan keyin', () => {
     db.users[userId].progress = {};
     await post({ stats: { scores: { 1: 5 }, resetAt: 9e15 } });
     expect(db.users[userId].progress.stats).toEqual({ scores: { 1: 5 } });
+  });
+});
+
+describe('PUT /progress/update-start-lesson', () => {
+  const put = body => request(app).put('/progress/update-start-lesson').set('Authorization', `Bearer ${tokenFor(userId)}`).send(body);
+  const start = () => db.users[userId].startLesson;
+
+  it('tozalash bo\'lmagan bo\'lsa resetAt\'siz (v31) ham yoziladi', async () => {
+    const res = await put({ startLesson: 7 });
+    expect([res.status, res.body]).toEqual([200, { saved: true, startLesson: 7 }]);
+    expect(start()).toBe(7);
+  });
+
+  it.each([[{}], [{ resetAt: 4999 }]])('tozalashdan bexabar qurilma %j: 409, dars o\'zgarmaydi', async extra => {
+    db.users[userId].progress = { stats: { resetAt: 5000 } };
+    const res = await put({ startLesson: 9, ...extra });
+    expect(res.status).toBe(409);
+    expect(res.body).toMatchObject({ stale: true, resetAt: 5000 });
+    expect(start()).toBe(3);
+    expect((await put({ startLesson: 9, resetAt: 5000 })).status).toBe(200);
+    expect(start()).toBe(9);
+  });
+
+  it.each([2.5, '5', 0, 23, null, [4]])('%j: 400', async startLesson => {
+    expect((await put({ startLesson })).status).toBe(400);
+    expect(start()).toBe(3);
   });
 });
 

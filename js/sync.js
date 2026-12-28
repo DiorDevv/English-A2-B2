@@ -35,6 +35,10 @@ function noteSince(mutate){
   }catch(e){console.warn('Harakat vaqti saqlanmadi:',e)}
 }
 
+/* Dars tugatildi. Avval tugagan dars qayta topshirilganda ham yoziladi: qurilma tozalashdan bexabar bo'lsa,
+   lokal belgi eskisidan qolgan bo'ladi va yangi natija shu vaqt orqali saqlanadi */
+function noteDone(id){noteSince((j,t)=>{j.d[id]=t})}
+
 function scheduleSync(ms){
   if(_syncTimer)clearTimeout(_syncTimer);
   _syncTimer=setTimeout(()=>{_syncTimer=null;pushProgress()},ms);
@@ -274,7 +278,10 @@ function applyServerProgress(d,stable,fresh){
   if(reset){
     if(sxp!==null)xp=Math.min(sxp+reset.gain,XP_MAX);
     if(start){
-      localStorage.setItem('eng_startLesson',String(Math.max(start,...reset.reDone.filter(id=>id>=start).map(id=>Math.min(id+1,LESSON_COUNT)))));
+      // Admin qo'ygan darsdan boshlab, faqat ketma-ket qayta tugatilgan darslar keyingisini ochadi
+      let next=start;
+      while(next<LESSON_COUNT&&reset.reDone.includes(next))next++;
+      localStorage.setItem('eng_startLesson',String(next));
       ackStart(start);
     }
   }else if(start){
@@ -326,6 +333,23 @@ function fetchProgress(){
   return _pulling;
 }
 
+/* Ochilgan darsni serverga yozadi. 409 = admin tozalagan, bu qurilma bilmagan: server holati olinadi va
+   shundan keyin ham lokal dars oldinda bo'lsa, bir marta qayta yuboriladi */
+async function pushStart(n,again){
+  const body={startLesson:n};
+  if(getResetAck())body.resetAt=getResetAck();
+  try{
+    const r=await af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify(body)},{silent:true});
+    if(r&&r.saved)ackStart(n);
+  }catch(e){
+    if(!e||e.status!==409||again)return;
+    if(_pulling)await _pulling; // tozalashdan oldin so'ralgan bo'lishi mumkin
+    if(!await fetchProgress())return;
+    const local=parseInt(localStorage.getItem('eng_startLesson'))||1;
+    if(local>(parseInt(localStorage.getItem(START_ACK_KEY))||0))await pushStart(local,true);
+  }
+}
+
 /* Oldingi sahifada yuborilmay qolgan o'zgarish */
 if(getDirty())scheduleSync(SYNC_SOON);
 
@@ -336,7 +360,7 @@ if(getDirty())scheduleSync(SYNC_SOON);
       setSpeakDone(id);
     }
     const wasDone = isDone(id);
-    if(!wasDone)noteSince((j,t)=>{j.d[id]=t});
+    noteDone(id);
     _sD(id);markDirty();
     if (!wasDone) {
       var les=(window.ALL_LESSONS_DATA||[]).find(function(l){return l.id===id});
@@ -345,7 +369,7 @@ if(getDirty())scheduleSync(SYNC_SOON);
       if (sl > 0 && id >= sl) {
         const next = Math.min(id + 1, LESSON_COUNT); // oxirgi darsdan keyingisi yo'q
         localStorage.setItem('eng_startLesson', String(next));
-        af('/progress/update-start-lesson', {method:'PUT', body:JSON.stringify({startLesson: next})}, {silent:true}).then(r=>{if(r&&r.saved)ackStart(next)}).catch(()=>{});
+        pushStart(next);
       }
     }
     updateNavBtns();

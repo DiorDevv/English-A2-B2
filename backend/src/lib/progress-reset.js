@@ -13,6 +13,9 @@ export const resetAtOf=stats=>isObj(stats)?ms(stats.resetAt):0;
 /* true = the sender has not seen the latest reset, so its done/stats may be the erased ones */
 export function isStaleSave(stats,ack){const at=resetAtOf(stats);return at>0&&ms(ack)<at}
 
+/* 409 body: nothing was written, the client has to pull first */
+export const staleReply=stats=>({error:'Natijalar yangilangan, sahifani qayta oching',stale:true,resetAt:resetAtOf(stats)});
+
 /* Only an admin reset writes the marker: whatever the client sent is replaced by the stored one */
 export function keepMarker(sent,stored){
   const {resetAt,resetMap,...out}=sent;

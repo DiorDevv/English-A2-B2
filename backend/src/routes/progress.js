@@ -2,7 +2,7 @@ import { Router } from 'express';
 import pool from '../db/pool.js';
 import { auth } from '../middleware/auth.js';
 import {cacheGet,cacheSet} from '../lib/cache.js';
-import {resetAtOf,isStaleSave,keepMarker,lockProgress} from '../lib/progress-reset.js';
+import {resetAtOf,isStaleSave,staleReply,keepMarker,lockProgress} from '../lib/progress-reset.js';
 import logger from '../lib/logger.js';
 
 const router = Router();
@@ -59,7 +59,7 @@ router.post('/', async (req, res) => {
       if (isStaleSave(stored, req.body.resetAt)) {
         // An admin erased the results and this device does not know it yet: nothing is written, it has to pull first
         await client.query('ROLLBACK');
-        return res.status(409).json({ error: 'Natijalar yangilangan, sahifani qayta oching', stale: true, resetAt: resetAtOf(stored) });
+        return res.status(409).json(staleReply(stored));
       }
       if (patch.stats) patch.stats = keepMarker(patch.stats, stored);
       if (Object.keys(patch).length) {
@@ -134,9 +134,25 @@ router.post('/current-lesson', async (req, res) => {
 router.put('/update-start-lesson', async (req, res) => {
   try {
     const { startLesson } = req.body;
-    if (!startLesson || startLesson < 1 || startLesson > 22) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
-    await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
-    res.json({ saved: true, startLesson });
+    if (!Number.isInteger(startLesson) || startLesson < 1 || startLesson > 22) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      // Same rule as POST /: a device that missed the reset must not raise the start lesson an admin has lowered
+      const stored = (await lockProgress(client, [req.user.id]))[0]?.progress_data?.stats;
+      if (isStaleSave(stored, req.body.resetAt)) {
+        await client.query('ROLLBACK');
+        return res.status(409).json(staleReply(stored));
+      }
+      await client.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
+      await client.query('COMMIT');
+      res.json({ saved: true, startLesson });
+    } catch (e) {
+      await client.query('ROLLBACK');
+      throw e;
+    } finally {
+      client.release();
+    }
   } catch (err) {
     logger.error('Update start lesson error:', err);
     res.status(500).json({ error: 'Server error' });
