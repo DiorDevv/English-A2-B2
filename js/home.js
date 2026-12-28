@@ -63,7 +63,7 @@ function renderHero(a){
     const where=a.retake?'test 80% ga yetmadi':!a.started?'keyingi dars':place?`${place.name} bosqichida to'xtagansiz`:'boshlangan';
     return`<p class="muted">${a.id}-dars, ${where}</p>
       <h1 lang="en"${l.title.length>18?' class="is-long"':''}>${esc(l.title)}</h1><p class="hm-uz">${esc(l.uzbekTitle||'')}</p>
-      <div class="hm-go">${nextButton(a)}<span class="muted">${a.retake?`${typeof best==='number'?`Eng yaxshi natija ${Math.round(best)}%. `:''}Dars tugashi uchun 80% kerak.`:place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.got?`<span data-answered="${a.id}">${answeredText(place)}</span>`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
+      <div class="hm-go">${nextButton(a)}<span class="muted">${a.retake?`${typeof best==='number'?`Eng yaxshi natija ${Math.round(best)}%. `:''}Dars tugashi uchun 80% kerak.`:place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.got?`<span data-answered="${a.id}">${answeredText(place)}</span>`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 35 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
   }
   const cert='data-home="cert" data-scope="all"';
   return`<p class="muted">${all} ta darsning hammasi tugadi</p>
