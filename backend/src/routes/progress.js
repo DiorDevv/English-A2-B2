@@ -1,18 +1,17 @@
 import { Router } from 'express';
 import pool from '../db/pool.js';
 import { auth } from '../middleware/auth.js';
-import {cacheGet,cacheSet,cacheDel} from '../lib/cache.js';
+import {cacheGet,cacheSet} from '../lib/cache.js';
 import logger from '../lib/logger.js';
 
 const router = Router();
 router.use(auth);
 
+const isArrayOrNil = v => v == null || Array.isArray(v);
+const isObjectOrNil = v => v == null || (typeof v === 'object' && !Array.isArray(v));
+
 router.get('/', async (req, res) => {
   try {
-    const cacheKey=`progress:${req.user.id}`;
-    const cached=await cacheGet(cacheKey);
-    if(cached) return res.json(cached);
-
     const {rows}=await pool.query(`
       SELECT u.xp, u.start_lesson, up.progress_data,
         COALESCE((SELECT json_agg(lesson_id) FROM lesson_progress WHERE user_id=$1 AND completed=true),'[]'::json) as done,
@@ -24,15 +23,13 @@ router.get('/', async (req, res) => {
 
     if(!rows.length) return res.status(404).json({error:'User topilmadi'});
     const r=rows[0];
-    const result={
+    res.json({
       progress:r.progress_data||null,
       done:r.done||[],
       xp:r.xp||0,
       achievements:r.achievements||[],
       startLesson:r.start_lesson||1
-    };
-    await cacheSet(cacheKey,result,10);
-    res.json(result);
+    });
   } catch (err) {
     logger.error('Progress get error:', err);
     res.status(500).json({ error: 'Server error' });
@@ -42,24 +39,31 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const { done, stats, speakHistory, currentLesson, xp, achievements } = req.body;
-    const merged = {
-      done: done || [],
-      stats: stats || {},
-      speakHistory: speakHistory || [],
-      currentLesson: currentLesson !== undefined ? currentLesson : null
-    };
+    if (!isArrayOrNil(done) || !isArrayOrNil(speakHistory) || !isObjectOrNil(stats) || !isObjectOrNil(currentLesson)) {
+      return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
+    }
+    // Only the fields that were sent are written, so a partial save keeps the rest.
+    // null counts as "not sent", except for currentLesson, where it clears the value.
+    const patch = {};
+    if (done != null) patch.done = done;
+    if (stats != null) patch.stats = stats;
+    if (speakHistory != null) patch.speakHistory = speakHistory;
+    if (currentLesson !== undefined) patch.currentLesson = currentLesson;
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query(
-        `INSERT INTO user_progress (user_id, progress_data)
-         VALUES ($1, $2)
-         ON CONFLICT (user_id)
-         DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
-        [req.user.id, JSON.stringify(merged)]
-      );
-      if (done && Array.isArray(done) && done.length) {
-        const validDone = done.filter(id => Number.isInteger(id) && id >= 1 && id <= 22);
+      if (Object.keys(patch).length) {
+        await client.query(
+          `INSERT INTO user_progress (user_id, progress_data)
+           VALUES ($1, $2)
+           ON CONFLICT (user_id)
+           DO UPDATE SET progress_data = COALESCE(user_progress.progress_data, '{}'::jsonb) || $2::jsonb, updated_at = NOW()`,
+          [req.user.id, JSON.stringify(patch)]
+        );
+      }
+      if (done && done.length) {
+        // Deduplicated: ON CONFLICT DO UPDATE fails if one INSERT holds the same row twice.
+        const validDone = [...new Set(done.filter(id => Number.isInteger(id) && id >= 1 && id <= 22))];
         if (validDone.length) {
           const values = validDone.map((_, i) => `($1, $${i + 2}, true, NOW())`).join(',');
           await client.query(
@@ -84,7 +88,6 @@ router.post('/', async (req, res) => {
         );
       }
       await client.query('COMMIT');
-      await cacheDel(`progress:${req.user.id}`);
       res.json({ saved: true });
     } catch (e) {
       await client.query('ROLLBACK');
@@ -108,10 +111,9 @@ router.post('/current-lesson', async (req, res) => {
       `INSERT INTO user_progress (user_id, progress_data)
        VALUES ($1, $2)
        ON CONFLICT (user_id)
-       DO UPDATE SET progress_data = user_progress.progress_data || $2::jsonb, updated_at = NOW()`,
+       DO UPDATE SET progress_data = COALESCE(user_progress.progress_data, '{}'::jsonb) || $2::jsonb, updated_at = NOW()`,
       [req.user.id, JSON.stringify(progressData)]
     );
-    await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true });
   } catch (err) {
     logger.error('Current lesson error:', err);
@@ -124,7 +126,6 @@ router.put('/update-start-lesson', async (req, res) => {
     const { startLesson } = req.body;
     if (!startLesson || startLesson < 1 || startLesson > 22) return res.status(400).json({ error: 'Noto\'g\'ri qiymat' });
     await pool.query('UPDATE users SET start_lesson = $1 WHERE id = $2', [startLesson, req.user.id]);
-    await cacheDel(`progress:${req.user.id}`);
     res.json({ saved: true, startLesson });
   } catch (err) {
     logger.error('Update start lesson error:', err);
@@ -193,7 +194,6 @@ router.post('/achievements', async (req, res) => {
       'SELECT achievement_id FROM user_achievements WHERE user_id = $1',
       [req.user.id]
     );
-    await cacheDel(`progress:${req.user.id}`);
     res.json({ achievements: rows.map(r => r.achievement_id) });
   } catch (err) {
     logger.error('Achievements error:', err);
