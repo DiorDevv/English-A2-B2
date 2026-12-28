@@ -647,7 +647,7 @@
         "opts": [
           "Chunki I bilan is ishlatilmaydi",
           "Chunki bu past simple",
-          "Chunki answer so'z noto'g'ri",
+          "Chunki answer so'zi noto'g'ri",
           "Chunki know — state verb, -ing bo'lmaydi"
         ],
         "a": 3,
@@ -1129,7 +1129,7 @@
           "She working at home this week",
           "She work at home this week",
           "She is working at home this week",
-          "Birinchi variant to'g'ri"
+          "Berilgan gap to'g'ri"
         ],
         "a": 2,
         "rule": 1,
@@ -1414,7 +1414,7 @@
       "Zero article (artiklsiz) qachon ishlatilishini bilish",
       "Eng keng tarqalgan article xatolarini tuzatish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  O'zbek tilida <strong>artikl (article)</strong> tushunchasi yo'q. Shuning uchun o'zbek o'quvchilari uchun <strong>a, an, the</strong> ni to'g'ri ishlatish eng qiyin mavzulardan biri. Artikllar — bu ot oldidan kelib, u ot haqida qanchalik ma'lumot borligini ko'rsatadigan so'zlar.\n</div>\n<div class=\"section-label\">📌 Artikl turlari</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">A / AN</div>\n    <div class=\"use-title\">Noaniq (indefinite) artikl</div>\n    <div class=\"use-desc\">Birinchi marta eslatilayotgan narsa yoki odam. <strong>a</strong> — undosh tovush oldidan, <strong>an</strong> — unli tovush oldidan.</div>\n    <span class=\"ex-sentence\">I saw <strong>a</strong> dog. (birinchi marta)</span>\n    <span class=\"ex-sentence\">She ate <strong>an</strong> apple. (unli: a-e-i-o-u)</span>\n    <span class=\"ex-sentence\">He is <strong>a</strong> teacher. (kasb-hunar)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">THE</div>\n    <div class=\"use-title\">Aniq (definite) artikl</div>\n    <div class=\"use-desc\">Suhbatdoshga ma'lum bo'lgan narsa yoki ilgari eslatilgan. Yagona va o'ziga xos narsalar.</div>\n    <span class=\"ex-sentence\">I saw a dog. <strong>The</strong> dog was black. (takror)</span>\n    <span class=\"ex-sentence\"><strong>The</strong> sun is bright. (yagona)</span>\n    <span class=\"ex-sentence\">Close <strong>the</strong> door. (ma'lum eshik)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero Article (∅)</div>\n    <div class=\"use-title\">Artiklsiz</div>\n    <div class=\"use-desc\">Ko'plikdagi umumiy narsalar, ismlar, mamlakatlar, mavhum tushunchalar.</div>\n    <span class=\"ex-sentence\"><strong>∅</strong> Dogs are animals. (umumiy)</span>\n    <span class=\"ex-sentence\">I live in <strong>∅</strong> Tashkent. (shahar nomi)</span>\n    <span class=\"ex-sentence\">She likes <strong>∅</strong> music. (mavhum)</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 a vs an — Qaysi birini tanlash?</div>\n<table class=\"structure-table\">\n  <tr><th>Artikl</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>a</strong></td><td>Undosh tovush oldidan</td><td>a book, a car, a university (yoo-ni-ver-si-ti), a European</td></tr>\n  <tr><td><strong>an</strong></td><td>Unli tovush oldidan</td><td>an apple, an hour (our — unli), an elephant, an honest man</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim: tovushga qarang, harfga EMAS!</strong><br>\n  ✅ <strong>a university</strong> — 'university' u bilan boshlansa ham, tovushi 'yoo' (undosh)<br>\n  ✅ <strong>an hour</strong> — 'hour' h bilan boshlansa ham, tovushi 'our' (unli)<br>\n  ❌ <strong>a apple</strong> → an apple<br>\n  ❌ <strong>an university</strong> → a university</div>\n</div>\n<div class=\"section-label\">📌 The qachon ishlatiladi va ishlatilmaydi</div>\n<table class=\"structure-table\">\n  <tr><th>The ishlatiladi</th><th>The ishlatilmaydi</th></tr>\n  <tr><td>Yagona narsalar: <em>the sun, the moon</em></td><td>Ismlar: <em>∅ Akbar, ∅ London</em></td></tr>\n  <tr><td>Ilgari aytilgan: <em>a cat → the cat</em></td><td>Mamlakatlar (ko'pchilik): <em>∅ Uzbekistan, ∅ France</em></td></tr>\n  <tr><td>Superlativ: <em>the best, the tallest</em></td><td>Ko'plik umumiy: <em>∅ Cats are cute</em></td></tr>\n  <tr><td>Dengiz/daryo: <em>the Nile, the Atlantic</em></td><td>Mavhum: <em>∅ Love is beautiful</em></td></tr>\n  <tr><td>Ma'lum narsa: <em>Close the door</em></td><td>Ovqat va muassasa (o'z vazifasida): <em>∅ Breakfast is ready, go to ∅ school, in ∅ hospital (bemor)</em></td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Oltin qoida:</strong> Birinchi marta eslatish → <strong>a/an</strong>. Takrorlash → <strong>the</strong>. Umumiy gapirish → <strong>artiklsiz</strong>.</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  O'zbek tilida <strong>artikl (article)</strong> tushunchasi yo'q. Shuning uchun o'zbek o'quvchilari uchun <strong>a, an, the</strong> ni to'g'ri ishlatish eng qiyin mavzulardan biri. Artikllar — bu ot oldidan kelib, u ot haqida qanchalik ma'lumot borligini ko'rsatadigan so'zlar.\n</div>\n<div class=\"section-label\">📌 Artikl turlari</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">A / AN</div>\n    <div class=\"use-title\">Noaniq (indefinite) artikl</div>\n    <div class=\"use-desc\">Birinchi marta eslatilayotgan narsa yoki odam. <strong>a</strong> — undosh tovush oldidan, <strong>an</strong> — unli tovush oldidan.</div>\n    <span class=\"ex-sentence\">I saw <strong>a</strong> dog. (birinchi marta)</span>\n    <span class=\"ex-sentence\">She ate <strong>an</strong> apple. (unli: a-e-i-o-u)</span>\n    <span class=\"ex-sentence\">He is <strong>a</strong> teacher. (kasb-hunar)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">THE</div>\n    <div class=\"use-title\">Aniq (definite) artikl</div>\n    <div class=\"use-desc\">Suhbatdoshga ma'lum bo'lgan narsa yoki ilgari eslatilgan. Yagona va o'ziga xos narsalar.</div>\n    <span class=\"ex-sentence\">I saw a dog. <strong>The</strong> dog was black. (takror)</span>\n    <span class=\"ex-sentence\"><strong>The</strong> sun is bright. (yagona)</span>\n    <span class=\"ex-sentence\">Close <strong>the</strong> door. (ma'lum eshik)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero Article (∅)</div>\n    <div class=\"use-title\">Artiklsiz</div>\n    <div class=\"use-desc\">Ko'plikdagi umumiy narsalar, ismlar, mamlakatlar, mavhum tushunchalar.</div>\n    <span class=\"ex-sentence\"><strong>∅</strong> Dogs are animals. (umumiy)</span>\n    <span class=\"ex-sentence\">I live in <strong>∅</strong> Tashkent. (shahar nomi)</span>\n    <span class=\"ex-sentence\">She likes <strong>∅</strong> music. (mavhum)</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 a vs an — Qaysi birini tanlash?</div>\n<table class=\"structure-table\">\n  <tr><th>Artikl</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>a</strong></td><td>Undosh tovush oldidan</td><td>a book, a car, a university (yoo-ni-ver-si-ti), a European</td></tr>\n  <tr><td><strong>an</strong></td><td>Unli tovush oldidan</td><td>an apple, an hour (our — unli), an elephant, an honest man</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim: tovushga qarang, harfga EMAS!</strong><br>\n  ✅ <strong>a university</strong> — 'university' u bilan boshlansa ham, tovushi 'yoo' (undosh)<br>\n  ✅ <strong>an hour</strong> — 'hour' h bilan boshlansa ham, tovushi 'our' (unli)<br>\n  ❌ <strong>a apple</strong> → an apple<br>\n  ❌ <strong>an university</strong> → a university</div>\n</div>\n<div class=\"section-label\">📌 The qachon ishlatiladi va ishlatilmaydi</div>\n<table class=\"structure-table\">\n  <tr><th>The ishlatiladi</th><th>The ishlatilmaydi</th></tr>\n  <tr><td>Yagona narsalar: <em>the sun, the moon</em></td><td>Ismlar: <em>∅ Akbar, ∅ London</em></td></tr>\n  <tr><td>Ilgari aytilgan: <em>a cat → the cat</em></td><td>Mamlakatlar (ko'pchilik): <em>∅ Uzbekistan, ∅ France</em></td></tr>\n  <tr><td>Superlativ: <em>the best, the tallest</em></td><td>Ko'plik umumiy: <em>∅ Cats are cute</em></td></tr>\n  <tr><td>Dengiz/daryo: <em>the Nile, the Atlantic</em></td><td>Mavhum: <em>∅ Love is beautiful</em></td></tr>\n  <tr><td>Ma'lum narsa: <em>Close the door</em></td><td>Ovqat va muassasa (o'z vazifasida): <em>∅ Breakfast is ready, go to ∅ school, in ∅ hospital (bemor, Britaniya inglizchasida)</em></td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Oltin qoida:</strong> Birinchi marta eslatish → <strong>a/an</strong>. Takrorlash → <strong>the</strong>. Umumiy gapirish → <strong>artiklsiz</strong>.</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "I saw a dog. A dog was big.",
@@ -1613,7 +1613,7 @@
           {
             "q": "___ breakfast is ready.",
             "a": "—",
-            "why": "breakfast — ovqat nomi, u artiklsiz keladi: Breakfast is ready. Oldiga the qo'yilmaydi."
+            "why": "breakfast — ovqat nomi. Ovqat nomlari odatda artiklsiz keladi: Breakfast is ready."
           },
           {
             "q": "I go to ___ school by bus.",
@@ -1623,7 +1623,7 @@
           {
             "q": "___ Mount Everest is very high.",
             "a": "—",
-            "why": "Mount Everest — atoqli nom. London yoki Akbar kabi nomlar oldidan artikl qo'yilmaydi."
+            "why": "Mount Everest — bitta tog'ning nomi, atoqli ot. Mount bilan boshlangan tog' nomiga artikl qo'yilmaydi."
           },
           {
             "q": "She loves ___ cats. (umumiy)",
@@ -1631,9 +1631,9 @@
             "why": "U umuman mushuklarni yaxshi ko'radi. the cats desak, faqat ma'lum mushuklar tushuniladi."
           },
           {
-            "q": "He is in ___ hospital. (bemor sifatida)",
+            "q": "He is in ___ hospital. (bemor, Britaniya inglizchasi)",
             "a": "—",
-            "why": "Bemor bo'lib yotish — in hospital, artiklsiz. go to school ham xuddi shunday ibora."
+            "why": "Bemor bo'lib yotish Britaniya inglizchasida artiklsiz: in hospital. Amerikaliklar in the hospital deydi."
           }
         ]
       }
@@ -3800,7 +3800,7 @@
       "might bilan ehtimollik bildirishni o'rganish",
       "Modal fe'llarning asosiy qoidalarini tushunish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (Present Perfect).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Zaif (30-40%)</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>O'rtacha (50%)</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Mumkin (50-60%)</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (Present Perfect).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Balki, ishonch kamroq</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>Balki, might dan biroz kuchliroq</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Balki, bo'lishi mumkin</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "She can speaks three languages.",
@@ -3821,8 +3821,8 @@
     "tips": [
       "can — hozirgi qobiliyat va norasmiy ruxsat",
       "could — o'tmishdagi qobiliyat, muloyim so'rov",
-      "may — rasmiy ruxsat, ehtimol (50%)",
-      "might — zaif ehtimol (30-40%)"
+      "may — rasmiy ruxsat, ehtimol (balki)",
+      "might — may dan biroz zaifroq ehtimol"
     ],
     "formulas": [
       {
@@ -3945,10 +3945,16 @@
             "why": "May I...? — rasmiy ruxsat so'rovi. Can kundalik, Could muloyim shakl, might esa zaif ehtimol uchun."
           },
           {
-            "q": "It ___ snow later. (zaif ehtimol, 30%)",
+            "q": "It ___ snow later. (balki, ishonchim kam)",
             "a": "might",
+            "opts": [
+              "can",
+              "can't",
+              "might",
+              "mights"
+            ],
             "rule": 4,
-            "why": "30% — zaif ehtimol, buni might bildiradi. may o'rtacha ehtimol (50%) uchun."
+            "why": "Aniq bilmaymiz, balki qor yog'ar: might. it bilan ham modal fe'lga -s qo'shilmaydi, mights degan shakl yo'q."
           }
         ]
       },
@@ -3985,7 +3991,7 @@
               "Will"
             ],
             "rule": 3,
-            "why": "Birovdan yordam so'rashda Can you yoki Could you ishlatiladi. May o'z harakatiga ruxsat so'raydi: May I...?"
+            "why": "Birovdan yordam so'rashda Can you yoki Could you ishlatiladi. May bilan esa o'zimizga ruxsat so'raymiz: May I...?"
           }
         ]
       }
@@ -4030,14 +4036,14 @@
       {
         "q": "might va may farqi:",
         "opts": [
-          "might kuchsizroq ehtimol",
+          "might odatda biroz kuchsizroq ehtimol",
           "might faqat inkorda ishlatiladi",
           "may kuchsizroq",
           "might faqat o'tmish uchun"
         ],
         "a": 0,
         "rule": 4,
-        "why": "might — zaif ehtimol (30-40%), may — o'rtacha (50%). Demak might kuchsizroq."
+        "why": "Ikkalasi ham balki degan ma'noda, farqi kichik: might odatda may dan biroz kuchsizroq ehtimolni bildiradi."
       },
       {
         "q": "He can to drive. Xato nima?",
@@ -4076,7 +4082,7 @@
         "why": "Modal fe'llar -s olmaydi: he can, she could, it may. Ega o'zgarsa ham shakl bir xil."
       },
       {
-        "q": "She ___ be at work — I'm not sure. (50% ehtimol)",
+        "q": "She ___ be at work — I'm not sure. (balki)",
         "opts": [
           "might to",
           "may",
@@ -4085,7 +4091,7 @@
         ],
         "a": 1,
         "rule": 4,
-        "why": "50% ehtimol may bilan aytiladi. Modal fe'ldan keyin to kelmaydi, shuning uchun might to be xato."
+        "why": "I'm not sure — aniq emas, balki ishdadir: may. Modal fe'ldan keyin to kelmaydi, shuning uchun might to be xato."
       }
     ],
     "vocabulary": [
@@ -4840,7 +4846,7 @@
           {
             "q": "We ___ (live) here since 2015.",
             "a": "have lived",
-            "why": "since 2015 — hali ham shu yerda yashaymiz: have lived. Yakka lived endi yashamasligini bildirardi."
+            "why": "since 2015 — o'shandan beri hali ham shu yerda yashaymiz: have lived. since 2015 bilan lived (Past Simple) kelmaydi."
           },
           {
             "q": "He ___ (just/finish) his exam.",
@@ -5371,7 +5377,7 @@
           {
             "q": "I ___ (live) in Tashkent since 2015.",
             "a": "have lived",
-            "why": "since 2015 — o'shandan beri hozirgacha: have lived. lived desak, endi yashamaydigan bo'lib chiqadi."
+            "why": "since 2015 — o'shandan beri hozirgacha: have lived. Bunday gapda Past Simple (lived) ishlatilmaydi."
           },
           {
             "q": "She ___ (move) to the US in 2010.",
@@ -5455,7 +5461,7 @@
         ],
         "a": 0,
         "rule": 1,
-        "why": "since 2020 — o'shandan hozirgacha: has lived. lived tugagan davrni bildiradi, lives esa odatni."
+        "why": "since 2020 — o'shandan beri hozirgacha, shuning uchun has lived. lived ham, lives ham bu yerda kelmaydi."
       },
       {
         "q": "I ___ (work) here since 2015. To'g'ri shakl qaysi?",
@@ -5467,7 +5473,7 @@
         ],
         "a": 2,
         "rule": 1,
-        "why": "since 2015 hozirgacha davom etayotgan ishni bildiradi: have worked. worked tugagan ish bo'lardi."
+        "why": "since 2015 hozirgacha davom etayotgan ishni bildiradi: have worked. Past Simple (worked) bu yerda kelmaydi."
       },
       {
         "q": "She ___ (graduate) in 2018. To'g'ri shakl qaysi?",
@@ -7430,7 +7436,7 @@
         "why": "if qismida Present Simple, natijada will + asl fe'l: If I study hard, I will pass."
       },
       {
-        "q": "Second Conditional da \"to be\" qanday?",
+        "q": "Rasmiy grammatikada Second Conditional da \"to be\" qanday bo'ladi?",
         "opts": [
           "were (hamma shaxs)",
           "was (hamma shaxs)",
@@ -7439,7 +7445,7 @@
         ],
         "a": 0,
         "rule": 5,
-        "why": "Type 2 da hamma shaxs bilan were ishlatiladi: If I were you. was emas."
+        "why": "Rasmiy grammatikada Type 2 da hamma shaxs bilan were ishlatiladi: If I were you, If she were here."
       },
       {
         "q": "Unless = ?",
@@ -8672,7 +8678,7 @@
       "Relative pronounlarni tushirib qoldirish qoidalarini bilish",
       "Murakkab gaplarni soddaroq qilib tuzish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun</td><td>The day when we met was rainy.</td></tr>\n  <tr><td><strong>why</strong></td><td>Sabab uchun</td><td>The reason why I called is simple.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun (that ham bo'ladi)</td><td>The day when we met was rainy.</td></tr>\n  <tr><td><strong>why</strong></td><td>Sabab uchun</td><td>The reason why I called is simple.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "The man which lives here is a doctor.",
@@ -8822,7 +8828,7 @@
             "alt": [
               "that"
             ],
-            "why": "day — vaqt, shuning uchun when: the day when we met. where esa joy uchun."
+            "why": "day — vaqt, shuning uchun when: the day when we met. Bu yerda that ham to'g'ri bo'ladi, where esa joy uchun."
           },
           {
             "q": "The boy ___ father is a pilot is in my class.",
@@ -8870,7 +8876,7 @@
             "alt": [
               "that"
             ],
-            "why": "then o'rnini when oladi, chunki summer — vaqt. where joy uchun bo'lardi."
+            "why": "then o'rnini when oladi, chunki summer — vaqt. Bu yerda that ham to'g'ri bo'ladi, where esa joy uchun."
           }
         ]
       },
@@ -10222,8 +10228,8 @@
     ],
     "tips": [
       "Advanced Modals: must have, might have, could have, should have, can't have",
-      "must have + V3 — o'tmishga ishonchli xulosa (95%)",
-      "might/may/could have + V3 — o'tmishdagi ehtimol (30-50%)",
+      "must have + V3 — o'tmishga ishonchli xulosa (albatta)",
+      "might/may/could have + V3 — o'tmishdagi ehtimol (balki)",
       "should have + V3 — o'tmishdagi maslahat/afsus (qilish kerak edi)"
     ],
     "formulas": [
@@ -10386,12 +10392,12 @@
             "why": "Soat hali 8, ishga yetib borgan bo'lishi mumkin emas: can't have. must have teskari ma'no beradi."
           },
           {
-            "q": "The road is empty. There ___ been an accident. (ehtimol 40%)",
+            "q": "The road is empty. There ___ been an accident. (balki, aniq emas)",
             "a": "may have/might have",
             "alt": [
               "could have"
             ],
-            "why": "40% — balki avariya bo'lgandir: may have yoki might have. must have albatta degani bo'lardi."
+            "why": "Yo'l bo'shligi aniq dalil emas, balki avariya bo'lgandir: may have yoki might have. must have albatta degani bo'lardi."
           }
         ]
       },
@@ -10408,17 +10414,17 @@
         "rule": 1,
         "questions": [
           {
-            "q": "The ground is wet. It ___ rained last night. (ishonchli 95%)",
+            "q": "The ground is wet. It ___ rained last night. (ishonchli)",
             "a": "must have",
             "why": "Yer ho'l — kuchli dalil, yomg'ir albatta yog'gan: must have. might have kuchsizroq ehtimol."
           },
           {
-            "q": "She looks tired. She ___ worked late. (ehtimol 50%)",
+            "q": "She looks tired. She ___ worked late. (balki, aniq emas)",
             "a": "might have/could have",
             "alt": [
               "may have"
             ],
-            "why": "50% — balki kech ishlagandir: might have yoki could have. must have ishonchli xulosa uchun."
+            "why": "Aniq emas, balki kech ishlagandir: might have yoki could have. must have ishonchli xulosa uchun."
           },
           {
             "q": "You ___ told me earlier. (aytishingiz kerak edi)",
@@ -10512,7 +10518,7 @@
         "why": "Uni xonasida ko'rib turibmiz, demak ketgan bo'lishi mumkin emas: can't have left."
       },
       {
-        "q": "She looks tired. She ___ worked all night. (ehtimol 50%)",
+        "q": "She looks tired. She ___ worked all night. (balki, aniq emas)",
         "opts": [
           "must have",
           "might have",
@@ -10521,7 +10527,7 @@
         ],
         "a": 1,
         "rule": 1,
-        "why": "50% — balki tuni bilan ishlagandir: might have. must have albatta degan ishonchni bildiradi."
+        "why": "Aniq emas, balki tuni bilan ishlagandir: might have. must have albatta degan ishonchni bildiradi."
       },
       {
         "q": "I feel bad. I ___ helped him more. (afsus)",

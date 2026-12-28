@@ -1252,7 +1252,7 @@
         "why": "if qismida Present Simple, natijada will + asl fe'l: If I study hard, I will pass."
       },
       {
-        "q": "Second Conditional da \"to be\" qanday?",
+        "q": "Rasmiy grammatikada Second Conditional da \"to be\" qanday bo'ladi?",
         "opts": [
           "were (hamma shaxs)",
           "was (hamma shaxs)",
@@ -1261,7 +1261,7 @@
         ],
         "a": 0,
         "rule": 5,
-        "why": "Type 2 da hamma shaxs bilan were ishlatiladi: If I were you. was emas."
+        "why": "Rasmiy grammatikada Type 2 da hamma shaxs bilan were ishlatiladi: If I were you, If she were here."
       },
       {
         "q": "Unless = ?",

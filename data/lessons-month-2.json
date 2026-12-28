@@ -430,7 +430,7 @@
       "might bilan ehtimollik bildirishni o'rganish",
       "Modal fe'llarning asosiy qoidalarini tushunish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (Present Perfect).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Zaif (30-40%)</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>O'rtacha (50%)</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Mumkin (50-60%)</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Modal verbs</strong> — fe'llar oldida kelib, qobiliyat, ruxsat, ehtimollik kabi ma'nolarni ifodalaydi. Ular hech qachon -s, -ed, -ing qo'shimchasini olmaydi va ulardan keyin doimo fe'lning asl shakli (bare infinitive) keladi.\n</div>\n\n<div class=\"section-label\">1. Qobiliyat (Ability)</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">CAN</div>\n    <div class=\"use-title\">Hozirgi qobiliyat</div>\n    <div class=\"use-desc\">Biror narsani hozir qila olish. So'roq shaklida so'rov ham bo'ladi.</div>\n    <span class=\"ex-sentence\">I can speak three languages.</span>\n    <span class=\"ex-sentence\">She can drive a car.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">COULD</div>\n    <div class=\"use-title\">O'tmishdagi qobiliyat</div>\n    <div class=\"use-desc\">O'tmishda qila olganlik. Kelajak zamon uchun \"be able to\" ishlatiladi.</div>\n    <span class=\"ex-sentence\">I could swim when I was five.</span>\n    <span class=\"ex-sentence\">He could run very fast in his youth.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>be able to</strong> — can ning boshqa zamonlardagi alternativi. \"Will be able to\" (kelajak), \"have been able to\" (Present Perfect).<br>\n  ✅ I <strong>will be able to</strong> help you tomorrow. ❌ I will can help you.</div>\n</div>\n\n<div class=\"section-label\">2. Ruxsat (Permission)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Darajasi</th><th>Misol</th></tr>\n  <tr><td>can</td><td>Informal, kundalik</td><td>Can I use your phone?</td></tr>\n  <tr><td>could</td><td>Muloyimroq (polite)</td><td>Could I open the window?</td></tr>\n  <tr><td>may</td><td>Rasmiy (formal)</td><td>May I come in?</td></tr>\n</table>\n\n<div class=\"section-label\">3. So'rov va taklif (Requests & Offers)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ishlatilishi</th><th>Misol</th></tr>\n  <tr><td>Can you...?</td><td>Oddiy so'rov</td><td>Can you help me?</td></tr>\n  <tr><td>Could you...?</td><td>Muloyim so'rov</td><td>Could you pass the salt?</td></tr>\n  <tr><td>Can I...?</td><td>Taklif</td><td>Can I get you a drink?</td></tr>\n</table>\n\n<div class=\"section-label\">4. Ehtimollik (Possibility)</div>\n<table class=\"structure-table\">\n  <tr><th>Modal</th><th>Ehtimollik darajasi</th><th>Misol</th></tr>\n  <tr><td>might</td><td>Balki, ishonch kamroq</td><td>It might rain later — maybe not.</td></tr>\n  <tr><td>may</td><td>Balki, might dan biroz kuchliroq</td><td>I may be late for the meeting.</td></tr>\n  <tr><td>could</td><td>Balki, bo'lishi mumkin</td><td>She could be at home right now.</td></tr>\n</table>\n\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\">\n    <strong>Modal fe'llarning 3 ta qat'iy qoidasi:</strong><br>\n    1. <strong>-s qo'shimchasi</strong> qo'shilmaydi: He can (❌ cans)<br>\n    2. <strong>-ed qo'shimchasi</strong> qo'shilmaydi: She could (❌ coulded)<br>\n    3. <strong>to</strong> ishlatilmaydi: I can swim (❌ can to swim)\n  </div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "She can speaks three languages.",
@@ -451,8 +451,8 @@
     "tips": [
       "can — hozirgi qobiliyat va norasmiy ruxsat",
       "could — o'tmishdagi qobiliyat, muloyim so'rov",
-      "may — rasmiy ruxsat, ehtimol (50%)",
-      "might — zaif ehtimol (30-40%)"
+      "may — rasmiy ruxsat, ehtimol (balki)",
+      "might — may dan biroz zaifroq ehtimol"
     ],
     "formulas": [
       {
@@ -575,10 +575,16 @@
             "why": "May I...? — rasmiy ruxsat so'rovi. Can kundalik, Could muloyim shakl, might esa zaif ehtimol uchun."
           },
           {
-            "q": "It ___ snow later. (zaif ehtimol, 30%)",
+            "q": "It ___ snow later. (balki, ishonchim kam)",
             "a": "might",
+            "opts": [
+              "can",
+              "can't",
+              "might",
+              "mights"
+            ],
             "rule": 4,
-            "why": "30% — zaif ehtimol, buni might bildiradi. may o'rtacha ehtimol (50%) uchun."
+            "why": "Aniq bilmaymiz, balki qor yog'ar: might. it bilan ham modal fe'lga -s qo'shilmaydi, mights degan shakl yo'q."
           }
         ]
       },
@@ -615,7 +621,7 @@
               "Will"
             ],
             "rule": 3,
-            "why": "Birovdan yordam so'rashda Can you yoki Could you ishlatiladi. May o'z harakatiga ruxsat so'raydi: May I...?"
+            "why": "Birovdan yordam so'rashda Can you yoki Could you ishlatiladi. May bilan esa o'zimizga ruxsat so'raymiz: May I...?"
           }
         ]
       }
@@ -660,14 +666,14 @@
       {
         "q": "might va may farqi:",
         "opts": [
-          "might kuchsizroq ehtimol",
+          "might odatda biroz kuchsizroq ehtimol",
           "might faqat inkorda ishlatiladi",
           "may kuchsizroq",
           "might faqat o'tmish uchun"
         ],
         "a": 0,
         "rule": 4,
-        "why": "might — zaif ehtimol (30-40%), may — o'rtacha (50%). Demak might kuchsizroq."
+        "why": "Ikkalasi ham balki degan ma'noda, farqi kichik: might odatda may dan biroz kuchsizroq ehtimolni bildiradi."
       },
       {
         "q": "He can to drive. Xato nima?",
@@ -706,7 +712,7 @@
         "why": "Modal fe'llar -s olmaydi: he can, she could, it may. Ega o'zgarsa ham shakl bir xil."
       },
       {
-        "q": "She ___ be at work — I'm not sure. (50% ehtimol)",
+        "q": "She ___ be at work — I'm not sure. (balki)",
         "opts": [
           "might to",
           "may",
@@ -715,7 +721,7 @@
         ],
         "a": 1,
         "rule": 4,
-        "why": "50% ehtimol may bilan aytiladi. Modal fe'ldan keyin to kelmaydi, shuning uchun might to be xato."
+        "why": "I'm not sure — aniq emas, balki ishdadir: may. Modal fe'ldan keyin to kelmaydi, shuning uchun might to be xato."
       }
     ],
     "vocabulary": [
@@ -1470,7 +1476,7 @@
           {
             "q": "We ___ (live) here since 2015.",
             "a": "have lived",
-            "why": "since 2015 — hali ham shu yerda yashaymiz: have lived. Yakka lived endi yashamasligini bildirardi."
+            "why": "since 2015 — o'shandan beri hali ham shu yerda yashaymiz: have lived. since 2015 bilan lived (Past Simple) kelmaydi."
           },
           {
             "q": "He ___ (just/finish) his exam.",
@@ -2001,7 +2007,7 @@
           {
             "q": "I ___ (live) in Tashkent since 2015.",
             "a": "have lived",
-            "why": "since 2015 — o'shandan beri hozirgacha: have lived. lived desak, endi yashamaydigan bo'lib chiqadi."
+            "why": "since 2015 — o'shandan beri hozirgacha: have lived. Bunday gapda Past Simple (lived) ishlatilmaydi."
           },
           {
             "q": "She ___ (move) to the US in 2010.",
@@ -2085,7 +2091,7 @@
         ],
         "a": 0,
         "rule": 1,
-        "why": "since 2020 — o'shandan hozirgacha: has lived. lived tugagan davrni bildiradi, lives esa odatni."
+        "why": "since 2020 — o'shandan beri hozirgacha, shuning uchun has lived. lived ham, lives ham bu yerda kelmaydi."
       },
       {
         "q": "I ___ (work) here since 2015. To'g'ri shakl qaysi?",
@@ -2097,7 +2103,7 @@
         ],
         "a": 2,
         "rule": 1,
-        "why": "since 2015 hozirgacha davom etayotgan ishni bildiradi: have worked. worked tugagan ish bo'lardi."
+        "why": "since 2015 hozirgacha davom etayotgan ishni bildiradi: have worked. Past Simple (worked) bu yerda kelmaydi."
       },
       {
         "q": "She ___ (graduate) in 2018. To'g'ri shakl qaysi?",

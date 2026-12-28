@@ -15,7 +15,7 @@
       "Relative pronounlarni tushirib qoldirish qoidalarini bilish",
       "Murakkab gaplarni soddaroq qilib tuzish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun</td><td>The day when we met was rainy.</td></tr>\n  <tr><td><strong>why</strong></td><td>Sabab uchun</td><td>The reason why I called is simple.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Relative clauses</strong> (nisbiy gaplar) — bir gap ichida otni ta'riflash uchun ishlatiladi. \"The man <strong>who lives next door</strong> is a doctor.\" Ular gaplarni birlashtirib, nutqni tabiiy va ravon qiladi.\n</div>\n<div class=\"section-label\">Relative Pronouns</div>\n<table class=\"structure-table\">\n  <tr><th>Pronoun</th><th>Qachon?</th><th>Misol</th></tr>\n  <tr><td><strong>who</strong></td><td>Odamlar uchun</td><td>The woman who called is my sister.</td></tr>\n  <tr><td><strong>which</strong></td><td>Narsalar/hayvonlar</td><td>The book which I read was great.</td></tr>\n  <tr><td><strong>that</strong></td><td>Odam va narsa (defining)</td><td>The car that I bought is red.</td></tr>\n  <tr><td><strong>whose</strong></td><td>Egalik (kimning)</td><td>The girl whose brother won is happy.</td></tr>\n  <tr><td><strong>where</strong></td><td>Joy uchun</td><td>The city where I was born is Samarkand.</td></tr>\n  <tr><td><strong>when</strong></td><td>Vaqt uchun (that ham bo'ladi)</td><td>The day when we met was rainy.</td></tr>\n  <tr><td><strong>why</strong></td><td>Sabab uchun</td><td>The reason why I called is simple.</td></tr>\n</table>\n<div class=\"section-label\">Defining vs Non-defining</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Defining</div>\n    <div class=\"use-title\">Ajralmas — otni aniq belgilaydi</div>\n    <div class=\"use-desc\">Vergul ishlatilmaydi. Pronoun tushib qolishi mumkin (agar object bo'lsa).</div>\n    <span class=\"ex-sentence\">The man <strong>who lives next door</strong> is a doctor. (qaysi odam?)</span>\n    <span class=\"ex-sentence\">The film <strong>that I watched</strong> was boring. → The film I watched was boring.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Non-defining</div>\n    <div class=\"use-title\">Qo'shimcha ma'lumot — olib tashlansa ham ma'no o'zgarmaydi</div>\n    <div class=\"use-desc\">Vergul ishlatiladi. Pronoun tushib qolmaydi. <strong>that</strong> ishlatilmaydi.</div>\n    <span class=\"ex-sentence\">My father, <strong>who is 50</strong>, works as a doctor.</span>\n    <span class=\"ex-sentence\">London, <strong>which is very big</strong>, has many parks.</span>\n  </div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Pronoun tushirish qoidasi:</strong> Agar relative pronoun <strong>object</strong> vazifasida bo'lsa, uni tushirish mumkin.<br>\n  ✅ The book <strong>that I read</strong> was good. → The book <strong>I read</strong> was good. (that = object)<br>\n  ❌ The man <strong>who called</strong> is my uncle. → ~The man called is my uncle. (who = subject, tushib qolmaydi!)</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "The man which lives here is a doctor.",
@@ -165,7 +165,7 @@
             "alt": [
               "that"
             ],
-            "why": "day — vaqt, shuning uchun when: the day when we met. where esa joy uchun."
+            "why": "day — vaqt, shuning uchun when: the day when we met. Bu yerda that ham to'g'ri bo'ladi, where esa joy uchun."
           },
           {
             "q": "The boy ___ father is a pilot is in my class.",
@@ -213,7 +213,7 @@
             "alt": [
               "that"
             ],
-            "why": "then o'rnini when oladi, chunki summer — vaqt. where joy uchun bo'lardi."
+            "why": "then o'rnini when oladi, chunki summer — vaqt. Bu yerda that ham to'g'ri bo'ladi, where esa joy uchun."
           }
         ]
       },
@@ -1565,8 +1565,8 @@
     ],
     "tips": [
       "Advanced Modals: must have, might have, could have, should have, can't have",
-      "must have + V3 — o'tmishga ishonchli xulosa (95%)",
-      "might/may/could have + V3 — o'tmishdagi ehtimol (30-50%)",
+      "must have + V3 — o'tmishga ishonchli xulosa (albatta)",
+      "might/may/could have + V3 — o'tmishdagi ehtimol (balki)",
       "should have + V3 — o'tmishdagi maslahat/afsus (qilish kerak edi)"
     ],
     "formulas": [
@@ -1729,12 +1729,12 @@
             "why": "Soat hali 8, ishga yetib borgan bo'lishi mumkin emas: can't have. must have teskari ma'no beradi."
           },
           {
-            "q": "The road is empty. There ___ been an accident. (ehtimol 40%)",
+            "q": "The road is empty. There ___ been an accident. (balki, aniq emas)",
             "a": "may have/might have",
             "alt": [
               "could have"
             ],
-            "why": "40% — balki avariya bo'lgandir: may have yoki might have. must have albatta degani bo'lardi."
+            "why": "Yo'l bo'shligi aniq dalil emas, balki avariya bo'lgandir: may have yoki might have. must have albatta degani bo'lardi."
           }
         ]
       },
@@ -1751,17 +1751,17 @@
         "rule": 1,
         "questions": [
           {
-            "q": "The ground is wet. It ___ rained last night. (ishonchli 95%)",
+            "q": "The ground is wet. It ___ rained last night. (ishonchli)",
             "a": "must have",
             "why": "Yer ho'l — kuchli dalil, yomg'ir albatta yog'gan: must have. might have kuchsizroq ehtimol."
           },
           {
-            "q": "She looks tired. She ___ worked late. (ehtimol 50%)",
+            "q": "She looks tired. She ___ worked late. (balki, aniq emas)",
             "a": "might have/could have",
             "alt": [
               "may have"
             ],
-            "why": "50% — balki kech ishlagandir: might have yoki could have. must have ishonchli xulosa uchun."
+            "why": "Aniq emas, balki kech ishlagandir: might have yoki could have. must have ishonchli xulosa uchun."
           },
           {
             "q": "You ___ told me earlier. (aytishingiz kerak edi)",
@@ -1855,7 +1855,7 @@
         "why": "Uni xonasida ko'rib turibmiz, demak ketgan bo'lishi mumkin emas: can't have left."
       },
       {
-        "q": "She looks tired. She ___ worked all night. (ehtimol 50%)",
+        "q": "She looks tired. She ___ worked all night. (balki, aniq emas)",
         "opts": [
           "must have",
           "might have",
@@ -1864,7 +1864,7 @@
         ],
         "a": 1,
         "rule": 1,
-        "why": "50% — balki tuni bilan ishlagandir: might have. must have albatta degan ishonchni bildiradi."
+        "why": "Aniq emas, balki tuni bilan ishlagandir: might have. must have albatta degan ishonchni bildiradi."
       },
       {
         "q": "I feel bad. I ___ helped him more. (afsus)",
