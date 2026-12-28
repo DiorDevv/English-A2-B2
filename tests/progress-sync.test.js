@@ -307,6 +307,67 @@ describe('server nusxasi va lokal natija', () => {
   });
 });
 
+describe('uzoq ochiq turgan tab (server nusxasi eskirgan)', () => {
+  const LAPTOP_SCORES = { 1: 40, 2: 85 };
+  /* Telefon 60 daqiqa ochiq turdi, shu orada noutbuk 2-darsdan 85 ball va 50 XP yubordi */
+  async function startStale() {
+    const { app: phone, server, saved } = await start({ xp: 10, progress: { stats: { scores: { 1: 40 } } } });
+    await phone.advance(60 * MIN);
+    const laptop = await loadApp({ server, storage: session(1) });
+    laptop.run('recordScore(2,85);addXP(50)');
+    await laptop.advance(30 * SEC);
+    laptop.close();
+    expect(saved).toMatchObject({ xp: 60, progress: { stats: { scores: LAPTOP_SCORES } } });
+    return { phone, server, saved };
+  }
+
+  it('o\'zgarishdan keyin darhol yashirilsa ikkala qurilma natijasi saqlanadi', async () => {
+    const { phone, saved } = await startStale();
+    phone.run('recordScore(3,70);addXP(5)');
+    await phone.hide();
+    expect(saved.progress.stats.scores).toEqual({ ...LAPTOP_SCORES, 3: 70 });
+    expect(saved.xp).toBe(60);
+  });
+
+  it('server nusxasi kelmasdan yopilsa hech narsa yozilmaydi, keyingi ochilishda hammasi birlashadi', async () => {
+    const { phone, server, saved } = await startStale();
+    server.intercept = c => c.path === '/progress' && c.method === 'GET' && 'hang';
+    phone.run('recordScore(3,70);addXP(5)');
+    await phone.closeTab();
+    expect(phone.posts()).toHaveLength(0);
+    expect(phone.get('eng_syncDirty')).not.toBeNull();
+    expect(saved.progress.stats.scores).toEqual(LAPTOP_SCORES);
+    server.intercept = null;
+    const next = await phone.reopen();
+    await next.advance(3 * SEC);
+    expect(saved.progress.stats.scores).toEqual({ ...LAPTOP_SCORES, 3: 70 });
+    expect(saved.xp).toBe(60);
+  });
+
+  it('server nusxasini olish xato bersa yashirilganda yozilmaydi, 60 s dan keyin birlashib yetadi', async () => {
+    const { phone, server, saved } = await startStale();
+    server.intercept = c => c.path === '/progress' && c.method === 'GET' && { status: 500, body: { error: 'x' } };
+    phone.run('recordScore(3,70);addXP(5)');
+    await phone.hide();
+    expect(phone.posts()).toHaveLength(0);
+    server.intercept = null;
+    await phone.advance(60 * SEC);
+    expect(saved.progress.stats.scores).toEqual({ ...LAPTOP_SCORES, 3: 70 });
+    expect(saved.xp).toBe(60);
+  });
+
+  it('20 daqiqa ochiq tab o\'zgarishdan 1 s keyin yopilsa bitta keepalive so\'rov bilan saqlanadi', async () => {
+    const { app, saved } = await start();
+    await app.advance(20 * MIN);
+    app.run('recordScore(4,80)');
+    await app.advance(1 * SEC);
+    await app.closeTab();
+    expect(app.posts()).toHaveLength(1);
+    expect(app.posts()[0]).toMatchObject({ keepalive: true, auth: 'Bearer tok1' });
+    expect(saved.progress.stats.scores).toEqual({ 4: 80 });
+  });
+});
+
 describe('o\'chirilgan speaking yozuvi', () => {
   const history = { progress: { speakHistory: [{ id: '100', transcript: 'a' }, { id: '200', transcript: 'b' }] } };
   const ids = list => list.map(h => h.id);
@@ -342,6 +403,21 @@ describe('o\'chirilgan speaking yozuvi', () => {
     app.run("deleteSpeakHistory('100')");
     await settle();
     expect(ids(saved.progress.speakHistory)).toEqual(['200']);
+    await release();
+    expect(ids(app.getJson('eng_speakHistory'))).toEqual(['200']);
+  });
+
+  it('boshqa tabda o\'chirilgan yozuvni bu tabga kechikib kelgan eski javob qaytarmaydi', async () => {
+    const { app, server, saved } = await start(history);
+    const other = await loadApp({ server, storage: { ...app.window.localStorage } });
+    const release = server.holdGets();
+    app.run('rD()');
+    await settle();
+    other.run("deleteSpeakHistory('100')");
+    await settle();
+    expect(ids(saved.progress.speakHistory)).toEqual(['200']);
+    expect(other.get('eng_syncDirty')).toBeNull();
+    await app.otherTabWrites({ ...other.window.localStorage }); // localStorage ikkala tabda umumiy
     await release();
     expect(ids(app.getJson('eng_speakHistory'))).toEqual(['200']);
   });

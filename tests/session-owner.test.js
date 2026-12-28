@@ -194,6 +194,65 @@ describe('boshqa tabda user almashsa', () => {
   });
 });
 
+describe('javob kutilayotganda boshqa tabda user almashsa', () => {
+  const AI_REPLY = { body: { content: [{ text: 'Hello!' }] } };
+  /* Berilgan so'rovga javobni ushlab turadi va uni yuboradigan funksiyani qaytaradi */
+  function holdReply(server, path) {
+    let reply;
+    server.intercept = c => c.path === path && new Promise(resolve => { reply = resolve; });
+    return async response => { reply(response); await settle(); };
+  }
+  async function askTutor(app, text) {
+    app.run('openTutor()');
+    app.document.getElementById('tutorInput').value = text;
+    app.run('sendTutorMessage()');
+    await settle();
+  }
+  /* Bobur kirdi: Azizaning kalitlari o'chdi, localStorage'da faqat uning sessiyasi bor */
+  async function replaceWithBobur(app) {
+    app.window.localStorage.clear();
+    await app.otherTabWrites(session(2));
+    return { ...app.window.localStorage };
+  }
+
+  it.each([['tarmoq xatosi', 'network'], ['muvaffaqiyatli javob', AI_REPLY]])('AI chat, %s: suhbat va XP yangi user\'ga yozilmaydi', async (_, response) => {
+    const server = fakeServer({ 1: AZIZA });
+    const app = await open(server, session(1));
+    const reply = holdReply(server, '/ai/chat');
+    await askTutor(app, 'maxfiy savol');
+    expect(JSON.stringify({ ...app.window.localStorage })).toContain('maxfiy savol');
+    const bobur = await replaceWithBobur(app);
+    await reply(response);
+    expect({ ...app.window.localStorage }).toEqual(bobur);
+  });
+
+  it('user almashmasa AI chat tarixi va XP saqlanadi', async () => {
+    const server = fakeServer({ 1: AZIZA });
+    const app = await open(server, session(1));
+    server.intercept = c => c.path === '/ai/chat' && AI_REPLY;
+    await askTutor(app, 'savol');
+    expect(app.get('eng_xp')).toBe('34');
+    const page = await app.reopen();
+    page.run('openTutor()');
+    expect(page.document.body.textContent).toContain('savol');
+    expect(page.document.body.textContent).toContain('Hello!');
+  });
+
+  it('ochilgan dars tasdig\'i yangi user\'ga yozilmaydi', async () => {
+    const server = fakeServer({ 1: { ...AZIZA, done: [1], progress: { done: [1] }, startLesson: 2 } });
+    const app = await open(server, session(1));
+    app.run('openLesson(2)');
+    await app.advance(300);
+    const reply = holdReply(server, '/progress/update-start-lesson');
+    app.run('toggleDone()');
+    await settle();
+    const bobur = await replaceWithBobur(app);
+    await reply({ body: { saved: true, startLesson: 3 } });
+    expect(app.get('eng_startAck')).toBeNull();
+    expect({ ...app.window.localStorage }).toEqual(bobur);
+  });
+});
+
 it.each(['index.html', 'login.html', 'register.html'])('%s skript xatosisiz ochiladi', async page => {
   const app = await loadApp({ page, server: fakeServer(), storage: page === 'index.html' ? session(1) : {} });
   await app.advance(20 * SEC);
