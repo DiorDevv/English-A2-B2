@@ -2,7 +2,7 @@
    Haqiqat manbai localStorage. eng_syncDirty (api.js) = server hali tasdiqlamagan o'zgarish belgisi:
    har o'zgarishda yangi qiymat oladi va faqat shu qiymat bilan yuborilgan to'liq holatga
    {saved:true} kelgandan keyin o'chadi. Shu sabab reload, ikkinchi tab va xatolikda o'zgarish yo'qolmaydi. */
-const START_ACK_KEY=LS+'startAck',SPEAK_DEL_KEY=LS+'speakDel';
+const START_ACK_KEY=LS+'startAck';
 const SYNC_DELAY=30000,SYNC_SOON=3000,SYNC_RETRY=60000,PULL_TTL=5*60*1000,KEEPALIVE_MAX=60*1024,SPEAK_MAX=50,XP_MAX=2147483647;
 const _pageOwner=getOwner(); // sahifa shu user ma'lumoti bilan ochilgan
 let _syncTimer=null,_pushing=null,_pulling=null,_lastPull=0,_hideTok=null;
@@ -29,14 +29,12 @@ function syncImmediate(){
   return pushProgress();
 }
 /* tok bilan yuborilgan holat serverda: shundan beri o'zgarish bo'lmagan bo'lsa belgi o'chadi */
-function ackDirty(tok){
-  if(getDirty()!==tok)return;
-  clearDirty();
-  localStorage.removeItem(SPEAK_DEL_KEY);
-}
+function ackDirty(tok){if(getDirty()===tok)clearDirty()}
 /* Server tasdiqlagan boshlanish darsi: undan past qiymat kelsa, demak admin pasaytirgan */
 function ackStart(n){localStorage.setItem(START_ACK_KEY,String(n))}
 
+/* O'chirilgan speaking yozuvlari (oxirgi 50 ta id). Server tasdiqlagandan keyin ham saqlanadi: o'chirishdan
+   oldin yuborilgan GET javobi (shu yoki boshqa tabda) keyin kelib, yozuvni qaytarishi mumkin */
 function getSpeakDeleted(){return _arr(gll('speakDel')).map(String)}
 function markSpeakDeleted(id){
   const del=getSpeakDeleted().filter(x=>x!==String(id));
