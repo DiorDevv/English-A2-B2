@@ -14,7 +14,7 @@ function askDialog({ title, text, yes, no = 'Bekor qilish', danger, onYes }) {
 
 const settingsPanel = (() => {
   const SECTIONS = { profile: 'Profil', look: 'Ko\'rinish', voice: 'Ovoz', remind: 'Eslatma', data: 'Ma\'lumotlar' };
-  const TARGETS = [['dailyLessonsTarget', 'lessonsTarget', 'Darslar', 10], ['dailySpeakingTarget', 'speakingTarget', 'Speaking', 10], ['dailySrsTarget', 'srsTarget', 'So\'z takrorlash', 30], ['dailyQuizTarget', 'quizTarget', 'Test', 10], ['dailyWritingTarget', 'writingTarget', 'Writing', 10]];
+  const TARGETS = [['dailyLessonsTarget', 'lessonsTarget', 'Darslar', 10], ['dailySpeakingTarget', 'speakingTarget', 'Gapirish', 10], ['dailySrsTarget', 'srsTarget', 'So\'z takrorlash', 30], ['dailyQuizTarget', 'quizTarget', 'Test', 10], ['dailyWritingTarget', 'writingTarget', 'Yozish', 10]];
   const NAME_MAX = 60;
   /* Tozalashda qoladi: XP serverdan qaytadi, shuning uchun uni yig'ish cheklovlari o'chsa qayta yig'ib bo'lar edi.
      resetAck va since — admin tozalashi belgilari (js/sync.js): usiz eski tozalash yangi natijaga qayta qo'llanadi */

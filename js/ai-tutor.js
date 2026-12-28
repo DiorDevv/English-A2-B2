@@ -148,11 +148,11 @@ window.switchTutorLesson=function(id){
 };
 window.clearTutorChat=function(){messages=[];failed='';saveHistory();draw()};
 
-/* Suzuvchi tugma AI yoqilgani aniq bo'lgach chiqadi. Dars ichida uning o'rnida sarlavhadagi tugma ishlaydi */
+/* Suzuvchi tugma (telefonda yuqori paneldagi #tutorTop) AI yoqilgani aniq bo'lgach chiqadi. Dars ichida uning o'rnida sarlavhadagi tugma ishlaydi */
 const fab=document.createElement('button');
 fab.type='button';fab.id='tutorFab';fab.className='tutor-fab';fab.hidden=true;
 fab.setAttribute('aria-label',"AI o'qituvchini ochish");fab.innerHTML=icon('chat');
 fab.addEventListener('click',()=>openTutor());
 document.body.append(fab);
-getAppConfig().then(c=>{fab.hidden=!!(c&&c.features&&c.features.ai===false)});
+getAppConfig().then(c=>{fab.hidden=!!(c&&c.features&&c.features.ai===false);const top=$('tutorTop');if(top)top.hidden=fab.hidden});
 })();

@@ -4,13 +4,13 @@
 const reviewCount=()=>srsDueCount()+qzGetDue().length;
 
 /* Hozir nima qilish kerak: joriy tugamagan dars → birinchi ochiq tugamagan dars → takrorlash → sertifikat.
-   Test 80% dan past chiqqan bo'lsa natijaga emas, testni qayta topshirishga chaqiradi (retake).
+   Test 80% dan past chiqqan bo'lsa (retake) natija ekraniga olib boradi: javoblar o'chmaydi, qayta topshirish o'sha yerda.
    → {kind:'lesson', id, step, started, retake} | {kind:'review', count} | {kind:'cert'} */
 function nextAction(){
   const open=id=>!!lessonsOf().find(l=>l.id===id)&&!isDone(id)&&!isLessonLocked(id);
   const lesson=(id,started)=>{
     const r=LessonState.resume(id),best=(getStats().scores||{})[id],retake=!!r&&r.step==='natija'&&LessonState.view(id).qs===1&&!(best>=80);
-    return{kind:'lesson',id,step:retake?'test':r?r.step:'boshlash',started:started||!!r,retake};
+    return{kind:'lesson',id,step:r?r.step:'boshlash',started:started||!!r,retake};
   };
   const last=Number((gcl()||{}).id);
   if(open(last))return lesson(last,true);
@@ -26,28 +26,15 @@ function nextAction(){
 }
 
 const STEP_BTN={qoida:'Qoidani davom ettirish',sozlar:'So\'zlarni davom ettirish',misollar:'Misollarni davom ettirish',mashq:'Mashqni davom ettirish',gapirish:'Gapirishni davom ettirish',test:'Testni davom ettirish',natija:'Natijani ko\'rish'};
-const nextLabel=a=>a.retake?'Testni qayta topshirish':STEP_BTN[a.step]||(a.started?'Darsni davom ettirish':'Darsni boshlash');
-/* Asosiy tugma. Qayta topshirishda eski javoblar tozalanishi kerak, shuning uchun u havola emas */
-const nextButton=(a,label=nextLabel(a))=>a.retake?`<button type="button" class="btn" data-home="retake" data-id="${a.id}">${label}</button>`:`<a class="btn" href="${lessonHash(a.id,a.step)}">${label}</a>`;
+const nextLabel=a=>a.retake?'Natija va xatolarni ko\'rish':STEP_BTN[a.step]||(a.started?'Darsni davom ettirish':'Darsni boshlash');
+const nextButton=(a,label=nextLabel(a))=>`<a class="btn" href="${lessonHash(a.id,a.step)}">${label}</a>`;
 
 /* Menyudagi "Davom ettirish" va "Davomi": asosiy tugma bilan bir xil ish */
 function runNext(){
   const a=nextAction();
   if(a.kind==='cert')showCertificate('all');
   else if(a.kind==='review')navigateTo('review');
-  else if(a.retake){
-    // Natija ekranida turib bosilsa javoblar o'chmaydi: qayta topshirish faqat o'z tugmasidan boshlanadi
-    const r=parseRoute(location.hash);
-    if(r.view==='lesson'&&r.step==='natija')openLesson(a.id,'natija');
-    else retakeTest(a.id);
-  }
   else openLesson(a.id,a.step);
-}
-/* Eski tanlovlar tozalanadi, eng yaxshi ball qoladi */
-function retakeTest(id){
-  LessonState.resetQuiz(id,LessonState.view(id).qz.length);
-  LessonState.setAt(id,'test',0);
-  openLesson(id,'test');
 }
 
 /* Kunlik maqsadning yoqilgan bandlari (nishoni 0 bo'lgani hisobga kirmaydi) */
@@ -202,7 +189,6 @@ const HOME_ACTS={
   achievements(){showAchievementsModal()},
   rank(){showLeaderboardModal()},
   sync(){syncNow()},
-  retake:el=>retakeTest(+el.dataset.id),
   speak:el=>openLesson(+el.dataset.id,'gapirish')
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-home]');if(el)HOME_ACTS[el.dataset.home](el)});

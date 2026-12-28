@@ -68,8 +68,32 @@ const xpEngine = (() => {
     el.textContent = text;
     if (detail) el.appendChild(document.createElement('small')).textContent = detail;
     document.body.appendChild(el);
+    placeXpPop();
     setTimeout(() => el.remove(), 2000);
   }
+
+  /* Belgi pastdan boshlab birinchi bo'sh joyga qo'yiladi: sarlavha, tugma, havola, maydon va xabarchani yopmaydi.
+     Bunday joy bo'lmasa, panellar va xabarchalardan yuqoriga. Xabarcha 12px pastdan suzib chiqadi, shuning uchun 16px zaxira */
+  const POP_BARS = '.top-bar,.bottom-nav,.lp-head,.lp-foot,.modal-head,.modal-foot';
+  const POP_BUSY = 'h1,h2,h3,h4,h5,h6,button,a,input,select,textarea,summary';
+  function placeXpPop() {
+    const scope = [...document.querySelectorAll('body > :is([id$="Modal"],.modal,.daily-overlay)')].pop() || document;
+    const boxes = (root, sel) => [...root.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(b => b.width && b.height);
+    const W = window.innerWidth, H = window.innerHeight, fixed = [...boxes(scope, POP_BARS), ...boxes(document, '.toast').map(b => ({ left: b.left, right: b.right, top: b.top - 16, bottom: b.bottom }))], busy = boxes(scope, POP_BUSY);
+    document.querySelectorAll('.xp-pop').forEach(el => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const find = taken => {
+        for (let y = H - h - 12; y > 8; y -= 6)
+          for (const x of [12, W - w - 12, (W - w) / 2])
+            if (!taken.some(b => b.right > x - 4 && b.left < x + w + 4 && b.bottom > y - 4 && b.top < y + h + 4)) return [x, y];
+      };
+      const at = find([...fixed, ...busy]) || find(fixed);
+      if (!at) return;
+      el.style.left = at[0] + 'px'; el.style.top = at[1] + 'px'; el.style.bottom = 'auto';
+      fixed.push({ left: at[0], right: at[0] + w, top: at[1], bottom: at[1] + h });
+    });
+  }
+  window.placeXpPop = placeXpPop;
 
   const LEVELS = [
     { min: 0, title: 'A2 Boshlovchi' },
@@ -157,22 +181,22 @@ const xpEngine = (() => {
     quiz: { amount: 3, source: 'quiz', desc: 'Test topshirish', scale: true },
     quizPerfect: { amount: 5, source: 'quiz_perfect', desc: 'Mukammal test' },
     lessonDone: { amount: 5, source: 'lesson_done', desc: 'Darsni tugatish' },
-    speaking: { amount: 1, source: 'speaking', desc: 'Speaking yozish' },
-    speakingScore: { amount: 2, source: 'speaking_score', desc: 'Speaking baholash', scalePerf: true },
-    speakingHigh: { amount: 5, source: 'speaking_high', desc: 'Yuqori speaking ball' },
+    speaking: { amount: 1, source: 'speaking', desc: 'Gapirish mashqi' },
+    speakingScore: { amount: 2, source: 'speaking_score', desc: 'Gapirishni baholash', scalePerf: true },
+    speakingHigh: { amount: 5, source: 'speaking_high', desc: 'Gapirishda yuqori ball' },
     drill: { amount: 2, source: 'drill', desc: 'Drill mashq' },
     pronunciation: { amount: 1, source: 'pronunciation', desc: 'Talaffuz urinish' },
     pronCorrect: { amount: 3, source: 'pron_correct', desc: 'To\'g\'ri talaffuz' },
     dialogue: { amount: 2, source: 'dialogue', desc: 'Dialogue o\'qish' },
     listening: { amount: 5, source: 'listening', desc: 'Listening test', scalePerf: true },
     listeningHigh: { amount: 5, source: 'listening_high', desc: 'Yuqori listening natija' },
-    srs: { amount: 1, source: 'srs', desc: 'SRS takrorlash', scalePerf: true },
-    flashcard: { amount: 2, source: 'flashcard', desc: 'Flashcard o\'rganish' },
+    srs: { amount: 1, source: 'srs', desc: 'So\'z takrorlash', scalePerf: true },
+    flashcard: { amount: 2, source: 'flashcard', desc: 'So\'z kartalari' },
     aiChat: { amount: 1, source: 'chat', desc: 'AI bilan chat' },
-    writing: { amount: 2, source: 'writing', desc: 'Writing yozish', scalePerf: true },
-    writingScore: { amount: 3, source: 'writing_score', desc: 'Writing baholash', scalePerf: true },
+    writing: { amount: 2, source: 'writing', desc: 'Yozish mashqi', scalePerf: true },
+    writingScore: { amount: 3, source: 'writing_score', desc: 'Yozishni baholash', scalePerf: true },
     grammarCheck: { amount: 3, source: 'grammar', desc: 'Grammatikani tekshirish' },
-    streak: { amount: 2, source: 'streak', desc: 'Streak bonusi' },
+    streak: { amount: 2, source: 'streak', desc: 'Ketma-ket kunlar bonusi' },
     daily: { amount: 5, source: 'daily', desc: 'Kunlik topshiriq' },
   };
 
@@ -197,7 +221,7 @@ window.addXP = function(a) { xpEngine.addTotal(a); return xpEngine.getTotal() };
     const bonusKey = 'eng_streakBonus_' + dayKey();
     if (streak >= 3 && !localStorage.getItem(bonusKey)) {
       const bonus = Math.min(streak, 30) * 2;
-      xpEngine.award('streak', bonus, `${streak} kunlik streak bonusi`);
+      xpEngine.award('streak', bonus, `${streak} kun ketma-ket: bonus`);
       localStorage.setItem(bonusKey, '1');
     }
   } catch (e) {console.warn('Streak bonus check failed:',e)}

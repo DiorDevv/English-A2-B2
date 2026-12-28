@@ -95,7 +95,7 @@ const writingApp = (() => {
   function list() {
     leave();
     const h = getWritingHistory();
-    draw('Writing', `<div class="wr-cols"><section>
+    draw('Yozish', `<div class="wr-cols"><section>
         <h3 class="ex-title">Mavzuni tanlang</h3><p class="muted">Inglizcha yozing, so'ng o'zingizni baholang.</p>
         <div class="wr-top" role="group" aria-label="Daraja">${['', 'A2', 'B1', 'B1+', 'B2'].map(l => `<button type="button" class="chip" data-wr="filter" data-l="${l}" aria-pressed="${filter === l}">${l || 'Barchasi'}</button>`).join('')}</div>
         <div class="rows" id="wrPrompts">${promptRows()}</div></section>
@@ -108,7 +108,7 @@ const writingApp = (() => {
     leave();
     const p = WRITING_PROMPTS[i], min = WRITING_MIN[p.level];
     cur = { p, text: drafts()[p.title] || '' };
-    draw('Writing', `<div class="ex-cols"><div>
+    draw('Yozish', `<div class="ex-cols"><div>
         <section class="card"><h3>${esc(p.title)}</h3><p class="wr-meta"><span class="badge">${p.level}</span><span class="badge">Kamida ${min} so'z</span></p><p lang="en">${esc(p.prompt)}</p>
         <div class="wr-act"><button type="button" class="btn-2 btn-s" data-wr="model" aria-expanded="false">Model javobni ko'rsatish</button></div></section>
         <div id="wrModelBox"></div></div>
@@ -145,7 +145,7 @@ const writingApp = (() => {
     const p = WRITING_PROMPTS.find(x => x.title === e.prompt), rated = e.score > 0;
     const evalForm = `<h4 class="ex-sub">O'zingizni baholang</h4><div class="wr-scores" role="group" aria-label="Baho, 1 dan 10 gacha">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" class="chip num" data-wr="score" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div>
       <div class="wr-checks">${Object.entries(WRITING_CHECKS).map(([k, l]) => `<label><input type="checkbox" value="${k}">${l}</label>`).join('')}</div>`;
-    draw('Writing', `<div class="ex-cols"><div>
+    draw('Yozish', `<div class="ex-cols"><div>
         <h3 class="ex-title">${esc(e.prompt)}</h3>
         <p class="wr-meta"><span class="badge">${esc(e.level || '')}</span><span class="badge">${esc(e.date)}</span><span class="badge">${Number(e.words) || 0} so'z</span><span class="badge">${Number(e.sentences) || 0} gap</span></p>
         ${p || e.task ? `<p class="muted" lang="en">${esc(p ? p.prompt : e.task)}</p>` : ''}
@@ -207,7 +207,7 @@ const writingApp = (() => {
 
   function open(id) {
     if (modal) modal.close();
-    modal = openModal({ id: 'writingModal', title: 'Writing', onClose() { leave(); modal = foot = null } });
+    modal = openModal({ id: 'writingModal', title: 'Yozish', onClose() { leave(); modal = foot = null } });
     foot = modal.el.firstChild.appendChild(document.createElement('div'));
     foot.className = 'modal-foot';
     modal.el.addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) ACT[b.dataset.wr](b) });

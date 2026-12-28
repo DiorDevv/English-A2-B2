@@ -179,7 +179,7 @@ button.row:hover{color:var(--c-accent-text)}
   .mo-nav>*{flex:1}
 
   .st-head{margin:4px 0 24px}
-  .st-sync>span{flex:1 1 220px}
+  .st-sync.is-warn{flex-basis:100%}.st-sync.is-warn>span{flex:1 1 220px}
   .st-bars{gap:8px;height:190px}
   .row.st-m{grid-template-columns:minmax(0,1fr) auto;padding-block:14px}
   .st-m>span{text-align:right}

@@ -11,7 +11,7 @@ function monthRow(l,now,a){
   const state={
     done:()=>`${icon('check')}Tugatildi`,
     lock:()=>`${icon('lock')}Avval ${l.id-1}-darsni tugating`,
-    now:()=>l.id===now&&a.retake?'Testni qayta topshiring':place.retry?'Mashq: xatolarni qaytarish':place.name+(place.of?` ${place.got}/${place.of}`:' bosqichida'),
+    now:()=>l.id===now&&a.retake?'Test 80% ga yetmadi':place.retry?'Mashq: xatolarni qaytarish':place.name+(place.of?` ${place.got}/${place.of}`:' bosqichida'),
     todo:()=>l.id===now?'Keyingi dars':'Ochiq'
   }[st]();
   const inner=`<span class="mo-n">${l.id}</span>

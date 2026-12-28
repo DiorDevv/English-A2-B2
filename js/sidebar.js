@@ -17,6 +17,7 @@ const GO={
   speaking:openSpeaking,
   shadowing:needLesson(()=>openDrill('shadow')),
   qa:needLesson(()=>openDrill('qa')),
+  tutor(){openTutor()},
   ielts(){openIELTS()},
   mode(){toggleTheme()},
   settings(){showSettingsPanel()},
@@ -60,14 +61,14 @@ function renderDashSidebar(){
     <button type="button" class="sidebar-item" id="dashDarslarToggle" aria-expanded="false" aria-controls="dashDarslarSub">${icon('book')}Darslar${icon('down','sidebar-item-arrow')}</button>
     <div class="sidebar-sub" id="dashDarslarSub">${[1,2,3,4].map(n=>`<a class="sidebar-item" href="#month-${n}">${CFG.monthTitle(n)}</a>`).join('')}</div>
     ${title('Takrorlash va yozish')}
-    ${item('flashcards','cards','Flashcards')}
-    ${item('srs','repeat','Spaced Repetition','srs')}
-    ${item('writing','pen','Writing')}
-    ${item('grammar','spell','Grammar Check')}
+    ${item('flashcards','cards','So\'z kartalari')}
+    ${item('srs','repeat','Takrorlash','srs')}
+    ${item('writing','pen','Yozish')}
+    ${item('grammar','spell','Grammatikani tekshirish')}
     ${title('Gapirish')}
-    ${item('speaking','mic','Speaking mashg\'ulot')}
+    ${item('speaking','mic','Gapirish')}
     ${item('shadowing','sound','Shadowing')}
-    ${item('qa','question','Q&amp;A Drill')}`;
+    ${item('qa','question','Savol-javob')}`;
   const sb=document.createElement('div');
   sb.innerHTML=`
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -84,6 +85,7 @@ function renderDashSidebar(){
         ${learning}
         ${title('Qo\'shimcha')}
         ${isAdmin?item('admin','shield','Admin panel'):''}
+        <button type="button" class="sidebar-item" data-go="tutor" data-requires-ai>${icon('chat')}AI o'qituvchi</button>
         ${item('ielts','exam','IELTS Mock Test')}
         ${item('mode','contrast','Yorug\'/Qorong\'i rejim')}
         ${item('settings','settings','Sozlamalar')}

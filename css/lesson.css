@@ -3,8 +3,6 @@
 /* Darsda umumiy panel, pastki menyu va suzuvchi AI tugmasi o'rnini pleyer sarlavhasi egallaydi */
 .in-lesson :is(.top-bar,.bottom-nav,#tutorFab){display:none!important}
 body.in-lesson.has-bottom-nav{padding-bottom:0}
-/* Tajriba xabarchasi savol va sarlavhani yopmaydi: dars nomi qatorida, qisqa ko'rinishda */
-.in-lesson .xp-pop{top:calc(8px + var(--sat));padding:8px 18px}
 .in-lesson .xp-pop small{display:none}
 body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 #lessonBody{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -254,7 +252,9 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
   .word{margin-top:32px}
   .lp-foot .btn,.lp-foot .btn-2{gap:8px;padding-inline:14px}
   .lp-foot-in>:is(.btn,.btn-2){flex:1}
-  .lp-col:has(.q-list)+.lp-foot>.lp-foot-in{flex-direction:column-reverse;align-items:stretch;gap:4px}
+  .lp-col:has(.q-list,.words)+.lp-foot>.lp-foot-in{flex-direction:column-reverse;align-items:stretch;gap:4px}
+  .lp-col:has(.q-list,.words)+.lp-foot .lp-main{margin-left:0}
+  body.in-lesson:has(.lp-col :is(.q-list,.words)) .toast-container{bottom:calc(148px + var(--sab))}
   .formulas dt{flex-basis:100%}
   .dial{max-width:420px;margin-inline:auto}
   .dial text{font-size:27px}

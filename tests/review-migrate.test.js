@@ -187,6 +187,6 @@ it('past natija ekranida "Davom ettirish" javoblarni o\'chirmaydi',async()=>{
   const qz=a.run('LessonState.get(2).qz');expect(a.run('nextAction().retake')).toBe(true);
   a.run('GO.resume()');await a.advance(1000);
   expect(a.window.location.hash).toBe('#lesson-2/natija');expect(a.run('LessonState.get(2)')).toMatchObject({qz,qs:1,step:'natija'});
-  a.run("navigateTo('dashboard')");await a.advance(1000);a.run('GO.resume()');await a.advance(1000); // bosh sahifadan: avvalgidek qayta topshirish
-  expect(a.window.location.hash).toBe('#lesson-2/test');expect(a.run('LessonState.get(2).qs')).toBe(0);expect(a.errors).toEqual([]);
+  a.run("navigateTo('dashboard')");await a.advance(1000);a.run('GO.resume()');await a.advance(1000); // bosh sahifadan ham natijaga
+  expect(a.window.location.hash).toBe('#lesson-2/natija');expect(a.run('LessonState.get(2)')).toMatchObject({qz,qs:1});expect(a.errors).toEqual([]);
 });

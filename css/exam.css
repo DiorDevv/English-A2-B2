@@ -55,7 +55,7 @@
 .ex-rev summary .grow{flex:1;min-width:0}
 .ex-rev[open] summary .ic{transform:rotate(180deg)}
 .ex-rev ol{display:grid;gap:22px;padding:8px 0 20px}
-.ex-rev li{display:flex;gap:14px}
+.ex-rev li{display:flex;gap:14px;color:var(--c-text)}
 .ex-rev li .ex-q{margin-bottom:4px}
 .ex-rev li>.ic{margin-top:3px;color:var(--c-bad)}.ex-rev li.is-ok>.ic{color:var(--c-ok)}
 .ex-rev .ex-script{padding-bottom:28px}

@@ -320,8 +320,8 @@ window.submitSelfEval=function(historyId){
   postScore(historyId);drawHistory();
   dismissDialog(box);
   window.toast('Baho saqlandi','success');
-  xpAward('speakingScore','Speaking baholash: '+score+'/10',score*10);
-  if(score>=8)xpAward('speakingHigh','Yuqori speaking ball: '+score+'/10');
+  xpAward('speakingScore','Gapirish bahosi: '+score+'/10',score*10);
+  if(score>=8)xpAward('speakingHigh','Gapirishda yuqori ball: '+score+'/10');
   if(sp.res&&sp.res.id===historyId)drawResult();
 };
 

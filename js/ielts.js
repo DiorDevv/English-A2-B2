@@ -413,7 +413,7 @@ const ieltsApp = (() => {
       <ol>${item.questions.map((q, i) => {
         const a = h.ans[p + '_' + i], ok = a === q.a;
         return `<li class="${ok ? 'is-ok' : 'is-bad'}">${icon(ok ? 'check' : 'x')}<div><p class="ex-q" lang="en">${i + 1}. ${esc(q.q)}</p>
-          ${ok ? '' : `<p>Sizning javobingiz: <b lang="en">${a === undefined ? 'yo\'q' : esc(q.opts[a])}</b></p>`}<p>To'g'ri javob: <b lang="en">${esc(q.opts[q.a])}</b></p><p class="muted">Matndan: <q lang="en">${esc(q.ev)}</q></p></div></li>`;
+          ${ok ? '' : `<p class="is-bad">Sizning javobingiz: <b lang="en">${a === undefined ? 'yo\'q' : esc(q.opts[a])}</b></p>`}<p class="is-ok">To'g'ri javob: <b lang="en">${esc(q.opts[q.a])}</b></p><p class="muted">Matndan: <q lang="en">${esc(q.ev)}</q></p></div></li>`;
       }).join('')}</ol>
       ${item.lines ? `<h4 class="ex-sub">Tinglangan matn</h4>${transcript(item.lines)}` : ''}</details>`).join('');
     draw('IELTS ' + IELTS_SECTIONS[h.sec].name + ' natijasi', `
@@ -469,7 +469,7 @@ const ieltsApp = (() => {
     draw('IELTS Writing', `<div class="ex-band"><h3>Matningiz saqlandi</h3><p class="wide num">${entry.words} so'z</p><p>${mmss(used)} sarflandi. ${entry.words >= x.min ? 'So\'z soni yetarli.' : `Kamida ${x.min} so'z kerak edi, yana ${x.min - entry.words} ta yetmadi: haqiqiy testda bu ballni pasaytiradi.`}</p></div>
       <h4 class="ex-sub">O'zingizni tekshiring</h4>
       <ul class="ex-check">${(x.task === 1 ? ['Kirish: topshiriqni o\'z so\'zlarim bilan aytdim', 'Umumiy xulosa (overview) bor', 'Eng muhim ma\'lumotlarni taqqosladim'] : ['Kirishda fikrim aniq aytilgan', 'Har xatboshida bitta asosiy fikr va misol bor', 'Xulosa savolga javob beradi']).concat('Gaplarni bog\'lovchi so\'zlar bilan uladim').map(t => `<li>${icon('check')}${t}</li>`).join('')}</ul>
-      <p class="muted">Insho uchun band avtomatik qo'yilmaydi. Matn Writing bo'limi tarixida turadi, u yerda baholashingiz mumkin.</p>`, [['tasks', 'Topshiriqlar'], ['journal', 'Baholash', true]]);
+      <p class="muted">Insho uchun band avtomatik qo'yilmaydi. Matn Yozish bo'limi tarixida turadi, u yerda baholashingiz mumkin.</p>`, [['tasks', 'Topshiriqlar'], ['journal', 'Baholash', true]]);
   }
 
   function talk(i) {

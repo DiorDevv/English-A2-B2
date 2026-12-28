@@ -65,7 +65,7 @@ async function rA(){
     const page=(n,label,name)=>`<button type="button" class="toolbar-btn" aria-label="${name}" onclick="_dI.pg=${n};rA()" ${n<1||n>pages||n===_dI.pg?'disabled':''}>${label}</button>`;
     el.innerHTML=`
     <div class="page-head"><h1>Admin panel</h1><a class="btn btn-s" href="/admin.html">To'liq panel</a></div>
-    <dl class="stat-row">${stat(s.totalUsers,'foydalanuvchi')}${stat(s.activeToday,'bugun faol')}${stat(s.totalLessonsDone||0,'tugatilgan dars')}${stat(s.totalSpeaking||0,'speaking mashq')}</dl>
+    <dl class="stat-row">${stat(s.totalUsers,'foydalanuvchi')}${stat(s.activeToday,'bugun faol')}${stat(s.totalLessonsDone||0,'tugatilgan dars')}${stat(s.totalSpeaking||0,'gapirish mashqi')}</dl>
     <div class="dx2">
       <div class="dx"><div class="dx-h"><span>Haftalik faollik</span><span class="dx-hr">7 kun</span></div>
         <div class="dch">${(s.dailyActivity||[]).map(d=>`<div class="dch-b"><div class="dch-v">${d.users}</div><div class="dch-f" style="height:${Math.max(d.users/mx*100,3)}%"></div><div class="dch-l">${d.label}</div></div>`).join('')}</div>

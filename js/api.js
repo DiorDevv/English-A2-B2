@@ -127,6 +127,7 @@ function toast(msg,type='info',duration=3500){
   closeBtn.innerHTML=typeof icon==='function'?icon('x'):'×';
   closeBtn.onclick=()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)};
   container.appendChild(t);
+  if(window.placeXpPop)placeXpPop(); // tajriba belgisi xabarcha ostida qolmasin
   setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},duration);
 }
 

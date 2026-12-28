@@ -41,6 +41,6 @@
 @media(max-width:760px){
   #settingsModal>.modal-box{height:88dvh}
   .set{grid-template-columns:minmax(0,1fr);gap:20px}
-  .set-nav{z-index:1;display:flex;margin-inline:-18px;padding:0 18px 8px;overflow-x:auto;background:var(--c-surface)}
+  .set-nav{z-index:1;display:flex;margin-inline:-18px;padding:6px 18px 8px;overflow-x:auto;background:var(--c-surface)}
   .set-nav button{flex:none}
 }

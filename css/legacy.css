@@ -13,7 +13,7 @@
   --font-sans:var(--f-ui);--font-serif:var(--f-display);--font-mono:var(--f-mono);--ff-sans:var(--f-ui);--ff-serif:var(--f-display);--ff-mono:var(--f-mono);
   --sh:none;--shadow:none;--shadow-lg:none;--transition:var(--d-fast)
 }
-.no-ai #tutorFab,.no-ai [data-requires-ai]{display:none!important}
+.no-ai :is(#tutorFab,#tutorTop),.no-ai [data-requires-ai]{display:none!important}
 @keyframes _spn{to{transform:rotate(360deg)}}
 
 /* ── Umumiy tugmalar ── */
@@ -100,9 +100,11 @@ body>[id$="Modal"] :is(input,select,textarea){min-width:0;max-width:100%}
 .celebration{position:fixed;inset:0;z-index:calc(var(--z-toast) - 1);overflow:hidden;pointer-events:none}
 .confetti{position:absolute;top:-12px;animation:confetti-fall 3s linear forwards}
 @keyframes confetti-fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
-.xp-pop{position:fixed;z-index:var(--z-toast);top:calc(var(--h-top) + 16px + var(--sat));left:50%;padding:12px 22px;border-radius:var(--r-m);background:var(--c-text);color:var(--c-bg);font-weight:650;line-height:1.35;text-align:center;pointer-events:none;transform:translateX(-50%);animation:xp-pop 2s var(--ease) both}
+/* Joyini js/xp-system.js: placeXpPop tanlaydi (bo'sh joy) */
+.xp-pop{position:fixed;z-index:var(--z-toast);left:12px;bottom:calc(12px + var(--sab));max-width:calc(100vw - 24px);padding:6px 14px;border-radius:var(--r-m);background:var(--c-text);color:var(--c-bg);font-weight:650;line-height:1.35;pointer-events:none;animation:xp-pop 2s var(--ease) both}
 .xp-pop small{display:block;font-size:var(--fs-xs);font-weight:450}
-@keyframes xp-pop{0%{opacity:0;transform:translate(-50%,-12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+body:has(.sidebar-panel.open) .xp-pop{visibility:hidden}
+@keyframes xp-pop{0%{opacity:0;transform:translateY(12px)}12%,80%{opacity:1;transform:none}100%{opacity:0}}
 
 @media(max-width:760px){
   .speaking-mode{padding:20px 18px}

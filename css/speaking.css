@@ -158,8 +158,7 @@
 @media(max-width:760px){
   .tutor-modal>.modal-box{max-width:none;border-radius:0}
   .tutor-top,.tutor-modal .chat-area,.tutor-modal .chat-form{padding-inline:18px}
-  .tutor-fab{right:calc(16px + var(--sar))}
-  .has-bottom-nav .tutor-fab{bottom:calc(var(--h-nav) + 16px + var(--sab))}
+  .tutor-fab{display:none} /* telefonda matnni yopmasin: o'rnida yuqori paneldagi tugma (#tutorTop) */
   .is-main .rec-btn{width:72px;height:72px}
   .rec{gap:14px}
   .sp-nav>*{flex:1}

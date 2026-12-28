@@ -121,4 +121,5 @@ body:has(> :is([id$="Modal"],.modal,.daily-overlay)){overflow:hidden}
 .toast-text{flex:1;min-width:0;padding:8px 0}
 .toast.removing{opacity:0;transition:opacity .2s}
 @keyframes toast-in{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:760px){.toast-container{left:12px;right:12px;bottom:calc(12px + var(--sab));align-items:stretch}.toast{max-width:none}}
+@media(max-width:760px){.toast-container{left:12px;right:12px;bottom:calc(12px + var(--sab));align-items:stretch}.toast{max-width:none}
+  body:has(> :is([id$="Modal"],.modal,.daily-overlay)) .toast-container{bottom:calc(96px + var(--sab))!important}}
