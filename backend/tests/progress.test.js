@@ -15,7 +15,7 @@ const { db, pool } = vi.hoisted(() => {
   let backup = null;
   const query = async (text, params = []) => {
     const sql = text.replace(/\s+/g, ' ').trim();
-    const u = db.users[params[0]];
+    const u = db.users[Array.isArray(params[0]) ? params[0][0] : params[0]];
     if (db.failOn?.test(sql)) throw new Error('db down');
     if (sql === 'BEGIN') { backup = JSON.stringify(db.users); return { rows: [] }; }
     if (sql === 'COMMIT') return { rows: [] };
@@ -24,6 +24,11 @@ const { db, pool } = vi.hoisted(() => {
     if (sql.startsWith('SELECT id FROM users')) return { rows: u ? [{ id: params[0] }] : [] };
     if (sql.startsWith('SELECT u.xp')) {
       return { rows: u ? [{ xp: u.xp, start_lesson: u.startLesson, progress_data: u.progress ?? null, done: u.done, achievements: u.achievements }] : [] };
+    }
+    if (sql.startsWith('SELECT id FROM users WHERE id=ANY')) return { rows: [] }; // qulf
+    if (sql.startsWith('SELECT user_id,progress_data')) {
+      const me = db.users[params[0][0]];
+      return { rows: me && me.progress !== undefined ? [{ user_id: params[0][0], progress_data: me.progress }] : [] };
     }
     db.writes.push(sql);
     if (sql.startsWith('INSERT INTO user_progress')) {
@@ -117,6 +122,38 @@ describe('POST /progress: rad etish', () => {
     db.users[7] = structuredClone(SAVED);
     await post({ done: [], xp: 1 });
     expect(db.users[7]).toEqual(SAVED);
+  });
+});
+
+describe('POST /progress: admin tozalagandan keyin', () => {
+  const RESET = { stats: { resetAt: 5000 } };
+  beforeEach(() => { db.users[userId] = { ...db.users[userId], progress: structuredClone(RESET), done: [] }; });
+
+  it.each([
+    ['v31 (belgi yo\'q)', {}], ['eski belgi', { resetAt: 4999 }], ['belgi satr', { resetAt: '5000' }],
+    ['v31 stats ichida ko\'chirgan belgi hisobga olinmaydi', { stats: { scores: { 1: 90 }, resetAt: 5000 } }],
+  ])('%s: 409, hech narsa yozilmaydi', async (_, extra) => {
+    const res = await post({ done: [1, 2], stats: { scores: { 1: 90 } }, xp: 999, achievements: ['x'], ...extra });
+    expect(res.status).toBe(409);
+    expect(res.body).toMatchObject({ stale: true, resetAt: 5000 });
+    expect(db.writes).toEqual([]);
+  });
+
+  it('belgini bilgan qurilma yozadi, belgi serverda saqlanib qoladi', async () => {
+    expect((await post({ resetAt: 5000, done: [3], stats: { scores: { 3: 60 }, resetAt: 1, resetMap: { 1: 9e15 } } })).status).toBe(200);
+    expect(db.users[userId].progress).toEqual({ done: [3], stats: { scores: { 3: 60 }, resetAt: 5000 } });
+    expect((await post({ resetAt: 5000, stats: {} })).status).toBe(200);
+    expect(db.users[userId].progress.stats).toEqual(RESET.stats);
+  });
+
+  it('GET server vaqtini ham beradi', async () => {
+    expect((await get()).body.now).toBeTypeOf('number');
+  });
+
+  it('tozalash bo\'lmagan bo\'lsa mijoz belgi o\'rnata olmaydi', async () => {
+    db.users[userId].progress = {};
+    await post({ stats: { scores: { 1: 5 }, resetAt: 9e15 } });
+    expect(db.users[userId].progress.stats).toEqual({ scores: { 1: 5 } });
   });
 });
 

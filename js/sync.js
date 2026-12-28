@@ -19,6 +19,22 @@ const _achIds=v=>[...new Set(_arr(v).filter(a=>typeof a==='string'&&a&&a.length<
 const _entries=v=>_arr(v).filter(h=>h&&typeof h==='object'&&!Array.isArray(h));
 const _localXp=()=>Math.min(Math.max(getXP()||0,0),XP_MAX); // serverda xp INTEGER
 
+/* ── Admin natijani tozalashi ──
+   Server stats.resetAt (ms) ni yozadi, "Boshlash darsi" o'zgarganda resetMap={all,<dars>:ms} ham (backend/src/lib/progress-reset.js).
+   eng_resetAck: shu brauzer bajargan oxirgi tozalash. U stats ichida emas, chunki v31 serverdagi stats.resetAt ni
+   lokal natijani tozalamasdan ko'chirib oladi.
+   eng_since: dars tugatish, ball va faollik vaqtlari. Tozalashdan keyin qilingani shu orqali ajratiladi. */
+const RESET_ACK_KEY=LS+'resetAck';
+const getResetAck=()=>Number(localStorage.getItem(RESET_ACK_KEY))||0;
+const _ms=v=>_isNum(v)&&v>0?v:0;
+function noteSince(mutate){
+  try{
+    const j=_obj(gll('since')),out={d:_obj(j.d),s:_arr(j.s),a:_arr(j.a)};
+    mutate(out,Date.now());
+    sll('since',{d:out.d,s:out.s.slice(-60),a:out.a.slice(-500)});
+  }catch(e){console.warn('Harakat vaqti saqlanmadi:',e)}
+}
+
 function scheduleSync(ms){
   if(_syncTimer)clearTimeout(_syncTimer);
   _syncTimer=setTimeout(()=>{_syncTimer=null;pushProgress()},ms);
@@ -56,6 +72,7 @@ function collectProgress(){
   };
   const cl=_obj(gcl());
   if(cl.id)p.currentLesson=cl;
+  if(getResetAck())p.resetAt=getResetAck();
   return p;
 }
 
@@ -71,8 +88,16 @@ function pushProgress(){
     try{
       // Sahifadagi birinchi yuborishdan oldin va uzoq tanaffusdan keyin boshqa qurilmadagi o'zgarishlar qo'shib olinadi
       if(pullStale()&&!await fetchProgress())return false;
-      const tok=getDirty();
-      const r=await af('/progress',{method:'POST',body:JSON.stringify(collectProgress())},{silent:true});
+      let tok=getDirty();
+      const send=()=>af('/progress',{method:'POST',body:JSON.stringify(collectProgress())},{silent:true});
+      const r=await send().catch(async e=>{
+        if(!e||e.status!==409)throw e;
+        // Admin natijani tozalagan, bu qurilma bilmagan: avval server holati olinadi, keyin bir marta qayta yuboriladi
+        if(_pulling)await _pulling; // tozalashdan oldin so'ralgan bo'lishi mumkin
+        if(!await fetchProgress())return {saved:false};
+        tok=getDirty();
+        return send();
+      });
       if(!r){retry=0;return false} // 401: af sessiyani yopdi
       if(!r.saved)return false;
       ackDirty(tok);
@@ -81,7 +106,8 @@ function pushProgress(){
       return false;
     }catch(e){
       // 400 kabi doimiy xatoda bir xil so'rov takrorlanmaydi: keyingi o'zgarish yoki sahifa ochilishini kutadi
-      if(e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429)retry=0;
+      if(e&&e.status===409)_lastPull=0;
+      else if(e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429)retry=0;
       console.warn('Progress yuborilmadi:',e);
       return false;
     }
@@ -116,7 +142,7 @@ function flushOnHide(){
   }
   _hideTok=tok;
   fetch(API+'/progress',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body})
-    .then(r=>{if(r.ok&&full)ackDirty(tok);else _hideTok=null})
+    .then(r=>{if(r.status===409)_lastPull=0;if(r.ok&&full)ackDirty(tok);else _hideTok=null})
     .catch(()=>{_hideTok=null});
 }
 window.addEventListener('pagehide',flushOnHide);
@@ -152,6 +178,11 @@ function mergeStats(a,b){
     for(const d of Object.keys(la))out.activity[d]=_mergeCounts(la[d],sa[d]);
   }
   if(typeof l.startDate==='string'&&typeof s.startDate==='string')out.startDate=l.startDate<s.startDate?l.startDate:s.startDate;
+  if(_ms(l.resetAt)||_ms(s.resetAt)){ // kattasi; resetMap o'z resetAt'i bilan birga yuradi
+    const n=_ms(l.resetAt)>_ms(s.resetAt)?l:s;
+    out.resetAt=n.resetAt;
+    if(n.resetMap)out.resetMap=n.resetMap;else delete out.resetMap;
+  }
   return out;
 }
 /* id bo'yicha birlashma, lokal ustun, oxirgi 50 ta. Shu qurilmada o'chirilgan yozuv serverdan qaytmaydi */
@@ -165,10 +196,72 @@ function mergeSpeakHistory(a,b){
   });
   return[...m.values()].sort((x,y)=>(Number(x.id)||0)-(Number(y.id)||0)).slice(-SPEAK_MAX);
 }
+/* Serverda bu brauzer hali bajarmagan tozalash bo'lsa, undan OLDINGI lokal natijani o'chiradi, keyingisini qoldiradi.
+   Shundan keyin odatdagi birlashtirish davom etadi. Yangi tozalash bo'lmasa null qaytaradi va hech narsaga tegmaydi.
+   Server o'chirmaydigan narsalar qoladi: yutuqlar, SRS, xato savollar, lug'at, writing, IELTS, maqsadlar.
+   eng_resetAck oxirida yoziladi: yarmida uzilsa, keyingi safar boshidan bajariladi va natija bir xil chiqadi. */
+function applyReset(d){
+  const st=_obj(_obj(d.progress).stats),ack=getResetAck(),at=_ms(st.resetAt);
+  if(at<=ack)return null;
+  const map=st.resetMap?_obj(st.resetMap):null,all=map?_ms(map.all):at;
+  // Vaqt belgilari qurilma soatida, resetAt server soatida: soat noto'g'ri bo'lsa farq hisobga olinadi
+  const skew=_isNum(d.now)&&Math.abs(Date.now()-d.now)>60000?Date.now()-d.now:0;
+  const full=all>ack?all+skew:0;
+  const cut=id=>{const m=map?_ms(map[id]):0;return Math.max(full,m>ack?m+skew:0)}; // 0 = bu dars tozalanmagan
+  const j=_obj(gll('since')),jd=_obj(j.d),js=_arr(j.s).filter(Array.isArray),ja=_arr(j.a).filter(Array.isArray);
+  let kept=false;
+
+  const oldDone=_arr(getDone()),newDone=oldDone.filter(id=>!cut(id)||jd[id]>cut(id)),reDone=newDone.filter(id=>cut(id));
+  if(reDone.length)kept=true;
+  sll('done',newDone);
+  sll('speakDone',_arr(getSpeakDone()).filter(id=>!cut(id)||reDone.includes(id)));
+
+  const old=_obj(getStats()),s=full?{}:{...old};
+  const lessons={},scores={};
+  for(const[id,rec]of Object.entries(_obj(old.lessons))){
+    if(!cut(id))lessons[id]=rec;
+    else if(_obj(rec).t>cut(id)){lessons[id]=rec;kept=true}
+  }
+  for(const[id,v]of Object.entries(_obj(old.scores))){
+    if(!cut(id)){scores[id]=v;continue}
+    const mine=js.filter(x=>x[0]>cut(id)&&String(x[1])===id&&_isNum(x[2])).map(x=>x[2]);
+    if(mine.length){scores[id]=Math.max(...mine);kept=true}
+  }
+  if(Object.keys(lessons).length)s.lessons=lessons;else delete s.lessons;
+  if(Object.keys(scores).length)s.scores=scores;else delete s.scores;
+  if(full){
+    // Tozalash kunidan keyingi kunlar butunicha qoladi, o'sha kunning o'zi faqat keyingi harakatlardan yig'iladi
+    const t=new Date(full),last=[dayKey(t),t.toISOString().slice(0,10)].sort()[1],act={};
+    for(const[day,v]of Object.entries(_obj(old.activity)))if(day>last)act[day]=v;
+    for(const[ts,day,k,n]of ja)if(ts>full&&day<=last&&_isNum(n)){
+      const o=act[day]||(act[day]={lessonsDone:0,quizzesPassed:0,quizAttempts:0,speakingCount:0});
+      o[k]=(o[k]||0)+n;
+    }
+    const days=Object.keys(act).sort();
+    if(days.length){s.activity=act;s.startDate=days[0];kept=true}
+    const hist=_entries(getSpeakHistory()).filter(h=>Number(h.id)>full);
+    if(hist.length)kept=true;
+    sll('speakHistory',hist);
+    rls('cl');
+  }
+  sll('appStats',s);
+  for(let id=1;id<=LESSON_COUNT;id++)if(cut(id)&&!lessons[id])rls('lessonDraft_'+id);
+
+  // XP: serverdagi qiymat va tozalashdan keyin shu qurilmada yig'ilgani (server uni hali qabul qilmagan)
+  const gain=_arr(gll('xpLog')).reduce((n,e)=>n+(e&&e.ts>at+skew&&_isNum(e.amount)?e.amount:0),0);
+  if(gain)kept=true;else localStorage.removeItem('eng_xpDaily');
+  const claims=_obj(gll('xpClaims'));
+  for(const key of Object.keys(claims)){const id=parseInt(key);if(cut(id)&&!reDone.includes(id))delete claims[key]}
+  sll('xpClaims',claims);
+
+  sll('since',{d:Object.fromEntries(Object.entries(jd).filter(([id,t])=>!cut(id)||t>cut(id))),s:js.filter(x=>!cut(x[1])||x[0]>cut(x[1])),a:ja.filter(x=>x[0]>full)});
+  localStorage.setItem(RESET_ACK_KEY,String(at));
+  return{kept,gain,reDone};
+}
 /* stable = GET davomida lokal holat o'zgarmagan (shu yoki boshqa tabda);
    fresh = stable va yuborilmagan o'zgarish yo'q, ya'ni server nusxasi ishonchli */
 function applyServerProgress(d,stable,fresh){
-  const p=_obj(d.progress);
+  const p=_obj(d.progress),reset=applyReset(d);
   sll('done',_ids([..._arr(getDone()),..._arr(d.done),..._arr(p.done)]));
   sll('appStats',mergeStats(getStats(),p.stats));
   sll('speakHistory',mergeSpeakHistory(getSpeakHistory(),p.speakHistory));
@@ -178,7 +271,13 @@ function applyServerProgress(d,stable,fresh){
   const sxp=_isNum(d.xp)&&d.xp>=0?Math.floor(d.xp):null,lxp=_localXp();
   let xp=sxp===null?lxp:fresh?sxp:Math.max(sxp,lxp);
   const start=Number.isInteger(d.startLesson)&&d.startLesson>=1?d.startLesson:0;
-  if(start){
+  if(reset){
+    if(sxp!==null)xp=Math.min(sxp+reset.gain,XP_MAX);
+    if(start){
+      localStorage.setItem('eng_startLesson',String(Math.max(start,...reset.reDone.filter(id=>id>=start).map(id=>Math.min(id+1,LESSON_COUNT)))));
+      ackStart(start);
+    }
+  }else if(start){
     const local=parseInt(localStorage.getItem('eng_startLesson'))||1;
     const ack=parseInt(localStorage.getItem(START_ACK_KEY))||0;
     if(stable&&ack&&start<ack){ // admin boshlanish darsini pasaytirgan
@@ -199,7 +298,8 @@ function applyServerProgress(d,stable,fresh){
   localStorage.setItem('eng_xp',String(xp));
   /* Birlashgan dars joyi serverdagidan farq qiladi, ya'ni server orqada: yuboriladi. Serverdagi buzuq yozuv
      farq sanalmaydi (tashlanadi, lekin uni deb POST ketmaydi) */
-  if(canonLessons(getStats().lessons)!==canonLessons(_obj(p.stats).lessons))markDirty();
+  if(canonLessons(getStats().lessons)!==canonLessons(_obj(p.stats).lessons)||reset?.kept)markDirty();
+  if(reset&&typeof updateProgress==='function')updateProgress();
 }
 
 /* Sinxronlanadigan lokal holatning izi: GET javobi kelguncha o'zgargan-o'zgarmaganini bilish uchun */
@@ -210,11 +310,13 @@ function localMark(){return SYNCED_KEYS.map(k=>localStorage.getItem(k)).join('\n
 function fetchProgress(){
   if(_pulling)return _pulling;
   if(!gt()||!navigator.onLine||!ownerOk())return Promise.resolve(false);
-  const clean=!getDirty(),before=localMark();
+  const clean=!getDirty(),before=localMark(),ack=getResetAck();
   _pulling=(async()=>{
     try{
       const d=await af('/progress',{},{silent:true});
       if(!d||typeof d!=='object'||!ownerOk())return false;
+      // Javob kelguncha boshqa tab tozalashni bajargan, javob esa undan oldingi: eski natijani qaytarib qo'yadi
+      if(getResetAck()!==ack&&_ms(_obj(_obj(d.progress).stats).resetAt)<getResetAck())return false;
       const stable=localMark()===before;
       applyServerProgress(d,stable,stable&&clean);
       _lastPull=Date.now();
@@ -234,6 +336,7 @@ if(getDirty())scheduleSync(SYNC_SOON);
       setSpeakDone(id);
     }
     const wasDone = isDone(id);
+    if(!wasDone)noteSince((j,t)=>{j.d[id]=t});
     _sD(id);markDirty();
     if (!wasDone) {
       var les=(window.ALL_LESSONS_DATA||[]).find(function(l){return l.id===id});
@@ -249,7 +352,18 @@ if(getDirty())scheduleSync(SYNC_SOON);
     if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}
     return true;};
   const _sS=saveStats;
-  saveStats=function(s){_sS(s);markDirty()};
+  saveStats=function(s){
+    const was=_obj(_obj(getStats()).activity),inc=[];
+    for(const[day,v]of Object.entries(_obj(_obj(s).activity)))for(const[k,n]of Object.entries(_obj(v))){
+      const more=_isNum(n)?n-(Number(_obj(was[day])[k])||0):0;
+      if(more>0)inc.push([day,k,more]);
+    }
+    _sS(s);
+    if(inc.length)noteSince((j,t)=>{inc.forEach(x=>j.a.push([t,...x]))});
+    markDirty();
+  };
+  const _rS=recordScore;
+  recordScore=function(id,score){_rS(id,score);noteSince((j,t)=>{j.s.push([t,id,score])})};
   const _sSH=saveSpeakHistory;
   saveSpeakHistory=function(t,d,w,id){_sSH(t,d,w,id);markDirty();if(typeof checkAchievements==='function'){const n=checkAchievements().length;if(n){window.toast('🏆 '+n+' ta yangi yutuq!','success',4000);celebrate();if(typeof syncToServer==='function')syncToServer()}}};
 })();

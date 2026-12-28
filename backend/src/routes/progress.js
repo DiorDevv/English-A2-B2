@@ -2,6 +2,7 @@ import { Router } from 'express';
 import pool from '../db/pool.js';
 import { auth } from '../middleware/auth.js';
 import {cacheGet,cacheSet} from '../lib/cache.js';
+import {resetAtOf,isStaleSave,keepMarker,lockProgress} from '../lib/progress-reset.js';
 import logger from '../lib/logger.js';
 
 const router = Router();
@@ -28,7 +29,9 @@ router.get('/', async (req, res) => {
       done:r.done||[],
       xp:r.xp||0,
       achievements:r.achievements||[],
-      startLesson:r.start_lesson||1
+      startLesson:r.start_lesson||1,
+      // Lets the client compare its own clock with the reset time
+      ...(resetAtOf(r.progress_data?.stats)?{now:Date.now()}:{})
     });
   } catch (err) {
     logger.error('Progress get error:', err);
@@ -52,6 +55,13 @@ router.post('/', async (req, res) => {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
+      const stored = (await lockProgress(client, [req.user.id]))[0]?.progress_data?.stats;
+      if (isStaleSave(stored, req.body.resetAt)) {
+        // An admin erased the results and this device does not know it yet: nothing is written, it has to pull first
+        await client.query('ROLLBACK');
+        return res.status(409).json({ error: 'Natijalar yangilangan, sahifani qayta oching', stale: true, resetAt: resetAtOf(stored) });
+      }
+      if (patch.stats) patch.stats = keepMarker(patch.stats, stored);
       if (Object.keys(patch).length) {
         await client.query(
           `INSERT INTO user_progress (user_id, progress_data)

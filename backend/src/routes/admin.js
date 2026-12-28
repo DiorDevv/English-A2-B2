@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import {auth,adminOnly} from '../middleware/auth.js';
 import {ALL_LESSONS} from '../config/lessons.js';
 import {migrate} from '../db/migrate.js';
+import {resetAll,resetFrom} from '../lib/progress-reset.js';
 import logger from '../lib/logger.js';
 const r=Router();
 r.use(auth,adminOnly);
@@ -177,10 +178,7 @@ r.put('/users/:id/reset-progress',async(req,res)=>{
     const client=await pool.connect();
     try{
       await client.query('BEGIN');
-      await client.query('DELETE FROM lesson_progress WHERE user_id=$1',[id]);
-      await client.query('DELETE FROM activity_log WHERE user_id=$1',[id]);
-      await client.query('DELETE FROM speaking_history WHERE user_id=$1',[id]);
-      await client.query('DELETE FROM user_progress WHERE user_id=$1',[id]);
+      await resetAll(client,[id]);
       await client.query('COMMIT');
       res.json({reset:true});
     }catch(e){await client.query('ROLLBACK');throw e}
@@ -191,24 +189,13 @@ r.put('/users/:id/reset-progress',async(req,res)=>{
 r.put('/users/:id/start-lesson', async (req, res) => {
   try {
     const id = parseInt(req.params.id);
-    const { lessonId } = req.body;
+    const lessonId = Number(req.body.lessonId);
     if (!id) return res.status(400).json({ error: 'Noto\'g\'ri ID' });
-    if (!lessonId || lessonId < 1 || lessonId > 22) return res.status(400).json({ error: 'Dars ID 1-22 oralig\'ida bo\'lishi kerak' });
+    if (!Number.isInteger(lessonId) || lessonId < 1 || lessonId > 22) return res.status(400).json({ error: 'Dars ID 1-22 oralig\'ida bo\'lishi kerak' });
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query('DELETE FROM lesson_progress WHERE user_id = $1 AND lesson_id >= $2', [id, lessonId]);
-      await client.query(`
-        UPDATE user_progress
-        SET progress_data = jsonb_set(
-          COALESCE(progress_data, '{}'::jsonb),
-          '{done}',
-          (SELECT COALESCE(jsonb_agg(value), '[]'::jsonb)
-           FROM jsonb_array_elements(COALESCE(progress_data->'done', '[]'::jsonb))
-           WHERE (value::text)::int < $1)
-        )
-        WHERE user_id = $2
-      `, [lessonId, id]);
+      await resetFrom(client, id, lessonId);
       const { rows: [{ cnt }] } = await client.query(
         'SELECT COUNT(*) as cnt FROM lesson_progress WHERE user_id = $1 AND completed = true', [id]
       );
@@ -255,10 +242,7 @@ r.post('/users/bulk/reset-progress',async(req,res)=>{
     const client=await pool.connect();
     try{
       await client.query('BEGIN');
-      await client.query('DELETE FROM lesson_progress WHERE user_id=ANY($1)',[safe]);
-      await client.query('DELETE FROM activity_log WHERE user_id=ANY($1)',[safe]);
-      await client.query('DELETE FROM speaking_history WHERE user_id=ANY($1)',[safe]);
-      await client.query('DELETE FROM user_progress WHERE user_id=ANY($1)',[safe]);
+      await resetAll(client,safe);
       await client.query('COMMIT');
       res.json({reset:safe});
     }catch(e){await client.query('ROLLBACK');throw e}
