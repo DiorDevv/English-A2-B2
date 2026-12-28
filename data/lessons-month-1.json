@@ -124,6 +124,7 @@
       {
         "title": "SVO tartibida gap tuzing",
         "desc": "Berilgan so'zlardan to'g'ri tartibda gap tuzing.",
+        "rule": 2,
         "questions": [
           {
             "q": "I / pizza / like → ___",
@@ -143,21 +144,25 @@
           },
           {
             "q": "he / always / comes / on time → ___",
-            "a": "He always comes on time"
+            "a": "He always comes on time",
+            "rule": 3
           }
         ]
       },
       {
         "title": "Xatoni toping va tuzating",
         "desc": "Har bir gapdagi so'z tartibi xatosini toping.",
+        "rule": 2,
         "questions": [
           {
             "q": "I bread eat. → I ___ bread.",
-            "a": "eat"
+            "a": "eat",
+            "rule": 1
           },
           {
             "q": "She reads always books. → She ___ reads books.",
-            "a": "always"
+            "a": "always",
+            "rule": 3
           },
           {
             "q": "He like pizza. → He ___ pizza.",
@@ -260,7 +265,7 @@
       {
         "word": "subject",
         "pos": "n",
-        "def": "ega, gapning kim/haqqida ekani",
+        "def": "ega: gap kim yoki nima haqida ekani",
         "ex": "The subject of the sentence is 'I'."
       },
       {
@@ -272,7 +277,7 @@
       {
         "word": "object",
         "pos": "n",
-        "def": "to'ldiruvchi, nima/ kimga",
+        "def": "to'ldiruvchi, nimaga/kimga",
         "ex": "In 'I read books', 'books' is the object."
       },
       {
@@ -462,7 +467,7 @@
     ],
     "writingPrompts": [
       "Kunlik odatlaringiz haqida 5-6 gap yozing (Present Simple ishlatib)",
-      "O'zingiz yaqin ikki kishining odatlari haqida yozing (3-shaxs birlikga e'tibor bering)"
+      "O'zingizga yaqin ikki kishining odatlari haqida yozing (3-shaxs birlikka e'tibor bering)"
     ],
     "examples": [
       {
@@ -530,10 +535,12 @@
       {
         "title": "Bo'sh joylarni to'ldiring (Present Simple)",
         "desc": "Fe'lni to'g'ri shaklga o'tkazib yozing.",
+        "rule": 2,
         "questions": [
           {
             "q": "She ___ (study) English every day.",
-            "a": "studies"
+            "a": "studies",
+            "rule": 3
           },
           {
             "q": "They ___ (not/eat) fast food.",
@@ -545,7 +552,8 @@
           },
           {
             "q": "The bus ___ (leave) at 8:30 AM.",
-            "a": "leaves"
+            "a": "leaves",
+            "rule": 3
           },
           {
             "q": "My mother ___ (not/know) how to drive.",
@@ -556,6 +564,11 @@
       {
         "title": "Do yoki Does?",
         "desc": "To'g'ri yordamchi fe'lni tanlang.",
+        "opts": [
+          "Do",
+          "Does"
+        ],
+        "rule": 2,
         "questions": [
           {
             "q": "___ your parents speak English?",
@@ -622,7 +635,7 @@
         "a": 0
       },
       {
-        "q": "'The train ___ at 9:15 tomorrow.' Qaysi variant to'g'ri?",
+        "q": "'The train ___ at 9:15 tomorrow.' (jadval) Qaysi variant to'g'ri?",
         "opts": [
           "is leaving",
           "will leave",
@@ -845,7 +858,7 @@
       }
     ],
     "speaking": [
-      "Odatdagi kunigingizni tasvirlang (ertalabdan kechgacha)",
+      "Odatdagi kuningizni tasvirlang (ertalabdan kechgacha)",
       "Oilangiz a'zolari nima ishlashadi?",
       "Shaharingizda nima o'zgarmaydi, doim shunday bo'ladi?"
     ],
@@ -974,7 +987,7 @@
       },
       {
         "en": "He's always interrupting me! It's so annoying.",
-        "uz": "U doim meni to'xtatib qo'yadi! Bu juda asablashtiradi.",
+        "uz": "U doim meni to'xtatib qo'yadi! Bu juda asabiylashtiradi.",
         "note": "always + PC = bezovta qiluvchi odat"
       }
     ],
@@ -982,6 +995,7 @@
       {
         "title": "Present Continuous shakl yasang",
         "desc": "Fe'lni to'g'ri shaklga o'tkazib yozing.",
+        "rule": 2,
         "questions": [
           {
             "q": "She ___ (read) a book right now.",
@@ -1001,13 +1015,15 @@
           },
           {
             "q": "I ___ (meet) my friend tonight.",
-            "a": "am meeting"
+            "a": "am meeting",
+            "rule": 1
           }
         ]
       },
       {
         "title": "PS yoki PC? To'g'ri variantni tanlang",
         "desc": "Present Simple (PS) yoki Present Continuous (PC) — qaysi biri to'g'ri?",
+        "rule": 4,
         "questions": [
           {
             "q": "She ___ (work) in a hospital — she's a nurse.",
@@ -1320,7 +1336,7 @@
       "Zero article (artiklsiz) qachon ishlatilishini bilish",
       "Eng keng tarqalgan article xatolarini tuzatish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  O'zbek tilida <strong>artikl (article)</strong> tushunchasi yo'q. Shuning uchun o'zbek o'quvchilari uchun <strong>a, an, the</strong> ni to'g'ri ishlatish eng qiyin mavzulardan biri. Artikllar — bu ot oldidan kelib, u ot haqida qanchalik ma'lumot borligini ko'rsatadigan so'zlar.\n</div>\n<div class=\"section-label\">📌 Artikl turlari</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">A / AN</div>\n    <div class=\"use-title\">Noaniq (indefinite) artikl</div>\n    <div class=\"use-desc\">Birinchi marta eslatilayotgan narsa yoki odam. <strong>a</strong> — undosh tovush oldidan, <strong>an</strong> — unli tovush oldidan.</div>\n    <span class=\"ex-sentence\">I saw <strong>a</strong> dog. (birinchi marta)</span>\n    <span class=\"ex-sentence\">She ate <strong>an</strong> apple. (unli: a-e-i-o-u)</span>\n    <span class=\"ex-sentence\">He is <strong>a</strong> teacher. (kash-hunar)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">THE</div>\n    <div class=\"use-title\">Aniq (definite) artikl</div>\n    <div class=\"use-desc\">Suhbatdoshga ma'lum bo'lgan narsa yoki ilgari eslatilgan. Yagona va o'ziga xos narsalar.</div>\n    <span class=\"ex-sentence\">I saw a dog. <strong>The</strong> dog was black. (takror)</span>\n    <span class=\"ex-sentence\"><strong>The</strong> sun is bright. (yagona)</span>\n    <span class=\"ex-sentence\">Close <strong>the</strong> door. (ma'lum eshik)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero Article (∅)</div>\n    <div class=\"use-title\">Artiklsiz</div>\n    <div class=\"use-desc\">Ko'plikdagi umumiy narsalar, ismlar, mamlakatlar, mavhum tushunchalar.</div>\n    <span class=\"ex-sentence\"><strong>∅</strong> Dogs are animals. (umumiy)</span>\n    <span class=\"ex-sentence\">I live in <strong>∅</strong> Tashkent. (shahar nomi)</span>\n    <span class=\"ex-sentence\">She likes <strong>∅</strong> music. (mavhum)</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 a vs an — Qaysi birini tanlash?</div>\n<table class=\"structure-table\">\n  <tr><th>Artikl</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>a</strong></td><td>Undosh tovush oldidan</td><td>a book, a car, a university (yoo-ni-ver-si-ti), a European</td></tr>\n  <tr><td><strong>an</strong></td><td>Unli tovush oldidan</td><td>an apple, an hour (our — unli), an elephant, an honest man</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim: tovushga qarang, harfga EMAS!</strong><br>\n  ✅ <strong>a university</strong> — 'university' u bilan boshlansa ham, tovushi 'yoo' (undosh)<br>\n  ✅ <strong>an hour</strong> — 'hour' h bilan boshlansa ham, tovushi 'our' (unli)<br>\n  ❌ <strong>a apple</strong> → an apple<br>\n  ❌ <strong>an university</strong> → a university</div>\n</div>\n<div class=\"section-label\">📌 The qachon ishlatiladi va ishlatilmaydi</div>\n<table class=\"structure-table\">\n  <tr><th>The ishlatiladi</th><th>The ishlatilmaydi</th></tr>\n  <tr><td>Yagona narsalar: <em>the sun, the moon</em></td><td>Ismlar: <em>∅ Akbar, ∅ London</em></td></tr>\n  <tr><td>Ilgari aytilgan: <em>a cat → the cat</em></td><td>Mamlakatlar (ko'pchilik): <em>∅ Uzbekistan, ∅ France</em></td></tr>\n  <tr><td>Superlativ: <em>the best, the tallest</em></td><td>Ko'plik umumiy: <em>∅ Cats are cute</em></td></tr>\n  <tr><td>Dengiz/daryo: <em>the Nile, the Atlantic</em></td><td>Mavhum: <em>∅ Love is beautiful</em></td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Oltin qoida:</strong> Birinchi marta eslatish → <strong>a/an</strong>. Takrorlash → <strong>the</strong>. Umumiy gapirish → <strong>artiklsiz</strong>.</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  O'zbek tilida <strong>artikl (article)</strong> tushunchasi yo'q. Shuning uchun o'zbek o'quvchilari uchun <strong>a, an, the</strong> ni to'g'ri ishlatish eng qiyin mavzulardan biri. Artikllar — bu ot oldidan kelib, u ot haqida qanchalik ma'lumot borligini ko'rsatadigan so'zlar.\n</div>\n<div class=\"section-label\">📌 Artikl turlari</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">A / AN</div>\n    <div class=\"use-title\">Noaniq (indefinite) artikl</div>\n    <div class=\"use-desc\">Birinchi marta eslatilayotgan narsa yoki odam. <strong>a</strong> — undosh tovush oldidan, <strong>an</strong> — unli tovush oldidan.</div>\n    <span class=\"ex-sentence\">I saw <strong>a</strong> dog. (birinchi marta)</span>\n    <span class=\"ex-sentence\">She ate <strong>an</strong> apple. (unli: a-e-i-o-u)</span>\n    <span class=\"ex-sentence\">He is <strong>a</strong> teacher. (kasb-hunar)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">THE</div>\n    <div class=\"use-title\">Aniq (definite) artikl</div>\n    <div class=\"use-desc\">Suhbatdoshga ma'lum bo'lgan narsa yoki ilgari eslatilgan. Yagona va o'ziga xos narsalar.</div>\n    <span class=\"ex-sentence\">I saw a dog. <strong>The</strong> dog was black. (takror)</span>\n    <span class=\"ex-sentence\"><strong>The</strong> sun is bright. (yagona)</span>\n    <span class=\"ex-sentence\">Close <strong>the</strong> door. (ma'lum eshik)</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Zero Article (∅)</div>\n    <div class=\"use-title\">Artiklsiz</div>\n    <div class=\"use-desc\">Ko'plikdagi umumiy narsalar, ismlar, mamlakatlar, mavhum tushunchalar.</div>\n    <span class=\"ex-sentence\"><strong>∅</strong> Dogs are animals. (umumiy)</span>\n    <span class=\"ex-sentence\">I live in <strong>∅</strong> Tashkent. (shahar nomi)</span>\n    <span class=\"ex-sentence\">She likes <strong>∅</strong> music. (mavhum)</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 a vs an — Qaysi birini tanlash?</div>\n<table class=\"structure-table\">\n  <tr><th>Artikl</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>a</strong></td><td>Undosh tovush oldidan</td><td>a book, a car, a university (yoo-ni-ver-si-ti), a European</td></tr>\n  <tr><td><strong>an</strong></td><td>Unli tovush oldidan</td><td>an apple, an hour (our — unli), an elephant, an honest man</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim: tovushga qarang, harfga EMAS!</strong><br>\n  ✅ <strong>a university</strong> — 'university' u bilan boshlansa ham, tovushi 'yoo' (undosh)<br>\n  ✅ <strong>an hour</strong> — 'hour' h bilan boshlansa ham, tovushi 'our' (unli)<br>\n  ❌ <strong>a apple</strong> → an apple<br>\n  ❌ <strong>an university</strong> → a university</div>\n</div>\n<div class=\"section-label\">📌 The qachon ishlatiladi va ishlatilmaydi</div>\n<table class=\"structure-table\">\n  <tr><th>The ishlatiladi</th><th>The ishlatilmaydi</th></tr>\n  <tr><td>Yagona narsalar: <em>the sun, the moon</em></td><td>Ismlar: <em>∅ Akbar, ∅ London</em></td></tr>\n  <tr><td>Ilgari aytilgan: <em>a cat → the cat</em></td><td>Mamlakatlar (ko'pchilik): <em>∅ Uzbekistan, ∅ France</em></td></tr>\n  <tr><td>Superlativ: <em>the best, the tallest</em></td><td>Ko'plik umumiy: <em>∅ Cats are cute</em></td></tr>\n  <tr><td>Dengiz/daryo: <em>the Nile, the Atlantic</em></td><td>Mavhum: <em>∅ Love is beautiful</em></td></tr>\n</table>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Oltin qoida:</strong> Birinchi marta eslatish → <strong>a/an</strong>. Takrorlash → <strong>the</strong>. Umumiy gapirish → <strong>artiklsiz</strong>.</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "I saw a dog. A dog was big.",
@@ -1429,10 +1445,18 @@
       {
         "title": "a, an yoki the?",
         "desc": "Bo'sh joyga to'g'ri artiklni qo'ying (agar kerak bo'lmasa — chiziqcha qo'ying).",
+        "opts": [
+          "a",
+          "an",
+          "the",
+          "—"
+        ],
+        "rule": 1,
         "questions": [
           {
             "q": "I saw ___ elephant at the zoo.",
-            "a": "an"
+            "a": "an",
+            "rule": 2
           },
           {
             "q": "She is ___ teacher at my school.",
@@ -1455,10 +1479,18 @@
       {
         "title": "Xatoni toping va tuzating",
         "desc": "Har bir gapdagi article xatosini toping.",
+        "opts": [
+          "a",
+          "an",
+          "the",
+          "—"
+        ],
+        "rule": 3,
         "questions": [
           {
             "q": "She is a engineer. → She is ___ engineer.",
-            "a": "an"
+            "a": "an",
+            "rule": 2
           },
           {
             "q": "I saw a dog. A dog was big. → I saw a dog. ___ dog was big.",
@@ -1466,7 +1498,8 @@
           },
           {
             "q": "An university is a place. → ___ university is a place.",
-            "a": "A"
+            "a": "A",
+            "rule": 2
           },
           {
             "q": "The cats are animals. → ___ cats are animals.",
@@ -1479,8 +1512,15 @@
         ]
       },
       {
-        "title": "Zero article — artikel kerakmi?",
-        "desc": "Qaysi gaplarda artikel kerak emas (—)? a/an/the yoki — qo'ying.",
+        "title": "Zero article — artikl kerakmi?",
+        "desc": "Qaysi gaplarda artikl kerak emas (—)? a/an/the yoki — qo'ying.",
+        "opts": [
+          "a",
+          "an",
+          "the",
+          "—"
+        ],
+        "rule": 3,
         "questions": [
           {
             "q": "___ breakfast is ready.",
@@ -1547,7 +1587,7 @@
         "a": 3
       },
       {
-        "q": "Mamlakat nomlari bilan qaysi artikel ishlatiladi?",
+        "q": "Mamlakat nomlari bilan qaysi artikl ishlatiladi?",
         "opts": [
           "a",
           "an",
@@ -1870,7 +1910,7 @@
       },
       {
         "en": "Did you enjoy the concert last night?",
-        "uz": "Kechagi kontsertdan qoniqtingizmi?",
+        "uz": "Kechagi konsert yoqdimi?",
         "note": "Did + shaxs + asl shakl"
       },
       {
@@ -1895,7 +1935,7 @@
       },
       {
         "en": "They met at a conference in 2018 and fell in love.",
-        "uz": "Ular 2018-yilda konferentsiyada uchrashdi va sevishib qoldi.",
+        "uz": "Ular 2018-yilda konferensiyada uchrashdi va sevishib qoldi.",
         "note": "met (meet), fell (fall) — irregular"
       }
     ],
@@ -1903,6 +1943,7 @@
       {
         "title": "Past Simple yasang",
         "desc": "Fe'lni Past Simple shaklida yozing.",
+        "rule": 2,
         "questions": [
           {
             "q": "She ___ (go) to the market yesterday.",
@@ -1918,17 +1959,20 @@
           },
           {
             "q": "He ___ (study) all night for the exam.",
-            "a": "studied"
+            "a": "studied",
+            "rule": 3
           },
           {
             "q": "They ___ (stop) working at 6 PM.",
-            "a": "stopped"
+            "a": "stopped",
+            "rule": 3
           }
         ]
       },
       {
         "title": "Xatoni toping va tuzating",
         "desc": "Har bir gapdagi xatoni toping.",
+        "rule": 2,
         "questions": [
           {
             "q": "She didn't went to school. → She didn't ___ to school.",
@@ -2045,7 +2089,7 @@
       {
         "word": "conference",
         "pos": "n",
-        "def": "konferentsiya",
+        "def": "konferensiya",
         "ex": "We met at an international conference."
       },
       {
@@ -2171,7 +2215,7 @@
       {
         "word": "experience",
         "pos": "n",
-        "def": "tajriba, kechirma",
+        "def": "tajriba, kechinma",
         "ex": "It was an experience I'll never forget."
       },
       {
@@ -2312,7 +2356,7 @@
       },
       {
         "en": "What were you doing at 9 o'clock last night?",
-        "uz": "Kecha soat 9 da nima qilyotgan edingiz?",
+        "uz": "Kecha soat 9 da nima qilayotgan edingiz?",
         "note": "Past Continuous so'rovi"
       },
       {
@@ -2339,12 +2383,18 @@
         "en": "The sun was shining and the birds were singing.",
         "uz": "Quyosh porlayotgan edi va qushlar sayrayotgan edi.",
         "note": "Ikki parallel PC"
+      },
+      {
+        "en": "Were you studying when I called you?",
+        "uz": "Men senga qo'ng'iroq qilganimda o'qiyotgan edingmi?",
+        "note": "So'roq shakli: Were + you + studying?"
       }
     ],
     "exercises": [
       {
         "title": "Past Continuous yasang",
         "desc": "Fe'lni Past Continuous shaklida yozing.",
+        "rule": 2,
         "questions": [
           {
             "q": "She ___ (read) a novel at 10 PM.",
@@ -2371,6 +2421,11 @@
       {
         "title": "when yoki while?",
         "desc": "To'g'ri bog'lovchini yozing: when yoki while.",
+        "opts": [
+          "when",
+          "while"
+        ],
+        "rule": 1,
         "questions": [
           {
             "q": "I was walking home ___ I saw an accident.",
@@ -2511,7 +2566,7 @@
       {
         "word": "stare",
         "pos": "v",
-        "def": "tikilib qarmoq",
+        "def": "tikilib qaramoq",
         "ex": "Everyone was staring at the strange man."
       },
       {
@@ -2619,7 +2674,7 @@
       {
         "word": "pretend",
         "pos": "v",
-        "def": "ko'z-ko'z qilmoq",
+        "def": "o'zini boshqacha qilib ko'rsatmoq",
         "ex": "She was pretending to sleep."
       },
       {
@@ -2660,8 +2715,8 @@
       }
     ],
     "speaking": [
-      "Kecha soat 9 da nima qilyotgan edingiz?",
-      "Bir voqeani gapiring — biror narsa qilyotgan edingiz, shunda nimadir sodir bo'ldi (PC + when + PS)",
+      "Kecha soat 9 da nima qilayotgan edingiz?",
+      "Bir voqeani gapiring — biror narsa qilayotgan edingiz, shunda nimadir sodir bo'ldi (PC + when + PS)",
       "Kecha bir vaqtning o'zida ikki ish qilayotgan paytingizni tasvirlang (while bilan)"
     ],
     "modelAnswer": "Yesterday at 9 PM, I was doing my homework. My sister was watching a film in the living room. My parents were having dinner together. At that time, I was also listening to music. Suddenly, my friend called me, and we talked for about 15 minutes.",
@@ -2683,7 +2738,7 @@
       "O'zbek tilidagi predloglar bilan ingliz tilidagi farqni tushunish",
       "Predloglarni gapda to'g'ri ishlatish"
     ],
-    "theory": "\n<div class=\"theory-intro\">\n  <strong>Prepositions</strong> (predloglar) — ingliz tilida eng qiyin mavzulardan biri, chunki ular o'zbek tilidagi kelishiklar bilan to'liq mos kelmaydi. <strong>In, on, at</strong> — eng asosiy uchtasi. Ular vaqt va o'rin uchun ishlatiladi.\n</div>\n<div class=\"section-label\">📌 VAQT predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq vaqt, soat, kun vaqti</td><td>at 5 o'clock, at midnight, at lunchtime</td></tr>\n  <tr><td><strong>in</strong></td><td>Oy, yil, fasl, kun qismi, davr</td><td>in June, in 2024, in summer, in the morning</td></tr>\n  <tr><td><strong>on</strong></td><td>Kun, sana, hafta kuni</td><td>on Monday, on 5 March, on my birthday</td></tr>\n  <tr><td><strong>by</strong></td><td>...gacha (ma'lum vaqtgacha)</td><td>by 6 PM, by Friday</td></tr>\n  <tr><td><strong>since</strong></td><td>...dan beri (boshlanish vaqti)</td><td>since 2020, since Monday</td></tr>\n  <tr><td><strong>for</strong></td><td>...davomida (muddat)</td><td>for 3 years, for a week</td></tr>\n  <tr><td><strong>during</strong></td><td>...davomida (voqea oralig'i)</td><td>during the lesson, during summer</td></tr>\n  <tr><td><strong>until/till</strong></td><td>...gacha (davom etish)</td><td>until 5 PM, till tomorrow</td></tr>\n</table>\n<div class=\"section-label\">📌 O'RIN predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq nuqta, bino, manzil</td><td>at the door, at the bus stop, at home</td></tr>\n  <tr><td><strong>in</strong></td><td>Ichida, hudud, shahar, mamlakat</td><td>in Tashkent, in a room, in Uzbekistan</td></tr>\n  <tr><td><strong>on</strong></td><td>Ustida, sirt, ko'cha, qavat</td><td>on the table, on Broadway, on page 5</td></tr>\n  <tr><td><strong>under</strong></td><td>Tagida, ostida</td><td>under the bed, under the tree</td></tr>\n  <tr><td><strong>next to / beside</strong></td><td>Yonida</td><td>next to the bank, beside the river</td></tr>\n  <tr><td><strong>between</strong></td><td>Orasida (ikki narsa)</td><td>between the school and the park</td></tr>\n  <tr><td><strong>behind</strong></td><td>Orqasida</td><td>behind the house</td></tr>\n  <tr><td><strong>in front of</strong></td><td>Oldida</td><td>in front of the cinema</td></tr>\n  <tr><td><strong>across from</strong></td><td>Qarshisida, ro'parasida</td><td>across from the supermarket</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xatolar:</strong><br>\n  ❌ \"I will meet you <strong>on</strong> Monday morning\" → ✅ on Monday morning (kun + vaqt qismi)<br>\n  ❌ \"I am <strong>in</strong> home\" → ✅ I am <strong>at</strong> home<br>\n  ❌ \"We discussed <strong>about</strong> the problem\" → ✅ We discussed the problem (about kerak emas!)<br><br>\n  <strong>Eslab qoling:</strong> at → nuqta, in → ichki hudud, on → sirt/yuza</div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>at vs in vs on — Oson eslab qolish uchun:</strong><br>\n  🎯 <strong>at</strong> = aniq nuqta (at the bus stop, at 5 PM)<br>\n  📦 <strong>in</strong> = ichida (in Tashkent, in the box, in summer)<br>\n  📄 <strong>on</strong> = ustida/sirtda (on the table, on Monday)</div>\n</div>\n",
+    "theory": "\n<div class=\"theory-intro\">\n  <strong>Prepositions</strong> (predloglar) — ingliz tilida eng qiyin mavzulardan biri, chunki ular o'zbek tilidagi kelishiklar bilan to'liq mos kelmaydi. <strong>In, on, at</strong> — eng asosiy uchtasi. Ular vaqt va o'rin uchun ishlatiladi.\n</div>\n<div class=\"section-label\">📌 VAQT predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq vaqt, soat, kun vaqti</td><td>at 5 o'clock, at midnight, at lunchtime</td></tr>\n  <tr><td><strong>in</strong></td><td>Oy, yil, fasl, kun qismi, davr</td><td>in June, in 2024, in summer, in the morning</td></tr>\n  <tr><td><strong>on</strong></td><td>Kun, sana, hafta kuni</td><td>on Monday, on 5 March, on my birthday</td></tr>\n  <tr><td><strong>by</strong></td><td>...gacha (ma'lum vaqtgacha)</td><td>by 6 PM, by Friday</td></tr>\n  <tr><td><strong>since</strong></td><td>...dan beri (boshlanish vaqti)</td><td>since 2020, since Monday</td></tr>\n  <tr><td><strong>for</strong></td><td>...davomida (muddat)</td><td>for 3 years, for a week</td></tr>\n  <tr><td><strong>during</strong></td><td>...davomida (voqea oralig'i)</td><td>during the lesson, during summer</td></tr>\n  <tr><td><strong>until/till</strong></td><td>...gacha (davom etish)</td><td>until 5 PM, till tomorrow</td></tr>\n</table>\n<div class=\"section-label\">📌 O'RIN predloglari</div>\n<table class=\"structure-table\">\n  <tr><th>Preposition</th><th>Qachon?</th><th>Misollar</th></tr>\n  <tr><td><strong>at</strong></td><td>Aniq nuqta, bino, manzil</td><td>at the door, at the bus stop, at home</td></tr>\n  <tr><td><strong>in</strong></td><td>Ichida, hudud, shahar, mamlakat</td><td>in Tashkent, in a room, in Uzbekistan</td></tr>\n  <tr><td><strong>on</strong></td><td>Ustida, sirt, ko'cha, qavat</td><td>on the table, on Broadway, on page 5</td></tr>\n  <tr><td><strong>under</strong></td><td>Tagida, ostida</td><td>under the bed, under the tree</td></tr>\n  <tr><td><strong>next to / beside</strong></td><td>Yonida</td><td>next to the bank, beside the river</td></tr>\n  <tr><td><strong>between</strong></td><td>Orasida (ikki narsa)</td><td>between the school and the park</td></tr>\n  <tr><td><strong>behind</strong></td><td>Orqasida</td><td>behind the house</td></tr>\n  <tr><td><strong>in front of</strong></td><td>Oldida</td><td>in front of the cinema</td></tr>\n  <tr><td><strong>across from</strong></td><td>Qarshisida, ro'parasida</td><td>across from the supermarket</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Eng keng tarqalgan xatolar:</strong><br>\n  ❌ \"I will meet you <strong>in</strong> Monday morning\" → ✅ <strong>on</strong> Monday morning (kun + vaqt qismi)<br>\n  ❌ \"I am <strong>in</strong> home\" → ✅ I am <strong>at</strong> home<br>\n  ❌ \"We discussed <strong>about</strong> the problem\" → ✅ We discussed the problem (about kerak emas!)<br><br>\n  <strong>Eslab qoling:</strong> at → nuqta, in → ichki hudud, on → sirt/yuza</div>\n</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>at vs in vs on — Oson eslab qolish uchun:</strong><br>\n  🎯 <strong>at</strong> = aniq nuqta (at the bus stop, at 5 PM)<br>\n  📦 <strong>in</strong> = ichida (in Tashkent, in the box, in summer)<br>\n  📄 <strong>on</strong> = ustida/sirtda (on the table, on Monday)</div>\n</div>\n",
     "commonMistakes": [
       {
         "mistake": "I will meet you in Monday.",
@@ -2792,6 +2847,12 @@
       {
         "title": "in, on yoki at?",
         "desc": "Vaqt va o'rin predloglaridan to'g'risini tanlang.",
+        "opts": [
+          "in",
+          "on",
+          "at"
+        ],
+        "rule": 1,
         "questions": [
           {
             "q": "I wake up ___ 7 o'clock.",
@@ -2807,17 +2868,24 @@
           },
           {
             "q": "The pen is ___ the desk.",
-            "a": "on"
+            "a": "on",
+            "rule": 2
           },
           {
             "q": "He lives ___ Tashkent.",
-            "a": "in"
+            "a": "in",
+            "rule": 2
           }
         ]
       },
       {
         "title": "for yoki since?",
         "desc": "To'g'ri predlogni tanlang.",
+        "opts": [
+          "for",
+          "since"
+        ],
+        "rule": 1,
         "questions": [
           {
             "q": "I've studied English ___ three years.",
