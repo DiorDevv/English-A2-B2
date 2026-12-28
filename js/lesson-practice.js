@@ -126,14 +126,26 @@ function answerCheck(l,el){
 window.RuleExtras={timelines:timelinesFor,checks:checksFor,answer:answerCheck};
 
 /* ── So'z mashqi ──
-   To'plamning hamma so'zi: ma'nosini tanlash → 4 juftni topish → ma'nosidan yozish → xato ketgan so'zlar yana bir marta.
-   Joy lokal qoralamada: ans['w'+to'plam] = [qadam, ...xato so'zlar (to'plamdagi raqami)]. Xato so'z darhol SRS navbatiga tushadi. */
-const PAIRS=4;
+   Har so'z bir marta taniladi: 4 tasi juftlashda, qolgani ma'nosini tanlashda. Keyin 4 so'z yoziladi, oxirida xato ketganlari yana bir marta.
+   Joy lokal qoralamada: ans['w'+to'plam] = [qadam, ...xato so'zlar (to'plamdagi raqami)], ans['y'+to'plam] = yoziladigan so'zlar.
+   Xato so'z darhol SRS navbatiga tushadi. */
+const PAIRS=4,WRITES=4;
 const draftKey=si=>'w'+si;
 const load=(l,si)=>{const[pos=0,...miss]=(S.draft(l.id).ans[draftKey(si)]||[]).map(Number);return{pos,miss}};
-function tasksOf(set,miss){
-  const all=set.map((_,i)=>i);
-  return[...all.map(i=>({type:'choose',i})),...(set.length>1?[{type:'pairs'}]:[]),...shuffleBy(all,set[0].word).map(i=>({type:'write',i})),...miss.map(i=>({type:'write',i,again:true}))];
+const numbers=set=>set.map((_,i)=>i);
+const pairsOf=set=>set.length>1?shuffleBy(numbers(set),set[0].word+'juft').slice(0,PAIRS):[];
+/* Avval shu mashqda xato ketgan, keyin "Takrorlayman" deyilgan, keyin qolgan so'zlar. Yozish boshlanganda ro'yxat saqlanadi: javoblar uni o'zgartirmasin */
+function writesOf(l,si,set,miss,started){
+  const saved=S.draft(l.id).ans['y'+si];
+  if(saved)return saved.map(Number);
+  const rest=shuffleBy(numbers(set),set[0].word),review=rest.filter(i=>getVocabState(l.id,set[i].word)==='review');
+  const ids=[...new Set([...miss,...review,...rest])].slice(0,WRITES);
+  if(started)S.saveDraft(l.id,{ans:{['y'+si]:ids.map(String)}});
+  return ids;
+}
+function tasksOf(l,si,set,pos,miss){
+  const pairs=pairsOf(set),known=[...numbers(set).filter(i=>!pairs.includes(i)).map(i=>({type:'choose',i})),...(pairs.length?[{type:'pairs'}]:[])];
+  return[...known,...writesOf(l,si,set,miss,pos>=known.length).map(i=>({type:'write',i})),...miss.map(i=>({type:'write',i,again:true}))];
 }
 const meanings=(l,w)=>{
   const rest=l.vocabulary.filter(x=>x.def!==w.def),same=rest.filter(x=>x.pos===w.pos),other=rest.filter(x=>x.pos!==w.pos);
@@ -145,7 +157,7 @@ const sameWord=(typed,word)=>[word,...word.split('/')].some(x=>normalizeAnswer(x
 function drawWordPractice(l,ui,si,done){
   const{mainBtn,textBtn,split,sayBtn,say,optionsHtml,verdict,markWord,posName,WORD_SET}=LessonParts;
   const set=l.vocabulary.slice(si*WORD_SET,si*WORD_SET+WORD_SET),{pos,miss}=load(l,si),turn=ui.turn,here=turn?turn.pos:pos;
-  const tasks=tasksOf(set,miss),task=tasks[here];
+  const tasks=tasksOf(l,si,set,pos,miss),task=tasks[here];
   if(!task)return null;
   const w=set[task.i];
   const save=p=>S.saveDraft(l.id,{ans:{[draftKey(si)]:[p,...miss].map(String)}});
@@ -196,9 +208,7 @@ function drawWordPractice(l,ui,si,done){
       }}};
   }
 
-  /* Juftlar: avval xato ketganlari, keyin qolganlari */
-  const pick=()=>[...miss,...shuffleBy(set.map((_,i)=>i),set[0].word+'juft').filter(i=>!miss.includes(i))].slice(0,PAIRS);
-  const p=ui.pairs||(ids=>ui.pairs={ids,right:shuffleBy(ids,ids.map(i=>set[i].def).join()),ok:[],sel:null,bad:null})(pick());
+  const p=ui.pairs||(ids=>ui.pairs={ids,right:shuffleBy(ids,ids.map(i=>set[i].def).join()),ok:[],sel:null,bad:null})(pairsOf(set));
   const button=(side,i)=>{
     const ok=p.ok.includes(i),bad=p.bad&&p.bad[side]===i,sel=p.sel&&p.sel.side===side&&p.sel.i===i;
     return `<button type="button" class="option ${ok?'is-ok':bad?'is-bad':''}" data-act="${side==='a'?'pairWord':'pairMeaning'}" data-k="${i}" aria-pressed="${!!sel}"${ok?' disabled':''}${side==='a'?' lang="en"':''}><span>${esc(side==='a'?set[i].word:set[i].def)}</span>${ok?icon('check')+vh('topildi'):''}</button>`;
@@ -221,5 +231,5 @@ function drawWordPractice(l,ui,si,done){
   const pan=turn?`${verdict(true,'Hammasi topildi',[])}<div class="pan-act">${mainBtn('Davom etish','next','')}</div>`:before("Avval so'zni, keyin ma'nosini bosing. Xato bo'lsa, yana urinib ko'ring.");
   return{html:split(main,pan,'is-q'),on:{...on,pairWord:tap('a'),pairMeaning:tap('b')}};
 }
-window.WordPractice={draw:drawWordPractice,reset:(l,si)=>S.saveDraft(l.id,{ans:{[draftKey(si)]:null}})};
+window.WordPractice={draw:drawWordPractice,reset:(l,si)=>S.saveDraft(l.id,{ans:{[draftKey(si)]:null,['y'+si]:null}})};
 })();

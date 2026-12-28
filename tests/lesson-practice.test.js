@@ -198,9 +198,9 @@ describe('so\'z mashqi', () => {
     for (let i = 0; i < count; i++) { main(app); await app.advance(400); main(app); }
   }
   /* Ochiq vazifani bajaradi; wrong: shu so'zlarda xato javob */
-  function solve(app, wrong = []) {
+  function solve(app, wrong = [], paired = []) {
     if ($(app, '.pairs')) {
-      for (const k of $$(app, '[data-act=pairWord]').map(b => b.dataset.k)) { $(app, `[data-act=pairWord][data-k="${k}"]`).click(); $(app, `[data-act=pairMeaning][data-k="${k}"]`).click(); }
+      for (const k of $$(app, '[data-act=pairWord]').map(b => b.dataset.k)) { paired.push(vocab[k].word); $(app, `[data-act=pairWord][data-k="${k}"]`).click(); $(app, `[data-act=pairMeaning][data-k="${k}"]`).click(); }
       return 'juft';
     }
     const text = $(app, '#qText').textContent, input = $(app, 'input[data-n]');
@@ -215,17 +215,21 @@ describe('so\'z mashqi', () => {
   }
 
   it('10 so\'zdan keyin: tanlash, juft, yozish; xato so\'z oxirida yana keladi va SRS navbatiga tushadi', async () => {
-    const app = await open('sozlar'), first = vocab.slice(0, 10).map(v => v.word), missed = first[2];
+    const app = await open('sozlar'), first = vocab.slice(0, 10).map(v => v.word), again = first[9];
     await look(app, 10);
-    const xp = app.get('eng_xp'), seen = [];
+    app.run(`toggleVocabWord(1,${JSON.stringify(again)})`);
+    const xp = app.get('eng_xp'), seen = [], paired = [], missed = $(app, '#qText').textContent;
     while (/So'z mashqi/.test(meta(app))) {
-      seen.push(solve(app, seen.length < 10 ? [missed] : []));
+      seen.push(solve(app, seen.length < 6 ? [missed] : [], paired));
       main(app);
     }
-    expect(seen.slice(0, 10)).toEqual(first.map(w => 'tanlash:' + w));
-    expect(seen[10]).toBe('juft');
-    expect(seen.slice(11, 21).sort()).toEqual(first.map(w => 'yozish:' + w).sort());
-    expect(seen.slice(21)).toEqual(['yozish:' + missed]);
+    const chosen = seen.slice(0, 6).map(s => s.replace('tanlash:', ''));
+    expect(chosen).toContain(missed);
+    expect([...chosen, ...paired].sort(), 'har so\'z bir marta taniladi').toEqual([...first].sort());
+    expect(seen[6]).toBe('juft');
+    expect(seen.slice(7, 9), 'avval xato, keyin "Takrorlayman" so\'zi').toEqual(['yozish:' + missed, 'yozish:' + again]);
+    expect(new Set(seen.slice(7, 11)).size).toBe(4);
+    expect(seen.slice(11)).toEqual(['yozish:' + missed]);
     expect(app.run(`getVocabState(1,${JSON.stringify(missed)})`)).toBe('review');
     expect(app.run(`srsGet(1,${JSON.stringify(missed)}).lastRating`)).toBe(2);
     expect(app.run(`srsGet(1,${JSON.stringify(first[0])}).rep`), 'mashq SRS oralig\'ini uzaytirmaydi').toBe(1);
@@ -252,10 +256,13 @@ describe('so\'z mashqi', () => {
   it('joyi yangilangandan keyin saqlanadi, o\'tkazib yuborilsa keyingi to\'plamga o\'tadi', async () => {
     let app = await open('sozlar');
     act(app, 'drill').click();
-    solve(app, [vocab[0].word]); main(app);
-    solve(app);
+    solve(app, [$(app, '#qText').textContent]); main(app);
+    for (let i = 0; i < 6; i++) { solve(app); main(app); }
+    solve(app, vocab.map(v => v.word)); main(app); // yozishdagi xato ro'yxatni o'zgartirmaydi
+    const shown = $(app, '#qText').textContent;
     app = await open('sozlar', { app });
-    expect(meta(app)).toContain('3 / 22');
+    expect(meta(app)).toMatch(/9 \/ 1[23]/);
+    expect($(app, '#qText').textContent).toBe(shown);
     act(app, 'skip').click();
     expect($(app, 'h1').textContent).toContain("To'plam tugadi");
     main(app);

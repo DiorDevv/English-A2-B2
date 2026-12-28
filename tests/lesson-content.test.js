@@ -335,4 +335,8 @@ describe('estimateMinutes', () => {
     const l = lessons[0], more = { ...l, exercises: [...l.exercises, ...l.exercises] };
     expect(W.estimateMinutes(more)).toBeGreaterThan(W.estimateMinutes(l));
   });
+  it('so\'z mashqi har so\'zga 10 soniya qo\'shadi', () => {
+    const vocabulary = Array(30).fill({}), plain = { vocabulary };
+    expect(W.estimateMinutes({ ...plain, practice: true }) - W.estimateMinutes(plain)).toBe(5);
+  });
 });

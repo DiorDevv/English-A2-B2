@@ -292,7 +292,7 @@ function estimateMinutes(lesson){
   const questions=(lesson.exercises||[]).reduce((n,e)=>n+e.questions.length*(sentenceKind(e)?35:20),0); // to'liq gap uzoqroq yoziladi
   const seconds=countWords(lesson.theory)*0.6
     +(len('formulas')+len('tips')+len('commonMistakes'))*6
-    +len('vocabulary')*(lesson.practice?22:6)
+    +len('vocabulary')*(lesson.practice?16:6)
     +len('checks')*12+len('timelines')*10
     +(len('examples')+len('dialogues'))*8
     +questions
