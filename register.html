@@ -20,35 +20,52 @@
 <link rel="stylesheet" href="css/auth.css?v=31">
 </head>
 <body>
-<main class="auth" id="authCard">
-  <p class="auth-brand">LinguaLevel</p>
-  <h1>Bepul hisob oching</h1>
-  <p class="auth-sub">22 ta dars, har kuni 15–20 daqiqa.</p>
-  <div class="auth-msg" id="authMsg" role="alert"></div>
-  <form onsubmit="handleRegister(event)">
-    <div class="field">
-      <label for="name">Ismingiz</label>
-      <input type="text" class="input" id="name" required autocomplete="name">
+<div class="auth-page">
+  <header class="auth-side">
+    <p class="auth-brand">LinguaLevel</p>
+    <p class="auth-pitch">Kuniga 15–20 daqiqa ajratib, 22 ta dars bilan A1 dan B2 gacha borasiz.</p>
+    <svg class="auth-arc" viewBox="0 0 640 400" aria-hidden="true">
+      <path d="M16 390A600 330 0 0 1 615.9999999999999 60"/><path d="M24.4 335.1l10.5 3.2M32.4 313.4l10.1 4.4M43.1 292l9.6 5.4M56.3 271.1l9 6.3M72.1 250.7l8.4 7.1M90.3 230.9l7.8 7.8M133.8 193.6l6.6 8.8M158.9 176.2l6 9.2M186 159.8l5.4 9.6M215.1 144.5l4.9 9.9M245.9 130.2l4.4 10.1M312.5 105.3l3.4 10.5M348 94.8l2.9 10.6M384.6 85.5l2.5 10.7M422.3 77.7l2 10.8M500.1 66.2l1.2 10.9M539.9 62.7l0.8 11M580 60.6l0.4 11"/><path class="big" d="M110.9 211.8l13 15.2M278.5 117.2l7 18.7M460.9 71.2l2.9 19.8"/>
+      <path class="go" d="M16 390A600 330 0 0 1 19 357.1"/><circle class="go" cx="19" cy="357.1" r="9"/>
+      <text class="on" x="43" y="363.1">1-oy, A2</text><text x="103.1" y="201.2" text-anchor="end">2-oy, B1</text><text x="274.3" y="104.1" text-anchor="end">3-oy, B1+</text><text x="459.1" y="57.4" text-anchor="end">4-oy, B2</text>
+    </svg>
+  </header>
+  <main class="auth" id="authCard">
+    <h1>Bepul hisob oching</h1>
+    <p class="auth-sub">Natijangiz saqlanadi va istalgan qurilmada davom etadi.</p>
+    <div class="auth-msg" id="authMsg" role="alert"></div>
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label for="name">Ismingiz</label>
+        <input type="text" class="input" id="name" required autocomplete="name" autocapitalize="words" spellcheck="false" aria-describedby="nameErr">
+        <p class="field-error" id="nameErr" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" class="input" id="email" required inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="emailErr">
+        <p class="field-error" id="emailErr" hidden></p>
+      </div>
+      <div class="field">
+        <label for="password">Parol</label>
+        <div class="pw-wrap">
+          <input type="password" class="input" id="password" required minlength="8" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="passwordErr pwHint pwLabel">
+          <button type="button" class="pw-toggle" id="pwToggle" aria-controls="password" aria-label="Parolni ko'rsatish">Ko'rsatish</button>
+        </div>
+        <p class="field-error" id="passwordErr" hidden></p>
+        <p class="field-hint" id="pwHint">Kamida 8 belgi: katta va kichik harf, raqam</p>
+        <div class="pw-strength" id="pwStrength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="pw-label" id="pwLabel" aria-live="polite"></div>
+      </div>
+      <button type="submit" class="btn btn-block" id="regBtn"><span id="btnText">Ro'yxatdan o'tish</span></button>
+    </form>
+    <div id="socialBlock" hidden>
+      <div class="auth-divider"><span>yoki</span></div>
+      <div id="gSignIn"></div>
+      <p class="auth-msg error" id="authError" role="alert"></p>
     </div>
-    <div class="field">
-      <label for="email">Email</label>
-      <input type="email" class="input" id="email" required autocomplete="email">
-    </div>
-    <div class="field">
-      <label for="password">Parol</label>
-      <input type="password" class="input" id="password" required minlength="8" autocomplete="new-password" aria-describedby="pwHint pwLabel">
-      <p class="field-hint" id="pwHint">Kamida 8 belgi</p>
-      <div class="pw-strength" id="pwStrength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div class="pw-label" id="pwLabel" aria-live="polite"></div>
-    </div>
-    <button type="submit" class="btn btn-block" id="regBtn"><span id="btnText">Ro'yxatdan o'tish</span></button>
-  </form>
-  <div id="socialBlock" hidden>
-    <div class="auth-divider"><span>yoki</span></div>
-    <div id="gSignIn"></div>
-  </div>
-  <p class="auth-link">Hisobingiz bormi? <a href="login.html">Kirish</a></p>
-</main>
+    <p class="auth-link">Hisobingiz bormi? <a href="login.html">Kirish</a></p>
+  </main>
+</div>
 
 <script src="js/api.js?v=31"></script>
 <script src="js/store.js?v=31"></script>
@@ -56,70 +73,122 @@
 <script src="js/achievements.js?v=31"></script>
 <script src="js/xp-system.js?v=31"></script>
 <script>
-// ── Password strength ──
+// ── Xabarlar: umumiysi tepada, maydonga tegishlisi maydon ostida ──
+const $=id=>document.getElementById(id);
+const NET_ERR='Serverga ulanib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.';
+function errText(e){return e instanceof TypeError?NET_ERR:e.message||'Xatolik yuz berdi'}
+function clrMsg(){
+  $('authMsg').className='auth-msg';$('authMsg').textContent='';
+  $('authError').classList.remove('show');
+  document.querySelectorAll('.field.is-bad').forEach(f=>clearField(f.querySelector('.input').id));
+}
+function showMsg(msg,type='error'){const m=$('authMsg');m.textContent=msg;m.className='auth-msg show '+type}
+function clearField(id){
+  $(id).closest('.field').classList.remove('is-bad');$(id).removeAttribute('aria-invalid');
+  $(id+'Err').hidden=true;$(id+'Err').textContent='';
+}
+function fieldError(id,msg){
+  $(id).closest('.field').classList.add('is-bad');$(id).setAttribute('aria-invalid','true');
+  $(id+'Err').textContent=msg;$(id+'Err').hidden=false;
+}
+function focusBad(){document.querySelector('.field.is-bad .input')?.focus()}
+function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+document.querySelectorAll('.auth .input').forEach(i=>i.addEventListener('input',()=>clearField(i.id)));
+function showPassword(on){
+  $('password').type=on?'text':'password';
+  $('pwToggle').textContent=on?'Yashirish':'Ko\'rsatish';
+  $('pwToggle').setAttribute('aria-label',on?'Parolni yashirish':'Parolni ko\'rsatish');
+}
+$('pwToggle').addEventListener('click',()=>showPassword($('password').type==='password'));
+async function readJson(res){
+  const txt=await res.text();
+  try{return JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200&&!/</.test(txt)?txt:'Server xatoligi')}
+}
+
+// ── Parol: server talabi va kuchi ──
+function passwordError(pw){
+  if(!pw)return'Parol o\'ylab toping';
+  const miss=[];
+  if(pw.length<8)miss.push('kamida 8 belgi');
+  if(!/[a-z]/.test(pw))miss.push('kichik harf');
+  if(!/[A-Z]/.test(pw))miss.push('katta harf');
+  if(!/\d/.test(pw))miss.push('raqam');
+  return miss.length?'Parolda yetishmaydi: '+miss.join(', '):'';
+}
 function checkPwStrength(pw){
-  const bars=document.querySelectorAll('#pwStrength span');
-  const label=document.getElementById('pwLabel');
-  bars.forEach(b=>{b.className='';b.classList.remove('active','weak','medium','strong','very-strong')});
-  if(!pw){label.textContent='';return}
-  let score=0;
-  if(pw.length>=8)score++;if(pw.length>=12)score++;
-  if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))score++;
-  if(/\d/.test(pw))score++;if(/[^a-zA-Z0-9]/.test(pw))score++;
-  let level,cls,txt;
-  if(score<=1){level=1;cls='weak';txt='Zaif'}
-  else if(score<=2){level=2;cls='medium';txt='O\'rtacha'}
-  else if(score<=3){level=3;cls='strong';txt='Kuchli'}
-  else{level=4;cls='very-strong';txt='Juda kuchli'}
-  for(let i=0;i<level;i++){bars[i].classList.add('active',cls)}
+  const label=$('pwLabel');
+  let level=0,cls='',txt='';
+  if(pw){
+    let score=0;
+    if(pw.length>=8)score++;if(pw.length>=12)score++;
+    if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))score++;
+    if(/\d/.test(pw))score++;if(/[^a-zA-Z0-9]/.test(pw))score++;
+    if(score<=1||passwordError(pw)){level=1;cls='weak';txt='Zaif'}
+    else if(score<=3){level=3;cls='strong';txt='Kuchli'}
+    else{level=4;cls='very-strong';txt='Juda kuchli'}
+    if(level===1&&score>1){level=2;cls='medium';txt='Hali yetarli emas'}
+  }
+  document.querySelectorAll('#pwStrength span').forEach((b,i)=>{b.className=i<level?'active '+cls:''});
   label.textContent=txt;label.className='pw-label '+cls;
 }
-document.getElementById('password').addEventListener('input',function(){checkPwStrength(this.value)});
+$('password').addEventListener('input',function(){checkPwStrength(this.value)});
 
-// ── Register logic ──
+// ── Ro'yxatdan o'tish ──
 let GOOGLE_CLIENT_ID='';
 let registering=false;
 
-function clrMsg(){const m=document.getElementById('authMsg');m.classList.remove('show','error','success','info')}
-function showMsg(msg,type='error'){
-  const m=document.getElementById('authMsg');
-  m.textContent=msg;m.className='auth-msg show '+type;
+function validateForm(){
+  clrMsg();
+  const email=$('email').value.trim(),pwErr=passwordError($('password').value);
+  if(!$('name').value.trim())fieldError('name','Ismingizni yozing');
+  if(!email)fieldError('email','Emailingizni yozing');
+  else if(!isValidEmail(email))fieldError('email','Email to\'liq emas. Namuna: ism@example.com');
+  if(pwErr)fieldError('password',pwErr);
+  focusBad();
+  return !document.querySelector('.field.is-bad');
+}
+function setBusy(on){
+  const btn=$('regBtn');
+  btn.disabled=on;btn.classList.toggle('is-busy',on);btn.setAttribute('aria-busy',on);
+  $('btnText').textContent=on?'Hisob ochilmoqda':'Ro\'yxatdan o\'tish';
 }
 
 async function handleRegister(e){
   e.preventDefault();
   if(registering)return;registering=true;
-  const btn=document.getElementById('regBtn');
-  const bt=document.getElementById('btnText');
-  clrMsg();
+  clrMsg();showPassword(false);
   try{
-    btn.disabled=true;bt.innerHTML='<span class="spinner"></span>Yuklanmoqda';
+    setBusy(true);
     const res=await fetch(API+'/auth/register',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        name:document.getElementById('name').value,
-        email:document.getElementById('email').value,
-        password:document.getElementById('password').value
+        name:$('name').value,
+        email:$('email').value,
+        password:$('password').value
       })
     });
-    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
-    if(!res.ok) throw new Error(d.error||'Server xatoligi');
+    const d=await readJson(res);
+    if(!res.ok)throw new Error(d.error||'Server xatoligi');
     startSession(d.token,d.user);
     window.location='/';
   }catch(e){
-    showMsg(e.message||'Xatolik yuz berdi');
-    btn.disabled=false;bt.textContent='Ro\'yxatdan o\'tish';
-    registering=false;
+    setBusy(false);registering=false;
+    // Server band emailni ham shu umumiy matn bilan qaytaradi
+    if(e.message==='Ma\'lumotlar noto\'g\'ri'){
+      fieldError('email','Bu email bilan hisob ochib bo\'lmadi. Avval ro\'yxatdan o\'tgan bo\'lsangiz, pastdagi "Kirish"ni bosing.');
+      focusBad();
+    }else showMsg(errText(e));
   }
 }
+$('regForm').addEventListener('submit',e=>{e.preventDefault();if(!registering&&validateForm())handleRegister(e)});
 
 if(gt()){window.location='/'}else{
   fetch(API+'/auth/config').then(r=>r.json()).then(d=>{
     GOOGLE_CLIENT_ID=d.googleClientId||'';
     if(!GOOGLE_CLIENT_ID)return;
-    document.getElementById('socialBlock').hidden=false;
-    loadGoogleSignIn(document.getElementById('gSignIn'),GOOGLE_CLIENT_ID,handleGoogleLogin,'signup_with');
+    $('socialBlock').hidden=false;
+    loadGoogleSignIn($('gSignIn'),GOOGLE_CLIENT_ID,handleGoogleLogin,'signup_with');
   }).catch(()=>{});
 }
 </script>
