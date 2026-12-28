@@ -25,11 +25,7 @@ const GO={
 };
 function showDashStats(){openDash('stats')}
 function showDashHome(){openDash('home')}
-function openDash(view){
-  _dashView=view;_dashViewSetByUser=true;
-  if(window.location.hash!=='#dashboard')window.location.hash='dashboard';
-  else{rU();updateSidebarActive();window.scrollTo(0,0)}
-}
+function openDash(view){navigateTo(view==='stats'?'stats':'dashboard')}
 
 /* Ochiq turgan dars bo'lmasa, oxirgi ochilgan darsning gapirish bosqichi */
 function openSpeaking(){
@@ -144,7 +140,7 @@ function setMonthsOpen(open){
 /* Hozirgi bo'limni menyuda va yuqori panelda belgilash */
 function updateSidebarActive(){
   const route=parseRoute(window.location.hash),lessons=route.view==='month'||route.view==='lesson';
-  const here=lessons?'lessons':route.view==='dashboard'?(_dashView==='stats'?'stats':'home'):'';
+  const here=lessons?'lessons':route.view==='dashboard'?'home':route.view==='stats'?'stats':'';
   document.querySelectorAll('.sidebar-item,.top-link').forEach(el=>{
     const on=el.dataset.go===here||(lessons&&(el.id==='dashDarslarToggle'||(route.month&&el.getAttribute('href')==='#month-'+route.month)));
     el.classList.toggle('active',!!on);
