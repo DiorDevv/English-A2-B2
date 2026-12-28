@@ -40,3 +40,9 @@ function esc(s) {
     .replace(/'/g, '&#39;')
     .replace(/`/g, '&#96;');
 }
+
+/* Mahalliy sana kaliti, 'YYYY-MM-DD'. toISOString() UTC beradi: Toshkentda 00:00–05:00 kechagi kun chiqadi. */
+function dayKey(d = new Date()) {
+  const t = new Date(d);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+}

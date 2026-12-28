@@ -1,21 +1,25 @@
 const CACHE='eng-v31';
+/* css/js manzillari sahifalardagidek ?v= bilan (scripts/bump-version.sh ikkalasini birga yangilaydi) */
 const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
-  '/css/style.css','/css/auth.css',
-  '/js/api.js','/js/router.js','/js/dashboard.js','/js/modal.js',
-  '/js/state.js','/js/progress.js','/js/sync.js','/js/navigation.js',
-  '/js/sidebar.js','/js/reminders.js','/js/theme.js',
-  '/js/lessons-data.js','/js/xp-system.js','/js/achievements.js',
-  '/js/goals.js','/js/writing.js','/js/grammar-checker.js','/js/ai-tutor.js',
-  '/js/drills.js','/js/srs-flashcards.js','/js/ielts.js',
-  '/js/speaking-view.js','/js/lesson-view.js','/js/config.js','/js/store.js',
-  '/js/bottom-nav.js','/js/daily-challenge.js','/js/certificate.js'
+  '/css/style.css?v=31','/css/auth.css?v=31',
+  '/js/config.js?v=31','/js/api.js?v=31','/js/store.js?v=31','/js/modal.js?v=31',
+  '/js/achievements.js?v=31','/js/xp-system.js?v=31','/js/lessons-data.js?v=31',
+  '/js/lesson-content.js?v=31','/js/lesson-view.js?v=31','/js/speaking-view.js?v=31',
+  '/js/state.js?v=31','/js/progress.js?v=31','/js/sync.js?v=31','/js/navigation.js?v=31',
+  '/js/sidebar.js?v=31','/js/reminders.js?v=31','/js/theme.js?v=31',
+  '/js/srs-flashcards.js?v=31','/js/drills.js?v=31','/js/grammar-checker.js?v=31',
+  '/js/writing.js?v=31','/js/goals.js?v=31','/js/ielts.js?v=31','/js/dashboard.js?v=31',
+  '/js/ai-tutor.js?v=31','/js/router.js?v=31','/js/daily-challenge.js?v=31',
+  '/js/certificate.js?v=31','/js/bottom-nav.js?v=31',
+  '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'
 ];
 self.addEventListener('install',e=>{
   self.skipWaiting();
+  // bittasi yuklanmasa qolganlari baribir saqlansin; 'reload' — brauzer HTTP keshidagi eski nusxa olinmasin
   e.waitUntil(
-    caches.open(CACHE).then(c=>c.addAll(PRECACHE)).catch(()=>{})
+    caches.open(CACHE).then(c=>Promise.allSettled(PRECACHE.map(url=>c.add(new Request(url,{cache:'reload'})))))
   );
 });
 self.addEventListener('activate',e=>{

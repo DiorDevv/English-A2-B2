@@ -182,14 +182,6 @@ function renderExamples(){
     </div>`;
 }
 
-function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-function highlightGrammar(text){
-  const kws=['was','were','have','has','had','would','will','could','should','must','might','going to','is being','has been','have been','would have','should have','could have','must have','can\'t have','although','despite','however','whereas','because','therefore','consequently'];
-  let r=esc(text);
-  kws.forEach(kw=>{r=r.replace(new RegExp('\\b('+escapeRegExp(kw).replace(/\\'/g,"'?").replace(/\\s/g,'\\s+')+'(?:n\\\'t)?)\\b','gi'),'<span class="ex-highlight">$1</span>')});
-  return r;
-}
-
 function renderExercises(){
   const l=currentLesson,panel=document.getElementById('panel-exercises');
   if(!panel) return;
@@ -315,6 +307,4 @@ window.renderTheory=renderTheory;
 window.renderExamples=renderExamples;
 window.renderExercises=renderExercises;
 window.renderQuiz=renderQuiz;
-window.escapeRegExp=escapeRegExp;
-window.highlightGrammar=highlightGrammar;
 })();
