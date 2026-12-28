@@ -123,7 +123,7 @@ function grammarCheck(text) {
 
 function showGrammarCheck(){
   const m=openModal({id:'grammarModal',title:'Grammatikani tekshirish',sheet:true,body:`
-    <form id="grammarForm" class="stack"><div class="field"><label for="grammarInput">Inglizcha gap yoki matn</label><textarea class="textarea" id="grammarInput" lang="en" placeholder="He go to school every day." aria-describedby="grammarHint"></textarea><p class="field-hint" id="grammarHint">${GRAMMAR_RULES.length} ta keng tarqalgan xato tekshiriladi. Internet kerak emas.</p></div>
+    <form id="grammarForm" class="stack"><div class="field"><label for="grammarInput">Inglizcha gap yoki matn</label><textarea class="textarea" id="grammarInput" lang="en" placeholder="She don't like tea." aria-describedby="grammarHint"></textarea><p class="field-hint" id="grammarHint">${GRAMMAR_RULES.length} ta keng tarqalgan xato tekshiriladi. Internet kerak emas.</p></div>
       <button type="submit" class="btn btn-block">Tekshirish</button></form><div id="grammarResult" aria-live="polite"></div>`});
   m.body.querySelector('form').addEventListener('submit',e=>{e.preventDefault();_runGrammarCheck()});
   document.getElementById('grammarInput').focus();
