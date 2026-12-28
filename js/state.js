@@ -1,6 +1,6 @@
-let currentLesson=null,currentTab='theory',chatHistory=[],quizAnswers={},quizSubmitted=false;
+let currentLesson=null,chatHistory=[],quizAnswers={},quizSubmitted=false;
 function jsStr(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n').replace(/\r/g,'\\r')}
-let aiMode='chat',isSpeaking=false,recognitionActive=false,currentRecognition=null;
+let aiMode='speaking',isSpeaking=false,recognitionActive=false,currentRecognition=null;
 let ttsVoiceIdx=0,autoRead=false,speakRecognition=null,speakTranscript='';
 let _lastSpeakId=null;
 let mediaRecorder=null,audioChunks=[],audioUrl=null;
