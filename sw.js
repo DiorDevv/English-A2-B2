@@ -6,7 +6,7 @@ const PRECACHE=[
   '/css/style.css?v=31','/css/auth.css?v=31',
   '/js/config.js?v=31','/js/api.js?v=31','/js/store.js?v=31','/js/modal.js?v=31',
   '/js/achievements.js?v=31','/js/xp-system.js?v=31','/js/lessons-data.js?v=31',
-  '/js/lesson-content.js?v=31','/js/lesson-view.js?v=31','/js/speaking-view.js?v=31',
+  '/js/lesson-content.js?v=31','/js/lesson-state.js?v=31','/js/lesson-view.js?v=31','/js/speaking-view.js?v=31',
   '/js/state.js?v=31','/js/progress.js?v=31','/js/sync.js?v=31','/js/navigation.js?v=31',
   '/js/sidebar.js?v=31','/js/reminders.js?v=31','/js/theme.js?v=31',
   '/js/srs-flashcards.js?v=31','/js/drills.js?v=31','/js/grammar-checker.js?v=31',

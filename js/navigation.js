@@ -50,29 +50,58 @@ function renderLessonCards(){
   updateProgress();
 }
 
-async function openLesson(id){
-  try{const _u=JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'));if(_u&&_u.role==='admin'){window.location.hash='dashboard';return}}catch(e){}
-  if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return;}
-  const prevId=currentLesson?.id;
+/* Darsni ochish = manzilni o'zgartirish. Ekranni router chizadi (showLesson), shuning uchun
+   tugma, havola va brauzerning orqaga/oldinga tugmasi bir xil yo'ldan o'tadi */
+function openLesson(id,step){
+  id=parseInt(id);
+  if(isAdminUser()){if(parseRoute(location.hash).view!=='dashboard')location.replace('#dashboard');return}
+  if(isLessonLocked(id)){window.toast('🔒 Avval '+(id-1)+'-darsni tugating','warning');return}
+  navigateTo(lessonHash(id,step).slice(1));
+}
+function isAdminUser(){
+  try{const u=JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'));return !!u&&u.role==='admin'}catch(e){return false}
+}
+
+/* Bosqich (yangi player kelguncha) hozirgi tablarning eng yaqiniga mos tushadi */
+const STEP_TAB={qoida:'theory',sozlar:'theory',misollar:'examples',mashq:'exercises',gapirish:'ai',test:'quiz',natija:'quiz'};
+function showLessonStep(step){
+  let tab=STEP_TAB[step]||'theory';
+  if(tab==='ai'&&document.documentElement.classList.contains('no-ai'))tab='exercises';
+  switchTab(tab,document.querySelector(`#lessonTabs .tab[onclick*="'${tab}'"]`));
+}
+
+let _lessonShown=0; // #lesson ichida hozir chizilgan dars
+/* Faqat router chaqiradi. alive() = shu manzil hali joriy: kechikkan getLesson javobi yoki
+   animatsiya taymeri boshqa sahifa ustiga chizmaydi */
+async function showLesson(id,step,alive){
+  const body=document.getElementById('lessonBody');
+  if(_lessonShown===id&&_viewTarget==='lesson'&&currentLesson&&currentLesson.id===id){
+    // shu darsning boshqa bosqichi: dars qayta yuklanmaydi, ko'rinish almashmaydi, serverga xabar ketmaydi
+    if(body)body.classList.remove('lesson-fade');
+    showLessonStep(step);
+    return;
+  }
+  let lesson=null;
   if(typeof getLesson==='function'){
-    try{currentLesson=await getLesson(id);}catch(e){}
+    try{lesson=await getLesson(id)}catch(e){}
   }
-  if(!currentLesson) currentLesson=LESSONS.find(l=>l.id===id);
-  if(!currentLesson) return;
-  history.replaceState(null,'','#lesson-'+id);
-  if(prevId!==id){
-    if(typeof stopRecognition==='function')stopRecognition();
-    chatHistory=[];quizAnswers={};quizSubmitted=false;
-  }
+  if(!alive())return;
+  if(!lesson)lesson=LESSONS.find(l=>l.id===id);
+  if(!lesson)return;
+  const prevId=_lessonShown;
   viewTransition('lesson');
   window.scrollTo(0,0);
-  const body=document.getElementById('lessonBody');
   const render=()=>{
+    if(!alive())return;
+    if(!currentLesson||currentLesson.id!==id){
+      if(typeof stopRecognition==='function')stopRecognition();
+      chatHistory=[];quizAnswers={};quizSubmitted=false;
+    }
+    currentLesson=lesson;_lessonShown=id;
     renderLessonHeader();renderObjectives();
-    const firstTab=document.querySelector('.tab');
-    switchTab('theory',firstTab);updateNavBtns();updateProgress();
-    scl({id:currentLesson.id,title:currentLesson.title});
-    af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:currentLesson.id,lessonTitle:currentLesson.title})},{silent:true}).catch(()=>markDirty());
+    showLessonStep(step);updateNavBtns();updateProgress();
+    scl({id:lesson.id,title:lesson.title});
+    af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:lesson.id,lessonTitle:lesson.title})},{silent:true}).catch(()=>markDirty());
     if(body)body.classList.remove('lesson-fade');
   };
   if(prevId&&prevId!==id&&body){
@@ -83,7 +112,9 @@ async function openLesson(id){
   }
 }
 
+let _viewTarget='root'; // hozir ko'rsatilayotgan ko'rinish
 function viewTransition(target){
+  _viewTarget=target;
   const views=['root','home','lesson'];
   views.forEach(v=>{
     const el=document.getElementById(v);
@@ -94,10 +125,12 @@ function viewTransition(target){
       el.style.opacity='0';
       el.style.transition='none';
       requestAnimationFrame(()=>{
+        if(_viewTarget!==v)return;
         el.classList.add('view-enter');
         el.style.opacity='';
         el.style.transition='';
         requestAnimationFrame(()=>{
+          if(_viewTarget!==v)return;
           el.classList.remove('view-enter');
           el.classList.add('view-active');
         });
@@ -105,6 +138,7 @@ function viewTransition(target){
     }else{
       el.classList.add('view-exit');
       setTimeout(()=>{
+        if(_viewTarget===v)return; // shu orada qaytib ochilgan: kechikkan taymer uni yashirmaydi
         el.style.display='none';
         el.classList.remove('view-exit');
       },250);
@@ -129,22 +163,6 @@ function updateNavBtns(){
   if(p)p.disabled=!currentLesson||currentLesson.id<=1;
   if(n)n.disabled=!currentLesson||currentLesson.id>=22||isLessonLocked(currentLesson.id+1);
 }
-
-let _touchX=0,_touchY=0;
-document.addEventListener('touchstart',e=>{
-  const lesson=document.getElementById('lessonBody');
-  if(!lesson||!lesson.contains(e.target)||lesson.querySelector('textarea,input,select,audio,video')?.contains(e.target))return;
-  _touchX=e.touches[0].clientX;_touchY=e.touches[0].clientY;
-},{passive:true});
-document.addEventListener('touchend',e=>{
-  if(!_touchX||!currentLesson)return;
-  const dx=e.changedTouches[0].clientX-_touchX;
-  const dy=e.changedTouches[0].clientY-_touchY;
-  _touchX=0;_touchY=0;
-  if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*1.5)return;
-  if(dx>0&&currentLesson.id>1) prevLesson();
-  else if(dx<0&&currentLesson.id<22&&!isLessonLocked(currentLesson.id+1)) nextLesson();
-},{passive:true});
 
 function toggleDone(){
   if(!currentLesson){try{window.toast('Dars ochilmagan','error')}catch(e){}return}

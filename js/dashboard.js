@@ -304,12 +304,14 @@ function updateSidebarActive(){
 }
 window.addEventListener('hashchange',updateSidebarActive);
 
-async function rD(){
+/* alive (router beradi): javob kelguncha boshqa sahifa ochilgan bo'lsa, kechikkan dashboard uning ustiga chiqmaydi */
+async function rD(alive){
   renderDashSidebar();
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
   await fetchProgress();
   if (typeof checkAchievements === 'function') checkAchievements();
+  if(typeof alive==='function'&&!alive())return;
   if (!_dashViewSetByUser) _dashView = 'home';
   _dashViewSetByUser = false;
   updateSidebarActive();

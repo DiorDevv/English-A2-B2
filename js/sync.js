@@ -138,9 +138,13 @@ function _mergeCounts(l,s){
   for(const[k,v]of Object.entries(_obj(l)))out[k]=_maxNum(v,out[k]);
   return out;
 }
-/* scores va kunlik hisoblagichlar: kattasi; startDate: eng ertasi; qolgani: lokal ustun */
+/* scores va kunlik hisoblagichlar: kattasi; startDate: eng ertasi; lessons (dars joyi): mergeLessons; qolgani: lokal ustun */
 function mergeStats(a,b){
   const l=_obj(a),s=_obj(b),out={...s,...l};
+  if('lessons' in l||'lessons' in s){
+    const m=mergeLessons(l.lessons,s.lessons);
+    if(Object.keys(m).length)out.lessons=m;else delete out.lessons;
+  }
   if(l.scores||s.scores)out.scores=_mergeCounts(l.scores,s.scores);
   if(l.activity||s.activity){
     const la=_obj(l.activity),sa=_obj(s.activity);
@@ -193,6 +197,9 @@ function applyServerProgress(d,stable,fresh){
     if(stable)ackStart(start);
   }
   localStorage.setItem('eng_xp',String(xp));
+  /* Birlashgan dars joyi serverdagidan farq qiladi, ya'ni server orqada: yuboriladi. Serverdagi buzuq yozuv
+     farq sanalmaydi (tashlanadi, lekin uni deb POST ketmaydi) */
+  if(canonLessons(getStats().lessons)!==canonLessons(_obj(p.stats).lessons))markDirty();
 }
 
 /* Sinxronlanadigan lokal holatning izi: GET javobi kelguncha o'zgargan-o'zgarmaganini bilish uchun */
