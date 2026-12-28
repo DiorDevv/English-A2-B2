@@ -95,12 +95,6 @@ body>[id$="Modal"] .icon-btn{margin-right:-10px}
 body>[id$="Modal"]:not(.modal) h2{flex:0 1 auto;min-width:0;font-size:var(--fs-l)}
 body>[id$="Modal"] :is(input,select,textarea){min-width:0;max-width:100%}
 
-/* So'z kartasi */
-.vocab-card{height:210px;margin:8px 0 14px;cursor:pointer}
-.vocab-card-inner{display:grid;height:100%}
-.vocab-card-front,.vocab-card-back{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;border-radius:var(--r-l);background:var(--c-surface-2);text-align:center;transition:opacity var(--d-base)}
-.vocab-card-back,.vocab-card.flipped .vocab-card-front{opacity:0}
-.vocab-card.flipped .vocab-card-back{opacity:1}
 
 /* Bayram va XP */
 .celebration{position:fixed;inset:0;z-index:calc(var(--z-toast) - 1);overflow:hidden;pointer-events:none}

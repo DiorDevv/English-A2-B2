@@ -81,7 +81,7 @@ function isMonthUnlocked(n){
 function getStats(){return gll('appStats')||{}}
 function saveStats(s){sll('appStats',s)}
 function recordActivity(type){
-  const t=new Date().toISOString().split('T')[0];
+  const t=dayKey();
   const s=getStats();
   if(!s.activity)s.activity={};
   if(!s.activity[t])s.activity[t]={lessonsDone:0,quizzesPassed:0,quizAttempts:0,speakingCount:0};
@@ -98,22 +98,13 @@ function recordScore(id,score){
   saveStats(s);
 }
 function getStreak(){
-  const s=getStats();
-  if(!s.activity)return 0;
-  let streak=0;const today=new Date();
-  for(let i=0;;i++){
-    const d=new Date(today);
-    d.setDate(d.getDate()-i);
-    const key=d.toISOString().split('T')[0];
-    if(s.activity[key])streak++;else break;
-  }
-  return streak;
+  return streakOf(getStats().activity);
 }
 function getWeekActivity(){
   const s=getStats(),days=[];const dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
   for(let i=6;i>=0;i--){
     const d=new Date();d.setDate(d.getDate()-i);
-    const k=d.toISOString().split('T')[0];
+    const k=dayKey(d);
     const dd=s.activity?.[k];
     days.push({label:dn[d.getDay()],count:dd?dd.lessonsDone+dd.quizzesPassed:0});
   }

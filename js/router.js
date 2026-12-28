@@ -74,7 +74,6 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     const redirect=hash=>window.location.replace(hash);
     if(route.redirect){redirect(route.redirect);return}
 
-    if(route.view==='review'){redirect('#dashboard');return} // bu ekran hali yo'q
 
     if(route.view==='dashboard'||route.view==='stats'||route.view==='admin'){
       if(route.view==='admin'&&typeof rA==='function'){if(typeof viewTransition==='function')viewTransition('root');rA()}
@@ -85,6 +84,13 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
 
     /* Admin darslarga kirmaydi */
     if(typeof isAdminUser==='function'&&isAdminUser()){redirect('#dashboard');return}
+
+    if(route.view==='review'){
+      if(typeof viewTransition==='function')viewTransition('root');
+      ReviewView.show(alive);
+      if(typeof updateSidebarActive==='function')updateSidebarActive();
+      return;
+    }
 
     const allLessons=window.ALL_LESSONS_DATA||[];
     let lessonId=route.view==='lesson'?route.lessonId:null;

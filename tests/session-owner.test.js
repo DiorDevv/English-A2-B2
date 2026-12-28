@@ -90,7 +90,7 @@ describe('bitta brauzerda boshqa user kirsa', () => {
     const page = await logout(await open(fakeServer({ 1: AZIZA }), session(1, LOCAL_DATA)));
     await login(page, 'yoq@test.uz');
     expect(page.get('eng_token')).toBeNull();
-    expect(page.getJson('eng_eng_srs_data')).toEqual({ a: 1 });
+    expect(page.getJson('eng_srs_data')).toEqual({ a: 1 });
   });
 
   it('server user id\'siz javob bersa sessiya ochilmaydi va lokal ma\'lumot o\'chmaydi', async () => {
@@ -99,7 +99,7 @@ describe('bitta brauzerda boshqa user kirsa', () => {
     server.intercept = c => c.path === '/auth/login' && { body: { token: 't', user: { name: 'X' } } };
     await login(page, 'a@test.uz');
     expect(page.get('eng_token')).toBeNull();
-    expect(page.getJson('eng_eng_srs_data')).toEqual({ a: 1 });
+    expect(page.getJson('eng_srs_data')).toEqual({ a: 1 });
     expect(page.document.getElementById('authMsg').textContent).toBe('Server xatoligi');
   });
 });
@@ -108,7 +108,7 @@ describe('o\'sha user qayta kirsa', () => {
   it('faqat qurilmada turadigan ma\'lumot joyida qoladi', async () => {
     const page = await logout(await open(fakeServer({ 1: AZIZA }), session(1, LOCAL_DATA)));
     await login(page, 'a@test.uz');
-    expect(page.getJson('eng_eng_srs_data')).toEqual({ a: 1 });
+    expect(page.getJson('eng_srs_data')).toEqual({ a: 1 });
     expect(page.getJson('eng_xpClaims')).toEqual({ '1_quiz': 1 });
     expect(page.getJson('eng_settings').name).toBe('Aziza');
     expect(page.getJson('eng_writingJournal')).toEqual([{ text: 'maxfiy' }]);
@@ -135,7 +135,7 @@ describe('o\'sha user qayta kirsa', () => {
     const { eng_owner, ...v30 } = session(1, LOCAL_DATA);
     const app = await open(server, v30);
     await app.advance(3 * SEC);
-    expect(app.getJson('eng_eng_srs_data')).toEqual({ a: 1 });
+    expect(app.getJson('eng_srs_data')).toEqual({ a: 1 });
     expect(server.state(1)).toMatchObject({ xp: 33, done: [1, 2], progress: { stats: { scores: { 1: 77 } } } });
   });
 });

@@ -1,0 +1,66 @@
+/* ── Takrorlash ekrani (js/review-view.js) ── savol va so'z ko'rinishi css/lesson.css dagi klasslar */
+.rv{display:flex;flex-direction:column;min-height:60vh}
+.rv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+.rv-head h1{font-size:var(--fs-xl)}
+.rv-n{order:1;margin-left:auto}
+.rv-head span{color:var(--c-text-2)}
+body:has(#rv) #tutorFab{display:none} /* javob tugmasini yopmasin */
+.rv .q-task{font-size:19px;font-stretch:108%;letter-spacing:0;line-height:1.35}
+.rv .pan>h2{font-size:var(--fs-l)}
+.rv .btn-text{padding-inline:0}
+.rv .word{margin-top:0}
+.rv .rv-word{min-width:0;overflow-wrap:anywhere;font-size:clamp(36px,5vw,66px)}
+.rv-rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.rv-rates .option{gap:12px;padding:10px 16px}
+.rv-sk1{height:32px;max-width:260px}.rv-sk2{height:120px;margin-top:48px;max-width:680px}.rv-sk3{height:160px;margin-top:24px;max-width:680px}
+.rv-msg{max-width:560px;margin:auto}
+.rv-msg h1{margin-bottom:12px;font-size:var(--fs-2xl)}
+.rv-msg p+p{margin-top:6px}
+.rv-msg-act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.rv-msg .btn,.rv-msg .btn-2{margin:0}
+@media(max-width:760px){
+  .rv{min-height:calc(100dvh - var(--h-top) - var(--h-nav) - 60px)}
+  .rv .pan{bottom:calc(var(--h-nav) + 1px + var(--sab));margin-bottom:-40px;padding-bottom:16px}
+  .rv-n{order:0}
+  .rv-from{flex-basis:100%}
+  .rv-rates kbd{display:none}
+  .rv-rates .option{justify-content:center;min-height:54px}
+  .rv-msg-act{flex-direction:column}
+}
+
+/* ── So'z kartalari oynasi ── */
+.fc-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:var(--c-text-2)}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:220px;margin:18px 0;padding:24px;border:1px solid var(--c-line-strong);border-radius:var(--r-l);background:none;text-align:center;line-height:var(--lh-snug)}
+.fc:hover{border-color:var(--c-text)}
+.fc b{font-size:32px;font-weight:600;font-stretch:var(--fx-title);line-height:1.2;overflow-wrap:anywhere}
+.fc-act{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.fc-act .btn,.fc-act .btn-2{padding-inline:12px}
+.fc-act .btn-text:disabled{background:none;border-color:transparent;text-decoration:none}
+
+/* ── Kunlik maqsad oynasi (js/goals.js) ── */
+.goal-set{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 0 4px;border-bottom:1px solid var(--c-line)}
+.goal-set output{font-weight:600}
+.goal-set input{grid-column:1/-1;width:100%;min-height:var(--tap);accent-color:var(--c-accent-text)}
+
+/* ── Yutuqlar va reyting oynalari (js/achievements.js) ── */
+.ach-sum{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:var(--c-text-2)}
+.ach-sum b{color:var(--c-text)}
+.ach-h{margin:26px 0 4px;font-size:var(--fs-m)}
+.ach{color:var(--c-text-2)}
+.ach>.ic{width:24px;height:24px}
+.ach b{display:block;font-weight:600}
+.ach .grow>span{font-size:var(--fs-s)}
+.ach.is-on b{color:var(--c-text)}
+.ach.is-on>.ic{color:var(--c-accent-text)}
+.ach-xp{font-size:var(--fs-s);white-space:nowrap}
+.lb-n{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:3.2em;color:var(--c-text-2)}
+.lb-n .ic{color:var(--c-accent-text)}
+.lb>.grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb>b{white-space:nowrap}
+.lb-sk{height:44px;margin-bottom:12px}
+
+/* ── Gapirish darajasi (js/srs-flashcards.js) ── */
+.sp-level{padding:4px 0 16px}
+.sp-level-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:8px}
+.sp-level-h span,.sp-level p{color:var(--c-text-2)}
+.sp-level p{margin-top:8px}

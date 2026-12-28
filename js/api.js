@@ -6,26 +6,14 @@ window.P=LS_PREFIX;
 (function migrateLS(){
   const legacy=[
     'token','user','done','appStats','speakHistory','cl',
-    'aiTutorMode','aiTutorLesson','aiTutorHistory',
-    'writingJournal','dailyGoals','srs_data','quizSRS'
+    'aiTutorMode','aiTutorLesson' // qolganlari: storage-migrate.js
   ];
   let migrated=false;
   legacy.forEach(k=>{
-    const prefixed=LS_PREFIX+k;
-    if(localStorage.getItem(k)!==null && localStorage.getItem(prefixed)===null){
-      localStorage.setItem(prefixed,localStorage.getItem(k));
-      migrated=true;
-    }
-    try{
-      const lsKeys=Object.keys(localStorage);
-      const vocabKeys=lsKeys.filter(x=>/^vocab_\d+$/.test(x));
-      vocabKeys.forEach(vk=>{
-        if(localStorage.getItem(LS_PREFIX+vk)===null){
-          localStorage.setItem(LS_PREFIX+vk,localStorage.getItem(vk));
-          migrated=true;
-        }
-      });
-    }catch(e){console.warn('localStorage migration error:',e)}
+    const prefixed=LS_PREFIX+k,v=localStorage.getItem(k);
+    if(v===null||localStorage.getItem(prefixed)!==null)return;
+    try{localStorage.setItem(prefixed,v);migrated=true}
+    catch(e){console.warn('localStorage migration error:',e)} // joy to'lgan bo'lsa ham sahifa ochilsin
   });
   if(migrated && typeof console==='object') console.log('localStorage: legacy keys → eng_*');
 })();

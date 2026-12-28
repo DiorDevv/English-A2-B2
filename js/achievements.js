@@ -24,27 +24,27 @@ function addAchievement(id) {
 }
 
 const ACHIEVEMENTS = [
-  { id: 'first_lesson', title: 'Birinchi dars', desc: '1 ta darsni tugating', icon: '🎓', xp: 10, check: s => s.doneCount >= 1 },
-  { id: 'five_lessons', title: 'Bilimdon', desc: '5 ta darsni tugating', icon: '📚', xp: 20, check: s => s.doneCount >= 5 },
-  { id: 'ten_lessons', title: 'Dars ustasi', desc: '10 ta darsni tugating', icon: '📖', xp: 30, check: s => s.doneCount >= 10 },
-  { id: 'all_lessons', title: 'Barcha darslar', desc: '22 ta darsni tugating', icon: '👑', xp: 50, check: s => s.doneCount >= 22 },
-  { id: 'month1', title: 'A2 Asos', desc: '1-oydagi 7 ta darsni tugating', icon: '🏗️', xp: 25, check: s => s.monthsDone[1] >= 7 },
-  { id: 'month2', title: 'B1 Rivojlanish', desc: '2-oydagi 6 ta darsni tugating', icon: '🏠', xp: 25, check: s => s.monthsDone[2] >= 6 },
-  { id: 'month3', title: 'B1+ Chuqurlashtirish', desc: '3-oydagi 5 ta darsni tugating', icon: '🚀', xp: 25, check: s => s.monthsDone[3] >= 5 },
-  { id: 'month4', title: 'B2 Mustahkamlash', desc: '4-oydagi 4 ta darsni tugating', icon: '💎', xp: 25, check: s => s.monthsDone[4] >= 4 },
-  { id: 'perfect_quiz', title: 'Mukammal test', desc: 'Testdan 100% oling', icon: '🎯', xp: 15, check: s => s.perfectQuiz },
-  { id: 'first_speak', title: 'Birinchi suhbat', desc: '1 marta speaking qiling', icon: '🎤', xp: 10, check: s => s.speakCount >= 1 },
-  { id: 'speak_10', title: 'Gapdon', desc: '10 marta speaking qiling', icon: '🗣️', xp: 25, check: s => s.speakCount >= 10 },
-  { id: 'streak_3', title: '3 kunlik streak', desc: '3 kun ketma-ket o\'qing', icon: '🔥', xp: 15, check: s => s.streak >= 3 },
-  { id: 'streak_7', title: '7 kunlik streak', desc: '7 kun ketma-ket o\'qing', icon: '🔥🔥', xp: 30, check: s => s.streak >= 7 },
-  { id: 'streak_30', title: '30 kunlik streak', desc: '30 kun ketma-ket o\'qing', icon: '💪', xp: 100, check: s => s.streak >= 30 },
-  { id: 'srs_50', title: 'SRS yulduzi', desc: '50 ta SRS kartani ko\'rib chiqing', icon: '🧠', xp: 20, check: s => s.srsCount >= 50 },
-  { id: 'srs_200', title: 'SRS ustasi', desc: '200 ta SRS kartani ko\'rib chiqing', icon: '🧠✨', xp: 40, check: s => s.srsCount >= 200 },
-  { id: 'writing_5', title: 'Yozuvchi', desc: '5 ta writing mashq qiling', icon: '✍️', xp: 20, check: s => s.writingCount >= 5 },
-  { id: 'quiz_10', title: 'Test yigiti', desc: '10 ta test topshiring', icon: '📝', xp: 20, check: s => s.quizCount >= 10 },
-  { id: 'goals_done', title: 'Maqsadli inson', desc: 'Barcha kunlik maqsadlarni bajaring', icon: '⭐', xp: 30, check: s => s.goalsDone },
-  { id: 'xp_500', title: '500 XP', desc: '500 ta tajriba balli to\'plang', icon: '🏅', xp: 30, check: s => s.xp >= 500 },
-  { id: 'xp_1000', title: '1000 XP', desc: '1000 ta tajriba balli to\'plang', icon: '🏆', xp: 50, check: s => s.xp >= 1000 },
+  { id: 'first_lesson', title: 'Birinchi dars', desc: '1 ta darsni tugating', icon: 'book', xp: 10, check: s => s.doneCount >= 1 },
+  { id: 'five_lessons', title: 'Bilimdon', desc: '5 ta darsni tugating', icon: 'book', xp: 20, check: s => s.doneCount >= 5 },
+  { id: 'ten_lessons', title: 'Dars ustasi', desc: '10 ta darsni tugating', icon: 'book', xp: 30, check: s => s.doneCount >= 10 },
+  { id: 'all_lessons', title: 'Barcha darslar', desc: '22 ta darsni tugating', icon: 'trophy', xp: 50, check: s => s.doneCount >= 22 },
+  { id: 'month1', title: 'A2 Asos', desc: '1-oydagi 7 ta darsni tugating', icon: 'medal', xp: 25, check: s => s.monthsDone[1] >= 7 },
+  { id: 'month2', title: 'B1 Rivojlanish', desc: '2-oydagi 6 ta darsni tugating', icon: 'medal', xp: 25, check: s => s.monthsDone[2] >= 6 },
+  { id: 'month3', title: 'B1+ Chuqurlashtirish', desc: '3-oydagi 5 ta darsni tugating', icon: 'medal', xp: 25, check: s => s.monthsDone[3] >= 5 },
+  { id: 'month4', title: 'B2 Mustahkamlash', desc: '4-oydagi 4 ta darsni tugating', icon: 'medal', xp: 25, check: s => s.monthsDone[4] >= 4 },
+  { id: 'perfect_quiz', title: 'Mukammal test', desc: 'Testdan 100% oling', icon: 'exam', xp: 15, check: s => s.perfectQuiz },
+  { id: 'first_speak', title: 'Birinchi suhbat', desc: '1 marta speaking qiling', icon: 'mic', xp: 10, check: s => s.speakCount >= 1 },
+  { id: 'speak_10', title: 'Gapdon', desc: '10 marta speaking qiling', icon: 'mic', xp: 25, check: s => s.speakCount >= 10 },
+  { id: 'streak_3', title: '3 kunlik streak', desc: '3 kun ketma-ket o\'qing', icon: 'repeat', xp: 15, check: s => s.streak >= 3 },
+  { id: 'streak_7', title: '7 kunlik streak', desc: '7 kun ketma-ket o\'qing', icon: 'repeat', xp: 30, check: s => s.streak >= 7 },
+  { id: 'streak_30', title: '30 kunlik streak', desc: '30 kun ketma-ket o\'qing', icon: 'repeat', xp: 100, check: s => s.streak >= 30 },
+  { id: 'srs_50', title: 'SRS yulduzi', desc: '50 ta SRS kartani ko\'rib chiqing', icon: 'cards', xp: 20, check: s => s.srsCount >= 50 },
+  { id: 'srs_200', title: 'SRS ustasi', desc: '200 ta SRS kartani ko\'rib chiqing', icon: 'cards', xp: 40, check: s => s.srsCount >= 200 },
+  { id: 'writing_5', title: 'Yozuvchi', desc: '5 ta writing mashq qiling', icon: 'pen', xp: 20, check: s => s.writingCount >= 5 },
+  { id: 'quiz_10', title: 'Test yigiti', desc: '10 ta test topshiring', icon: 'exam', xp: 20, check: s => s.quizCount >= 10 },
+  { id: 'goals_done', title: 'Maqsadli inson', desc: 'Barcha kunlik maqsadlarni bajaring', icon: 'star', xp: 30, check: s => s.goalsDone },
+  { id: 'xp_500', title: '500 XP', desc: '500 ta tajriba balli to\'plang', icon: 'chart', xp: 30, check: s => s.xp >= 500 },
+  { id: 'xp_1000', title: '1000 XP', desc: '1000 ta tajriba balli to\'plang', icon: 'chart', xp: 50, check: s => s.xp >= 1000 },
 ];
 
 let _achCache=null;
@@ -55,21 +55,11 @@ function checkAchievements() {
   const done = (() => { try { return JSON.parse(localStorage.getItem('eng_done') || '[]') } catch { return [] } })();
   const stats = (() => { try { return JSON.parse(localStorage.getItem('eng_appStats') || '{}') } catch { return {} } })();
   const speakHistory = (() => { try { return JSON.parse(localStorage.getItem('eng_speakHistory') || '[]') } catch { return [] } })();
-  const srs = (() => { try { return JSON.parse(localStorage.getItem('srs_data') || '{}') } catch { return {} } })();
-  const writing = (() => { try { return JSON.parse(localStorage.getItem('writingJournal') || '[]') } catch { return [] } })();
-  const goals = (() => { try { return JSON.parse(localStorage.getItem('dailyGoals') || '{}') } catch { return {} } })();
+  const srs = loadStore('srs_data') || {};
+  const writing = getWritingHistory();
+  const goals = loadStore('dailyGoals') || {};
 
-  const today = new Date().toISOString().split('T')[0];
-  const streak = (() => {
-    let r = 0;
-    for (let i = 0; ; i++) {
-      const d = new Date(); d.setDate(d.getDate() - i);
-      const k = d.toISOString().split('T')[0];
-      if (stats.activity?.[k]) r++;
-      else break;
-    }
-    return r;
-  })();
+  const streak = streakOf(stats.activity);
 
   const monthsDone = { 1: 0, 2: 0, 3: 0, 4: 0 };
   const monthMap = { 1: [1, 2, 3, 4, 5, 6, 7], 2: [8, 9, 10, 11, 12, 13], 3: [14, 15, 16, 17, 18], 4: [19, 20, 21, 22] };
@@ -89,7 +79,7 @@ function checkAchievements() {
     writingCount: writing.length,
     perfectQuiz: stats.scores && Object.values(stats.scores).some(s => s >= 100),
     quizCount: stats.scores ? Object.keys(stats.scores).length : 0,
-    goalsDone: goals[today]?.done || false
+    goalsDone: goals[dayKey()]?.done || false
   };
 
   const newAchievements = [];
@@ -122,117 +112,59 @@ function syncToServer() {
   syncImmediate();
 }
 
+/* Yangi yutuqlarni tekshirib, xabar beradi */
+function announceAchievements() {
+  const n = checkAchievements().length;
+  if (!n) return 0;
+  window.toast(n + ' ta yangi yutuq ochildi', 'success', 4000);
+  syncToServer();
+  return n;
+}
+
+const ACH_GROUPS = [
+  ['Darslar', ['first_lesson', 'five_lessons', 'ten_lessons', 'all_lessons', 'month1', 'month2', 'month3', 'month4']],
+  ['Mashq va takrorlash', ['perfect_quiz', 'quiz_10', 'first_speak', 'speak_10', 'srs_50', 'srs_200', 'writing_5']],
+  ['Davomiylik va XP', ['streak_3', 'streak_7', 'streak_30', 'goals_done', 'xp_500', 'xp_1000']],
+];
+
 function showAchievementsModal() {
-  const earned = getAchievements();
-  const stats = getAchievementStats();
-  const s = _getXP();
-
-  let modal = document.getElementById('achModal');
-  if (modal) { modal.remove(); return }
-
-  modal = document.createElement('div');
-  modal.id = 'achModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
-
-  const groups = [
-    { title: 'Darslar', items: ACHIEVEMENTS.filter(a => ['first_lesson','five_lessons','ten_lessons','all_lessons','month1','month2','month3','month4'].includes(a.id)) },
-    { title: 'Test & Speaking', items: ACHIEVEMENTS.filter(a => ['perfect_quiz','quiz_10','first_speak','speak_10','srs_50','srs_200','writing_5'].includes(a.id)) },
-    { title: 'Streak & XP', items: ACHIEVEMENTS.filter(a => ['streak_3','streak_7','streak_30','xp_500','xp_1000','goals_done'].includes(a.id)) },
-  ];
-
-  modal.innerHTML = `
-    <div style="max-width:560px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border-radius:20px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:20px 20px 0 0">
-        <div style="display:flex;align-items:center;gap:10px">
-          <h2>Yutuqlar</h2>
-          <span style="font-size:var(--fs-xs);background:var(--bg4);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">${stats.earned}/${stats.total}</span>
-          <span style="font-size:var(--fs-xs);background:color-mix(in srgb,var(--c-accent-text) 12%,transparent);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">${s} XP</span>
-        </div>
-        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('achModal')?.remove()">${icon('x')}</button>
-      </div>
-      <div style="padding:1rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:1rem">
-        ${groups.map(g => `
-          <div style="background:var(--bg3);border-radius:16px;padding:1rem 1.2rem">
-            <div style="font-size:var(--fs-s);font-weight:600;color:var(--gold);margin-bottom:.6rem">${g.title}</div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              ${g.items.map(a => {
-                const isEarned = earned.includes(a.id);
-                return `<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;border:1px solid ${isEarned ? 'var(--c-ok)' : 'var(--c-line)'}">
-                  <span style="font-size:var(--fs-xl)">${isEarned ? a.icon : icon('lock','muted')}</span>
-                  <div style="flex:1;min-width:0">
-                    <div style="font-size:var(--fs-s);font-weight:600;color:${isEarned ? 'var(--text)' : 'var(--text3)'}">${a.title}</div>
-                    <div style="font-size:var(--fs-xs);color:var(--text3)">${a.desc}</div>
-                  </div>
-                  <span style="font-size:var(--fs-xs);color:${isEarned ? 'var(--gold)' : 'var(--text3)'};font-weight:600;white-space:nowrap">+${a.xp} XP</span>
-                </div>`;
-              }).join('')}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>`;
-  modal.onclick = e => { if (e.target === modal) modal.remove() };
-  document.body.appendChild(modal);
+  const open = document.getElementById('achModal');
+  if (open) { dismissDialog(open); return }
+  const earned = getAchievements(), known = ACHIEVEMENTS.filter(a => earned.includes(a.id)).length;
+  const row = a => {
+    const on = earned.includes(a.id);
+    return `<li class="row ach${on ? ' is-on' : ''}">${icon(on ? a.icon : 'lock')}<span class="grow"><b>${a.title}</b><span>${a.desc}</span><span class="vh">${on ? 'Ochilgan' : 'Hali ochilmagan'}</span></span><span class="ach-xp num">+${a.xp} XP</span></li>`;
+  };
+  openModal({
+    id: 'achModal', title: 'Yutuqlar', sheet: true,
+    body: `<div class="ach-sum"><span><b class="num">${known}/${ACHIEVEMENTS.length}</b> ochilgan</span><span><b class="num">${_getXP()}</b> XP</span></div>
+      <div class="progress" style="--v:${known / ACHIEVEMENTS.length * 100}%"><i></i></div>
+      ${ACH_GROUPS.map(([title, ids]) => `<h3 class="ach-h">${title}</h3><ul class="rows">${ids.map(id => row(ACHIEVEMENTS.find(a => a.id === id))).join('')}</ul>`).join('')}`,
+  });
 }
 
 function showLeaderboardModal() {
-  let modal = document.getElementById('lbModal');
-  if (modal) { modal.remove(); return }
-
-  modal = document.createElement('div');
-  modal.id = 'lbModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
-  modal.innerHTML = `
-    <div style="max-width:480px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border-radius:20px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:20px 20px 0 0">
-        <h2>Reyting</h2>
-        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('lbModal')?.remove()">${icon('x')}</button>
-      </div>
-      <div id="lbContent" style="padding:1rem 1.4rem;text-align:center;color:var(--text3);font-size:var(--fs-s)">
-        <div class="di-dot" style="margin:0 auto 8px"></div>
-        Yuklanmoqda...
-      </div>
-    </div>`;
-  modal.onclick = e => { if (e.target === modal) modal.remove() };
-  document.body.appendChild(modal);
-
-  const token = (() => { try { return localStorage.getItem('eng_token') || localStorage.getItem('token') } catch { return null } })();
-  if (!token) {
-    document.getElementById('lbContent').innerHTML = '<span style="color:var(--text3)">Reytingni ko\'rish uchun tizimga kiring</span>';
-    return;
+  const open = document.getElementById('lbModal');
+  if (open) { dismissDialog(open); return }
+  const m = openModal({ id: 'lbModal', title: 'Reyting', sheet: true });
+  const me = gu() || {};
+  const row = (rank, u, mine) => `<li class="row lb${mine ? ' is-now' : ''}"><span class="lb-n num">${rank <= 3 ? icon('medal') : ''}${rank}</span><span class="grow">${esc(u.name || 'Student')}${mine ? ' <span class="muted">(siz)</span>' : ''}</span><span class="badge">${esc(u.level || 'A2')}</span><b class="num">${Number(u.xp) || 0} XP</b></li>`;
+  const fail = text => {
+    m.body.innerHTML = `<div class="empty" role="alert">${icon('warn')}<h3>Reyting ochilmadi</h3><p>${text}</p><button type="button" class="btn">Qayta urinish</button></div>`;
+    m.body.querySelector('.btn').addEventListener('click', load);
+  };
+  async function load() {
+    m.body.innerHTML = '<div role="status"><span class="vh">Yuklanmoqda</span></div>' + '<div class="skeleton lb-sk"></div>'.repeat(5);
+    if (!gt()) { m.body.innerHTML = '<div class="empty"><h3>Avval tizimga kiring</h3><p>Reyting faqat kirgan foydalanuvchilarga ko\'rinadi.</p></div>'; return }
+    let d;
+    try { d = await af('/progress/leaderboard', {}, { silent: true }) }
+    catch (e) { console.warn('Reyting olinmadi:', e); fail(navigator.onLine ? 'Birozdan keyin qayta urinib ko\'ring.' : 'Internet aloqasini tekshiring.'); return }
+    if (!d) return; // sessiya tugagan: af kirish sahifasiga o'tkazadi
+    const list = Array.isArray(d.leaderboard) ? d.leaderboard : [], inList = list.some(u => u.id === me.id);
+    if (!list.length) { m.body.innerHTML = `<div class="empty">${icon('trophy')}<h3>Reyting hali bo'sh</h3><p>Birinchi bo'lib XP to'plang.</p></div>`; return }
+    m.body.innerHTML = `<ol class="rows">${list.map((u, i) => row(i + 1, u, u.id === me.id)).join('')}${!inList && d.myRank ? row(d.myRank, { name: me.name, level: me.level, xp: d.myXp }, true) : ''}</ol>`;
   }
-
-  fetch(API+'/progress/leaderboard', {
-    headers: { 'Authorization': 'Bearer ' + token }
-  })
-    .then(r => r.json())
-    .then(d => {
-      const el = document.getElementById('lbContent');
-      if (!el) return;
-      const top3 = ['🥇', '🥈', '🥉'];
-      const myXp = d.myXp || 0;
-      const myRank = d.myRank || '-';
-      el.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding:8px 12px;background:var(--bg4);border-radius:12px">
-          <span style="font-size:var(--fs-s);color:var(--text3)">Sizning reytingingiz</span>
-          <span style="font-size:var(--fs-m);font-weight:700;color:var(--gold)">#${myRank} · ${myXp} XP</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          ${(d.leaderboard || []).map((u, i) => {
-            const isMe = u.id === (() => { try { return JSON.parse(localStorage.getItem('eng_user') || '{}').id } catch { return null } })();
-            return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:${isMe ? 'color-mix(in srgb,var(--c-accent-text) 12%,transparent)' : 'transparent'};border:1px solid ${isMe ? 'color-mix(in srgb,var(--c-accent-text) 15%,transparent)' : 'transparent'}">
-              <span style="font-size:var(--fs-m);min-width:28px;text-align:center;font-weight:700;color:${i < 3 ? 'var(--gold)' : 'var(--text3)'}">${i < 3 ? top3[i] : '#' + (i + 1)}</span>
-              <span style="font-size:var(--fs-m);font-weight:600;color:var(--text);flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name || 'Student')}</span>
-              <span style="font-size:var(--fs-xs);padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--c-ok) 12%,transparent);color:var(--teal);font-weight:600">${esc(u.level || 'A2')}</span>
-              <span style="font-size:var(--fs-s);color:var(--gold);font-weight:700;min-width:60px;text-align:right">${u.xp || 0}</span>
-            </div>`;
-          }).join('') || '<div style="text-align:center;padding:2rem;color:var(--text3)">Hali reyting yo\'q</div>'}
-        </div>`;
-    })
-    .catch(() => {
-      const el = document.getElementById('lbContent');
-      if (el) el.innerHTML = '<span style="color:var(--red)">Xatolik yuz berdi</span>';
-    });
+  load();
 }
 
 window.getAchievements = getAchievements;
@@ -241,3 +173,4 @@ window.getAchievementStats = getAchievementStats;
 window.syncToServer = syncToServer;
 window.showAchievementsModal = showAchievementsModal;
 window.showLeaderboardModal = showLeaderboardModal;
+window.announceAchievements = announceAchievements;
