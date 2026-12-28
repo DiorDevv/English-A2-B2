@@ -15,8 +15,8 @@ const GO={
   writing(){loadWriting()},
   grammar(){showGrammarCheck()},
   speaking:openSpeaking,
-  shadowing:needLesson(()=>loadDrill('shadow')),
-  qa:needLesson(()=>{openSpeaking();whenReady('speakStatus',()=>loadDrill('qa'))}),
+  shadowing:needLesson(()=>openDrill('shadow')),
+  qa:needLesson(()=>openDrill('qa')),
   ielts(){openIELTS()},
   mode(){toggleTheme()},
   settings(){showSettingsPanel()},
@@ -36,12 +36,12 @@ function openSpeaking(){
   const id=(currentLesson&&currentLesson.id)||(gcl()||{}).id;
   if(!id){window.toast('Avval dars oching','warning');return}
   aiMode='speaking';
-  if(currentLesson)renderAI();
-  if(parseRoute(window.location.hash).lessonId===id)showLessonStep('gapirish');
-  else openLesson(id,'gapirish');
+  openLesson(id,'gapirish');
 }
+/* Drill gapirish bosqichidagi panelda ochiladi: avval o'sha ekran */
+function openDrill(type){openSpeaking();whenReady('speakStatus',()=>loadDrill(type))}
 
-/* Panel ikki kadrdan keyin chiziladi: element ko'ringuncha kutiladi (ko'pi bilan 3 s) */
+/* Dars yuklanib, ekran almashguncha: element ko'ringuncha kutiladi (ko'pi bilan 3 s) */
 function whenReady(id,fn,left=30){
   if(document.getElementById(id)?.offsetParent)fn();
   else if(left)setTimeout(whenReady,100,id,fn,left-1);
@@ -164,5 +164,6 @@ function initApp(){
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
     updateProgress();
+    LessonPlayer.refresh(); // dars manzilidan kirilganda joy boshqa qurilmadan endi keldi
   }).catch(()=>{});
 }

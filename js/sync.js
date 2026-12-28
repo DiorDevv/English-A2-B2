@@ -240,7 +240,7 @@ if(getDirty())scheduleSync(SYNC_SOON);
       xpAward('lessonDone', (les?les.title:'') + ' — dars tugatildi');
       const sl = parseInt(localStorage.getItem('eng_startLesson')) || 1;
       if (sl > 0 && id >= sl) {
-        const next = id + 1;
+        const next = Math.min(id + 1, LESSON_COUNT); // oxirgi darsdan keyingisi yo'q
         localStorage.setItem('eng_startLesson', String(next));
         af('/progress/update-start-lesson', {method:'PUT', body:JSON.stringify({startLesson: next})}, {silent:true}).then(r=>{if(r&&r.saved)ackStart(next)}).catch(()=>{});
       }
