@@ -76,7 +76,6 @@
     }
 
     let idx=0,score=0;
-    const already=getLog()[todayKey()];
 
     function renderQuestion(){
       const q=questions[idx],{options}=questionInfo(q);
@@ -109,6 +108,7 @@
 
     function finish(){
       const total=questions.length,pct=Math.round(score/total*100);
+      const already=getLog()[todayKey()]; // shu paytda o'qiladi: boshqa tabda ishlangan bo'lishi mumkin
       let xp=0;
       if(!already){
         const log=getLog();

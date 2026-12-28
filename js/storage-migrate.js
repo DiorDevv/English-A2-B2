@@ -101,13 +101,16 @@ function migrateStorage(){
     }catch(e){console.warn('Kalit ko\'chmadi, keyingi ochilishda qayta uriniladi:',name,e)}
   });
 }
+/* v31 izi ko'chirishdan oldin qaraladi. aiTutorHistory hisobga kirmaydi: uni yangi versiya ham eng_eng_ ga yozadi */
+const _fromV31=['dailyGoals','srs_data','quizSRS'].some(n=>localStorage.getItem(n)!==null||localStorage.getItem(LS_PREFIX+LS_PREFIX+n)!==null);
 migrateStorage();
 
 /* ── Ketma-ket kunlar ──
    v31 kunni UTC bo'yicha yozgan: Toshkentda 00:00–05:00 dagi mashq kechagi kunga tushgan. Mahalliy sanaga o'tilgan
-   kunda shu sabab bitta bo'sh kun chiqishi mumkin, u ketma-ketlikni uzmaydi (sanalmaydi ham). */
+   kunda shu sabab bitta bo'sh kun chiqishi mumkin, u ketma-ketlikni uzmaydi (sanalmaydi ham).
+   Faqat v31 ishlagan brauzerda: yangi qurilmada bo'sh kun haqiqiy tanaffus. */
 const DAY_SINCE_KEY=LS_PREFIX+'dayKeySince';
-try{if(!localStorage.getItem(DAY_SINCE_KEY))localStorage.setItem(DAY_SINCE_KEY,dayKey())}catch(e){console.warn(e)}
+try{if(_fromV31&&!localStorage.getItem(DAY_SINCE_KEY))localStorage.setItem(DAY_SINCE_KEY,dayKey())}catch(e){console.warn(e)}
 function dayBefore(key,n=1){
   const[y,m,d]=key.split('-').map(Number);
   return dayKey(new Date(y,m-1,d-n,12));

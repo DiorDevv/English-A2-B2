@@ -1,7 +1,7 @@
 /* ── Statistika (#stats) ── haftalik faollik, oy natijalari, XP, gapirish tarixi, sinxron holati */
 const XP_SOURCE={theory:'Qoida',examples:'Misollar',exercise:'Mashq',quiz:'Test',quiz_perfect:'Xatosiz test',lesson_done:'Tugagan dars',speaking:'Gapirish',speaking_score:'Gapirish bahosi',speaking_high:'Yuqori gapirish bahosi',drill:'Gapirish mashqlari',flashcard:'So\'z kartalari',srs:'So\'z takrorlash',chat:'AI bilan suhbat',writing:'Yozish',writing_score:'Yozish bahosi',grammar:'Grammatika tekshiruvi',streak:'Ketma-ket kunlar',listening:'Tinglash',listening_high:'Yuqori tinglash natijasi',dialogue:'Dialog',pronunciation:'Talaffuz',pron_correct:'To\'g\'ri talaffuz',daily:'Kunlik topshiriq'};
 
-function speakLength(sec){sec=Math.round(sec||0);return sec>=60?Math.round(sec/60)+' daqiqa':sec+' soniya'}
+function speakLength(sec){sec=Math.round(Number(sec)||0);return sec>=60?Math.round(sec/60)+' daqiqa':sec+' soniya'}
 
 function speakRow(h){
   const id=Number(h.lessonId),lesson=lessonsOf().find(l=>l.id===id);
@@ -15,7 +15,7 @@ function renderStats(){
   const months=monthResults(),rated=months.filter(m=>m.avg!==null).sort((a,b)=>b.avg-a.avg),weak=rated[rated.length-1];
   const xp=xpEngine.getStats(),lvl=xp.level,src=Object.entries(xpEngine.getSources()).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const ach=getAchievementStats(),talks=(gll('speakHistory')||[]).slice().reverse();
-  const talkSec=talks.reduce((n,h)=>n+(h.duration||0),0),talkWords=talks.reduce((n,h)=>n+(h.words||0),0);
+  const talkSec=talks.reduce((n,h)=>n+(Number(h.duration)||0),0),talkWords=talks.reduce((n,h)=>n+(Number(h.words)||0),0);
   return`
   <header class="st-head"><h1>Statistika</h1><div class="st-sync" id="syncState" role="status"></div></header>
   <div class="st-grid">

@@ -35,7 +35,12 @@ function runNext(){
   const a=nextAction();
   if(a.kind==='cert')showCertificate('all');
   else if(a.kind==='review')navigateTo('review');
-  else if(a.retake)retakeTest(a.id);
+  else if(a.retake){
+    // Natija ekranida turib bosilsa javoblar o'chmaydi: qayta topshirish faqat o'z tugmasidan boshlanadi
+    const r=parseRoute(location.hash);
+    if(r.view==='lesson'&&r.step==='natija')openLesson(a.id,'natija');
+    else retakeTest(a.id);
+  }
   else openLesson(a.id,a.step);
 }
 /* Eski tanlovlar tozalanadi, eng yaxshi ball qoladi */
@@ -176,8 +181,7 @@ function askGoalDone(){
   openModal({id:'goalDoneModal',title:'Bugungi maqsad bajarildimi?',body:'<p>Bugungi kun bajarilgan deb belgilanadi.</p>',actions:[
     {label:'Yo\'q'},
     {label:'Ha, bajarildi',primary:true,onClick(close){
-      const all=gl(),g=getTodayGoals();
-      g.done=true;all[g.date]=g;gs(all);
+      finishTodayGoals();
       close();refreshGoal();window.toast('Maqsad bajarildi','success');celebrate();
     }}
   ]});

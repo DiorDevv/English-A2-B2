@@ -42,8 +42,19 @@ function setGoalTargets(targets){
   _editToday(g=>list.forEach(x=>{g[x.key+'Target']=s[x.setting]}));
 }
 
-/* Maqsad o'zgargach chaqiriladi. Bugungi maqsad blokini js/home.js chizadi va shu nomni o'zining yangilashi bilan o'raydi */
-function renderGoalBadge(){return ''}
+/* Maqsad o'zgargach chaqiriladi (sozlamalar oynasi ham). Bugungi maqsad blokini js/home.js chizadi va shu nomni o'zining
+   yangilashi bilan o'raydi. Hamma yoqilgan maqsad to'lsa kun bajarilgan deb saqlanadi: yutuq shu belgiga qaraydi */
+function renderGoalBadge(){
+  const g=getTodayGoals(),on=GOALS.filter(x=>g[x.key+'Target']>0);
+  if(!g.done&&on.length&&on.every(x=>g[x.key]>=g[x.key+'Target']))finishTodayGoals();
+  return '';
+}
+function finishTodayGoals(){
+  const all=gl(),g=getTodayGoals();
+  g.done=true;all[g.date]=g;gs(all);
+  _achCache=null; // yutuqlar 2 soniyada bir tekshiriladi, bu belgi esa ertaga o'chadi: hozir tekshirilsin
+  announceAchievements();
+}
 
 function _showGoalSettings() {
   const g=getTodayGoals();

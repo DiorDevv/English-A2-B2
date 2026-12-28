@@ -88,7 +88,7 @@ it('maqsad: 0 da NaN yoq, Bajarildi darhol, takror setDone oshirmaydi',async()=>
   a.run('setDone(1);setDone(1)');expect(a.getJson('eng_dailyGoals')[DAY].lessons).toBe(1);expect(G().textContent).toMatch('1/2');a.run('getTodayGoals()');
   a.run("localStorage.setItem('eng_done','[]');setDone(1)");expect(a.getJson('eng_dailyGoals')[DAY].lessons).toBe(1);
   G().querySelector('[data-home=goal-done]').click();const m=a.document.getElementById('goalDoneModal');m.querySelector('.btn').click();
-  expect(G().textContent).toMatch('Bajarildi');expect(G().querySelector('[data-home=goal-done]')).toBeNull();expect(a.getJson('eng_dailyGoals')[DAY].done).toBe(true);expect(a.errors).toEqual([]);
+  expect(G().textContent).toMatch('Bajarildi');expect(G().querySelector('[data-home=goal-done]')).toBeNull();expect(a.getJson('eng_dailyGoals')[DAY].done).toBe(true);await a.advance(1000);expect(a.errors).toEqual([]); // advance: yutuqdan keyingi sinxron tugasin
 });
 it('takrorlash: boshdan oxirigacha',async()=>{
   const a=await open({eng_eng_srs_data:{'2_habit':card('habit'),'2_yoqsoz':card('yoqsoz')},eng_eng_quizSRS:{'2_q0':{lessonId:2,qi:0,ef:2.5,interval:1,rep:0,nextDate:'2026-01-10',wrongCount:1},'2_q99':{lessonId:2,qi:99,ef:2.5,interval:1,rep:0,nextDate:'2026-01-10',wrongCount:1}}},{hash:'#dashboard'});
@@ -131,4 +131,62 @@ it('maqsad manbai bitta: sozlamalar oynasi, goals.js va ertangi kun',async()=>{
   expect(a.document.getElementById('homeGoal').textContent).not.toMatch('Test');
   a.run("{const all=gl();delete all[dayKey()];gs(all)}");expect(a.run('getTodayGoals()')).toMatchObject({lessons:0,lessonsTarget:3,srsTarget:0,quizTarget:0});
   a.run('setGoalTargets({quiz:2})');expect(a.getJson('eng_settings').dailyQuizTarget).toBe(2);expect(a.run('getTodayGoals().quizTarget')).toBe(2);expect(a.errors).toEqual([]);
+});
+
+/* ── Tekshiruv 2 topgan nuqsonlar ── */
+const GOALS_OFF={dailySpeakingTarget:0,dailySrsTarget:0,dailyQuizTarget:0,dailyWritingTarget:0};
+it('hamma yoqilgan maqsad to\'lsa kun bajarildi deb saqlanadi va yutuq ochiladi',async()=>{
+  const a=await open({eng_settings:{...GOALS_OFF,dailyLessonsTarget:1,dailySrsTarget:2}},{hash:'#dashboard'});await a.advance(500);
+  a.run("updateGoal('srs',2)");expect(a.getJson('eng_dailyGoals')[DAY].done).toBe(false);
+  a.run('setDone(1)');expect(a.getJson('eng_dailyGoals')[DAY].done).toBe(true);expect(a.getJson('eng_achievements')).toContain('goals_done');await a.advance(1000);
+  const b=await open({eng_settings:{...GOALS_OFF,dailyLessonsTarget:0}},{hash:'#dashboard'});await b.advance(500);
+  b.run("updateGoal('srs',2)");expect(b.getJson('eng_dailyGoals')[DAY].done).toBe(false); // hammasi o'chiq: bajarilgan emas
+});
+it('takrorlash XP\'si darsdan yoki to\'g\'ridan ochilganiga bog\'liq emas',async()=>{
+  const words=['habit','routine','wake up'],xp=async hash=>{
+    const a=await open({eng_srs_data:Object.fromEntries(words.map(w=>['2_'+w,card(w)]))},{hash,server:fakeServer({1:{startLesson:5}})});await a.advance(1000);
+    expect(a.run('!!currentLesson')).toBe(hash!=='#review');
+    a.run('srsReviewNow()');await a.advance(1000);
+    for(const v of [4,3,1]){a.document.querySelector('#rv [data-act=flip]').click();a.document.querySelector(`#rv [data-v="${v}"]`).click()}
+    expect(a.errors).toEqual([]);
+    return a.run("xpEngine.getSources().srs");
+  };
+  expect(await xp('#review')).toBe(2);expect(await xp('#lesson-2/qoida')).toBe(2); // "Unutdim" XP bermaydi
+});
+it('takrorlashda qoida oynada ochiladi, navbat o\'rni va javob joyida qoladi',async()=>{
+  const q=qi=>({lessonId:2,qi,ef:2.5,interval:1,rep:0,nextDate:'2026-01-10',wrongCount:1});
+  const a=await open({eng_quizSRS:{'2_q0':q(0),'2_q1':q(1)}},{hash:'#review'});await a.advance(1000);const $=s=>a.document.querySelector(s);
+  $('#rv [data-act=pick]').click();$('#rv [data-act=next]').click();$('#rv [data-act=pick]').click();
+  const before=$('#rv').textContent;expect($('.rv-n').textContent).toMatch(/^2 /);
+  $('#rv [data-act=rule]').click();await a.advance(100);
+  expect($('#lessonRuleModal .rule-body').textContent.length).toBeGreaterThan(20);expect(a.window.location.hash).toBe('#review');
+  $('#lessonRuleModal .modal-foot .btn').click();await a.advance(500);
+  expect($('#lessonRuleModal')).toBeNull();expect($('#rv').textContent).toBe(before);expect(a.errors).toEqual([]);
+});
+it('statistika: tarixdagi buzuq son HTML bo\'lib chiqmaydi',async()=>{
+  const a=await open({eng_speakHistory:[{id:1,topic:'x',words:'<img id=yomon>',duration:'<b id=yomon2>'},{id:2,topic:'y',words:'12',duration:30}]},{hash:'#stats'});await a.advance(500);
+  const t=a.document.querySelector('.st-talk');expect(t.querySelector('#yomon,#yomon2')).toBeNull();expect(t.textContent).toMatch('30 soniya, 12 so\'z');expect(t.textContent).not.toMatch('NaN');
+});
+it('kunlik topshiriq ikki tabda: XP bir marta, birinchi natija qoladi',async()=>{
+  const a=await open({eng_done:[1]},{hash:'#dashboard'});await a.advance(500);
+  a.run('openDailyChallenge()');await a.advance(200);const xp=a.run('getXP()');
+  await a.otherTabWrites({eng_dailyLog:{[DAY]:{score:5,total:5}}});
+  for(let i=0;i<5;i++){a.document.querySelector('#dailyModal .option').click();a.document.querySelector('#dailyModal .dq-foot .btn').click()}
+  expect(a.getJson('eng_dailyLog')[DAY]).toEqual({score:5,total:5});expect(a.run('getXP()')).toBe(xp);
+  expect(a.document.querySelector('.dq-end').textContent).toMatch('birinchi natija qoladi: 5/5');
+});
+it('dayKeySince faqat v31 ishlagan brauzerda qo\'yiladi',async()=>{
+  const act=Object.fromEntries(['2026-01-11','2026-01-12','2026-01-13','2026-01-15'].map(d=>[d,{lessonsDone:1}])),st={eng_appStats:{activity:act},eng_eng_aiTutorHistory:[]};
+  const a=await open(st);expect(a.get('eng_dayKeySince')).toBeNull();expect(a.run('streakOf(getStats().activity)')).toBe(1);
+  const b=await open({...st,eng_eng_dailyGoals:{'2026-01-13':{done:false}}});expect(b.get('eng_dayKeySince')).toBe(DAY);expect(b.run('streakOf(getStats().activity)')).toBe(4);
+});
+it('past natija ekranida "Davom ettirish" javoblarni o\'chirmaydi',async()=>{
+  const st={eng_cl:{id:2},eng_done:[1],eng_appStats:{scores:{2:40}}};
+  const a=await open(st,{hash:'#lesson-2',server:fakeServer({1:{startLesson:5}})});await a.advance(1000);
+  a.run("{const n=currentLesson.quiz.length;LessonState.submitQuiz(2,n,Object.fromEntries([...Array(n).keys()].map(i=>[i,0])));LessonState.complete(2,'test','natija');openLesson(2,'natija')}");await a.advance(1000);
+  const qz=a.run('LessonState.get(2).qz');expect(a.run('nextAction().retake')).toBe(true);
+  a.run('GO.resume()');await a.advance(1000);
+  expect(a.window.location.hash).toBe('#lesson-2/natija');expect(a.run('LessonState.get(2)')).toMatchObject({qz,qs:1,step:'natija'});
+  a.run("navigateTo('dashboard')");await a.advance(1000);a.run('GO.resume()');await a.advance(1000); // bosh sahifadan: avvalgidek qayta topshirish
+  expect(a.window.location.hash).toBe('#lesson-2/test');expect(a.run('LessonState.get(2).qs')).toBe(0);expect(a.errors).toEqual([]);
 });

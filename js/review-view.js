@@ -188,7 +188,9 @@ const acts={
       srsReview(c.lessonId,c.word,v);
       updateGoal('srs',(getTodayGoals().srs||0)+1);
     });
-    xpAward('srs',c.word+' takrorlandi',v*20);
+    // xpAward emas: u ochilgan oxirgi darsga (currentLesson) bog'lab, darsiga bir marta beradi
+    const srs=xpEngine.RULES.srs;
+    xpEngine.award(srs.source,Math.round(srs.amount*v/5),c.word+' takrorlandi');
     announceAchievements();
     run.tally.words++;if(v<3)run.tally.again++;
     acts.next();
