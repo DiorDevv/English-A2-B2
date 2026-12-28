@@ -53,6 +53,8 @@ function renderGoal(){
     <div class="hm-acts"><button type="button" class="btn-text" data-home="goal-set">Maqsadni sozlash</button>${items.length&&!done?'<button type="button" class="btn-text" data-home="goal-done">Bajarildi deb belgilash</button>':''}</div>`;
 }
 
+/* Umumiy son dars yuklangach ma'lum bo'ladi: ungacha faqat javoblar soni */
+const answeredText=p=>p.of?`${p.of} ta savoldan ${p.got} tasiga javob berilgan`:`${p.got} ta savolga javob berilgan`;
 function renderHero(a){
   const all=lessonsOf().length;
   if(a.kind==='lesson'){
@@ -61,7 +63,7 @@ function renderHero(a){
     const where=a.retake?'test 80% ga yetmadi':!a.started?'keyingi dars':place?`${place.name} bosqichida to'xtagansiz`:'boshlangan';
     return`<p class="muted">${a.id}-dars, ${where}</p>
       <h1 lang="en"${l.title.length>18?' class="is-long"':''}>${esc(l.title)}</h1><p class="hm-uz">${esc(l.uzbekTitle||'')}</p>
-      <div class="hm-go">${nextButton(a)}<span class="muted">${a.retake?`${typeof best==='number'?`Eng yaxshi natija ${Math.round(best)}%. `:''}Dars tugashi uchun 80% kerak.`:place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.of?`${place.of} ta savoldan ${place.got} tasiga javob berilgan`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
+      <div class="hm-go">${nextButton(a)}<span class="muted">${a.retake?`${typeof best==='number'?`Eng yaxshi natija ${Math.round(best)}%. `:''}Dars tugashi uchun 80% kerak.`:place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.got?`<span data-answered="${a.id}">${answeredText(place)}</span>`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
   }
   const cert='data-home="cert" data-scope="all"';
   return`<p class="muted">${all} ta darsning hammasi tugadi</p>
@@ -117,7 +119,11 @@ function mountHome(fresh){
   drawArc(svg);
   if(_arcWatch)_arcWatch.disconnect();
   if(window.ResizeObserver){_arcWatch=new ResizeObserver(()=>drawArc(svg));_arcWatch.observe(svg)}
-  fillMinutes(document.getElementById('root'));
+  const root=document.getElementById('root'),answered=()=>root.querySelector('[data-answered]'),el=answered();
+  fillMinutes(root,el?[+el.dataset.answered]:[]).then(()=>{
+    const now=answered(),p=now&&lessonPlace(+now.dataset.answered); // kutish paytida hero qayta chizilgan bo'lishi mumkin
+    if(p&&p.got)now.textContent=answeredText(p);
+  });
 }
 
 /* 22 dars, 4 oy bitta yoyda. Yozuvlar SVG o'lchami bilan kichraymaydi, shuning uchun telefonda ham o'qiladi */
@@ -151,13 +157,14 @@ function drawArc(svg){
   svg.innerHTML=o;
 }
 
-/* Darslar davomiyligi: [data-min="<dars>"] joylari to'ldiriladi. Mazmun olinmasa joy bo'sh qoladi */
+/* Darslar davomiyligi: [data-min="<dars>"] joylari to'ldiriladi. Mazmun olinmasa joy bo'sh qoladi.
+   also: daqiqasi yozilmasa ham mazmuni kerak darslar */
 const _minutes={};
-async function fillMinutes(root){
+async function fillMinutes(root,also=[]){
   const spots=[...root.querySelectorAll('[data-min]')];
   const put=()=>spots.forEach(el=>{const m=_minutes[el.dataset.min];if(m)el.textContent=`${el.dataset.minText||''} ${m} daqiqa`.trim()});
   put();
-  const months=[...new Set(spots.filter(el=>!_minutes[el.dataset.min]).map(el=>getMonthOf(+el.dataset.min)))];
+  const months=[...new Set([...spots.map(el=>+el.dataset.min),...also].filter(id=>!_minutes[id]).map(getMonthOf))];
   await Promise.all(months.map(async n=>{
     try{(await getLessonMonth(n)).forEach(l=>{if(l.exercises)_minutes[l.id]=estimateMinutes(l)})}catch(e){console.warn('Dars davomiyligi olinmadi:',e)}
   }));

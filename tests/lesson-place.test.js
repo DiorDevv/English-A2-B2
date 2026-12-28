@@ -10,7 +10,7 @@ it('bosh sahifa: dars yuklanmagan bo\'lsa umumiy son aytilmaydi, yuklangach haqi
   const a=await open(9,'#dashboard');
   expect(a.run('lessonPlace(9)')).toMatchObject({step:'mashq',got:4});
   a.run('delete _questionCounts[9]');
-  expect(a.run('lessonPlace(9)').of).toBe(0);expect(a.run('renderHero(nextAction())')).not.toMatch(/savoldan/);
+  expect(a.run('lessonPlace(9)').of).toBe(0);expect(a.run('renderHero(nextAction())')).toContain('>4 ta savolga javob berilgan<');
   const n=await total(a,9);expect(n).toBeGreaterThan(10);
   expect(a.run('lessonPlace(9)')).toMatchObject({got:4,of:n});
   expect(a.run('renderHero(nextAction())')).toContain(`${n} ta savoldan 4 tasiga javob berilgan`);
@@ -21,4 +21,21 @@ it('oy sahifasi: oy yuklangach haqiqiy son chiqadi',async()=>{
   const n=await total(a,9);
   expect(a.document.querySelector('.is-cur .mo-st').textContent).toBe(`Mashq 4/${n}`);
   expect(a.errors).toEqual([]);
+});
+it('bosh sahifa: oy fayli kech kelsa ham matn joyida yangilanadi, tugma va fokus joyida qoladi',async()=>{
+  const a=await open(9,'#dashboard');await a.advance(1000);
+  let give;a.window.__wait=new Promise(r=>{give=r});
+  a.run(`{delete _questionCounts[9];for(const k in _minutes)delete _minutes[k];const load=window.getLessonMonth;window.getLessonMonth=n=>window.__wait.then(()=>load(n));
+    document.getElementById('root').innerHTML=renderHome();mountHome(true)}`);
+  const btn=a.document.querySelector('.hm-go .btn'),text=()=>a.document.querySelector('.hm-go .muted').textContent;btn.focus();
+  expect(text()).toBe('4 ta savolga javob berilgan');
+  give();await a.advance(100);
+  expect(text()).toBe('25 ta savoldan 4 tasiga javob berilgan');
+  expect(a.document.activeElement).toBe(btn);expect(a.errors).toEqual([]);
+});
+it('javob berilmagan mashqda dars davomiyligi turadi',async()=>{
+  const a=await open(9,'#dashboard');await a.advance(1000);
+  a.run("{const s=getStats();s.lessons[9].ex='0000000000';localStorage.setItem('eng_appStats',JSON.stringify(s))}");
+  expect(a.run('lessonPlace(9).got')).toBe(0);
+  expect(a.run('renderHero(nextAction())')).toMatch(/data-min="9" data-min-text="Butun dars taxminan"/);
 });
