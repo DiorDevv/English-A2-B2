@@ -1,438 +1,159 @@
-(function() {
-  if (document.getElementById('tutorFab')) return;
+/* ── AI o'qituvchi: bitta yon oyna (telefonda to'liq ekran) ──
+   Istalgan sahifadan openTutor() ochadi. Dars ichida ochilsa, shu dars va bosqich kontekst bo'ladi.
+   AI o'chiq bo'lsa tugma ham, oyna ham chiqmaydi. */
+(function(){
+if(document.getElementById('tutorFab'))return;
 
-  const KEY = 'eng_aiTutorHistory';
-  const MODES = [
-    { id: 'free', label: 'Erkin suhbat', icon: '💬', desc: 'Ingliz tilida erkin gaplashing' },
-    { id: 'practice', label: 'Dars amaliyoti', icon: '📚', desc: 'O\'rganayotgan mavzuni mashq qiling' },
-    { id: 'correct', label: 'Xato tahlili', icon: '🔍', desc: 'Xatolaringizni tahlil qilaman' },
-  ];
+aiMode='speaking'; // gapirish bosqichi mashqdan boshlanadi, yozma suhbat tanlansa ochiladi
 
-  let isOpen = false;
-  let isListening = false;
-  let isSpeaking = false;
-  let isSending = false;
-  let recognition = null;
-  let messages = [];
-  let selectedMode = gls('aiTutorMode') || 'free';
-  let selectedLessonId = parseInt(gls('aiTutorLesson')) || null;
+const KEY='eng_aiTutorHistory';
+const MODES=[
+  ['free','Erkin suhbat','Istalgan mavzuda inglizcha yozing. Xatolaringizni yo\'l-yo\'lakay tuzataman.'],
+  ['practice','Dars bo\'yicha','Tanlangan dars mavzusida savol bering yoki mashq so\'rang.'],
+  ['correct','Xato tahlili','Inglizcha matn yozing. Har bir xatoni tushuntirib beraman.']
+];
+const $=id=>document.getElementById(id);
+const aiOff=()=>document.documentElement.classList.contains('no-ai');
+const sameOwner=()=>typeof ownerOk!=='function'||ownerOk(); // javob kutilayotganda boshqa tabda boshqa user kirishi mumkin
 
-  function getLessons() {
-    if (window.ALL_LESSONS_DATA && window.ALL_LESSONS_DATA.length) {
-      return window.ALL_LESSONS_DATA.map(l => ({ id: l.id, title: l.title, uzb: l.uzbekTitle || '' }));
-    }
-    try {
-      const fallback = [
-        { id: 1, title: 'Sentence Structure', uzb: 'Gap Tuzilishi' },
-        { id: 2, title: 'Present Simple', uzb: 'Hozirgi Oddiy Zamon' },
-        { id: 3, title: 'Present Continuous', uzb: 'Davomli Hozirgi Zamon' },
-        { id: 4, title: 'Articles (a/an/the)', uzb: 'Artikllar' },
-        { id: 5, title: 'Past Simple', uzb: 'O\'tgan Oddiy Zamon' },
-        { id: 6, title: 'Past Continuous', uzb: 'Davomli O\'tgan Zamon' },
-        { id: 7, title: 'Prepositions', uzb: 'Predloglar' },
-        { id: 8, title: 'Future (will/going to)', uzb: 'Kelasi Zamon' },
-        { id: 9, title: 'Modal Verbs 1', uzb: 'Modal Fe\'llar 1' },
-        { id: 10, title: 'Modal Verbs 2', uzb: 'Modal Fe\'llar 2' },
-        { id: 11, title: 'Present Perfect', uzb: 'Hozirgi Tugallangan Zamon' },
-        { id: 12, title: 'PP vs Past Simple', uzb: 'PP va Past Simple' },
-        { id: 13, title: 'Adjectives & Adverbs', uzb: 'Sifat va Ravish' },
-        { id: 14, title: 'Countable/Uncountable', uzb: 'Sanaluvchi/Sanalmaydigan' },
-        { id: 15, title: 'Passive Voice', uzb: 'Majhul Nisbat' },
-        { id: 16, title: 'Conditionals 0,1,2', uzb: 'Shart Gaplar' },
-        { id: 17, title: 'Past Perfect', uzb: 'O\'tgan Zamondan Oldingi' },
-        { id: 18, title: 'Reported Speech', uzb: 'O\'zlashtirma Gaplar' },
-        { id: 19, title: 'Relative Clauses', uzb: 'Nisbiy Gaplar' },
-        { id: 20, title: 'Linking Words', uzb: 'Bog\'lovchi So\'zlar' },
-        { id: 21, title: 'Type 3 + Mixed', uzb: '3-tur va Aralash shart' },
-        { id: 22, title: 'Advanced Modals', uzb: 'Yuqori daraja modal fe\'llar' },
-      ];
-      return fallback;
-    } catch { return [] }
+let win=null,sending=false,messages=[],failed='';
+let mode=MODES.some(m=>m[0]===gls('aiTutorMode'))?gls('aiTutorMode'):'free';
+let lessonId=parseInt(gls('aiTutorLesson'))||null;
+let seenLesson=null; // shu dars uchun "Dars bo'yicha" rejimi bir marta o'zi tanlanadi
+
+const lessons=()=>window.ALL_LESSONS_DATA||[];
+const lessonName=id=>{const l=lessons().find(x=>x.id===id);return l?`${id}-dars. ${l.title}`:''};
+function openLessonNow(){
+  const r=parseRoute(window.location.hash);
+  return r.view==='lesson'&&currentLesson&&currentLesson.id===r.lessonId?currentLesson:null;
+}
+
+function loadHistory(){
+  const saved=gll(KEY);
+  return Array.isArray(saved)?saved.filter(m=>m&&m.role&&typeof m.content==='string'&&m.content&&!m.isError):[];
+}
+function saveHistory(){
+  if(!sameOwner())return;
+  try{sll(KEY,messages.slice(-100))}catch(e){console.warn('Suhbat saqlanmadi:',e)}
+}
+
+/* Server 2000 belgidan uzunini kesadi: muhimi oldinda */
+async function systemPrompt(){
+  let p='You are an expert, encouraging English teacher for an Uzbek student (A2-B2). Use simple, clear English and keep answers short (2-5 sentences unless asked for more). Gently correct grammar mistakes and briefly explain why. Encourage the student to write more.\n';
+  if(mode==='correct')return p+'MODE: Error analysis. For each error show: 1) the mistake, 2) why it is wrong, 3) the correction. Also praise what is right.';
+  if(mode==='practice'&&lessonId){
+    let l=currentLesson&&currentLesson.id===lessonId?currentLesson:null;
+    if(!l)try{l=await getLesson(lessonId)}catch(e){console.warn('Dars konteksti olinmadi:',e)}
+    if(l)return p+`MODE: Lesson practice. Lesson: "${l.title}". Keep questions, mini-exercises and corrections on this topic.\n`+aiLessonContext(l);
   }
+  return p+'Always respond in English. MODE: Free conversation. Talk naturally about the student\'s day, interests and opinions, and ask follow-up questions.';
+}
 
-  function loadHistory() {
-    try {
-      const saved = gll(KEY) || [];
-      return saved.filter(m => m.role && m.content);
-    } catch { return [] }
-  }
-
-  /* Javob kutilayotganda boshqa tabda boshqa user kirgan bo'lsa, localStorage endi uniki */
-  function sameOwner() { return typeof ownerOk !== 'function' || ownerOk() }
-
-  function saveHistory() {
-    if (!sameOwner()) return;
-    try {
-      sll(KEY, messages.slice(-100));
-    } catch(e) {console.warn('AI tutor save history failed:',e)}
-  }
-
-  function getSystemPrompt(mode, lessonId) {
-    const lessons = getLessons();
-    const lesson = lessons.find(l => l.id === lessonId);
-    let prompt = 'You are an expert English teacher helping an Uzbek student improve their English. ';
-    prompt += 'IMPORTANT RULES:\n';
-    prompt += '1. ALWAYS respond in English (the student must practice)\n';
-    prompt += '2. Keep responses at A2-B2 level — simple, clear English\n';
-    prompt += '3. When the student makes a grammar mistake, gently correct it and EXPLAIN why briefly\n';
-    prompt += '4. Be encouraging and patient\n';
-    prompt += '5. Keep responses concise (2-5 sentences usually)\n';
-    prompt += '6. Encourage the student to write/speak more\n';
-
-    if (mode === 'free') {
-      prompt += '\nMODE: Free conversation. Have a natural English conversation. Ask about their day, interests, opinions, etc. Correct mistakes naturally without breaking the flow.';
-    } else if (mode === 'practice' && lesson) {
-      prompt += `\nMODE: Lesson practice. The student is studying "${lesson.title}" (${lesson.uzb}). Focus all questions and corrections around this grammar topic. Ask questions that force using this structure. Give mini-exercises.`;
-    } else if (mode === 'correct') {
-      prompt += '\nMODE: Error analysis. Thoroughly analyze every message. For each error, show: 1) The mistake, 2) Why it is wrong, 3) The correction. Also praise what they did right. Be thorough but kind.';
-    }
-    return prompt;
-  }
-
-  async function sendMessage(text) {
-    if (isSending || !text.trim()) return;
-    isSending = true;
-    updateSendState();
-
-    const userMsg = { role: 'user', content: text.trim(), ts: Date.now() };
-    messages.push(userMsg);
-    saveHistory();
-    renderMessages();
-    scrollToBottom();
-
-    showTyping();
-
-    try {
-      const system = getSystemPrompt(selectedMode, selectedLessonId);
-      const apiMessages = messages.slice(-16).map(m => ({ role: m.role, content: m.content }));
-
-      const res = await fetch(API + '/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + gt() },
-        body: JSON.stringify({ messages: apiMessages, system })
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'AI xatolik');
-      const reply = data.content?.[0]?.text || data.content || 'Sorry, could you repeat that?';
-
-      const aiMsg = { role: 'assistant', content: reply, ts: Date.now() };
-      messages.push(aiMsg);
+async function send(text){
+  text=String(text||'').trim();
+  if(sending||!text)return;
+  sending=true;failed='';
+  const list=messages;
+  list.push({role:'user',content:text,ts:Date.now()});
+  saveHistory();draw();
+  try{
+    const sent=list.slice(-16).map(m=>({role:m.role,content:m.content}));
+    while(sent[0].role!=='user')sent.shift();
+    const system=await systemPrompt();
+    const data=await af('/ai/chat',{method:'POST',body:JSON.stringify({messages:sent,system})},{silent:true});
+    const reply=data&&(data.content?.[0]?.text||(typeof data.content==='string'&&data.content));
+    if(!reply)throw new Error('AI javob bermadi');
+    if(list===messages){
+      list.push({role:'assistant',content:reply,ts:Date.now()});
       saveHistory();
-
-      hideTyping();
-      renderMessages();
-      scrollToBottom();
-
-      if (typeof xpEngine !== 'undefined' && sameOwner()) {
-        xpEngine.award('chat', 1, 'AI Conversation');
-      }
-
-      const settings = (() => { try { return JSON.parse(localStorage.getItem('eng_settings') || '{}') } catch { return {} } })();
-      if (settings.autoRead && typeof speakText === 'function') {
-        setTimeout(() => speakText(reply, null), 300);
-      }
-    } catch (e) {
-      hideTyping();
-      const errMsg = { role: 'assistant', content: '⚠️ ' + (e.message || 'Xatolik yuz berdi'), ts: Date.now(), isError: true };
-      messages.push(errMsg);
-      saveHistory();
-      renderMessages();
-      scrollToBottom();
     }
-    isSending = false;
-    updateSendState();
-  }
-
-  function showTyping() {
-    const area = document.getElementById('tutorChatArea');
-    if (!area) return;
-    const el = document.createElement('div');
-    el.className = 'tutor-typing';
-    el.id = 'tutorTyping';
-    el.innerHTML = '<span></span><span></span><span></span>';
-    area.appendChild(el);
-    area.scrollTop = area.scrollHeight;
-  }
-
-  function hideTyping() {
-    const el = document.getElementById('tutorTyping');
-    if (el) el.remove();
-  }
-
-  function scrollToBottom() {
-    const area = document.getElementById('tutorChatArea');
-    if (area) requestAnimationFrame(() => { area.scrollTop = area.scrollHeight });
-  }
-
-  function renderMessages() {
-    const area = document.getElementById('tutorChatArea');
-    if (!area) return;
-    if (!messages.length) {
-      area.innerHTML = '<div class="tutor-empty"><div class="tutor-empty-text">Salom! Ingliz tilida suhbatlashamiz.<br>Nima haqida gaplashamiz?</div></div>';
-      return;
+    if(sameOwner())xpEngine.award('chat',1,'AI suhbat');
+    if(win&&autoRead)speakText(reply,null);
+  }catch(e){
+    if(list===messages){ // javobsiz savol tarixda qolmaydi, qayta yuborish mumkin
+      list.pop();saveHistory();
+      failed=text;
     }
-    area.innerHTML = messages.map(m => {
-      if (m.role === 'user') {
-        return '<div class="tutor-msg tutor-user"><div class="tutor-bubble tutor-bubble-user">' + esc(m.content) + '</div></div>';
-      }
-      const actions = '<div class="tutor-actions"><button class="tutor-action-btn" onclick="var t=this.parentElement.parentElement.querySelector(\'.tutor-bubble-ai\');if(t){var r=t.innerHTML.replace(/<[^>]+>/g,\'\').trim();if(window.speakText)speakText(r,null);}">🔊</button><button class="tutor-action-btn" onclick="var t=this.parentElement.parentElement.querySelector(\'.tutor-bubble-ai\');if(t){var r=t.innerText.trim();navigator.clipboard.writeText(r);window.toast&&toast(\'Nusxa olindi\',\'success\',1500);}">📋</button></div>';
-      const content = renderMarkdown(m.content);
-      return '<div class="tutor-msg tutor-ai">' + actions + '<div class="tutor-bubble tutor-bubble-ai">' + content + '</div></div>';
-    }).join('');
-    scrollToBottom();
+    console.warn('AI javobi olinmadi:',e);
   }
+  sending=false;draw();
+}
 
-  function renderMarkdown(text) {
-    if (!text) return '';
-    let html = text
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\n/g, '<br>');
-    return html;
-  }
+function draw(){
+  const area=$('tutorChatArea');if(!area)return;
+  const msg=m=>m.role==='user'?`<div class="chat-msg user">${esc(m.content)}</div>`
+    :`<div class="chat-msg ai"><div class="ai-msg-content">${renderMarkdown(m.content)}</div>${buildMsgActions(m.content)}</div>`;
+  area.innerHTML=(messages.map(msg).join('')||`<p class="chat-empty">${MODES.find(m=>m[0]===mode)[2]}</p>`)
+    +(sending?'<div class="chat-msg ai"><span class="typing-dots" role="status"><span class="vh">AI javob yozmoqda</span><i></i><i></i><i></i></span></div>':'')
+    +(failed?`<div class="chat-msg user">${esc(failed)}</div><div class="note is-bad" role="alert">${icon('warn')}<div><p>Javob olinmadi. Internetni tekshirib, qayta yuboring.</p><button type="button" class="btn-2 btn-s" data-tutor="retry">Qayta yuborish</button></div></div>`:'');
+  area.scrollTop=area.scrollHeight;
+  $('tutorSendBtn').disabled=sending;
+}
+function drawMode(){
+  if(!win)return;
+  win.body.querySelectorAll('[data-mode-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeId===mode));
+  const sel=$('tutorLessonSelect');
+  sel.parentElement.hidden=mode!=='practice';sel.value=lessonId||'';
+}
 
-  function updateSendState() {
-    const btn = document.getElementById('tutorSendBtn');
-    const inp = document.getElementById('tutorInput');
-    if (btn) {
-      btn.disabled = isSending;
-      btn.classList.toggle('is-busy', isSending);
-    }
-    if (inp) inp.disabled = isSending;
-  }
+window.openTutor=function(){
+  if(win)return;
+  if(aiOff()){window.toast("AI o'qituvchi hozir o'chiq",'info');return}
+  const here=openLessonNow();
+  if(here&&seenLesson!==here.id){seenLesson=here.id;lessonId=here.id;mode='practice'}
+  if(!sending)messages=loadHistory();
+  if(typeof stopRecognition==='function')stopRecognition();
+  win=openModal({id:'tutorModal',title:"AI o'qituvchi",onClose(){win=null;if(typeof stopRecognition==='function')stopRecognition()},body:`
+    <div class="tutor-top"><div class="chips" role="group" aria-label="Suhbat turi">${MODES.map(([id,name])=>`<button type="button" class="chip" data-mode-id="${id}">${name}</button>`).join('')}</div>
+      <div class="field"><label class="vh" for="tutorLessonSelect">Dars</label><select class="select" id="tutorLessonSelect"><option value="">Darsni tanlang</option>${lessons().map(l=>`<option value="${l.id}">${esc(lessonName(l.id))}</option>`).join('')}</select></div></div>
+    <div class="chat-area" id="tutorChatArea" role="log" aria-label="Suhbat" tabindex="0"></div>
+    <form class="chat-form" id="tutorForm"><textarea class="textarea" id="tutorInput" rows="1" aria-label="Xabar" placeholder="Inglizcha yozing"></textarea>
+      <button type="button" class="icon-btn mic" id="tutorMicBtn" data-tutor="mic" aria-pressed="false" aria-label="Ovoz bilan yozish">${icon('mic')}</button>
+      <button type="submit" class="btn tutor-send" id="tutorSendBtn" aria-label="Yuborish">${icon('next')}</button></form>`});
+  win.el.classList.add('tutor-modal');
+  const clear=document.createElement('button');
+  clear.type='button';clear.className='icon-btn';clear.dataset.tutor='clear';clear.setAttribute('aria-label','Suhbatni tozalash');clear.innerHTML=icon('trash');
+  win.el.querySelector('.modal-head h2').after(clear);
+  win.el.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tutor],[data-mode-id]');if(!b)return;
+    if(b.dataset.modeId)switchTutorMode(b.dataset.modeId);
+    else if(b.dataset.tutor==='mic')toggleTutorMic();
+    else if(b.dataset.tutor==='clear')clearTutorChat();
+    else send(failed);
+  });
+  $('tutorLessonSelect').addEventListener('change',e=>switchTutorLesson(parseInt(e.target.value)));
+  $('tutorForm').addEventListener('submit',e=>{e.preventDefault();sendTutorMessage()});
+  const inp=$('tutorInput');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendTutorMessage()}});
+  inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight+2,140)+'px'});
+  drawMode();draw();
+  if(matchMedia('(hover:hover)').matches)inp.focus(); // telefonda klaviatura o'zi ochilib, suhbatni yopmasin
+};
+window.closeTutor=function(){if(win)win.close()};
+window.sendTutorMessage=function(){
+  const inp=$('tutorInput');
+  if(!inp||sending||!inp.value.trim())return;
+  const text=inp.value;
+  inp.value='';inp.style.height='';
+  send(text);
+};
+window.toggleTutorMic=function(){
+  const inp=$('tutorInput');
+  if(inp)dictate(inp,$('tutorMicBtn'),()=>sendTutorMessage());
+};
+window.switchTutorMode=function(m){mode=m;sls('aiTutorMode',m);drawMode();if(!messages.length)draw()};
+window.switchTutorLesson=function(id){
+  lessonId=id||null;
+  if(id)sls('aiTutorLesson',id);else rls('aiTutorLesson');
+  drawMode();
+};
+window.clearTutorChat=function(){messages=[];failed='';saveHistory();draw()};
 
-  function getLessonName(id) {
-    const lessons = getLessons();
-    const l = lessons.find(x => x.id === id);
-    return l ? l.title + (l.uzb ? ' (' + l.uzb + ')' : '') : 'Dars tanlanmagan';
-  }
-
-  /* ── Voice Input ── */
-  function toggleMic() {
-    if (isListening) { stopMic(); return }
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { toast('SpeechRecognition qo\'llanmaydi', 'error'); return }
-    try {
-      recognition = new SR();
-      recognition.lang = 'en-US';
-      recognition.interimResults = true;
-      recognition.continuous = false;
-      isListening = true;
-      const btn = document.getElementById('tutorMicBtn');
-      if (btn) { btn.classList.add('tutor-recording'); btn.innerHTML = icon('stop') }
-      const inp = document.getElementById('tutorInput');
-      if (inp) inp.placeholder = 'Gapiryapsiz...';
-
-      let finalText = '';
-      recognition.onresult = e => {
-        let interim = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
-          else interim += e.results[i][0].transcript;
-        }
-        if (inp) inp.value = finalText + interim;
-      };
-      recognition.onend = () => {
-        isListening = false;
-        const btn2 = document.getElementById('tutorMicBtn');
-        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.innerHTML = icon('mic') }
-        if (inp) inp.placeholder = 'Inglizcha yozing...';
-        if (finalText.trim()) sendMessage(finalText.trim());
-        recognition = null;
-      };
-      recognition.onerror = () => {
-        isListening = false;
-        const btn2 = document.getElementById('tutorMicBtn');
-        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.innerHTML = icon('mic') }
-        if (inp) inp.placeholder = 'Inglizcha yozing...';
-        if (finalText.trim()) sendMessage(finalText.trim());
-        recognition = null;
-      };
-      recognition.start();
-    } catch (e) {
-      isListening = false;
-      toast('Mikrofon xatolik', 'error');
-    }
-  }
-
-  function stopMic() {
-    if (recognition) { try { recognition.stop() } catch(e) {console.warn('Mic stop error:',e)}; recognition = null }
-    isListening = false;
-    const btn = document.getElementById('tutorMicBtn');
-    if (btn) { btn.classList.remove('tutor-recording'); btn.innerHTML = icon('mic') }
-  }
-
-  /* ── Modal ── */
-  function openTutor() {
-    if (isOpen) return;
-    isOpen = true;
-    messages = loadHistory();
-    if (!messages.length) {
-      const greet = { role: 'assistant', content: 'Hello! I\'m your AI English tutor. 👋\n\nWe can practice together in different ways:\n\n• **Free conversation** — talk about anything\n• **Lesson practice** — focus on a specific grammar topic\n• **Error analysis** — I\'ll correct everything you write\n\nChoose a mode above and let\'s start!', ts: Date.now() };
-      messages.push(greet);
-    }
-
-    const lessons = getLessons();
-    const fab = document.getElementById('tutorFab');
-    if (fab) fab.style.display = 'none';
-
-    const modal = document.createElement('div');
-    modal.id = 'tutorModal';
-    modal.className = 'tutor-modal';
-    modal.innerHTML = `
-      <div class="tutor-overlay"></div>
-      <div class="tutor-panel">
-        <div class="tutor-header">
-          <div class="tutor-header-left">
-            <div>
-              <div class="tutor-header-title">AI Tutor</div>
-              <div class="tutor-header-sub">${getLessonName(selectedLessonId)}</div>
-            </div>
-          </div>
-          <div class="tutor-header-actions">
-            <button type="button" class="icon-btn" onclick="clearTutorChat()" aria-label="Suhbatni tozalash">${icon('trash')}</button>
-            <button type="button" class="icon-btn" aria-label="Yopish" onclick="closeTutor()">${icon('x')}</button>
-          </div>
-        </div>
-
-        <div class="tutor-mode-bar">
-          ${MODES.map(m => `
-            <button class="tutor-mode-btn ${selectedMode === m.id ? 'active' : ''}"
-              onclick="switchTutorMode('${m.id}')"
-              title="${m.desc}">
-              <span>${m.icon}</span>
-              <span>${m.label}</span>
-            </button>
-          `).join('')}
-          <select class="tutor-lesson-select" id="tutorLessonSelect" aria-label="Dars" onchange="switchTutorLesson(parseInt(this.value))">
-            <option value="">${selectedMode === 'practice' ? 'Dars tanlang...' : '— Dars bog\'lanmagan —'}</option>
-            ${lessons.map(l => `<option value="${l.id}" ${l.id === selectedLessonId ? 'selected' : ''}>${l.title}</option>`).join('')}
-          </select>
-        </div>
-
-        <div class="tutor-chat-area" id="tutorChatArea"></div>
-
-        <div class="tutor-input-bar">
-          <button class="tutor-mic-btn" id="tutorMicBtn" onclick="toggleTutorMic()" aria-label="Ovozli kiritish">${icon('mic')}</button>
-          <textarea class="tutor-input" id="tutorInput" placeholder="Inglizcha yozing..." aria-label="Xabar" rows="1"
-            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendTutorMessage()}"></textarea>
-          <button class="tutor-send-btn" id="tutorSendBtn" onclick="sendTutorMessage()" aria-label="Yuborish">${icon('next')}</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-    modal.querySelector('.tutor-overlay').onclick = closeTutor;
-
-    renderMessages();
-    const inp = document.getElementById('tutorInput');
-    if (inp) setTimeout(() => inp.focus(), 300);
-
-    document.addEventListener('keydown', tutorKeyHandler);
-  }
-
-  function closeTutor() {
-    if (!isOpen) return;
-    isOpen = false;
-    stopMic();
-    document.removeEventListener('keydown', tutorKeyHandler);
-    const modal = document.getElementById('tutorModal');
-    if (modal) modal.remove();
-    const fab = document.getElementById('tutorFab');
-    if (fab) fab.style.display = 'flex';
-  }
-
-  function tutorKeyHandler(e) {
-    if (e.key === 'Escape') closeTutor();
-  }
-
-  function clearChat() {
-    messages = [];
-    saveHistory();
-    const greet = { role: 'assistant', content: 'Chat tozalandi. Yangi mavzuda gaplashamizmi? 😊', ts: Date.now() };
-    messages.push(greet);
-    saveHistory();
-    renderMessages();
-  }
-
-  function switchMode(mode) {
-    selectedMode = mode;
-    sls('aiTutorMode', mode);
-    document.querySelectorAll('.tutor-mode-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick')?.includes("'" + mode + "'")));
-    const sel = document.getElementById('tutorLessonSelect');
-    if (sel) {
-      sel.style.display = mode === 'practice' ? '' : 'none';
-      if (mode !== 'practice') selectedLessonId = null;
-    }
-    const sub = document.querySelector('.tutor-header-sub');
-    if (sub) sub.textContent = getLessonName(selectedLessonId);
-  }
-
-  function switchLesson(id) {
-    selectedLessonId = id;
-    sls('aiTutorLesson', id);
-    const sub = document.querySelector('.tutor-header-sub');
-    if (sub) sub.textContent = getLessonName(id);
-  }
-
-  /* ── Fab ── */
-  function createFab() {
-    if (document.getElementById('tutorFab')) return;
-    const fab = document.createElement('button');
-    fab.type = 'button';
-    fab.id = 'tutorFab';
-    fab.className = 'tutor-fab';
-    fab.setAttribute('aria-label', 'AI Tutor bilan suhbat');
-    fab.innerHTML = icon('chat');
-    fab.onclick = openTutor;
-    document.body.appendChild(fab);
-  }
-
-  /* ── Init ── */
-  function init() {
-    if (document.querySelector('.tutor-fab')) return;
-    createFab();
-  }
-
-  /* ── Expose globals ── */
-  window.openTutor = openTutor;
-  window.closeTutor = closeTutor;
-  window.sendTutorMessage = function() {
-    const inp = document.getElementById('tutorInput');
-    if (!inp || !inp.value.trim()) return;
-    sendMessage(inp.value.trim());
-    inp.value = '';
-    inp.style.height = 'auto';
-  };
-  window.toggleTutorMic = toggleMic;
-  window.switchTutorMode = function(mode) {
-    selectedMode = mode;
-    sls('aiTutorMode', mode);
-    document.querySelectorAll('.tutor-mode-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('onclick')?.includes("'" + mode + "'"));
-    });
-    const sel = document.getElementById('tutorLessonSelect');
-    if (sel) {
-      sel.style.display = mode === 'practice' ? '' : 'none';
-      if (mode !== 'practice') { selectedLessonId = null; rls('aiTutorLesson') }
-    }
-    const sub = document.querySelector('.tutor-header-sub');
-    if (sub) sub.textContent = getLessonName(selectedLessonId);
-  };
-  window.switchTutorLesson = function(id) {
-    selectedLessonId = id || null;
-    if (id) sls('aiTutorLesson', id);
-    else rls('aiTutorLesson');
-    const sub = document.querySelector('.tutor-header-sub');
-    if (sub) sub.textContent = getLessonName(selectedLessonId);
-  };
-  window.clearTutorChat = clearChat;
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+/* Suzuvchi tugma AI yoqilgani aniq bo'lgach chiqadi. Dars ichida uning o'rnida sarlavhadagi tugma ishlaydi */
+const fab=document.createElement('button');
+fab.type='button';fab.id='tutorFab';fab.className='tutor-fab';fab.hidden=true;
+fab.setAttribute('aria-label',"AI o'qituvchini ochish");fab.innerHTML=icon('chat');
+fab.addEventListener('click',()=>openTutor());
+document.body.append(fab);
+getAppConfig().then(c=>{fab.hidden=!!(c&&c.features&&c.features.ai===false)});
 })();
