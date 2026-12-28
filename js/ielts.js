@@ -79,10 +79,10 @@ const IELTS = {
     ]}
   ],
   reading: [
-    { title: 'Passage 1 — The History of Coffee', level: 'A2+', text: 'Coffee was first discovered in Ethiopia around 850 AD. A goat herder named Kaldi noticed his goats became energetic after eating red berries from a certain tree. He tried the berries himself and felt more alert. News spread, and monks began using the berries to stay awake during long prayers. By the 15th century, coffee was being grown in Yemen and traded across the Arab world. Coffee houses opened in Cairo, Istanbul, and other cities, becoming centers of conversation and debate. Coffee reached Europe in the 17th century and quickly became popular. Today, coffee is one of the most traded commodities in the world, with over 2 billion cups consumed daily.', questions: [
+    { title: 'Passage 1 — The History of Coffee', level: 'A2+', text: 'Coffee was first discovered in Ethiopia around 850 AD. A goat herder named Kaldi noticed his goats became energetic after eating red berries from a certain tree. He tried the berries himself and felt more alert. News spread, and monks began using the berries to stay awake during long prayers. By the 15th century, coffee was being grown in Yemen and traded across the Arab world. Coffee houses opened in Cairo, Istanbul, and other cities, becoming centres of conversation and debate. Coffee reached Europe in the 17th century and quickly became popular. Today, coffee is one of the most traded commodities in the world, with over 2 billion cups consumed daily.', questions: [
       { q: 'Where was coffee first discovered?', opts: ['Yemen', 'Ethiopia', 'Egypt', 'Turkey'], a: 1, ev: 'Coffee was first discovered in Ethiopia around 850 AD.' },
       { q: 'Who discovered coffee?', opts: ['A monk', 'A trader', 'A goat herder', 'A king'], a: 2, ev: 'A goat herder named Kaldi noticed his goats became energetic after eating red berries' },
-      { q: 'Why did monks use coffee berries?', opts: ['For medicine', 'To stay awake', 'For flavor', 'As payment'], a: 1, ev: 'monks began using the berries to stay awake during long prayers' },
+      { q: 'Why did monks use coffee berries?', opts: ['For medicine', 'To stay awake', 'For flavour', 'As payment'], a: 1, ev: 'monks began using the berries to stay awake during long prayers' },
       { q: 'When did coffee reach Europe?', opts: ['15th century', '16th century', '17th century', '18th century'], a: 2, ev: 'Coffee reached Europe in the 17th century' },
       { q: 'How many cups of coffee are consumed daily?', opts: ['500 million', '1 billion', '2 billion', '5 billion'], a: 2, ev: 'over 2 billion cups consumed daily' }
     ]},
@@ -93,18 +93,18 @@ const IELTS = {
       { q: 'How long does the study recommend sleeping?', opts: ['5-6 hours', '6-7 hours', '7-8 hours', '8-9 hours'], a: 2, ev: 'The researchers recommend at least 7-8 hours of sleep' },
       { q: 'How long should a beneficial nap be?', opts: ['10-20 min', '20-30 min', '30-40 min', '40-50 min'], a: 1, ev: 'short naps of 20-30 minutes can boost alertness' }
     ]},
-    { title: 'Passage 3 — Artificial Intelligence in Healthcare', level: 'B2', text: 'Artificial Intelligence is transforming healthcare in unprecedented ways. Machine learning algorithms can now diagnose certain diseases more accurately than human doctors. For example, AI systems trained on thousands of medical images can detect early-stage cancer with up to 95% accuracy. AI is also being used to develop new drugs, predict patient outcomes, and personalize treatment plans. However, there are significant challenges. AI systems require massive amounts of high-quality data, which is not always available. There are also ethical concerns about privacy, bias, and the role of human judgment. Despite these challenges, the global AI healthcare market is expected to reach $188 billion by 2030, and many experts believe AI will become an essential tool for healthcare professionals rather than a replacement.', questions: [
+    { title: 'Passage 3 — Artificial Intelligence in Healthcare', level: 'B2', text: 'Artificial Intelligence is transforming healthcare in unprecedented ways. Machine learning algorithms can now diagnose certain diseases more accurately than human doctors. For example, AI systems trained on thousands of medical images can detect early-stage cancer with up to 95% accuracy. AI is also being used to develop new drugs, predict patient outcomes, and personalise treatment plans. However, there are significant challenges. AI systems require massive amounts of high-quality data, which is not always available. There are also ethical concerns about privacy, bias, and the role of human judgment. Despite these challenges, the global AI healthcare market is expected to reach $188 billion by 2030, and many experts believe AI will become an essential tool for healthcare professionals rather than a replacement.', questions: [
       { q: 'How accurate are AI systems at detecting early cancer?', opts: ['Up to 85%', 'Up to 90%', 'Up to 95%', 'Up to 99%'], a: 2, ev: 'can detect early-stage cancer with up to 95% accuracy' },
-      { q: 'What is NOT mentioned as an AI use in healthcare?', opts: ['Drug development', 'Patient prediction', 'Surgery robots', 'Treatment plans'], a: 2, ev: 'AI is also being used to develop new drugs, predict patient outcomes, and personalize treatment plans.' },
+      { q: 'What is NOT mentioned as an AI use in healthcare?', opts: ['Drug development', 'Patient prediction', 'Surgery robots', 'Treatment plans'], a: 2, ev: 'AI is also being used to develop new drugs, predict patient outcomes, and personalise treatment plans.' },
       { q: 'What is a challenge for AI in healthcare?', opts: ['Cost', 'Data quality', 'Speed', 'Regulations'], a: 1, ev: 'AI systems require massive amounts of high-quality data, which is not always available.' },
       { q: 'What is an ethical concern mentioned?', opts: ['Job loss', 'Privacy', 'Cost', 'Reliability'], a: 1, ev: 'There are also ethical concerns about privacy, bias, and the role of human judgment.' },
       { q: 'What is the expected market value by 2030?', opts: ['$88 billion', '$128 billion', '$188 billion', '$288 billion'], a: 2, ev: 'the global AI healthcare market is expected to reach $188 billion by 2030' }
     ]}
   ],
   writing: [
-    { task: 1, title: 'Task 1 — Table', level: 'B1', min: 150, minutes: 20, prompt: 'The table below shows the number of international students studying in the UK, USA, Canada, and Australia from 2010 to 2020. Summarize the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.',
+    { task: 1, title: 'Task 1 — Table', level: 'B1', min: 150, minutes: 20, prompt: 'The table below shows the number of international students studying in the UK, USA, Canada, and Australia from 2010 to 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.',
       table: { head: ['Country', '2010', '2015', '2020'], rows: [['USA', '690', '970', '1,080'], ['UK', '400', '440', '550'], ['Australia', '270', '290', '460'], ['Canada', '220', '350', '530']], note: 'Ming talaba hisobida. Raqamlar mashq uchun tuzilgan.' } },
-    { task: 1, title: 'Task 1 — Process Diagram', level: 'B1+', min: 150, minutes: 20, prompt: 'The steps below show the process of recycling plastic bottles. Summarize the information by selecting and reporting the main features. Write at least 150 words.',
+    { task: 1, title: 'Task 1 — Process Diagram', level: 'B1+', min: 150, minutes: 20, prompt: 'The steps below show the process of recycling plastic bottles. Summarise the information by selecting and reporting the main features. Write at least 150 words.',
       steps: ['Used bottles are put in a recycling bin', 'A truck takes them to a recycling centre', 'Workers sort the bottles by colour and type', 'Machines press the bottles into large blocks', 'The blocks are cut into small pieces and washed', 'The clean pieces are heated and made into pellets', 'The pellets are used to make new bottles or clothes'] },
     { task: 2, title: 'Task 2 — Opinion Essay', level: 'B2', min: 250, minutes: 40, prompt: 'Some people believe that universities should focus on academic subjects, while others think they should provide practical skills for employment. Discuss both views and give your own opinion. Write at least 250 words.' },
     { task: 2, title: 'Task 2 — Advantage/Disadvantage', level: 'B2', min: 250, minutes: 40, prompt: 'More and more people are working remotely from home. What are the advantages and disadvantages of this trend? Give reasons for your answer and include relevant examples. Write at least 250 words.' }
@@ -122,6 +122,17 @@ const IELTS_SECTIONS = {
   speaking: { name: 'Speaking', icon: 'mic', unit: 'qism', hint: 'Savollarga ovoz chiqarib javob bering' }
 };
 const IELTS_HISTORY_MAX = 20;
+
+/* Uch tomonlama birlashtirish: shu oyna o'zgartirgan maydon (mine ≠ base) ustun, qolgani diskdagidek.
+   Shu sabab ikki tab bir-birining inshosi va javobini o'chirmaydi. undefined = yozuv yo'q */
+function ieltsMerge(base, mine, disk) {
+  const plain = v => v && typeof v === 'object' && !Array.isArray(v);
+  if (JSON.stringify(mine) === JSON.stringify(base)) return disk;
+  if (!plain(mine) || !plain(disk)) return mine;
+  const out = {}, b = plain(base) ? base : {};
+  new Set([...Object.keys(disk), ...Object.keys(mine), ...Object.keys(b)]).forEach(k => { const v = ieltsMerge(b[k], mine[k], disk[k]); if (v !== undefined) out[k] = v });
+  return out;
+}
 
 /* 40 savollik testga keltirilgan taxminiy jadval: [kamida shuncha to'g'ri, band] */
 const IELTS_BANDS = {
@@ -146,7 +157,7 @@ function ieltsScore(sec, ans) {
 }
 
 const ieltsApp = (() => {
-  let modal = null, foot = null, timerEl = null, st = null;
+  let modal = null, foot = null, timerEl = null, st = null, base = null; // base — diskdagi holatning oxirgi ko'rilgan nusxasi
   let view = { name: 'home' }, clock = null, saveTimer = null, saveWarned = false;
 
   const isTest = sec => sec === 'listening' || sec === 'reading';
@@ -155,9 +166,28 @@ const ieltsApp = (() => {
   const answered = ans => Object.keys(ans).length;
   const qCount = sec => IELTS[sec].reduce((n, x) => n + x.questions.length, 0);
 
+  /* next qiymatlari st ichiga ko'chadi; obyektlar almashmaydi, chunki taymer va muharrir ularga bog'langan */
+  function adopt(to, from) {
+    Object.keys(to).forEach(k => { if (!(k in from)) delete to[k] });
+    Object.entries(from).forEach(([k, v]) => {
+      if (v && to[k] && typeof v === 'object' && typeof to[k] === 'object' && !Array.isArray(v)) adopt(to[k], v); else to[k] = v;
+    });
+  }
   function save() {
     clearTimeout(saveTimer); saveTimer = null;
-    try { sll('ielts', st); return true } catch (e) {
+    if (!ownerOk()) return false; // boshqa tabda boshqa odam kirgan: uning xotirasiga yozilmaydi
+    const disk = ieltsState(), next = {};
+    ['cur', 'essays', 'talk'].forEach(g => { next[g] = ieltsMerge(base[g], st[g], disk[g]) });
+    /* Ekranda ochiq turgan yozuvni boshqa tab o'chirgan bo'lsa ham u shu yerda davom etadi */
+    const [g, k] = { test: ['cur', view.sec], essay: ['essays', view.i], talk: ['talk', view.i] }[view.name] || [];
+    if (g && st[g][k] && !next[g][k]) next[g][k] = st[g][k];
+    const old = new Set(base.history.concat(disk.history).map(h => h.id));
+    next.history = [...st.history.filter(h => !old.has(h.id)), ...disk.history].slice(0, IELTS_HISTORY_MAX);
+    try {
+      if (JSON.stringify(next) !== JSON.stringify(disk)) sll('ielts', next);
+      adopt(st, next); base = JSON.parse(JSON.stringify(next));
+      return true;
+    } catch (e) {
       if (!saveWarned) { saveWarned = true; window.toast('Brauzer xotirasi to\'lgan, javoblar saqlanmayapti', 'error', 6000) }
       return false;
     }
@@ -327,12 +357,15 @@ const ieltsApp = (() => {
 
   function openSection(sec) {
     if (!isTest(sec)) { tasks(sec); return }
+    save(); // boshqa tabdagi o'zgarish olinadi
     if (!st.cur[sec]) st.cur[sec] = { ans: {}, left: IELTS_SECTIONS[sec].minutes * 60000, part: 0 };
     const c = st.cur[sec];
     view = { name: 'test', sec, part: IELTS[sec][c.part] ? c.part : 0 };
+    const timeUp = () => { window.toast('Vaqt tugadi, javoblaringiz topshirildi', 'warning'); finish(true) };
+    if (!(c.left > 0)) { c.left = 0; timeUp(); return }
     test();
     save();
-    startClock(c, () => { window.toast('Vaqt tugadi, javoblaringiz topshirildi', 'warning'); finish(true) });
+    startClock(c, timeUp);
   }
   const partLabel = (sec, p) => `${p + 1}-${IELTS_SECTIONS[sec].unit}`;
   function partDone(sec, p) { const a = st.cur[sec].ans; return IELTS[sec][p].questions.filter((q, i) => a[p + '_' + i] !== undefined).length }
@@ -400,7 +433,7 @@ const ieltsApp = (() => {
         return `<button type="button" class="row ex-sec" data-ex="task" data-i="${i}"><span class="grow"><b lang="en">${esc(x.title)}</b><span class="muted">${x.minutes} daqiqa${x.min ? `, kamida ${x.min} so'z` : ''}</span></span>${badge}${icon('next')}</button>`;
       }).join('')}</div>`, [['home', 'Bo\'limlar']]);
   }
-  function openTask(i) { view.i = i; if (view.sec === 'writing') essay(i); else talk(i) }
+  function openTask(i) { save(); view.i = i; if (view.sec === 'writing') essay(i); else talk(i) }
 
   function essay(i) {
     const x = IELTS.writing[i], e = st.essays[i] = { text: '', left: x.minutes * 60000, ...st.essays[i] };
@@ -481,7 +514,7 @@ const ieltsApp = (() => {
 
   function open() {
     if (modal) modal.close();
-    st = ieltsState(); audio.failed = false;
+    st = ieltsState(); base = ieltsState(); view = { name: 'home' }; audio.failed = false;
     modal = openModal({ id: 'ieltsModal', title: 'IELTS sinov testi', onClose: closed });
     timerEl = document.createElement('span');
     timerEl.id = 'ieltsTimer'; timerEl.className = 'ex-timer num'; timerEl.hidden = true;

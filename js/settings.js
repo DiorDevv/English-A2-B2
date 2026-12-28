@@ -16,10 +16,14 @@ const settingsPanel = (() => {
   const SECTIONS = { profile: 'Profil', look: 'Ko\'rinish', voice: 'Ovoz', remind: 'Eslatma', data: 'Ma\'lumotlar' };
   const TARGETS = [['dailyLessonsTarget', 'lessonsTarget', 'Darslar', 10], ['dailySpeakingTarget', 'speakingTarget', 'Speaking', 10], ['dailySrsTarget', 'srsTarget', 'So\'z takrorlash', 30], ['dailyQuizTarget', 'quizTarget', 'Test', 10], ['dailyWritingTarget', 'writingTarget', 'Writing', 10]];
   const NAME_MAX = 60;
+  /* Tozalashda qoladi: XP serverdan qaytadi, shuning uchun uni yig'ish cheklovlari o'chsa qayta yig'ib bo'lar edi.
+     resetAck va since — admin tozalashi belgilari (js/sync.js): usiz eski tozalash yangi natijaga qayta qo'llanadi */
+  const KEEP = ['xpClaims', 'xpDaily', 'dailyLog', 'resetAck', 'since', 'dayKeySince'].map(k => LS_PREFIX + k);
   let modal = null, section = 'profile';
 
   const read = () => ({ ...getDefaultSettings(), ...gst() });
   function put(change) {
+    if (!ownerOk()) return false;
     try { sst({ ...gst(), ...change }); return true } catch (e) { toast('Sozlama saqlanmadi: brauzer xotirasi to\'lgan', 'error'); return false }
   }
   const voices = () => window.speechSynthesis ? speechSynthesis.getVoices().filter(v => v.lang.startsWith('en')) : [];
@@ -71,7 +75,7 @@ const settingsPanel = (() => {
     btn.disabled = true; btn.classList.add('is-busy');
     try {
       const d = await af('/auth/profile', { method: 'PUT', body: JSON.stringify({ name }) }, { silent: true });
-      if (!d) return; // 401: kirish sahifasiga o'tadi
+      if (!d || !ownerOk()) return; // 401: kirish sahifasiga o'tadi
       const saved = d.user && d.user.name || name;
       su({ ...gu(), name: saved }); put({ name: saved });
       input.value = saved;
@@ -111,7 +115,7 @@ const settingsPanel = (() => {
     askDialog({
       title: 'Ma\'lumotlar tozalansinmi?', danger: true, yes: 'Tozalash',
       text: 'Shu brauzerdagi sozlamalar, yozgan matnlaringiz, IELTS natijalari, takrorlash va maqsadlar o\'chadi. Qaytarib bo\'lmaydi. Avval eksport qilib olishingiz mumkin.',
-      onYes() { modal.close(); Object.keys(localStorage).filter(isUserKey).forEach(k => localStorage.removeItem(k)); clearDirty(); location.reload() }
+      onYes() { modal.close(); Object.keys(localStorage).filter(k => isUserKey(k) && !KEEP.includes(k)).forEach(k => localStorage.removeItem(k)); clearDirty(); location.reload() }
     });
   }
 

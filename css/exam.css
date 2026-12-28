@@ -12,7 +12,6 @@
 .ex-title{margin-bottom:8px;font-size:var(--fs-2xl)}
 .ex-sub{margin:36px 0 10px;font-size:var(--fs-l);font-weight:600;font-stretch:112%;line-height:1.3}
 .ex>.rows{max-width:var(--w-lesson)}
-.ex .rows>.row{border-bottom:1px solid var(--c-line)}
 .ex-list{margin-top:20px}
 .ex-sec{min-height:76px;gap:16px}
 .ex-sec b{display:block;font-size:19px;font-weight:600}

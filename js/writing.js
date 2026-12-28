@@ -8,20 +8,20 @@ const WRITING_PROMPTS = [
     model: 'I get up at half past six every day. First, I wash my face and have breakfast with my family. I usually drink tea and eat bread and eggs. Then I go to work by bus.\n\nI start work at nine and finish at six. I have lunch at one o\'clock. In the evening I cook dinner, help my children with their homework and study English for thirty minutes. I go to bed at eleven.' },
   { level: 'A2', title: 'Mening oilam', prompt: 'Write about your family. How many people are there? What do they do?',
     model: 'There are five people in my family: my parents, my two sisters and me. My father is a driver and he works a lot. My mother is a teacher at a primary school. She loves her job.\n\nMy older sister is a nurse, and my younger sister goes to school. She is good at maths. At weekends we visit our grandparents. They live in a village and have a big garden.' },
-  { level: 'A2', title: 'Sevimli taom', prompt: 'What is your favorite food? Describe how to make it.',
-    model: 'My favorite food is plov. We often eat it on Thursdays and at weddings. You need rice, meat, carrots, onions and oil.\n\nFirst, cut the meat, the onions and the carrots. Then heat the oil and fry the meat and the onions. After that, add the carrots, some water and salt. Cook everything for forty minutes. Finally, add the rice and wait until it is soft. I like plov with tomato salad.' },
+  { level: 'A2', title: 'Sevimli taom', prompt: 'What is your favourite food? Describe how to make it.',
+    model: 'My favourite food is plov. We often eat it on Thursdays and at weddings. You need rice, meat, carrots, onions and oil.\n\nFirst, cut the meat, the onions and the carrots. Then heat the oil and fry the meat and the onions. After that, add the carrots, some water and salt. Cook everything for forty minutes. Finally, add the rice and wait until it is soft. I like plov with tomato salad.' },
   { level: 'B1', title: 'Oxirgi ta\'til', prompt: 'Describe your last holiday or vacation. Where did you go? What did you do?',
     model: 'Last August I went to the mountains near Tashkent with three friends. We stayed in a small wooden house for five days.\n\nOn the first day it was raining, so we stayed inside, cooked soup and played cards. After that the weather was perfect. We walked in the forest every morning and swam in a cold lake in the afternoon. One evening, while we were sitting around the fire, we saw a fox near the house.\n\nThe best part was that there was no internet. We talked much more than usual. I came home tired but very happy, and I would like to go there again next summer.' },
   { level: 'B1', title: 'Mening shahrim', prompt: 'Describe your city or town. What places are there? What can people do there?',
     model: 'I live in Bukhara, one of the oldest cities in Uzbekistan. It is not very big, but it is famous all over the world.\n\nThe old town is the most interesting part. There are mosques, markets and tea houses that are hundreds of years old. Visitors can walk around, take photos and buy handmade carpets. In the evening many families go to the square near the pool, because it is cooler there.\n\nThe new part of the city has parks, cinemas and a large sports centre. In my opinion, the only problem is the summer heat. However, spring is beautiful, so that is the best time to visit.' },
   { level: 'B1', title: 'Kelajak rejalar', prompt: 'What are your plans for the next 5 years? What do you want to achieve?',
     model: 'I have several plans for the next five years. First of all, I am going to finish university. I have two years left, and I want to get good marks.\n\nAfter that, I would like to find a job as a programmer. I am already taking an online course, and I practise every evening. If I save enough money, I will rent my own flat.\n\nI also want to improve my English. My goal is to reach B2 level by the end of next year, because many companies ask for it. Finally, I hope to travel to Turkey with my best friend. It will not be easy to do everything, but I am ready to work hard.' },
-  { level: 'B1', title: 'Sevimli film/kitob', prompt: 'Write about your favorite movie or book. What is it about? Why do you like it?',
-    model: 'My favorite book is "The Little Prince". I first read it when I was twelve, and I have read it three times since then.\n\nThe story is about a pilot whose plane crashes in the desert. There he meets a small boy who has come from another planet. The boy tells him about his journey and about the strange people he has met.\n\nI like this book because it is short and simple, but it makes you think. It shows that adults often forget what is really important. My favorite character is the fox, who teaches the prince about friendship. I would recommend it to both children and adults.' },
+  { level: 'B1', title: 'Sevimli film/kitob', prompt: 'Write about your favourite movie or book. What is it about? Why do you like it?',
+    model: 'My favourite book is "The Little Prince". I first read it when I was twelve, and I have read it three times since then.\n\nThe story is about a pilot whose plane crashes in the desert. There he meets a small boy who has come from another planet. The boy tells him about his journey and about the strange people he has met.\n\nI like this book because it is short and simple, but it makes you think. It shows that adults often forget what is really important. My favourite character is the fox, who teaches the prince about friendship. I would recommend it to both children and adults.' },
   { level: 'B1+', title: 'Texnologiya ta\'siri', prompt: 'How has technology changed our lives? Write about the positive and negative effects.',
     model: 'Technology has changed almost every part of our lives over the last twenty years.\n\nOn the positive side, communication has become much easier. My brother works abroad, but we can see and hear each other every day for free. Technology has also changed the way we learn. Students who live in small villages can now watch lessons from the best universities.\n\nOn the other hand, there are some negative effects. Many people spend hours looking at their phones, so they sleep badly and move less. Some families sit in the same room without talking to each other. In addition, it is harder to protect personal information.\n\nIn my view, technology has brought more benefits than problems. However, we should decide when to use it, instead of letting it control our time.' },
   { level: 'B1+', title: 'Sayohat', prompt: 'Describe a memorable journey you had. What made it special? What did you learn?',
-    model: 'The journey I remember best was a night train to Khiva two years ago. I was travelling alone for the first time, and I was quite nervous.\n\nSoon after the train had left the station, I realised that I had forgotten my food at home. An old couple in my compartment noticed this and shared their dinner with me. We talked until midnight. The man had worked on the railway for forty years, and he told me funny stories about his passengers.\n\nIn the morning they invited me to their house, and their grandson showed me the old town. I saw places that I would never have found by myself.\n\nThat journey taught me that strangers can be very kind. It also made me more confident, and since then I have travelled alone several times.' },
+    model: 'The journey I remember best was a night train to Khiva two years ago. I was travelling alone for the first time, and I was quite nervous.\n\nSoon after the train had left the station, I realised that I had left my food at home. An old couple in my compartment noticed this and shared their dinner with me. We talked until midnight. The man had worked on the railway for forty years, and he told me funny stories about his passengers.\n\nIn the morning they invited me to their house, and their grandson showed me the old town. I saw places that I would never have found by myself.\n\nThat journey taught me that strangers can be very kind. It also made me more confident, and since then I have travelled alone several times.' },
   { level: 'B1+', title: 'Ideal ish', prompt: 'What is your dream job? Why are you interested in it? What skills do you need?',
     model: 'My dream job is to be an architect. I have been interested in buildings since I was a child, when I used to draw houses in my school notebooks.\n\nThere are two main reasons why this job attracts me. Firstly, it combines art and science, so it is never boring. Secondly, an architect\'s work stays in the city for many years, and people use it every day. I would be proud to design a school or a hospital.\n\nOf course, the job requires many skills. You need to be good at maths and drawing, and you have to know how to use special computer programs. Communication is also important, because architects must listen to their clients.\n\nI am studying maths and English now, and next year I am going to apply to a university of architecture.' },
   { level: 'B2', title: 'Argumentativ insho', prompt: 'Some people think social media is harmful. Others think it is useful. What is your opinion? Give reasons.',
@@ -36,20 +36,16 @@ const WRITING_MIN = { A2: 50, B1: 90, 'B1+': 110, B2: 150 };
 const WRITING_CHECKS = { grammar: 'Grammatika to\'g\'ri', vocab: 'Yangi so\'zlar ishlatdim', spelling: 'Imlo xatosi yo\'q', structure: 'Gaplar bog\'langan', length: 'Yetarlicha uzun' };
 const WRITING_MAX = 100;
 
-function getWritingKey() { return 'writingJournal' }
-/* Eski versiyalar eng_eng_writingJournal ga yozgan. Hamma joydagi yozuvlar id bo'yicha birlashtiriladi */
+/* Tarix faqat loadStore/saveStore orqali (js/storage-migrate.js): eski kalitlardagi nusxalar ham ko'rinadi */
 function getWritingHistory() {
-  const seen = new Set(), out = [];
-  ['eng_writingJournal', 'eng_eng_writingJournal', 'writingJournal'].forEach(k => {
-    let list; try { list = JSON.parse(localStorage.getItem(k)) } catch { list = null }
-    (Array.isArray(list) ? list : []).forEach(e => { if (e && e.id != null && !seen.has(String(e.id))) { seen.add(String(e.id)); out.push({ ...e, id: String(e.id), text: String(e.text || '') }) } });
-  });
-  return out.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+  const list = loadStore('writingJournal');
+  return (Array.isArray(list) ? list : []).filter(e => e && typeof e === 'object')
+    .map((e, i) => ({ ...e, id: String(e.id ?? 'eski-' + i), text: String(e.text || '') }))
+    .sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
 }
 function setWritingHistory(h) {
-  try { sll(getWritingKey(), h) } catch (e) { toast('Saqlanmadi: brauzer xotirasi to\'lgan', 'error', 6000); return false }
-  localStorage.removeItem('eng_eng_writingJournal');
-  return true;
+  if (!ownerOk()) return false;
+  try { saveStore('writingJournal', h); return true } catch (e) { toast('Saqlanmadi: brauzer xotirasi to\'lgan', 'error', 6000); return false }
 }
 function saveWriting(entry) { return setWritingHistory([entry, ...getWritingHistory()].slice(0, WRITING_MAX)) }
 const countWords = t => (t.trim().match(/\S+/g) || []).length;
@@ -72,7 +68,7 @@ const writingApp = (() => {
   const drafts = () => { const d = gll('writingDrafts'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {} };
   function saveDraft() {
     clearTimeout(saveTimer); saveTimer = null;
-    if (!cur) return;
+    if (!cur || !ownerOk()) return; // boshqa tabda boshqa odam kirgan bo'lsa yozilmaydi
     const d = drafts();
     if (cur.text.trim()) d[cur.p.title] = cur.text; else delete d[cur.p.title];
     let ok = true;
