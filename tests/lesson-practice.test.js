@@ -191,6 +191,50 @@ describe('savollar soni oshgan dars', () => {
   });
 });
 
+describe('mashq mukofoti qurilmalar orasida takrorlanmaydi', () => {
+  const Q = EXTRA.exercises[0].questions[0], two = { ...EXTRA, exercises: [1, 2].map(n => ({ title: 'Guruh ' + n, desc: '', rule: 1, questions: [Q, Q] })) };
+  const KEYS = ['1_exercise', '1_exercise_bonus_0', '1_exercise_bonus_1'];
+  const claims = app => KEYS.map(k => app.getJson('eng_xpClaims')?.[k] || 0);
+  const summary = app => app.run("LessonState.setAt(1,'mashq',4);LessonPlayer.redraw()");
+  /* order: har savolga qaysi qurilma javob beradi (0 yoki 1). typed: shu savolni ikkinchi qurilma oldin yozib, tekshirmagan */
+  async function split(order, typed = []) {
+    const apps = [await open('mashq', { lesson: two }), await open('mashq', { lesson: two })];
+    for (const i of typed) {
+      toQuestion(apps[1 - order[i]], i);
+      const el = $(apps[1 - order[i]], '[data-n]');
+      el.value = 'wen'; el.dispatchEvent(new (apps[1 - order[i]].window.Event)('input'));
+    }
+    for (const [i, who] of order.entries()) {
+      toQuestion(apps[who], i); write(apps[who], 'went');
+      apps[1 - who].run(`LessonState.markEx(1,${i},true,4)`); // sinxron belgini olib keldi
+    }
+    apps.forEach(summary);
+    const all = apps.map(claims), sum = all[0].map((v, k) => v + all[1][k]);
+    closeAll();
+    return sum;
+  }
+
+  it('savollar ikki qurilmaga qanday bo\'linmasin, har mukofot aynan bir marta', async () => {
+    for (let n = 0; n < 16; n++) {
+      const order = [0, 1, 2, 3].map(b => n >> b & 1);
+      expect(await split(order), order.join('')).toEqual([1, 1, 1]);
+    }
+  });
+
+  it('boshqa qurilmada yozilib, tekshirilmagan javob mukofot bermaydi', async () => {
+    expect(await split([0, 1, 0, 0], [1])).toEqual([1, 1, 1]);
+    expect(await split([0, 0, 0, 1], [3])).toEqual([1, 1, 1]);
+  });
+
+  it('eski versiyada boshlangan qoralama: yopilgan guruh bonusi yo\'qolmaydi', async () => {
+    const app = await open('mashq', { lesson: two, storage: {
+      eng_appStats: { lessons: { 1: { r: 1, t: 1000, step: 'mashq', at: { mashq: 2 }, seen: [], qs: 0, ex: '1100' } } },
+      eng_lessonDraft_1: { r: 1, ans: { '0_0': ['went'], '0_1': ['went'] }, left: null } } });
+    write(app, 'went'); main(app); write(app, 'went');
+    expect(claims(app)).toEqual([1, 1, 1]);
+  });
+});
+
 describe('so\'z mashqi', () => {
   const vocab = base.vocabulary, byWord = w => vocab.find(v => v.word === w), byDef = d => vocab.find(v => v.def === d);
   const meta = app => $(app, '.q-meta')?.textContent || '';

@@ -122,16 +122,26 @@ function verdict(ok,title,lines){
 /* ── Mashq ── */
 const canQueue=()=>typeof qzTrackEx==='function'; // js/srs-flashcards.js: mashq savolini Takrorlash navbatiga qo'yadi
 function exFlat(l){return list(l,'exercises').flatMap((e,ei)=>e.questions.map((q,qi)=>({e,ei,q,qi,key:ei+'_'+qi})))}
-/* last: oxirgi savolga hozir javob berildi. Olingan mukofotlar ro'yxati serverga ketmaydi, shuning uchun mukofot ikki holatda
-   beriladi: javoblar shu qurilmada yozilgan yoki mashq bosqichi hali biror qurilmada tugamagan. Aks holda (boshqa qurilmada
-   tugagan darsga yangi savollar qo'shilgan) o'sha mashq uchun XP ikkinchi marta berilib qolardi */
-function finishExercises(l,marks,last){
-  const flat=exFlat(l),first=marks.filter(m=>m==='1').length,ans=S.draft(l.id).ans;
-  const open=last&&!S.view(l.id).seen.includes('mashq'),mine=a=>open||a.every(f=>ans[f.key]);
-  if(mine(flat))xpAward('exercise',l.title+' — mashq',Math.round(first/flat.length*100));
+/* Olingan mukofotlar ro'yxati serverga ketmaydi, shuning uchun guruh (va butun mashq) mukofotini faqat uning oxirgi ochiq savoliga
+   javob bergan qurilma oladi: javoblar ikki qurilmaga bo'linsa ham bunday qurilma bitta. Shu yerda yopilganlar qoralamada: ans.g.
+   Bu ro'yxatsiz (eski) qoralamada hamma javobi shu yerda yozilgan guruh shu yerda yopilgan hisoblanadi */
+const ALL='all';
+function closedHere(l,marks){
+  const flat=exFlat(l),ans=S.draft(l.id).ans,parts=[[ALL,flat],...list(l,'exercises').map((_,ei)=>[String(ei),flat.filter(f=>f.ei===ei)])];
+  const full=parts.filter(([,a])=>a.every(f=>marks[flat.indexOf(f)]!=='0')),here=full.filter(([,a])=>a.every(f=>ans[f.key])).map(([id])=>id);
+  return{ids:ans.g||here,here,full:full.map(([id])=>id)};
+}
+/* i-savolga birinchi marta javob berildi. Bosqich boshqa qurilmada tugagan bo'lsa (darsga savol qo'shilgan), faqat hamma javobi shu yerda yozilgani yopiladi */
+function closeGroups(l,marks,i){
+  const{ids,here,full}=closedHere(l,marks),own=[ALL,String(exFlat(l)[i].ei)],may=S.view(l.id).seen.includes('mashq')?here:full;
+  S.saveDraft(l.id,{ans:{g:[...new Set([...ids,...own.filter(id=>may.includes(id))])]}});
+}
+function finishExercises(l,marks){
+  const flat=exFlat(l),first=marks.filter(m=>m==='1').length,{ids}=closedHere(l,marks);
+  if(ids.includes(ALL))xpAward('exercise',l.title+' — mashq',Math.round(first/flat.length*100));
   list(l,'exercises').forEach((e,ei)=>{
     const own=marks.filter((_,i)=>flat[i].ei===ei),pct=Math.round(own.filter(m=>m==='1').length/own.length*100);
-    if(pct>=PASS&&mine(flat.filter(f=>f.ei===ei)))xpEngine.awardOnce(l.id,'exercise_bonus_'+ei,'exercise',xpEngine.RULES.exercise.bonus80,`${l.title} — ${e.title}, bonus ${pct}%`);
+    if(pct>=PASS&&ids.includes(String(ei)))xpEngine.awardOnce(l.id,'exercise_bonus_'+ei,'exercise',xpEngine.RULES.exercise.bonus80,`${l.title} — ${e.title}, bonus ${pct}%`);
   });
 }
 function exerciseSummary(l,flat,marks,ui){
@@ -223,7 +233,8 @@ function drawExercises(l,ui){
       S.setAt(l.id,'mashq',redo?REDO+i:i);
       const all=marks.filter((m,k)=>k!==i&&m==='0').length===0,wasLeft=marks[i]==='0';
       marks[i]=S.markEx(l.id,i,r.ok,total)||marks[i];
-      if(all&&wasLeft)finishExercises(l,marks,true);
+      if(wasLeft)closeGroups(l,marks,i);
+      if(all&&wasLeft)finishExercises(l,marks);
       if(redo&&!r.ok&&canQueue())qzTrackEx(l.id,flat[i].ei,flat[i].qi,false);
       ui.fresh=true;
       LessonPlayer.redraw();
