@@ -133,43 +133,46 @@ router.put('/update-start-lesson', async (req, res) => {
   }
 });
 
+// Only the list is shared through the cache. myRank and myXp belong to one user, so they are read on every request.
+// Equal XP is ordered by id in both queries, so myRank is the same place the user has in the list.
+// XP 0 is ranked like any other value; admins are not in the ranking and get null.
 router.get('/leaderboard', async (req, res) => {
   try {
     const cacheKey='leaderboard';
     const cached=await cacheGet(cacheKey);
-    if(cached&&cached.ts>Date.now()-30000){
-      return res.json({...cached.data,myXp:req.user?(await pool.query('SELECT xp FROM users WHERE id=$1',[req.user.id])).rows[0]?.xp||0:0});
+    let leaderboard=cached&&cached.ts>Date.now()-30000?cached.data.leaderboard:null;
+    if(!leaderboard){
+      const { rows } = await pool.query(
+        `SELECT u.id, u.name, u.level, COALESCE(u.xp, 0) AS xp,
+          COALESCE(lp.lessons_done, 0) AS lessons_done
+        FROM users u
+        LEFT JOIN (
+          SELECT user_id, COUNT(*)::int AS lessons_done
+          FROM lesson_progress
+          WHERE completed = true
+          GROUP BY user_id
+        ) lp ON lp.user_id = u.id
+        WHERE u.role = 'user'
+        ORDER BY COALESCE(u.xp, 0) DESC, u.id ASC
+        LIMIT 50`
+      );
+      leaderboard=rows;
+      await cacheSet(cacheKey,{data:{leaderboard},ts:Date.now()},60);
     }
 
-    const { rows } = await pool.query(
-      `SELECT u.id, u.name, u.level, u.xp,
-        COALESCE(lp.lessons_done, 0) AS lessons_done
-      FROM users u
-      LEFT JOIN (
-        SELECT user_id, COUNT(*)::int AS lessons_done
-        FROM lesson_progress
-        WHERE completed = true
-        GROUP BY user_id
-      ) lp ON lp.user_id = u.id
-      WHERE u.role = 'user'
-      ORDER BY u.xp DESC
-      LIMIT 50`
-    );
-    const myRank = req.user ? await pool.query(
-      `SELECT rank FROM (
-        SELECT id, ROW_NUMBER() OVER (ORDER BY xp DESC) AS rank
-        FROM users WHERE role = 'user'
-      ) r WHERE r.id = $1`,
+    const me = await pool.query(
+      `SELECT COALESCE(me.xp, 0) AS xp,
+        CASE WHEN me.role = 'user' THEN (
+          SELECT COUNT(*)::int + 1 FROM users o
+          WHERE o.role = 'user'
+            AND (COALESCE(o.xp, 0) > COALESCE(me.xp, 0)
+              OR (COALESCE(o.xp, 0) = COALESCE(me.xp, 0) AND o.id < me.id))
+        ) END AS rank
+      FROM users me WHERE me.id = $1`,
       [req.user.id]
-    ) : null;
+    );
 
-    const data={leaderboard:rows,myRank:myRank?.rows[0]?.rank||null};
-    await cacheSet(cacheKey,{data,ts:Date.now()},60);
-
-    res.json({
-      ...data,
-      myXp: req.user ? (await pool.query('SELECT xp FROM users WHERE id = $1', [req.user.id])).rows[0]?.xp || 0 : 0
-    });
+    res.json({ leaderboard, myRank: me.rows[0]?.rank ?? null, myXp: me.rows[0]?.xp ?? 0 });
   } catch (err) {
     logger.error('Leaderboard error:', err);
     res.status(500).json({ error: 'Server error' });

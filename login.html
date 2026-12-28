@@ -20,33 +20,51 @@
 <link rel="stylesheet" href="css/auth.css?v=31">
 </head>
 <body>
-<main class="auth" id="authCard">
-  <p class="auth-brand">LinguaLevel</p>
-  <h1>Kirish</h1>
-  <p class="auth-sub">Darslar to'xtagan joyidan davom etadi.</p>
-  <div class="auth-msg" id="authMsg" role="alert"></div>
-  <form onsubmit="handleLogin(event)">
-    <div class="field">
-      <label for="email" id="emailLabel">Email yoki login</label>
-      <input type="text" class="input" id="email" required autocomplete="username" autocapitalize="none" spellcheck="false">
+<div class="auth-page">
+  <header class="auth-side">
+    <p class="auth-brand">LinguaLevel</p>
+    <p class="auth-pitch">22 ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.</p>
+    <svg class="auth-arc" viewBox="0 0 640 400" aria-hidden="true">
+      <path d="M16 390A600 330 0 0 1 615.9999999999999 60"/><path d="M24.4 335.1l10.5 3.2M32.4 313.4l10.1 4.4M43.1 292l9.6 5.4M56.3 271.1l9 6.3M72.1 250.7l8.4 7.1M90.3 230.9l7.8 7.8M133.8 193.6l6.6 8.8M158.9 176.2l6 9.2M186 159.8l5.4 9.6M215.1 144.5l4.9 9.9M245.9 130.2l4.4 10.1M312.5 105.3l3.4 10.5M348 94.8l2.9 10.6M384.6 85.5l2.5 10.7M422.3 77.7l2 10.8M500.1 66.2l1.2 10.9M539.9 62.7l0.8 11M580 60.6l0.4 11"/><path class="big" d="M110.9 211.8l13 15.2M278.5 117.2l7 18.7M460.9 71.2l2.9 19.8"/>
+      <path class="go" d="M16 390A600 330 0 0 1 19 357.1"/><circle class="go" cx="19" cy="357.1" r="9"/>
+      <text class="on" x="43" y="363.1">1-oy, A2</text><text x="103.1" y="201.2" text-anchor="end">2-oy, B1</text><text x="274.3" y="104.1" text-anchor="end">3-oy, B1+</text><text x="459.1" y="57.4" text-anchor="end">4-oy, B2</text>
+    </svg>
+  </header>
+  <main class="auth" id="authCard">
+    <h1>Kirish</h1>
+    <p class="auth-sub">Darslar to'xtagan joyidan davom etadi.</p>
+    <div class="auth-msg" id="authMsg" role="alert"></div>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email" id="emailLabel">Email yoki login</label>
+        <input type="text" class="input" id="email" required inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="emailErr">
+        <p class="field-error" id="emailErr" hidden></p>
+      </div>
+      <div class="field" id="otpGroup" style="display:none">
+        <label for="otpCode">Emailga kelgan kod</label>
+        <input type="text" class="input otp-input" id="otpCode" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-describedby="otpCodeErr otpHint">
+        <p class="field-error" id="otpCodeErr" hidden></p>
+        <p class="field-hint" id="otpHint">6 xonali kod, 5 daqiqa amal qiladi</p>
+      </div>
+      <div class="field" id="pwGroup">
+        <label for="password">Parol</label>
+        <div class="pw-wrap">
+          <input type="password" class="input" id="password" required autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="passwordErr">
+          <button type="button" class="pw-toggle" id="pwToggle" aria-controls="password" aria-label="Parolni ko'rsatish">Ko'rsatish</button>
+        </div>
+        <p class="field-error" id="passwordErr" hidden></p>
+      </div>
+      <button type="submit" class="btn btn-block" id="loginBtn"><span id="btnText">Kirish</span></button>
+    </form>
+    <div id="socialBlock" hidden>
+      <div class="auth-divider"><span>yoki</span></div>
+      <div id="gSignIn"></div>
+      <p class="auth-msg error" id="authError" role="alert"></p>
     </div>
-    <div class="field" id="otpGroup" style="display:none">
-      <label for="otpCode">Emailga kelgan kod</label>
-      <input type="text" class="input otp-input" id="otpCode" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">
-    </div>
-    <div class="field" id="pwGroup">
-      <label for="password">Parol</label>
-      <input type="password" class="input" id="password" autocomplete="current-password">
-    </div>
-    <button type="submit" class="btn btn-block" id="loginBtn"><span id="btnText">Kirish</span></button>
-  </form>
-  <div id="socialBlock" hidden>
-    <div class="auth-divider"><span>yoki</span></div>
-    <div id="gSignIn"></div>
-  </div>
-  <button type="button" id="modeToggle" class="btn-text" onclick="toggleMode()" hidden>Kod bilan kirish</button>
-  <p class="auth-link">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></p>
-</main>
+    <button type="button" id="modeToggle" class="btn-text" hidden>Kod bilan kirish</button>
+    <p class="auth-link">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></p>
+  </main>
+</div>
 
 <script src="js/api.js?v=31"></script>
 <script src="js/store.js?v=31"></script>
@@ -54,85 +72,118 @@
 <script src="js/achievements.js?v=31"></script>
 <script src="js/xp-system.js?v=31"></script>
 <script>
-// ── Login logic ──
+// ── Xabarlar: umumiysi tepada, maydonga tegishlisi maydon ostida ──
+const $=id=>document.getElementById(id);
+const NET_ERR='Serverga ulanib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.';
+function errText(e){return e instanceof TypeError?NET_ERR:e.message||'Xatolik yuz berdi'}
+function clrMsg(){
+  $('authMsg').className='auth-msg';$('authMsg').textContent='';
+  $('authError').classList.remove('show');
+  document.querySelectorAll('.field.is-bad').forEach(f=>clearField(f.querySelector('.input').id));
+}
+function showMsg(msg,type='error'){const m=$('authMsg');m.textContent=msg;m.className='auth-msg show '+type}
+function clearField(id){
+  $(id).closest('.field').classList.remove('is-bad');$(id).removeAttribute('aria-invalid');
+  $(id+'Err').hidden=true;$(id+'Err').textContent='';
+}
+function fieldError(id,msg){
+  $(id).closest('.field').classList.add('is-bad');$(id).setAttribute('aria-invalid','true');
+  $(id+'Err').textContent=msg;$(id+'Err').hidden=false;
+}
+function focusBad(){document.querySelector('.field.is-bad .input')?.focus()}
+function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+document.querySelectorAll('.auth .input').forEach(i=>i.addEventListener('input',()=>clearField(i.id)));
+function showPassword(on){
+  $('password').type=on?'text':'password';
+  $('pwToggle').textContent=on?'Yashirish':'Ko\'rsatish';
+  $('pwToggle').setAttribute('aria-label',on?'Parolni yashirish':'Parolni ko\'rsatish');
+}
+$('pwToggle').addEventListener('click',()=>showPassword($('password').type==='password'));
+async function readJson(res){
+  const txt=await res.text();
+  try{return JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200&&!/</.test(txt)?txt:'Server xatoligi')}
+}
+
+// ── Kirish: parol yoki emailga kelgan kod ──
 let GOOGLE_CLIENT_ID='';
 let otpMode=false,codeSent=false;
 
 function toggleMode(){
   otpMode=!otpMode;codeSent=false;
-  document.getElementById('pwGroup').style.display=otpMode?'none':'block';
-  document.getElementById('otpGroup').style.display=otpMode?'block':'none';
-  document.getElementById('btnText').textContent=otpMode?'Kod olish':'Kirish';
-  document.getElementById('modeToggle').textContent=otpMode?'Parol bilan kirish':'Kod bilan kirish';
-  document.getElementById('emailLabel').textContent=otpMode?'Email':'Email yoki login';
-  document.getElementById('password').required=!otpMode;
-  document.getElementById('email').readOnly=false;document.getElementById('otpCode').value='';
+  $('pwGroup').style.display=otpMode?'none':'block';
+  $('otpGroup').style.display='none'; // kod maydoni kod yuborilgach chiqadi
+  $('btnText').textContent=otpMode?'Kod olish':'Kirish';
+  $('modeToggle').textContent=otpMode?'Parol bilan kirish':'Kod bilan kirish';
+  $('emailLabel').textContent=otpMode?'Email':'Email yoki login';
+  $('password').required=!otpMode;
+  $('email').readOnly=false;$('otpCode').value='';
   clrMsg();
 }
 
-function clrMsg(){const m=document.getElementById('authMsg');m.classList.remove('show','error','success','info')}
-function showMsg(msg,type='error'){
-  const m=document.getElementById('authMsg');
-  m.textContent=msg;m.className='auth-msg show '+type;
-}
-function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
-
 function setBtnLoading(loading,txt){
-  const btn=document.getElementById('loginBtn');
-  const bt=document.getElementById('btnText');
-  btn.disabled=loading;
-  bt.innerHTML=loading?'<span class="spinner"></span>'+txt:txt;
+  const btn=$('loginBtn');
+  btn.disabled=loading;btn.classList.toggle('is-busy',loading);btn.setAttribute('aria-busy',loading);
+  $('btnText').textContent=txt;
 }
 
 async function handleLogin(e){
   e.preventDefault();
-  const email=document.getElementById('email').value.trim();
+  if($('loginBtn').disabled)return;
+  const email=$('email').value.trim();
   const isUsername=/^[a-zA-Z0-9_.]{3,30}$/.test(email);
-  if(otpMode?!isValidEmail(email):!(isValidEmail(email)||isUsername)){showMsg(otpMode?'Email noto\'g\'ri (@ bilan kiriting)':'Email yoki login noto\'g\'ri');return}
-  clrMsg();setBtnLoading(true,'');
+  clrMsg();
+  if(!email)fieldError('email',otpMode?'Emailingizni yozing':'Email yoki loginingizni yozing');
+  else if(otpMode?!isValidEmail(email):!(isValidEmail(email)||isUsername))fieldError('email',otpMode||email.includes('@')?'Email to\'liq emas. Namuna: ism@example.com':'Bunday email yoki login bo\'lmaydi');
+  if(!otpMode&&!$('password').value)fieldError('password','Parolni yozing');
+  if(otpMode&&codeSent&&!/^\d{6}$/.test($('otpCode').value))fieldError('otpCode','6 ta raqamni to\'liq yozing');
+  if(document.querySelector('.field.is-bad')){focusBad();return}
+  showPassword(false);
   try{
     if(otpMode){
       if(codeSent){
-        const code=document.getElementById('otpCode').value;
-        if(code.length!==6){showMsg('6 xonali kodni to\'liq kiriting');setBtnLoading(false,'Tasdiqlash');return}
         setBtnLoading(true,'Tekshirilmoqda');
-        await sl('/auth/verify-otp',{email,code});
+        await sl('/auth/verify-otp',{email,code:$('otpCode').value});
       }else{
         setBtnLoading(true,'Yuborilmoqda');
         const res=await fetch(API+'/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
-        const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
-        if(!res.ok) throw new Error(d.error||'Server xatoligi');
-        if(!d.smtpConfigured){showMsg('Email sozlanmagan. Admin bilan bog\'laning.');setBtnLoading(false,'Kod olish');return}
+        const d=await readJson(res);
+        if(!res.ok)throw new Error(d.error||'Server xatoligi');
+        if(!d.smtpConfigured){showMsg('Hozir email yuborib bo\'lmayapti. Parol bilan kiring yoki admin bilan bog\'laning.');setBtnLoading(false,'Kod olish');return}
         codeSent=true;setBtnLoading(false,'Tasdiqlash');
-        document.getElementById('otpCode').focus();
-        document.getElementById('email').readOnly=true;
+        $('otpGroup').style.display='block';
+        $('email').readOnly=true;
         showMsg('Kod emailga yuborildi','success');
+        $('otpCode').focus();
       }
     }else{
-      setBtnLoading(true,'Kirish');
-      const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:document.getElementById('password').value})});
-      const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
-      if(!res.ok) throw new Error(d.error||'Server xatoligi');
+      setBtnLoading(true,'Kirilmoqda');
+      const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:$('password').value})});
+      const d=await readJson(res);
+      if(!res.ok)throw Object.assign(new Error(d.error||'Server xatoligi'),{field:res.status===401?'password':''});
       startSession(d.token,d.user);window.location='/';
     }
   }catch(e){
-    showMsg(e.message||'Xatolik yuz berdi');
     setBtnLoading(false,otpMode?codeSent?'Tasdiqlash':'Kod olish':'Kirish');
+    const field=e.field||(otpMode&&codeSent&&/^Kod /.test(e.message)?'otpCode':'');
+    if(field){fieldError(field,e.message);$(field).focus();$(field).select()}
+    else showMsg(errText(e));
   }
 }
 
-document.getElementById('otpCode').addEventListener('input',function(){
-  if(this.value.length===6) document.getElementById('loginBtn').click();
+$('loginForm').addEventListener('submit',handleLogin);
+$('modeToggle').addEventListener('click',toggleMode);
+$('otpCode').addEventListener('input',function(){
+  if(this.value.length===6)$('loginBtn').click();
 });
 
 if(gt()){window.location='/'}else{
   fetch(API+'/auth/config').then(r=>r.json()).then(cfg=>{
     const f=cfg.features||{};
-    document.getElementById('modeToggle').hidden=!f.otp;
+    $('modeToggle').hidden=!f.otp;
     GOOGLE_CLIENT_ID=cfg.googleClientId||'';
     if(GOOGLE_CLIENT_ID){
-      document.getElementById('socialBlock').hidden=false;
-      loadGoogleSignIn(document.getElementById('gSignIn'),GOOGLE_CLIENT_ID,handleGoogleLogin,'signin_with');
+      $('socialBlock').hidden=false;
+      loadGoogleSignIn($('gSignIn'),GOOGLE_CLIENT_ID,handleGoogleLogin,'signin_with');
     }
   }).catch(()=>{});
 }

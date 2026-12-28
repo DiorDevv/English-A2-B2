@@ -1,55 +1,3 @@
-let _cardsCache=null;
-
-function renderLessonCards(){
-  const container=document.getElementById('lesson-cards-container');
-  if(!container) return;
-  const currentMonth=window.__activeMonth||1;
-  const doneSig=getDone().length+'_'+getStartLesson();
-  container.dataset.month=currentMonth;
-  if(_cardsCache&&_cardsCache.sig===doneSig&&_cardsCache.month===currentMonth&&container.children.length>0){
-    updateProgress();
-    return;
-  }
-  container.innerHTML='';
-  months.forEach(m=>{
-    const ls=LESSONS.filter(l=>l.month===m.n);
-    if(ls.length===0) return;
-    const sec=document.createElement('div');
-    sec.className='month-section';
-    sec.innerHTML=`
-      <div class="month-head">
-        <span class="mh-badge">${m.n}-oy</span>
-        <span class="mh-title">${m.title}</span>
-        <span class="mh-goal">${m.goal}</span>
-      </div>
-      <div class="lesson-grid">
-        ${ls.map(l=>{
-          const locked=isLessonLocked(l.id);
-          return `
-          <div class="lesson-card ${locked?'lc-locked':''}" data-id="${l.id}" onclick="${locked?'window.toast(\'🔒 Avval '+(l.id-1)+'-darsni tugating\',\'warning\')':'openLesson('+l.id+')'}">
-            <div class="lc-top">
-              <div class="lc-icon">${locked?icon('lock'):l.icon}</div>
-              <span class="lc-num">${l.week}</span>
-              <div class="lc-done ${isDone(l.id)?'show':''}">Tugatildi</div>
-            </div>
-            <div class="lc-title">${l.title}</div>
-            <div class="lc-sub">${l.uzbekTitle}</div>
-            <div class="lc-meta">
-              <span class="lc-chip">${l.level}</span>
-              <span class="lc-chip">${l.duration}</span>
-              ${(l.objectives||[]).length?`<span class="lc-chip">${l.objectives.length} maqsad</span>`:''}
-            </div>
-            ${locked?'<div class="lc-lock-overlay"><div class="lc-lock-text">Avval '+(l.id-1)+'-darsni tugating</div></div>':''}
-          </div>`;
-        }).join('')}
-      </div>
-    `;
-    container.appendChild(sec);
-  });
-  _cardsCache={sig:doneSig,month:currentMonth};
-  updateProgress();
-}
-
 /* Darsni ochish = manzilni o'zgartirish. Ekranni router chizadi (showLesson), shuning uchun
    tugma, havola va brauzerning orqaga/oldinga tugmasi bir xil yo'ldan o'tadi */
 function openLesson(id,step){
@@ -62,15 +10,7 @@ function isAdminUser(){
   try{const u=JSON.parse(localStorage.getItem('eng_user')||localStorage.getItem('user'));return !!u&&u.role==='admin'}catch(e){return false}
 }
 
-/* Bosqich (yangi player kelguncha) hozirgi tablarning eng yaqiniga mos tushadi */
-const STEP_TAB={qoida:'theory',sozlar:'theory',misollar:'examples',mashq:'exercises',gapirish:'ai',test:'quiz',natija:'quiz'};
-function showLessonStep(step){
-  let tab=STEP_TAB[step]||'theory';
-  if(tab==='ai'&&document.documentElement.classList.contains('no-ai'))tab='exercises';
-  switchTab(tab,document.querySelector(`#lessonTabs .tab[onclick*="'${tab}'"]`));
-}
-
-let _lessonShown=0; // #lesson ichida hozir chizilgan dars
+let _lessonShown=0; // pleyerda hozir ochiq dars
 /* Faqat router chaqiradi. alive() = shu manzil hali joriy: kechikkan getLesson javobi yoki
    animatsiya taymeri boshqa sahifa ustiga chizmaydi */
 async function showLesson(id,step,alive){
@@ -78,28 +18,39 @@ async function showLesson(id,step,alive){
   if(_lessonShown===id&&_viewTarget==='lesson'&&currentLesson&&currentLesson.id===id){
     // shu darsning boshqa bosqichi: dars qayta yuklanmaydi, ko'rinish almashmaydi, serverga xabar ketmaydi
     if(body)body.classList.remove('lesson-fade');
-    showLessonStep(step);
+    LessonPlayer.mount(currentLesson,step);
     return;
   }
-  let lesson=null;
-  if(typeof getLesson==='function'){
-    try{lesson=await getLesson(id)}catch(e){}
-  }
+  /* Dars odatda xotirada: skelet faqat kutish sezilarli bo'lsa chiqadi. 15 s da javob kelmasa qayta urinish taklif qilinadi */
+  let lesson=null,timeout;
+  const slow=setTimeout(()=>{
+    if(!alive())return;
+    _lessonShown=0;viewTransition('lesson');
+    if(body)body.classList.remove('lesson-fade');
+    LessonPlayer.loading();
+  },180);
+  try{
+    lesson=await Promise.race([getLesson(id),new Promise((_,no)=>{timeout=setTimeout(()=>no(new Error('vaqt tugadi')),15000)})]);
+  }catch(e){console.warn('Dars yuklanmadi:',e)}
+  clearTimeout(slow);clearTimeout(timeout);
   if(!alive())return;
-  if(!lesson)lesson=LESSONS.find(l=>l.id===id);
-  if(!lesson)return;
   const prevId=_lessonShown;
   viewTransition('lesson');
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:'instant'});
+  if(!lesson||!lesson.theory){ // fayl olinmasa getLesson ro'yxatdagi mazmunsiz yozuvni qaytaradi
+    _lessonShown=0;
+    if(body)body.classList.remove('lesson-fade');
+    LessonPlayer.fail();
+    return;
+  }
   const render=()=>{
     if(!alive())return;
     if(!currentLesson||currentLesson.id!==id){
       if(typeof stopRecognition==='function')stopRecognition();
-      chatHistory=[];quizAnswers={};quizSubmitted=false;
+      chatHistory=[];
     }
     currentLesson=lesson;_lessonShown=id;
-    renderLessonHeader();renderObjectives();
-    showLessonStep(step);updateNavBtns();updateProgress();
+    LessonPlayer.mount(lesson,step);updateProgress();
     scl({id:lesson.id,title:lesson.title});
     af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:lesson.id,lessonTitle:lesson.title})},{silent:true}).catch(()=>markDirty());
     if(body)body.classList.remove('lesson-fade');
@@ -115,6 +66,8 @@ async function showLesson(id,step,alive){
 let _viewTarget='root'; // hozir ko'rsatilayotgan ko'rinish
 function viewTransition(target){
   _viewTarget=target;
+  document.body.classList.toggle('in-lesson',target==='lesson'); // darsda umumiy panel va pastki menyu yashiriladi
+  if(target!=='lesson')LessonPlayer.leave();
   const views=['root','home','lesson'];
   views.forEach(v=>{
     const el=document.getElementById(v);
@@ -161,7 +114,7 @@ function nextLesson(){
 function updateNavBtns(){
   const p=document.getElementById('prevBtn'),n=document.getElementById('nextBtn');
   if(p)p.disabled=!currentLesson||currentLesson.id<=1;
-  if(n)n.disabled=!currentLesson||currentLesson.id>=22||isLessonLocked(currentLesson.id+1);
+  if(n)n.disabled=!currentLesson||currentLesson.id>=LESSON_COUNT||isLessonLocked(currentLesson.id+1);
 }
 
 function toggleDone(){
@@ -173,22 +126,18 @@ function toggleDone(){
       localStorage.setItem('eng_startLesson',String(next));
       af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).then(r=>{if(r&&r.saved)ackStart(next)}).catch(()=>{});
       markDirty();updateNavBtns();nextLesson();
-      try{window.toast('Dars tugatildi! 🎉','success')}catch(e){}
+      try{window.toast('Dars tugatildi','success')}catch(e){}
     }else{
       const done=getDone(),idx=done.indexOf(id);
       if(idx>-1){done.splice(idx,1);localStorage.setItem(LS+'done',JSON.stringify(done))}
       markDirty();
       updateProgress();renderLessonHeader();updateNavBtns();
-      const btn=document.querySelector('.mark-done-btn');
-      if(btn){btn.classList.remove('done');btn.innerHTML='✓ Darsni tugatdim deb belgilash'}
       try{window.toast('Belgi olib tashlandi','warning')}catch(e){}
     }
   }else{
     try{var ok=setDone(id)}catch(e){console.error('setDone error:',e);ok=false}
     if(!ok){try{window.toast('Darsni tugatishda xatolik','error')}catch(e){}return}
     if(id<22)nextLesson();
-    var btn=document.querySelector('.mark-done-btn');
-    if(btn){btn.classList.add('done');btn.innerHTML='✓ Tugatildi — Qayta belgilash'}
-    try{window.toast('Dars tugatildi! 🎉','success')}catch(e){}
+    try{window.toast('Dars tugatildi','success')}catch(e){}
   }
 }

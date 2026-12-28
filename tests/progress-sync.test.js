@@ -196,7 +196,7 @@ describe('server nusxasi va lokal natija', () => {
     const { app } = await start({ progress: { stats: { scores: { 1: 40 } }, speakHistory: [{ id: '9' }] }, xp: 10 });
     app.run('openLesson(1)');
     await app.advance(300);
-    app.run("switchTab('quiz')");
+    app.run("openLesson(1,'test')");
     await app.advance(20);
     app.run('currentLesson.quiz.forEach((q,i)=>selectQuiz(i,q.a));submitQuiz()');
     const xp = Number(app.get('eng_xp'));

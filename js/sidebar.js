@@ -15,8 +15,8 @@ const GO={
   writing(){loadWriting()},
   grammar(){showGrammarCheck()},
   speaking:openSpeaking,
-  shadowing:needLesson(()=>loadDrill('shadow')),
-  qa:needLesson(()=>{openSpeaking();whenReady('speakStatus',()=>loadDrill('qa'))}),
+  shadowing:needLesson(()=>openDrill('shadow')),
+  qa:needLesson(()=>openDrill('qa')),
   ielts(){openIELTS()},
   mode(){toggleTheme()},
   settings(){showSettingsPanel()},
@@ -25,23 +25,19 @@ const GO={
 };
 function showDashStats(){openDash('stats')}
 function showDashHome(){openDash('home')}
-function openDash(view){
-  _dashView=view;_dashViewSetByUser=true;
-  if(window.location.hash!=='#dashboard')window.location.hash='dashboard';
-  else{rU();updateSidebarActive();window.scrollTo(0,0)}
-}
+function openDash(view){navigateTo(view==='stats'?'stats':'dashboard')}
 
 /* Ochiq turgan dars bo'lmasa, oxirgi ochilgan darsning gapirish bosqichi */
 function openSpeaking(){
   const id=(currentLesson&&currentLesson.id)||(gcl()||{}).id;
   if(!id){window.toast('Avval dars oching','warning');return}
   aiMode='speaking';
-  if(currentLesson)renderAI();
-  if(parseRoute(window.location.hash).lessonId===id)showLessonStep('gapirish');
-  else openLesson(id,'gapirish');
+  openLesson(id,'gapirish');
 }
+/* Drill gapirish bosqichidagi panelda ochiladi: avval o'sha ekran */
+function openDrill(type){openSpeaking();whenReady('speakStatus',()=>loadDrill(type))}
 
-/* Panel ikki kadrdan keyin chiziladi: element ko'ringuncha kutiladi (ko'pi bilan 3 s) */
+/* Dars yuklanib, ekran almashguncha: element ko'ringuncha kutiladi (ko'pi bilan 3 s) */
 function whenReady(id,fn,left=30){
   if(document.getElementById(id)?.offsetParent)fn();
   else if(left)setTimeout(whenReady,100,id,fn,left-1);
@@ -144,7 +140,7 @@ function setMonthsOpen(open){
 /* Hozirgi bo'limni menyuda va yuqori panelda belgilash */
 function updateSidebarActive(){
   const route=parseRoute(window.location.hash),lessons=route.view==='month'||route.view==='lesson';
-  const here=lessons?'lessons':route.view==='dashboard'?(_dashView==='stats'?'stats':'home'):'';
+  const here=lessons?'lessons':route.view==='dashboard'?'home':route.view==='stats'?'stats':'';
   document.querySelectorAll('.sidebar-item,.top-link').forEach(el=>{
     const on=el.dataset.go===here||(lessons&&(el.id==='dashDarslarToggle'||(route.month&&el.getAttribute('href')==='#month-'+route.month)));
     el.classList.toggle('active',!!on);
@@ -164,5 +160,6 @@ function initApp(){
   fetchProgress().then(()=>{
     if(typeof checkAchievements==='function')checkAchievements();
     updateProgress();
+    LessonPlayer.refresh(); // dars manzilidan kirilganda joy boshqa qurilmadan endi keldi
   }).catch(()=>{});
 }

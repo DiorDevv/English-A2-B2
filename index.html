@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0e1514">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,6 +20,11 @@
 <link rel="stylesheet" href="css/shell.css?v=31">
 <link rel="stylesheet" href="css/review.css?v=31">
 <link rel="stylesheet" href="css/legacy.css?v=31">
+<link rel="stylesheet" href="css/lesson.css?v=31">
+<link rel="stylesheet" href="css/home.css?v=31">
+<link rel="stylesheet" href="css/exam.css?v=31">
+<link rel="stylesheet" href="css/settings.css?v=31">
+<link rel="stylesheet" href="css/speaking.css?v=31">
 </head>
 <body>
 <header class="top-bar">
@@ -52,34 +57,7 @@
 </div>
 
 <div id="lesson" style="display:none">
-<div class="lesson-top">
-  <div class="progress-bar"><div class="progress-fill" id="lessonProgress" style="width:0%"></div></div>
-  <div class="lesson-nav">
-    <button class="back-btn" onclick="goHome()"><i data-icon="prev"></i>Barcha darslar</button>
-    <span class="lesson-breadcrumb" id="breadcrumb"></span>
-    <span class="lesson-counter" id="lessonCounter"></span>
-    <div class="prev-next">
-      <button class="pn-btn" id="prevBtn" onclick="prevLesson()"><i data-icon="prev"></i>Oldingi</button>
-      <button class="pn-btn" id="nextBtn" onclick="nextLesson()">Keyingi<i data-icon="next"></i></button>
-    </div>
-  </div>
-</div>
-<div id="lessonBody">
-<div class="lesson-header" id="lessonHeader"></div>
-<div class="objectives" id="lessonObjectives"></div>
-<div class="tabs" id="lessonTabs">
-  <button class="tab active" onclick="switchTab('theory',this)">Nazariya</button>
-  <button class="tab" onclick="switchTab('examples',this)">Misollar</button>
-  <button class="tab" onclick="switchTab('exercises',this)">Mashqlar</button>
-  <button class="tab" data-requires-ai onclick="switchTab('ai',this)">AI O'qituvchi</button>
-  <button class="tab" onclick="switchTab('quiz',this)">Test</button>
-</div>
-<div class="panel active" id="panel-theory"></div>
-<div class="panel" id="panel-examples"></div>
-<div class="panel" id="panel-exercises"></div>
-<div class="panel" id="panel-ai"></div>
-<div class="panel" id="panel-quiz"></div>
-</div>
+<div id="lessonBody"></div>
 </div>
 
 <script src="js/api.js?v=31"></script>
@@ -92,7 +70,8 @@
 <script src="js/lessons-data.js?v=31"></script>
 <script src="js/lesson-content.js?v=31"></script>
 <script src="js/lesson-state.js?v=31"></script>
-<script src="js/lesson-view.js?v=31"></script>
+<script src="js/lesson-player.js?v=31"></script>
+<script src="js/lesson-steps.js?v=31"></script>
 <script src="js/speaking-view.js?v=31"></script>
 <script src="js/state.js?v=31"></script>
 <script src="js/progress.js?v=31"></script>
@@ -101,6 +80,7 @@
 <script src="js/sidebar.js?v=31"></script>
 <script src="js/reminders.js?v=31"></script>
 <script src="js/theme.js?v=31"></script>
+<script src="js/settings.js?v=31"></script>
 <script src="js/srs-flashcards.js?v=31"></script>
 <script src="js/drills.js?v=31"></script>
 <script src="js/grammar-checker.js?v=31"></script>
@@ -109,6 +89,9 @@
 <script src="js/review-view.js?v=31"></script>
 <script src="js/ielts.js?v=31"></script>
 <script src="js/dashboard.js?v=31"></script>
+<script src="js/home.js?v=31"></script>
+<script src="js/month-view.js?v=31"></script>
+<script src="js/stats-view.js?v=31"></script>
 <script src="js/ai-tutor.js?v=31"></script>
 <script src="js/router.js?v=31"></script>
 <script src="js/daily-challenge.js?v=31"></script>

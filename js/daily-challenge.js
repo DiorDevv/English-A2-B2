@@ -6,10 +6,7 @@
   const QUESTIONS_PER_DAY=5;
   const LOG_KEY='dailyLog';            // {"2026-10-11": {score, total}}
 
-  const todayKey=()=>{
-    const d=new Date();
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  };
+  const todayKey=()=>dayKey();
   const getLog=()=>(typeof gll==='function'&&gll(LOG_KEY))||{};
   const saveLog=log=>{if(typeof sll==='function')sll(LOG_KEY,log)};
 
@@ -19,8 +16,7 @@
     const d=new Date();
     if(!log[todayKey()])d.setDate(d.getDate()-1);   // today not done yet: count up to yesterday
     for(;;){
-      const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      if(!log[k])break;
+      if(!log[dayKey(d)])break;
       streak++;d.setDate(d.getDate()-1);
     }
     return streak;
@@ -38,19 +34,12 @@
     };
   }
 
-  async function loadMonth(m){
-    if(typeof window.fetchMonth==='function')return window.fetchMonth(m);
-    const r=await fetch('/data/lessons-month-'+m+'.json');
-    if(!r.ok)throw new Error('Darslar yuklanmadi');
-    return r.json();
-  }
-
   async function buildQuestions(){
     const index=window.ALL_LESSONS_DATA||[];
     const done=(typeof getDone==='function'?getDone():[]).filter(id=>index.some(l=>l.id===id));
     const lessonIds=done.length?done:[1];
     const months=[...new Set(lessonIds.map(id=>(index.find(l=>l.id===id)||{}).month||1))];
-    const lessons=(await Promise.all(months.map(loadMonth))).flat().filter(l=>lessonIds.includes(l.id));
+    const lessons=(await Promise.all(months.map(m=>getLessonMonth(m)))).flat().filter(l=>lessonIds.includes(l.id));
     const pool=[];
     lessons.forEach(l=>(l.quiz||[]).forEach(q=>{
       if(q&&q.q&&Array.isArray(q.opts)&&typeof q.a==='number')pool.push({...q,lesson:l.title});
@@ -61,47 +50,28 @@
     return pool.slice(0,QUESTIONS_PER_DAY);
   }
 
-  /* ── Dashboard card ── */
+  /* ── Bosh sahifadagi qator ── */
   window.renderDailyCard=function(el){
     if(!el)return;
-    const res=getLog()[todayKey()];
-    const streak=dailyStreak();
-    el.innerHTML=`
-      <div class="daily-card${res?' done':''}">
-        <div class="daily-ic" aria-hidden="true">${res?'✅':'🎯'}</div>
-        <div class="daily-body">
-          <div class="daily-title">Kunlik topshiriq</div>
-          <div class="daily-sub">${res
-            ?`Bugun: <strong>${res.score}/${res.total}</strong> to'g'ri · ertaga yangi savollar`
-            :`${QUESTIONS_PER_DAY} ta savol · ~2 daqiqa · o'tilgan darslardan`}</div>
-        </div>
-        ${streak?`<div class="daily-streak" title="Ketma-ket kunlar">🔥 ${streak}</div>`:''}
-        <button type="button" class="daily-btn" onclick="openDailyChallenge()">${res?'Qayta ko\'rish':'Boshlash'}</button>
-      </div>`;
+    const res=getLog()[todayKey()],streak=dailyStreak();
+    const html=`<div class="dq-row"><div><h2>Kunlik topshiriq</h2>
+        <p>${res?`Bugun ${res.total} ta savoldan ${res.score} tasi to'g'ri. Ertaga yangi savollar.`:`O'tilgan darslardan ${QUESTIONS_PER_DAY} ta savol, 2 daqiqacha.`}${streak>1?` ${streak} kun ketma-ket.`:''}</p></div>
+      <button type="button" class="btn-2" data-home="daily">${res?'Qayta ishlash':'Topshiriqni boshlash'}</button></div>`;
+    if(el._html!==html||!el.firstChild){el._html=html;el.innerHTML=html}
   };
 
-  /* ── Challenge modal ── */
+  /* ── Topshiriq oynasi ── */
   window.openDailyChallenge=async function(){
-    document.getElementById('dailyModal')?.remove();
-    const overlay=document.createElement('div');
-    overlay.id='dailyModal';
-    overlay.className='daily-overlay';
-    overlay.setAttribute('role','dialog');
-    overlay.setAttribute('aria-modal','true');
-    overlay.setAttribute('aria-label','Kunlik topshiriq');
-    overlay.innerHTML='<div class="daily-modal"><div class="daily-loading">Savollar tayyorlanmoqda…</div></div>';
-    document.body.appendChild(overlay);
-    const close=()=>{overlay.remove();document.removeEventListener('keydown',onKey)};
-    const onKey=e=>{if(e.key==='Escape')close()};
-    document.addEventListener('keydown',onKey);
-    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
-
-    let questions;
-    try{questions=await buildQuestions()}catch(e){questions=[]}
-    const box=overlay.querySelector('.daily-modal');
+    const {body,close}=openModal({
+      id:'dailyModal',title:'Kunlik topshiriq',sheet:true,
+      body:'<div class="dq-load" role="status"><span class="vh">Savollar tayyorlanmoqda</span><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>',
+      onClose(){window.renderDailyCard(document.getElementById('dailyCard'))}
+    });
+    let questions=[];
+    try{questions=await buildQuestions()}catch(e){console.warn('Kunlik topshiriq yuklanmadi:',e)}
     if(!questions.length){
-      box.innerHTML='<div class="daily-loading">Savollar topilmadi. Avval bitta darsni tugating.</div><button class="daily-btn" data-close>Yopish</button>';
-      box.querySelector('[data-close]').onclick=close;
+      body.innerHTML=`<div class="empty">${icon('warn')}<h3>Savollar yuklanmadi</h3><p>Internetni tekshirib, qayta urinib ko'ring.</p><button type="button" class="btn">Qayta urinish</button></div>`;
+      body.querySelector('.btn').addEventListener('click',()=>{close();window.openDailyChallenge()});
       return;
     }
 
@@ -109,58 +79,53 @@
     const already=getLog()[todayKey()];
 
     function renderQuestion(){
-      const q=questions[idx];
-      box.innerHTML=`
-        <div class="daily-head">
-          <div class="daily-dots">${questions.map((_,i)=>`<span class="${i<idx?'past':i===idx?'cur':''}"></span>`).join('')}</div>
-          <button type="button" class="icon-btn daily-x" aria-label="Yopish">${icon('x')}</button>
-        </div>
-        <div class="daily-lesson">${esc(q.lesson)}</div>
-        <div class="daily-q">${esc(q.q)}</div>
-        <div class="daily-opts">${q.opts.map((o,i)=>`<button type="button" class="qq-option daily-opt" data-i="${i}"><span class="qq-letter">${'ABCD'[i]||i+1}</span>${esc(o)}</button>`).join('')}</div>
-        <div class="daily-foot"></div>`;
-      box.querySelector('.daily-x').onclick=close;
-      box.querySelectorAll('.daily-opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
-      box.querySelector('.daily-opt')?.focus();
+      const q=questions[idx],{options}=questionInfo(q);
+      body.innerHTML=`
+        <div class="ticks" aria-hidden="true">${questions.map((_,i)=>`<i${i<=idx?' class="is-on"':''}></i>`).join('')}</div>
+        <p class="dq-from">${idx+1}/${questions.length}-savol, <span lang="en">${esc(q.lesson)}</span></p>
+        <h3 class="dq-q" tabindex="-1">${esc(q.q)}</h3>
+        <div class="dq-opts">${options.map((o,i)=>`<button type="button" class="option" data-i="${i}"><kbd>${'ABCD'[i]||i+1}</kbd><span>${esc(optionLabel(o))}</span></button>`).join('')}</div>
+        <div class="dq-foot" role="status"></div>`;
+      body.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i)));
+      body.scrollTop=0;
+      body.querySelector('.dq-q').focus({preventScroll:true});
     }
 
     function answer(i){
-      const q=questions[idx];
-      const opts=box.querySelectorAll('.daily-opt');
-      opts.forEach(b=>b.disabled=true);
-      opts[q.a]?.classList.add('correct-ans');
-      if(i===q.a){score++;if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}}
-      else opts[i]?.classList.add('wrong-ans');
-      const last=idx===questions.length-1;
-      const foot=box.querySelector('.daily-foot');
-      foot.innerHTML=`<button type="button" class="daily-btn">${last?'Natijani ko\'rish':'Keyingisi →'}</button>`;
-      const next=foot.querySelector('button');
-      next.onclick=()=>{if(last)finish();else{idx++;renderQuestion()}};
-      next.focus();
+      const q=questions[idx],opts=[...body.querySelectorAll('.option')],ok=i===q.a,last=idx===questions.length-1;
+      opts.forEach(b=>{b.disabled=true});
+      const mark=(b,cls,ic)=>{if(b){b.classList.add(cls);b.insertAdjacentHTML('beforeend',icon(ic))}};
+      mark(opts[q.a],'is-ok','check');
+      if(ok){score++;if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}}
+      else mark(opts[i],'is-bad','x');
+      const foot=body.querySelector('.dq-foot');
+      foot.innerHTML=`<p><b class="${ok?'is-ok':'is-bad'}">${ok?'To\'g\'ri.':`Noto'g'ri. To'g'ri javob: ${esc(optionLabel(questionInfo(q).options[q.a]))}.`}</b>${q.why?' '+esc(q.why):''}</p>
+        <button type="button" class="btn">${last?'Natijani ko\'rish':'Keyingi savol'}</button>`;
+      const next=foot.querySelector('.btn');
+      next.addEventListener('click',()=>{if(last)finish();else{idx++;renderQuestion()}});
+      next.focus({preventScroll:true});
+      next.scrollIntoView?.({block:'nearest'});
     }
 
     function finish(){
-      const total=questions.length;
+      const total=questions.length,pct=Math.round(score/total*100);
+      let xp=0;
       if(!already){
         const log=getLog();
         log[todayKey()]={score,total};
         saveLog(log);
-        if(typeof xpEngine!=='undefined'&&xpEngine.award){
-          const xp=2+score;
-          xpEngine.award('daily',xp,`Kunlik topshiriq ${score}/${total}`);
-          if(typeof markDirty==='function')markDirty();
-        }
-        if(score===total&&typeof celebrate==='function')celebrate();
+        xp=xpEngine.award('daily',2+score,`Kunlik topshiriq ${score}/${total}`);
+        if(score===total)celebrate();
       }
-      const pct=Math.round(score/total*100);
-      box.innerHTML=`
-        <div class="daily-result">
-          <div class="daily-score">${score}/${total}</div>
-          <div class="daily-msg">${pct===100?'Mukammal! 🎉':pct>=60?'Yaxshi natija! 💪':'Darslarni takrorlab, ertaga yana urinib ko\'ring 📚'}</div>
-          ${already?'<div class="daily-note">Bugungi natija avval saqlangan.</div>':`<div class="daily-note">+${2+score} XP · 🔥 ${dailyStreak()} kun ketma-ket</div>`}
-          <button type="button" class="daily-btn" data-close>Yopish</button>
+      const streak=dailyStreak();
+      body.innerHTML=`<div class="dq-end">
+          <p class="dq-score">${score}<small> / ${total}</small></p>
+          <h3 tabindex="-1">${pct===100?'Hammasi to\'g\'ri':pct>=60?'Yaxshi natija':'Darslarni takrorlab, ertaga yana urinib ko\'ring'}</h3>
+          <p class="muted">${already?`Bugungi hisobda birinchi natija qoladi: ${already.score}/${already.total}.`:[xp?`+${xp} XP`:'',streak>1?`${streak} kun ketma-ket`:''].filter(Boolean).join(', ')}</p>
+          <button type="button" class="btn">Yopish</button>
         </div>`;
-      box.querySelector('[data-close]').onclick=()=>{close();window.renderDailyCard(document.getElementById('dailyCard'))};
+      body.querySelector('.btn').addEventListener('click',close);
+      body.querySelector('h3').focus({preventScroll:true});
     }
 
     renderQuestion();

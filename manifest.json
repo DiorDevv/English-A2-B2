@@ -1,8 +1,10 @@
 {
-  "name": "English A2→B2",
-  "short_name": "English",
-  "description": "Ingliz tilini A2 dan B2 gacha o'rganing",
+  "name": "LinguaLevel: ingliz tili A1–B2",
+  "short_name": "LinguaLevel",
+  "description": "Ingliz tili grammatikasi A1 dan B2 gacha: 22 ta dars",
+  "lang": "uz",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0e1514",
   "theme_color": "#0e1514",

@@ -1,0 +1,126 @@
+/* ── Admin panel ── (tokens, base, components dan keyin) */
+.adm-top{position:sticky;top:0;z-index:var(--z-nav);background:var(--c-bg);border-bottom:1px solid var(--c-line);padding-top:var(--sat)}
+.adm-top-in{display:flex;align-items:center;gap:8px;max-width:1440px;min-height:var(--h-top);margin:0 auto;padding:0 var(--gutter)}
+.adm-brand{margin-right:auto;font-size:18px;font-weight:650;font-stretch:var(--fx-wide);letter-spacing:-.02em;white-space:nowrap}
+.adm-me{min-width:0;overflow:hidden;color:var(--c-text-2);font-size:var(--fs-s);text-overflow:ellipsis;white-space:nowrap}
+.adm-link{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 12px;border:0;border-radius:var(--r-s);background:none;color:var(--c-text);font-size:var(--fs-s);font-weight:550;text-decoration:none;white-space:nowrap}
+.adm-link:hover{background:var(--c-surface-2)}
+.adm{width:100%;max-width:1440px;margin:0 auto;padding:32px var(--gutter) 72px}
+.adm h1{font-size:var(--fs-2xl)}
+.adm h2{font-size:var(--fs-l)}
+.adm .sec{margin-top:48px}
+.adm .sec>h2{margin-bottom:16px}
+
+/* Ko'rsatkichlar: karta emas, chiziq bilan ajratilgan qator */
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:28px;border-block:1px solid var(--c-line);overflow:hidden}
+.adm-stats>div{margin-left:-1px;padding:20px 24px;border-left:1px solid var(--c-line)}
+.adm-stats>div:first-child{padding-left:1px}
+.adm-stats dt{color:var(--c-text-2);font-size:var(--fs-s)}
+.adm-stats dd{font-size:32px;font-weight:600;font-stretch:var(--fx-title);line-height:1.25;font-variant-numeric:tabular-nums}
+.adm-stats.is-small dd{font-size:var(--fs-l);line-height:1.5}
+
+.adm-tabs{display:flex;gap:4px;margin:32px 0 24px}
+.adm-tabs button{flex:0 1 auto;min-height:48px;padding:10px 24px 0 0;border:0;border-top:3px solid var(--c-line-strong);background:none;color:var(--c-text-2);font-weight:550;text-align:left}
+.adm-tabs button:hover{color:var(--c-text)}
+.adm-tabs [aria-selected=true]{border-color:var(--c-accent-text);color:var(--c-accent-text);font-weight:650}
+
+.adm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.adm-tools .input,.adm-tools .select{width:auto;min-height:48px;padding-block:8px}
+.adm-tools .input{flex:1 1 240px;min-width:0}
+.adm-tools .btn,.adm-tools .btn-2{min-height:48px}
+.adm-sort{display:none!important}
+.adm-sel{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;border-radius:var(--r-m);background:var(--c-surface-2)}
+.adm-sel p{margin-right:auto;font-weight:600}
+.adm-count{margin:20px 0 12px;color:var(--c-text-2);font-size:var(--fs-s)}
+
+/* Jadval */
+.adm-table td{padding:8px 16px 8px 0;vertical-align:middle;font-size:var(--fs-s)}
+.adm-table th{padding-bottom:4px;white-space:nowrap;vertical-align:middle}
+.adm-table tbody tr:hover{background:var(--c-surface)}
+.adm-table tr.is-sel{background:var(--c-surface-2)}
+.adm-table .c-mail{overflow-wrap:anywhere;color:var(--c-text-2)}
+.adm-table .c-act{white-space:nowrap;text-align:right;padding-right:0}
+.adm-table .c-act .icon-btn{display:inline-grid;vertical-align:middle}
+.adm-table .select{width:auto;min-height:var(--tap);padding:6px 10px;font-size:var(--fs-s)}
+.th-sort{display:inline-flex;align-items:center;gap:4px;min-height:var(--tap);border:0;background:none;color:inherit;font-weight:inherit}
+.th-sort:hover{color:var(--c-text)}
+.th-sort .ic{width:16px;height:16px;opacity:0}
+[aria-sort] .th-sort{color:var(--c-accent-text)}
+[aria-sort] .th-sort .ic{opacity:1}
+[aria-sort=ascending] .th-sort .ic{transform:rotate(180deg)}
+.adm-name{min-height:var(--tap);border:0;background:none;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.adm-name:hover{text-decoration:underline;text-underline-offset:.25em}
+.adm-check{display:grid;place-items:center;width:var(--tap);height:var(--tap);margin-left:-12px;cursor:pointer}
+.adm-check input{width:20px;height:20px;accent-color:var(--c-accent-line);cursor:pointer}
+.adm-pages{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:24px}
+.adm-pages button{min-width:var(--tap);min-height:var(--tap);padding:0 10px;border:1px solid transparent;border-radius:var(--r-s);background:none;font-size:var(--fs-s);font-weight:550;font-variant-numeric:tabular-nums}
+.adm-pages button:hover:not(:disabled){background:var(--c-surface-2)}
+.adm-pages [aria-current]{border-color:var(--c-accent-text);color:var(--c-accent-text)}
+.adm-pages :disabled{color:var(--c-line-strong);cursor:default}
+.adm-pages .icon-btn{display:grid;padding:0}
+.adm-load{display:grid;gap:12px;margin-top:24px}
+
+/* Analitika */
+.adm-trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px}
+.adm-trends h3{font-size:var(--fs-m)}
+.adm-trends h3+p{color:var(--c-text-2);font-size:var(--fs-s)}
+.adm-bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:16px;border-bottom:1px solid var(--c-line-strong)}
+.adm-bars i{flex:1;height:var(--v);min-height:0;background:var(--c-accent-text)}
+.adm-bars i:hover{background:var(--c-text)}
+.adm-axis{display:flex;justify-content:space-between;margin-top:6px;color:var(--c-text-2);font-size:var(--fs-xs)}
+.adm-lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:64px}
+.adm-lessons li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--c-line)}
+.adm-lessons .progress{grid-column:1/-1}
+.adm-lessons b{font-weight:550}
+.adm-lessons small{display:block;color:var(--c-text-2);font-size:var(--fs-xs)}
+
+/* Foydalanuvchi sahifasi */
+.adm>.btn-text{margin-left:-4px}
+.adm-user{margin-top:20px;overflow-wrap:anywhere}
+.adm-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;color:var(--c-text-2)}
+.adm-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.adm-log li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--c-line)}
+.adm-log .grow{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.adm-log small{color:var(--c-text-2);font-size:var(--fs-s)}
+
+/* Oynadagi forma */
+.adm-form{display:grid;gap:18px}
+.adm-form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adm-err{margin-top:16px;color:var(--c-bad)}
+.adm-err:empty{display:none}
+
+/* Tor ekran: har foydalanuvchi alohida karta, sarlavha o'rniga data-label */
+@media(max-width:1080px){
+  .adm-sort{display:block!important}
+  .adm-table,.adm-table tbody{display:block}
+  .adm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .adm-table tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+  .adm-table tr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-content:start;padding:16px 18px;border-radius:var(--r-l);background:var(--c-surface)}
+  .adm-table tr.is-sel{box-shadow:inset 0 0 0 2px var(--c-accent-text);background:var(--c-surface)}
+  .adm-table td{display:block;min-width:0;padding:0;border:0}
+  .adm-table td[data-label]::before{content:attr(data-label);display:block;color:var(--c-text-2);font-size:var(--fs-xs)}
+  .adm-table .c-check{position:absolute;top:12px;right:6px}
+  .adm-check{margin:0}
+  .adm-table .c-name{grid-column:1/-1;padding-right:44px}
+  .adm-table .c-mail{grid-column:1/-1;margin-top:-12px}
+  .adm-table .c-act{grid-column:1/-1;margin:-8px -10px -8px 0}
+}
+@media(max-width:760px){
+  .adm{padding-top:24px}
+  .adm-me,.adm-link .t{display:none}
+  .adm-link{padding:0;width:var(--tap);justify-content:center}
+  .adm-link .ic{width:22px;height:22px}
+  .adm-stats{grid-template-columns:1fr 1fr}
+  .adm-stats>div,.adm-stats>div:first-child{margin-top:-1px;padding:14px 16px;border-top:1px solid var(--c-line)}
+  .adm-stats>div:last-child:nth-child(odd){grid-column:1/-1}
+  .adm-stats dd{font-size:var(--fs-xl)}
+  .adm-tabs button{flex:1;padding-right:8px}
+  .adm-tools{align-items:stretch}
+  .adm-tools .select{padding-inline:8px}
+  .adm-tools>*{flex:1 1 calc(50% - 6px)!important;min-width:0}
+  .adm-tools>:is(.input,.adm-sort){flex-basis:100%!important}
+  .adm-tools .btn,.adm-tools .btn-2{padding-inline:12px}
+  .adm-sel p{flex-basis:100%}
+  .adm-form .two{grid-template-columns:1fr}
+}
+@media(min-width:761px){.adm-link .ic{display:none}.adm-link.is-icon .ic{display:block}}

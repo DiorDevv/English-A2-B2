@@ -148,7 +148,8 @@ English-A2-B2/
 ├── js/
 │   ├── config.js, api.js     # Sozlamalar, API chaqiruvlari, esc()
 │   ├── router.js, state.js   # SPA routing va holat
-│   ├── lesson-view.js        # Dars, mashq, test
+│   ├── lesson-player.js      # Dars pleyeri: qobiq, bosqichlar yo'lagi
+│   ├── lesson-steps.js       # 8 bosqich ekrani (qoida, so'zlar, mashq, test, natija…)
 │   ├── speaking-view.js      # Speaking (ovoz yozish, baho)
 │   ├── ai-tutor.js           # AI o'qituvchi
 │   ├── srs-flashcards.js     # Leitner kartochkalar
