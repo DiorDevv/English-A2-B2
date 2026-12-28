@@ -67,6 +67,7 @@ function getStartLesson(){
   return done.length?Math.max(...done):1;
 }
 function isLessonLocked(id){
+  if(isDone(id))return false; // tugatilgan dars hech qachon qulflanmaydi
   const start=getStartLesson();
   if(id<=start)return false;
   return !isDone(id-1);

@@ -235,6 +235,14 @@ describe('tozalashdan bexabar ochiq sahifa', () => {
 });
 
 describe('tozalash bo\'lmaganda', () => {
+  it('tugatilgan dars boshlash darsidan keyin bo\'lsa ham ochiq qoladi', async () => {
+    const server = resetServer({ startLesson: 1, done: [1, 2, 4], progress: { done: [1, 2, 4] } });
+    const app = await open(server, { eng_done: [1, 2, 4] });
+    await app.advance(MIN);
+    expect(app.get('eng_startLesson')).toBe('1');
+    expect([3, 4, 5, 6].map(id => app.run(`isLessonLocked(${id})`))).toEqual([false, false, false, true]);
+  });
+
   it('so\'rovda resetAt yo\'q va lokal natija avvalgidek birlashadi', async () => {
     const server = resetServer({ done: [5], progress: { done: [5], stats: { scores: { 5: 50 } } } });
     const app = await open(server);
