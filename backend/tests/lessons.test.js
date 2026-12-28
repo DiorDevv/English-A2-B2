@@ -36,6 +36,15 @@ describe('ALL_LESSONS (backend config)', () => {
   });
 });
 
+describe('ALL_LESSONS va js/lessons-data.js INDEX', () => {
+  it('dars nomlari va oylari bir xil', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../../js/lessons-data.js'), 'utf-8');
+    const index = new Function(`return ${src.match(/var INDEX=(\[[\s\S]*?\n\]);/)[1]}`)();
+    expect(ALL_LESSONS).toEqual(index.map(l => ({ id: l.id, title: l.title, m: l.month })));
+    expect(ALL_LESSONS[11].title).toBe('Present Perfect vs Past Simple');
+  });
+});
+
 describe('data/lessons.json', () => {
   const jsonPath = path.resolve(__dirname, '../../data/lessons.json');
   let lessons;

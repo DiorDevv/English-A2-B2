@@ -281,4 +281,19 @@ r.get('/me',auth,async(req,res)=>{
   }catch{res.json({user:null})}
 });
 
+r.put('/profile',auth,[
+  body('name').isString().bail().trim().isLength({min:1,max:60})
+],async(req,res)=>{
+  try{
+    const err=validationResult(req);
+    if(!err.isEmpty()) return res.status(400).json({error:'Ism 1–60 belgidan iborat bo\'lsin'});
+    const u=await pool.query(`UPDATE users SET name=$1,updated_at=NOW() WHERE id=$2 RETURNING ${PUBLIC_USER_COLUMNS}`,[req.body.name,req.user.id]);
+    if(!u.rows.length) return res.status(401).json({error:'Foydalanuvchi topilmadi'});
+    res.json({user:u.rows[0]});
+  }catch(e){
+    logger.error('Profile update error:',e);
+    res.status(500).json({error:'Server xatoligi'});
+  }
+});
+
 export default r;
