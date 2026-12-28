@@ -63,28 +63,12 @@ const xpEngine = (() => {
 
   function showXpPopup(text, detail) {
     const el = document.createElement('div');
-    el.style.cssText = `
-      position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
-      z-index:9999;background:linear-gradient(135deg,#C9A96E,#E8C98A);
-      color:#08090C;padding:14px 28px;border-radius:16px;
-      font-family:'DM Sans',sans-serif;font-weight:700;font-size:18px;
-      box-shadow:0 8px 32px rgba(201,169,110,.4);
-      pointer-events:none;text-align:center;transition:all .5s cubic-bezier(.34,1.56,.64,1);
-    `;
+    el.className = 'xp-pop';
+    el.setAttribute('role', 'status');
     el.textContent = text;
-    if (detail) {
-      const sub = document.createElement('div');
-      sub.style.cssText = 'font-size:11px;font-weight:400;opacity:.7;margin-top:2px';
-      sub.textContent = detail;
-      el.appendChild(sub);
-    }
+    if (detail) el.appendChild(document.createElement('small')).textContent = detail;
     document.body.appendChild(el);
-    requestAnimationFrame(() => { el.style.transform = 'translate(-50%,-50%) scale(1)'; el.style.opacity = '1' });
-    setTimeout(() => {
-      el.style.transform = 'translate(-50%,-70%) scale(.8)';
-      el.style.opacity = '0';
-      setTimeout(() => el.remove(), 500);
-    }, 1500);
+    setTimeout(() => el.remove(), 2000);
   }
 
   const LEVELS = [

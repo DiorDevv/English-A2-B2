@@ -132,39 +132,38 @@ function showAchievementsModal() {
 
   modal = document.createElement('div');
   modal.id = 'achModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
 
   const groups = [
-    { title: '📚 Darslar', items: ACHIEVEMENTS.filter(a => ['first_lesson','five_lessons','ten_lessons','all_lessons','month1','month2','month3','month4'].includes(a.id)) },
-    { title: '🎯 Test & Speaking', items: ACHIEVEMENTS.filter(a => ['perfect_quiz','quiz_10','first_speak','speak_10','srs_50','srs_200','writing_5'].includes(a.id)) },
-    { title: '🔥 Streak & XP', items: ACHIEVEMENTS.filter(a => ['streak_3','streak_7','streak_30','xp_500','xp_1000','goals_done'].includes(a.id)) },
+    { title: 'Darslar', items: ACHIEVEMENTS.filter(a => ['first_lesson','five_lessons','ten_lessons','all_lessons','month1','month2','month3','month4'].includes(a.id)) },
+    { title: 'Test & Speaking', items: ACHIEVEMENTS.filter(a => ['perfect_quiz','quiz_10','first_speak','speak_10','srs_50','srs_200','writing_5'].includes(a.id)) },
+    { title: 'Streak & XP', items: ACHIEVEMENTS.filter(a => ['streak_3','streak_7','streak_30','xp_500','xp_1000','goals_done'].includes(a.id)) },
   ];
 
   modal.innerHTML = `
-    <div style="max-width:560px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:panelIn .3s ease">
+    <div style="max-width:560px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border-radius:20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:20px 20px 0 0">
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-size:15px;font-weight:600;color:var(--text)">🏆 Yutuqlar</span>
-          <span style="font-size:11px;background:var(--bg4);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">${stats.earned}/${stats.total}</span>
-          <span style="font-size:11px;background:rgba(201,169,110,.1);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">⭐ ${s} XP</span>
+          <h2>Yutuqlar</h2>
+          <span style="font-size:var(--fs-xs);background:var(--bg4);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">${stats.earned}/${stats.total}</span>
+          <span style="font-size:var(--fs-xs);background:color-mix(in srgb,var(--c-accent-text) 12%,transparent);padding:3px 10px;border-radius:10px;color:var(--gold);font-weight:600">${s} XP</span>
         </div>
-        <button class="toolbar-btn" onclick="document.getElementById('achModal')?.remove()" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">✕</button>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('achModal')?.remove()">${icon('x')}</button>
       </div>
       <div style="padding:1rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:1rem">
         ${groups.map(g => `
-          <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:16px;padding:1rem 1.2rem">
-            <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.6rem">${g.title}</div>
+          <div style="background:var(--bg3);border-radius:16px;padding:1rem 1.2rem">
+            <div style="font-size:var(--fs-s);font-weight:600;color:var(--gold);margin-bottom:.6rem">${g.title}</div>
             <div style="display:flex;flex-direction:column;gap:6px">
               ${g.items.map(a => {
                 const isEarned = earned.includes(a.id);
-                return `<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:${isEarned ? 'rgba(74,222,128,.06)' : 'var(--bg4)'};border:1px solid ${isEarned ? 'rgba(74,222,128,.12)' : 'transparent'};opacity:${isEarned ? 1 : .45}">
-                  <span style="font-size:20px">${isEarned ? a.icon : '🔒'}</span>
+                return `<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;border:1px solid ${isEarned ? 'var(--c-ok)' : 'var(--c-line)'}">
+                  <span style="font-size:var(--fs-xl)">${isEarned ? a.icon : icon('lock','muted')}</span>
                   <div style="flex:1;min-width:0">
-                    <div style="font-size:13px;font-weight:600;color:${isEarned ? 'var(--text)' : 'var(--text3)'}">${a.title}</div>
-                    <div style="font-size:11px;color:var(--text3)">${a.desc}</div>
+                    <div style="font-size:var(--fs-s);font-weight:600;color:${isEarned ? 'var(--text)' : 'var(--text3)'}">${a.title}</div>
+                    <div style="font-size:var(--fs-xs);color:var(--text3)">${a.desc}</div>
                   </div>
-                  <span style="font-size:10px;background:${isEarned ? 'rgba(201,169,110,.12)' : 'var(--bg3)'};padding:2px 8px;border-radius:6px;color:var(--gold);font-weight:600;white-space:nowrap">+${a.xp} XP</span>
-                  ${isEarned ? '<span style="font-size:14px">✅</span>' : ''}
+                  <span style="font-size:var(--fs-xs);color:${isEarned ? 'var(--gold)' : 'var(--text3)'};font-weight:600;white-space:nowrap">+${a.xp} XP</span>
                 </div>`;
               }).join('')}
             </div>
@@ -182,14 +181,14 @@ function showLeaderboardModal() {
 
   modal = document.createElement('div');
   modal.id = 'lbModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
   modal.innerHTML = `
-    <div style="max-width:480px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:panelIn .3s ease">
+    <div style="max-width:480px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border-radius:20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:20px 20px 0 0">
-        <span style="font-size:15px;font-weight:600;color:var(--text)">🏆 Reyting</span>
-        <button class="toolbar-btn" onclick="document.getElementById('lbModal')?.remove()" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">✕</button>
+        <h2>Reyting</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('lbModal')?.remove()">${icon('x')}</button>
       </div>
-      <div id="lbContent" style="padding:1rem 1.4rem;text-align:center;color:var(--text3);font-size:13px">
+      <div id="lbContent" style="padding:1rem 1.4rem;text-align:center;color:var(--text3);font-size:var(--fs-s)">
         <div class="di-dot" style="margin:0 auto 8px"></div>
         Yuklanmoqda...
       </div>
@@ -214,18 +213,18 @@ function showLeaderboardModal() {
       const myXp = d.myXp || 0;
       const myRank = d.myRank || '-';
       el.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding:8px 12px;background:var(--bg4);border:1px solid var(--border2);border-radius:12px">
-          <span style="font-size:12px;color:var(--text3)">Sizning reytingingiz</span>
-          <span style="font-size:14px;font-weight:700;color:var(--gold)}">#${myRank} · ⭐ ${myXp} XP</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding:8px 12px;background:var(--bg4);border-radius:12px">
+          <span style="font-size:var(--fs-s);color:var(--text3)">Sizning reytingingiz</span>
+          <span style="font-size:var(--fs-m);font-weight:700;color:var(--gold)">#${myRank} · ${myXp} XP</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:4px">
           ${(d.leaderboard || []).map((u, i) => {
             const isMe = u.id === (() => { try { return JSON.parse(localStorage.getItem('eng_user') || '{}').id } catch { return null } })();
-            return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:${isMe ? 'rgba(201,169,110,.08)' : 'transparent'};border:1px solid ${isMe ? 'rgba(201,169,110,.15)' : 'transparent'}">
-              <span style="font-size:16px;min-width:28px;text-align:center;font-weight:700;color:${i < 3 ? 'var(--gold)' : 'var(--text3)'}">${i < 3 ? top3[i] : '#' + (i + 1)}</span>
-              <span style="font-size:14px;font-weight:600;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name || 'Student')}</span>
-              <span style="font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(45,212,176,.08);color:var(--teal);font-weight:600">${esc(u.level || 'A2')}</span>
-              <span style="font-size:12px;color:var(--gold);font-weight:700;font-family:var(--font-mono);min-width:60px;text-align:right">⭐ ${u.xp || 0}</span>
+            return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:${isMe ? 'color-mix(in srgb,var(--c-accent-text) 12%,transparent)' : 'transparent'};border:1px solid ${isMe ? 'color-mix(in srgb,var(--c-accent-text) 15%,transparent)' : 'transparent'}">
+              <span style="font-size:var(--fs-m);min-width:28px;text-align:center;font-weight:700;color:${i < 3 ? 'var(--gold)' : 'var(--text3)'}">${i < 3 ? top3[i] : '#' + (i + 1)}</span>
+              <span style="font-size:var(--fs-m);font-weight:600;color:var(--text);flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name || 'Student')}</span>
+              <span style="font-size:var(--fs-xs);padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--c-ok) 12%,transparent);color:var(--teal);font-weight:600">${esc(u.level || 'A2')}</span>
+              <span style="font-size:var(--fs-s);color:var(--gold);font-weight:700;min-width:60px;text-align:right">${u.xp || 0}</span>
             </div>`;
           }).join('') || '<div style="text-align:center;padding:2rem;color:var(--text3)">Hali reyting yo\'q</div>'}
         </div>`;

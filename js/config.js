@@ -9,11 +9,11 @@ const CFG = {
     lessons: 1, speaking: 2, srs: 10, quiz: 1, writing: 1,
   },
   THEMES: [
-    { id: 'gold', label: 'Oltin', clr: '#C9A96E', icon: '✨' },
-    { id: 'emerald', label: 'Zumrad', clr: '#34D399', icon: '💚' },
-    { id: 'royal', label: 'Binafsha', clr: '#A78BFA', icon: '💜' },
-    { id: 'ruby', label: 'Yoqut', clr: '#FB7185', icon: '❤️' },
-    { id: 'sapphire', label: 'Safir', clr: '#60A5FA', icon: '💙' },
+    { id: 'gold', label: 'Oltin', clr: '#e9bd62' },
+    { id: 'emerald', label: 'Zumrad', clr: '#6fd3b4' },
+    { id: 'royal', label: 'Binafsha', clr: '#bdabf6' },
+    { id: 'ruby', label: 'Yoqut', clr: '#f597b4' },
+    { id: 'sapphire', label: 'Safir', clr: '#93bff5' },
   ],
   // Single source of truth for the 4-month course structure.
   MONTHS: {

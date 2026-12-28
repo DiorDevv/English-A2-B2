@@ -169,7 +169,7 @@
     const area = document.getElementById('tutorChatArea');
     if (!area) return;
     if (!messages.length) {
-      area.innerHTML = '<div class="tutor-empty"><div class="tutor-empty-icon">🤖</div><div class="tutor-empty-text">Salom! Ingliz tilida suhbatlashamiz.<br>Nima haqida gaplashamiz?</div></div>';
+      area.innerHTML = '<div class="tutor-empty"><div class="tutor-empty-text">Salom! Ingliz tilida suhbatlashamiz.<br>Nima haqida gaplashamiz?</div></div>';
       return;
     }
     area.innerHTML = messages.map(m => {
@@ -200,7 +200,7 @@
     const inp = document.getElementById('tutorInput');
     if (btn) {
       btn.disabled = isSending;
-      btn.textContent = isSending ? '⏳' : '➡️';
+      btn.classList.toggle('is-busy', isSending);
     }
     if (inp) inp.disabled = isSending;
   }
@@ -223,7 +223,7 @@
       recognition.continuous = false;
       isListening = true;
       const btn = document.getElementById('tutorMicBtn');
-      if (btn) { btn.classList.add('tutor-recording'); btn.textContent = '⏹' }
+      if (btn) { btn.classList.add('tutor-recording'); btn.innerHTML = icon('stop') }
       const inp = document.getElementById('tutorInput');
       if (inp) inp.placeholder = 'Gapiryapsiz...';
 
@@ -239,7 +239,7 @@
       recognition.onend = () => {
         isListening = false;
         const btn2 = document.getElementById('tutorMicBtn');
-        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.textContent = '🎤' }
+        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.innerHTML = icon('mic') }
         if (inp) inp.placeholder = 'Inglizcha yozing...';
         if (finalText.trim()) sendMessage(finalText.trim());
         recognition = null;
@@ -247,7 +247,7 @@
       recognition.onerror = () => {
         isListening = false;
         const btn2 = document.getElementById('tutorMicBtn');
-        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.textContent = '🎤' }
+        if (btn2) { btn2.classList.remove('tutor-recording'); btn2.innerHTML = icon('mic') }
         if (inp) inp.placeholder = 'Inglizcha yozing...';
         if (finalText.trim()) sendMessage(finalText.trim());
         recognition = null;
@@ -263,7 +263,7 @@
     if (recognition) { try { recognition.stop() } catch(e) {console.warn('Mic stop error:',e)}; recognition = null }
     isListening = false;
     const btn = document.getElementById('tutorMicBtn');
-    if (btn) { btn.classList.remove('tutor-recording'); btn.textContent = '🎤' }
+    if (btn) { btn.classList.remove('tutor-recording'); btn.innerHTML = icon('mic') }
   }
 
   /* ── Modal ── */
@@ -288,15 +288,14 @@
       <div class="tutor-panel">
         <div class="tutor-header">
           <div class="tutor-header-left">
-            <span class="tutor-header-icon">🤖</span>
             <div>
               <div class="tutor-header-title">AI Tutor</div>
               <div class="tutor-header-sub">${getLessonName(selectedLessonId)}</div>
             </div>
           </div>
           <div class="tutor-header-actions">
-            <button class="tutor-header-btn" onclick="clearTutorChat()" title="Tozalash">🗑</button>
-            <button class="tutor-header-btn" onclick="closeTutor()" title="Yopish">✕</button>
+            <button type="button" class="icon-btn" onclick="clearTutorChat()" aria-label="Suhbatni tozalash">${icon('trash')}</button>
+            <button type="button" class="icon-btn" aria-label="Yopish" onclick="closeTutor()">${icon('x')}</button>
           </div>
         </div>
 
@@ -309,7 +308,7 @@
               <span>${m.label}</span>
             </button>
           `).join('')}
-          <select class="tutor-lesson-select" id="tutorLessonSelect" onchange="switchTutorLesson(parseInt(this.value))">
+          <select class="tutor-lesson-select" id="tutorLessonSelect" aria-label="Dars" onchange="switchTutorLesson(parseInt(this.value))">
             <option value="">${selectedMode === 'practice' ? 'Dars tanlang...' : '— Dars bog\'lanmagan —'}</option>
             ${lessons.map(l => `<option value="${l.id}" ${l.id === selectedLessonId ? 'selected' : ''}>${l.title}</option>`).join('')}
           </select>
@@ -318,10 +317,10 @@
         <div class="tutor-chat-area" id="tutorChatArea"></div>
 
         <div class="tutor-input-bar">
-          <button class="tutor-mic-btn" id="tutorMicBtn" onclick="toggleTutorMic()" title="Ovozli kiritish">🎤</button>
-          <textarea class="tutor-input" id="tutorInput" placeholder="Inglizcha yozing..." rows="1"
+          <button class="tutor-mic-btn" id="tutorMicBtn" onclick="toggleTutorMic()" aria-label="Ovozli kiritish">${icon('mic')}</button>
+          <textarea class="tutor-input" id="tutorInput" placeholder="Inglizcha yozing..." aria-label="Xabar" rows="1"
             onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendTutorMessage()}"></textarea>
-          <button class="tutor-send-btn" id="tutorSendBtn" onclick="sendTutorMessage()">➡️</button>
+          <button class="tutor-send-btn" id="tutorSendBtn" onclick="sendTutorMessage()" aria-label="Yuborish">${icon('next')}</button>
         </div>
       </div>`;
     document.body.appendChild(modal);
@@ -381,10 +380,12 @@
   /* ── Fab ── */
   function createFab() {
     if (document.getElementById('tutorFab')) return;
-    const fab = document.createElement('div');
+    const fab = document.createElement('button');
+    fab.type = 'button';
     fab.id = 'tutorFab';
     fab.className = 'tutor-fab';
-    fab.innerHTML = '<span class="tutor-fab-icon">🤖</span>';
+    fab.setAttribute('aria-label', 'AI Tutor bilan suhbat');
+    fab.innerHTML = icon('chat');
     fab.onclick = openTutor;
     document.body.appendChild(fab);
   }

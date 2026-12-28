@@ -3,7 +3,7 @@ function celebrate(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const el=document.createElement('div');
   el.className='celebration';
-  const colors=['#C9A96E','#4ADE80','#2DD4B0','#F07A5A','#9B8FE8','#F0B429'];
+  const colors=['var(--c-accent-text)','var(--c-text)','var(--c-line-strong)'];
   for(let i=0;i<80;i++){
     const p=document.createElement('div');
     p.className='confetti';

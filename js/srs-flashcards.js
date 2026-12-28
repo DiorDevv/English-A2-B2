@@ -28,29 +28,29 @@ function showVocabCards(){
     const html=`
       <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:85vh;overflow-y:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-          <span style="font-size:14px;font-weight:600">📖 Flashcards</span>
-          <button class="toolbar-btn" onclick="document.getElementById('vocabModal')?.remove()">✕</button>
+          <h2>Flashcards</h2>
+          <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('vocabModal')?.remove()">${icon('x')}</button>
         </div>
-        <div style="text-align:center;margin-bottom:.8rem;font-size:11px;color:var(--text3)">${idx+1}/${total} · Bilaman: ${known}/${total}</div>
+        <div style="text-align:center;margin-bottom:.8rem;font-size:var(--fs-xs);color:var(--text3)">${idx+1}/${total} · Bilaman: ${known}/${total}</div>
         <div class="vocab-card ${flipped?'flipped':''}" id="vocabCard" onclick="document.getElementById('vocabCard').classList.toggle('flipped')">
           <div class="vocab-card-inner">
-            <div class="vocab-card-front"><div style="font-size:1.4rem;font-weight:700;margin-bottom:4px">${v.word}</div><div style="font-size:11px;color:var(--text3)">${v.pos}</div></div>
-            <div class="vocab-card-back"><div style="font-size:13px;margin-bottom:6px">${v.def}</div><div style="font-size:12px;color:var(--teal);font-style:italic">"${v.ex}"</div></div>
+            <div class="vocab-card-front"><div style="font-size:var(--fs-xl);font-weight:700;margin-bottom:4px">${v.word}</div><div style="font-size:var(--fs-xs);color:var(--text3)">${v.pos}</div></div>
+            <div class="vocab-card-back"><div style="font-size:var(--fs-s);margin-bottom:6px">${v.def}</div><div style="font-size:var(--fs-s);color:var(--teal);font-style:italic">"${v.ex}"</div></div>
           </div>
         </div>
         <div style="display:flex;gap:6px;margin-top:.5rem">
-          <button class="check-btn" style="flex:1;font-size:12px;padding:10px;background:var(--green);border:none" onclick="window.__vocabAction(${idx},'known')">✅ Bilaman</button>
-          <button class="check-btn" style="flex:1;font-size:12px;padding:10px;background:transparent;color:var(--coral);border:1px solid var(--coral)" onclick="window.__vocabAction(${idx},'review')">🔄 Yana o'rganaman</button>
+          <button class="check-btn" style="flex:1;font-size:var(--fs-s);padding:10px;" onclick="window.__vocabAction(${idx},'known')">✅ Bilaman</button>
+          <button class="check-btn" style="flex:1;font-size:var(--fs-s);padding:10px;background:transparent;color:var(--coral);border:1px solid var(--coral)" onclick="window.__vocabAction(${idx},'review')">🔄 Yana o'rganaman</button>
         </div>
         <div style="display:flex;gap:6px;margin-top:6px">
           <button class="toolbar-btn" style="flex:1" onclick="window.__vocabNav(-1)" ${idx===0?'disabled':''}>◀ Oldingi</button>
           <button class="toolbar-btn" style="flex:1" onclick="window.__vocabNav(1)" ${idx>=total-1?'disabled':''}>Keyingi ▶</button>
         </div>
-        <div style="margin-top:.5rem;height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden"><div style="height:100%;width:${(known/total*100)}%;background:var(--green);border-radius:2px;transition:width.3s"></div></div>
-        <button class="toolbar-btn" style="width:100%;margin-top:6px;color:var(--text3);font-size:11px" onclick="document.getElementById('vocabModal')?.remove();renderTheory()">Darsga qaytish</button>
+        <div style="margin-top:.5rem;height:4px;background:var(--c-line);border-radius:2px;overflow:hidden"><div style="height:100%;width:${(known/total*100)}%;background:var(--green);border-radius:2px;transition:width .3s"></div></div>
+        <button class="toolbar-btn" style="width:100%;margin-top:6px;color:var(--text3);font-size:var(--fs-xs)" onclick="document.getElementById('vocabModal')?.remove();renderTheory()">Darsga qaytish</button>
       </div>`;
     let modal=document.getElementById('vocabModal');
-    if(!modal){modal=document.createElement('div');modal.id='vocabModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal);}
+    if(!modal){modal=document.createElement('div');modal.id='vocabModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal);}
     modal.innerHTML=`<div style="max-width:420px;width:100%">${html}</div>`;
     modal.onclick=e=>{if(e.target===modal)modal.remove()};
   }
@@ -119,28 +119,28 @@ function srsShowCard(){
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:85vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-        <span style="font-size:14px;font-weight:600">🧠 Spaced Repetition</span>
-        <button class="toolbar-btn" onclick="document.getElementById('srsModal')?.remove()">✕</button>
+        <h2>Spaced Repetition</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('srsModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${_srsIdx+1}/${d.length} · EF: ${c.ef.toFixed(2)} · Keyingi: ${c.interval>0?c.interval+' kun':'ertaga'}</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.5rem">${_srsIdx+1}/${d.length} · EF: ${c.ef.toFixed(2)} · Keyingi: ${c.interval>0?c.interval+' kun':'ertaga'}</div>
       <div style="background:var(--bg3);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1rem">
-        <div style="font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:6px">${c.word}</div>
-        <div style="font-size:13px;color:var(--text2);margin-bottom:6px">${def}</div>
-        ${ex?`<div style="font-size:12px;color:var(--teal);font-style:italic">"${ex}"</div>`:''}
-        <div style="font-size:11px;color:var(--text3);margin-top:8px">${lt}</div>
+        <div style="font-size:34px;font-weight:700;color:var(--text);margin-bottom:6px">${c.word}</div>
+        <div style="font-size:var(--fs-s);color:var(--text2);margin-bottom:6px">${def}</div>
+        ${ex?`<div style="font-size:var(--fs-s);color:var(--teal);font-style:italic">"${ex}"</div>`:''}
+        <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:8px">${lt}</div>
       </div>
       <div style="margin-bottom:1rem">
-        <div style="font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px;text-align:center">Qanchalik eslaysiz?</div>
-        <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:center">
-          ${[[0,'Unutdim','var(--red)'],[1,'Zo\'rg\'a','var(--red)'],[2,'Qiyin','var(--amber)'],[3,'O\'rtacha','var(--amber)'],[4,'Yaxshi','var(--teal)'],[5,'A\'lo','var(--green)']].map(([v,l,clr])=>`<button style="flex:1;min-width:46px;padding:6px 4px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:${clr};font-size:9px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1);text-align:center" onmouseover="this.style.background='${clr}22';this.style.borderColor='${clr}'" onmouseout="this.style.background='var(--bg3)';this.style.borderColor='var(--border2)'" onclick="_srsRate(${v},${d.length})"><div style="font-size:16px;font-weight:700">${v}</div><div>${l}</div></button>`).join('')}
+        <div style="font-size:var(--fs-xs);font-weight:600;color:var(--text);margin-bottom:8px;text-align:center">Qanchalik eslaysiz?</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${[[0,'Unutdim','var(--red)'],[1,'Zo\'rg\'a','var(--red)'],[2,'Qiyin','var(--amber)'],[3,'O\'rtacha','var(--amber)'],[4,'Yaxshi','var(--teal)'],[5,'A\'lo','var(--green)']].map(([v,l,clr])=>`<button style="flex:1 0 30%;min-height:52px;padding:6px 4px;border-radius:8px;border:1px solid var(--c-line-strong);background:var(--bg3);color:${clr};font-size:var(--fs-xs);font-weight:600;cursor:pointer;text-align:center" onclick="_srsRate(${v},${d.length})"><div style="font-size:var(--fs-m);font-weight:700">${v}</div><div>${l}</div></button>`).join('')}
         </div>
       </div>
       <div style="display:flex;gap:4px;margin-top:.5rem">
-        <button class="toolbar-btn" style="flex:1;font-size:11px" onclick="document.getElementById('srsModal')?.remove()">✕ Yopish</button>
+        <button class="toolbar-btn" style="flex:1;font-size:var(--fs-xs)" onclick="document.getElementById('srsModal')?.remove()">Yopish</button>
       </div>
     </div>`;
   let modal=document.getElementById('srsModal');
-  if(!modal){modal=document.createElement('div');modal.id='srsModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  if(!modal){modal=document.createElement('div');modal.id='srsModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
   modal.innerHTML=`<div style="max-width:440px;width:100%">${html}</div>`;
   modal.onclick=e=>{if(e.target===modal)modal.remove()};
 }
@@ -158,20 +158,20 @@ window._srsRate=function(rating,total){
 // ── SPEAKING PROGRESSION CURRICULUM ──
 function getSpeakProgressionBadge(){
   const p=getSpeakProgression();
-  const cols=['#94A3B8','#F0B429','#2DD4B0','#818CF8','#4ADE80'];
+  const cols=['var(--c-text-2)','var(--c-warn)','var(--c-ok)','var(--c-accent-text)','var(--c-ok)'];
   const w=p.level/5*100;
-  return `<div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem 1.4rem;margin-bottom:1rem">
+  return `<div style="background:var(--bg2);border-radius:var(--radius-lg);padding:1rem 1.4rem;margin-bottom:1rem">
     <div style="display:flex;align-items:center;gap:12px">
-      <span style="font-size:2rem">${p.title.split(' ')[0]}</span>
+      <span style="font-size:34px">${p.title.split(' ')[0]}</span>
       <div style="flex:1">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:4px">
+        <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text3);margin-bottom:4px">
           <span style="color:${cols[p.level-1]};font-weight:600">${p.title}</span>
           <span>${p.label}</span>
         </div>
-        <div style="height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden">
-          <div style="height:100%;width:${w}%;background:${cols[p.level-1]};border-radius:3px;transition:width.5s"></div>
+        <div style="height:5px;background:var(--c-line);border-radius:3px;overflow:hidden">
+          <div style="height:100%;width:${w}%;background:${cols[p.level-1]};border-radius:3px;transition:width .5s"></div>
         </div>
-        <div style="font-size:10px;color:var(--text3);margin-top:3px">${p.desc} · Keyingi bosqich: ${p.next}</div>
+        <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:3px">${p.desc} · Keyingi bosqich: ${p.next}</div>
       </div>
     </div>
   </div>`;
@@ -224,22 +224,22 @@ function _rShow(){
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-        <span style="font-size:13px;font-weight:600">🎯 Xatolar tahlili</span>
-        <button class="toolbar-btn" onclick="document.getElementById('qzModal')?.remove()">✕</button>
+        <h2>Xatolar tahlili</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('qzModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${_rIdx+1}/${_rCards.length} · ${c.wrongCount} marta xato · ${l?l.title:''}</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.5rem">${_rIdx+1}/${_rCards.length} · ${c.wrongCount} marta xato · ${l?l.title:''}</div>
       <div style="background:var(--bg3);border-radius:10px;padding:1rem;margin-bottom:.5rem">
-        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">${qtext||'Savol topilmadi'}</div>
-        ${qopts.length?`<div style="display:flex;flex-direction:column;gap:4px">${qopts.map((o,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);font-size:12px;color:var(--text2);${i===qcorrect?'background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)':''}"><span style="font-family:var(--font-mono);font-weight:600">${'ABCD'[i]}.</span>${o}${i===qcorrect?' ✅':''}</span></div>`).join('')}</div>`:'<div style="color:var(--text3);font-size:12px">Savol ma\'lumotlari topilmadi</div>'}
+        <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:8px">${qtext||'Savol topilmadi'}</div>
+        ${qopts.length?`<div style="display:flex;flex-direction:column;gap:4px">${qopts.map((o,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);font-size:var(--fs-s);color:var(--text2);${i===qcorrect?'background:color-mix(in srgb,var(--c-ok) 12%,transparent);border-color:color-mix(in srgb,var(--c-ok) 20%,transparent);color:var(--green)':''}"><span style="font-weight:600">${'ABCD'[i]}.</span>${o}${i===qcorrect?' ✅':''}</span></div>`).join('')}</div>`:'<div style="color:var(--text3);font-size:var(--fs-s)">Savol ma\'lumotlari topilmadi</div>'}
       </div>
       <div style="display:flex;gap:4px;justify-content:center;margin-bottom:.5rem">
-        <button class="check-btn" style="flex:1;font-size:12px;padding:8px" onclick="_rEsimda()">✅ Esimda</button>
-        <button class="check-btn" style="flex:1;font-size:12px;padding:8px;background:transparent;border:1px solid rgba(248,113,113,.3);color:var(--red)" onclick="_rYana()">🔄 Yana o'rganaman</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s);padding:8px" onclick="_rEsimda()">✅ Esimda</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s);padding:8px;background:transparent;border:1px solid color-mix(in srgb,var(--c-bad) 60%,transparent);color:var(--red)" onclick="_rYana()">🔄 Yana o'rganaman</button>
       </div>
-      <div style="font-size:10px;color:var(--text3);text-align:center">${c.wrongCount} marta xato qilingan · EF: ${c.ef.toFixed(2)}</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);text-align:center">${c.wrongCount} marta xato qilingan · EF: ${c.ef.toFixed(2)}</div>
     </div>`;
   let modal=document.getElementById('qzModal');
-  if(!modal){modal=document.createElement('div');modal.id='qzModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  if(!modal){modal=document.createElement('div');modal.id='qzModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
   modal.innerHTML=`<div style="max-width:480px;width:100%">${html}</div>`;
   modal.onclick=e=>{if(e.target===modal)modal.remove()};
 }
@@ -259,20 +259,20 @@ function renderSpeakProgress(){
   const p=getSpeakProgression();
   const els=[document.getElementById('speakProgressBadge'),document.getElementById('objSpeakProgress')].filter(Boolean);
   if(!els.length)return;
-  const cols=['#94A3B8','#F0B429','#2DD4B0','#818CF8','#4ADE80'];
+  const cols=['var(--c-text-2)','var(--c-warn)','var(--c-ok)','var(--c-accent-text)','var(--c-ok)'];
   const w=p.level/5*100;
   const html=`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;font-size:12px">
-      <span style="font-size:1.2rem">${p.title.split(' ')[0]}</span>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg3);border-radius:10px;font-size:var(--fs-s)">
+      <span style="font-size:20px">${p.title.split(' ')[0]}</span>
       <div style="flex:1">
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:3px">
+        <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text3);margin-bottom:3px">
           <span style="color:${cols[p.level-1]};font-weight:600">${p.title}</span>
           <span>${p.label}</span>
         </div>
-        <div style="height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden">
-          <div style="height:100%;width:${w}%;background:${cols[p.level-1]};border-radius:2px;transition:width.5s"></div>
+        <div style="height:4px;background:var(--c-line);border-radius:2px;overflow:hidden">
+          <div style="height:100%;width:${w}%;background:${cols[p.level-1]};border-radius:2px;transition:width .5s"></div>
         </div>
-        <div style="font-size:9px;color:var(--text3);margin-top:2px">${p.desc} · Keyingi: ${p.next}</div>
+        <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:2px">${p.desc} · Keyingi: ${p.next}</div>
       </div>
     </div>`;
   els.forEach(el=>el.innerHTML=html);

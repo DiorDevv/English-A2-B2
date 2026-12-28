@@ -77,10 +77,10 @@ let _ieltsSection = 'listening', _ieltsIdx = 0, _ieltsAnswers = {}, _ieltsSubmit
 
 function openIELTS() {
   const html = `
-    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1.2rem;max-height:90vh;overflow-y:auto" id="ieltsContainer">
+    <div style="background:var(--bg2);border-radius:var(--radius-lg);padding:1.2rem;max-height:90vh;overflow-y:auto" id="ieltsContainer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
-        <span style="font-size:15px;font-weight:700">📋 IELTS Mock Test <span style="font-size:11px;font-weight:400;color:var(--text3)">· B2 darajasiga mos</span></span>
-        <button class="toolbar-btn" onclick="document.getElementById('ieltsModal')?.remove()">✕</button>
+        <h2>IELTS Mock Test <span style="font-size:var(--fs-xs);font-weight:400;color:var(--text3)">· B2 darajasiga mos</span></h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('ieltsModal')?.remove()">${icon('x')}</button>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap">
         <button class="toolbar-btn ${_ieltsSection==='listening'?'active':''}" onclick="_ieltsSection='listening';_ieltsIdx=0;_ieltsAnswers={};_ieltsSubmitted=false;_showIELTS()">👂 Listening</button>
@@ -91,7 +91,7 @@ function openIELTS() {
       <div id="ieltsContent" style="min-height:200px"></div>
     </div>`;
   let modal = document.getElementById('ieltsModal');
-  if (!modal) { modal = document.createElement('div'); modal.id = 'ieltsModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal); }
+  if (!modal) { modal = document.createElement('div'); modal.id = 'ieltsModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal); }
   modal.innerHTML = `<div style="max-width:640px;width:100%">${html}</div>`;
   modal.onclick = e => { if (e.target === modal) modal.remove() };
   _showIELTS();
@@ -114,24 +114,24 @@ function _showIELTSReadingListening(c, section) {
   const item = section[_ieltsIdx];
   if (!item) { _showIELTSResults(c); return; }
   const isListen = _ieltsSection === 'listening';
-  const timerHtml = `<div id="ieltsTimer" style="text-align:right;font-size:12px;color:var(--gold);font-family:var(--font-mono)">⏱ ${isListen ? '10:00' : '20:00'}</div>`;
+  const timerHtml = `<div id="ieltsTimer" style="text-align:right;font-size:var(--fs-s);color:var(--gold);">⏱ ${isListen ? '10:00' : '20:00'}</div>`;
   c.innerHTML = `
     ${timerHtml}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
-      <span style="font-size:12px;font-weight:600;color:var(--text)">${item.title}</span>
-      <span style="font-size:10px;color:var(--text3)">${_ieltsIdx+1}/${section.length}</span>
+      <span style="font-size:var(--fs-s);font-weight:600;color:var(--text)">${item.title}</span>
+      <span style="font-size:var(--fs-xs);color:var(--text3)">${_ieltsIdx+1}/${section.length}</span>
     </div>
-    ${item.script ? `<div style="font-size:12px;color:var(--text3);background:var(--bg3);border-radius:8px;padding:.6rem .8rem;margin-bottom:.8rem;font-style:italic">${isListen ? '🔊' : '📖'} ${item.script}</div>` : ''}
-    <div style="font-size:13px;color:var(--text2);background:var(--bg3);border-radius:10px;padding:.8rem;margin-bottom:.8rem;line-height:1.6">${item.text || item.script || ''}</div>
+    ${item.script ? `<div style="font-size:var(--fs-s);color:var(--text3);background:var(--bg3);border-radius:8px;padding:.6rem .8rem;margin-bottom:.8rem;font-style:italic">${isListen ? '🔊' : '📖'} ${item.script}</div>` : ''}
+    <div style="font-size:var(--fs-s);color:var(--text2);background:var(--bg3);border-radius:10px;padding:.8rem;margin-bottom:.8rem;line-height:1.6">${item.text || item.script || ''}</div>
     <div style="display:flex;flex-direction:column;gap:6px">
       ${item.questions.map((q, qi) => {
         const ans = _ieltsAnswers[_ieltsIdx+'_'+qi];
-        return `<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.6rem .8rem">
-          <div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:4px">${qi+1}. ${q.q}</div>
+        return `<div style="background:var(--bg3);border-radius:10px;padding:.6rem .8rem">
+          <div style="font-size:var(--fs-s);font-weight:500;color:var(--text);margin-bottom:4px">${qi+1}. ${q.q}</div>
           <div style="display:flex;flex-direction:column;gap:3px">${q.opts.map((o, oi) =>
-            `<label style="display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;border:1px solid ${ans===oi?'var(--gold)':'var(--border2)'};cursor:pointer;font-size:12px;color:var(--text2)" onclick="_ieltsAnswers['${_ieltsIdx+'_'+qi}']=${oi};_showIELTS()">
+            `<label style="display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;border:1px solid ${ans===oi?'var(--gold)':'var(--border2)'};cursor:pointer;font-size:var(--fs-s);color:var(--text2)" onclick="_ieltsAnswers['${_ieltsIdx+'_'+qi}']=${oi};_showIELTS()">
               <input type="radio" name="ielts_q${_ieltsIdx}_${qi}" ${ans===oi?'checked':''} style="accent-color:var(--gold)">
-              <span style="font-size:10px;color:var(--text3);min-width:16px">${'ABCD'[oi]}</span>${o}
+              <span style="font-size:var(--fs-xs);color:var(--text3);min-width:16px">${'ABCD'[oi]}</span>${o}
             </label>`).join('')}</div>
         </div>`;
       }).join('')}
@@ -147,13 +147,13 @@ function _showIELTSWriting(c, section) {
   const item = section[_ieltsIdx];
   if (!item) { _showIELTSResults(c); return; }
   c.innerHTML = `
-    <div id="ieltsTimer" style="text-align:right;font-size:12px;color:var(--gold);font-family:var(--font-mono)">⏱ ${item.task === 1 ? '20:00' : '40:00'}</div>
+    <div id="ieltsTimer" style="text-align:right;font-size:var(--fs-s);color:var(--gold);">⏱ ${item.task === 1 ? '20:00' : '40:00'}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
-      <span style="font-size:12px;font-weight:600;color:var(--text)">${item.title}</span>
-      <span style="font-size:10px;color:var(--text3)">${_ieltsIdx+1}/${section.length}</span>
+      <span style="font-size:var(--fs-s);font-weight:600;color:var(--text)">${item.title}</span>
+      <span style="font-size:var(--fs-xs);color:var(--text3)">${_ieltsIdx+1}/${section.length}</span>
     </div>
-    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.8rem;line-height:1.6">${item.prompt}</div>
-    <textarea id="ieltsWritingAnswer" style="width:100%;height:200px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.8rem;color:var(--text);font-size:13px;font-family:var(--font-sans);resize:vertical" placeholder="Javobingizni yozing..."></textarea>
+    <div style="background:var(--bg3);border-radius:10px;padding:.8rem;font-size:var(--fs-s);color:var(--text2);margin-bottom:.8rem;line-height:1.6">${item.prompt}</div>
+    <textarea id="ieltsWritingAnswer" style="width:100%;height:200px;background:var(--bg3);border:1px solid var(--c-line-strong);border-radius:10px;padding:.8rem;color:var(--text);font-size:var(--fs-s);resize:vertical" placeholder="Javobingizni yozing..."></textarea>
     <div style="display:flex;gap:6px;margin-top:.8rem">
       ${_ieltsIdx > 0 ? `<button class="toolbar-btn" onclick="_ieltsIdx--;_showIELTS()">◀ Oldingi</button>` : ''}
       ${_ieltsIdx < section.length - 1 ? `<button class="check-btn" onclick="_ieltsIdx++;_showIELTS()">Keyingi ▶</button>` : `<button class="check-btn" onclick="_ieltsSubmitted=true;_showIELTS()">✓ Yakunlash</button>`}
@@ -165,10 +165,10 @@ function _showIELTSSpeaking(c, section) {
   const item = section[_ieltsIdx];
   if (!item) { _showIELTSResults(c); return; }
   c.innerHTML = `
-    <div id="ieltsTimer" style="text-align:right;font-size:12px;color:var(--gold);font-family:var(--font-mono)">⏱ ${item.time || '5:00'}</div>
-    <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:.6rem">${item.title} <span style="font-size:10px;color:var(--text3);font-weight:400">· ${item.time}</span></div>
+    <div id="ieltsTimer" style="text-align:right;font-size:var(--fs-s);color:var(--gold);">⏱ ${item.time || '5:00'}</div>
+    <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:.6rem">${item.title} <span style="font-size:var(--fs-xs);color:var(--text3);font-weight:400">· ${item.time}</span></div>
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:.8rem">
-      ${item.prompts.map((p, i) => `<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem;font-size:13px;color:var(--text2);line-height:1.5"><strong style="color:var(--gold)">${i+1}.</strong> ${p}</div>`).join('')}
+      ${item.prompts.map((p, i) => `<div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;font-size:var(--fs-s);color:var(--text2);line-height:1.5"><strong style="color:var(--gold)">${i+1}.</strong> ${p}</div>`).join('')}
     </div>
     <div style="text-align:center;margin:.8rem 0">
       <button class="check-btn" onclick="toggleSpeaking();document.getElementById('ieltsModal')?.remove();setTimeout(()=>{const s=document.getElementById('speakStatus');if(s)s.textContent='🎤 IELTS Speaking — ${item.title}'},200)">🎤 Gapirish</button>
@@ -212,14 +212,14 @@ function _showIELTSResults(c) {
     const band = ieltsBand(correct, total);
     c.innerHTML = `
       <div style="text-align:center;padding:2rem">
-        <div style="font-size:2rem;margin-bottom:.5rem">${band >= 7 ? '🎉' : band >= 5 ? '💪' : '📖'}</div>
-        <div style="font-size:28px;font-weight:800;color:var(--gold);font-family:var(--font-serif)">Band ${band}.0</div>
-        <div style="font-size:13px;color:var(--text2);margin:.5rem 0">${correct}/${total} to'g'ri (${Math.round(correct/total*100)}%)</div>
+        <div style="font-size:34px;margin-bottom:.5rem">${band >= 7 ? '🎉' : band >= 5 ? '💪' : '📖'}</div>
+        <div style="font-size:34px;font-weight:800;color:var(--gold);">Band ${band}.0</div>
+        <div style="font-size:var(--fs-s);color:var(--text2);margin:.5rem 0">${correct}/${total} to'g'ri (${Math.round(correct/total*100)}%)</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
           ${section.map((item, si) => {
             const ic = item.questions.filter((q, qi) => _ieltsAnswers[si+'_'+qi] === q.a).length;
             const it = item.questions.length;
-            return `<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.5rem .8rem;font-size:11px;text-align:center"><div style="font-weight:600;color:var(--text)">${item.title.slice(0,20)}...</div><div style="color:var(--gold)">${ic}/${it}</div></div>`;
+            return `<div style="background:var(--bg3);border-radius:8px;padding:.5rem .8rem;font-size:var(--fs-xs);text-align:center"><div style="font-weight:600;color:var(--text)">${item.title.slice(0,20)}...</div><div style="color:var(--gold)">${ic}/${it}</div></div>`;
           }).join('')}
         </div>
         <button class="check-btn" style="margin-top:1rem" onclick="openIELTS()">🔄 Qayta urinish</button>
@@ -227,20 +227,10 @@ function _showIELTSResults(c) {
   } else {
     c.innerHTML = `
       <div style="text-align:center;padding:2rem">
-        <div style="font-size:2rem;margin-bottom:.5rem">✅</div>
-        <div style="font-size:18px;font-weight:600;color:var(--text)">Javobingiz saqlandi!</div>
-        <div style="font-size:13px;color:var(--text2);margin:.5rem 0">AI baholash uchun Speaking/Writing bo'limida AI Tutor orqali tahlil qiling.</div>
+        <div style="font-size:34px;margin-bottom:.5rem">✅</div>
+        <div style="font-size:20px;font-weight:600;color:var(--text)">Javobingiz saqlandi!</div>
+        <div style="font-size:var(--fs-s);color:var(--text2);margin:.5rem 0">AI baholash uchun Speaking/Writing bo'limida AI Tutor orqali tahlil qiling.</div>
         <button class="check-btn" style="margin-top:1rem" onclick="openIELTS()">🔄 Qayta urinish</button>
       </div>`;
   }
 }
-
-// ── Sidebar button ──
-document.addEventListener('DOMContentLoaded', function() {
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes ieltsPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,.3); } 50% { box-shadow: 0 0 0 6px rgba(201,169,110,0); } }
-    .ielts-btn { animation: ieltsPulse 2s infinite; }
-  `;
-  document.head.appendChild(style);
-});

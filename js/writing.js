@@ -28,22 +28,22 @@ let _writingPromptIdx = 0;
 
 function loadWriting() {
   const html = `
-    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto">
+    <div style="background:var(--bg2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:8px">
-        <span style="font-size:13px;font-weight:600">✍️ Writing Journal</span>
-        <button class="toolbar-btn" onclick="document.getElementById('writingModal')?.remove()">✕</button>
+        <h2>Writing Journal</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('writingModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Mavzu bo'yicha inglizcha yozing, so'ng o'zingizni baholang.</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.8rem">Mavzu bo'yicha inglizcha yozing, so'ng o'zingizni baholang.</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.8rem">
-        ${['A2','B1','B1+','B2'].map(l => `<button class="toolbar-btn" onclick="window._writingFilter='${l}';_renderWritingPrompts()" style="font-size:10px;${(!window._writingFilter||window._writingFilter===l)?'background:rgba(201,169,110,.1);color:var(--gold)':''}">${l}</button>`).join('')}
-        <button class="toolbar-btn" onclick="window._writingFilter='';_renderWritingPrompts()" style="font-size:10px">Barchasi</button>
+        ${['A2','B1','B1+','B2'].map(l => `<button class="toolbar-btn" onclick="window._writingFilter='${l}';_renderWritingPrompts()" style="font-size:var(--fs-xs);${(!window._writingFilter||window._writingFilter===l)?'background:color-mix(in srgb,var(--c-accent-text) 12%,transparent);color:var(--gold)':''}">${l}</button>`).join('')}
+        <button class="toolbar-btn" onclick="window._writingFilter='';_renderWritingPrompts()" style="font-size:var(--fs-xs)">Barchasi</button>
       </div>
       <div id="writingPromptList" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.8rem"></div>
       <div id="writingEditor" style="display:none"></div>
       <div id="writingHistory" style="margin-top:.5rem"></div>
     </div>`;
   let modal = document.getElementById('writingModal');
-  if (!modal) { modal = document.createElement('div'); modal.id = 'writingModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal) }
+  if (!modal) { modal = document.createElement('div'); modal.id = 'writingModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal) }
   modal.innerHTML = `<div style="max-width:560px;width:100%">${html}</div>`;
   modal.onclick = e => { if (e.target === modal) modal.remove() };
   if (!window._writingFilter) window._writingFilter = '';
@@ -56,7 +56,7 @@ function _renderWritingPrompts() {
   if (!list) return;
   const f = window._writingFilter;
   const filtered = f ? WRITING_PROMPTS.filter(p => p.level === f) : WRITING_PROMPTS;
-  list.innerHTML = filtered.map((p, i) => `<button class="toolbar-btn" onclick="_openWritingEditor(${WRITING_PROMPTS.indexOf(p)})" style="font-size:11px;flex:1;min-width:120px;text-align:left"><span style="color:${p.level==='A2'?'var(--amber)':p.level==='B1'?'var(--teal)':p.level==='B1+'?'var(--purple)':'var(--gold)'}">${p.level}</span> ${p.title}</button>`).join('');
+  list.innerHTML = filtered.map((p, i) => `<button class="toolbar-btn" onclick="_openWritingEditor(${WRITING_PROMPTS.indexOf(p)})" style="font-size:var(--fs-xs);flex:1;min-width:120px;text-align:left"><span style="color:${p.level==='A2'?'var(--amber)':p.level==='B1'?'var(--teal)':p.level==='B1+'?'var(--purple)':'var(--gold)'}">${p.level}</span> ${p.title}</button>`).join('');
 }
 
 function _openWritingEditor(idx) {
@@ -66,11 +66,11 @@ function _openWritingEditor(idx) {
   if (!editor) return;
   editor.style.display = 'block';
   editor.innerHTML = `
-    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.8rem;margin-bottom:.5rem">
-      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px"><span style="color:${p.level==='A2'?'var(--amber)':p.level==='B1'?'var(--teal)':p.level==='B1+'?'var(--purple)':'var(--gold)'}">${p.level}</span> ${p.title}</div>
-      <div style="font-size:12px;color:var(--text2)">${p.prompt}</div>
+    <div style="background:var(--bg3);border-radius:10px;padding:.8rem;margin-bottom:.5rem">
+      <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:4px"><span style="color:${p.level==='A2'?'var(--amber)':p.level==='B1'?'var(--teal)':p.level==='B1+'?'var(--purple)':'var(--gold)'}">${p.level}</span> ${p.title}</div>
+      <div style="font-size:var(--fs-s);color:var(--text2)">${p.prompt}</div>
     </div>
-    <textarea id="writingText" style="width:100%;min-height:120px;padding:10px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:13px;font-family:var(--font-sans);outline:none;resize:vertical;line-height:1.6" placeholder="Inglizcha yozing..."></textarea>
+    <textarea id="writingText" style="width:100%;min-height:120px;padding:10px;background:var(--bg3);border:1px solid var(--c-line-strong);border-radius:10px;color:var(--text);font-size:var(--fs-s);resize:vertical;line-height:1.6" placeholder="Inglizcha yozing..."></textarea>
     <button class="check-btn" style="width:100%;margin-top:6px" onclick="_submitWriting()">✓ Saqlash va baholash</button>
   `;
 }
@@ -111,23 +111,23 @@ function _showWritingSelfEval(entry) {
     { key: 'length', label: 'Yetarlicha uzun' },
   ];
   const html = `
-    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.8rem;margin-bottom:.8rem">
+    <div style="background:var(--bg3);border-radius:10px;padding:.8rem;margin-bottom:.8rem">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-        <span style="font-size:12px;font-weight:600;color:var(--teal)">✍️ ${entry.prompt}</span>
-        <span style="font-size:11px;color:var(--text3)">${entry.date} · ${entry.words} so'z · ${entry.sentences} gap</span>
+        <span style="font-size:var(--fs-s);font-weight:600;color:var(--teal)">✍️ ${entry.prompt}</span>
+        <span style="font-size:var(--fs-xs);color:var(--text3)">${entry.date} · ${entry.words} so'z · ${entry.sentences} gap</span>
       </div>
-      <div style="font-size:13px;color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${esc(entry.text)}</div>
+      <div style="font-size:var(--fs-s);color:var(--text2);background:var(--bg2);padding:.6rem .8rem;border-radius:6px;line-height:1.6;margin-bottom:.5rem">${esc(entry.text)}</div>
       <div style="margin-bottom:.5rem">
-        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">⭐ Baho: 1-10</div>
-          <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)">${s}</button>`).join('')}</div>
+        <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:4px">⭐ Baho: 1-10</div>
+          <div style="display:flex;gap:3px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s => `<button class="score-btn ws-score" onclick="document.querySelectorAll('.ws-score').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" data-s="${s}" style="width:30px;height:30px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:var(--fs-xs);font-weight:600;cursor:pointer;">${s}</button>`).join('')}</div>
       </div>
       <div style="margin-bottom:.5rem">
-        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px">✅ Tekshirish</div>
-        ${checks.map(c => `<label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" class="wc-check" data-key="${c.key}" style="accent-color:var(--green)">${c.label}</label>`).join('')}
+        <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:4px">✅ Tekshirish</div>
+        ${checks.map(c => `<label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:var(--fs-s);color:var(--text2);cursor:pointer"><input type="checkbox" class="wc-check" data-key="${c.key}" style="accent-color:var(--green)">${c.label}</label>`).join('')}
       </div>
       <div style="display:flex;gap:6px">
-        <button class="check-btn" style="flex:1;font-size:12px" onclick="_saveWritingEval('${entry.id}')">✓ Saqlash</button>
-        <button class="check-btn" style="flex:1;font-size:12px;background:transparent;border:1px solid var(--border2);color:var(--text2)" onclick="document.getElementById('writingModal')?.remove()">Keyinroq</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s)" onclick="_saveWritingEval('${entry.id}')">✓ Saqlash</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s);background:transparent;border:1px solid var(--c-line-strong);color:var(--text2)" onclick="document.getElementById('writingModal')?.remove()">Keyinroq</button>
       </div>
     </div>`;
   res.innerHTML = html + '<div style="margin-top:.8rem"><button class="toolbar-btn" onclick="_renderWritingHistory()">📋 Tarixni ko\'rsatish</button></div>';
@@ -153,19 +153,19 @@ function _renderWritingHistory() {
   const h = getWritingHistory();
   const container = document.getElementById('writingHistory');
   if (!container) return;
-  if (!h.length) { container.innerHTML = '<div style="text-align:center;padding:1rem;color:var(--text3);font-size:12px">Hali writing yozilmagan</div>'; return }
+  if (!h.length) { container.innerHTML = '<div style="text-align:center;padding:1rem;color:var(--text3);font-size:var(--fs-s)">Hali writing yozilmagan</div>'; return }
   container.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;padding-top:.8rem;border-top:1px solid var(--border2)">
-      <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)">📋 Writing tarixi (${h.length})</span>
+      <span style="font-size:var(--fs-xs);font-weight:600;color:var(--text3)">📋 Writing tarixi (${h.length})</span>
     </div>
     ${h.map(e => `
-      <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.5rem .7rem;margin-bottom:4px;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)" onclick="_showWritingDetail('${e.id}')" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--border2)'">
-        <div style="display:flex;justify-content:space-between;font-size:12px">
+      <div style="background:var(--bg3);border-radius:8px;padding:.5rem .7rem;margin-bottom:4px;cursor:pointer;" onclick="_showWritingDetail('${e.id}')">
+        <div style="display:flex;justify-content:space-between;font-size:var(--fs-s)">
           <span style="color:var(--text2)">✍️ ${e.prompt}</span>
-          <span style="font-size:10px;color:var(--text3)">${e.date} · ${e.words}w</span>
+          <span style="font-size:var(--fs-xs);color:var(--text3)">${e.date} · ${e.words}w</span>
         </div>
-        <div style="font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.text.substring(0,80))}${e.text.length>80?'...':''}</div>
-        ${e.score ? `<div style="font-size:10px;color:var(--green);margin-top:2px">⭐ ${e.score}/10</div>` : '<div style="font-size:10px;color:var(--amber);margin-top:2px">⏳ Baholanmagan</div>'}
+        <div style="font-size:var(--fs-xs);color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.text.substring(0,80))}${e.text.length>80?'...':''}</div>
+        ${e.score ? `<div style="font-size:var(--fs-xs);color:var(--green);margin-top:2px">⭐ ${e.score}/10</div>` : '<div style="font-size:var(--fs-xs);color:var(--amber);margin-top:2px">⏳ Baholanmagan</div>'}
       </div>
     `).join('')}`;
 }
@@ -176,16 +176,16 @@ function _showWritingDetail(id) {
   const html = `
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:70vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-        <span style="font-size:13px;font-weight:600;color:var(--text)">✍️ ${e.prompt}</span>
-        <button class="toolbar-btn" onclick="this.closest('#writingDetailModal')?.remove()">✕</button>
+        <h2>${e.prompt}</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="this.closest('#writingDetailModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem">${e.date} · ${e.words} so'z · ${e.sentences} gap</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">${esc(e.text)}</div>
-      ${e.score ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:var(--teal)">⭐ ${e.score}/10</span>${(e.checks||[]).map(c => `<span style="background:rgba(74,222,128,.08);padding:4px 10px;border-radius:6px;font-size:11px;color:var(--green)">✅ ${c}</span>`).join('')}</div>` : '<div style="color:var(--amber);font-size:12px">⏳ Hali baholanmagan</div>'}
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.5rem">${e.date} · ${e.words} so'z · ${e.sentences} gap</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:var(--fs-s);color:var(--text2);margin-bottom:.5rem;line-height:1.6">${esc(e.text)}</div>
+      ${e.score ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:color-mix(in srgb,var(--c-ok) 12%,transparent);padding:4px 10px;border-radius:6px;font-size:var(--fs-s);color:var(--teal)">⭐ ${e.score}/10</span>${(e.checks||[]).map(c => `<span style="background:color-mix(in srgb,var(--c-ok) 12%,transparent);padding:4px 10px;border-radius:6px;font-size:var(--fs-xs);color:var(--green)">✅ ${c}</span>`).join('')}</div>` : '<div style="color:var(--amber);font-size:var(--fs-s)">⏳ Hali baholanmagan</div>'}
       <button class="toolbar-btn" style="margin-top:.5rem;color:var(--red)" onclick="if(confirm('O\'chirilsinmi?')){const h=getWritingHistory().filter(x=>x.id!=='${e.id}');sll(getWritingKey(),h);this.closest('#writingDetailModal')?.remove();_renderWritingHistory();toast('O\'chirildi','warning')}">🗑 O'chirish</button>
     </div>`;
   let modal = document.getElementById('writingDetailModal');
-  if (!modal) { modal = document.createElement('div'); modal.id = 'writingDetailModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal) }
+  if (!modal) { modal = document.createElement('div'); modal.id = 'writingDetailModal'; modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem'; document.body.appendChild(modal) }
   modal.innerHTML = `<div style="max-width:520px;width:100%">${html}</div>`;
   modal.onclick = e => { if (e.target === modal) modal.remove() };
 }

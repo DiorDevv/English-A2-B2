@@ -119,20 +119,24 @@ function toast(msg,type='info',duration=3500){
     container=document.createElement('div');
     container.id='toastContainer';
     container.className='toast-container';
+    container.setAttribute('role','status');
+    container.setAttribute('aria-live','polite');
     document.body.appendChild(container);
   }
-  const icons={success:'✅',error:'⚠️',info:'💡',warning:'⚡'};
+  const icons={success:'check',error:'warn',info:'info',warning:'info'};
   const t=document.createElement('div');
   t.className='toast toast-'+type;
   const iconSpan=t.appendChild(document.createElement('span'));
   iconSpan.className='toast-icon';
-  iconSpan.textContent=icons[type]||'💡';
+  iconSpan.innerHTML=typeof icon==='function'?icon(icons[type]||'info'):'';
   const textSpan=t.appendChild(document.createElement('span'));
   textSpan.className='toast-text';
-  textSpan.textContent=msg;
+  textSpan.textContent=String(msg).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+|(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+$/gu,'');
   const closeBtn=t.appendChild(document.createElement('button'));
-  closeBtn.className='toast-close';
-  closeBtn.textContent='✕';
+  closeBtn.type='button';
+  closeBtn.className='icon-btn toast-close';
+  closeBtn.setAttribute('aria-label','Yopish');
+  closeBtn.innerHTML=typeof icon==='function'?icon('x'):'×';
   closeBtn.onclick=()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)};
   container.appendChild(t);
   setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},duration);
@@ -252,14 +256,6 @@ function getDefaultSettings(){
   };
 }
 
-const THEMES = [
-  {id:'gold',label:'Oltin',clr:'#C9A96E',icon:'✨'},
-  {id:'emerald',label:'Zumrad',clr:'#34D399',icon:'💚'},
-  {id:'royal',label:'Binafsha',clr:'#A78BFA',icon:'💜'},
-  {id:'ruby',label:'Yoqut',clr:'#FB7185',icon:'❤️'},
-  {id:'sapphire',label:'Safir',clr:'#60A5FA',icon:'💙'},
-];
-
 /* Accent theme (gold/emerald/...) and colour mode (light/dark/auto) are independent. */
 function applyTheme(themeId){
   let id = themeId || localStorage.getItem('eng_theme') || 'gold';
@@ -274,6 +270,7 @@ function setTheme(themeId){
   const s = gst();
   s.theme = themeId;
   sst(s);
+  document.querySelectorAll('[data-theme-id]').forEach(b => b.setAttribute('aria-checked', b.dataset.themeId === themeId));
 }
 
 const _modeQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -286,12 +283,17 @@ function applyMode(){
   const resolved = resolveMode(getMode());
   document.documentElement.setAttribute('data-mode', resolved);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', resolved === 'light' ? '#F7F5F0' : '#08090C');
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim();
+  if (meta && bg) meta.setAttribute('content', bg);
 }
 function setMode(mode){
   localStorage.setItem('eng_mode', ['light','dark','auto'].includes(mode) ? mode : 'dark');
   applyMode();
-  document.querySelectorAll('[data-mode-opt]').forEach(b => b.classList.toggle('active', b.dataset.modeOpt === getMode()));
+  document.querySelectorAll('[data-mode-opt]').forEach(b => {
+    const on = b.dataset.modeOpt === getMode();
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-checked', on);
+  });
 }
 window.setMode = setMode;
 window.getMode = getMode;
@@ -307,122 +309,111 @@ function showSettingsPanel(){
   let modal=document.getElementById('settingsModal');
   if(modal){modal.remove();return}
   const s={...getDefaultSettings(),...gst()};
-  const u=gu();
+  const u=gu(),theme=localStorage.getItem('eng_theme')||'gold';
   const voices=window.speechSynthesis?.getVoices().filter(v=>v.lang.startsWith('en'))||[];
   modal=document.createElement('div');
   modal.id='settingsModal';
-  modal.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+  modal.style.cssText='position:fixed;inset:0;z-index:2000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
   modal.innerHTML=`
-    <div style="max-width:580px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-xl,20px);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:panelIn .3s ease">
+    <div style="max-width:580px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg2);border-radius:var(--radius-xl,20px);">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem .6rem;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:var(--radius-xl,20px) var(--radius-xl,20px) 0 0">
-        <span style="font-size:15px;font-weight:600;color:var(--text)">⚙️ Sozlamalar</span>
-        <button class="toolbar-btn" onclick="document.getElementById('settingsModal').remove()" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">✕</button>
+        <h2>Sozlamalar</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('settingsModal').remove()">${icon('x')}</button>
       </div>
       <div style="padding:1rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:1.2rem">
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📋 Hisob</div>
+        <section class="set-sec">
+          <h3>Hisob</h3>
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Ism</span>
-              <input id="sName" value="${esc(s.name||u?.name||'')}" placeholder="${esc(u?.name||'Ismingiz')}" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none">
+              <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Ism</span>
+              <input id="sName" value="${esc(s.name||u?.name||'')}" placeholder="${esc(u?.name||'Ismingiz')}" style="flex:1;background:var(--bg4);border:1px solid var(--c-line-strong);border-radius:8px;padding:10px 14px;color:var(--text);font-size:var(--fs-s);">
             </div>
-            ${u?.level?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:70px">Daraja</span><span style="flex:1;font-size:12px;color:var(--gold);font-weight:600">${esc(u.level)}</span></div>`:''}
-            ${u?.email?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--text3);min-width:70px">Email</span><span style="flex:1;font-size:12px;color:var(--text2)">${esc(u.email)}</span></div>`:''}
+            ${u?.level?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Daraja</span><span style="flex:1;font-size:var(--fs-s);color:var(--gold);font-weight:600">${esc(u.level)}</span></div>`:''}
+            ${u?.email?`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Email</span><span style="flex:1;font-size:var(--fs-s);color:var(--text2)">${esc(u.email)}</span></div>`:''}
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🎯 Kundalik maqsadlar</div>
+        <section class="set-sec">
+          <h3>Kundalik maqsadlar</h3>
           <div style="display:flex;flex-direction:column;gap:8px">
             ${[
-              {key:'dailyLessonsTarget',label:'📚 Darslar',min:0,max:10,val:s.dailyLessonsTarget},
-              {key:'dailySpeakingTarget',label:'🎤 Speaking',min:0,max:10,val:s.dailySpeakingTarget},
-              {key:'dailySrsTarget',label:'🧠 SRS',min:0,max:30,val:s.dailySrsTarget},
-              {key:'dailyQuizTarget',label:'🎯 Test',min:0,max:10,val:s.dailyQuizTarget},
-              {key:'dailyWritingTarget',label:'✍️ Writing',min:0,max:10,val:s.dailyWritingTarget},
+              {key:'dailyLessonsTarget',label:'Darslar',min:0,max:10,val:s.dailyLessonsTarget},
+              {key:'dailySpeakingTarget',label:'Speaking',min:0,max:10,val:s.dailySpeakingTarget},
+              {key:'dailySrsTarget',label:'SRS',min:0,max:30,val:s.dailySrsTarget},
+              {key:'dailyQuizTarget',label:'Test',min:0,max:10,val:s.dailyQuizTarget},
+              {key:'dailyWritingTarget',label:'Writing',min:0,max:10,val:s.dailyWritingTarget},
             ].map(i=>`
               <div style="display:flex;align-items:center;gap:10px">
-                <span style="font-size:12px;color:var(--text2);min-width:70px">${i.label}</span>
-                <input type="range" id="s_${i.key}" min="${i.min}" max="${i.max}" step="1" value="${i.val}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_${i.key}').textContent=this.value">
-                <span style="font-size:12px;color:var(--text);font-weight:600;min-width:24px;text-align:right;font-family:var(--font-mono)" id="sv_${i.key}">${i.val}</span>
+                <span style="font-size:var(--fs-s);color:var(--text2);min-width:104px">${i.label}</span>
+                <input type="range" id="s_${i.key}" min="${i.min}" max="${i.max}" step="1" value="${i.val}" style="flex:1;accent-color:var(--gold)" oninput="document.getElementById('sv_${i.key}').textContent=this.value">
+                <span style="font-size:var(--fs-s);color:var(--text);font-weight:600;min-width:24px;text-align:right;" id="sv_${i.key}">${i.val}</span>
               </div>
             `).join('')}
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🔊 Ovoz sozlamalari</div>
+        <section class="set-sec">
+          <h3>Ovoz sozlamalari</h3>
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Ovoz</span>
-              <select id="sTtsVoice" style="flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);outline:none;cursor:pointer">
+              <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Ovoz</span>
+              <select id="sTtsVoice" style="flex:1;background:var(--bg4);border:1px solid var(--c-line-strong);border-radius:8px;padding:10px 14px;color:var(--text);font-size:var(--fs-s);cursor:pointer">
                 ${voices.length?voices.map((v,i)=>`<option value="${i}"${s.ttsVoiceIdx===i?' selected':''}>${v.name} (${v.lang})</option>`).join(''):'<option value="0">Default</option>'}
               </select>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Tezlik</span>
-              <input type="range" id="sTtsRate" min="3" max="20" step="1" value="${Math.round((s.ttsRate||0.9)*10)}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_ttsRate').textContent=(this.value/10).toFixed(1)+'x'">
-              <span style="font-size:12px;color:var(--text);font-weight:600;min-width:32px;text-align:right;font-family:var(--font-mono)" id="sv_ttsRate">${(s.ttsRate||0.9).toFixed(1)}x</span>
+              <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Tezlik</span>
+              <input type="range" id="sTtsRate" min="3" max="20" step="1" value="${Math.round((s.ttsRate||0.9)*10)}" style="flex:1;accent-color:var(--gold)" oninput="document.getElementById('sv_ttsRate').textContent=(this.value/10).toFixed(1)+'x'">
+              <span style="font-size:var(--fs-s);color:var(--text);font-weight:600;min-width:32px;text-align:right;" id="sv_ttsRate">${(s.ttsRate||0.9).toFixed(1)}x</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Balandlik</span>
-              <input type="range" id="sTtsPitch" min="5" max="20" step="1" value="${Math.round((s.ttsPitch||1.0)*10)}" style="flex:1;accent-color:var(--gold);height:4px" oninput="document.getElementById('sv_ttsPitch').textContent=(this.value/10).toFixed(1)">
-              <span style="font-size:12px;color:var(--text);font-weight:600;min-width:32px;text-align:right;font-family:var(--font-mono)" id="sv_ttsPitch">${(s.ttsPitch||1.0).toFixed(1)}</span>
+              <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Balandlik</span>
+              <input type="range" id="sTtsPitch" min="5" max="20" step="1" value="${Math.round((s.ttsPitch||1.0)*10)}" style="flex:1;accent-color:var(--gold)" oninput="document.getElementById('sv_ttsPitch').textContent=(this.value/10).toFixed(1)">
+              <span style="font-size:var(--fs-s);color:var(--text);font-weight:600;min-width:32px;text-align:right;" id="sv_ttsPitch">${(s.ttsPitch||1.0).toFixed(1)}</span>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:12px;color:var(--text3);min-width:70px">Avto-o'qish</span>
-              <button id="sAutoRead" onclick="const b=this;const v=b.dataset.active==='1'?'0':'1';b.dataset.active=v;b.textContent=v==='1'?'✅ Yoqilgan':'❌ O\'chirilgan';b.style.borderColor=v==='1'?'rgba(74,222,128,.3)':'var(--border2)';b.style.background=v==='1'?'rgba(74,222,128,.08)':'var(--bg4)'" data-active="${s.autoRead?'1':'0'}" style="flex:1;background:${s.autoRead?'rgba(74,222,128,.08)':'var(--bg4)'};border:1px solid ${s.autoRead?'rgba(74,222,128,.3)':'var(--border2)'};border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);cursor:pointer;text-align:center">${s.autoRead?'✅ Yoqilgan':'❌ O\'chirilgan'}</button>
+              <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Avto-o'qish</span>
+              <button type="button" id="sAutoRead" class="switch" role="switch" aria-label="Avto-o'qish" aria-checked="${s.autoRead}" data-active="${s.autoRead?'1':'0'}" onclick="const on=this.dataset.active!=='1';this.dataset.active=on?'1':'0';this.setAttribute('aria-checked',on);this.lastChild.textContent=on?'Yoqilgan':'O\'chirilgan'"><i></i><span>${s.autoRead?'Yoqilgan':'O\'chirilgan'}</span></button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🎨 Tema</div>
+        <section class="set-sec">
+          <h3>Tema</h3>
           <div class="mode-switch" role="radiogroup" aria-label="Rejim">
-            ${[['auto','🖥️','Avto'],['light','☀️','Yorug\''],['dark','🌙','Qorong\'i']].map(([id,ic,lb])=>`<button type="button" role="radio" data-mode-opt="${id}" aria-checked="${getMode()===id}" class="mode-opt${getMode()===id?' active':''}" onclick="setMode('${id}');this.parentNode.querySelectorAll('.mode-opt').forEach(b=>b.setAttribute('aria-checked',b===this))">${ic} ${lb}</button>`).join('')}
+            ${[['auto','contrast','Avto'],['light','sun','Yorug\''],['dark','moon','Qorong\'i']].map(([id,ic,lb])=>`<button type="button" role="radio" data-mode-opt="${id}" aria-checked="${getMode()===id}" class="mode-opt${getMode()===id?' active':''}" onclick="setMode('${id}')">${icon(ic)}${lb}</button>`).join('')}
           </div>
-          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
-            ${[
-              {id:'gold',label:'Oltin',clr:'#C9A96E'},
-              {id:'emerald',label:'Zumrad',clr:'#34D399'},
-              {id:'royal',label:'Binafsha',clr:'#A78BFA'},
-              {id:'ruby',label:'Yoqut',clr:'#FB7185'},
-              {id:'sapphire',label:'Safir',clr:'#60A5FA'},
-            ].map(t=>`
-              <div onclick="setTheme('${t.id}');document.querySelectorAll('.theme-opt').forEach(e=>e.style.borderColor='var(--border2)');this.style.borderColor='var(--gold)'" class="theme-opt" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;cursor:pointer;border:1px solid ${s.theme===t.id?'var(--gold)':'var(--border2)'};background:var(--bg4);transition:all .25s cubic-bezier(.4,0,.2,1)" data-theme-id="${t.id}">
-                <div style="width:24px;height:24px;border-radius:50%;background:${t.clr};box-shadow:0 0 12px ${t.clr}44"></div>
-                <span style="font-size:9px;color:var(--text3);white-space:nowrap">${t.label}</span>
-              </div>
-            `).join('')}
+          <div class="theme-opts" role="radiogroup" aria-label="Urg'u rangi">
+            ${CFG.THEMES.map(t=>`<button type="button" role="radio" class="theme-opt" data-theme-id="${t.id}" aria-checked="${theme===t.id}" onclick="setTheme('${t.id}')"><span class="theme-dot" style="background:${t.clr}"></span>${t.label}</button>`).join('')}
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">🔔 Eslatmalar</div>
+        <section class="set-sec">
+          <h3>Eslatmalar</h3>
           <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:12px;color:var(--text3);min-width:70px">Kunlik eslatma</span>
-            <button id="sReminders" onclick="const b=this;const v=b.dataset.active==='1'?'0':'1';b.dataset.active=v;b.textContent=v==='1'?'✅ Yoqilgan':'❌ O\'chirilgan';b.style.borderColor=v==='1'?'rgba(74,222,128,.3)':'var(--border2)';b.style.background=v==='1'?'rgba(74,222,128,.08)':'var(--bg4)'" data-active="${s.reminders!==false?'1':'0'}" style="flex:1;background:${s.reminders!==false?'rgba(74,222,128,.08)':'var(--bg4)'};border:1px solid ${s.reminders!==false?'rgba(74,222,128,.3)':'var(--border2)'};border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px;font-family:var(--font-sans);cursor:pointer;text-align:center">${s.reminders!==false?'✅ Yoqilgan':'❌ O\'chirilgan'}</button>
+            <span style="font-size:var(--fs-s);color:var(--text3);min-width:104px">Kunlik eslatma</span>
+            <button type="button" id="sReminders" class="switch" role="switch" aria-label="Kunlik eslatma" aria-checked="${s.reminders!==false}" data-active="${s.reminders!==false?'1':'0'}" onclick="const on=this.dataset.active!=='1';this.dataset.active=on?'1':'0';this.setAttribute('aria-checked',on);this.lastChild.textContent=on?'Yoqilgan':'O\'chirilgan'"><i></i><span>${s.reminders!==false?'Yoqilgan':'O\'chirilgan'}</span></button>
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📊 Ma'lumotlar</div>
+        <section class="set-sec">
+          <h3>Ma'lumotlar</h3>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <button class="toolbar-btn" onclick="const d={settings:gst(),goals:JSON.parse(localStorage.getItem('dailyGoals')||'{}'),done:JSON.parse(localStorage.getItem('eng_done')||'[]'),stats:JSON.parse(localStorage.getItem('eng_appStats')||'{}')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-progress-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(b);toast('Ma\'lumotlar yuklab olindi','success')" style="font-size:11px;padding:6px 12px">📥 Eksport</button>
-            <button class="toolbar-btn" onclick="if(confirm('Hamma ma\'lumotlarni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')){localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');clearDirty();localStorage.removeItem('srs_data');localStorage.removeItem('quizSRS');localStorage.removeItem('dailyGoals');localStorage.removeItem('writingJournal');['lessonsTarget','speakingTarget','srsTarget','quizTarget','writingTarget'].forEach(k=>localStorage.removeItem('eng_'+k));toast('Barcha ma\'lumotlar o\'chirildi','warning');location.reload()}" style="font-size:11px;padding:6px 12px;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)">🗑 Ma'lumotlarni tozalash</button>
+            <button class="toolbar-btn" onclick="const d={settings:gst(),goals:JSON.parse(localStorage.getItem('dailyGoals')||'{}'),done:JSON.parse(localStorage.getItem('eng_done')||'[]'),stats:JSON.parse(localStorage.getItem('eng_appStats')||'{}')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-progress-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(b);toast('Ma\'lumotlar yuklab olindi','success')" style="font-size:var(--fs-xs);padding:6px 12px">Eksport</button>
+            <button class="toolbar-btn" onclick="if(confirm('Hamma ma\'lumotlarni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')){localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');clearDirty();localStorage.removeItem('srs_data');localStorage.removeItem('quizSRS');localStorage.removeItem('dailyGoals');localStorage.removeItem('writingJournal');['lessonsTarget','speakingTarget','srsTarget','quizTarget','writingTarget'].forEach(k=>localStorage.removeItem('eng_'+k));toast('Barcha ma\'lumotlar o\'chirildi','warning');location.reload()}" style="font-size:var(--fs-xs);padding:6px 12px;background:color-mix(in srgb,var(--c-bad) 12%,transparent);border-color:color-mix(in srgb,var(--c-bad) 20%,transparent);color:var(--red)">Ma'lumotlarni tozalash</button>
           </div>
-        </div>
+        </section>
 
-        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg,16px);padding:1rem 1.2rem">
-          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.6rem;display:flex;align-items:center;gap:6px">ℹ️ Ilova haqida</div>
-          <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text3)">
+        <section class="set-sec">
+          <h3>Ilova haqida</h3>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xs);color:var(--text3)">
             <div>English A2→B2 <span style="color:var(--text2)">v1.0</span></div>
             <div>${voices.length} ta ovoz mavjud · ${gu()?.role||'user'}</div>
           </div>
-        </div>
+        </section>
 
-        <button class="check-btn" onclick="saveSettingsPanel()" style="width:100%;justify-content:center;padding:10px;font-size:13px">💾 Saqlash</button>
+        <button class="check-btn" onclick="saveSettingsPanel()" style="width:100%;justify-content:center;padding:10px;font-size:var(--fs-s)">Saqlash</button>
 
       </div>
     </div>`;
@@ -466,7 +457,7 @@ function saveSettingsPanel(){
     }
   }catch(e){}
   document.getElementById('settingsModal')?.remove();
-  toast('⚙️ Sozlamalar saqlandi','success',2000);
+  toast('Sozlamalar saqlandi','success',2000);
 }
 
 window.showSettingsPanel=showSettingsPanel;

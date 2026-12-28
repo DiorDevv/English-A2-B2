@@ -2,152 +2,58 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090C">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1514">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* theme (accent) + mode (light/dark/auto) before first paint */(function(){try{var d=document.documentElement,t=localStorage.getItem('eng_theme')||'gold',m=localStorage.getItem('eng_mode');if(t==='light'){t='gold';m=m||'light';localStorage.setItem('eng_theme',t);localStorage.setItem('eng_mode',m)}m=m||'dark';var r=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;d.setAttribute('data-theme',t);d.setAttribute('data-mode',r)}catch(e){}})()</script>
 <script src="/version.js"></script>
 <script src="js/config.js?v=31"></script>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Kirish | LinguaLevel</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="css/fonts/ll-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=31">
+<link rel="stylesheet" href="css/base.css?v=31">
+<link rel="stylesheet" href="css/components.css?v=31">
 <link rel="stylesheet" href="css/auth.css?v=31">
 </head>
 <body>
-<canvas id="particles-canvas"></canvas>
-
-<div class="auth">
-  <!-- 3D Kosmos — katta fon elementi -->
-  <div class="d3-cosmos">
-    <div class="d3-cosmos-core"></div>
-    <div class="d3-cosmos-ring r1"></div>
-    <div class="d3-cosmos-ring r2"></div>
-    <div class="d3-cosmos-ring r3"></div>
-    <div class="d3-cosmos-dot d1"></div>
-    <div class="d3-cosmos-dot d2"></div>
-    <div class="d3-cosmos-dot d3"></div>
-  </div>
-  <!-- 3D Dekorativ elementlar -->
-  <div class="d3-ring"></div>
-  <div class="d3-bar-group">
-    <div class="d3-bar"></div>
-    <div class="d3-bar"></div>
-    <div class="d3-bar"></div>
-    <div class="d3-bar"></div>
-    <div class="d3-bar"></div>
-  </div>
-  <div class="d3-orb"></div>
-  <div class="d3-orb d3-orb-2"></div>
-  <div class="d3-cube"><div class="d3-cube-inner"></div></div>
-  <div class="d3-sparkle"></div>
-  <div class="d3-sparkle"></div>
-  <div class="d3-sparkle"></div>
-
-  <div class="auth-card-wrap">
-    <div class="auth-card" id="authCard">
-      <div class="card-border-glow"></div>
-      <div class="card-shine"></div>
-
-      <div class="auth-logo">
-        <div class="logo-icon">
-          <div class="logo-glow"></div>
-          <svg viewBox="0 0 64 64" fill="none">
-            <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lg)"/>
-            <path d="M14 46 h14 v-10 h14 v-12 h14 v-10" stroke="#08090C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <circle cx="55.5" cy="12" r="3.5" fill="#E8C98A" opacity=".9"/>
-            <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lgShine)" fill-opacity=".12"/>
-            <defs>
-              <linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#C9A96E"/><stop offset="1" stop-color="#7A5F2E"/></linearGradient>
-              <linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="64"><stop stop-color="#FFF"/><stop offset=".5" stop-color="transparent"/></linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <h1>LinguaLevel</h1>
-        <p>Xush kelibsiz</p>
-      </div>
-
-      <div class="auth-msg" id="authMsg"></div>
-
-      <form onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="email" id="emailLabel">Email yoki login</label>
-          <div class="input-wrap">
-            <div class="input-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="M22 4l-10 8L2 4"/>
-              </svg>
-            </div>
-            <input type="text" id="email" placeholder="email@example.com yoki login" required autocomplete="username" autocapitalize="none" spellcheck="false">
-            <div class="input-glow"></div>
-          </div>
-        </div>
-
-        <div class="form-group" id="otpGroup" style="display:none">
-          <label>Kod</label>
-          <div class="input-wrap">
-            <div class="input-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="4 7 4 4 20 4 20 7"/>
-                <line x1="9" y1="20" x2="15" y2="20"/>
-                <line x1="12" y1="4" x2="12" y2="20"/>
-              </svg>
-            </div>
-            <input type="text" id="otpCode" class="otp-input" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">
-            <div class="input-glow"></div>
-          </div>
-        </div>
-
-        <div class="form-group" id="pwGroup">
-          <label>Parol</label>
-          <div class="input-wrap">
-            <div class="input-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </div>
-            <input type="password" id="password" placeholder="••••••" autocomplete="current-password">
-            <div class="input-glow"></div>
-          </div>
-        </div>
-
-        <button type="submit" class="auth-btn" id="loginBtn">
-          <span class="btn-text" id="btnText">Kirish</span>
-        </button>
-      </form>
-
-      <div id="socialBlock" hidden>
-        <div class="auth-divider"><span>yoki</span></div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div id="gSignIn" style="width:100%"></div>
-        </div>
-      </div>
-
-      <div class="auth-footer">
-        <button id="modeToggle" class="link-btn" onclick="toggleMode()" hidden>📧 Kod bilan kirish</button>
-        <div class="auth-link">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></div>
-      </div>
+<main class="auth" id="authCard">
+  <p class="auth-brand">LinguaLevel</p>
+  <h1>Kirish</h1>
+  <p class="auth-sub">Darslar to'xtagan joyidan davom etadi.</p>
+  <div class="auth-msg" id="authMsg" role="alert"></div>
+  <form onsubmit="handleLogin(event)">
+    <div class="field">
+      <label for="email" id="emailLabel">Email yoki login</label>
+      <input type="text" class="input" id="email" required autocomplete="username" autocapitalize="none" spellcheck="false">
     </div>
+    <div class="field" id="otpGroup" style="display:none">
+      <label for="otpCode">Emailga kelgan kod</label>
+      <input type="text" class="input otp-input" id="otpCode" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">
+    </div>
+    <div class="field" id="pwGroup">
+      <label for="password">Parol</label>
+      <input type="password" class="input" id="password" autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-block" id="loginBtn"><span id="btnText">Kirish</span></button>
+  </form>
+  <div id="socialBlock" hidden>
+    <div class="auth-divider"><span>yoki</span></div>
+    <div id="gSignIn"></div>
   </div>
-</div>
+  <button type="button" id="modeToggle" class="btn-text" onclick="toggleMode()" hidden>Kod bilan kirish</button>
+  <p class="auth-link">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></p>
+</main>
 
 <script src="js/api.js?v=31"></script>
 <script src="js/store.js?v=31"></script>
+<script src="js/icons.js?v=31"></script>
 <script src="js/achievements.js?v=31"></script>
 <script src="js/xp-system.js?v=31"></script>
 <script>
-// ── Premium particle background ──
-(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('particles-canvas'),ctx=c.getContext('2d');let w,h,p=[];const COUNT=80;const COLORS=['hsla(42,55%,55%','hsla(38,50%,65%','hsla(260,40%,65%','hsla(170,40%,55%','hsla(42,60%,45%'];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}function P(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=1+Math.random()*2.2;this.dx=(Math.random()-.5)*.35;this.dy=(Math.random()-.5)*.35;this.o=.1+Math.random()*.25;this.c=COLORS[Math.random()*COLORS.length|0]}rs();for(let i=0;i<COUNT;i++)p.push(new P);function dr(){ctx.clearRect(0,0,w,h);for(let i=0;i<p.length;i++){const pi=p[i];pi.x+=pi.dx;pi.y+=pi.dy;if(pi.x<-10||pi.x>w+10)pi.dx*=-1;if(pi.y<-10||pi.y>h+10)pi.dy*=-1;ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r,0,Math.PI*2);ctx.fillStyle=pi.c+','+pi.o+')';ctx.fill();if(pi.r>1.8){ctx.beginPath();ctx.arc(pi.x,pi.y,pi.r*2.5,0,Math.PI*2);ctx.fillStyle=pi.c+','+(pi.o*.08)+')';ctx.fill()}for(let j=i+1;j<p.length;j++){const pj=p[j];const dx=pi.x-pj.x,dy=pi.y-pj.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<150){const alpha=(.03*(1-dist/150));ctx.beginPath();ctx.moveTo(pi.x,pi.y);ctx.lineTo(pj.x,pj.y);ctx.strokeStyle=pi.c+','+alpha+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(dr)}dr();addEventListener('resize',()=>{rs()})})();
-
-// ── 3D Card tilt ──
-(function(){const card=document.getElementById('authCard');if(!card)return;let tm;card.addEventListener('mousemove',function(e){clearTimeout(tm);const r=this.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const cx=r.width/2,cy=r.height/2;const rx=(y-cy)/cy*-10,ry=(x-cx)/cx*10;this.style.transform='perspective(1400px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(10px)'});card.addEventListener('mouseleave',function(){tm=setTimeout(()=>{this.style.transform='perspective(1400px) rotateX(0deg) rotateY(0deg) translateZ(0)'},50)})})();
-
-// ── Button ripple ──
-document.addEventListener('click',function(e){const btn=e.target.closest('.auth-btn');if(!btn||btn.disabled)return;const r=document.createElement('span');r.className='btn-ripple';const rect=btn.getBoundingClientRect();r.style.left=(e.clientX-rect.left)+'px';r.style.top=(e.clientY-rect.top)+'px';r.style.width=r.style.height='20px';btn.appendChild(r);setTimeout(()=>r.remove(),600)});
-
 // ── Login logic ──
 let GOOGLE_CLIENT_ID='';
 let otpMode=false,codeSent=false;
@@ -157,7 +63,7 @@ function toggleMode(){
   document.getElementById('pwGroup').style.display=otpMode?'none':'block';
   document.getElementById('otpGroup').style.display=otpMode?'block':'none';
   document.getElementById('btnText').textContent=otpMode?'Kod olish':'Kirish';
-  document.getElementById('modeToggle').textContent=otpMode?'🔑 Parol bilan kirish':'📧 Kod bilan kirish';
+  document.getElementById('modeToggle').textContent=otpMode?'Parol bilan kirish':'Kod bilan kirish';
   document.getElementById('emailLabel').textContent=otpMode?'Email':'Email yoki login';
   document.getElementById('password').required=!otpMode;
   document.getElementById('email').readOnly=false;document.getElementById('otpCode').value='';
@@ -196,11 +102,11 @@ async function handleLogin(e){
         const res=await fetch(API+'/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
         const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt||'Server xatoligi')}
         if(!res.ok) throw new Error(d.error||'Server xatoligi');
-        if(!d.smtpConfigured){showMsg('⚠️ Email sozlanmagan. Admin bilan bog\'laning.');setBtnLoading(false,'Kod olish');return}
+        if(!d.smtpConfigured){showMsg('Email sozlanmagan. Admin bilan bog\'laning.');setBtnLoading(false,'Kod olish');return}
         codeSent=true;setBtnLoading(false,'Tasdiqlash');
         document.getElementById('otpCode').focus();
         document.getElementById('email').readOnly=true;
-        showMsg('✅ Kod emailga yuborildi','success');
+        showMsg('Kod emailga yuborildi','success');
       }
     }else{
       setBtnLoading(true,'Kirish');

@@ -126,19 +126,19 @@ function grammarCheck(text) {
 
 function showGrammarCheck(){
   const html=`
-    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto">
+    <div style="background:var(--bg2);border-radius:var(--radius-lg);padding:1rem;max-height:85vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-        <span style="font-size:13px;font-weight:600">📝 Grammar Checker</span>
-        <button class="toolbar-btn" onclick="document.getElementById('grammarModal')?.remove()">✕</button>
+        <h2>Grammar Checker</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="document.getElementById('grammarModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">Inglizcha gap yoki matn yozing — xatolarni topib beraman (offline, AI'siz).</div>
-      <textarea id="grammarInput" style="width:100%;min-height:100px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:13px;font-family:var(--font-sans);outline:none;resize:vertical;line-height:1.6" placeholder="Inglizcha gap yozing...&#10;Masalan: He go to school every day."></textarea>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.8rem">Inglizcha gap yoki matn yozing — xatolarni topib beraman (offline, AI'siz).</div>
+      <textarea id="grammarInput" style="width:100%;min-height:100px;padding:10px 12px;background:var(--bg3);border:1px solid var(--c-line-strong);border-radius:10px;color:var(--text);font-size:var(--fs-s);resize:vertical;line-height:1.6" placeholder="Inglizcha gap yozing...&#10;Masalan: He go to school every day."></textarea>
       <button class="check-btn" style="width:100%;margin-top:8px" onclick="_runGrammarCheck()">🔍 Tekshirish</button>
       <div id="grammarResult" style="margin-top:.8rem"></div>
-      <div style="font-size:10px;color:var(--text3);margin-top:.5rem;text-align:center">${GRAMMAR_RULES.length} ta qoida asosida tekshiradi</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-top:.5rem;text-align:center">${GRAMMAR_RULES.length} ta qoida asosida tekshiradi</div>
     </div>`;
   let modal=document.getElementById('grammarModal');
-  if(!modal){modal=document.createElement('div');modal.id='grammarModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
+  if(!modal){modal=document.createElement('div');modal.id='grammarModal';modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(modal)}
   modal.innerHTML=`<div style="max-width:520px;width:100%">${html}</div>`;
   modal.onclick=e=>{if(e.target===modal)modal.remove()};
   document.getElementById('grammarInput').focus();
@@ -147,22 +147,22 @@ function showGrammarCheck(){
 window._runGrammarCheck=function(){
   const text=document.getElementById('grammarInput').value.trim();
   const res=document.getElementById('grammarResult');
-  if(!text){res.innerHTML='<div style="color:var(--text3);font-size:12px">Gap yozing...</div>';return}
+  if(!text){res.innerHTML='<div style="color:var(--text3);font-size:var(--fs-s)">Gap yozing...</div>';return}
   if (typeof xpAward === 'function') xpAward('grammarCheck', 'Grammatika tekshirildi');
   const errors=grammarCheck(text);
   if(!errors.length){
-    res.innerHTML='<div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.15);border-radius:10px;padding:.8rem;color:var(--green);font-size:13px">✅ Xato topilmadi! Grammatikangiz yaxshi.</div>';
+    res.innerHTML='<div style="background:color-mix(in srgb,var(--c-ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--c-ok) 15%,transparent);border-radius:10px;padding:.8rem;color:var(--green);font-size:var(--fs-s)">✅ Xato topilmadi! Grammatikangiz yaxshi.</div>';
     return;
   }
-  let html='<div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">🔍 Topilgan xatolar ('+errors.length+'):</div>';
+  let html='<div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:6px">🔍 Topilgan xatolar ('+errors.length+'):</div>';
   errors.forEach((e,i)=>{
-    const highlight=esc(text.substring(0,e.index))+'<span style="background:rgba(248,113,113,.2);color:var(--red);padding:0 2px;border-radius:3px">'+esc(e.found)+'</span>'+esc(text.substring(e.index+e.found.length));
-    html+=`<div style="background:var(--bg3);border:1px solid rgba(248,113,113,.15);border-radius:8px;padding:.6rem .8rem;margin-bottom:4px">
-      <div style="font-size:11px;color:var(--red);margin-bottom:3px">${i+1}. ${e.message}</div>
-      <div style="font-size:12px;color:var(--text2);background:var(--bg2);padding:4px 8px;border-radius:4px;margin-bottom:3px">${highlight}</div>
-      ${e.fix?`<div style="font-size:11px;color:var(--green)">✅ Tuzatish: <strong>${e.fix}</strong></div>`:''}
+    const highlight=esc(text.substring(0,e.index))+'<span style="background:color-mix(in srgb,var(--c-bad) 20%,transparent);color:var(--red);padding:0 2px;border-radius:3px">'+esc(e.found)+'</span>'+esc(text.substring(e.index+e.found.length));
+    html+=`<div style="background:var(--bg3);border:1px solid color-mix(in srgb,var(--c-bad) 15%,transparent);border-radius:8px;padding:.6rem .8rem;margin-bottom:4px">
+      <div style="font-size:var(--fs-xs);color:var(--red);margin-bottom:3px">${i+1}. ${e.message}</div>
+      <div style="font-size:var(--fs-s);color:var(--text2);background:var(--bg2);padding:4px 8px;border-radius:4px;margin-bottom:3px">${highlight}</div>
+      ${e.fix?`<div style="font-size:var(--fs-xs);color:var(--green)">✅ Tuzatish: <strong>${e.fix}</strong></div>`:''}
     </div>`;
   });
-  html+=`<div style="font-size:11px;color:var(--text3);margin-top:4px;text-align:center">⚠️ Bu offline grammar checker, ba'zi xatolarni topmasligi mumkin</div>`;
+  html+=`<div style="font-size:var(--fs-xs);color:var(--text3);margin-top:4px;text-align:center">⚠️ Bu offline grammar checker, ba'zi xatolarni topmasligi mumkin</div>`;
   res.innerHTML=html;
 };

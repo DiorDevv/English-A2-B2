@@ -113,7 +113,7 @@
       box.innerHTML=`
         <div class="daily-head">
           <div class="daily-dots">${questions.map((_,i)=>`<span class="${i<idx?'past':i===idx?'cur':''}"></span>`).join('')}</div>
-          <button type="button" class="daily-x" aria-label="Yopish">✕</button>
+          <button type="button" class="icon-btn daily-x" aria-label="Yopish">${icon('x')}</button>
         </div>
         <div class="daily-lesson">${esc(q.lesson)}</div>
         <div class="daily-q">${esc(q.q)}</div>

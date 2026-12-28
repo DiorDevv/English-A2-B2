@@ -1,110 +1,164 @@
-let sidebarOpen=false;
+/* ── Navigatsiya: yuqori panel havolalari va menyu (o'ngdan ochiladigan panel) ──
+   Bosiladigan joyda data-go="<nom>" bo'lsa, GO[nom] ishlaydi; menyu ochiq bo'lsa avval yopiladi. */
+let sbOpen=false;
 
-function renderSidebar(){
-  if(document.getElementById('sidebarToggle')||document.getElementById('dashSidebarToggle'))return;
-  const u=gu();
-  const done=getDone();
-  const s=getStats();
-  const streak=getStreak();
-  const speakCount=getSpeakHistory().length;
-  const sb=document.createElement('div');
-  sb.innerHTML=`
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
-    <div class="sidebar-panel" id="sidebarPanel">
-      <div class="sidebar-header">
-        <div class="sidebar-user">
-          <div class="sidebar-avatar">${u?(u.name||u.email||'U')[0].toUpperCase():'U'}</div>
-          <div class="sidebar-user-info">
-            <div class="sidebar-user-name">${window.esc(u?.name||u?.email||'English Learner')}</div>
-            <div class="sidebar-user-level"><span>${done.length}/${ALL_LESSONS.length} dars</span><span>·</span><span>🔥 ${streak} kun</span></div>
-          </div>
-        </div>
-      </div>
-      <nav class="sidebar-nav">
-        <div class="sidebar-section-title">Navigatsiya</div>
-        <a class="sidebar-item" href="#dashboard"><span class="sidebar-item-icon">🏠</span>Bosh sahifa</a>
-        <button class="sidebar-item" onclick="toggleSidebar();showDashboard()"><span class="sidebar-item-icon">📊</span>Statistika</button>
-
-        <button class="sidebar-item" id="darslarToggle" onclick="toggleDarslar()">
-          <span class="sidebar-item-icon">📚</span>Darslar
-          <span class="sidebar-item-arrow" id="darslarArrow">▶</span>
-        </button>
-        <div class="sidebar-sub" id="darslarSub">
-          ${[1,2,3,4].map(n=>({n,t:CFG.monthTitle(n),p:'#month-'+n})).map(m=>{
-            const unlocked=isMonthUnlocked(m.n);
-            const lastId=[0,7,13,18,22][m.n-1];
-            return unlocked
-              ? `<a class="sidebar-sub-item" href="${m.p}"><span style="font-size:14px">${CFG.MONTHS[m.n].icon}</span>${m.t}</a>`
-              : `<a class="sidebar-sub-item sb-locked" onclick="event.preventDefault();window.toast('🔒 Avval ${lastId}-darsni tugating','warning')" href="#"><span style="font-size:14px">🔒</span>${m.t}</a>`
-          }).join('')}
-        </div>
-
-        <button class="sidebar-item" onclick="toggleSidebar();showSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showAchievementsModal==='function')showAchievementsModal()"><span class="sidebar-item-icon">🏆</span>Yutuqlar <span style="margin-left:auto;font-size:10px;background:var(--bg4);padding:2px 8px;border-radius:8px;color:var(--gold)">${typeof getAchievementStats==='function'?getAchievementStats().earned+'/'+getAchievementStats().total:'0/0'}</span></button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showLeaderboardModal==='function')showLeaderboardModal()"><span class="sidebar-item-icon">📋</span>Reyting <span style="margin-left:auto;font-size:10px;background:rgba(201,169,110,.08);padding:2px 8px;border-radius:8px;color:var(--gold)">⭐ ${typeof getXP==='function'?getXP():0}</span></button>
-
-        <div class="sidebar-section-title">O'yinlar</div>
-        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)showVocabCards();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🃏</span>Flashcards</button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)srsReviewNow();else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🧠</span>Spaced Repetition<span class="sidebar-count green">${srsDueCount()}</span></button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(typeof loadWriting==='function')loadWriting();else window.toast('Writing yuklanmadi','warning')"><span class="sidebar-item-icon">✍️</span>Writing</button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(typeof showGrammarCheck==='function')showGrammarCheck();else window.toast('Grammar yuklanmadi','warning')"><span class="sidebar-item-icon">📝</span>Grammar Check</button>
-
-        <div class="sidebar-section-title">Speaking</div>
-        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson){switchTab('ai',document.querySelectorAll('.tab')[3]);switchAIMode('speaking');renderAI();}else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🎤</span>Speaking mashg'ulot</button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('shadow');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">🔊</span>Shadowing</button>
-        <button class="sidebar-item" onclick="toggleSidebar();if(currentLesson)loadDrill('qa');else window.toast('Avval dars oching','warning')"><span class="sidebar-item-icon">❓</span>Q&A Drill</button>
-      </nav>
-      <div class="sidebar-footer">
-        <button class="sidebar-footer-item" onclick="handleLogout()"><span>🚪</span>Chiqish</button>
-      </div>
-    </div>`;
-  document.body.prepend(sb);
+const needLesson=fn=>()=>{if(currentLesson)fn();else window.toast('Avval dars oching','warning')};
+const GO={
+  home:showDashHome,
+  stats:showDashStats,
+  lessons(){window.location.hash='month-'+(window.__activeMonth||1)},
+  resume(){const cl=gcl();window.location.hash=cl&&cl.id?'lesson-'+cl.id:'month-'+(window.__activeMonth||1)},
+  rank(){showLeaderboardModal()},
+  achievements(){showAchievementsModal()},
+  flashcards:needLesson(()=>showVocabCards()),
+  srs:needLesson(()=>srsReviewNow()),
+  writing(){loadWriting()},
+  grammar(){showGrammarCheck()},
+  speaking:openSpeaking,
+  shadowing:needLesson(()=>loadDrill('shadow')),
+  qa:needLesson(()=>{openSpeaking();whenReady('speakStatus',()=>loadDrill('qa'))}),
+  ielts(){openIELTS()},
+  mode(){toggleTheme()},
+  settings(){showSettingsPanel()},
+  admin(){window.location.href='/admin.html'},
+  menu(){toggleDashSidebar()}
+};
+function showDashStats(){openDash('stats')}
+function showDashHome(){openDash('home')}
+function openDash(view){
+  _dashView=view;_dashViewSetByUser=true;
+  if(window.location.hash!=='#dashboard')window.location.hash='dashboard';
+  else{rU();updateSidebarActive();window.scrollTo(0,0)}
 }
 
-function toggleDarslar(){
-  const sub=document.getElementById('darslarSub');
-  const arrow=document.getElementById('darslarArrow');
-  if(!sub||!arrow)return;
-  sub.classList.toggle('open');
-  arrow.style.transform=sub.classList.contains('open')?'rotate(90deg)':'';
+/* Ochiq turgan dars bo'lmasa, oxirgi ochilgan darsning gapirish bosqichi */
+function openSpeaking(){
+  const id=(currentLesson&&currentLesson.id)||(gcl()||{}).id;
+  if(!id){window.toast('Avval dars oching','warning');return}
+  aiMode='speaking';
+  if(currentLesson)renderAI();
+  if(parseRoute(window.location.hash).lessonId===id)showLessonStep('gapirish');
+  else openLesson(id,'gapirish');
 }
 
-function showSettings(){
-  if(typeof showSettingsPanel==='function')showSettingsPanel();
-}
-
-function scrollToMonth(n){
-  const cards=document.getElementById('lesson-cards-container');
-  if(!cards)return;
-  const sec=cards.querySelectorAll('.month-section')[n-1];
-  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function toggleSidebar(){
-  sidebarOpen=!sidebarOpen;
-  const panel=document.getElementById('sidebarPanel');
-  const overlay=document.getElementById('sidebarOverlay');
-  const toggle=document.getElementById('sidebarToggle');
-  if(!panel||!overlay||!toggle)return;
-  panel.classList.toggle('open',sidebarOpen);
-  overlay.classList.toggle('show',sidebarOpen);
-  toggle.classList.toggle('open',sidebarOpen);
-  toggle.textContent=sidebarOpen?'✕':'☰';
-  document.body.style.overflow=sidebarOpen?'hidden':'';
+/* Panel ikki kadrdan keyin chiziladi: element ko'ringuncha kutiladi (ko'pi bilan 3 s) */
+function whenReady(id,fn,left=30){
+  if(document.getElementById(id)?.offsetParent)fn();
+  else if(left)setTimeout(whenReady,100,id,fn,left-1);
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('#sidebarOverlay');
-  if(t&&sidebarOpen)toggleSidebar();
+  const el=e.target.closest('[data-go]');
+  if(!el||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();
+  if(sbOpen&&el.dataset.go!=='menu')toggleDashSidebar();
+  GO[el.dataset.go]();
 });
 
+function renderDashSidebar(){
+  if(document.getElementById('sidebarPanel'))return;
+  const u=gu()||{},isAdmin=u.role==='admin';
+  const item=(go,ic,label,count)=>`<button type="button" class="sidebar-item" data-go="${go}">${icon(ic)}${label}${count!==undefined?`<span class="sidebar-count" data-count="${count}"></span>`:''}</button>`;
+  const title=t=>`<div class="sidebar-section-title">${t}</div>`;
+  const learning=isAdmin?'':`
+    <button type="button" class="sidebar-item" id="dashDarslarToggle" aria-expanded="false" aria-controls="dashDarslarSub">${icon('book')}Darslar${icon('down','sidebar-item-arrow')}</button>
+    <div class="sidebar-sub" id="dashDarslarSub">${[1,2,3,4].map(n=>`<a class="sidebar-item" href="#month-${n}">${CFG.monthTitle(n)}</a>`).join('')}</div>
+    ${title('Takrorlash va yozish')}
+    ${item('flashcards','cards','Flashcards')}
+    ${item('srs','repeat','Spaced Repetition','srs')}
+    ${item('writing','pen','Writing')}
+    ${item('grammar','spell','Grammar Check')}
+    ${title('Gapirish')}
+    ${item('speaking','mic','Speaking mashg\'ulot')}
+    ${item('shadowing','sound','Shadowing')}
+    ${item('qa','question','Q&amp;A Drill')}`;
+  const sb=document.createElement('div');
+  sb.innerHTML=`
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar-panel" id="sidebarPanel" role="dialog" aria-modal="true" aria-label="Menyu">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info"><div class="sidebar-user-name">${esc(u.name||u.email||'English Learner')}</div><div class="sidebar-user-level" data-count="${isAdmin?'admin':'progress'}"></div></div>
+        <button type="button" class="icon-btn" data-go="menu" aria-label="Menyuni yopish">${icon('x')}</button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Hamma bo'limlar">
+        ${item('home','home','Bosh sahifa')}
+        ${item('stats','chart','Statistika')}
+        ${item('achievements','medal','Yutuqlar','achievements')}
+        ${item('rank','trophy','Reyting','level')}
+        ${learning}
+        ${title('Qo\'shimcha')}
+        ${isAdmin?item('admin','shield','Admin panel'):''}
+        ${item('ielts','exam','IELTS Mock Test')}
+        ${item('mode','contrast','Yorug\'/Qorong\'i rejim')}
+        ${item('settings','settings','Sozlamalar')}
+      </nav>
+      <div class="sidebar-footer"><button type="button" class="sidebar-item" onclick="handleLogout()">${icon('logout')}Chiqish</button></div>
+    </div>`;
+  document.body.prepend(sb);
+  document.getElementById('sidebarOverlay').addEventListener('click',toggleDashSidebar);
+  document.getElementById('dashDarslarToggle')?.addEventListener('click',()=>setMonthsOpen(!document.getElementById('dashDarslarSub').classList.contains('open')));
+  document.querySelectorAll('#dashDarslarSub a').forEach(a=>a.addEventListener('click',()=>{if(sbOpen)toggleDashSidebar()}));
+  if(isAdmin)document.querySelectorAll('.top-bar [data-learner]').forEach(el=>{el.hidden=true});
+  document.querySelectorAll('.top-bar [data-admin]').forEach(el=>{el.hidden=!isAdmin});
+  updateSidebarActive();
+}
+
+/* Sonlar menyu ochilgan paytda o'qiladi: sahifa ochiq turganda eskirib qolmaydi */
+function fillSidebarCounts(){
+  const values={
+    admin:()=>'Admin',
+    progress:()=>`${getDone().length}/${ALL_LESSONS.length} dars, ${getStreak()} kun ketma-ket`,
+    achievements:()=>{const a=getAchievementStats();return a.earned+'/'+a.total},
+    level:()=>xpEngine.getLevel().title,
+    srs:()=>srsDueCount()||''
+  };
+  document.querySelectorAll('#sidebarPanel [data-count]').forEach(el=>{el.textContent=values[el.dataset.count]()});
+}
+
+function toggleDashSidebar(){
+  const panel=document.getElementById('sidebarPanel'),overlay=document.getElementById('sidebarOverlay');
+  if(!panel||!overlay)return;
+  sbOpen=!sbOpen;
+  if(sbOpen)fillSidebarCounts();
+  panel.classList.toggle('open',sbOpen);
+  overlay.classList.toggle('show',sbOpen);
+  document.querySelectorAll('[aria-controls="sidebarPanel"]').forEach(b=>b.setAttribute('aria-expanded',sbOpen));
+  document.body.style.overflow=sbOpen?'hidden':'';
+  if(sbOpen){toggleDashSidebar.from=document.activeElement;panel.querySelector('.icon-btn').focus()}
+  else if(panel.contains(document.activeElement)){
+    const from=toggleDashSidebar.from;
+    if(from&&from.isConnected&&from!==document.body)from.focus({preventScroll:true});else document.activeElement.blur();
+  }
+}
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&sidebarOpen)toggleSidebar();
+  if(!sbOpen)return;
+  if(e.key==='Escape')toggleDashSidebar();
+  else if(e.key==='Tab')trapTab(document.getElementById('sidebarPanel'),e);
 });
 
+function setMonthsOpen(open){
+  document.getElementById('dashDarslarSub')?.classList.toggle('open',open);
+  document.getElementById('dashDarslarToggle')?.setAttribute('aria-expanded',open);
+}
+
+/* Hozirgi bo'limni menyuda va yuqori panelda belgilash */
+function updateSidebarActive(){
+  const route=parseRoute(window.location.hash),lessons=route.view==='month'||route.view==='lesson';
+  const here=lessons?'lessons':route.view==='dashboard'?(_dashView==='stats'?'stats':'home'):'';
+  document.querySelectorAll('.sidebar-item,.top-link').forEach(el=>{
+    const on=el.dataset.go===here||(lessons&&(el.id==='dashDarslarToggle'||(route.month&&el.getAttribute('href')==='#month-'+route.month)));
+    el.classList.toggle('active',!!on);
+    if(on&&el.id!=='dashDarslarToggle')el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+  });
+  setMonthsOpen(lessons);
+}
+window.addEventListener('hashchange',updateSidebarActive);
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',renderDashSidebar);
+else renderDashSidebar();
+
+/* Router birinchi oy yoki dars ochilganda chaqiradi */
 function initApp(){
-  renderSidebar();
   if(typeof window.applyTtsSettings==='function')window.applyTtsSettings();
   window.lessonCardsRendered=true;
   fetchProgress().then(()=>{

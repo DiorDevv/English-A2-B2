@@ -64,11 +64,7 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     const safe=fn=>{try{fn()}catch(e){console.warn(e)}};
     safe(()=>{if(typeof closeTutor==='function')closeTutor()});
     safe(()=>{if(typeof sbOpen!=='undefined'&&sbOpen)toggleDashSidebar()});
-    safe(()=>{if(typeof sidebarOpen!=='undefined'&&sidebarOpen)toggleSidebar()});
-    document.querySelectorAll('body > [id$="Modal"], body > .daily-overlay').forEach(el=>safe(()=>{
-      el.dispatchEvent(new MouseEvent('click')); // fonga bosilgandek: oynaning o'z yopish yo'li ishlaydi
-      if(el.isConnected)el.remove();
-    }));
+    document.querySelectorAll(DIALOGS).forEach(el=>safe(()=>dismissDialog(el)));
   }
 
   function applyRoute(){
@@ -82,7 +78,7 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     if(!home)return;
     const meta=monthMeta[month];
     const ey=home.querySelector('.eyebrow');
-    if(ey)ey.textContent='◆ '+meta.title;
+    if(ey)ey.textContent=meta.title;
     const h1=home.querySelector('h1');
     if(h1)h1.innerHTML=meta.heading;
     const p=home.querySelector('.home-hero>p');
@@ -91,9 +87,9 @@ function lessonHash(id,step){return '#lesson-'+id+(LESSON_STEPS.indexOf(step)>0?
     if(nav){
       const links=navLinks[month];
       nav.innerHTML=
-        (links[0]?`<a href="${links[0]}" class="month-nav-btn" style="color:var(--text3);border-color:var(--border2)">← ${safeMonthMeta(month-1).title}</a>`:'')+
-        `<a href="#dashboard" onclick="window._dashView='home'" class="month-nav-btn" style="color:var(--gold);border-color:rgba(201,169,110,.25)">🏠 Bosh sahifa</a>`+
-        (links[1]?`<a href="${links[1]}" class="month-nav-btn" style="color:var(--amber);border-color:rgba(240,180,41,.25)">${safeMonthMeta(month+1).title} →</a>`:'');
+        (links[0]?`<a href="${links[0]}" class="month-nav-btn">${icon('prev')}${safeMonthMeta(month-1).title}</a>`:'')+
+        `<a href="#dashboard" data-go="home" class="month-nav-btn">Bosh sahifa</a>`+
+        (links[1]?`<a href="${links[1]}" class="month-nav-btn">${safeMonthMeta(month+1).title}${icon('next')}</a>`:'');
     }
   }
 

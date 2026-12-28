@@ -17,7 +17,7 @@ function renderLessonCards(){
     const sec=document.createElement('div');
     sec.className='month-section';
     sec.innerHTML=`
-      <div class="month-head ${m.cls}">
+      <div class="month-head">
         <span class="mh-badge">${m.n}-oy</span>
         <span class="mh-title">${m.title}</span>
         <span class="mh-goal">${m.goal}</span>
@@ -26,20 +26,20 @@ function renderLessonCards(){
         ${ls.map(l=>{
           const locked=isLessonLocked(l.id);
           return `
-          <div class="lesson-card lc-${l.color} ${locked?'lc-locked':''}" data-id="${l.id}" onclick="${locked?'window.toast(\'🔒 Avval '+(l.id-1)+'-darsni tugating\',\'warning\')':'openLesson('+l.id+')'}">
+          <div class="lesson-card ${locked?'lc-locked':''}" data-id="${l.id}" onclick="${locked?'window.toast(\'🔒 Avval '+(l.id-1)+'-darsni tugating\',\'warning\')':'openLesson('+l.id+')'}">
             <div class="lc-top">
-              <div class="lc-icon" style="background:${window.colorMap[l.color]}22">${locked?'🔒':l.icon}</div>
-              <span class="lc-num" style="color:${window.colorMap[l.color]}">${l.week}</span>
-              <div class="lc-done ${isDone(l.id)?'show':''}">✓</div>
+              <div class="lc-icon">${locked?icon('lock'):l.icon}</div>
+              <span class="lc-num">${l.week}</span>
+              <div class="lc-done ${isDone(l.id)?'show':''}">Tugatildi</div>
             </div>
             <div class="lc-title">${l.title}</div>
             <div class="lc-sub">${l.uzbekTitle}</div>
             <div class="lc-meta">
               <span class="lc-chip">${l.level}</span>
               <span class="lc-chip">${l.duration}</span>
-              <span class="lc-chip">${(l.objectives||[]).length} maqsad</span>
+              ${(l.objectives||[]).length?`<span class="lc-chip">${l.objectives.length} maqsad</span>`:''}
             </div>
-            ${locked?'<div class="lc-lock-overlay"><div class="lc-lock-icon">🔒</div><div class="lc-lock-text">Avval '+(l.id-1)+'-darsni tugating</div></div>':''}
+            ${locked?'<div class="lc-lock-overlay"><div class="lc-lock-text">Avval '+(l.id-1)+'-darsni tugating</div></div>':''}
           </div>`;
         }).join('')}
       </div>

@@ -24,7 +24,7 @@ window.renderAI=function(){
     ${aiMode==='speaking'?renderSpeakingMode(l):renderChatMode(l)}`;
   } catch(e) {
     console.error('AI render error (template):', e);
-    panel.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)"><p>⚠️ AI o\'qituvchini yuklashda xatolik</p><p style="font-size:12px;opacity:0.6">'+e.message+'</p></div>';
+    panel.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)"><p>⚠️ AI o\'qituvchini yuklashda xatolik</p><p style="font-size:var(--fs-s);opacity:0.6">'+e.message+'</p></div>';
     return;
   }
   if(aiMode==='speaking')setTimeout(renderSpeakProgress,50);
@@ -58,9 +58,9 @@ window.renderAI=function(){
 
 function renderChatMode(l){
   const cats=[
-    {label:'📚 Grammatika',prompts:[`${l.title} nima va qachon ishlatiladi?`,`Keng tarqalgan xatolar va ulardan qochish yo'llari`,`${l.title} uchun qoida jadvalini ko'rsating`]},
-    {label:'✏️ Mashq',prompts:['Menga 5 ta bo\'sh joy to\'ldirish mashqi bering','Men yozgan gaplarni tekshiring va tuzating','O\'zimni sinab ko\'rish uchun test savol bering']},
-    {label:'💬 Suhbat',prompts:[`"${(l.examples||[])[0]?.en||'I am learning English'}" gapini tahlil qiling`,'Inglizcha gapira boshlayman, tekshiring','Real hayotdan misol bering']},
+    {label:'Grammatika',prompts:[`${l.title} nima va qachon ishlatiladi?`,`Keng tarqalgan xatolar va ulardan qochish yo'llari`,`${l.title} uchun qoida jadvalini ko'rsating`]},
+    {label:'Mashq',prompts:['Menga 5 ta bo\'sh joy to\'ldirish mashqi bering','Men yozgan gaplarni tekshiring va tuzating','O\'zimni sinab ko\'rish uchun test savol bering']},
+    {label:'Suhbat',prompts:[`"${(l.examples||[])[0]?.en||'I am learning English'}" gapini tahlil qiling`,'Inglizcha gapira boshlayman, tekshiring','Real hayotdan misol bering']},
   ];
   const hasMic=('webkitSpeechRecognition' in window)||('SpeechRecognition' in window);
   return `
@@ -70,7 +70,7 @@ function renderChatMode(l){
       <button class="toolbar-btn" id="autoReadBtn" onclick="toggleAutoRead()">🔊 Avtooqish</button>
       ${hasMic?`<button class="toolbar-btn" id="dictateToggle" onclick="toggleDictate()">🎤 Diktovka</button>`:''}
       <button class="toolbar-btn" onclick="showVoiceSettings()">🔧 Ovoz sozlash</button>
-      <span id="charCount" class="chat-char-count" style="opacity:.5">0 harf</span>
+      <span id="charCount" class="chat-char-count">0 harf</span>
     </div>
     <div class="chat-area" id="chatArea" style="min-height:200px;max-height:380px"></div>
     <div class="chat-input-row">
@@ -112,22 +112,22 @@ function renderSpeakingMode(l){
       </div>
       ${audioUrl?`<div class="speak-playback"><audio controls src="${window.esc(audioUrl)}"></audio><button class="toolbar-btn" onclick="clearRecording()">🗑 O'chirish</button></div>`:''}
     </div>
-    <div class="qp-category" style="margin-top:.5rem">🗣️ Mavzular</div>
+    <div class="qp-category" style="margin-top:.5rem">Mavzular</div>
     <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:.5rem">
-      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:13px" onclick="startSpeakWithTopic(${JSON.stringify(t).replace(/"/g,'&quot;').replace(/'/g,'&#39;')})">${i+1}. ${window.esc(t)}</button>`).join('')}
+      ${topics.map((t,i)=>`<button class="qp-btn" style="text-align:left;padding:7px 12px;border-radius:8px;font-size:var(--fs-s)" onclick="startSpeakWithTopic(${JSON.stringify(t).replace(/"/g,'&quot;').replace(/'/g,'&#39;')})">${i+1}. ${window.esc(t)}</button>`).join('')}
     </div>
-    ${history.length>0?`<div class="qp-category" style="margin-top:.5rem">📋 Speaking tarixi</div>
+    ${history.length>0?`<div class="qp-category" style="margin-top:.5rem">Speaking tarixi</div>
     <div class="speak-history-list">    ${history.slice(-5).reverse().map(h=>`
       <div class="speak-history-item" onclick="viewSpeakHistory('${window.esc(h.id)}')">
         <span>${window.esc(h.topic.substring(0,30))}...</span>
-        <span style="color:var(--text3);font-size:11px">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z</span>
+        <span style="color:var(--text3);font-size:var(--fs-xs)">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z</span>
         <span>${h.score?`<span class="speak-score-badge">${h.score}/10</span>`:''}</span>
       </div>`).join('')}</div>`:''}
-    <div class="qp-category" style="margin-top:.5rem">💡 Maslahat</div>
-    <div style="font-size:12px;color:#94A3B8;line-height:1.6;padding:8px 12px;background:rgba(255,255,255,.02);border-radius:8px;margin-bottom:.5rem">
+    <div class="qp-category" style="margin-top:.5rem">Maslahat</div>
+    <div style="font-size:var(--fs-s);color:var(--c-text-2);line-height:1.6;padding:8px 12px;background:var(--c-surface-2);border-radius:8px;margin-bottom:.5rem">
       <strong>Mustaqil speaking:</strong> 1) Mavzuni tanlang 2) <strong>🎤 Gapira boshlash</strong> tugmasini bosing 3) Inglizcha gapiring 4) O'zingizni yozib oling 5) Yozuvni tinglang va xatolarni toping 6) Qayta urinib ko'ring
     </div>
-    <div class="qp-category" style="margin-top:.5rem">💡 Foydali iboralar</div>
+    <div class="qp-category" style="margin-top:.5rem">Foydali iboralar</div>
     <div class="qp-row" style="margin-bottom:.5rem">
       ${["Vaqt olish iboralari","Noaniqliklarda nima deyish?","IELTS Speaking Part 2 tips","Pronunciation xatolarimni tuzating","Model javob ko'rsating"].map(p=>`<button class="qp-btn" onclick="sendQuickPrompt('${p}')">${p}</button>`).join('')}
     </div>
@@ -147,23 +147,23 @@ window.showVoiceSettings=function(){
   const opts=voices.map((v,i)=>`<option value="${i}" ${i===ttsVoiceIdx?'selected':''}>${v.name}</option>`).join('');
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem">
-      <div class="section-label" style="margin-bottom:1rem">🔧 Ovoz sozlash</div>
+      <div class="section-label" style="margin-bottom:1rem">Ovoz sozlash</div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div><label style="font-size:12px;color:var(--text3)">Ovoz turi:</label>
-        <select id="voiceSelect" class="ex-input" style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;margin-top:4px">
+        <div><label style="font-size:var(--fs-s);color:var(--text3)">Ovoz turi:</label>
+        <select id="voiceSelect" class="ex-input" style="width:100%;background:var(--bg3);border:1px solid var(--c-line-strong);border-radius:8px;padding:6px 10px;color:var(--text);font-size:var(--fs-s);margin-top:4px">
           ${opts||'<option>Ovozlar topilmadi</option>'}
         </select></div>
-        <div><label style="font-size:12px;color:var(--text3)">Tezlik: <span id="rateVal">0.9</span></label>
+        <div><label style="font-size:var(--fs-s);color:var(--text3)">Tezlik: <span id="rateVal">0.9</span></label>
         <input type="range" id="rateRange" min="0.3" max="2" step="0.1" value="0.9" style="width:100%;margin-top:4px" oninput="document.getElementById('rateVal').textContent=this.value"></div>
-        <div><label style="font-size:12px;color:var(--text3)">Pitch: <span id="pitchVal">1.0</span></label>
+        <div><label style="font-size:var(--fs-s);color:var(--text3)">Pitch: <span id="pitchVal">1.0</span></label>
         <input type="range" id="pitchRange" min="0.5" max="2" step="0.1" value="1.0" style="width:100%;margin-top:4px" oninput="document.getElementById('pitchVal').textContent=this.value"></div>
         <button class="check-btn" onclick="applyVoiceSettings();document.getElementById('voiceModal')?.remove()">✓ Saqlash</button>
-        <button class="check-btn" style="background:transparent;color:var(--text3);border:1px solid var(--border2)" onclick="document.getElementById('voiceModal')?.remove()">Bekor qilish</button>
+        <button class="check-btn" style="background:transparent;color:var(--text3);border:1px solid var(--c-line-strong)" onclick="document.getElementById('voiceModal')?.remove()">Bekor qilish</button>
       </div>
     </div>`;
   const modal=document.createElement('div');
   modal.id='voiceModal';
-  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';
+  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
   modal.innerHTML=`<div style="max-width:400px;width:100%">${html}</div>`;
   modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
   document.body.appendChild(modal);
@@ -422,17 +422,17 @@ function showShadowCard(){
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-        <span style="font-size:14px;font-weight:600">🔊 Shadowing</span>
-        <button class="toolbar-btn" onclick="this.closest('#shadowModal')?.remove()">✕</button>
+        <h2>Shadowing</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="this.closest('#shadowModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:.8rem">${shadowIdx+1}/${shadowSentences.length} · Tinglang va takrorlang${avgScore !== null ? ` · ⭐ O'rtacha ${avgScore}%` : ''}</div>
-      ${prevScore !== undefined ? `<div style="text-align:center;margin-bottom:.5rem;font-size:12px;color:${prevScore >= 80 ? 'var(--green)' : prevScore >= 50 ? 'var(--amber)' : 'var(--red)'}">Oxirgi urinish: ${prevScore}%</div>` : ''}
-      <div style="background:var(--bg3);border-radius:10px;padding:1rem;text-align:center;font-size:15px;color:var(--text2);line-height:1.6;margin-bottom:.8rem" id="shadowText">${s.en}</div>
+      <div style="font-size:var(--fs-xs);color:var(--text3);margin-bottom:.8rem">${shadowIdx+1}/${shadowSentences.length} · Tinglang va takrorlang${avgScore !== null ? ` · ⭐ O'rtacha ${avgScore}%` : ''}</div>
+      ${prevScore !== undefined ? `<div style="text-align:center;margin-bottom:.5rem;font-size:var(--fs-s);color:${prevScore >= 80 ? 'var(--green)' : prevScore >= 50 ? 'var(--amber)' : 'var(--red)'}">Oxirgi urinish: ${prevScore}%</div>` : ''}
+      <div style="background:var(--bg3);border-radius:10px;padding:1rem;text-align:center;font-size:var(--fs-m);color:var(--text2);line-height:1.6;margin-bottom:.8rem" id="shadowText">${s.en}</div>
       <div style="display:flex;gap:6px;margin-bottom:.5rem">
-        <button class="check-btn" style="flex:1;font-size:12px" onclick="speakText(document.getElementById('shadowText').textContent,null)">🔊 Tinglash</button>
-        <button class="check-btn" style="flex:1;font-size:12px;background:var(--teal);border:none" onclick="var _st=(document.getElementById('shadowText')?.textContent||'');document.getElementById('shadowModal')?.remove();const inp=document.getElementById('chatInput');if(inp)inp.value='Shadowing: '+_st;document.querySelector('.speak-record-btn')?.click();setTimeout(function(){var _el=document.getElementById('speakStatus');if(_el)_el.textContent='🔊 Takrorlang: &quot;'+_st.slice(0,60)+'&quot;'},200)">🎤 Takrorlash</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s)" onclick="speakText(document.getElementById('shadowText').textContent,null)">🔊 Tinglash</button>
+        <button class="check-btn" style="flex:1;font-size:var(--fs-s);" onclick="var _st=(document.getElementById('shadowText')?.textContent||'');document.getElementById('shadowModal')?.remove();const inp=document.getElementById('chatInput');if(inp)inp.value='Shadowing: '+_st;document.querySelector('.speak-record-btn')?.click();setTimeout(function(){var _el=document.getElementById('speakStatus');if(_el)_el.textContent='🔊 Takrorlang: &quot;'+_st.slice(0,60)+'&quot;'},200)">🎤 Takrorlash</button>
       </div>
-      ${s.uz?`<div style="font-size:12px;color:var(--text3);background:rgba(255,255,255,.02);border-radius:8px;padding:.6rem .8rem;margin-bottom:.5rem">${s.uz}</div>`:''}
+      ${s.uz?`<div style="font-size:var(--fs-s);color:var(--text3);background:var(--c-surface-2);border-radius:8px;padding:.6rem .8rem;margin-bottom:.5rem">${s.uz}</div>`:''}
       <div style="display:flex;gap:6px">
         <button class="toolbar-btn" style="flex:1" onclick="shadowIdx=Math.max(0,shadowIdx-1);showShadowCard()" ${shadowIdx===0?'disabled':''}>◀ Oldingi</button>
         <button class="toolbar-btn" style="flex:1" onclick="_shadowNext()" ${shadowIdx>=shadowSentences.length-1?'disabled':''}>Keyingi ▶</button>
@@ -441,7 +441,7 @@ function showShadowCard(){
         <div style="display:flex;gap:3px;justify-content:center">${shadowScores.map((sc,i)=>`<span style="width:12px;height:12px;border-radius:3px;background:${sc>=80?'var(--green)':sc>=50?'var(--amber)':'var(--red)'}" title="${i+1}: ${sc}%"></span>`).join('')}${Array.from({length:shadowSentences.length-shadowScores.length},(_,i)=>`<span style="width:12px;height:12px;border-radius:3px;background:var(--bg3);border:1px solid var(--border2)"></span>`).join('')}</div>
       </div>
     </div>`;
-  const modal=document.getElementById('shadowModal')||(()=>{const m=document.createElement('div');m.id='shadowModal';m.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(m);return m;})();
+  const modal=document.getElementById('shadowModal')||(()=>{const m=document.createElement('div');m.id='shadowModal';m.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';document.body.appendChild(m);return m;})();
   modal.innerHTML=`<div style="max-width:440px;width:100%">${html}</div>`;
   modal.onclick=e=>{if(e.target===modal)modal.remove()};
   setTimeout(()=>speakText(s.en,null),300);
@@ -506,20 +506,20 @@ window.viewSpeakHistory=function(id){
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:70vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-        <span style="font-size:13px;font-weight:600;color:var(--text)">📋 Speaking natijasi</span>
-        <button class="toolbar-btn" onclick="this.closest('#historyModal')?.remove()">✕ Yopish</button>
+        <span style="font-size:var(--fs-s);font-weight:600;color:var(--text)">📋 Speaking natijasi</span>
+        <button class="toolbar-btn" onclick="this.closest('#historyModal')?.remove()">Yopish</button>
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z · ${window.esc(h.lessonTitle||'')}</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:.5rem;line-height:1.6">"${etr}"</div>
+      <div style="font-size:var(--fs-s);color:var(--text3);margin-bottom:.5rem">${window.esc(h.date)} · ${window.esc(String(h.duration))}s · ${window.esc(String(h.words))} so'z · ${window.esc(h.lessonTitle||'')}</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:var(--fs-s);color:var(--text2);margin-bottom:.5rem;line-height:1.6">"${etr}"</div>
       <div style="display:flex;gap:6px">
-        ${h.score?`<span style="display:flex;align-items:center;gap:4px;background:rgba(45,212,176,.1);padding:4px 10px;border-radius:6px;font-size:12px;color:#2DD4B0">⭐ ${h.score}/10</span>`:`<select id="selfScore" class="ex-input" style="font-size:11px;padding:4px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);cursor:pointer" onchange="setSpeakScoreSafe(${escId},this.value)"><option value="">⭐ Baho qo'yish</option>${[1,2,3,4,5,6,7,8,9,10].map(s=>`<option value="${s}">${s}/10</option>`).join('')}</select>`}
-        <button class="check-btn" style="font-size:12px;padding:6px 16px" onclick="var tr=${escTr};this.closest('#historyModal')?.remove();sendQuickPrompt('Men gapirgan gapni tahlil qiling va baho bering: \"'+tr+'\"')">🔍 Tahlil qilish</button>
-        <button class="check-btn" style="font-size:12px;padding:6px 16px;background:transparent;color:var(--text3);border:1px solid var(--border2)" onclick="deleteSpeakHistory(${escId});this.closest('#historyModal')?.remove()">🗑 O'chirish</button>
+        ${h.score?`<span style="display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--c-ok) 12%,transparent);padding:4px 10px;border-radius:6px;font-size:var(--fs-s);color:var(--c-ok)">⭐ ${h.score}/10</span>`:`<select id="selfScore" class="ex-input" style="font-size:var(--fs-xs);padding:4px 8px;background:var(--bg3);border:1px solid var(--c-line-strong);border-radius:6px;color:var(--text);cursor:pointer" onchange="setSpeakScoreSafe(${escId},this.value)"><option value="">⭐ Baho qo'yish</option>${[1,2,3,4,5,6,7,8,9,10].map(s=>`<option value="${s}">${s}/10</option>`).join('')}</select>`}
+        <button class="check-btn" style="font-size:var(--fs-s);padding:6px 16px" onclick="var tr=${escTr};this.closest('#historyModal')?.remove();sendQuickPrompt('Men gapirgan gapni tahlil qiling va baho bering: \"'+tr+'\"')">🔍 Tahlil qilish</button>
+        <button class="check-btn" style="font-size:var(--fs-s);padding:6px 16px;background:transparent;color:var(--text3);border:1px solid var(--c-line-strong)" onclick="deleteSpeakHistory(${escId});this.closest('#historyModal')?.remove()">🗑 O'chirish</button>
       </div>
     </div>`;
   const modal=document.createElement('div');
   modal.id='historyModal';
-  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';
+  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
   modal.innerHTML=`<div style="max-width:500px;width:100%">${html}</div>`;
   modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
   document.body.appendChild(modal);
@@ -559,26 +559,26 @@ window.showSelfEval=function(transcript,duration,words,historyId){
   const html=`
     <div class="speaking-mode" style="text-align:left;padding:1rem;max-height:80vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
-        <span style="font-size:14px;font-weight:600">📝 O'z-o'zini baholash</span>
-        <button class="toolbar-btn" onclick="this.closest('#evalModal')?.remove()">✕</button>
+        <h2>O'z-o'zini baholash</h2>
+        <button type="button" class="icon-btn" aria-label="Yopish" onclick="this.closest('#evalModal')?.remove()">${icon('x')}</button>
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">${duration}s · ${words} so'z</div>
-      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">"${window.esc(transcript)}"</div>
+      <div style="font-size:var(--fs-s);color:var(--text3);margin-bottom:.5rem">${duration}s · ${words} so'z</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.8rem;font-size:var(--fs-s);color:var(--text2);margin-bottom:1rem;line-height:1.6">"${window.esc(transcript)}"</div>
       ${audioUrl?`<div style="margin-bottom:1rem"><audio controls src="${window.esc(audioUrl)}" style="width:100%"></audio></div>`:''}
       <div style="margin-bottom:1rem">
-        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">⭐ Umumiy baho</div>
-        <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s cubic-bezier(.4,0,.2,1)">${s}</button>`).join('')}</div>
+        <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:6px">⭐ Umumiy baho</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<button class="score-btn" data-score="${s}" onclick="document.querySelectorAll('.score-btn').forEach(b=>b.classList.toggle('selected',b.dataset.score==='${s}'));this.dataset.score='${s}'" style="width:44px;height:44px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:var(--fs-s);font-weight:600;cursor:pointer;">${s}</button>`).join('')}</div>
       </div>
       <div style="margin-bottom:1rem">
-        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">✅ Tekshirish ro'yxati</div>
-        ${checkItems.map((c,i)=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" class="eval-check" data-key="${c.key}" style="width:16px;height:16px;accent-color:var(--green)">${c.label}</label>`).join('')}
+        <div style="font-size:var(--fs-s);font-weight:600;color:var(--text);margin-bottom:6px">✅ Tekshirish ro'yxati</div>
+        ${checkItems.map((c,i)=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:var(--fs-s);color:var(--text2);cursor:pointer"><input type="checkbox" class="eval-check" data-key="${c.key}" style="width:16px;height:16px;accent-color:var(--green)">${c.label}</label>`).join('')}
       </div>
-      ${modelAnswer?`<details style="margin-bottom:1rem;border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem"><summary style="font-size:12px;font-weight:600;color:var(--teal);cursor:pointer">📖 Namunaviy javob ko'rsatish</summary><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px solid var(--border2)">${modelAnswer}</div></details>`:''}
+      ${modelAnswer?`<details style="margin-bottom:1rem;border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem"><summary style="font-size:var(--fs-s);font-weight:600;color:var(--teal);cursor:pointer">📖 Namunaviy javob ko'rsatish</summary><div style="font-size:var(--fs-s);color:var(--text2);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px solid var(--border2)">${modelAnswer}</div></details>`:''}
       <button class="check-btn" style="width:100%" onclick="submitSelfEval('${historyId}')">✓ Baholashni saqlash</button>
     </div>`;
   const modal=document.createElement('div');
   modal.id='evalModal';
-  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem';
+  modal.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--c-overlay);display:flex;align-items:center;justify-content:center;padding:1rem';
   modal.innerHTML=`<div style="max-width:500px;width:100%">${html}</div>`;
   modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
   document.body.appendChild(modal);
@@ -737,7 +737,7 @@ window.sendMessage=async function(){
     }
   } catch(e){
     loadDiv.classList.remove('loading');
-    loadDiv.innerHTML='<div style="color:var(--red);font-size:13px">⚠️ '+window.esc(e.message||'Xatolik yuz berdi')+'</div>';
+    loadDiv.innerHTML='<div style="color:var(--red);font-size:var(--fs-s)">⚠️ '+window.esc(e.message||'Xatolik yuz berdi')+'</div>';
   }
   btn.disabled=false;
   area.scrollTop=area.scrollHeight;

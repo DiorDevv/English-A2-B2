@@ -1,0 +1,123 @@
+/* ── Umumiy komponentlar ── (namunalar: jamoa/b2a-hisobot.md) */
+
+/* Tugma: .btn (asosiy, ekranda bitta) · .btn-2 (ikkinchi) · .btn-text (shaffof) · .btn-danger · .is-busy */
+.btn,.btn-2,.btn-text,.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:12px 28px;border:1px solid transparent;border-radius:var(--r-m);background:none;color:var(--c-text);font-weight:600;font-stretch:108%;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--d-fast),border-color var(--d-fast),color var(--d-fast)}
+.btn{background:var(--c-accent);border-color:var(--c-accent-line);color:var(--c-on-accent);font-weight:650}
+.btn:hover{background:var(--c-accent-hover)}
+.btn-2{border-color:var(--c-line-strong)}
+.btn-2:hover{border-color:var(--c-text);background:var(--c-surface-2)}
+.btn-text{min-height:48px;padding:8px 4px;text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:.3em}
+.btn-text:hover{text-decoration-color:currentColor}
+.btn-danger{border-color:var(--c-bad);color:var(--c-bad)}
+.btn-danger:hover{background:var(--c-bad-soft)}
+.btn-s{min-height:var(--tap);padding:8px 18px;font-size:var(--fs-s)}
+.btn-block{width:100%}
+:is(.btn,.btn-2,.btn-text,.btn-danger):disabled{cursor:not-allowed;background:var(--c-surface-2);border-color:var(--c-line);color:var(--c-text-3)}
+.is-busy{pointer-events:none}
+.is-busy::before{content:"";width:1.1em;height:1.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ui-spin .8s linear infinite}
+@keyframes ui-spin{to{transform:rotate(360deg)}}
+
+/* Ikonkali tugma (aria-label shart) */
+.icon-btn{display:grid;place-items:center;flex:none;width:var(--tap);height:var(--tap);border:0;border-radius:var(--r-s);background:none;color:var(--c-text-2);cursor:pointer;transition:background-color var(--d-fast),color var(--d-fast)}
+.icon-btn:hover{color:var(--c-text);background:var(--c-surface-2)}
+
+/* Maydon */
+.field{display:block}
+.field>label,.label{display:block;margin-bottom:6px;font-size:var(--fs-s);font-weight:550;color:var(--c-text-2)}
+.input,.select,.textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--c-line-strong);border-radius:var(--r-m);background:var(--c-surface);color:var(--c-text);font-size:var(--fs-m);line-height:1.4}
+.textarea{resize:vertical;min-height:120px;line-height:var(--lh-base)}
+:is(.input,.select,.textarea):hover{border-color:var(--c-text)}
+:is(.input,.select,.textarea):focus{outline:2px solid var(--c-focus);outline-offset:0;border-color:var(--c-focus)}
+.field.is-bad :is(.input,.select,.textarea){border-color:var(--c-bad)}
+.field-hint{margin-top:6px;font-size:var(--fs-s);color:var(--c-text-2)}
+.field-error{margin-top:6px;font-size:var(--fs-s);color:var(--c-bad)}
+/* Gap ichidagi maydon */
+.input-gap{display:inline-block;width:auto;min-width:4em;max-width:100%;min-height:var(--tap);padding:2px 8px;border:0;border-bottom:3px solid var(--c-accent-text);border-radius:0;background:none;color:var(--c-accent-text);font:inherit;text-align:center}
+.input-gap.is-ok{color:var(--c-ok);border-color:var(--c-ok)}
+.input-gap.is-bad{color:var(--c-bad);border-color:var(--c-bad)}
+
+/* Karta (asboblar paneli). Ro'yxatlar uchun karta emas, .rows ishlatiladi */
+.card{padding:30px 32px 32px;border-radius:var(--r-xl);background:var(--c-surface)}
+.card>h2,.card>h3{font-size:var(--fs-l)}
+
+/* Chiziqli ro'yxat */
+.rows>*{border-bottom:1px solid var(--c-line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;line-height:var(--lh-snug)}
+.row>.grow{flex:1;min-width:0}
+.row.is-now{margin:0 -14px;padding-inline:14px;width:calc(100% + 28px);border-radius:var(--r-m);border-color:transparent;background:var(--c-surface-2);color:var(--c-accent-text)}
+
+/* Tanlov tugmachasi va belgi */
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border:1px solid var(--c-line-strong);border-radius:var(--r-s);background:none;color:var(--c-text);font-weight:550;cursor:pointer}
+.chip:hover{border-color:var(--c-text)}
+.chip[aria-pressed=true],.chip[aria-checked=true],.chip[aria-selected=true]{background:var(--c-text);border-color:var(--c-text);color:var(--c-bg)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-full);background:var(--c-surface-2);color:var(--c-text-2);font-size:var(--fs-xs);font-weight:550;line-height:1.5;white-space:nowrap}
+.badge.is-accent{color:var(--c-accent-text)}
+.badge.is-ok{color:var(--c-ok)}.badge.is-bad{color:var(--c-bad)}.badge.is-warn{color:var(--c-warn)}
+
+/* Javob varianti */
+.option{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;padding:12px 20px;border:1px solid var(--c-line-strong);border-radius:var(--r-l);background:none;color:var(--c-text);font-size:18px;font-weight:550;line-height:1.3;text-align:left;cursor:pointer}
+.option>kbd{width:1em;color:var(--c-text-2);font-size:var(--fs-s)}
+.option>.ic{margin-left:auto}
+.option:not(:disabled):hover{background:var(--c-surface);border-color:var(--c-text)}
+.option:disabled{cursor:default;color:var(--c-text-2);border-color:var(--c-line)}
+.option[aria-pressed=true],.option[aria-checked=true]{border-color:var(--c-accent-text);box-shadow:inset 0 0 0 1px var(--c-accent-text);background:var(--c-surface-2)}
+.option.is-ok{border-color:var(--c-ok);box-shadow:inset 0 0 0 1px var(--c-ok);color:var(--c-ok)}
+.option.is-bad{border-color:var(--c-bad);box-shadow:inset 0 0 0 1px var(--c-bad);color:var(--c-bad)}
+
+/* Izoh bloki */
+.note{display:flex;gap:14px;padding:18px 20px;border-radius:var(--r-l);background:var(--c-surface);color:var(--c-text)}
+.note>.ic{width:22px;height:22px;margin-top:3px;color:var(--c-text-2)}
+.note p+p{margin-top:8px}
+.note.is-tip>.ic,.note.is-tip strong{color:var(--c-ok)}
+.note.is-warn>.ic,.note.is-warn strong{color:var(--c-warn)}
+.note.is-bad>.ic{color:var(--c-bad)}
+
+/* Jadval: tor ekranda o'z ichida suriladi */
+.table-wrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table{width:100%;border-collapse:collapse;line-height:1.45}
+.table th{padding:0 16px 10px 0;border-bottom:1px solid var(--c-line-strong);color:var(--c-text-2);font-size:var(--fs-s);font-weight:550;text-align:left;vertical-align:bottom}
+.table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--c-line);vertical-align:top}
+
+/* Progress: uzluksiz va bo'lakli. Qiymat: style="--v:45%" */
+.progress{height:6px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
+.progress>i{display:block;height:100%;width:var(--v,0%);border-radius:inherit;background:var(--c-accent-text);transition:width var(--d-base) var(--ease)}
+.progress.is-ok>i{background:var(--c-ok)}
+.ticks{display:flex;gap:3px;height:14px;align-items:flex-end}
+.ticks>i{flex:1;height:8px;background:var(--c-line)}
+.ticks>i.is-on{height:14px;background:var(--c-accent-text)}
+
+/* Bo'sh, xato va yuklanish holati */
+.empty{padding:var(--s-6) var(--s-4);text-align:center;color:var(--c-text-2)}
+.empty>.ic{width:32px;height:32px;margin-bottom:12px}
+.empty h2,.empty h3{margin-bottom:6px;font-size:var(--fs-l);color:var(--c-text)}
+.empty .btn,.empty .btn-2{margin-top:20px}
+.skeleton{min-height:1em;border-radius:var(--r-s);background:var(--c-surface-2);animation:ui-pulse 1.4s ease-in-out infinite alternate}
+@keyframes ui-pulse{to{opacity:.5}}
+
+/* Modal va pastki oyna (js/ui.js: openModal). .sheet telefonda pastdan chiqadi */
+.modal{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;padding:16px;background:var(--c-overlay);animation:ui-fade var(--d-base) var(--ease)}
+.modal-box{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:calc(100dvh - 32px);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:var(--sh-1);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:12px;padding:16px 12px 12px 24px}
+.modal-head h2{flex:1;min-width:0;font-size:var(--fs-l)}
+.modal-body{padding:4px 24px 24px;overflow-y:auto;overscroll-behavior:contain}
+.modal-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:16px 24px calc(16px + var(--sab));border-top:1px solid var(--c-line)}
+@keyframes ui-fade{from{opacity:0}}
+@keyframes ui-rise{from{transform:translateY(24px)}}
+body:has(> :is([id$="Modal"],.modal,.daily-overlay)){overflow:hidden}
+@media(max-width:760px){
+  .card{padding:24px 18px 26px}
+  .modal.sheet{align-items:flex-end;padding:0}
+  .sheet>.modal-box{max-width:none;max-height:88dvh;border-radius:var(--r-xl) var(--r-xl) 0 0;animation:ui-rise var(--d-base) var(--ease)}
+  .modal-head{padding-left:18px}.modal-body{padding:4px 18px calc(24px + var(--sab))}
+  .modal-foot{padding-inline:18px}.modal-foot>*{flex:1}
+}
+
+/* Xabarcha (js/api.js: toast) */
+.toast-container{position:fixed;z-index:var(--z-toast);right:calc(24px + var(--sar));bottom:calc(24px + var(--sab));display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;max-width:420px;padding:6px 6px 6px 18px;border:1px solid var(--c-line-strong);border-radius:var(--r-m);background:var(--c-surface-2);color:var(--c-text);font-size:var(--fs-s);line-height:var(--lh-snug);box-shadow:var(--sh-1);pointer-events:auto;animation:toast-in var(--d-base) var(--ease)}
+.toast-icon{display:flex;font-size:18px;color:var(--c-info)}
+.toast-success .toast-icon{color:var(--c-ok)}.toast-error .toast-icon{color:var(--c-bad)}.toast-warning .toast-icon{color:var(--c-warn)}
+.toast-text{flex:1;min-width:0;padding:8px 0}
+.toast.removing{opacity:0;transition:opacity .2s}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.toast-container{left:12px;right:12px;bottom:calc(12px + var(--sab));align-items:stretch}.toast{max-width:none}}

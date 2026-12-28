@@ -1,0 +1,68 @@
+/* ── Dizayn tokenlari ──
+   Yangi kod faqat shu nomlardan foydalanadi. Rejim: html[data-mode], urg'u rangi: html[data-theme].
+   Eski nomlar (--bg2, --text3, --gold…) legacy.css boshida shu tokenlarga bog'langan. */
+@font-face{font-family:"LL Sans";src:url(fonts/ll-sans.woff2) format("woff2");font-weight:400 700;font-stretch:95% 125%;font-display:swap}
+/* ʻ (U+02BB) Encode Sans'da juda keng, shu bitta belgi boshqa shriftdan */
+@font-face{font-family:"LL Mark";src:url(fonts/ll-mark.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+2BB}
+/* Talaffuz belgilari (IPA): faqat sahifada uchrasa yuklanadi */
+@font-face{font-family:"LL IPA";src:url(fonts/ll-ipa.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+250-258,U+25A-2BA,U+2BD-2C5,U+2C7,U+2C9-2CB,U+2CD-2D7,U+300-304,U+306,U+325,U+329,U+32F,U+3B2,U+3B8,U+3C7}
+
+:root{
+  color-scheme:dark;
+  /* Yuzalar */
+  --c-bg:#0e1514;--c-surface:#16201e;--c-surface-2:#1f2b28;--c-surface-3:#2a3834;--c-overlay:rgba(4,8,7,.72);
+  /* Matn */
+  --c-text:#f4f2ea;--c-text-2:#b7c0ba;--c-text-3:#a5b0aa;
+  /* Chiziq: line — ajratuvchi, line-strong — boshqaruv chegarasi (>=3:1) */
+  --c-line:#34433f;--c-line-strong:#7a8c86;
+  /* Holat */
+  --c-ok:#83d3aa;--c-bad:#ffa392;--c-warn:#f3b27a;--c-info:#9ccbe6;
+  /* Urg'u: accent — to'ldirish (tugma), accent-text — yozuv, chiziq, ko'rsatkich, accent-line — tugma chegarasi */
+  --c-accent:#e9bd62;--c-accent-text:#e9bd62;--c-accent-line:#e9bd62;--c-on-accent:#1b1505;
+  --c-accent-hover:color-mix(in srgb,var(--c-accent) 86%,#fff);
+  --c-accent-soft:color-mix(in srgb,var(--c-accent) 14%,transparent);
+  --c-ok-soft:color-mix(in srgb,var(--c-ok) 12%,transparent);
+  --c-bad-soft:color-mix(in srgb,var(--c-bad) 12%,transparent);
+  --c-warn-soft:color-mix(in srgb,var(--c-warn) 12%,transparent);
+  --c-info-soft:color-mix(in srgb,var(--c-info) 12%,transparent);
+  --c-focus:var(--c-accent-text);
+
+  /* Yozuv: bitta shrift, sarlavhada kengroq (--fx-*) */
+  --f-ui:"LL Mark","LL Sans","LL IPA",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:var(--f-ui);--f-mono:var(--f-ui);
+  --fx-body:100%;--fx-title:118%;--fx-wide:125%;
+  --fs-xs:14px;--fs-s:16px;--fs-m:17px;--fs-l:21px;--fs-xl:26px;
+  --fs-2xl:clamp(28px,3.1vw,42px);--fs-3xl:clamp(38px,4.9vw,66px);
+  --lh-tight:1.16;--lh-snug:1.38;--lh-base:1.6;
+
+  /* O'lcham */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:44px;--s-8:72px;
+  --r-s:10px;--r-m:12px;--r-l:14px;--r-xl:22px;--r-full:999px;
+  --tap:44px;--gutter:40px;--w-page:1280px;--w-lesson:920px;
+  --h-top:64px;--h-nav:64px;
+  --sh-1:0 12px 40px rgba(0,0,0,.4); /* faqat ustma-ust turadigan oynalar uchun */
+  --z-nav:100;--z-drawer:900;--z-modal:2000;--z-toast:9999;
+  --d-fast:.15s;--d-base:.24s;--ease:cubic-bezier(.3,.7,.2,1);
+  --sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)
+}
+@media(max-width:760px){:root{--gutter:18px;--h-top:58px}}
+
+:root[data-mode=light]{
+  color-scheme:light;
+  --c-bg:#eff0eb;--c-surface:#fbfbf8;--c-surface-2:#e2e4dc;--c-surface-3:#d5d9cf;--c-overlay:rgba(21,32,29,.5);
+  --c-text:#15201d;--c-text-2:#4a5651;--c-text-3:#4d5953;
+  --c-line:#c4c9c0;--c-line-strong:#69746d;
+  --c-ok:#17653f;--c-bad:#a3301d;--c-warn:#84430a;--c-info:#1d5678;
+  --c-accent:#e2b04c;--c-accent-text:#775106;--c-accent-line:#a07014;
+  --sh-1:0 12px 40px rgba(21,32,29,.18)
+}
+
+/* Urg'u temalari (gold — asosiy qiymat) */
+[data-theme=emerald]{--c-accent:#6fd3b4;--c-accent-text:#6fd3b4;--c-accent-line:#6fd3b4;--c-on-accent:#06201a}
+[data-theme=royal]{--c-accent:#bdabf6;--c-accent-text:#bdabf6;--c-accent-line:#bdabf6;--c-on-accent:#180f33}
+[data-theme=ruby]{--c-accent:#f597b4;--c-accent-text:#f597b4;--c-accent-line:#f597b4;--c-on-accent:#2e0817}
+[data-theme=sapphire]{--c-accent:#93bff5;--c-accent-text:#93bff5;--c-accent-line:#93bff5;--c-on-accent:#071a30}
+[data-mode=light][data-theme=emerald]{--c-accent:#56bf9f;--c-accent-text:#0c5a46;--c-accent-line:#1f7f65}
+[data-mode=light][data-theme=royal]{--c-accent:#a993ee;--c-accent-text:#5334ad;--c-accent-line:#7558cc}
+[data-mode=light][data-theme=ruby]{--c-accent:#ec86a5;--c-accent-text:#982049;--c-accent-line:#b94470}
+[data-mode=light][data-theme=sapphire]{--c-accent:#7dadec;--c-accent-text:#1b4c91;--c-accent-line:#3d71b8}
