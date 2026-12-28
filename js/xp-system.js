@@ -10,7 +10,11 @@ const xpEngine = (() => {
   function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch { return null } }
 
   function getTotal() { try { return parseInt(localStorage.getItem(X.KEY)) || 0 } catch { return 0 } }
-  function setTotal(v) { localStorage.setItem(X.KEY, String(v)) }
+  function setTotal(v) {
+    localStorage.setItem(X.KEY, String(v));
+    // Har qanday XP o'zgarishi serverga yuboriladi; sync.js yo'q sahifada faqat belgi qo'yiladi
+    if (typeof markDirty === 'function') markDirty(); else if (typeof touchDirty === 'function') touchDirty();
+  }
   function addTotal(a) { const n = getTotal() + a; setTotal(n); return n }
 
   function getLog() { return ls(X.LOG_KEY) || [] }

@@ -72,7 +72,7 @@ async function openLesson(id){
     const firstTab=document.querySelector('.tab');
     switchTab('theory',firstTab);updateNavBtns();updateProgress();
     scl({id:currentLesson.id,title:currentLesson.title});
-    af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:currentLesson.id,lessonTitle:currentLesson.title})},{silent:true}).catch(()=>{});
+    af('/progress/current-lesson',{method:'POST',body:JSON.stringify({lessonId:currentLesson.id,lessonTitle:currentLesson.title})},{silent:true}).catch(()=>markDirty());
     if(body)body.classList.remove('lesson-fade');
   };
   if(prevId&&prevId!==id&&body){
@@ -153,7 +153,7 @@ function toggleDone(){
     if(isLessonLocked(id+1)){
       const next=id+1;
       localStorage.setItem('eng_startLesson',String(next));
-      af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).catch(()=>{});
+      af('/progress/update-start-lesson',{method:'PUT',body:JSON.stringify({startLesson:next})},{silent:true}).then(r=>{if(r&&r.saved)ackStart(next)}).catch(()=>{});
       markDirty();updateNavBtns();nextLesson();
       try{window.toast('Dars tugatildi! 🎉','success')}catch(e){}
     }else{

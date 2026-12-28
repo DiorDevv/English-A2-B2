@@ -5,7 +5,7 @@ const tabLabels={
   theory:'📖 Nazariya',examples:'💡 Misollar',exercises:'✏️ Mashqlar',
   ai:'🤖 AI O\'qituvchi',quiz:'🎯 Test'
 };
-let _tabCache={};
+let _tabCache={},_tabLesson=null; // panellar umumiy DOM: kesh faqat joriy darsga tegishli
 
 window.colorMap=colorMap;
 window.tabLabels=tabLabels;
@@ -44,8 +44,8 @@ window.renderObjectives=function(){
 
 window.switchTab=function(tab,btn){
   const lid=currentLesson?.id||0;
-  if(!_tabCache[lid])_tabCache[lid]={};
-  const cache=_tabCache[lid];
+  if(_tabLesson!==lid){_tabCache={};_tabLesson=lid}
+  const cache=_tabCache;
   if(currentTab===tab&&cache[tab]){
     if(btn) document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     if(btn) btn.classList.add('active');

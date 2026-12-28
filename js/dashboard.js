@@ -268,7 +268,7 @@ function renderDashSidebar(){
         <button class="sidebar-item" id="dashNavSettings" onclick="toggleDashSidebar();showDashSettings()"><span class="sidebar-item-icon">⚙️</span>Sozlamalar</button>
       </nav>
       <div class="sidebar-footer">
-        <button class="sidebar-footer-item" onclick="ctSafe();window.location='/login.html'"><span>🚪</span>Chiqish</button>
+        <button class="sidebar-footer-item" onclick="handleLogout()"><span>🚪</span>Chiqish</button>
       </div>
     </div>`;
   document.body.prepend(sb);
@@ -308,7 +308,7 @@ async function rD(){
   renderDashSidebar();
   const user=gu();
   if(user&&user.role==='admin'){rA();return}
-  await flp();
+  await fetchProgress();
   if (typeof checkAchievements === 'function') checkAchievements();
   if (!_dashViewSetByUser) _dashView = 'home';
   _dashViewSetByUser = false;

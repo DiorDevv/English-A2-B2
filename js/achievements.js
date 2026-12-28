@@ -115,16 +115,11 @@ function getAchievementStats() {
   };
 }
 
+/* Yutuq va XP alohida emas, to'liq progress bilan birga yuboriladi (sync.js) */
 function syncToServer() {
-  const token = (() => { try { return localStorage.getItem('eng_token') || localStorage.getItem('token') } catch { return null } })();
-  if (!token) return;
-  const xp = _getXP();
-  const achievements = getAchievements();
-  fetch(API+'/progress', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-    body: JSON.stringify({ xp, achievements })
-  }).catch(() => {});
+  if (typeof markDirty !== 'function') return;
+  markDirty();
+  syncImmediate();
 }
 
 function showAchievementsModal() {

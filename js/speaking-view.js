@@ -337,7 +337,7 @@ window.startMediaRecorder=function(){
             if(resp?.id&&_lastSpeakId){
               const h=getSpeakHistory();
               const idx=h.findIndex(x=>x.id===_lastSpeakId);
-              if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));}
+              if(idx>=0){h[idx].serverId=resp.id;localStorage.setItem(LS+'speakHistory',JSON.stringify(h));markDirty();}
             }
           }).catch(()=>{window.toast('Audio yuklashda xatolik','error')}).finally(()=>{
             try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -528,7 +528,7 @@ window.viewSpeakHistory=function(id){
 window.setSpeakScore=function(id,score){
   if(!score) return;
   const h=getSpeakHistory().map(x=>x.id===id?{...x,score:parseInt(score)}:x);
-  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));markDirty();
   document.getElementById('historyModal')?.remove();
   viewSpeakHistory(id);
   const token=gt();
@@ -542,6 +542,7 @@ window.setSpeakScoreSafe=function(idJson,score){setSpeakScore(JSON.parse(idJson)
 window.deleteSpeakHistory=function(id){
   const h=getSpeakHistory().filter(x=>x.id!==id);
   localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
+  markSpeakDeleted(id);markDirty();syncImmediate(); // serverdagi nusxadan qaytib kelmasin
   if(aiMode==='speaking') renderAI();
 };
 
@@ -588,7 +589,7 @@ window.submitSelfEval=function(historyId){
   const score=scoreBtn?parseInt(scoreBtn.dataset.score):0;
   const checks=Array.from(document.querySelectorAll('.eval-check:checked')).map(c=>c.dataset.key);
   const h=getSpeakHistory().map(x=>x.id===historyId?{...x,score,checks,selfEval:true}:x);
-  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
+  localStorage.setItem(LS+'speakHistory',JSON.stringify(h));markDirty();
   const token=gt();
   const entry=getSpeakHistory().find(x=>x.id===historyId);
   const sid=entry?.serverId||historyId;
@@ -728,7 +729,7 @@ window.sendMessage=async function(){
       const idx=h.findIndex(x=>x.id===_lastSpeakId);
       if(idx>=0){
         h[idx].score=score;
-        localStorage.setItem(LS+'speakHistory',JSON.stringify(h));
+        localStorage.setItem(LS+'speakHistory',JSON.stringify(h));markDirty();
         const sid=h[idx].serverId||_lastSpeakId;
         af('/speaking/score',{method:'POST',body:JSON.stringify({historyId:sid,score})}).catch(()=>{window.toast('AI baholashda xatolik','error')});
       }

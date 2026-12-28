@@ -38,11 +38,50 @@ function sll(k,v){sls(k,JSON.stringify(v))}
 
 function gt(){return gls('token')}
 function st(t){sls('token',t)}
-function cu(){Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX)||['token','user','done','appStats','speakHistory','cl'].includes(k)).forEach(k=>localStorage.removeItem(k))}
-function ct(){cu()}
 function ctSafe(){rls('token');rls('user')}
 function gu(){return gll('user')}
 function su(u){sll('user',u)}
+
+/* ── Lokal ma'lumot egasi ──
+   eng_owner: brauzerdagi progress qaysi user'niki ekani. Chiqishda o'chmaydi, shuning uchun
+   o'sha user qaytsa hammasi joyida turadi; boshqa user kirsa oldingisining ma'lumoti o'chiriladi. */
+const OWNER_KEY=LS_PREFIX+'owner',DIRTY_KEY=LS_PREFIX+'syncDirty';
+const DEVICE_KEYS=['token','user','owner','theme','mode'].map(k=>LS_PREFIX+k).concat('token','user');
+function isUserKey(k){return !DEVICE_KEYS.includes(k)}
+function getOwner(){return localStorage.getItem(OWNER_KEY)}
+
+/* eng_syncDirty: server hali tasdiqlamagan o'zgarish belgisi, har o'zgarishda yangi qiymat oladi */
+let _dirtyMem=null; // localStorage'ga yozib bo'lmasa, belgi sahifa xotirasida turadi
+function getDirty(){return _dirtyMem||localStorage.getItem(DIRTY_KEY)}
+function touchDirty(){
+  const tok=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  try{localStorage.setItem(DIRTY_KEY,tok);_dirtyMem=null}
+  catch(e){_dirtyMem=tok;console.warn('Sinxron belgisi saqlanmadi:',e)}
+}
+function clearDirty(){_dirtyMem=null;localStorage.removeItem(DIRTY_KEY)}
+
+function switchOwner(id){
+  Object.keys(localStorage).filter(isUserKey).forEach(k=>localStorage.removeItem(k));
+  _dirtyMem=null;
+  localStorage.setItem(OWNER_KEY,id);
+}
+/* Barcha kirish yo'llari (parol, kod, Google, Telegram, ro'yxatdan o'tish) shu funksiyadan o'tadi */
+function startSession(token,user){
+  if(!token||!user||user.id==null)throw new Error('Server xatoligi');
+  const id=String(user.id);
+  if(getOwner()!==id)switchOwner(id);
+  st(token);su(user);
+}
+/* v30 dan o'tish: kirib turgan user'ning lokal ma'lumoti o'ziga biriktiriladi va bir marta yuboriladi.
+   Egasi boshqa bo'lsa (startSession'siz kirilgan), oldingi user ma'lumoti o'chiriladi. */
+(function claimOwner(){
+  const u=gu(),own=getOwner();
+  if(!u||u.id==null)return;
+  const id=String(u.id);
+  if(own){if(own!==id)switchOwner(id);return}
+  localStorage.setItem(OWNER_KEY,id);
+  if(u.role!=='admin')touchDirty();
+})();
 function gcl(){return gll('cl')}
 function scl(l){sll('cl',l)}
 
@@ -99,34 +138,6 @@ function toast(msg,type='info',duration=3500){
   setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},duration);
 }
 
-async function flp(){
-  const t=gt();if(!t||!navigator.onLine)return;
-  try{
-    const d=await af('/progress',{},{silent:true});
-    if(d&&d.progress){
-      const p=d.progress;
-      if(p.done&&p.done.length){
-        const local=(()=>{try{return JSON.parse(localStorage.getItem(LS_PREFIX+'done')||localStorage.getItem('done')||'[]')}catch{return[]}})();
-        const merged=[...new Set([...local,...p.done])];
-        localStorage.setItem(LS_PREFIX+'done',JSON.stringify(merged));
-        localStorage.removeItem('done');
-      }
-      if(p.stats&&Object.keys(p.stats).length){localStorage.setItem(LS_PREFIX+'appStats',JSON.stringify(p.stats));localStorage.removeItem('appStats')}
-      if(p.speakHistory&&p.speakHistory.length){localStorage.setItem(LS_PREFIX+'speakHistory',JSON.stringify(p.speakHistory));localStorage.removeItem('speakHistory')}
-      if(p.currentLesson&&p.currentLesson.id){localStorage.setItem(LS_PREFIX+'cl',JSON.stringify(p.currentLesson));localStorage.removeItem('cl')}
-    }
-    if (d && d.xp !== undefined) {
-      localStorage.setItem('eng_xp', String(d.xp));
-    }
-    if (d && d.achievements && Array.isArray(d.achievements)) {
-      localStorage.setItem('eng_achievements', JSON.stringify(d.achievements));
-    }
-    if (d && d.startLesson) {
-      localStorage.setItem('eng_startLesson', String(d.startLesson));
-    }
-  }catch(e){console.warn('syncProgress error:',e)}
-}
-
 async function af(path,opts={},extra={}){
   const h={'Content-Type':'application/json',...opts.headers};
   const t=gt();
@@ -134,8 +145,8 @@ async function af(path,opts={},extra={}){
   try{
     const res=await fetch(CFG.API_BASE+path,{...opts,headers:h});
     if(res.status===401){ctSafe();if(!window.location.pathname.includes('login'))window.location='/login.html';return null}
-    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
-    if(!res.ok) throw new Error(d.error||'Server xatoligi');
+    const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw Object.assign(new Error(txt&&txt.length<200?txt:'Server xatoligi'),{status:res.status})}
+    if(!res.ok) throw Object.assign(new Error(d.error||'Server xatoligi'),{status:res.status});
     return d;
   }catch(e){
     if(!extra.silent&&typeof toast==='function')toast(e.message&&e.message.length<200?e.message:'Xatolik yuz berdi','error',5000);
@@ -147,7 +158,20 @@ window.addEventListener('unhandledrejection',e=>{
   if(e.reason&&typeof toast==='function')toast(e.reason.message||'Kutilmagan xatolik','error');
 });
 
-function handleLogout(){ctSafe();if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}window.location='/login.html'}
+/* Chiqish: avval yuborilmagan o'zgarishlar jo'natiladi (ko'pi bilan 3 s), keyin faqat token va user o'chadi.
+   Progress eng_owner bilan qoladi; yuborilmay qolgani shu user qayta kirganda yuboriladi. */
+let _loggingOut=false;
+async function handleLogout(){
+  if(_loggingOut)return;
+  _loggingOut=true;
+  if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null}
+  if(typeof flushProgress==='function'&&getDirty()){
+    toast('O\'zgarishlar saqlanmoqda...','info',3000);
+    try{await Promise.race([flushProgress(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  }
+  ctSafe();
+  window.location='/login.html';
+}
 
 let _heartbeatTimer=null;
 function startHeartbeat(){
@@ -191,7 +215,7 @@ async function sl(path,body){
   const res=await fetch(CFG.API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const txt=await res.text();let d;try{d=JSON.parse(txt)}catch{throw new Error(txt&&txt.length<200?txt:'Server xatoligi')}
   if(!res.ok) throw new Error(d.error||'Server xatoligi');
-  st(d.token);su(d.user);
+  startSession(d.token,d.user);
   window.location='/';
 }
 
@@ -386,7 +410,7 @@ function showSettingsPanel(){
           <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:6px">📊 Ma'lumotlar</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button class="toolbar-btn" onclick="const d={settings:gst(),goals:JSON.parse(localStorage.getItem('dailyGoals')||'{}'),done:JSON.parse(localStorage.getItem('eng_done')||'[]'),stats:JSON.parse(localStorage.getItem('eng_appStats')||'{}')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-progress-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(b);toast('Ma\'lumotlar yuklab olindi','success')" style="font-size:11px;padding:6px 12px">📥 Eksport</button>
-            <button class="toolbar-btn" onclick="if(confirm('Hamma ma\'lumotlarni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')){localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');localStorage.removeItem('srs_data');localStorage.removeItem('quizSRS');localStorage.removeItem('dailyGoals');localStorage.removeItem('writingJournal');['lessonsTarget','speakingTarget','srsTarget','quizTarget','writingTarget'].forEach(k=>localStorage.removeItem('eng_'+k));toast('Barcha ma\'lumotlar o\'chirildi','warning');location.reload()}" style="font-size:11px;padding:6px 12px;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)">🗑 Ma'lumotlarni tozalash</button>
+            <button class="toolbar-btn" onclick="if(confirm('Hamma ma\'lumotlarni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')){localStorage.removeItem('eng_done');localStorage.removeItem('eng_appStats');localStorage.removeItem('eng_speakHistory');clearDirty();localStorage.removeItem('srs_data');localStorage.removeItem('quizSRS');localStorage.removeItem('dailyGoals');localStorage.removeItem('writingJournal');['lessonsTarget','speakingTarget','srsTarget','quizTarget','writingTarget'].forEach(k=>localStorage.removeItem('eng_'+k));toast('Barcha ma\'lumotlar o\'chirildi','warning');location.reload()}" style="font-size:11px;padding:6px 12px;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)">🗑 Ma'lumotlarni tozalash</button>
           </div>
         </div>
 
