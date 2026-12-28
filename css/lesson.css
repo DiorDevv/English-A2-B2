@@ -275,3 +275,56 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
   .dial .is-ok{stroke-dasharray:1;animation:lp-dial 1s var(--ease) both}
   @keyframes lp-dial{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
+
+/* To'liq gap: so'zlardan tuzish, eshitish, tarjima */
+.sent-in{min-height:84px;margin-bottom:12px;font-size:22px;line-height:1.4;resize:none}
+.sent-alt{margin-bottom:12px}
+.sent-alt .btn-text{text-align:left}
+.sent{margin-bottom:28px;font-size:24px;line-height:1.45;overflow-wrap:anywhere}
+.w-off{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.pan .right{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.right>.say{margin-top:-8px}
+.hear{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 20px}
+.ord-line,.ord-bank{display:flex;flex-wrap:wrap;gap:10px}
+.ord-line{min-height:62px;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--c-line-strong)}
+.ord-bank{margin-bottom:28px}
+.word-b{min-height:50px;padding:8px 18px;border:1px solid var(--c-line-strong);border-radius:var(--r-m);background:none;color:var(--c-text);font-size:20px;font-weight:550;line-height:1.3;cursor:pointer}
+.word-b:not(:disabled):hover{border-color:var(--c-text);background:var(--c-surface)}
+.word-b:disabled{border-style:dashed;border-color:var(--c-line);color:transparent;cursor:default}
+
+/* Qoida kartasi: vaqt o'qi va tekshiruv savollari */
+.tl-box{margin-top:32px;padding:20px 22px;border-radius:var(--r-l);background:var(--c-surface)}
+.tl-box figcaption{font-weight:600}
+.tl-row{margin-top:16px}
+.tl{display:block;overflow:visible}
+.tl text{fill:var(--c-text);font:550 14px var(--f-ui)}
+.tl .tl-now-t{fill:var(--c-text-2)}
+.tl-axis,.tl-lead,.tl-now{fill:none;stroke:var(--c-line-strong);stroke-width:2}
+.tl-lead{stroke-width:1}
+.tl-now{stroke:var(--c-text);stroke-dasharray:3 3}
+.tl-span{stroke:var(--c-accent-text);stroke-width:8;stroke-linecap:round}
+.tl-dot{fill:var(--c-accent-text)}
+.lp-stage .checks>h2{margin-top:36px}
+.check{margin-top:18px}
+.check+.check{margin-top:30px}
+.check-q{margin-bottom:12px;font-size:19px;font-weight:550}
+.check .option{min-height:60px;font-size:18px}
+.check-why{margin-top:12px}
+
+/* So'z mashqi */
+.q-meta+.progress{margin-bottom:22px}
+.w-ask{margin:22px 0 28px}
+.w-ask .q-text{margin:0}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 28px}
+.pairs>div{display:grid;gap:10px;align-content:start}
+.pairs .option{min-height:64px;padding:10px 16px;font-size:18px;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .sent-in{font-size:19px}
+  .sent{margin-bottom:12px;font-size:21px}
+  .hear .btn-2{flex:1;padding-inline:14px}
+  .tl-box{padding:18px 16px}
+  .check .opts{grid-template-columns:1fr}
+  .check .option{min-height:52px}
+  .pairs{gap:10px}
+  .pairs .option{padding:8px 12px;font-size:16px}
+}

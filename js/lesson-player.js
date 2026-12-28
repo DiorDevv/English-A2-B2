@@ -51,14 +51,14 @@ window.renderLessonHeader=function(){
 /* ── Chizish ── */
 /* Joyida qayta chizish: fokusdagi element data-* belgilari bo'yicha topiladi, yozilayotgan matn va kursor qaytadi.
    Element qolmagan bo'lsa fokus ekranning o'z boshiga ([data-focus] yoki sarlavha) o'tadi */
-const FOCUS_KEYS=['act','q','n','i','step','rule','text'];
+const FOCUS_KEYS=['act','q','n','i','k','slow','step','rule','text'];
 function keepFocus(root,paint){
   const el=document.activeElement;
   if(!root.contains(el)){paint();return}
-  const keys=FOCUS_KEYS.filter(k=>k in el.dataset),isText=el.matches('input');
-  const typed=[...root.querySelectorAll('input[data-q]')].map(x=>[x.dataset.q,x.dataset.n,x.value]),range=isText&&[el.selectionStart,el.selectionEnd];
+  const keys=FOCUS_KEYS.filter(k=>k in el.dataset),isText=el.matches('input,textarea');
+  const typed=[...root.querySelectorAll('[data-q]')].map(x=>[x.dataset.q,x.dataset.n,x.value]),range=isText&&[el.selectionStart,el.selectionEnd];
   paint();
-  root.querySelectorAll('input[data-q]').forEach(x=>{
+  root.querySelectorAll('[data-q]').forEach(x=>{
     const old=typed.find(([q,n])=>q===x.dataset.q&&n===x.dataset.n);
     if(old&&old[2])x.value=old[2];
   });

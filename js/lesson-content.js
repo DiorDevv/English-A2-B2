@@ -1,6 +1,7 @@
 /* Dars mazmuni bilan ishlaydigan sof funksiyalar: holat, tarmoq va ekranga tegmaydi.
    splitTheory, buildRuleCards — nazariyani kartalarga bo'lish
    questionInfo, checkAnswer   — mashq savolining turi va javobini tekshirish
+   sentenceKind, checkSentence — to'liq gap yoziladigan mashqlar (order, listen, translate)
    estimateMinutes             — dars davomiyligi
    highlightGrammar            — misoldagi grammatik so'zlarni ajratish (esc: config.js) */
 (function(){
@@ -95,6 +96,8 @@ function questionShape(question){
 /* Savol tahlili. kind: 'choice' (tugmalar) | 'blanks' (2+ maydon) | 'sentence' (to'liq gap) | 'input' (bitta maydon).
    segments — bo'shliqlar orasidagi matn (blanks+1 ta), bo'shliq yo'q bo'lsa maydon gapdan keyin turadi. */
 function questionInfo(question,exercise){
+  const typed=sentenceKind(exercise);
+  if(typed)return{kind:typed,blanks:1,segments:[String(question.q),''],options:null};
   const text=String(question.q);
   const {blanks,segments}=questionShape(question);
   const inline=blanks===1&&text.match(/_{2,}\s*\(([^()/]+)\/([^()/]+)\)/);
@@ -117,7 +120,8 @@ function acceptedAnswers(question){
 
 /* values: har bo'shliqqa bittadan matn (bitta bo'shliqda satr ham bo'ladi)
    → {ok, parts:boolean[], expected:string, near?:'apostrophe'} */
-function checkAnswer(question,values){
+function checkAnswer(question,values,exercise){
+  if(sentenceKind(exercise))return checkSentence(question,values,exercise);
   const given=(Array.isArray(values)?values:[values]).map(normalize);
   const accepted=acceptedAnswers(question);
   const {segments}=questionShape(question);
@@ -135,6 +139,141 @@ function checkAnswer(question,values){
   return result;
 }
 
+/* ── To'liq gap: so'zlardan tuzish, eshitib yozish, tarjima ──
+   Kutilgan gapdan qisqartmali va qisqartmasiz hamma ko'rinishi yasaladi (did not = didn't, I am = I'm). Bu yerda ham
+   o'quvchi yozgani kengaytirilmaydi. */
+const SENTENCE_KINDS=['order','listen','translate'];
+const HEARD='ovoz'; // values[1]: gap ovozda eshitilgan
+const sentenceKind=e=>e&&SENTENCE_KINDS.includes(e.type)?e.type:'';
+const setOf=s=>new Set(s.split(' '));
+const NOT_VERBS=setOf('is are was were do does did have has had would should could must might need');
+const PRONOUNS=setOf('i you he she it we they that there who');
+const S_WORDS=setOf('he she it that there here who what where when how why this everyone everybody someone somebody');
+const PERFECT=setOf('been gone done got had made seen taken given written known come become begun broken brought built bought caught chosen cost cut drawn driven drunk eaten fallen felt found flown forgotten grown heard held hit hurt kept left lent let lost meant met paid put read ridden risen run said sent set shown shut sung sat slept spoken spent stood stolen swum taught told thought thrown understood woken worn won');
+const SAME_FORM=setOf('come become cost cut hit hurt let put read run set shut'); // asl shakli ham shu
+const BETWEEN=setOf('not never just already always recently ever also only still');
+
+/* Matn → [{w: tekislangan so'z, src: [asl so'z raqami]}] */
+function sentenceTokens(text){
+  return String(text??'').trim().split(/\s+/).flatMap((part,i)=>{
+    const n=normalize(part);
+    return !n||n===NO_ARTICLE?[]:n.split(' ').map(w=>({w,src:[i]}));
+  });
+}
+/* Bitta qisqartmani ochish yoki yig'ish bilan chiqadigan qo'shni ko'rinishlar */
+function contractionSteps(t){
+  const out=[];
+  t.forEach((x,i)=>{
+    const put=(n,...words)=>out.push([...t.slice(0,i),...words.map(w=>({w,src:t.slice(i,i+n).flatMap(y=>y.src)})),...t.slice(i+n)]);
+    const prev=i?t[i-1].w:'',next=t[i+1]?.w;
+    let k=i+1;
+    while(t[k]&&BETWEEN.has(t[k].w))k++;
+    const verb=t[k]?.w||'',perfect=/[a-z]{2}ed$/.test(verb)||PERFECT.has(verb),plain=!perfect||SAME_FORM.has(verb);
+    /* did not ↔ didn't */
+    if(x.w==="can't"){put(1,'cannot');put(1,'can','not')}
+    else if(x.w==='cannot'){put(1,"can't");put(1,'can','not')}
+    else if(x.w==="won't")put(1,'will','not');
+    else if(x.w==="shan't")put(1,'shall','not');
+    else if(/n't$/.test(x.w)&&NOT_VERBS.has(x.w.slice(0,-3)))put(1,x.w.slice(0,-3),'not');
+    if(next==='not'){
+      if(NOT_VERBS.has(x.w))put(2,x.w+"n't");
+      else if(x.w==='can'){put(2,'cannot');put(2,"can't")}
+      else if(x.w==='will')put(2,"won't");
+      else if(x.w==='shall')put(2,"shan't");
+    }
+    /* I'm → I am */
+    const m=x.w.match(/^(.+)'(m|re|ve|ll|d|s)$/),base=m&&m[1];
+    if(!m);
+    else if(m[2]==='m')put(1,base,'am');
+    else if(m[2]==='re')put(1,base,'are');
+    else if(m[2]==='ve')put(1,base,'have');
+    else if(m[2]==='ll')put(1,base,'will');
+    else if(m[2]==='d'){
+      if(perfect||verb==='better')put(1,base,'had');
+      if(plain&&verb!=='better')put(1,base,'would');
+    }else if(base==='let')put(1,'let','us');
+    else if(S_WORDS.has(base)){ // boshqa so'zda 's egalik qo'shimchasi
+      if(verb!=='been'&&verb!=='got')put(1,base,'is');
+      if(perfect)put(1,base,'has');
+    }
+    /* I am → I'm: gap oxirida va egasiz qisqarmaydi; have/has/had faqat yordamchi fe'l bo'lsa */
+    if(!next||!prev||!/^[a-z]+$/.test(prev))return;
+    const join=s=>out.push([...t.slice(0,i-1),{w:prev+"'"+s,src:[...t[i-1].src,...x.src]},...t.slice(i+1)]);
+    if(x.w==='am'&&prev==='i')join('m');
+    else if(x.w==='are'&&/^(you|we|they)$/.test(prev))join('re');
+    else if(x.w==='is'&&!/s$/.test(prev)||x.w==='is'&&prev==='this')join('s');
+    else if(x.w==='has'&&perfect&&!/s$/.test(prev))join('s');
+    else if(x.w==='have'&&perfect&&/^(i|you|we|they|would|could|should|might|must)$/.test(prev))join('ve');
+    else if(x.w==='had'&&(perfect||verb==='better')&&PRONOUNS.has(prev))join('d');
+    else if(x.w==='will'&&PRONOUNS.has(prev))join('ll');
+    else if(x.w==='would'&&PRONOUNS.has(prev))join('d');
+  });
+  return out;
+}
+const joined=t=>t.map(x=>x.w).join(' ');
+function sentenceForms(answer){
+  const first=sentenceTokens(answer),seen=new Map([[joined(first),first]]);
+  for(const t of seen.values()){ // Map aylanayotganda qo'shilgani ham ko'riladi
+    if(seen.size>200)break;
+    contractionSteps(t).forEach(n=>{const k=joined(n);if(!seen.has(k))seen.set(k,n)});
+  }
+  return seen;
+}
+/* Ikki gapning umumiy so'zlari (tartibi saqlangan): [given'dagi raqamlar, form'dagi raqamlar] */
+function commonWords(a,b){
+  const L=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i].w===b[j].w?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const x=new Set(),y=new Set();
+  for(let i=0,j=0;i<a.length&&j<b.length;){
+    if(a[i].w===b[j].w){x.add(i++);y.add(j++)}
+    else if(L[i+1][j]>=L[i][j+1])i++;else j++;
+  }
+  return[x,y];
+}
+/* Asl matn so'zlari, umumiy qismga tushmagani belgilangan: [{t, off}] */
+function markWords(text,tokens,common){
+  const off=new Set(tokens.flatMap((x,i)=>common.has(i)?[]:x.src));
+  return String(text).trim().split(/\s+/).map((t,i)=>({t,off:off.has(i)}));
+}
+/* → {ok, parts, expected, near?, diff?:{given, right}}. expected: xatoda o'quvchi javobiga eng yaqin to'g'ri gap.
+   Eshitib yozishda faqat aytilgan gap to'g'ri, alt tarjimalar ovozsiz rejim uchun */
+function checkSentence(question,values,exercise){
+  const list=Array.isArray(values)?values:[values],text=String(list[0]??''),given=sentenceTokens(text),key=joined(given);
+  const heard=sentenceKind(exercise)==='listen'&&list[1]===HEARD;
+  const answers=[question.a,...(heard?[]:question.alt||[])];
+  if(!given.length)return{ok:false,parts:[false],expected:question.a};
+  const forms=answers.map(sentenceForms);
+  if(forms.some(f=>f.has(key)))return{ok:true,parts:[true],expected:question.a};
+  let best=null;
+  forms.forEach((set,n)=>set.forEach(t=>{
+    const c=commonWords(given,t),cost=given.length+t.length-2*c[0].size;
+    if(!best||cost<best.cost)best={cost,n,t,c};
+  }));
+  const expected=answers[best.n],bare=s=>s.replaceAll("'",'');
+  const result={ok:false,parts:[false],expected,diff:{given:markWords(text,given,best.c[0]),right:markWords(expected,best.t,best.c[1])}};
+  if(forms.some(f=>[...f.keys()].some(k=>k.includes("'")&&bare(k)===key)))result.near='apostrophe';
+  return result;
+}
+/* order: bosiladigan so'zlar. Tartibi savolga bog'liq va doim bir xil: qayta chizilganda joyi almashmaydi */
+function orderWords(question){
+  const right=String(question.a).trim().replace(/[.!?]+$/,'').split(/\s+/);
+  const words=[...right,...(question.extra||[])];
+  const mixed=shuffle(words,question.a);
+  return mixed.every((w,i)=>w===words[i])?mixed.reverse():mixed;
+}
+/* Urug' (seed) matniga bog'liq aralashtirish */
+function shuffle(items,seed){
+  let h=2166136261;
+  for(const c of String(seed))h=Math.imul(h^c.codePointAt(0),16777619);
+  const out=[...items];
+  for(let i=out.length-1;i>0;i--){
+    h=Math.imul(h^(h>>>15),2246822507)+i;
+    const j=(h>>>0)%(i+1);
+    [out[i],out[j]]=[out[j],out[i]];
+  }
+  return out;
+}
+
 /* Ekranga chiqadigan to'g'ri javob: "Does … work", "which / that", "don't eat" */
 function expectedText(question){
   const parts=splitAlternatives(question.a);
@@ -150,12 +289,13 @@ const countWords=s=>(String(s||'').replace(/<[^>]*>/g,' ').match(/\S+/g)||[]).le
 /* Darsning taxminiy vaqti, butun daqiqada. Soniyalar: o'rganuvchi sekinroq o'qiydi va o'ylaydi. */
 function estimateMinutes(lesson){
   const len=k=>(lesson[k]||[]).length;
-  const questions=(lesson.exercises||[]).reduce((n,e)=>n+e.questions.length,0);
+  const questions=(lesson.exercises||[]).reduce((n,e)=>n+e.questions.length*(sentenceKind(e)?35:20),0); // to'liq gap uzoqroq yoziladi
   const seconds=countWords(lesson.theory)*0.6
     +(len('formulas')+len('tips')+len('commonMistakes'))*6
-    +len('vocabulary')*6
+    +len('vocabulary')*(lesson.practice?22:6)
+    +len('checks')*12+len('timelines')*10
     +(len('examples')+len('dialogues'))*8
-    +questions*20
+    +questions
     +len('quiz')*30
     +(len('speaking')?180:0)+(len('writingPrompts')?120:0);
   return Math.max(1,Math.round(seconds/60));
@@ -170,5 +310,5 @@ function highlightGrammar(text){
   return r;
 }
 
-Object.assign(window,{splitTheory,buildRuleCards,questionInfo,checkAnswer,optionLabel,estimateMinutes,escapeRegExp,highlightGrammar});
+Object.assign(window,{splitTheory,buildRuleCards,questionInfo,checkAnswer,sentenceKind,orderWords,shuffleBy:shuffle,normalizeAnswer:normalize,HEARD_ANSWER:HEARD,optionLabel,estimateMinutes,escapeRegExp,highlightGrammar});
 })();

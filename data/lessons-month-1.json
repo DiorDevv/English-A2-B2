@@ -1943,6 +1943,197 @@
       "Did yordamida inkor va so'roq yasash"
     ],
     "theory": "\n<div class=\"theory-intro\">\n  <strong>Past Simple</strong> — aniq bir vaqtda tugallangan o'tgan voqealarni ifodalaydi. \"Kecha,\" \"o'tgan yili,\" \"2020-yilda\" kabi aniq vaqt ko'rsatgichlari bilan birga ishlatiladi. Ingliz tilini o'rganuvchilar uchun eng muhim zamonlardan biri.\n</div>\n<div class=\"section-label\">📌 Qachon ishlatiladi</div>\n<div class=\"use-cards\">\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 1</div>\n    <div class=\"use-title\">Tugallangan o'tgan voqea</div>\n    <div class=\"use-desc\">Aniq vaqtda tugallangan harakat. Signal so'zlar: <em>yesterday, last year, in 2020, ago, when I was a child</em></div>\n    <span class=\"ex-sentence\">I watched a great movie last night.</span>\n    <span class=\"ex-sentence\">She graduated from university in 2019.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 2</div>\n    <div class=\"use-title\">Ketma-ket o'tgan voqealar</div>\n    <div class=\"use-desc\">Bir-biridan keyin sodir bo'lgan bir necha harakat.</div>\n    <span class=\"ex-sentence\">I woke up, had breakfast, and went to work.</span>\n    <span class=\"ex-sentence\">She walked in, sat down, and started working.</span>\n  </div>\n  <div class=\"use-card\">\n    <div class=\"use-num\">Ishlatish 3</div>\n    <div class=\"use-title\">O'tmishdagi doimiy odatlar + used to</div>\n    <div class=\"use-desc\">O'tmishda muntazam takrorlanadigan, lekin hozir bo'lmaydigan odatlar. <strong>Used to</strong> ham shu ma'noda ishlatiladi.</div>\n    <span class=\"ex-sentence\">We played football every day when we were young.</span>\n    <span class=\"ex-sentence\">I used to live in a small village.</span>\n  </div>\n</div>\n<div class=\"section-label\">📐 Shakl yasash</div>\n<table class=\"structure-table\">\n  <tr><th>Tur</th><th>Tuzilma</th><th>Misol</th></tr>\n  <tr><td>✅ Tasdiq</td><td><code>S + V-ed / irregular form</code></td><td>I worked. She went.</td></tr>\n  <tr><td>❌ Inkor</td><td><code>S + didn't + V (asl shakl)</code></td><td>I didn't work. She didn't go.</td></tr>\n  <tr><td>❓ So'roq</td><td><code>Did + S + V (asl shakl)?</code></td><td>Did you work? Did she go?</td></tr>\n</table>\n<div class=\"warning-box\">\n  <div class=\"warning-icon\">⚠️</div>\n  <div class=\"warning-text\"><strong>Muhim qoida:</strong> didn't va did so'rog'ida asl shakl (base form) ishlatiladi — hech qachon +ed qo'shmang!<br>\n  ❌ He didn't worked → ✅ He didn't work<br>\n  ❌ Did she went? → ✅ Did she go?</div>\n</div>\n<div class=\"section-label\">✏️ Regular fe'llarga -ed qo'shish</div>\n<table class=\"structure-table\">\n  <tr><th>Holat</th><th>Qoida</th><th>Misol</th></tr>\n  <tr><td>Oddiy fe'llar</td><td>+ ed</td><td>work→worked, play→played</td></tr>\n  <tr><td>-e bilan tugasa</td><td>+ d</td><td>love→loved, live→lived</td></tr>\n  <tr><td>Undosh + y bilan tugasa</td><td>y → ied</td><td>study→studied, try→tried</td></tr>\n  <tr><td>Qisqa, CVC</td><td>oxirgi undosh ikkilanadi</td><td>stop→stopped, plan→planned</td></tr>\n</table>\n<div class=\"section-label\">💡 used to — O'tmishdagi odatlar</div>\n<div class=\"tip-box\">\n  <div class=\"warning-icon\">💡</div>\n  <div class=\"tip-text\"><strong>Used to + V1</strong> — o'tmishda muntazam bo'lgan, hozir bo'lmaydigan odat yoki holat uchun ishlatiladi.<br>\n  ✅ I <strong>used to play</strong> football every weekend. (hozir o'ynamayman)<br>\n  ✅ She <strong>used to live</strong> in a small town. (hozir katta shaharda)<br>\n  ❌ I <strong>use to play</strong> → I <strong>used to play</strong></div>\n</div>\n<div class=\"signal-grid\">\n  <span class=\"signal-chip\">yesterday</span>\n  <span class=\"signal-chip\">last night/week/year</span>\n  <span class=\"signal-chip\">ago (2 hours ago)</span>\n  <span class=\"signal-chip\">in 2020</span>\n  <span class=\"signal-chip\">when I was a child</span>\n  <span class=\"signal-chip\">on Monday</span>\n  <span class=\"signal-chip\">used to</span>\n</div>\n",
+    "practice": true,
+    "checks": [
+      {
+        "rule": 1,
+        "q": "Ular filmni o'tgan hafta ko'rdi. Qaysi gap to'g'ri?",
+        "opts": [
+          "They watch the film last week.",
+          "They watched the film last week.",
+          "They are watching the film last week."
+        ],
+        "a": 1,
+        "why": "last week — tugagan vaqt, shuning uchun watched. Vaqt so'zi bor bo'lsa ham, fe'lning o'zi o'tgan shaklda turishi kerak."
+      },
+      {
+        "rule": 1,
+        "q": "U uyga keldi, ovqat yedi va uxladi. Qaysi gap to'g'ri?",
+        "opts": [
+          "He came home, ate and slept.",
+          "He came home, eat and sleep.",
+          "He come home, eat and slept."
+        ],
+        "a": 0,
+        "why": "Ketma-ket voqealarda har bir fe'l o'tgan shaklda bo'ladi: came, ate, slept. Faqat birinchisini o'zgartirish yetmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Men uni eslamadim\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I didn't remembered him.",
+          "I not remembered him.",
+          "I didn't remember him."
+        ],
+        "a": 2,
+        "why": "Inkor: didn't + asl shakl. O'tgan zamonni didn't bildiradi, shuning uchun remember ga -ed qo'shilmaydi."
+      },
+      {
+        "rule": 2,
+        "q": "\"Siz qachon yetib keldingiz?\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "When did you arrive?",
+          "When you arrived?",
+          "When did you arrived?"
+        ],
+        "a": 0,
+        "why": "So'roqda did egadan oldin keladi, fe'l esa asl shaklda qoladi: did you arrive. did ni tushirib bo'lmaydi."
+      },
+      {
+        "rule": 3,
+        "q": "carry fe'lining o'tgan shakli qaysi?",
+        "opts": [
+          "carryed",
+          "carred",
+          "carried"
+        ],
+        "a": 2,
+        "why": "carry undosh + y bilan tugaydi: y o'rniga -ied keladi, carried."
+      },
+      {
+        "rule": 3,
+        "q": "enjoy fe'lining o'tgan shakli qaysi?",
+        "opts": [
+          "enjoied",
+          "enjoyed",
+          "enjoyd"
+        ],
+        "a": 1,
+        "why": "enjoy da y dan oldin unli (o) turibdi, shuning uchun y o'zgarmaydi: enjoyed. -ied faqat undosh + y da."
+      },
+      {
+        "rule": 4,
+        "q": "She used to smoke. Bu gap nimani bildiradi?",
+        "opts": [
+          "U hozir ham chekadi",
+          "U oldin chekardi, hozir chekmaydi",
+          "U kecha bir marta chekdi"
+        ],
+        "a": 1,
+        "why": "used to — oldin takrorlangan, hozir esa yo'q odat. Bir marta bo'lgan ish uchun smoked yesterday deyiladi."
+      },
+      {
+        "rule": 4,
+        "q": "\"Men oldin shu yerda ishlardim\" inglizcha qanday bo'ladi?",
+        "opts": [
+          "I use to work here.",
+          "I used to worked here.",
+          "I used to work here."
+        ],
+        "a": 2,
+        "why": "Qolip: used to + asl shakl. used dagi -d yoziladi, work ga esa -ed qo'shilmaydi."
+      }
+    ],
+    "timelines": [
+      {
+        "rule": 1,
+        "title": "Tugallangan voqea",
+        "now": 80,
+        "rows": [
+          {
+            "en": "I watched a movie last night.",
+            "uz": "Kecha kechqurun kino ko'rdim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 50,
+                "label": "last night"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "Ketma-ket voqealar",
+        "now": 90,
+        "rows": [
+          {
+            "en": "I woke up, had breakfast, and went to work.",
+            "uz": "Uyg'ondim, nonushta qildim va ishga ketdim.",
+            "marks": [
+              {
+                "type": "point",
+                "at": 12,
+                "label": "woke up"
+              },
+              {
+                "type": "point",
+                "at": 40,
+                "label": "had breakfast"
+              },
+              {
+                "type": "point",
+                "at": 68,
+                "label": "went to work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 1,
+        "title": "O'tmishdagi odat",
+        "now": 80,
+        "rows": [
+          {
+            "en": "We played football every day when we were young.",
+            "uz": "Yoshligimizda har kuni futbol o'ynardik.",
+            "marks": [
+              {
+                "type": "repeat",
+                "from": 10,
+                "to": 50,
+                "n": 6,
+                "label": "every day"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": 4,
+        "title": "used to: oldin bor edi, hozir yo'q",
+        "now": 80,
+        "rows": [
+          {
+            "en": "I used to play football every weekend.",
+            "uz": "Oldin har dam olish kuni futbol o'ynardim.",
+            "marks": [
+              {
+                "type": "repeat",
+                "from": 10,
+                "to": 50,
+                "n": 5,
+                "label": "every weekend"
+              }
+            ]
+          },
+          {
+            "en": "She used to live in a small town.",
+            "uz": "U oldin kichik shaharchada yashardi.",
+            "marks": [
+              {
+                "type": "span",
+                "from": 10,
+                "to": 55,
+                "label": "used to live"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "commonMistakes": [
       {
         "mistake": "She didn't went to school.",
@@ -2112,6 +2303,184 @@
             "q": "She feeled very tired. → She ___ very tired.",
             "a": "felt",
             "why": "feel — irregular fe'l, o'tgan shakli felt. feeled degan so'z yo'q."
+          }
+        ]
+      },
+      {
+        "type": "order",
+        "title": "So'zlardan gap tuzing",
+        "desc": "So'zlarni to'g'ri tartibda bosing. Bitta so'z ortiqcha.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men kalitlarimni yo'qotmadim.",
+            "a": "I didn't lose my keys.",
+            "extra": [
+              "lost"
+            ],
+            "alt": [],
+            "why": "didn't dan keyin asl shakl keladi: didn't lose. lost bu yerda ortiqcha, o'tgan zamonni didn't bildiradi."
+          },
+          {
+            "q": "Siz imtihondan o'tdingizmi?",
+            "a": "Did you pass the exam?",
+            "extra": [
+              "passed"
+            ],
+            "alt": [],
+            "why": "So'roq Did bilan boshlanadi, keyin ega va asl fe'l: Did you pass? passed ortiqcha."
+          },
+          {
+            "q": "Jamoamiz o'yinda yutdi.",
+            "a": "Our team won the game.",
+            "extra": [
+              "winned"
+            ],
+            "alt": [],
+            "why": "win — irregular fe'l, o'tgan shakli won. winned degan so'z yo'q."
+          },
+          {
+            "q": "U (ayol) uyga qachon keldi?",
+            "a": "When did she come home?",
+            "extra": [
+              "came"
+            ],
+            "alt": [],
+            "why": "Tartib: When + did + ega + asl fe'l. did turgani uchun came emas, come."
+          },
+          {
+            "q": "Biz oldin shu ko'chada yashardik.",
+            "a": "We used to live on this street.",
+            "extra": [
+              "use"
+            ],
+            "alt": [],
+            "rule": 4,
+            "why": "O'tmishdagi holat used to + asl shakl bilan aytiladi: used to live. use to deb yozilmaydi."
+          }
+        ]
+      },
+      {
+        "type": "listen",
+        "title": "Eshiting va yozing",
+        "desc": "Gapni eshiting va inglizcha to'liq yozing.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Biz uyga avtobusda ketdik.",
+            "a": "We went home by bus.",
+            "alt": [
+              "We went home on the bus",
+              "We took the bus home",
+              "We took a bus home"
+            ],
+            "why": "went — go ning o'tgan shakli. home oldidan to qo'yilmaydi: went home."
+          },
+          {
+            "q": "Kecha kechasi yaxshi uxladingizmi?",
+            "a": "Did you sleep well last night?",
+            "alt": [],
+            "why": "Did dan keyin asl shakl: Did you sleep? slept emas."
+          },
+          {
+            "q": "Men soyabonimni unutdim.",
+            "a": "I forgot my umbrella.",
+            "alt": [],
+            "why": "forget — irregular fe'l, o'tgan shakli forgot. forgetted degan so'z yo'q."
+          },
+          {
+            "q": "Ular kutubxonada dars qildi.",
+            "a": "They studied in the library.",
+            "alt": [
+              "They studied at the library"
+            ],
+            "rule": 3,
+            "why": "study undosh + y bilan tugaydi, shuning uchun studied. studyed deb yozilmaydi, talaffuzda esa farqi sezilmaydi."
+          },
+          {
+            "q": "Biz telefonga javob bermadik.",
+            "a": "We didn't answer the phone.",
+            "alt": [
+              "We didn't pick up the phone",
+              "We didn't pick the phone up",
+              "We didn't answer the call"
+            ],
+            "why": "Inkor: didn't + asl shakl. Tez aytilganda didn't dagi t eshitilmay qolishi mumkin, yozuvda esa turadi."
+          }
+        ]
+      },
+      {
+        "type": "translate",
+        "title": "Ingliz tiliga tarjima qiling",
+        "desc": "Qavsdagi so'zdan foydalanib, gapni Past Simple da yoki used to bilan yozing. \"U\" he ham, she ham bo'ladi.",
+        "rule": 2,
+        "questions": [
+          {
+            "q": "Men kecha ishga bormadim. (go)",
+            "a": "I didn't go to work yesterday.",
+            "alt": [
+              "Yesterday I didn't go to work"
+            ],
+            "why": "Inkor: didn't + asl shakl, didn't go. didn't went deyilmaydi, work oldidan the ham kerak emas."
+          },
+          {
+            "q": "U o'tgan yili mashina sotib oldi. (buy)",
+            "a": "He bought a car last year.",
+            "alt": [
+              "She bought a car last year",
+              "Last year he bought a car",
+              "Last year she bought a car"
+            ],
+            "rule": 1,
+            "why": "last year — tugagan vaqt. buy ning o'tgan shakli bought, buyed emas."
+          },
+          {
+            "q": "Ular qachon uchrashdi? (meet)",
+            "a": "When did they meet?",
+            "alt": [
+              "When did they meet each other"
+            ],
+            "why": "When dan keyin did + ega + asl fe'l keladi: did they meet. met so'roqda ishlatilmaydi."
+          },
+          {
+            "q": "U kitobni yopdi va chiroqni o'chirdi. (close, turn off)",
+            "a": "He closed the book and turned off the light.",
+            "alt": [
+              "He closed the book and turned the light off",
+              "He closed the book and turned off the lights",
+              "He closed the book and turned the lights off",
+              "She closed the book and turned off the light",
+              "She closed the book and turned the light off",
+              "She closed the book and turned off the lights",
+              "She closed the book and turned the lights off"
+            ],
+            "rule": 1,
+            "why": "Ketma-ket ikki ish, ikkala fe'l ham o'tgan shaklda: closed, turned off. Bittasini o'zgartirish yetmaydi."
+          },
+          {
+            "q": "Onam oldin maktabda ishlardi. (used to)",
+            "a": "My mother used to work at a school.",
+            "alt": [
+              "My mother used to work in a school",
+              "My mother used to work at the school",
+              "My mother used to work in the school",
+              "My mother used to work at school",
+              "My mother used to work in school",
+              "My mom used to work at a school",
+              "My mom used to work in a school",
+              "My mom used to work at the school",
+              "My mom used to work in the school",
+              "My mom used to work at school",
+              "My mom used to work in school",
+              "My mum used to work at a school",
+              "My mum used to work in a school",
+              "My mum used to work at the school",
+              "My mum used to work in the school",
+              "My mum used to work at school",
+              "My mum used to work in school"
+            ],
+            "rule": 4,
+            "why": "used to — oldin bo'lgan, hozir yo'q holat. Undan keyin asl shakl: used to work, worked emas."
           }
         ]
       }

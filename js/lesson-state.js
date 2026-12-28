@@ -52,6 +52,11 @@ function canonLessons(v){return JSON.stringify(Object.entries(cleanLessons(v)))}
 /* t teng bo'lganda tanlov: uzunroq, keyin alifbo bo'yicha kattasi (ikki tomonda ham bir xil chiqadi) */
 const maxStr=(a,b)=>a.length!==b.length?(a.length>b.length?a:b):(a>b?a:b);
 
+/* Darsga yangi mashq savollari faqat oxiriga qo'shiladi, shuning uchun qisqa ex '0' bilan to'ldiriladi (savollar 10 → 25).
+   Hammasiga javob berilgan qisqa ex: mashq yangi savollar chiqishidan oldin tugagan, bosqich tugaganicha qoladi */
+const outgrown=(ex,n)=>!!ex&&ex.length<n&&!ex.includes('0');
+const exSeen=(seen,ex,n)=>outgrown(ex,n)&&!seen.includes('mashq')?sortSteps([...seen,'mashq']):seen;
+
 /* Katta r to'liq yutadi. r teng: bosqich va joy yangisidan (katta t), seen birlashadi, ex har belgida
    0 dan boshqasi (ikkalasida bor bo'lsa yangisi), test tanlovi yangisidan. t ham teng bo'lsa har maydonda
    kattasi olinadi. Natija tartibga bog'liq emas va qayta birlashtirilsa o'zgarmaydi: ikki qurilma bir xil
@@ -67,8 +72,9 @@ function mergeLessonPos(a,b){
     if(p!==undefined||q!==undefined)out.at[s]=p===undefined?q:q===undefined?p:tie?Math.max(p,q):p;
   }
   if(n.ex&&o.ex){
-    if(n.ex.length!==o.ex.length)out.ex=tie?maxStr(n.ex,o.ex):n.ex;
-    else out.ex=[...n.ex].map((c,i)=>tie?maxStr(c,o.ex[i]):c!=='0'?c:o.ex[i]).join('');
+    const len=Math.max(n.ex.length,o.ex.length),p=n.ex.padEnd(len,'0'),q=o.ex.padEnd(len,'0');
+    out.ex=[...p].map((c,i)=>tie?maxStr(c,q[i]):c!=='0'?c:q[i]).join('');
+    out.seen=exSeen(exSeen(out.seen,n.ex,len),o.ex,len);
   }else if(n.ex||o.ex)out.ex=n.ex||o.ex;
   /* qz va qs birga yuradi: test qayta boshlanganda eski tanlovlar boshqa qurilmadan qaytib kelmaydi */
   let q=n.qz?n:o.qz?o:null;
@@ -89,12 +95,16 @@ const blank=()=>({r:1,t:0,step:STEPS[0],at:{},seen:[],qs:0});
 const doneBefore=id=>typeof isDone==='function'&&isDone(Number(id));
 const fits=(s,n,max)=>typeof s==='string'&&inRange(n,max)&&n>0&&s.length===n;
 
-/* Player uchun ko'rinish. counts={ex,qz}: savollar soni; uzunligi mos kelmagan maydon (data o'zgargan) bo'sh qaytadi.
+/* Player uchun ko'rinish. counts={ex,qz}: savollar soni; uzunligi mos kelmagan qz (data o'zgargan) bo'sh qaytadi, ex to'ldiriladi.
    legacyDone: dars yangi player'dan oldin tugatilgan (done bor, yozuv yo'q) */
 function view(id,counts){
   const rec=get(id),c=plain(counts),v=rec||blank();
   const out={...v,exists:!!rec,legacyDone:!rec&&doneBefore(id)};
-  if(c.ex!==undefined)out.ex=fits(v.ex,c.ex,EX_MAX)?v.ex:'0'.repeat(inRange(c.ex,EX_MAX)?c.ex:0);
+  if(c.ex!==undefined){
+    const n=inRange(c.ex,EX_MAX)?c.ex:0;
+    out.ex=(v.ex||'').slice(0,n).padEnd(n,'0');
+    out.seen=exSeen(v.seen,v.ex,n);
+  }
   if(c.qz!==undefined){
     const ok=fits(v.qz,c.qz,QZ_MAX);
     out.qz=ok?v.qz:'-'.repeat(inRange(c.qz,QZ_MAX)?c.qz:0);
@@ -145,10 +155,11 @@ function complete(id,step,next){
 function markEx(id,index,ok,total){
   if(!inRange(total,EX_MAX)||!inRange(index,total-1))return null;
   const rec=write(id,r=>{
-    const ex=fits(r.ex,total,EX_MAX)?r.ex:'0'.repeat(total),c=ex[index];
+    r.seen=exSeen(r.seen,r.ex,total);
+    const ex=(r.ex||'').padEnd(total,'0'),c=ex[index]; // uzunroq bo'lsa (boshqa qurilmada dars yangiroq) oxiri saqlanadi
     r.ex=setChar(ex,index,c==='0'?(ok?'1':'2'):c==='2'&&ok?'3':c);
   });
-  return rec&&rec.ex&&rec.ex.length===total?rec.ex[index]:null;
+  return rec&&rec.ex&&rec.ex.length>=total?rec.ex[index]:null;
 }
 /* Test tanlovi: choice 0..3, null = tanlov olib tashlandi */
 function pickQuiz(id,index,choice,total){

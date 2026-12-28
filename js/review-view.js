@@ -46,7 +46,7 @@ async function show(alive){
   });
   box().removeAttribute('aria-busy');
   if(!items.length)return failed?drawFail():drawEmpty();
-  run={items:items.slice(0,BATCH),i:0,answered:null,left:Math.max(0,items.length-BATCH),failed,tally:{words:0,questions:0,wrong:0,again:0}};
+  run={items:items.slice(0,BATCH),i:0,answered:null,picked:[],value:'',mute:false,left:Math.max(0,items.length-BATCH),failed,tally:{words:0,questions:0,wrong:0,again:0}};
   draw();
 }
 /* Karta → ekran uchun ma'lumot; darsda topilmasa null */
@@ -62,14 +62,17 @@ function resolve({kind,card},l){
   const e=(l.exercises||[])[card.ei],q=e&&e.questions[card.qi];
   if(!q)return null;
   const info=questionInfo(q,e);
-  return{kind,card,l,q,info,task:e.title,desc:e.desc,options:info.kind==='choice'?info.options:null,rule:q.rule??e.rule,ownOptions:!!(q.opts||e.opts)};
+  return{kind,card,l,q,e,info,typed:sentenceKind(e),task:e.title,desc:e.desc,options:info.kind==='choice'?info.options:null,rule:q.rule??e.rule,ownOptions:!!(q.opts||e.opts)};
 }
 
 /* ── Savol va so'z ── */
 const seg=s=>esc(s).replace(/\(([^()]*)\)/g,'<span class="q-hint">($1)</span>');
 const size=n=>n<=46?'':n<=80?' is-mid':' is-long';
 /* "Manba gap → javob gapi": manba kichik, javob gapi katta. (Pleyerdagi savol bilan bir xil ko'rinish) */
+/* To'liq gap savoli (so'zlardan tuzish, eshitish, tarjima): js/lesson-practice.js bilan umumiy ko'rinish */
+const taskOf=(it,done)=>({kind:it.typed,q:it.q,id:'rvText',key:'rv'+run.i,mute:run.mute,picked:run.picked,value:run.value,done:done&&(done.values.length?{values:done.values,result:done}:{})});
 function questionHtml(it,done){
+  if(it.typed)return SentenceTask.html(taskOf(it,done));
   if(it.quiz)return `<p class="q-text${size(it.q.q.length)}" id="rvText" tabindex="-1">${esc(it.q.q)}</p>`;
   const{info}=it,segs=[...info.segments],arrow=segs[0].lastIndexOf('→'),choice=info.kind==='choice';
   let source='';
@@ -103,14 +106,14 @@ function questionScreen(it){
   const done=run.answered,choice=!!it.options;
   const pan=done?`
     <h2 class="verdict ${done.ok?'is-ok':'is-bad'}">${icon(done.ok?'check':'x')}${done.ok?'To\'g\'ri':'Xato'}</h2>
-    ${done.ok?'':`<p>To'g'ri javob: <b lang="en">${esc(it.quiz?done.expected:optionLabel(done.expected))}</b></p>`}
-    ${!done.ok&&done.typed?`<p>Siz yozgan: <span lang="en">${esc(done.typed)}</span></p>`:''}
+    ${it.typed?`<p>${done.ok?'':"To'g'ri javob: "}${SentenceTask.right(done)}</p>`:done.ok?'':`<p>To'g'ri javob: <b lang="en">${esc(it.quiz?done.expected:optionLabel(done.expected))}</b></p>`}
+    ${!done.ok&&done.typed&&!it.typed?`<p>Siz yozgan: <span lang="en">${esc(done.typed)}</span></p>`:''}
     ${done.near==='apostrophe'?'<p>Faqat apostrof tushib qolgan: shuni qo\'shsangiz bo\'ldi.</p>':''}
     ${it.q.why?`<p>${esc(it.q.why)}</p>`:''}
     ${done.again?'<p class="muted">Bu savol oxirida yana keladi.</p>':''}
     <div class="pan-act">${btn('btn lp-main','next',run.i<run.items.length-1?'Davom etish'+icon('next'):'Yakunlash')}<div class="pan-links">${ruleBtn(it)}</div></div>`
   :`<h2>Avval xato ketgan savol</h2><p class="pan-hint">Javobdan keyin shu yerda to'g'ri javob va sababi chiqadi.</p>
-    <p class="is-warn" id="rvNeed" role="alert" hidden>Avval javobni yozing. Bilmasangiz «Bilmayman»ni bosing.</p>
+    <p class="is-warn" id="rvNeed" role="alert" hidden>${it.typed==='order'?'Avval so\'zlardan gap tuzing':'Avval javobni yozing'}. Bilmasangiz «Bilmayman»ni bosing.</p>
     <div class="pan-act">${choice?'':btn('btn lp-main','check','Tekshirish')}<div class="pan-links">${btn('btn-text','unknown','Bilmayman')}${ruleBtn(it)}</div></div>`;
   return `<div class="sp is-q"><div class="sp-main">
       <h2 class="q-task">${esc(it.task)}</h2>${it.desc?`<p class="q-desc">${esc(it.desc)}</p>`:''}
@@ -140,7 +143,7 @@ function draw(){
   el.innerHTML=`<header class="rv-head"><h1>Takrorlash</h1><span class="rv-n num">${i+1} / ${items.length}</span><span class="rv-from">${it.l.id}-dars. ${esc(it.l.title)}</span></header>
     <div class="progress" role="progressbar" aria-label="Takrorlash" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${i}" style="--v:${i/items.length*100}%"><i></i></div>
     ${it.kind==='word'?wordScreen(it):questionScreen(it)}`;
-  const target=run.answered?el.querySelector('.lp-main,#rvAsk'):el.querySelector('input[data-n]')||el.querySelector('#rvText');
+  const target=run.answered?el.querySelector('.lp-main,#rvAsk'):el.querySelector('[data-act=hear],[data-n]')||el.querySelector('#rvText');
   target?.focus({preventScroll:true});
 }
 
@@ -156,7 +159,19 @@ function answer(it,done){
   if(!it.repeat){run.tally.questions++;if(!done.ok)run.tally.wrong++}
   run.answered=done;
   draw();
+  if(it.typed)SentenceTask.showAnswer(box());
   document.getElementById('rvLive').textContent=(done.ok?'To\'g\'ri. ':`Xato. To'g'ri javob: ${done.expected}. `)+(it.q.why||'');
+}
+function answerText(it,text){
+  const values=SentenceTask.values(text);
+  answer(it,{...checkAnswer(it.q,values,it.e),values});
+}
+function place(el,picked){
+  const{act,i}=el.dataset;
+  run.picked=picked;
+  draw();
+  SentenceTask.focusWord(box(),act,i);
+  document.getElementById('rvLive').textContent=SentenceTask.sentenceOf(run.items[run.i].q,picked)||'Gap bo\'sh';
 }
 const acts={
   pick(el,it){
@@ -164,19 +179,29 @@ const acts={
     answer(it,it.quiz?{ok:k===it.q.a,chosen:k,expected:it.q.opts[it.q.a]}:{...checkAnswer(it.q,[it.options[k]]),chosen:k,values:[it.options[k]]});
   },
   check(el,it){
-    const inputs=[...box().querySelectorAll('input[data-n]')],empty=inputs.find(x=>!x.value.trim());
+    if(it.typed==='order'){
+      if(run.picked.length)answerText(it,SentenceTask.sentenceOf(it.q,run.picked));
+      else document.getElementById('rvNeed').hidden=false;
+      return;
+    }
+    const inputs=[...box().querySelectorAll('[data-n]')],empty=inputs.find(x=>!x.value.trim());
     if(empty){
       const moved=empty!==document.activeElement&&inputs.some(x=>x.value.trim()); // ikki bo'shliqda Enter keyingisiga o'tkazadi
       document.getElementById('rvNeed').hidden=moved;
       empty.focus();return;
     }
     const values=inputs.map(x=>x.value.trim());
+    if(it.typed){answerText(it,values[0]);return}
     answer(it,{...checkAnswer(it.q,values),values,typed:values.join(' … ')});
   },
   unknown(el,it){
-    answer(it,it.quiz?{ok:false,chosen:-1,expected:it.q.opts[it.q.a]}:{...checkAnswer(it.q,[]),near:null,values:[],chosen:-1});
+    answer(it,it.quiz?{ok:false,chosen:-1,expected:it.q.opts[it.q.a]}:{...checkAnswer(it.q,[],it.e),near:null,values:[],chosen:-1});
   },
-  next(){run.i++;run.answered=null;draw();window.scrollTo({top:0,behavior:'instant'})},
+  put(el){place(el,[...run.picked,Number(el.dataset.i)])},
+  take(el){place(el,run.picked.filter(k=>k!==Number(el.dataset.i)))},
+  hear(el,it){SentenceTask.speak(it.q.a,!!el.dataset.slow)},
+  mute(){run.value=box().querySelector('[data-n]').value;run.mute=!run.mute;draw()},
+  next(){run.i++;run.answered=null;run.picked=[];run.value='';draw();window.scrollTo({top:0,behavior:'instant'})},
   flip(){run.answered={};draw()},
   say(el,it){
     if(isSpeaking){speechSynthesis.cancel();isSpeaking=false}

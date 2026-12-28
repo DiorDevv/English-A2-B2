@@ -54,6 +54,36 @@ describe('sof funksiyalar', () => {
       expect(merge({ r: 1, t: 900, step: 'test', qz: '--------', qs: 0 }, done)).toMatchObject({ qz: '--------', qs: 0 });
       expect(merge({ r: 1, t: 900, step: 'mashq' }, done)).toMatchObject({ qz: '01230123', qs: 1 });
     });
+    it('darsga savol qo\'shilgan: qisqa ex to\'ldiriladi, javoblar ikkala tomondan qoladi', () => {
+      const at = (t, ex, seen = []) => ({ r: 1, t, step: 'mashq', at: {}, seen, qs: 0, ex });
+      expect(merge(at(900, '1200'), at(500, '0010020'))).toEqual(at(900, '1210020'));
+      expect(merge(at(500, '1200'), at(900, '0010020'))).toEqual(at(900, '1210020'));
+      expect(merge(at(900, '0000002'), at(500, '1231'))).toEqual(at(900, '1231002', ['mashq']));
+    });
+
+    it('biri eski (v32), biri yangi qurilma: bir holatga keladi, POST to\'xtaydi, yangi javoblar yo\'qolmaydi', () => {
+      /* v32 qoidasi: uzunlik har xil bo'lsa ex butunlay yangi t dan, t teng bo'lsa uzunrog'i */
+      const oldMerge = (a, b) => {
+        const m = merge(a, b);
+        if (a.ex.length === b.ex.length) return m;
+        const ex = (a.t === b.t ? a.ex.length > b.ex.length : a.t > b.t) ? a.ex : b.ex;
+        return { ...m, ex, seen: [...W.LESSON_STEPS].filter(s => a.seen.includes(s) || b.seen.includes(s)) };
+      };
+      const at = (t, ex) => ({ r: 1, t, step: 'mashq', at: {}, seen: [], qs: 0, ex });
+      for (const [oldT, newT] of [[900, 500], [500, 900], [700, 700]]) {
+        const device = { old: at(oldT, '1200000000'), new: at(newT, '0030000000' + '1'.repeat(15)) };
+        let server = null, posts = 0, last = 0;
+        const rule = { old: oldMerge, new: merge };
+        for (let round = 1; round <= 8; round++) for (const name of round % 2 ? ['old', 'new'] : ['new', 'old']) {
+          if (server) device[name] = clean(rule[name](device[name], server));
+          if (JSON.stringify(device[name]) !== JSON.stringify(server)) { server = device[name]; posts++; last = round; }
+        }
+        expect(server.ex, `${oldT}/${newT}`).toBe('1230000000' + '1'.repeat(15));
+        expect([device.old, device.new]).toEqual([server, server]);
+        expect(last).toBeLessThanOrEqual(4);
+      }
+    });
+
     it('bir tomoni buzuq bo\'lsa ikkinchisi qoladi', () => {
       expect(merge('x', ok)).toEqual(clean(ok));
       expect(merge(ok, { ...ok, ex: 'abc' })).toEqual(clean(ok));
@@ -140,7 +170,20 @@ describe('sahifada', () => {
       expect([mark(0, true), mark(0, false)]).toEqual(['1', '1']);
       expect([mark(1, false), mark(1, false), mark(1, true), mark(1, false)]).toEqual(['2', '2', '3', '3']);
       expect(state(app, 'get(2)').ex).toBe('130');
-      expect(state(app, 'view(2,{ex:9})').ex, 'savollar soni o\'zgargan').toBe('000000000');
+      expect(state(app, 'view(2,{ex:9})').ex, 'yangi savollar qo\'shilgan').toBe('130000000');
+      expect(state(app, 'view(2,{ex:2})').ex, 'boshqa qurilmada dars yangiroq').toBe('13');
+      expect(state(app, 'markEx(2,2,true,2)')).toBeNull();
+      expect([state(app, 'markEx(2,2,false,5)'), state(app, 'get(2)').ex]).toEqual(['2', '13200']);
+      expect([state(app, 'markEx(2,1,true,3)'), state(app, 'get(2)').ex], 'uzun yozuv qisqarmaydi').toEqual(['3', '13200']);
+    });
+
+    it('mashq yangi savollar qo\'shilishidan oldin tugagan bo\'lsa bosqich tugaganicha qoladi', async () => {
+      const lesson = ex => ({ r: 1, t: 1000, step: 'gapirish', at: { mashq: 3 }, seen: ['qoida'], ex });
+      const app = await open(makeServer(), { eng_appStats: { lessons: { 2: lesson('123'), 3: lesson('120') } } });
+      expect([state(app, 'view(2,{ex:5})').seen, state(app, 'view(2,{ex:3})').seen, state(app, 'view(3,{ex:5})').seen])
+        .toEqual([['qoida', 'mashq'], ['qoida'], ['qoida']]);
+      expect(state(app, 'markEx(2,3,true,5)')).toBe('1');
+      expect(state(app, 'get(2)')).toMatchObject({ ex: '12310', seen: ['qoida', 'mashq'] });
     });
 
     it('test: tanlash, olib tashlash, topshirish, qayta topshirish', async () => {
