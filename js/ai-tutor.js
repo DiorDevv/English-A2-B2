@@ -57,7 +57,11 @@
     } catch { return [] }
   }
 
+  /* Javob kutilayotganda boshqa tabda boshqa user kirgan bo'lsa, localStorage endi uniki */
+  function sameOwner() { return typeof ownerOk !== 'function' || ownerOk() }
+
   function saveHistory() {
+    if (!sameOwner()) return;
     try {
       sll(KEY, messages.slice(-100));
     } catch(e) {console.warn('AI tutor save history failed:',e)}
@@ -120,7 +124,7 @@
       renderMessages();
       scrollToBottom();
 
-      if (typeof xpEngine !== 'undefined') {
+      if (typeof xpEngine !== 'undefined' && sameOwner()) {
         xpEngine.award('chat', 1, 'AI Conversation');
       }
 

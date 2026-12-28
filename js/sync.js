@@ -23,7 +23,10 @@ function scheduleSync(ms){
   if(_syncTimer)clearTimeout(_syncTimer);
   _syncTimer=setTimeout(()=>{_syncTimer=null;pushProgress()},ms);
 }
-function markDirty(){touchDirty();scheduleSync(SYNC_DELAY)}
+/* Server nusxasi eskirgan: usiz yuborilgan to'liq holat boshqa qurilma natijasini bosadi */
+const pullStale=()=>Date.now()-_lastPull>PULL_TTL;
+/* Eskirgan nusxa o'zgarish bilanoq yangilanadi, shunda tab 30 s o'tmay yopilsa ham flushOnHide yubora oladi */
+function markDirty(){touchDirty();if(pullStale())fetchProgress();scheduleSync(SYNC_DELAY)}
 function syncImmediate(){
   if(_syncTimer){clearTimeout(_syncTimer);_syncTimer=null}
   return pushProgress();
@@ -31,7 +34,7 @@ function syncImmediate(){
 /* tok bilan yuborilgan holat serverda: shundan beri o'zgarish bo'lmagan bo'lsa belgi o'chadi */
 function ackDirty(tok){if(getDirty()===tok)clearDirty()}
 /* Server tasdiqlagan boshlanish darsi: undan past qiymat kelsa, demak admin pasaytirgan */
-function ackStart(n){localStorage.setItem(START_ACK_KEY,String(n))}
+function ackStart(n){if(ownerOk())localStorage.setItem(START_ACK_KEY,String(n))}
 
 /* O'chirilgan speaking yozuvlari (oxirgi 50 ta id). Server tasdiqlagandan keyin ham saqlanadi: o'chirishdan
    oldin yuborilgan GET javobi (shu yoki boshqa tabda) keyin kelib, yozuvni qaytarishi mumkin */
@@ -67,7 +70,7 @@ function pushProgress(){
     if(!navigator.onLine)return false;
     try{
       // Sahifadagi birinchi yuborishdan oldin va uzoq tanaffusdan keyin boshqa qurilmadagi o'zgarishlar qo'shib olinadi
-      if(Date.now()-_lastPull>PULL_TTL&&!await fetchProgress())return false;
+      if(pullStale()&&!await fetchProgress())return false;
       const tok=getDirty();
       const r=await af('/progress',{method:'POST',body:JSON.stringify(collectProgress())},{silent:true});
       if(!r){retry=0;return false} // 401: af sessiyani yopdi
@@ -97,10 +100,13 @@ async function flushProgress(){
 
 /* Sahifa yopilganda yoki yashirilganda: keepalive so'rov (beacon so'rovi Authorization sarlavhasini yubora olmaydi).
    Brauzer keepalive tanasini ~64 KB bilan cheklaydi: sig'masa katta maydonlar tashlab yuboriladi
-   va belgi qoladi, to'liq holat keyingi ochilishda ketadi. */
+   va belgi qoladi, to'liq holat keyingi ochilishda ketadi.
+   Server nusxasi eskirgan bo'lsa ko'r-ko'rona yuborilmaydi, avval olinadi: yashirilgan tabda bu tugaydi,
+   yopilgan tabda uziladi va belgi keyingi ochilishgacha qoladi. */
 function flushOnHide(){
   const t=gt(),tok=getDirty();
-  if(!t||!tok||tok===_hideTok||!_lastPull||!ownerOk()||!navigator.onLine)return;
+  if(!t||!tok||tok===_hideTok||!ownerOk()||!navigator.onLine)return;
+  if(pullStale()){pushProgress();return}
   const size=s=>new Blob([s]).size;
   const p=collectProgress();
   let body=JSON.stringify(p),full=true;
