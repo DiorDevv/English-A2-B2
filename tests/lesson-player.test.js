@@ -19,9 +19,17 @@ const timer = app => app.document.getElementById('quizTimer').textContent;
 const heading = app => $(app, 'h1').textContent;
 const modalButton = (app, id, text) => [...app.document.querySelectorAll(`#${id} button`)].find(b => b.textContent.trim() === text);
 
+/* Savollar ekranda chiqadigan tartibda: darsga yangi mashq turlari qo'shilsa ham testlar o'zgarmaydi */
+const inOrder = app => JSON.parse(app.run('JSON.stringify(exerciseOrder(currentLesson))')).map(i => ({ ...questions[i], i }));
 /* Ochiq mashq savoliga javob beradi */
 function answer(app, { q }, ok = true) {
-  const inputs = [...app.document.querySelectorAll('#lpStage input[data-n]')], parts = q.a.split('/').map(s => s.trim());
+  const bank = () => [...app.document.querySelectorAll('#lpStage .ord-bank button:not(:disabled)')];
+  if (bank().length) {
+    for (const w of ok ? q.a.replace(/[.!?]$/, '').split(' ') : [bank()[0].textContent]) bank().find(b => b.textContent === w).click();
+    main(app);
+    return;
+  }
+  const inputs = [...app.document.querySelectorAll('#lpStage :is(input,textarea)[data-n]')], parts = q.a.split('/').map(s => s.trim());
   if (!inputs.length) {
     const good = o => app.run(`(q=>checkAnswer(q,[${JSON.stringify(o)}]).ok)(currentLesson.exercises.flatMap(e=>e.questions).find(q=>q.q===${JSON.stringify(q.q)}))`);
     [...app.document.querySelectorAll('#lpStage .option')].find(o => good(o.querySelector('[lang=en]').textContent) === ok).click();
@@ -34,11 +42,12 @@ function answer(app, { q }, ok = true) {
 describe('mashq', () => {
   it('xato savollar oxirida bir marta qaytadi, yana xato bo\'lsa Takrorlash navbatiga tushadi', async () => {
     let app = await open('#lesson-1/mashq');
-    questions.forEach((x, i) => { answer(app, x, i !== 1 && i !== 3); main(app); });
+    const seq = inOrder(app);
+    seq.forEach((x, i) => { answer(app, x, i !== 1 && i !== 3); main(app); });
     expect($(app, '.q-meta').textContent).toContain('2-savol');
-    answer(app, questions[1]); main(app);
-    answer(app, questions[3], false);
-    const { ei, qi } = questions[3];
+    answer(app, seq[1]); main(app);
+    answer(app, seq[3], false);
+    const { ei, qi } = seq[3];
     expect(app.run('JSON.stringify(qzGetDue().map(c=>[c.lessonId,c.ei,c.qi]))')).toBe(JSON.stringify([[1, ei, qi]]));
     expect($(app, '.pan').textContent).toContain('Takrorlash navbatiga qo\'shildi');
     app = await app.reopen({ hash: '#lesson-1/mashq' });
@@ -46,12 +55,12 @@ describe('mashq', () => {
     expect($(app, '.verdict').textContent).toContain('Xato');
     main(app);
     expect(heading(app)).toContain(`${questions.length - 2} tasi birinchi urinishda`);
-    expect(record(app).ex).toBe([...questions.keys()].map(i => i === 1 ? '3' : i === 3 ? '2' : '1').join(''));
+    expect(record(app).ex).toBe([...questions.keys()].map(i => i === seq[1].i ? '3' : i === seq[3].i ? '2' : '1').join(''));
   });
 
   it('kunlik XP chegarasi to\'lgan kuni ishlangan mashq mukofoti keyin xulosa ochilganda bir marta beriladi', async () => {
     let app = await open('#lesson-1/mashq', { storage: { eng_xpDaily: { date: '2026-01-15', total: 150, sources: {} } } });
-    questions.forEach(x => { answer(app, x); main(app); });
+    inOrder(app).forEach(x => { answer(app, x); main(app); });
     const before = Number(app.get('eng_xp'));
     expect(app.getJson('eng_xpClaims')?.['1_exercise']).toBeUndefined();
     app.window.localStorage.removeItem('eng_xpDaily');
@@ -94,7 +103,7 @@ describe('joyida qayta chizish', () => {
   it('matn boshqa savolga o\'tib qolmaydi', async () => {
     const app = await open('#lesson-1/mashq');
     $(app, 'input[data-n]').value = 'salom';
-    app.run("LessonState.setAt(1,'mashq',1);LessonPlayer.refresh(true)");
+    app.run("LessonState.markEx(1,0,true,10);LessonState.setAt(1,'mashq',1);LessonPlayer.refresh(true)");
     expect($(app, 'input[data-n]').value).toBe('');
   });
 

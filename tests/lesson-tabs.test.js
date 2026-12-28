@@ -20,6 +20,7 @@ async function openStep(app, step) {
 /* Bosqichda bitta ekranda bitta qism (karta, sahifa, savol) turadi: joyni surib, hammasidan selector matnini yig'adi */
 async function walk(app, id, step, count, selector) {
   const out = [];
+  if (step === 'mashq') for (let i = 0; i < count; i++) app.run(`LessonState.markEx(${id},${i},true,${count})`); // javobsiz savolda navbatdagi ochig'i chiqadi
   for (let i = 0; i < count; i++) {
     app.run(`LessonState.setAt(${id},'${step}',${i})`);
     out.push(...texts(await openStep(app, step), selector));

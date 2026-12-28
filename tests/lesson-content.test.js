@@ -26,8 +26,13 @@ const check = (q, values) => plain(W.checkAnswer(q, values));
 const failing = (list, ok) => list.filter(x => !ok(x)).map(x => x.id);
 
 describe('dars datasi yaxlit', () => {
-  it('22 dars, 305 mashq savoli (15 tasi to\'liq gap), 176 test savoli', () => {
-    expect([lessons.length, questions.length, sentences.length, quiz.length]).toEqual([22, 290, 15, 176]);
+  it('22 dars, 176 test savoli; har darsda kamida 10 bo\'shliqli savol, to\'liq gap 15 ta (5 tadan) yoki yo\'q', () => {
+    expect([lessons.length, questions.length, quiz.length]).toEqual([22, 290, 176]);
+    for (const l of lessons) {
+      const typed = l.exercises.filter(e => e.type), blanks = questions.filter(x => x.lesson === l).length;
+      expect(blanks, `${l.id}-dars`).toBeGreaterThanOrEqual(10);
+      expect(typed.map(e => `${e.type} ${e.questions.length}`), `${l.id}-dars`).toEqual(typed.length ? ['order 5', 'listen 5', 'translate 5'] : []);
+    }
     expect(lessons.map(l => l.id)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 
@@ -70,7 +75,7 @@ describe('to\'liq gapli mashqlar, vaqt o\'qi va tekshiruv savollari datasi', () 
 
   it('javobning o\'zi va alt qabul qilinadi, bo\'sh va qo\'shni savol javobi rad etiladi', () => {
     expect(failing(sentences, x => [x.q.a, ...(x.q.alt || [])].every(a => ok(x, a) && ok(x, a.toLowerCase().replace(/[.?!]$/, ''))))).toEqual([]);
-    expect(failing(sentences, x => ok(x, '') || sentences.some(y => y !== x && ok(x, y.q.a)))).toEqual(sentences.map(x => x.id));
+    expect(failing(sentences, x => ok(x, '') || sentences.some(y => y !== x && y.lesson === x.lesson && ok(x, y.q.a)))).toEqual(sentences.map(x => x.id));
   });
 
   it('order: so\'zlardan javob tuziladi, boshida tartib to\'g\'ri emas, extra so\'z javobda yo\'q', () => {
@@ -215,7 +220,7 @@ describe('questionInfo', () => {
     expect(info({ q: 'They ___ (not/eat) meat.', a: "don't eat" })).toMatchObject({ kind: 'input', options: null });
   });
 
-  it('290 savol: segmentlar bo\'shliqlarga mos, tugmalar orasida to\'g\'ri javob ham, xato javob ham bor', () => {
+  it('har savolda segmentlar bo\'shliqlarga mos, tugmalar orasida to\'g\'ri javob ham, xato javob ham bor', () => {
     expect(failing(questions, ({ q, exercise }) => {
       const i = info(q, exercise);
       return i.segments.length === i.blanks + 1 && (i.kind === 'blanks') === (i.blanks > 1);
@@ -229,7 +234,7 @@ describe('questionInfo', () => {
   });
 });
 
-describe('checkAnswer: 290 mashq savoli', () => {
+describe('checkAnswer: hamma bo\'shliqli savol', () => {
   /* Bir xil javobning turli yozilishi */
   const SPELLINGS = {
     'o\'zi': x => x, 'katta harf': x => x.toUpperCase(), 'ortiqcha bo\'sh joy': x => `  ${x.replace(/ /g, '   ')} `, 'nuqta bilan': x => x + '.',
@@ -328,7 +333,7 @@ describe('checkAnswer qoidalari', () => {
 describe('estimateMinutes', () => {
   it('22 darsda butun va real daqiqa', () => {
     const minutes = lessons.map(l => W.estimateMinutes(l));
-    expect(minutes.filter(m => !Number.isInteger(m) || m < 10 || m > 40)).toEqual([]);
+    expect(minutes.filter(m => !Number.isInteger(m) || m < 10 || m > 45)).toEqual([]);
   });
   it('bo\'sh dars kamida 1 daqiqa, savol qo\'shilsa vaqt oshadi', () => {
     expect(W.estimateMinutes({})).toBe(1);

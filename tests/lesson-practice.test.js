@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { closeAll, fakeServer, loadApp, session } from './helpers/load-app.js';
 
-const base = JSON.parse(readFileSync(new URL('../data/lessons-month-1.json', import.meta.url)))[0];
+const { practice: _p, checks: _c, timelines: _t, ...first } = JSON.parse(readFileSync(new URL('../data/lessons-month-1.json', import.meta.url)))[0];
+const base = { ...first, exercises: first.exercises.filter(e => !e.type) };
 const EXTRA = {
   practice: true,
   checks: [{ rule: 1, q: 'Qaysi biri <to\'g\'ri>?', opts: ['He go', 'He goes', 'He going'], a: 1, why: 'Uchinchi shaxsda -es.' }],
@@ -44,7 +45,8 @@ const $$ = (app, sel) => [...app.document.querySelectorAll('#lpStage ' + sel)];
 const main = app => $(app, '.lp-main').click();
 const act = (app, name) => $(app, `[data-act=${name}]`);
 const ex = app => app.run('LessonState.get(1).ex');
-const toQuestion = (app, i) => app.run(`LessonState.setAt(1,'mashq',${i});LessonPlayer.redraw()`);
+/* i dan oldingi savollar boshqa qurilmada to'g'ri yechilgan: ochiq savollardan doim birinchisi chiqadi */
+const toQuestion = (app, i) => app.run(`for(let k=0;k<${i};k++)LessonState.markEx(1,k,true,LessonState.exTotal(currentLesson));LessonState.setAt(1,'mashq',${i});LessonPlayer.redraw()`);
 const word = (app, text, box = '.ord-bank') => $$(app, `${box} button`).find(b => b.textContent === text && !b.disabled);
 const put = (app, text) => text.split(' ').forEach(w => word(app, w).click());
 const write = (app, text) => { $(app, '[data-n]').value = text; main(app); };
@@ -105,7 +107,7 @@ describe('to\'liq gapli mashqlar', () => {
     put(app, 'go to school');
     main(app);
     expect(verdict(app)).toContain("To'g'ri");
-    expect(ex(app)).toBe('0100');
+    expect(ex(app)).toBe('1100');
   });
 
   it('order: xatoda farq qilgan so\'z ajratiladi', async () => {
@@ -114,7 +116,7 @@ describe('to\'liq gapli mashqlar', () => {
     put(app, "She didn't went to school");
     main(app);
     expect([off(app, '.sent'), off(app, '.pan')]).toEqual([['went'], ['go']]);
-    expect(ex(app)).toBe('0200');
+    expect(ex(app)).toBe('1200');
   });
 
   it('listen: ovoz faqat bosilganda, sekin tugmasi sekinroq, gap oldindan ko\'rinmaydi, alt o\'tmaydi', async () => {
@@ -199,12 +201,13 @@ describe('mashq mukofoti qurilmalar orasida takrorlanmaydi', () => {
   /* order: har savolga qaysi qurilma javob beradi (0 yoki 1). typed: shu savolni ikkinchi qurilma oldin yozib, tekshirmagan */
   async function split(order, typed = []) {
     const apps = [await open('mashq', { lesson: two }), await open('mashq', { lesson: two })];
-    for (const i of typed) {
-      toQuestion(apps[1 - order[i]], i);
-      const el = $(apps[1 - order[i]], '[data-n]');
-      el.value = 'wen'; el.dispatchEvent(new (apps[1 - order[i]].window.Event)('input'));
-    }
     for (const [i, who] of order.entries()) {
+      if (typed.includes(i)) {
+        const other = apps[1 - who];
+        toQuestion(other, i);
+        const el = $(other, '[data-n]');
+        el.value = 'wen'; el.dispatchEvent(new other.window.Event('input'));
+      }
       toQuestion(apps[who], i); write(apps[who], 'went');
       apps[1 - who].run(`LessonState.markEx(1,${i},true,4)`); // sinxron belgini olib keldi
     }
@@ -232,6 +235,155 @@ describe('mashq mukofoti qurilmalar orasida takrorlanmaydi', () => {
       eng_lessonDraft_1: { r: 1, ans: { '0_0': ['went'], '0_1': ['went'] }, left: null } } });
     write(app, 'went'); main(app); write(app, 'went');
     expect(claims(app)).toEqual([1, 1, 1]);
+  });
+});
+
+describe('mashq savollarining aralash tartibi', () => {
+  const group = (type, n, count = 5) => ({ ...(type && { type }), title: `${type || 'eski'} ${n}`, desc: '', rule: 1,
+    questions: Array.from({ length: count }, (_, i) => type ? { q: `${type} savol ${i}.`, a: `We ${type} number ${'abcde'[i]}.`, why: 'Izoh.' } : { q: `Eski ${n}-${i} ___ gap.`, a: 'went', why: 'Izoh.' }) });
+  const mixed = { ...EXTRA, exercises: [group('', 1), group('', 2), group('order', 3), group('listen', 4), group('translate', 5)] };
+  const flat = mixed.exercises.flatMap(e => e.questions.map(q => ({ ...q, type: e.type })));
+  const orderOf = (app, lesson) => JSON.parse(app.run(`JSON.stringify(exerciseOrder(${JSON.stringify(lesson)}))`));
+  const count = app => $(app, '.q-meta').textContent.match(/Savol (\d+) \/ (\d+)/)?.slice(1).map(Number);
+  const shown = app => flat.findIndex(q => $(app, '.sp').textContent.includes(q.type ? q.q : q.q.split(' ___')[0]));
+  const solve = (app, ok = true) => {
+    const i = shown(app), q = flat[i];
+    if (q.type === 'order') put(app, ok ? q.a.slice(0, -1) : 'We'); else $(app, '[data-n]').value = ok ? q.a : 'zzz';
+    main(app);
+    return i;
+  };
+  const old = more => ({ eng_appStats: { lessons: { 1: { r: 1, t: 1000, step: 'mashq', at: {}, seen: [], qs: 0, ...more } } } });
+
+  it('turlar 2-3 tadan navbatlashadi, har turning ichki tartibi saqlanadi, turi yo\'q darsda tartib o\'zgarmaydi', async () => {
+    const app = await open('mashq');
+    for (const blanks of [2, 3, 4]) {
+      const lesson = { exercises: [...Array.from({ length: blanks }, (_, i) => group('', i)), ...mixed.exercises.slice(2)] };
+      const kinds = lesson.exercises.flatMap(e => e.questions.map(() => e.type || '')), order = orderOf(app, lesson), seq = order.map(i => kinds[i]);
+      expect([...order].sort((a, b) => a - b)).toEqual([...kinds.keys()]);
+      for (const kind of ['', 'order', 'listen', 'translate']) {
+        const mine = order.filter(i => kinds[i] === kind);
+        expect(mine).toEqual([...mine].sort((a, b) => a - b));
+      }
+      const runs = seq.reduce((r, kind, i) => { if (i && kind === seq[i - 1]) r[r.length - 1]++; else r.push(1); return r; }, []);
+      expect(Math.max(...runs), seq.join()).toBeLessThanOrEqual(3);
+      expect(seq[0]).toBe('');
+      expect([seq.indexOf('order') < seq.indexOf('listen'), seq.indexOf('listen') < seq.indexOf('translate'), seq.slice(-5).includes('translate')]).toEqual([true, true, true]);
+    }
+    const plain = { exercises: [group('', 1), group('', 2), group('', 3)] };
+    expect(orderOf(app, plain)).toEqual([...Array(15).keys()]);
+  });
+
+  it('boshidan oxirigacha: har savol bir marta, raqam va belgilar ko\'rsatilish tartibida, ex data tartibida, mukofot bir martadan', async () => {
+    const app = await open('mashq', { lesson: mixed }), order = orderOf(app, mixed), wrong = [order[3], order[7]];
+    for (const [k, i] of order.entries()) {
+      expect([shown(app), ...count(app)]).toEqual([i, k + 1, 25]);
+      expect($$(app, '.q-ticks i').findIndex(x => x.classList.contains('is-now'))).toBe(k);
+      solve(app, !wrong.includes(i));
+      if (k === 5) { // oldingi ikki savolga qaytib, yana oldinga
+        act(app, 'prevQ').click(); act(app, 'prevQ').click();
+        expect(shown(app)).toBe(order[3]);
+        main(app); main(app);
+        expect(shown(app)).toBe(i);
+      }
+      main(app);
+    }
+    expect(ex(app)).toBe([...Array(25).keys()].map(i => wrong.includes(i) ? '2' : '1').join(''));
+    for (const i of wrong) { // qaytariq ham shu tartibda
+      expect($(app, '.q-meta').textContent).toContain(`${order.indexOf(i) + 1}-savol`);
+      expect(solve(app)).toBe(i);
+      main(app);
+    }
+    expect($$(app, '.q-list [data-act=open]').map(b => Number(b.dataset.i))).toEqual(order);
+    expect(Object.entries(app.getJson('eng_xpClaims')).filter(([k]) => /^1_exercise/.test(k)).map(x => x[1])).toEqual([1, 1, 1, 1, 1, 1]);
+  });
+
+  it('eski versiyada 6 savolga javob bergan: birinchi ochiq savoldan davom etadi, javob berganlari qayta chiqmaydi', async () => {
+    const ans = Object.fromEntries([0, 1, 2, 3, 4, 5].map(i => [`${Math.floor(i / 5)}_${i % 5}`, ['went']]));
+    const app = await open('mashq', { lesson: mixed, storage: { ...old({ ex: '1211110000', at: { mashq: 6 } }), eng_lessonDraft_1: { r: 1, ans, left: null } } });
+    const left = orderOf(app, mixed).filter(i => i > 5), seen = [];
+    app.run("openLesson(1,'boshlash')");
+    await app.advance(300);
+    expect($(app, '.lp-main').textContent).toContain('Mashq, 4-savol');
+    app.run("openLesson(1,'mashq')");
+    await app.advance(300);
+    for (let k = 0; k < left.length; k++) { seen.push(solve(app)); main(app); }
+    expect(seen).toEqual(left);
+    expect(ex(app)).toBe('1211111111111111111111111');
+    expect($(app, '.q-meta').textContent).toContain('Xatolar');
+  });
+
+  it('eski versiyali qurilma bilan birga: uning joyi va javoblari kelganda ham ochiq savol chiqadi', async () => {
+    const merge = (app, rec) => app.run(`(s=>{s.lessons=mergeLessons(s.lessons,{1:${JSON.stringify(rec)}});saveStats(s)})(getStats());LessonPlayer.redraw()`);
+    const app = await open('mashq', { lesson: mixed }), order = orderOf(app, mixed), rec = { r: 1, t: 9e13, step: 'mashq', seen: [], qs: 0 };
+    solve(app); main(app);
+    merge(app, { ...rec, at: { mashq: 4 }, ex: '0111000000' }); // u yerda 4 ta savol yechildi, 5-savol ochiq turibdi
+    expect(shown(app)).toBe(order.find(i => i > 3));
+    merge(app, { ...rec, t: 9.1e13, at: { mashq: 2 }, ex: '0111000000' }); // javob berilgan savolda turibdi
+    expect(shown(app)).toBe(order.find(i => i > 3));
+    merge(app, { ...rec, t: 9.2e13, at: { mashq: 10 }, ex: '1111111111' }); // u yerda mashq tugadi: xulosa
+    expect(shown(app)).toBe(order.find(i => i > 9));
+    expect(app.run("LessonPlayer.trackItems().find(s=>s.slug==='mashq').done")).toBe(true);
+    const back = app.run('LessonState.get(1).at.mashq');
+    expect(back).toBe(10); // ko'rishning o'zi joyni o'zgartirmaydi
+  });
+});
+
+describe('so\'z to\'plamlari va variantlar', () => {
+  const lessons = [1, 2, 3, 4].flatMap(m => JSON.parse(readFileSync(new URL(`../data/lessons-month-${m}.json`, import.meta.url))));
+  const senses = def => def.toLowerCase().replace(/\(.*?\)/g, ' ').split(/[,;/]/).map(s => s.trim()).filter(Boolean);
+  const clash = defs => defs.some((a, i) => defs.slice(i + 1).some(b => a === b || senses(a).some(s => senses(b).includes(s))));
+
+  it('mashqli darsda to\'plamlar teng, mashqsiz darsda 10 tadan', async () => {
+    const app = await open('sozlar'), sizes = (n, practice) => JSON.parse(app.run(`JSON.stringify(LessonParts.wordSets({practice:${practice},vocabulary:Array(${n}).fill({})}).map(s=>s.length))`));
+    expect([20, 23, 25, 26, 30].map(n => sizes(n, true))).toEqual([[10, 10], [8, 8, 7], [9, 8, 8], [9, 9, 8], [10, 10, 10]]);
+    expect([23, 26].map(n => sizes(n, false))).toEqual([[10, 10, 3], [10, 10, 6]]);
+  });
+
+  it('22 darsning hamma to\'plamida: har so\'z bir marta taniladi, variantlar va juftlar ma\'nosi takrorlanmaydi', async () => {
+    const app = await open('sozlar');
+    for (const l of lessons) {
+      const lesson = { ...l, practice: true }, sets = JSON.parse(app.run(`sample=${JSON.stringify({ ...lesson, id: 1 })};currentLesson=sample;JSON.stringify(LessonParts.wordSets(sample))`));
+      for (const [si, set] of sets.entries()) {
+        const known = [];
+        let writes = 0;
+        app.run(`WordPractice.reset(sample,${si});LessonState.setAt(1,'sozlar',${1000 + si});LessonPlayer.redraw()`);
+        for (let g = 0; g < 30 && /So'z mashqi/.test($(app, '.q-meta')?.textContent || ''); g++) {
+          const text = $(app, '#qText').textContent, defs = $$(app, '.option [lang=uz]').map(x => x.textContent);
+          if ($(app, '.pairs')) {
+            const ids = $$(app, '[data-act=pairWord]').map(b => Number(b.dataset.k));
+            expect(clash(ids.map(i => set[i].def)), `${l.id}-dars juft`).toBe(false);
+            expect(ids.length).toBeGreaterThanOrEqual(3);
+            for (const i of ids) { known.push(set[i].word); $(app, `[data-act=pairWord][data-k="${i}"]`).click(); $(app, `[data-act=pairMeaning][data-k="${i}"]`).click(); }
+          } else if ($(app, 'input[data-n]')) {
+            const def = $(app, '#qText').firstChild.data.trim(), hint = $(app, 'input[data-n]').placeholder.split(': ')[1];
+            const fit = l.vocabulary.filter(w => w.def === def && w.word.startsWith(hint));
+            expect(fit.length, `${l.id}-dars «${def}» ${hint}`).toBe(1); // yordam harflari qaysi so'z ekanini aniq ko'rsatadi
+            write(app, fit[0].word); writes++;
+            expect(verdict(app)).toContain("To'g'ri");
+          } else {
+            expect([defs.length, clash(defs)], `${l.id}-dars ${text}: ${defs}`).toEqual([4, false]);
+            known.push(text);
+            $$(app, '.option')[defs.indexOf(set.find(w => w.word === text).def)].click();
+          }
+          main(app);
+        }
+        expect(known.sort(), `${l.id}-dars ${si + 1}-to'plam`).toEqual(set.map(w => w.word).sort());
+        expect(writes).toBe(4);
+      }
+    }
+  }, 60000);
+
+  it('kartochkadan mashqqa o\'tish teng bo\'lingan to\'plam oxirida', async () => {
+    const app = await open('sozlar', { lesson: { practice: true, vocabulary: lessons.find(l => l.vocabulary.length === 23).vocabulary } });
+    expect($$(app, '.sets button').map(b => b.textContent)).toEqual(['1–8', '9–16', '17–23']);
+    app.run("LessonState.setAt(1,'sozlar',7);LessonPlayer.redraw()");
+    expect($(app, '.q-meta').textContent).toContain('8 / 8');
+    main(app); await app.advance(400); main(app);
+    expect($(app, '.q-meta').textContent).toMatch(/So'z mashqi 1 \/ 9/);
+    act(app, 'skip').click();
+    expect($(app, '.lp-main').textContent).toContain("Keyingi 8 ta so'z");
+    main(app);
+    expect($(app, '.q-meta').textContent).toContain('1 / 8');
   });
 });
 

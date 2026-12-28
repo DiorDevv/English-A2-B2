@@ -1,7 +1,7 @@
 /* ── Darsdagi qo'shimcha mashqlar ── (data maydonlari ixtiyoriy: yo'q bo'lsa hech narsa chizilmaydi)
    SentenceTask  — to'liq gap savollari: order, listen, translate. Dars (lesson-steps.js) va Takrorlash (review-view.js) uchun umumiy
    RuleExtras    — qoida kartasi ostidagi vaqt o'qi (timelines) va tekshiruv savollari (checks)
-   WordPractice  — practice:true darsda har 10 so'zdan keyingi mashq
+   WordPractice  — practice:true darsda har to'plamdan keyingi mashq
    Umumiy tugma va ekran bo'laklari: LessonParts (js/lesson-steps.js). */
 (function(){
 const S=LessonState;
@@ -133,7 +133,14 @@ const PAIRS=4,WRITES=4;
 const draftKey=si=>'w'+si;
 const load=(l,si)=>{const[pos=0,...miss]=(S.draft(l.id).ans[draftKey(si)]||[]).map(Number);return{pos,miss}};
 const numbers=set=>set.map((_,i)=>i);
-const pairsOf=set=>set.length>1?shuffleBy(numbers(set),set[0].word+'juft').slice(0,PAIRS):[];
+/* Ma'nosi qisman bo'lsa ham bir xil so'zlar ("sabab" va "sabab, bois") bitta juftlashga yoki variantlarga birga tushmaydi */
+const senses=w=>w.def.toLowerCase().replace(/\(.*?\)/g,' ').split(/[,;/]/).map(x=>x.trim()).filter(Boolean);
+const alike=(a,b)=>a.def===b.def||senses(a).some(x=>senses(b).includes(x));
+const distinct=(items,max,wordOf,first=[])=>items.reduce((out,x)=>out.length<max&&!out.some(y=>alike(wordOf(x),wordOf(y)))?[...out,x]:out,first);
+function pairsOf(set){
+  const ids=distinct(shuffleBy(numbers(set),set[0].word+'juft'),PAIRS,i=>set[i]);
+  return ids.length>1?ids:[];
+}
 /* Avval shu mashqda xato ketgan, keyin "Takrorlayman" deyilgan, keyin qolgan so'zlar. Yozish boshlanganda ro'yxat saqlanadi: javoblar uni o'zgartirmasin */
 function writesOf(l,si,set,miss,started){
   const saved=S.draft(l.id).ans['y'+si];
@@ -148,15 +155,22 @@ function tasksOf(l,si,set,pos,miss){
   return[...known,...writesOf(l,si,set,miss,pos>=known.length).map(i=>({type:'write',i})),...miss.map(i=>({type:'write',i,again:true}))];
 }
 const meanings=(l,w)=>{
-  const rest=l.vocabulary.filter(x=>x.def!==w.def),same=rest.filter(x=>x.pos===w.pos),other=rest.filter(x=>x.pos!==w.pos);
-  return shuffleBy([w.def,...new Set([...shuffleBy(same,w.word),...shuffleBy(other,w.word)].map(x=>x.def))].slice(0,4),w.word+w.def);
+  const rest=shuffleBy(l.vocabulary,w.word),near=[...rest.filter(x=>x.pos===w.pos),...rest.filter(x=>x.pos!==w.pos)];
+  return shuffleBy(distinct(near,4,x=>x,[w]).map(x=>x.def),w.word+w.def);
 };
+/* Yozishdagi yordam: birinchi harf. Darsda shu ma'noli boshqa so'z ham shu harfdan boshlansa, farqlaydigan harfgacha: include, involve → "inc" */
+function wordHint(l,w){
+  const twins=l.vocabulary.filter(x=>x!==w&&alike(x,w));
+  let n=1;
+  while(n<w.word.length&&twins.some(x=>x.word.startsWith(w.word.slice(0,n))))n++;
+  return n===1||n===w.word.length?`Birinchi harfi: ${w.word[0]}`:`Birinchi harflari: ${w.word.slice(0,n)}`;
+}
 const sameWord=(typed,word)=>[word,...word.split('/')].some(x=>normalizeAnswer(x)===normalizeAnswer(typed));
 
 /* done(): mashq tugadi yoki o'tkazib yuborildi. Tugab bo'lgan bo'lsa null qaytadi */
 function drawWordPractice(l,ui,si,done){
-  const{mainBtn,textBtn,split,sayBtn,say,optionsHtml,verdict,markWord,posName,WORD_SET}=LessonParts;
-  const set=l.vocabulary.slice(si*WORD_SET,si*WORD_SET+WORD_SET),{pos,miss}=load(l,si),turn=ui.turn,here=turn?turn.pos:pos;
+  const{mainBtn,textBtn,split,sayBtn,say,optionsHtml,verdict,markWord,posName,wordSets}=LessonParts;
+  const set=wordSets(l)[si],{pos,miss}=load(l,si),turn=ui.turn,here=turn?turn.pos:pos;
   const tasks=tasksOf(l,si,set,pos,miss),task=tasks[here];
   if(!task)return null;
   const w=set[task.i];
@@ -198,7 +212,7 @@ function drawWordPractice(l,ui,si,done){
     const main=`${meta}<h1 class="q-task">${task.again?'Yana bir marta: so\'zni yozing':'So\'zni inglizcha yozing'}</h1>
       <p class="q-text is-mid" id="qText" tabindex="-1">${esc(w.def)} <span class="q-hint">(${esc(posName(w.pos))})</span></p>
       ${turn?`<p class="sent ${turn.ok?'is-ok':'is-bad'}" lang="en">${vh('Sizning javobingiz: ')}${esc(turn.given||'—')}</p>`
-        :`<div class="q-line"><input class="input" data-q="w${si}_${here}" data-n="0" data-focus lang="en" placeholder="Birinchi harfi: ${esc(w.word[0])}" aria-label="Inglizcha so'z. Birinchi harfi: ${esc(w.word[0])}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60"></div>`}`;
+        :`<div class="q-line"><input class="input" data-q="w${si}_${here}" data-n="0" data-focus lang="en" placeholder="${esc(wordHint(l,w))}" aria-label="Inglizcha so'z. ${esc(wordHint(l,w))}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60"></div>`}`;
     const give=v=>{const ok=sameWord(v,w.word);answer(ok,v,ok?"To'g'ri.":`Xato. To'g'ri javob: ${w.word}.`)};
     return{html:split(main,turn?after():before("Ma'nosiga qarab so'zni yozing. Javobdan keyin misoli chiqadi.",mainBtn('Tekshirish','check','')),'is-q'),
       on:{...on,unknown(){give('')},check(){

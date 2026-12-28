@@ -274,6 +274,31 @@ function shuffle(items,seed){
   return out;
 }
 
+/* ── Mashq savollarining ko'rsatilish tartibi ──
+   Qaytadi: savollarning data'dagi tekis raqamlari (ex satridagi o'rni), ko'rsatiladigan navbat bilan. Bo'shliqli savollar va
+   to'liq gaplar 2-3 tadan navbatlashadi: gap tuzish ertaroq, tarjima oxirroq. Faqat data'dan hisoblanadi, shuning uchun hamma
+   qurilmada bir xil. Har turning o'z ichidagi tartibi saqlanadi, to'liq gapsiz darsda tartib data'dagidek */
+const KIND_RANK={order:0,listen:1,translate:2};
+function exerciseOrder(lesson){
+  const lists={},kinds=['',...Object.keys(KIND_RANK)];
+  (lesson.exercises||[]).flatMap(e=>e.questions.map(()=>sentenceKind(e)||'')).forEach((kind,i)=>(lists[kind]=lists[kind]||[]).push(i));
+  const parts=items=>{
+    const n=Math.ceil(items.length/3);
+    return Array.from({length:n},(_,k)=>items.slice(Math.ceil(k*items.length/n),Math.ceil((k+1)*items.length/n)));
+  };
+  const typed=kinds.slice(1).flatMap(kind=>parts(lists[kind]||[]).map((items,k)=>({items,at:KIND_RANK[kind]+k*1.5}))).sort((a,b)=>a.at-b.at);
+  const blanks=parts(lists['']||[]),b=blanks.length,t=typed.length,out=[];
+  let used=0;
+  /* k-to'liq gap bo'lagidan oldin `before` ta bo'shliqli bo'lak turadi: birinchisi doim bo'shliqli, qolgani teng taqsimlanadi */
+  typed.forEach(({items},k)=>{
+    const before=Math.min(b,1+Math.round(k*(b-1)/Math.max(1,b>t?t:t-1)));
+    for(;used<before;used++)out.push(...blanks[used]);
+    out.push(...items);
+  });
+  for(;used<b;used++)out.push(...blanks[used]);
+  return out;
+}
+
 /* Ekranga chiqadigan to'g'ri javob: "Does … work", "which / that", "don't eat" */
 function expectedText(question){
   const parts=splitAlternatives(question.a);
@@ -310,5 +335,5 @@ function highlightGrammar(text){
   return r;
 }
 
-Object.assign(window,{splitTheory,buildRuleCards,questionInfo,checkAnswer,sentenceKind,orderWords,shuffleBy:shuffle,normalizeAnswer:normalize,HEARD_ANSWER:HEARD,optionLabel,estimateMinutes,escapeRegExp,highlightGrammar});
+Object.assign(window,{splitTheory,buildRuleCards,questionInfo,checkAnswer,sentenceKind,orderWords,exerciseOrder,shuffleBy:shuffle,normalizeAnswer:normalize,HEARD_ANSWER:HEARD,optionLabel,estimateMinutes,escapeRegExp,highlightGrammar});
 })();

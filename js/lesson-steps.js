@@ -4,6 +4,12 @@
 const S=LessonState,PASS=80,WORD_SET=10,EX_PAGE=4,TEST_SECONDS=120;
 const list=(l,k)=>Array.isArray(l[k])?l[k]:[];
 const chunk=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+/* So'z to'plamlari. Mashqli darsda oxirgi to'plam 3-6 so'zlik bo'lib qolmasin uchun so'zlar teng bo'linadi: 23 → 8, 8, 7 */
+function wordSets(l){
+  const words=list(l,'vocabulary'),n=words.length,k=Math.ceil(n/WORD_SET);
+  return l.practice?Array.from({length:k},(_,i)=>words.slice(Math.ceil(i*n/k),Math.ceil((i+1)*n/k))):chunk(words,WORD_SET);
+}
+const setEnd=(sets,k)=>sets.slice(0,k+1).reduce((n,s)=>n+s.length,0);
 const at=(l,slug,max)=>Math.min(S.view(l.id).at[slug]||0,Math.max(0,max));
 const redraw=()=>LessonPlayer.redraw();
 const canSpeak=()=>'speechSynthesis' in window;
@@ -144,7 +150,7 @@ function finishExercises(l,marks){
     if(pct>=PASS&&ids.includes(String(ei)))xpEngine.awardOnce(l.id,'exercise_bonus_'+ei,'exercise',xpEngine.RULES.exercise.bonus80,`${l.title} — ${e.title}, bonus ${pct}%`);
   });
 }
-function exerciseSummary(l,flat,marks,ui){
+function exerciseSummary(l,flat,order,marks,ui){
   const first=marks.filter(m=>m==='1').length,open=marks.filter(m=>m==='2').length,fixed=marks.filter(m=>m==='3').length;
   const look={1:['is-ok','check',"To'g'ri"],3:['is-rev','repeat',"Qaytarishda to'g'ri"],2:['is-bad','x','Xato']};
   const lead=open?`${open} ta savol hali xato turibdi. Izohini o'qib, yana bir ishlab ko'ring: testda shu qoidalar qaytadi.`
@@ -152,7 +158,7 @@ function exerciseSummary(l,flat,marks,ui){
     :"Bu darsning qoidalari joyida. Endi ularni gapirib ko'ring.";
   const html=`<div class="lp-col"><h1 tabindex="-1">${flat.length} savoldan ${first} tasi birinchi urinishda to'g'ri</h1>
     <p class="ld">${lead}</p>
-    <ol class="rows q-list">${flat.map((f,i)=>`<li><button type="button" class="row" data-act="open" data-i="${i}">
+    <ol class="rows q-list">${order.map(i=>[flat[i],i]).map(([f,i])=>`<li><button type="button" class="row" data-act="open" data-i="${i}">
       <span class="${look[marks[i]][0]}">${icon(look[marks[i]][1])}<span class="vh">${look[marks[i]][2]}</span></span>
       ${sentenceKind(f.e)?`<span class="grow"><span lang="en">${esc(f.q.a)}</span><br><span class="muted">${esc(f.q.q)}</span></span>`
         :`<span class="grow" lang="en">${esc(f.q.q.replace(/_{2,}/g,'…'))}</span><span class="track-m" lang="en">${esc(checkAnswer(f.q,[]).expected)}</span>`}</button></li>`).join('')}</ol></div>
@@ -160,27 +166,37 @@ function exerciseSummary(l,flat,marks,ui){
   /* Kunlik XP chegarasi to'lgan kuni mukofot berilmagan bo'lsa shu yerda olinadi (awardOnce takrorlamaydi) */
   return{html,ready(){finishExercises(l,marks)},on:{
     open(el){ui.look=true;S.setAt(l.id,'mashq',Number(el.dataset.i));redraw()},
-    redo(){startRedo(l,flat,marks)}}};
+    redo(){startRedo(l,flat,order,marks)}}};
 }
 /* Xatolar qaytarig'i: joy REDO+savol raqami bo'lib saqlanadi. Har xato savol bir marta qaytadi: to'g'ri bo'lsa
    belgisi 2→3, yana xato bo'lsa 2 qoladi va Takrorlash navbatiga (qzTrackEx) tushadi.
    Qoralamadagi 'r'+kalit: shu qaytariqda javob berilgan, sahifa yangilansa savol javobi bilan ochiladi */
 const REDO=1000;
-function startRedo(l,flat,marks){
+/* at.mashq — savolning data'dagi raqami (ex satridagi o'rni), ko'rsatilish tartibi esa exerciseOrder: yangi turlarsiz eski
+   versiyada ishlayotgan qurilma ham shu joyni to'g'ri tushunadi. Ochiq savol bo'lsa doim navbatdagi birinchi ochiq savol
+   chiqadi; javob berilgani faqat izohi shu qurilmada turgan yoki "Oldingi savol" bilan kelingan (ui.back) bo'lsa ko'rinadi.
+   Qaytadi: {i, redo}, i=savollar soni bo'lsa xulosa */
+function exercisePlace(l,flat,order,marks,ui){
+  const pos=S.view(l.id).at.mashq||0,total=flat.length,free=order.find(i=>marks[i]==='0');
+  if(pos>=REDO&&'23'.includes(marks[pos-REDO]||' '))return{i:pos-REDO,redo:true};
+  if(free===undefined)return{i:Math.min(pos,total)};
+  return{i:pos<total&&marks[pos]!=='0'&&(ui.back||S.draft(l.id).ans[flat[pos].key])?pos:free};
+}
+function startRedo(l,flat,order,marks){
   S.saveDraft(l.id,{ans:Object.fromEntries(flat.map(f=>['r'+f.key,null]))});
-  S.setAt(l.id,'mashq',REDO+marks.indexOf('2'));redraw();
+  S.setAt(l.id,'mashq',REDO+order.find(i=>marks[i]==='2'));redraw();
 }
 function drawExercises(l,ui){
   const flat=exFlat(l),total=flat.length;
   if(!total)return emptyStep('Bu darsda mashq yo\'q');
-  const marks=[...S.view(l.id,{ex:total}).ex],pos=S.view(l.id).at.mashq||0,redo=pos>=REDO&&'23'.includes(marks[pos-REDO]||' ');
-  const freeQ=()=>marks.indexOf('0');
-  if(redo)return drawAt(pos-REDO);
-  if(pos<total)return drawAt(pos);
+  const order=exerciseOrder(l),marks=[...S.view(l.id,{ex:total}).ex],{i:now,redo}=exercisePlace(l,flat,order,marks,ui);
+  const freeQ=()=>order.find(i=>marks[i]==='0')??-1;
+  if(now<total)return drawAt(now);
   ui.look=false;
-  return freeQ()>=0?drawAt(freeQ()):exerciseSummary(l,flat,marks,ui);
+  return exerciseSummary(l,flat,order,marks,ui);
 
   function drawAt(i){
+    const k=order.indexOf(i); // ekrandagi raqami
     const{e,q,key}=flat[i],info=questionInfo(q,e),drafts=S.draft(l.id).ans,again=redo&&!drafts['r'+key],saved=again?null:drafts[key];
     const values=Array.isArray(saved)?saved.map(String):null;
     const answered=marks[i]!=='0'&&!again,typed=sentenceKind(e);
@@ -201,17 +217,17 @@ function drawExercises(l,ui){
       const attrs=`data-q="${key}" data-n="${n}" lang="en" aria-label="${label}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="${esc(values?values[n]||'':'')}" ${n?'':'data-focus'}`;
       return p.inline?`<input class="input-gap" size="8" ${attrs}>`:`<input class="input" placeholder="${label}" ${attrs}>`;
     };
-    const wrong=marks.filter(m=>m==='2').length,nextWrong=marks.indexOf('2',i+1);
+    const wrong=marks.filter(m=>m==='2').length,nextWrong=order.slice(k+1).find(n=>marks[n]==='2')??-1;
     /* Hammasiga javob berilgach (yoki ro'yxatdan ochilganda) oldinda savol qolmaydi */
-    const over=ui.look||(freeQ()<0&&(ui.fresh||i===total-1));
-    const nextLabel=redo?(nextWrong>0?'Keyingi savol':'Natijani ko\'rish'):!over?'Keyingi savol':ui.look?"Ro'yxatga qaytish":wrong?`Xatolarni qaytarish: ${wrong} ta`:'Natijani ko\'rish';
+    const over=ui.look||(freeQ()<0&&(ui.fresh||k===total-1));
+    const nextLabel=redo?(nextWrong>=0?'Keyingi savol':'Natijani ko\'rish'):!over?'Keyingi savol':ui.look?"Ro'yxatga qaytish":wrong?`Xatolarni qaytarish: ${wrong} ta`:'Natijani ko\'rish';
     /* To'liq gap savoli: order'da qo'yilgan so'zlar qoralamada 'o'+kalit bilan turadi */
     const picked=typed==='order'?(drafts['o'+key]||[]).map(Number):[];
     const task={kind:typed,q,id:'qText',key,mute:ui.mute,picked,value:values?values[0]:'',done:answered?(known?{values,result}:{}):null};
     const pick=info.kind==='choice'?optionsHtml(info.options,known?info.options.findIndex(o=>o===values[0]):-1,
       k=>!answered?'':checkAnswer(q,[info.options[k]]).ok?'is-ok':known&&info.options[k]===values[0]?'is-bad':'',answered):'';
-    const main=`<div class="q-meta"><span>${redo?`Xatolar qaytarig'i`:`Savol <span class="num">${i+1} / ${total}</span>`}</span>${redo?`<span class="num">${i+1}-savol</span>`:i&&!ui.look?textBtn('Oldingi savol','prevQ'):''}</div>
-      ${ticks(marks.map((m,k)=>({1:'is-ok',2:'is-bad',3:'is-rev'}[m]||'')+(k===i?' is-now':'')))}
+    const main=`<div class="q-meta"><span>${redo?`Xatolar qaytarig'i`:`Savol <span class="num">${k+1} / ${total}</span>`}</span>${redo?`<span class="num">${k+1}-savol</span>`:k&&!ui.look?textBtn('Oldingi savol','prevQ'):''}</div>
+      ${ticks(order.map(n=>({1:'is-ok',2:'is-bad',3:'is-rev'}[marks[n]]||'')+(n===i?' is-now':'')))}
       <h1 class="q-task">${esc(e.title)}</h1>${e.desc?`<p class="q-desc">${esc(e.desc)}</p>`:''}
       ${typed?SentenceTask.html(task):questionHtml(p,slot,answered||info.kind==='choice'?'lang="en" data-focus':'lang="en"')}${pick}`;
     const why=q.why?esc(q.why):'';
@@ -236,13 +252,13 @@ function drawExercises(l,ui){
       if(wasLeft)closeGroups(l,marks,i);
       if(all&&wasLeft)finishExercises(l,marks);
       if(redo&&!r.ok&&canQueue())qzTrackEx(l.id,flat[i].ei,flat[i].qi,false);
-      ui.fresh=true;
+      ui.fresh=true;ui.back=false;
       LessonPlayer.redraw();
       document.querySelector('#lpStage .lp-main')?.focus({preventScroll:true});
       if(typed)SentenceTask.showAnswer(document.getElementById('lpStage'));
       LessonPlayer.announce((r.ok?"To'g'ri. ":`Xato. To'g'ri javob: ${r.expected}. `)+(q.why||''));
     }
-    const step=n=>{S.setAt(l.id,'mashq',n);ui.fresh=false;redraw()};
+    const step=(n,back=false)=>{S.setAt(l.id,'mashq',n);ui.fresh=false;ui.back=back;redraw()};
     function place(el,now){
       const{act,i:word}=el.dataset;
       S.saveDraft(l.id,{ans:{['o'+key]:now.map(String)}});
@@ -285,12 +301,12 @@ function drawExercises(l,ui){
         mute(){ui.mute=!ui.mute;redraw()},
         put:el=>place(el,[...picked,Number(el.dataset.i)]),
         take:el=>place(el,picked.filter(k=>k!==Number(el.dataset.i))),
-        prevQ(){step(i-1)},
+        prevQ(){step(order[k-1],true)},
         next(){
-          if(redo)step(nextWrong>0?REDO+nextWrong:total);
-          else if(!over)step(i<total-1?i+1:freeQ());
+          if(redo)step(nextWrong>=0?REDO+nextWrong:total);
+          else if(!over)step(ui.fresh||k===total-1?freeQ():order[k+1],ui.back);
           else if(ui.look||!wrong)step(total);
-          else{ui.fresh=false;startRedo(l,flat,marks)}
+          else{ui.fresh=false;startRedo(l,flat,order,marks)}
         }
       }};
   }
@@ -513,10 +529,10 @@ const DRILL=1000;
 function drawWords(l,ui){
   const words=list(l,'vocabulary'),n=words.length;
   if(!n)return emptyStep("Bu darsda yangi so'z yo'q");
-  const pos=S.view(l.id).at.sozlar||0,endOf=k=>Math.min(n,(k+1)*WORD_SET);
+  const pos=S.view(l.id).at.sozlar||0,sets=wordSets(l),endOf=k=>setEnd(sets,k);
   const drill=k=>{WordPractice.reset(l,k);ui.turn=ui.pairs=null;ui.flipped=false;S.setAt(l.id,'sozlar',DRILL+k);redraw()};
+  const setOf=word=>sets.findIndex((_,k)=>word<endOf(k));
   let i=at(l,'sozlar',n);
-  const sets=chunk(words,WORD_SET);
   if(l.practice&&!ui.list&&pos>=DRILL&&pos-DRILL<sets.length){
     const k=pos-DRILL,screen=WordPractice.draw(l,ui,k,()=>{S.setAt(l.id,'sozlar',endOf(k));ui.setEnd=endOf(k)<n;redraw()});
     if(screen)return screen;
@@ -526,7 +542,7 @@ function drawWords(l,ui){
   const jump=k=>{S.setAt(l.id,'sozlar',k);ui.flipped=false;ui.setEnd=false;redraw()};
   const finish=()=>{S.setAt(l.id,'sozlar',0);LessonPlayer.next()};
   const base={say(el){say(el.dataset.text)},view(){ui.list=!ui.list;ui.flipped=false;redraw()},
-    set(el){ui.list=false;jump(Number(el.dataset.i)*WORD_SET)},finish,srs(){srsReviewNow()},
+    set(el){ui.list=false;jump(endOf(Number(el.dataset.i)-1))},finish,srs(){srsReviewNow()},
     toggle(el){toggleVocabWord(l.id,words[Number(el.dataset.i)].word)}};
 
   if(ui.list){
@@ -539,26 +555,26 @@ function drawWords(l,ui){
       ${foot(due?textBtn(`Takrorlash navbati: ${due} ta so'z`,'srs'):'',mainBtn(goOn('misollar'),'finish'))}`,on:base};
   }
   if(i>=n||ui.setEnd){
-    const end=i>=n,set=sets[Math.floor((i-1)/WORD_SET)],review=words.filter(w=>state(w)==='review').length;
+    const end=i>=n,set=sets[setOf(i-1)],review=words.filter(w=>state(w)==='review').length;
     return{html:`<div class="lp-col is-mid"><h1 tabindex="-1">${end?`${n} ta so'zdan ${knownIn(words)} tasini bilasiz`:`To'plam tugadi: ${set.length} ta so'zdan ${knownIn(set)} tasini bilasiz`}</h1>
       <p class="ld">${review?`${review} ta so'z takrorlash navbatida turibdi, ertaga yana chiqadi.`:'Bilgan so\'zlaringiz ham bir necha kundan keyin takrorga chiqadi.'}${end?'':` Yana ${n-i} ta so'z qoldi.`}</p>
       <div class="lp-links">${textBtn("Ro'yxatni ko'rish",'view')}${end?textBtn('Boshidan ko\'rish','again'):textBtn(goOn('misollar'),'finish')}</div></div>
-      ${foot('',end?mainBtn(goOn('misollar'),'finish'):mainBtn(`Keyingi ${sets[Math.floor(i/WORD_SET)].length} ta so'z`,'more'))}`,
+      ${foot('',end?mainBtn(goOn('misollar'),'finish'):mainBtn(`Keyingi ${sets[setOf(i)].length} ta so'z`,'more'))}`,
       on:{...base,again(){jump(0)},more(){if(pos>=DRILL)S.setAt(l.id,'sozlar',i);ui.setEnd=false;redraw()}}};
   }
-  const w=words[i],si=Math.floor(i/WORD_SET),inSet=i%WORD_SET;
+  const w=words[i],si=setOf(i),inSet=i-endOf(si-1),last=i+1===endOf(si);
   const rate=known=>{
     if(Date.now()-ui.flippedAt<350)return; // «Ma'nosini ko'rish» ikki marta bosildi: ikkinchisi shu tugmaga tushgan
     markWord(l,w.word,known);
-    if(l.practice&&(i+1===n||(i+1)%WORD_SET===0)){drill(si);return}
+    if(l.practice&&last){drill(si);return}
     S.setAt(l.id,'sozlar',i+1);
-    ui.flipped=false;ui.setEnd=(i+1)%WORD_SET===0&&i+1<n;
+    ui.flipped=false;ui.setEnd=last&&i+1<n;
     redraw();
   };
   return{html:`<div class="lp-col">
       <div class="q-meta"><span>So'z <span class="num">${inSet+1} / ${sets[si].length}</span></span>${l.practice?textBtn("Mashqqa o'tish",'drill'):''}${textBtn("Ro'yxat",'view')}</div>
       ${ticks(sets[si].map((x,k)=>(state(x)==='known'?'is-ok':state(x)==='review'?'is-rev':'')+(k===inSet?' is-now':'')))}
-      ${sets.length>1?`<div class="sets" role="group" aria-label="To'plamlar">${sets.map((s,k)=>`<button type="button" class="chip num" data-act="set" data-i="${k}" aria-pressed="${k===si}">${k*WORD_SET+1}–${k*WORD_SET+s.length}</button>`).join('')}</div>`:''}
+      ${sets.length>1?`<div class="sets" role="group" aria-label="To'plamlar">${sets.map((s,k)=>`<button type="button" class="chip num" data-act="set" data-i="${k}" aria-pressed="${k===si}">${endOf(k-1)+1}–${endOf(k)}</button>`).join('')}</div>`:''}
       <div class="word"><div class="word-top"><h1 lang="en" tabindex="-1">${esc(w.word)}</h1>${sayBtn(w.word)}</div><p class="muted">${esc(posName(w.pos))}</p>
         ${ui.flipped?`<div class="word-def" tabindex="-1" data-focus><p>${esc(w.def)}</p><p class="word-ex" lang="en">${esc(w.ex)}</p></div>`:''}</div></div>
     ${ui.flipped?foot(`<button type="button" class="btn-2" data-act="review">Takrorlayman</button>`,mainBtn('Bilaman','known','check'))
@@ -627,13 +643,17 @@ function drawSpeaking(l){
 }
 
 /* ── Boshlash ── */
+function exerciseLabel(l){
+  const flat=exFlat(l),order=exerciseOrder(l),{i,redo}=exercisePlace(l,flat,order,S.view(l.id,{ex:flat.length}).ex,{});
+  return redo?"xatolar qaytarig'i":i<flat.length?`${order.indexOf(i)+1}-savol`:'';
+}
 /* "Davom etish" qayerga olib boradi: {slug, label} */
 function resumePoint(l){
   const v=S.view(l.id,{ex:S.exTotal(l),qz:list(l,'quiz').length}),r=S.resume(l.id);
   if(v.legacyDone)return{slug:'qoida',label:'Takrorlash',start:true};
   if(!r||r.step==='boshlash')return{slug:'qoida',label:'Boshlash',start:true};
   const name=LessonSteps[r.step].name,k=r.at+1;
-  const place={qoida:`${k}-karta`,sozlar:r.at>=DRILL?"so'z mashqi":r.at<list(l,'vocabulary').length?`${k}-so'z`:'',mashq:r.at>=REDO?"xatolar qaytarig'i":r.at<S.exTotal(l)?`${k}-savol`:'',test:v.qs?'':`${k}-savol`}[r.step];
+  const place={qoida:`${k}-karta`,sozlar:r.at>=DRILL?"so'z mashqi":r.at<list(l,'vocabulary').length?`${k}-so'z`:'',mashq:exerciseLabel(l),test:v.qs?'':`${k}-savol`}[r.step];
   if(r.step==='natija')return{slug:'natija',label:"Natijani ko'rish"};
   return{slug:r.step,label:`Davom etish: ${name}${place?', '+place:''}`};
 }
@@ -656,11 +676,11 @@ function emptyStep(text){
 
 const place=(v,slug,total,unit)=>!v.legacyDone&&!v.seen.includes(slug)&&v.at[slug]?`${Math.min(v.at[slug]+1,total)} / ${total}`:`${total} ${unit}`;
 /* js/lesson-practice.js shu bo'laklardan foydalanadi */
-window.LessonParts={mainBtn,textBtn,split,sayBtn,say,optionsHtml,verdict,markWord,posName,WORD_SET};
+window.LessonParts={mainBtn,textBtn,split,sayBtn,say,optionsHtml,verdict,markWord,posName,wordSets};
 window.LessonSteps={
   boshlash:{name:'Boshlash',meta:l=>estimateMinutes(l)+' daqiqa',draw:drawStart},
   qoida:{name:'Qoida',meta:(l,v)=>place(v,'qoida',rules(l).length,'karta'),draw:drawRules},
-  sozlar:{name:"So'zlar",meta:(l,v)=>place(v.at.sozlar>=DRILL?{...v,at:{sozlar:(v.at.sozlar-DRILL+1)*WORD_SET-1}}:v,'sozlar',list(l,'vocabulary').length,"so'z"),draw:drawWords},
+  sozlar:{name:"So'zlar",meta:(l,v)=>place(v.at.sozlar>=DRILL?{...v,at:{sozlar:setEnd(wordSets(l),v.at.sozlar-DRILL)-1}}:v,'sozlar',list(l,'vocabulary').length,"so'z"),draw:drawWords},
   misollar:{name:'Misollar',meta:l=>list(l,'examples').length+' misol, dialog',draw:drawExamples},
   mashq:{name:'Mashq',meta(l,v){const n=v.ex.length,k=[...v.ex].filter(c=>c!=='0').length;return k?`${k} / ${n}`:n+' savol'},draw:drawExercises},
   gapirish:{name:'Gapirish va yozish',meta:l=>list(l,'speaking').length+' mavzu',draw:drawSpeaking},
