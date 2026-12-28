@@ -7,7 +7,7 @@
     "duration": "90 min",
     "icon": "📐",
     "title": "Sentence Structure & Word Order",
-    "uzbekTitle": "Gap Tuzilishi va So'z Tartibi",
+    "uzbekTitle": "Gap tuzilishi va so'z tartibi",
     "color": "amber",
     "objectives": [
       "Ingliz tilidagi SVO (Subject — Verb — Object) tartibini o'rganish",
@@ -424,7 +424,7 @@
     "duration": "90 min",
     "icon": "⏰",
     "title": "Present Simple",
-    "uzbekTitle": "Oddiy Hozirgi Zamon",
+    "uzbekTitle": "Oddiy hozirgi zamon",
     "color": "amber",
     "objectives": [
       "Present Simple qachon ishlatilishini bilish",
@@ -925,7 +925,7 @@
     "duration": "90 min",
     "icon": "🔄",
     "title": "Present Continuous",
-    "uzbekTitle": "Davom Etayotgan Hozirgi Zamon",
+    "uzbekTitle": "Davom etayotgan hozirgi zamon",
     "color": "amber",
     "objectives": [
       "Present Continuous ni qachon ishlatishni bilish",
@@ -1934,7 +1934,7 @@
     "duration": "90 min",
     "icon": "⏪",
     "title": "Past Simple",
-    "uzbekTitle": "Oddiy O'tgan Zamon",
+    "uzbekTitle": "Oddiy o'tgan zamon",
     "color": "amber",
     "objectives": [
       "Tugallangan o'tgan zamon voqealarini ifodalash",
@@ -2412,7 +2412,7 @@
     "duration": "90 min",
     "icon": "⏯",
     "title": "Past Continuous",
-    "uzbekTitle": "Davom Etayotgan O'tgan Zamon",
+    "uzbekTitle": "Davom etayotgan o'tgan zamon",
     "color": "amber",
     "objectives": [
       "Past Continuous ni qachon ishlatishni o'rganish",
@@ -2891,7 +2891,7 @@
     "duration": "90 min",
     "icon": "📍",
     "title": "Prepositions of Time & Place",
-    "uzbekTitle": "O'rin va Vaqt Predloglari",
+    "uzbekTitle": "O'rin va vaqt predloglari",
     "color": "amber",
     "objectives": [
       "in, on, at predloglarining vaqt va o'rin uchun ishlatilishini o'rganish",
@@ -3377,7 +3377,7 @@
     "duration": "90 min",
     "icon": "🔮",
     "title": "Future: Will & Going to",
-    "uzbekTitle": "Kelasi Zamon",
+    "uzbekTitle": "Kelasi zamon",
     "color": "coral",
     "objectives": [
       "will va going to farqini to'liq tushunish",
@@ -3792,7 +3792,7 @@
     "duration": "90 min",
     "icon": "🛡️",
     "title": "Modal Verbs 1: can/could/may/might",
-    "uzbekTitle": "Modal Fe'llar 1: Qobiliyat va Ruxsat",
+    "uzbekTitle": "Modal fe'llar 1: qobiliyat va ruxsat",
     "color": "coral",
     "objectives": [
       "can/could bilan qobiliyat ifodalashni o'rganish",
@@ -4250,7 +4250,7 @@
     "duration": "90 min",
     "icon": "⚖️",
     "title": "Modal Verbs 2: must/have to/should",
-    "uzbekTitle": "Modal Fe'llar 2: Majburiyat va Maslahat",
+    "uzbekTitle": "Modal fe'llar 2: majburiyat va maslahat",
     "color": "coral",
     "objectives": [
       "must va have to farqini tushunish",
@@ -4712,7 +4712,7 @@
     "duration": "90 min",
     "icon": "✅",
     "title": "Present Perfect",
-    "uzbekTitle": "Tugallangan Hozirgi Zamon",
+    "uzbekTitle": "Tugallangan hozirgi zamon",
     "color": "coral",
     "objectives": [
       "Present Perfect ni qachon ishlatishni to'liq tushunish",
@@ -5671,7 +5671,7 @@
     "duration": "90 min",
     "icon": "📊",
     "title": "Adjectives, Adverbs & Comparison",
-    "uzbekTitle": "Sifat, Ravish va Solishtirish",
+    "uzbekTitle": "Sifat, ravish va solishtirish",
     "color": "coral",
     "objectives": [
       "Sifatlar (adjectives) va ravishlar (adverbs) farqini tushunish",
@@ -6191,7 +6191,7 @@
     "duration": "90 min",
     "icon": "🔢",
     "title": "Countable/Uncountable & Quantifiers",
-    "uzbekTitle": "Sanaluvchi/Sanalmaydigan va Miqdor So'zlari",
+    "uzbekTitle": "Sanaluvchi/sanalmaydigan va miqdor so'zlari",
     "color": "teal",
     "objectives": [
       "Countable va uncountable nouns farqini tushunish",
@@ -7186,7 +7186,7 @@
     "duration": "90 min",
     "icon": "🎲",
     "title": "Conditionals (Type 0, 1, 2)",
-    "uzbekTitle": "Shart Gaplar",
+    "uzbekTitle": "Shart gaplar",
     "color": "teal",
     "objectives": [
       "Zero, Type 1 va Type 2 conditional gaplarni o'rganish",
@@ -7680,7 +7680,7 @@
     "duration": "90 min",
     "icon": "⏪",
     "title": "Past Perfect",
-    "uzbekTitle": "O'tgan Zamondan Oldingi Zamon",
+    "uzbekTitle": "O'tgan zamondan oldingi zamon",
     "color": "teal",
     "objectives": [
       "Past Perfect ni qachon ishlatishni tushunish",
@@ -8169,7 +8169,7 @@
     "duration": "90 min",
     "icon": "💬",
     "title": "Reported Speech",
-    "uzbekTitle": "Bilvosita Nutq",
+    "uzbekTitle": "Bilvosita nutq",
     "color": "teal",
     "objectives": [
       "Reported Speech ni qachon va nima uchun ishlatishni tushunish",
@@ -8670,7 +8670,7 @@
     "duration": "90 min",
     "icon": "🔗",
     "title": "Relative Clauses",
-    "uzbekTitle": "Nisbiy Gaplar",
+    "uzbekTitle": "Nisbiy gaplar",
     "color": "violet",
     "objectives": [
       "who, which, that, whose, where relative pronounlarini o'rganish",
@@ -9191,7 +9191,7 @@
     "duration": "90 min",
     "icon": "🔀",
     "title": "Linking Words (Connectors)",
-    "uzbekTitle": "Bog'lovchi So'zlar",
+    "uzbekTitle": "Bog'lovchi so'zlar",
     "color": "violet",
     "objectives": [
       "Zidlov, sabab-natija va qo'shimcha bog'lovchilarni o'rganish",
@@ -9701,7 +9701,7 @@
     "duration": "90 min",
     "icon": "🎲",
     "title": "Conditionals (Type 3 & Mixed)",
-    "uzbekTitle": "Shart Gaplar 3-tur va Aralash",
+    "uzbekTitle": "Shart gaplar 3-tur va aralash",
     "color": "violet",
     "objectives": [
       "Type 3 conditional (xayoliy o'tmish) ni o'rganish",
@@ -10200,7 +10200,7 @@
     "duration": "90 min",
     "icon": "🎯",
     "title": "Advanced Modal Verbs & Review",
-    "uzbekTitle": "Murakkab Modal Fe'llar va Takrorlash",
+    "uzbekTitle": "Murakkab modal fe'llar va takrorlash",
     "color": "violet",
     "objectives": [
       "Modal fe'llarning o'tgan zamon shakllarini o'rganish (must have, might have, should have)",

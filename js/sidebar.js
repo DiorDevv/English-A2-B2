@@ -103,7 +103,7 @@ function renderDashSidebar(){
 function fillSidebarCounts(){
   const values={
     admin:()=>'Admin',
-    progress:()=>`${getDone().length}/${ALL_LESSONS.length} dars, ${getStreak()} kun ketma-ket`,
+    progress:()=>`${getDone().length}/${ALL_LESSONS.length} dars, ${studyStreak().days} kun ketma-ket`,
     achievements:()=>{const a=getAchievementStats();return a.earned+'/'+a.total},
     level:()=>xpEngine.getLevel().title,
     srs:()=>srsDueCount()||''

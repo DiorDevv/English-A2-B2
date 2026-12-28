@@ -4,7 +4,6 @@
 (function(){
 if(document.getElementById('tutorFab'))return;
 
-aiMode='speaking'; // gapirish bosqichi mashqdan boshlanadi, yozma suhbat tanlansa ochiladi
 
 const KEY='eng_aiTutorHistory';
 const MODES=[

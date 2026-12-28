@@ -6,12 +6,12 @@ const MONTH_ABOUT={
   4:'Nisbiy gaplar, bog\'lovchilar, shart gaplarning 3-turi va murakkab modal fe\'llar.'
 };
 
-function monthRow(l,now){
+function monthRow(l,now,a){
   const st=lessonStatus(l.id),place=lessonPlace(l.id),score=(getStats().scores||{})[l.id],lock=st==='lock';
   const state={
     done:()=>`${icon('check')}Tugatildi`,
     lock:()=>`${icon('lock')}Avval ${l.id-1}-darsni tugating`,
-    now:()=>place.retry?'Mashq: xatolarni qaytarish':place.name+(place.of?` ${place.got}/${place.of}`:' bosqichida'),
+    now:()=>l.id===now&&a.retake?'Testni qayta topshiring':place.retry?'Mashq: xatolarni qaytarish':place.name+(place.of?` ${place.got}/${place.of}`:' bosqichida'),
     todo:()=>l.id===now?'Keyingi dars':'Ochiq'
   }[st]();
   const inner=`<span class="mo-n">${l.id}</span>
@@ -34,9 +34,9 @@ function renderMonth(n){
     <h1>${m.name}</h1>
     <p class="mo-about">${MONTH_ABOUT[n]}</p>
     <div class="mo-prog"><div class="progress${done===total?' is-ok':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Tugagan darslar"><i style="--v:${total?done/total*100:0}%"></i></div><span>${done}/${total} dars tugadi</span></div>
-    ${here?`<a class="btn" href="${lessonHash(here,a.step)}">${here}-dars: ${nextLabel(a).toLowerCase()}</a>`:total&&done===total?`<button type="button" class="btn" data-home="cert" data-scope="${n}">${n}-oy sertifikatini olish</button>`:''}
+    ${here?nextButton(a,`${here}-dars: ${nextLabel(a).toLowerCase()}`):total&&done===total?`<button type="button" class="btn" data-home="cert" data-scope="${n}">${n}-oy sertifikatini olish</button>`:''}
   </header>
-  <ol class="mo-list" aria-label="${n}-oy darslari">${list.map(l=>monthRow(l,here)).join('')}</ol>
+  <ol class="mo-list" aria-label="${n}-oy darslari">${list.map(l=>monthRow(l,here,a)).join('')}</ol>
   <nav class="mo-nav" aria-label="Boshqa oylar">${side(n-1,'prev')}${side(n+1,'next')}</nav>`;
   if(el._html===html)return;
   el._html=html;el.innerHTML=html;

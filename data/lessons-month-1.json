@@ -7,7 +7,7 @@
     "duration": "90 min",
     "icon": "📐",
     "title": "Sentence Structure & Word Order",
-    "uzbekTitle": "Gap Tuzilishi va So'z Tartibi",
+    "uzbekTitle": "Gap tuzilishi va so'z tartibi",
     "color": "amber",
     "objectives": [
       "Ingliz tilidagi SVO (Subject — Verb — Object) tartibini o'rganish",
@@ -424,7 +424,7 @@
     "duration": "90 min",
     "icon": "⏰",
     "title": "Present Simple",
-    "uzbekTitle": "Oddiy Hozirgi Zamon",
+    "uzbekTitle": "Oddiy hozirgi zamon",
     "color": "amber",
     "objectives": [
       "Present Simple qachon ishlatilishini bilish",
@@ -925,7 +925,7 @@
     "duration": "90 min",
     "icon": "🔄",
     "title": "Present Continuous",
-    "uzbekTitle": "Davom Etayotgan Hozirgi Zamon",
+    "uzbekTitle": "Davom etayotgan hozirgi zamon",
     "color": "amber",
     "objectives": [
       "Present Continuous ni qachon ishlatishni bilish",
@@ -1934,7 +1934,7 @@
     "duration": "90 min",
     "icon": "⏪",
     "title": "Past Simple",
-    "uzbekTitle": "Oddiy O'tgan Zamon",
+    "uzbekTitle": "Oddiy o'tgan zamon",
     "color": "amber",
     "objectives": [
       "Tugallangan o'tgan zamon voqealarini ifodalash",
@@ -2412,7 +2412,7 @@
     "duration": "90 min",
     "icon": "⏯",
     "title": "Past Continuous",
-    "uzbekTitle": "Davom Etayotgan O'tgan Zamon",
+    "uzbekTitle": "Davom etayotgan o'tgan zamon",
     "color": "amber",
     "objectives": [
       "Past Continuous ni qachon ishlatishni o'rganish",
@@ -2891,7 +2891,7 @@
     "duration": "90 min",
     "icon": "📍",
     "title": "Prepositions of Time & Place",
-    "uzbekTitle": "O'rin va Vaqt Predloglari",
+    "uzbekTitle": "O'rin va vaqt predloglari",
     "color": "amber",
     "objectives": [
       "in, on, at predloglarining vaqt va o'rin uchun ishlatilishini o'rganish",

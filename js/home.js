@@ -1,23 +1,31 @@
 /* ── Bosh sahifa ── bitta asosiy ish (nextAction), bugungi holat, kunlik topshiriq, 4 oylik yo'l */
 
 /* Hozir nima qilish kerak: joriy tugamagan dars → birinchi ochiq tugamagan dars → takrorlash → sertifikat.
-   → {kind:'lesson', id, step, started} | {kind:'review', count} | {kind:'cert'} */
+   Test 80% dan past chiqqan bo'lsa natijaga emas, testni qayta topshirishga chaqiradi (retake).
+   → {kind:'lesson', id, step, started, retake} | {kind:'review', count} | {kind:'cert'} */
 function nextAction(){
   const open=id=>!!lessonsOf().find(l=>l.id===id)&&!isDone(id)&&!isLessonLocked(id);
-  const lesson=(id,started)=>{const r=LessonState.resume(id);return{kind:'lesson',id,step:r?r.step:'boshlash',started:started||!!r}};
+  const lesson=(id,started)=>{
+    const r=LessonState.resume(id),best=(getStats().scores||{})[id],retake=!!r&&r.step==='natija'&&LessonState.view(id).qs===1&&!(best>=80);
+    return{kind:'lesson',id,step:retake?'test':r?r.step:'boshlash',started:started||!!r,retake};
+  };
   const last=Number((gcl()||{}).id);
   if(open(last))return lesson(last,true);
   // oxirgi ochilgan dars tugagan: yarim qolgan boshqa dars bo'lsa, eng yangisi
   const half=lessonsOf().filter(l=>open(l.id)&&LessonState.view(l.id).exists).sort((a,b)=>LessonState.get(b.id).t-LessonState.get(a.id).t)[0];
   if(half)return lesson(half.id,true);
-  const first=lessonsOf().find(l=>open(l.id));
+  // admin o'rtadan boshlatgan o'quvchi uchun ro'yxat boshlash darsidan qaraladi
+  const start=Number(localStorage.getItem('eng_startLesson'))||1;
+  const first=lessonsOf().find(l=>l.id>=start&&open(l.id))||lessonsOf().find(l=>open(l.id));
   if(first)return lesson(first.id,false);
   const count=srsDueCount();
   return count?{kind:'review',count}:{kind:'cert'};
 }
 
 const STEP_BTN={qoida:'Qoidani davom ettirish',sozlar:'So\'zlarni davom ettirish',misollar:'Misollarni davom ettirish',mashq:'Mashqni davom ettirish',gapirish:'Gapirishni davom ettirish',test:'Testni davom ettirish',natija:'Natijani ko\'rish'};
-const nextLabel=a=>STEP_BTN[a.step]||(a.started?'Darsni davom ettirish':'Darsni boshlash');
+const nextLabel=a=>a.retake?'Testni qayta topshirish':STEP_BTN[a.step]||(a.started?'Darsni davom ettirish':'Darsni boshlash');
+/* Asosiy tugma. Qayta topshirishda eski javoblar tozalanishi kerak, shuning uchun u havola emas */
+const nextButton=(a,label=nextLabel(a))=>a.retake?`<button type="button" class="btn" data-home="retake" data-id="${a.id}">${label}</button>`:`<a class="btn" href="${lessonHash(a.id,a.step)}">${label}</a>`;
 
 /* Kunlik maqsadning yoqilgan bandlari (nishoni 0 bo'lgani hisobga kirmaydi) */
 function goalItems(){
@@ -39,10 +47,11 @@ function renderHero(a){
   const all=lessonsOf().length;
   if(a.kind==='lesson'){
     const l=lessonsOf().find(x=>x.id===a.id),place=lessonPlace(a.id);
-    const where=!a.started?'keyingi dars':place?`${place.name} bosqichida to'xtagansiz`:'boshlangan';
+    const best=(getStats().scores||{})[a.id];
+    const where=a.retake?'test 80% ga yetmadi':!a.started?'keyingi dars':place?`${place.name} bosqichida to'xtagansiz`:'boshlangan';
     return`<p class="muted">${a.id}-dars, ${where}</p>
       <h1 lang="en"${l.title.length>18?' class="is-long"':''}>${esc(l.title)}</h1><p class="hm-uz">${esc(l.uzbekTitle||'')}</p>
-      <div class="hm-go"><a class="btn" href="${lessonHash(a.id,a.step)}">${nextLabel(a)}</a><span class="muted">${place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.of?`${place.of} ta savoldan ${place.got} tasiga javob berilgan`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
+      <div class="hm-go">${nextButton(a)}<span class="muted">${a.retake?`${typeof best==='number'?`Eng yaxshi natija ${Math.round(best)}%. `:''}Dars tugashi uchun 80% kerak.`:place&&place.retry?'Xato qilingan savollar qaytarilmoqda':place&&place.of?`${place.of} ta savoldan ${place.got} tasiga javob berilgan`:!a.started&&!doneCount()?`${all} ta dars: A1 dan B2 gacha grammatika, har biri 20 daqiqa atrofida.`:`<span data-min="${a.id}" data-min-text="Butun dars taxminan"></span>`}</span></div>`;
   }
   const cert='data-home="cert" data-scope="all"';
   return`<p class="muted">${all} ta darsning hammasi tugadi</p>
@@ -171,6 +180,12 @@ const HOME_ACTS={
   achievements(){showAchievementsModal()},
   rank(){showLeaderboardModal()},
   sync(){syncNow()},
+  retake(el){
+    const id=+el.dataset.id;
+    LessonState.resetQuiz(id,LessonState.view(id).qz.length);
+    LessonState.setAt(id,'test',0);
+    openLesson(id,'test');
+  },
   speak:el=>openLesson(+el.dataset.id,'gapirish')
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-home]');if(el)HOME_ACTS[el.dataset.home](el)});

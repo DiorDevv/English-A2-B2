@@ -97,7 +97,6 @@
 .st-grid h2{font-size:var(--fs-xl);margin-bottom:6px}
 .st-grid h3{margin:26px 0 6px;font-size:var(--fs-m)}
 .st-grid .rows{margin-block:10px}
-.st-grid .rows>*{border-bottom:1px solid var(--c-line)}
 .st-grid .row .ic{color:var(--c-text-2)}
 button.row:hover{color:var(--c-accent-text)}
 .st-bars{display:flex;align-items:stretch;gap:12px;height:230px;margin:18px 0 16px;border-bottom:1px solid var(--c-line)}
