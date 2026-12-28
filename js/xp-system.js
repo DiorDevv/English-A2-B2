@@ -25,7 +25,7 @@ const xpEngine = (() => {
     localStorage.setItem(X.LOG_KEY, JSON.stringify(log));
   }
 
-  function today() { return new Date().toISOString().split('T')[0] }
+  function today() { return dayKey() }
 
   function getDaily() {
     const d = ls(X.DAILY_KEY);
@@ -72,14 +72,14 @@ const xpEngine = (() => {
   }
 
   const LEVELS = [
-    { min: 0, title: 'A2 Boshlovchi', icon: '🌱' },
-    { min: 100, title: 'A2+ O\'rganuvchi', icon: '🌿' },
-    { min: 300, title: 'B1 Bilimdon', icon: '🌳' },
-    { min: 600, title: 'B1+ Tajribali', icon: '🔥' },
-    { min: 1000, title: 'B2 Mohir', icon: '💪' },
-    { min: 1500, title: 'B2+ Mutaxassis', icon: '⚡' },
-    { min: 2200, title: 'C1 Usta', icon: '👑' },
-    { min: 3500, title: 'C1+ Afsona', icon: '💎' },
+    { min: 0, title: 'A2 Boshlovchi' },
+    { min: 100, title: 'A2+ O\'rganuvchi' },
+    { min: 300, title: 'B1 Bilimdon' },
+    { min: 600, title: 'B1+ Tajribali' },
+    { min: 1000, title: 'B2 Mohir' },
+    { min: 1500, title: 'B2+ Mutaxassis' },
+    { min: 2200, title: 'C1 Usta' },
+    { min: 3500, title: 'C1+ Afsona' },
   ];
 
   function getLevel(xp) {
@@ -101,7 +101,7 @@ const xpEngine = (() => {
   function getWeekly() {
     const log = getLog();
     const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
-    const weekStr = weekAgo.toISOString().split('T')[0];
+    const weekStr = dayKey(weekAgo);
     return log.filter(e => e.date >= weekStr).reduce((s, e) => s + e.amount, 0);
   }
 
@@ -231,15 +231,8 @@ window.addXP = function(a) { xpEngine.addTotal(a); return xpEngine.getTotal() };
   try {
     const stats = JSON.parse(localStorage.getItem('eng_appStats') || '{}');
     const activity = stats.activity || {};
-    const today = new Date().toISOString().split('T')[0];
-    let streak = 0;
-    for (let i = 0; ; i++) {
-      const d = new Date(); d.setDate(d.getDate() - i);
-      const k = d.toISOString().split('T')[0];
-      if (activity[k]) streak++;
-      else break;
-    }
-    const bonusKey = 'eng_streakBonus_' + today;
+    const streak = streakOf(activity);
+    const bonusKey = 'eng_streakBonus_' + dayKey();
     if (streak >= 3 && !localStorage.getItem(bonusKey)) {
       const bonus = Math.min(streak, 30) * 2;
       xpEngine.award('streak', bonus, `${streak} kunlik streak bonusi`);

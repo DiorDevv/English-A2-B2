@@ -15,6 +15,7 @@ const PRECACHE=[
   '/js/writing.js?v=31','/js/goals.js?v=31','/js/ielts.js?v=31','/js/dashboard.js?v=31',
   '/js/ai-tutor.js?v=31','/js/router.js?v=31','/js/daily-challenge.js?v=31',
   '/js/certificate.js?v=31','/js/bottom-nav.js?v=31',
+  '/css/review.css?v=31','/js/storage-migrate.js?v=31','/js/review-view.js?v=31',
   '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'
 ];
 self.addEventListener('install',e=>{
