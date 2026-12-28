@@ -20,7 +20,6 @@ function say(text){
   speakText(text,null);
 }
 const goOn=slug=>'Davom etish: '+LessonSteps[slug].name;
-const quoted=a=>a.map(t=>'«'+t+'»').join(a.length===2?' va ':', ');
 
 /* ── Nazariya HTML'i: emoji o'rniga ikonka, jadval tor ekranda kartochka bo'ladi (data o'zgarmaydi) ── */
 const EMOJI=/(\p{Extended_Pictographic})\uFE0F?\s*/gu;
@@ -84,7 +83,7 @@ function ruleBody(c){
 /* Savoldan chiqmasdan qoidani ko'rish */
 function showRule(n){
   const c=rules(currentLesson)[n-1];
-  if(c)openModal({id:'lessonRuleModal',sheet:true,title:c.title,body:`<div class="rule-body">${ruleBody(c)}</div>`,actions:[{label:'Savolga qaytish',primary:true}]});
+  if(c)openModal({id:'lessonRuleModal',sheet:true,title:c.title,body:`<div class="rule-body">${ruleBody(c)}</div>`,actions:[{label:LessonPlayer.step==='natija'?'Natijaga qaytish':'Savolga qaytish',primary:true}]});
 }
 const ruleBtn=n=>n?textBtn("Qoidani ko'rish",'rule',`data-rule="${n}"`):'';
 const ruleAct=el=>showRule(Number(el.dataset.rule));
@@ -120,6 +119,7 @@ function verdict(ok,title,lines){
 }
 
 /* ── Mashq ── */
+const canQueue=()=>typeof qzTrackEx==='function'; // js/srs-flashcards.js: mashq savolini Takrorlash navbatiga qo'yadi
 function exFlat(l){return list(l,'exercises').flatMap((e,ei)=>e.questions.map((q,qi)=>({e,ei,q,qi,key:ei+'_'+qi})))}
 function finishExercises(l,marks){
   const flat=exFlat(l),first=marks.filter(m=>m==='1').length;
@@ -129,30 +129,47 @@ function finishExercises(l,marks){
     if(pct>=PASS)xpEngine.awardOnce(l.id,'exercise_bonus_'+ei,'exercise',xpEngine.RULES.exercise.bonus80,`${l.title} — ${e.title}, bonus ${pct}%`);
   });
 }
-function exerciseSummary(l,flat,marks){
-  const first=marks.filter(m=>m==='1').length,wrong=flat.length-first;
+function exerciseSummary(l,flat,marks,ui){
+  const first=marks.filter(m=>m==='1').length,open=marks.filter(m=>m==='2').length,fixed=marks.filter(m=>m==='3').length;
+  const look={1:['is-ok','check',"To'g'ri"],3:['is-rev','repeat',"Qaytarishda to'g'ri"],2:['is-bad','x','Xato']};
+  const lead=open?`${open} ta savol hali xato turibdi. Izohini o'qib, yana bir ishlab ko'ring: testda shu qoidalar qaytadi.`
+    :fixed?`Xato ketgan ${fixed} ta savolni qaytarishda to'g'ri topdingiz. Bu qoidalarni testda yana bir sinab ko'rasiz.`
+    :"Bu darsning qoidalari joyida. Endi ularni gapirib ko'ring.";
   const html=`<div class="lp-col"><h1 tabindex="-1">${flat.length} savoldan ${first} tasi birinchi urinishda to'g'ri</h1>
-    <p class="ld">${wrong?`Xato ketgan ${wrong} ta savolni ochib, izohini yana bir o'qing. Testda shu qoidalar qaytadi.`:'Bu darsning qoidalari joyida. Endi ularni gapirib ko\'ring.'}</p>
+    <p class="ld">${lead}</p>
     <ol class="rows q-list">${flat.map((f,i)=>`<li><button type="button" class="row" data-act="open" data-i="${i}">
-      <span class="${marks[i]==='1'?'is-ok':'is-bad'}">${icon(marks[i]==='1'?'check':'x')}<span class="vh">${marks[i]==='1'?"To'g'ri":'Xato'}</span></span>
+      <span class="${look[marks[i]][0]}">${icon(look[marks[i]][1])}<span class="vh">${look[marks[i]][2]}</span></span>
       <span class="grow" lang="en">${esc(f.q.q.replace(/_{2,}/g,'…'))}</span><span class="track-m" lang="en">${esc(checkAnswer(f.q,[]).expected)}</span></button></li>`).join('')}</ol></div>
-    ${foot('',mainBtn(goOn('gapirish')))}`;
-  return{html,on:{open(el){S.setAt(l.id,'mashq',Number(el.dataset.i));redraw()}}};
+    ${foot(open?textBtn('Xatolarni qaytarish','redo'):'',mainBtn(goOn('gapirish')))}`;
+  return{html,on:{
+    open(el){ui.look=true;S.setAt(l.id,'mashq',Number(el.dataset.i));redraw()},
+    redo(){startRedo(l,flat,marks)}}};
+}
+/* Xatolar qaytarig'i: joy REDO+savol raqami bo'lib saqlanadi. Har xato savol bir marta qaytadi: to'g'ri bo'lsa
+   belgisi 2→3, yana xato bo'lsa 2 qoladi va Takrorlash navbatiga (qzTrackEx) tushadi.
+   Qoralamadagi 'r'+kalit: shu qaytariqda javob berilgan, sahifa yangilansa savol javobi bilan ochiladi */
+const REDO=1000;
+function startRedo(l,flat,marks){
+  S.saveDraft(l.id,{ans:Object.fromEntries(flat.map(f=>['r'+f.key,null]))});
+  S.setAt(l.id,'mashq',REDO+marks.indexOf('2'));redraw();
 }
 function drawExercises(l,ui){
   const flat=exFlat(l),total=flat.length;
   if(!total)return emptyStep('Bu darsda mashq yo\'q');
-  const marks=[...S.view(l.id,{ex:total}).ex],i=at(l,'mashq',total),left=marks.filter(m=>m==='0').length;
-  if(i>=total)return left?drawAt(marks.indexOf('0')):exerciseSummary(l,flat,marks);
-  return drawAt(i);
+  const marks=[...S.view(l.id,{ex:total}).ex],pos=S.view(l.id).at.mashq||0,redo=pos>=REDO&&'23'.includes(marks[pos-REDO]||' ');
+  const freeQ=()=>marks.indexOf('0');
+  if(redo)return drawAt(pos-REDO);
+  if(pos<total)return drawAt(pos);
+  ui.look=false;
+  return freeQ()>=0?drawAt(freeQ()):exerciseSummary(l,flat,marks,ui);
 
   function drawAt(i){
-    const{e,q,key}=flat[i],info=questionInfo(q,e),saved=S.draft(l.id).ans[key];
+    const{e,q,key}=flat[i],info=questionInfo(q,e),drafts=S.draft(l.id).ans,again=redo&&!drafts['r'+key],saved=again?null:drafts[key];
     const values=Array.isArray(saved)?saved.map(String):null;
-    const answered=marks[i]!=='0'&&ui.retry!==i;
+    const answered=marks[i]!=='0'&&!again;
     const result=answered?checkAnswer(q,values||[]):null;
     /* Boshqa qurilmada javob berilgan: yozilgan matn bu yerda yo'q, belgi va to'g'ri javob ko'rsatiladi */
-    const known=answered&&values,ok=answered&&(known?result.ok:marks[i]==='1'),expected=result?result.expected:'';
+    const known=answered&&values,ok=answered&&(known?result.ok:marks[i]!=='2'),expected=result?result.expected:'';
     const p=questionParts(q,info,!!(q.opts||e.opts));
     const slot=n=>{
       if(info.kind==='choice'){
@@ -164,21 +181,25 @@ function drawExercises(l,ui){
         return `<span class="gap ${right?'is-ok':'is-bad'}">${esc(shown)}</span>`;
       }
       const label=info.kind==='sentence'?'To\'liq gap':info.blanks>1?`${n+1}-bo'sh joy`:'Javobingiz';
-      const attrs=`data-n="${n}" lang="en" aria-label="${label}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="${esc(values&&ui.retry!==i?values[n]||'':'')}" ${n?'':'data-focus'}`;
+      const attrs=`data-n="${n}" lang="en" aria-label="${label}" aria-describedby="qText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="200" value="${esc(values?values[n]||'':'')}" ${n?'':'data-focus'}`;
       return p.inline?`<input class="input-gap" size="8" ${attrs}>`:`<input class="input" placeholder="${label}" ${attrs}>`;
     };
-    const lastOne=marks.every((m,k)=>k===i||m!=='0'),nextLabel=i<total-1||!lastOne||left?'Keyingi savol':'Natijani ko\'rish';
+    const wrong=marks.filter(m=>m==='2').length,nextWrong=marks.indexOf('2',i+1);
+    /* Hammasiga javob berilgach (yoki ro'yxatdan ochilganda) oldinda savol qolmaydi */
+    const over=ui.look||(freeQ()<0&&(ui.fresh||i===total-1));
+    const nextLabel=redo?(nextWrong>0?'Keyingi savol':'Natijani ko\'rish'):!over?'Keyingi savol':ui.look?"Ro'yxatga qaytish":wrong?`Xatolarni qaytarish: ${wrong} ta`:'Natijani ko\'rish';
     const pick=info.kind==='choice'?optionsHtml(info.options,known?info.options.findIndex(o=>o===values[0]):-1,
       k=>!answered?'':checkAnswer(q,[info.options[k]]).ok?'is-ok':known&&info.options[k]===values[0]?'is-bad':'',answered):'';
-    const main=`<div class="q-meta"><span>Savol <span class="num">${i+1} / ${total}</span></span>${i?textBtn('Oldingi savol','prevQ'):''}</div>
-      ${ticks(marks.map((m,k)=>(m==='1'||m==='3'?'is-ok':m==='2'?'is-bad':'')+(k===i?' is-now':'')))}
+    const main=`<div class="q-meta"><span>${redo?`Xatolar qaytarig'i`:`Savol <span class="num">${i+1} / ${total}</span>`}</span>${redo?`<span class="num">${i+1}-savol</span>`:i&&!ui.look?textBtn('Oldingi savol','prevQ'):''}</div>
+      ${ticks(marks.map((m,k)=>({1:'is-ok',2:'is-bad',3:'is-rev'}[m]||'')+(k===i?' is-now':'')))}
       <h1 class="q-task">${esc(e.title)}</h1>${e.desc?`<p class="q-desc">${esc(e.desc)}</p>`:''}
       ${questionHtml(p,slot,answered||info.kind==='choice'?'lang="en" data-focus':'lang="en"')}${pick}`;
     const why=q.why?esc(q.why):'';
     const pan=answered?`${verdict(ok,ok?(marks[i]==='3'?"Endi to'g'ri":"To'g'ri"):'Xato',[
         !ok&&`To'g'ri javob: <b lang="en">${esc(expected)}</b>`,
-        !ok&&known&&result.near==='apostrophe'&&"Faqat apostrof tushib qolgan: shuni qo'shsangiz bo'ldi.",why])}
-        <div class="pan-act">${mainBtn(nextLabel)}<div class="pan-links">${ok?'':textBtn('Qayta urinish','retry')}${ruleBtn(q.rule??e.rule)}</div></div>`
+        !ok&&known&&result.near==='apostrophe'&&"Faqat apostrof tushib qolgan: shuni qo'shsangiz bo'ldi.",why,
+        !ok&&!ui.look&&(redo?canQueue()&&"<span class=\"muted\">Takrorlash navbatiga qo'shildi, keyinroq yana chiqadi.</span>":'<span class="muted">Bu savol oxirida yana keladi.</span>')])}
+        <div class="pan-act">${mainBtn(nextLabel,'next','')}<div class="pan-links">${ruleBtn(q.rule??e.rule)}</div></div>`
       :`<h2>Izoh</h2><p class="pan-hint">Javob berganingizdan keyin shu yerda to'g'ri javob va sababi chiqadi.</p>
         <p class="q-need is-warn" id="qNeed" hidden>Avval javobni yozing. Bilmasangiz «Javobni ko'rish»ni bosing.</p>
         <div class="pan-act">${info.kind==='choice'?'':mainBtn('Tekshirish','check','')}<div class="pan-links">${info.kind==='choice'?'':textBtn("Javobni ko'rish",'reveal')}${ruleBtn(q.rule??e.rule)}</div></div>`;
@@ -187,23 +208,24 @@ function drawExercises(l,ui){
     /* Javob darhol yoziladi: shu ondan sahifa yangilansa ham savol javobi bilan ochiladi */
     function answer(vals){
       const r=checkAnswer(q,vals);
-      S.saveDraft(l.id,{ans:{[key]:vals}});
-      S.setAt(l.id,'mashq',i);
+      S.saveDraft(l.id,{ans:redo?{[key]:vals,['r'+key]:['1']}:{[key]:vals}});
+      S.setAt(l.id,'mashq',redo?REDO+i:i);
       const all=marks.filter((m,k)=>k!==i&&m==='0').length===0,wasLeft=marks[i]==='0';
       marks[i]=S.markEx(l.id,i,r.ok,total)||marks[i];
       if(all&&wasLeft)finishExercises(l,marks);
-      ui.retry=null;
+      if(redo&&!r.ok&&canQueue())qzTrackEx(l.id,flat[i].ei,flat[i].qi,false);
+      ui.fresh=true;
       LessonPlayer.redraw();
       document.querySelector('#lpStage .lp-main')?.focus({preventScroll:true});
       LessonPlayer.announce((r.ok?"To'g'ri. ":`Xato. To'g'ri javob: ${r.expected}. `)+(q.why||''));
     }
-    const step=n=>{S.setAt(l.id,'mashq',n);ui.retry=null;redraw()};
+    const step=n=>{S.setAt(l.id,'mashq',n);ui.fresh=false;redraw()};
     return{html:split(main,pan,'is-q'),
       ready(){
         if(answered||info.kind==='choice')return;
         inputs().forEach(el=>el.addEventListener('input',()=>{
           document.getElementById('qNeed').hidden=true;
-          if(ui.retry!==i)S.saveDraft(l.id,{ans:{[key]:inputs().map(x=>x.value)}});
+          if(!redo)S.saveDraft(l.id,{ans:{[key]:inputs().map(x=>x.value)}});
         }));
       },
       on:{
@@ -220,40 +242,47 @@ function drawExercises(l,ui){
           answer(els.map(x=>x.value.trim()));
         },
         reveal(){answer(inputs().map(x=>x.value.trim()))},
-        retry(){ui.retry=i;redraw()},
         rule:ruleAct,
         prevQ(){step(i-1)},
         next(){
-          const free=[...marks.keys()].filter(k=>marks[k]==='0');
-          if(i<total-1)step(i+1);
-          else step(free.length?free[0]:total);
+          if(redo)step(nextWrong>0?REDO+nextWrong:total);
+          else if(!over)step(i<total-1?i+1:freeQ());
+          else if(ui.look||!wrong)step(total);
+          else{ui.fresh=false;startRedo(l,flat,marks)}
         }
       }};
   }
 }
 
 /* ── Test ── */
-/* Vaqt faqat Test ekrani ochiq turganda ketadi. {id, r, left} shu sahifada saqlanadi (yangilangandan keyin
-   ham davom etishi 2b-2: LessonState.saveDraft({left}) shu yerga ulanadi) */
-let clock=null,clockTimer=null;
+/* Vaqt faqat Test ekrani ochiq turganda ketadi. Qolgan sekund qoralamada (draft.left): har 5 s da, ekrandan
+   chiqishda va sahifa yopilishida yoziladi, shuning uchun yangilash vaqtni qaytadan boshlamaydi */
+let clockTimer=null,saveClock=null;
 const clockText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function startClock(l){
-  const r=S.view(l.id).r,full=l.quiz.length*TEST_SECONDS;
-  if(!clock||clock.id!==l.id||clock.r!==r)clock={id:l.id,r,left:full};
-  const end=Date.now()+clock.left*1000;
+  stopClock();
+  let left=Math.min(S.draft(l.id).left??Infinity,l.quiz.length*TEST_SECONDS);
+  const end=Date.now()+left*1000;
+  saveClock=()=>S.saveDraft(l.id,{left});
   const tick=()=>{
-    clock.left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    left=Math.max(0,Math.ceil((end-Date.now())/1000));
     const el=document.getElementById('quizTimer');
-    if(el){el.textContent=clockText(clock.left);el.classList.toggle('is-low',clock.left<=60)}
-    if(clock.left===60)LessonPlayer.announce('Bir daqiqa qoldi');
-    if(clock.left>0)return;
-    stopClock();clock=null;
+    if(el){el.textContent=clockText(left);el.classList.toggle('is-low',left<=60)}
+    if(left===60)LessonPlayer.announce('Bir daqiqa qoldi');
+    if(left>0){if(left%5===0)saveClock();return}
+    resetClock(l.id);
     if(Object.keys(quizAnswers).length){window.toast("Vaqt tugadi, test topshirildi",'warning');submitQuiz()}
     else{window.toast("Vaqt tugadi. Javob belgilanmagani uchun test boshidan boshlandi",'warning');redraw()}
   };
-  stopClock();tick();clockTimer=setInterval(tick,1000);
+  clockTimer=setInterval(tick,1000);tick();
 }
-function stopClock(){clearInterval(clockTimer);clockTimer=null}
+function stopClock(){
+  clearInterval(clockTimer);clockTimer=null;
+  if(saveClock)saveClock();
+  saveClock=null;
+}
+function resetClock(id){saveClock=null;stopClock();S.saveDraft(id,{left:null})}
+window.addEventListener('pagehide',()=>{if(saveClock)saveClock()});
 
 function quizMarks(l){return l.quiz.map((q,i)=>quizAnswers[i]===q.a)}
 function drawTest(l,ui){
@@ -271,10 +300,10 @@ function drawTest(l,ui){
     ${optionsHtml(q.opts,chosen??-1,k=>!review?'':k===q.a?'is-ok':k===chosen?'is-bad':'',review)}`;
   const last=i===total-1;
   const pan=review?`${verdict(ok,ok?"To'g'ri":chosen===undefined?'Javob berilmagan':'Xato',[!ok&&`To'g'ri javob: <b lang="en">${esc(q.opts[q.a])}</b>`,q.why&&esc(q.why)])}
-      <div class="pan-act">${last?mainBtn('Natijaga qaytish','result'):mainBtn('Keyingi savol')}<div class="pan-links">${ruleBtn(q.rule)}${textBtn('Testni qayta topshirish','retake')}</div></div>`
+      <div class="pan-act">${last?mainBtn('Natijaga qaytish','result',''):mainBtn('Keyingi savol','next','')}<div class="pan-links">${ruleBtn(q.rule)}${textBtn('Testni qayta topshirish','retake')}</div></div>`
     :`<h2>Test</h2><p class="pan-hint">Javoblar oxirida birga tekshiriladi. Darsni tugatish uchun ${PASS}% kerak.</p>
       <p class="pan-count" id="quizGiven">${givenText(given,total)}</p>
-      <div class="pan-act">${last?mainBtn('Testni yakunlash','submit','check'):mainBtn('Keyingi savol')}</div>`;
+      <div class="pan-act">${last?mainBtn('Testni yakunlash','submit',''):mainBtn('Keyingi savol','next','')}</div>`;
   return{html:split(main,pan,'is-q'),
     ready(){if(!review)startClock(l)},
     leave:stopClock,
@@ -312,7 +341,7 @@ window.submitQuiz=function(){
   const l=currentLesson;
   if(quizSubmitted||!l||!l.quiz)return;
   if(!Object.values(quizAnswers).some(a=>a!==undefined)){window.toast('Avval test savollariga javob bering!','warning');return}
-  quizSubmitted=true;stopClock();clock=null;
+  quizSubmitted=true;resetClock(l.id);
   const marks=quizMarks(l),pct=Math.round(marks.filter(Boolean).length/marks.length*100);
   S.submitQuiz(l.id,marks.length);
   marks.forEach((ok,qi)=>qzTrack(l.id,qi,ok));
@@ -330,7 +359,7 @@ window.submitQuiz=function(){
 /* Eng yaxshi ball va berilgan XP saqlanadi, faqat tanlovlar tozalanadi */
 function retake(){
   const l=currentLesson;
-  quizAnswers={};quizSubmitted=false;clock=null;
+  quizAnswers={};quizSubmitted=false;resetClock(l.id);
   S.resetQuiz(l.id,l.quiz.length);
   S.setAt(l.id,'test',0);
   openLesson(l.id,'test');
@@ -342,23 +371,38 @@ function dial(marks,numbered){
   const R=232,cx=280,cy=288,gap=.035,n=marks.length,pt=(r,a)=>[cx-r*Math.cos(a),cy-r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');
   return `<svg viewBox="0 0 560 300" aria-hidden="true">${marks.map((ok,i)=>{
     const a=Math.PI*i/n+gap,b=Math.PI*(i+1)/n-gap,[tx,ty]=pt(R+30,(a+b)/2).split(' ');
-    return `<path class="${ok?'is-ok':'is-bad'}" d="M${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}"/>${numbered?`<text class="${ok?'':'is-bad'}" x="${tx}" y="${Number(ty)+6}" text-anchor="middle">${i+1}</text>`:''}`}).join('')}</svg>`;
+    return `<path class="${ok?'is-ok':'is-bad'}" pathLength="1" d="M${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}"/>${numbered?`<text class="${ok?'':'is-bad'}" x="${tx}" y="${Number(ty)+6}" text-anchor="middle">${i+1}</text>`:''}`}).join('')}</svg>`;
 }
 function lessonXp(l){return xpEngine.getLog().filter(e=>String(e.detail||'').startsWith(l.title+' — ')).reduce((s,e)=>s+e.amount,0)}
 /* Xatolar qaysi qoidada ko'p bo'lsa, o'sha birinchi */
 function weakRules(l,marks){
   const n={};
   l.quiz.forEach((q,i)=>{if(!marks[i]&&q.rule)n[q.rule]=(n[q.rule]||0)+1});
-  return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,2).map(r=>rules(l)[r-1]?.title).filter(Boolean);
+  return Object.keys(n).filter(r=>rules(l)[r-1]).sort((a,b)=>n[b]-n[a]);
 }
 function resultText(l,marks,best){
   const total=marks.length,correct=marks.filter(Boolean).length,pct=Math.round(correct/total*100);
   const nx=l.id<LESSON_COUNT&&!isLessonLocked(l.id+1)?` ${l.id+1}-dars ochiq.`:'';
   if(correct===total)return `Birorta ham xato yo'q.${nx}`;
-  const weak=weakRules(l,marks),where=weak.length?` Xato ${quoted(weak)} ${weak.length>1?'qoidalarida':'qoidasida'} ketdi.`:'';
+  const n=weakRules(l,marks).length,where=total-correct>1&&n===1?" Hamma xato bitta qoidaga borib taqaladi, uni tez yopish mumkin.":'';
   if(pct>=PASS)return `Dars tugatildi: kerakli ${PASS}% dan o'tdingiz.${nx}${where}`;
   const need=Math.ceil(total*PASS/100)-correct,kept=best>=PASS?` Eng yaxshi natijangiz ${best}% saqlanib turibdi.`:'';
   return `${PASS}% uchun yana ${need} ta to'g'ri javob yetmadi.${where}${kept}`;
+}
+/* Xato ketgan savollar: savol, to'g'ri javob, tanlangan javob, sababi va qoidasi. Bitta qoida ustun bo'lsa sarlavhada o'sha turadi */
+function analysis(l,marks){
+  const wrong=l.quiz.map((q,i)=>({q,i})).filter(x=>!marks[x.i]);
+  if(!wrong.length)return '';
+  const n={};wrong.forEach(({q})=>{if(q.rule)n[q.rule]=(n[q.rule]||0)+1});
+  const top=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],title=top&&rules(l)[top-1]?.title,focus=title&&(n[top]>1||wrong.length===1);
+  const sub=!focus?`${wrong.length} ta xato turli qoidalarda. Har birining izohini ochib o'qing.`
+    :n[top]===wrong.length?(wrong.length>1?`${wrong.length} ta xatoning hammasi shu qoidada: bittasini tushunsangiz, qolgani ham yopiladi.`:'Yagona xato shu qoidada.')
+    :`${wrong.length} ta xatodan ${n[top]} tasi shu qoidada.`;
+  return `<h2>${focus?esc(title):'Xatolar tahlili'}</h2><p class="muted">${sub}</p>
+    <div class="errs">${wrong.map(({q,i},k)=>{const c=quizAnswers[i];return `<details${k?'':' open'}><summary>${icon('x')}<span>${esc(q.q)}</span>${icon('down')}</summary>
+      <div class="err-a"><p class="is-ok"><span class="vh">To'g'ri javob: </span>${esc(q.opts[q.a])}</p>
+      <p class="muted">${i+1}-savol. ${c===undefined?'Javob belgilanmagan.':`Siz «${esc(q.opts[c])}» deb javob bergansiz.`}</p>
+      ${q.why?`<p>${esc(q.why)}</p>`:''}${ruleBtn(q.rule)}</div></details>`}).join('')}</div>`;
 }
 function drawResult(l){
   const total=list(l,'quiz').length,done=isDone(l.id),best=(getStats().scores||{})[l.id];
@@ -378,23 +422,27 @@ function drawResult(l){
   const words=list(l,'vocabulary').filter(w=>getVocabState(l.id,w.word)==='known').length,xp=lessonXp(l);
   const facts=[exDone&&['Mashq',`${[...ex].filter(c=>c==='1').length} / ${exTotal}`],words&&["O'rganilgan so'z",words],xp&&['Tajriba',`+${xp} XP`]].filter(Boolean);
 
+  const weak=marks?weakRules(l,marks)[0]:null;
   let act;
   if(passed)act=(nextL?mainBtn(`Keyingi dars: ${nextL.id}. ${esc(nextL.title)}`,'nextLesson'):cert?'':mainBtn("Darslar ro'yxati",'exit'))
     +(cert?(nextL?certBtn:certBtn.replace('btn-2','btn lp-main')):'')
-    +(marks?textBtn("Javoblarni ko'rish",'answers'):'')+textBtn(scored?'Testni qayta topshirish':'Testni topshirish','retake');
-  else if(marks)act=mainBtn("Xatolarni ko'rish",'answers')+`<button type="button" class="btn-2 btn-block" data-act="retake">Testni qayta topshirish</button>`;
-  else act=mainBtn(scored?'Testni qayta topshirish':'Testni boshlash',scored?'retake':'test');
-  const nextText=passed?(nextL?esc(nextL.uzbekTitle):'Kursning oxirgi darsi ham tugadi.'):marks?"Avval xato ketgan savollarni ko'rib chiqing, keyin testni qayta topshiring.":"Boshlasangiz, vaqt hisobi ham boshlanadi.";
-  const html=`<div class="sp is-result"><div class="sp-main">
+    +(marks&&correct<total?textBtn("Hamma javobni ko'rish",'answers'):'')+textBtn(scored?'Testni qayta topshirish':'Testni topshirish','retake');
+  else if(marks&&weak)act=mainBtn('Qoidani takrorlash','study')+`<button type="button" class="btn-2 btn-block" data-act="retake">Testni qayta topshirish</button>`;
+  else act=mainBtn(marks||scored?'Testni qayta topshirish':'Testni boshlash',scored?'retake':'test');
+  const nextText=passed?(nextL?esc(nextL.uzbekTitle):'Kursning oxirgi darsi ham tugadi.'):marks?(weak?`Avval «${esc(rules(l)[weak-1].title)}» kartasini qayta o'qing, keyin testni yana bir topshiring.`:'Testni yana bir topshiring.'):"Boshlasangiz, vaqt hisobi ham boshlanadi.";
+  const errors=marks?analysis(l,marks):'';
+  const html=`<div class="gz${scored?'':' is-bare'}">
       ${scored?`<div class="dial">${marks?dial(marks,true):dial(Array.from({length:10},(_,i)=>i<Math.round(pct/10)))}<p class="wide">${pct}%</p></div>`:''}
-    </div><div class="res-text"><h1 tabindex="-1">${title}</h1><p class="ld">${lead}</p>
+      <div class="res-text"><h1 tabindex="-1">${title}</h1><p class="ld">${lead}</p>
       ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>`:''}
-      <section class="pan res-next"><h2>Keyingi qadam</h2><p>${nextText}</p><div class="pan-act">${act}</div><div class="pan-links">${doneBtn}</div></section>
-    </div></div>`;
+      </div></div>
+    <div class="sp2${errors?'':' is-bare'}">${errors?`<section class="res-err">${errors}</section>`:''}
+      <section class="pan"><h2>Keyingi qadam</h2><p>${nextText}</p><div class="pan-act">${act}</div><div class="pan-links">${doneBtn}</div></section></div>`;
   return{html,
     ready(){if(marks)setTimeout(()=>LessonPlayer.announce(`${title}. ${lead}`),100)},
     on:{
-      retake,
+      retake,rule:ruleAct,
+      study(){S.setAt(l.id,'qoida',weak-1);LessonPlayer.go('qoida')},
       answers(){LessonPlayer.go('test')},
       test(){LessonPlayer.go('test')},
       done(){toggleDone();LessonPlayer.refresh(true)},
@@ -525,7 +573,7 @@ function resumePoint(l){
   if(v.legacyDone)return{slug:'qoida',label:'Takrorlash',start:true};
   if(!r||r.step==='boshlash')return{slug:'qoida',label:'Boshlash',start:true};
   const name=LessonSteps[r.step].name,k=r.at+1;
-  const place={qoida:`${k}-karta`,sozlar:r.at<list(l,'vocabulary').length?`${k}-so'z`:'',mashq:r.at<S.exTotal(l)?`${k}-savol`:'',test:v.qs?'':`${k}-savol`}[r.step];
+  const place={qoida:`${k}-karta`,sozlar:r.at<list(l,'vocabulary').length?`${k}-so'z`:'',mashq:r.at>=REDO?"xatolar qaytarig'i":r.at<S.exTotal(l)?`${k}-savol`:'',test:v.qs?'':`${k}-savol`}[r.step];
   if(r.step==='natija')return{slug:'natija',label:"Natijani ko'rish"};
   return{slug:r.step,label:`Davom etish: ${name}${place?', '+place:''}`};
 }
@@ -553,7 +601,7 @@ window.LessonSteps={
   sozlar:{name:"So'zlar",meta:(l,v)=>place(v,'sozlar',list(l,'vocabulary').length,"so'z"),draw:drawWords},
   misollar:{name:'Misollar',meta:l=>list(l,'examples').length+' misol, dialog',draw:drawExamples},
   mashq:{name:'Mashq',meta(l,v){const n=v.ex.length,k=[...v.ex].filter(c=>c!=='0').length;return k?`${k} / ${n}`:n+' savol'},draw:drawExercises},
-  gapirish:{name:'Gapirish',meta:l=>list(l,'speaking').length+' mavzu',draw:drawSpeaking},
+  gapirish:{name:'Gapirish va yozish',meta:l=>list(l,'speaking').length+' mavzu',draw:drawSpeaking},
   test:{name:'Test',meta(l,v){const k=[...v.qz].filter(c=>c!=='-').length;return v.qs?'topshirildi':k?`${k} / ${v.qz.length}`:v.qz.length+' savol'},draw:drawTest},
   natija:{name:'Natija',meta(l){const b=(getStats().scores||{})[l.id];return b===undefined?'':b+'%'},draw:drawResult}
 };

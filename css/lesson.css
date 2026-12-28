@@ -59,15 +59,16 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 
 /* Ikki ustun: chapda mazmun, o'ngda izoh va asosiy tugma */
 .sp{flex:1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:56px;align-items:start;padding-block:44px 72px}
-.sp.is-q{padding-top:64px}
+.sp.is-q{padding-top:60px}
 .pan{position:sticky;top:24px;padding:30px 32px 32px;border-radius:var(--r-xl);background:var(--c-surface)}
 .pan>p{margin-top:10px}
 .pan-hint,.pan-count{color:var(--c-text-2)}
 .pan-act{display:grid;gap:10px;margin-top:24px}
 .pan-act .lp-main{width:100%}
+.sp2 .pan-act .btn-text{justify-self:start;align-self:flex-start}
 .pan-links{display:flex;flex-wrap:wrap;gap:0 24px}
 .verdict{display:flex;align-items:center;gap:10px}
-.is-ok{color:var(--c-ok)}.is-bad{color:var(--c-bad)}.is-warn{color:var(--c-warn)}
+.is-ok{color:var(--c-ok)}.is-bad{color:var(--c-bad)}:is(.is-warn,.is-rev){color:var(--c-warn)}
 
 /* Savol */
 .q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:var(--tap);color:var(--c-text-2)}
@@ -86,8 +87,8 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .q-desc{color:var(--c-text-2)}
 .q-src{margin-top:24px;color:var(--c-text-2);font-size:19px}
 .q-src+.q-text{margin-top:6px}
-.q-text{margin:26px 0 32px;font-size:clamp(28px,3.9vw,54px);font-weight:500;font-stretch:112%;letter-spacing:-.02em;line-height:1.22;text-wrap:pretty}
-.q-text.is-mid{font-size:clamp(24px,2.7vw,38px)}
+.q-text{margin:22px 0 34px;font-size:clamp(28px,3.9vw,56px);font-weight:500;font-stretch:112%;letter-spacing:-.025em;line-height:1.4;text-wrap:pretty}
+.q-text.is-mid{font-size:clamp(24px,2.7vw,38px);line-height:1.3}
 .q-text.is-long{font-size:clamp(21px,2.1vw,29px);line-height:1.35}
 .q-text:empty{display:none}
 .q-hint{color:var(--c-text-2);font-size:.62em;font-weight:450;letter-spacing:0}
@@ -97,7 +98,8 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .gap.is-bad{border-color:var(--c-bad);color:var(--c-bad)}
 .q-text .input-gap{field-sizing:content;min-width:4.2em;padding-block:0;line-height:1.15}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opts .option{min-height:76px}
+.opts .option{min-height:84px;padding:14px 22px;font-size:20px;line-height:1.25}
+.opts .option:is(.is-ok,.is-bad){border-width:2px;padding:13px 21px;box-shadow:none;background:none}
 .opts .option:disabled:not(.is-ok,.is-bad){color:var(--c-text-2)}
 .q-list,.words{margin-top:18px}
 .q-list .row{min-height:52px}
@@ -109,6 +111,7 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .theory-intro{margin-bottom:28px;font-size:19px}
 .theory .table-wrap{margin-bottom:28px}
 .lesson-table{overflow-wrap:break-word}
+.table.lesson-table td{white-space:normal;vertical-align:top} /* legacy.css .table td qatorni bo'lmaydi */
 .lesson-table th{padding-top:0}
 .lesson-table td:nth-child(2){color:var(--c-accent-text);font-weight:600}
 :is(.theory,.lesson-table) code{color:var(--c-accent-text);font-weight:600}
@@ -180,10 +183,24 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .goals{margin-top:6px}
 .goals li{padding:12px 0;border-bottom:1px solid var(--c-line)}
 
-/* Natija */
-.sp.is-result{align-items:center;padding-top:32px}
-.sp.is-result:not(:has(.dial)){grid-template-columns:minmax(0,1fr);max-width:720px}
-.is-result:not(:has(.dial)) .sp-main{display:none}
+/* Natija: tepada shkala va xulosa, pastda xatolar tahlili va keyingi qadam */
+.gz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:36px 0 52px}
+.lp-stage .gz h1{font-size:clamp(29px,3.4vw,46px)}
+.gz .ld{margin-top:16px;color:var(--c-text)}
+.gz.is-bare{grid-template-columns:minmax(0,1fr)}
+.sp2{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:56px;align-items:start;padding:44px 0 72px;border-top:1px solid var(--c-line)}
+.sp2.is-bare{grid-template-columns:minmax(0,560px)}
+.lp-stage .sp2 h2{font-size:26px}
+.sp2 h2+.muted{margin-top:10px}
+.errs{margin-top:20px}
+.errs details{border-bottom:1px solid var(--c-line)}
+.errs summary{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-size:18px;font-weight:550;line-height:1.35;list-style:none}
+.errs summary::-webkit-details-marker{display:none}
+.errs summary>.ic:first-child{color:var(--c-bad)}
+.errs summary>.ic:last-child{margin-left:auto;color:var(--c-text-2);transition:transform var(--d-fast)}
+.errs [open]>summary>.ic:last-child{transform:rotate(180deg)}
+.err-a{display:grid;gap:6px;justify-items:start;padding:0 0 12px calc(1.25em + 16px)}
+.err-a .is-ok{font-weight:600}
 .dial{position:relative}
 .dial svg{display:block;width:100%;height:auto;overflow:visible}
 .dial path{fill:none;stroke:var(--c-accent-text);stroke-width:16}
@@ -191,16 +208,19 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
 .dial text{fill:var(--c-text-2);font:600 17px var(--f-ui)}
 .dial text.is-bad{fill:var(--c-bad)}
 .dial p{position:absolute;inset:auto 0 0;font-size:clamp(68px,9.5vw,132px);line-height:.95;text-align:center}
-.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:28px}
 .facts dt{color:var(--c-text-2);font-size:var(--fs-s)}
 .facts dd{font-size:24px;font-weight:600;font-stretch:115%;line-height:1.3}
-.res-next{position:static;margin-top:32px}
-.res-next .pan-links{margin-top:14px;padding-top:8px;border-top:1px solid var(--c-line)}
+
+/* Yuklanish */
+.sk{display:grid;gap:18px}
+.sk .skeleton{height:20px}
+.sk .is-h{height:52px}
 
 @media(max-width:980px){
   .stages{display:none}
   .stages-s{display:block}
-  .sp{gap:36px}
+  .sp,.sp2,.gz{gap:36px}
 }
 @media(max-width:760px){
   .lp-head{padding-top:calc(4px + var(--sat))}
@@ -214,23 +234,27 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
   .is-q .pan:has(.pan-hint){padding-top:12px;border-radius:0;border-top:1px solid var(--c-line);background:var(--c-bg)}
   .pan-count{margin:0!important;padding-bottom:8px;font-size:var(--fs-s)}
   /* Boshlash va Natija uzun: quti chegaralari yechiladi, shunda asosiy tugma butun ekran bo'ylab pastda yopishib turadi */
-  :is(.sp.is-start,.sp.is-result,.is-result .res-text,:is(.is-start,.is-result) :is(.pan,.pan-act)){display:contents}
-  :is(.is-start,.is-result) .lp-main{position:sticky;z-index:5;bottom:calc(12px + var(--sab));margin:18px 0 12px;box-shadow:0 0 0 12px var(--c-bg)}
-  .is-start .pan h2,.is-result .pan h2{margin:32px 0 6px}
+  :is(.sp.is-start,.sp2,:is(.is-start,.sp2) :is(.pan,.pan-act)){display:contents}
+  :is(.is-start,.sp2) .lp-main{position:sticky;z-index:5;bottom:calc(12px + var(--sab));margin:18px 0 12px;box-shadow:0 0 0 12px var(--c-bg)}
+  .is-start .pan h2,.sp2 .pan h2{margin:32px 0 6px}
   .is-start .sp-main{margin-top:18px}
-  .is-result .btn-2{margin-bottom:6px}
-  .is-result .pan-links{margin:10px 0 24px}
+  .sp2 .btn-2{margin-bottom:6px}
+  .sp2 .pan-links{margin:4px 0 24px}
+  .res-err{padding-top:28px;border-top:1px solid var(--c-line)}
+  .gz{grid-template-columns:minmax(0,1fr);gap:28px;padding:16px 0 32px}
+  .facts{justify-content:space-between;gap:12px}
   .q-ticks{margin-bottom:16px}
-  .q-text{margin:16px 0 20px}
+  .q-text{margin:16px 0 20px;line-height:1.3}
   .q-src{margin-top:14px}
   .opts{gap:10px}
-  .opts .option{min-height:60px;padding-inline:16px}
+  .opts .option{gap:10px;min-height:60px;padding:10px 14px;font-size:18px}
+  .opts .option:is(.is-ok,.is-bad){padding:9px 13px}
   .opts kbd{display:none}
   .word{margin-top:32px}
   .lp-foot .btn,.lp-foot .btn-2{gap:8px;padding-inline:14px}
   .lp-foot-in>:is(.btn,.btn-2){flex:1}
+  .lp-col:has(.q-list)+.lp-foot>.lp-foot-in{flex-direction:column-reverse;align-items:stretch;gap:4px}
   .formulas dt{flex-basis:100%}
-  .is-result h1{margin-top:24px}
   .dial{max-width:420px;margin-inline:auto}
   .dial text{font-size:27px}
   .ld{font-size:18px}
@@ -247,6 +271,6 @@ body.in-lesson .toast-container{bottom:calc(96px + var(--sab))}
   .lesson-table td:not(:first-child)::before{content:attr(data-label);display:block;margin-top:6px;color:var(--c-text-2);font-size:var(--fs-xs);font-weight:450;line-height:1.4}
 }
 @media(prefers-reduced-motion:no-preference){
-  .dial path{animation:lp-dial .5s var(--ease) both}
-  @keyframes lp-dial{from{opacity:0}}
+  .dial .is-ok{stroke-dasharray:1;animation:lp-dial 1s var(--ease) both}
+  @keyframes lp-dial{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }

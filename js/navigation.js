@@ -72,8 +72,18 @@ async function showLesson(id,step,alive){
     LessonPlayer.mount(currentLesson,step);
     return;
   }
-  let lesson=null;
-  try{lesson=await getLesson(id)}catch(e){console.warn('Dars yuklanmadi:',e)}
+  /* Dars odatda xotirada: skelet faqat kutish sezilarli bo'lsa chiqadi. 15 s da javob kelmasa qayta urinish taklif qilinadi */
+  let lesson=null,timeout;
+  const slow=setTimeout(()=>{
+    if(!alive())return;
+    _lessonShown=0;viewTransition('lesson');
+    if(body)body.classList.remove('lesson-fade');
+    LessonPlayer.loading();
+  },180);
+  try{
+    lesson=await Promise.race([getLesson(id),new Promise((_,no)=>{timeout=setTimeout(()=>no(new Error('vaqt tugadi')),15000)})]);
+  }catch(e){console.warn('Dars yuklanmadi:',e)}
+  clearTimeout(slow);clearTimeout(timeout);
   if(!alive())return;
   const prevId=_lessonShown;
   viewTransition('lesson');

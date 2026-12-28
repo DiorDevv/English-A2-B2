@@ -170,14 +170,27 @@ document.addEventListener('input',e=>{if(e.target.closest('#lpStage'))touched=tr
 /* Enter = ekrandagi asosiy tugma. Tugma, havola va ko'p qatorli maydonning o'z Enter'i qoladi.
    preventDefault shart: aks holda shu bosishning keypress'i endigina fokus olgan tugmani ham bosib yuboradi */
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||e.isComposing||e.defaultPrevented||!lessonOpen())return;
+  if(e.isComposing||e.defaultPrevented||!lessonOpen())return;
+  /* 1–6: variant raqami. Yozish maydonida raqamning o'zi yoziladi */
+  if(/^[1-6]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,#panel-ai')){
+    const o=document.querySelector(`#lpStage .option[data-i="${e.key-1}"]:not(:disabled)`);
+    if(o){e.preventDefault();o.focus({preventScroll:true});o.click()}
+    return;
+  }
+  if(e.key!=='Enter')return;
   if(e.target.closest('textarea'))return;
   if(e.repeat){e.preventDefault();return}
-  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest('button,a,select,summary,#panel-ai'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||(!e.target.matches('.option[aria-pressed=true]')&&e.target.closest('button,a,select,summary,#panel-ai')))return; // tanlangan variantda Enter keyingi savolga o'tkazadi
   const main=document.querySelector('#lpStage .lp-main:not(:disabled)');
   if(main){e.preventDefault();main.click()}
 });
 
+/* Dars fayli kutilmoqda: orqaga havolasi va mazmun o'rni */
+function loading(){
+  leaveStep();step=null;headHtml='';
+  $('lessonBody').innerHTML=`<div class="lp-head"><div class="lp-bar"><a class="icon-btn" href="#month-${window.__activeMonth||1}" aria-label="Darslar ro'yxatiga qaytish">${icon('prev')}</a><p class="lp-name" role="status">Dars yuklanmoqda</p></div><div class="ss-line" aria-hidden="true">${'<i></i>'.repeat(8)}</div></div>
+    <div class="lp-stage" aria-hidden="true"><div class="sp"><div class="sk">${[40,70,45,100,92,96].map((w,i)=>`<div class="skeleton${i===1?' is-h':''}" style="width:${w}%"></div>`).join('')}</div><div class="pan sk">${[45,100,90,100].map(w=>`<div class="skeleton" style="width:${w}%"></div>`).join('')}</div></div></div>`;
+}
 /* Dars fayli olinmadi */
 function fail(){
   leaveStep();step=null;headHtml='';
@@ -187,7 +200,7 @@ function fail(){
 }
 const announce=text=>{const el=$('lpLive');if(el)el.textContent=text};
 
-window.LessonPlayer={mount,go,next,back,restart,openTrack,refresh,leave,fail,announce,trackItems,trackList,
+window.LessonPlayer={mount,go,next,back,restart,openTrack,refresh,leave,loading,fail,announce,trackItems,trackList,
   /* Bosqich ichida ekran almashdi (yangi savol, karta) */
   redraw:()=>draw(),get step(){return step}};
 })();
