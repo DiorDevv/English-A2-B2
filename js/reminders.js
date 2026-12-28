@@ -1,59 +1,56 @@
-(function() {
-  const REMINDER_KEY = 'eng_lastReminder';
-  function requestReminderPermission() {
-    if (!('Notification' in window)) return;
-    if (Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
+/* ── Kunlik eslatma ── kuniga bir marta, sozlamadagi vaqtdan keyin. Server push yo'q: ilova ochiq bo'lishi kerak.
+   Sozlama: eng_settings.reminders (standart: yoqilgan), eng_settings.reminderTime ('HH:MM', standart 18:00). */
+const studyReminder = (() => {
+  const KEY = 'eng_lastReminder';
+  const supported = () => 'Notification' in window;
+  const enabled = () => gst().reminders !== false;
+  const time = () => /^\d\d:\d\d$/.test(gst().reminderTime || '') ? gst().reminderTime : '18:00';
+  const permission = () => supported() ? Notification.permission : 'unsupported';
+
+  /* Safari'ning eski ko'rinishi promise qaytarmaydi, shuning uchun natija holatdan o'qiladi */
+  async function request() {
+    if (permission() === 'default') { try { await Notification.requestPermission() } catch (e) { /* ruxsat berilmadi */ } }
+    return permission();
   }
-  function sendStudyReminder() {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    const today = new Date().toISOString().split('T')[0];
-    if (localStorage.getItem(REMINDER_KEY) === today) return;
-    const done = (typeof getDone === 'function' ? getDone() : []).length;
-    const total = (window.ALL_LESSONS_DATA || []).length;
-    const remaining = total - done;
-    const phrases = [
-      `Bugun ${remaining} ta dars qoldi. 15 daqiqa vaqt ajrating! 📚`,
-      `Kunlik ingliz tili mashqi — ${done}/${total} dars tugallangan. Davom eting! 💪`,
-      `Ertangi kunga tayyormisiz? Ingliz tilingizni rivojlantiring! 🚀`,
-      `Har kuni 15 daqiqa — natija 30 kunda seziladi. Bugun boshlang! ⏰`,
+  function text() {
+    const done = getDone().length, total = (window.ALL_LESSONS_DATA || []).length, list = [
+      'Har kuni 15 daqiqa kifoya. Bugun boshlang!',
+      'Bugungi takrorlash sizni kutmoqda.'
     ];
-    const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-    const opts = { body: phrase, icon: '/icon-192.png', badge: '/icon-192.png', tag: 'study-reminder', data: { url: '/#dashboard' } };
-    // Android Chrome does not allow `new Notification()`; go through the service worker when possible.
-    const viaSw = navigator.serviceWorker && navigator.serviceWorker.ready
-      ? navigator.serviceWorker.ready.then(reg => reg.showNotification('📚 LinguaLevel — Eslatma', opts))
-      : Promise.reject();
-    viaSw.catch(() => {
-      try {
-        const n = new Notification('📚 LinguaLevel — Eslatma', opts);
-        n.onclick = () => { window.focus(); if (n.close) n.close(); };
-      } catch(e) { /* ignore */ }
-    });
-    localStorage.setItem(REMINDER_KEY, today);
+    if (total && done < total) list.push(`${done}/${total} dars tugallangan. Davom eting!`, `Yana ${total - done} ta dars qoldi. 15 daqiqa vaqt ajrating!`);
+    return list[Math.floor(Math.random() * list.length)];
   }
-  function checkReminder() {
-    const settings = (() => { try { return JSON.parse(localStorage.getItem('eng_settings') || '{}') } catch { return {} } })();
-    if (settings.reminders === false) return;
-    const done = typeof getDone === 'function' ? getDone().length : 0;
-    if (done > 0) requestReminderPermission();
-    if ('Notification' in window && Notification.permission === 'granted') {
-      const lastCheck = localStorage.getItem(REMINDER_KEY);
-      const today = new Date().toISOString().split('T')[0];
-      if (lastCheck !== today) {
-        setTimeout(sendStudyReminder, 5000);
-      }
-      setInterval(() => {
-        const now = new Date();
-        if (now.getHours() === 10 && now.getMinutes() === 0) sendStudyReminder();
-        if (now.getHours() === 18 && now.getMinutes() === 0) sendStudyReminder();
-      }, 60000);
+  /* true = yuborildi */
+  async function send() {
+    if (permission() !== 'granted') return false;
+    const title = 'LinguaLevel: eslatma', opts = { body: text(), icon: '/icon-192.png', badge: '/icon-192.png', tag: 'study-reminder', data: { url: '/#dashboard' } };
+    // Android Chrome `new Notification()` ga ruxsat bermaydi: imkon bo'lsa service worker orqali
+    try {
+      const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+      if (reg && reg.active) { await reg.showNotification(title, opts); return true }
+    } catch (e) { /* pastdagi yo'l sinaladi */ }
+    try {
+      const n = new Notification(title, opts);
+      n.onclick = () => { window.focus(); n.close() };
+      return true;
+    } catch (e) { return false }
+  }
+  let busy = false;
+  async function check() {
+    if (busy || !enabled() || permission() !== 'granted') return;
+    const now = new Date(), today = dayKey(now), hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if (hm < time() || localStorage.getItem(KEY) === today) return;
+    busy = true;
+    try { if (await send()) localStorage.setItem(KEY, today) } finally { busy = false }
+  }
+  function start() {
+    /* Ruxsat birinchi bosishda so'raladi: brauzerlar foydalanuvchi harakatisiz so'rovni rad etadi */
+    if (enabled() && permission() === 'default' && getDone().length) {
+      document.addEventListener('click', () => { if (enabled()) request() }, { once: true });
     }
+    setTimeout(check, 5000);
+    setInterval(check, 60000);
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', checkReminder);
-  } else {
-    checkReminder();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  return { enabled, time, permission, request, send };
 })();
