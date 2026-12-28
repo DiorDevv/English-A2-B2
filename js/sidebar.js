@@ -7,11 +7,11 @@ const GO={
   home:showDashHome,
   stats:showDashStats,
   lessons(){window.location.hash='month-'+(window.__activeMonth||1)},
-  resume(){const cl=gcl();window.location.hash=cl&&cl.id?'lesson-'+cl.id:'month-'+(window.__activeMonth||1)},
+  resume(){runNext()},
   rank(){showLeaderboardModal()},
   achievements(){showAchievementsModal()},
   flashcards:needLesson(()=>showVocabCards()),
-  srs:needLesson(()=>srsReviewNow()),
+  srs(){srsReviewNow()},
   writing(){loadWriting()},
   grammar(){showGrammarCheck()},
   speaking:openSpeaking,
@@ -106,7 +106,7 @@ function fillSidebarCounts(){
     progress:()=>`${getDone().length}/${ALL_LESSONS.length} dars, ${studyStreak().days} kun ketma-ket`,
     achievements:()=>{const a=getAchievementStats();return a.earned+'/'+a.total},
     level:()=>xpEngine.getLevel().title,
-    srs:()=>srsDueCount()||''
+    srs:()=>reviewCount()||''
   };
   document.querySelectorAll('#sidebarPanel [data-count]').forEach(el=>{el.textContent=values[el.dataset.count]()});
 }

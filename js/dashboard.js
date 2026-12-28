@@ -31,11 +31,8 @@ function weekActivity(){
 }
 /* Ketma-ket kunlar. Bugun hali o'qilmagan bo'lsa kechagacha sanaladi: qator kun tugaguncha uzilmaydi */
 function studyStreak(){
-  const act=getStats().activity||{},d=new Date(),today=!!act[dayKey(d)];
-  let days=0;
-  if(!today)d.setDate(d.getDate()-1);
-  while(act[dayKey(d)]){days++;d.setDate(d.getDate()-1)}
-  return{days,today};
+  const act=getStats().activity||{},today=!!act[dayKey()];
+  return{days:streakOf(act,today?dayKey():dayBefore(dayKey())),today};
 }
 /* Oylar bo'yicha testlarning o'rtacha bali */
 function monthResults(){

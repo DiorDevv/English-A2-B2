@@ -1,5 +1,8 @@
 /* ── Bosh sahifa ── bitta asosiy ish (nextAction), bugungi holat, kunlik topshiriq, 4 oylik yo'l */
 
+/* Bugungi takrorlar: so'zlar va xato qilingan savollar */
+const reviewCount=()=>srsDueCount()+qzGetDue().length;
+
 /* Hozir nima qilish kerak: joriy tugamagan dars → birinchi ochiq tugamagan dars → takrorlash → sertifikat.
    Test 80% dan past chiqqan bo'lsa natijaga emas, testni qayta topshirishga chaqiradi (retake).
    → {kind:'lesson', id, step, started, retake} | {kind:'review', count} | {kind:'cert'} */
@@ -18,7 +21,7 @@ function nextAction(){
   const start=Number(localStorage.getItem('eng_startLesson'))||1;
   const first=lessonsOf().find(l=>l.id>=start&&open(l.id))||lessonsOf().find(l=>open(l.id));
   if(first)return lesson(first.id,false);
-  const count=srsDueCount();
+  const count=reviewCount();
   return count?{kind:'review',count}:{kind:'cert'};
 }
 
@@ -26,6 +29,21 @@ const STEP_BTN={qoida:'Qoidani davom ettirish',sozlar:'So\'zlarni davom ettirish
 const nextLabel=a=>a.retake?'Testni qayta topshirish':STEP_BTN[a.step]||(a.started?'Darsni davom ettirish':'Darsni boshlash');
 /* Asosiy tugma. Qayta topshirishda eski javoblar tozalanishi kerak, shuning uchun u havola emas */
 const nextButton=(a,label=nextLabel(a))=>a.retake?`<button type="button" class="btn" data-home="retake" data-id="${a.id}">${label}</button>`:`<a class="btn" href="${lessonHash(a.id,a.step)}">${label}</a>`;
+
+/* Menyudagi "Davom ettirish" va "Davomi": asosiy tugma bilan bir xil ish */
+function runNext(){
+  const a=nextAction();
+  if(a.kind==='cert')showCertificate('all');
+  else if(a.kind==='review')navigateTo('review');
+  else if(a.retake)retakeTest(a.id);
+  else openLesson(a.id,a.step);
+}
+/* Eski tanlovlar tozalanadi, eng yaxshi ball qoladi */
+function retakeTest(id){
+  LessonState.resetQuiz(id,LessonState.view(id).qz.length);
+  LessonState.setAt(id,'test',0);
+  openLesson(id,'test');
+}
 
 /* Kunlik maqsadning yoqilgan bandlari (nishoni 0 bo'lgani hisobga kirmaydi) */
 function goalItems(){
@@ -56,7 +74,7 @@ function renderHero(a){
   const cert='data-home="cert" data-scope="all"';
   return`<p class="muted">${all} ta darsning hammasi tugadi</p>
     <h1>${a.kind==='review'?'Takrorlash vaqti':'Kurs tugadi'}</h1>
-    <p class="hm-uz">${a.kind==='review'?`Bugun ${a.count} ta so'zni takrorlasangiz, ular esda qoladi.`:'Sertifikatingiz tayyor. Istagan darsni qayta ochishingiz mumkin.'}</p>
+    <p class="hm-uz">${a.kind==='review'?`Bugun ${a.count} ta takror bor: so'zlar va xato qilingan savollar.`:'Sertifikatingiz tayyor. Istagan darsni qayta ochishingiz mumkin.'}</p>
     <div class="hm-go">${a.kind==='review'?`<a class="btn" href="#review">Takrorlashni boshlash</a><button type="button" class="btn-2" ${cert}>Sertifikat</button>`:`<button type="button" class="btn" ${cert}>Sertifikatni olish</button>`}</div>`;
 }
 
@@ -81,7 +99,7 @@ function renderPath(now){
 const getMonthOf=id=>{const l=lessonsOf().find(x=>x.id===id);return l?l.month||l.m:4};
 
 function renderHome(){
-  const a=nextAction(),now=a.kind==='lesson'?a.id:0,done=doneCount(),all=lessonsOf().length,st=studyStreak(),due=srsDueCount();
+  const a=nextAction(),now=a.kind==='lesson'?a.id:0,done=doneCount(),all=lessonsOf().length,st=studyStreak(),due=reviewCount();
   const at=now||all;
   return`
   <section class="hm-hero" aria-label="Hozirgi dars">
@@ -92,7 +110,7 @@ function renderHome(){
     <div id="homeGoal">${renderGoal()}</div>
     <div><h2>Ketma-ket</h2><p class="hm-v">${st.days} <small>kun</small></p><p>${st.today?'Bugun ham o\'qidingiz.':st.days?'Bugun ham o\'qisangiz, qator uzilmaydi.':'Bugun boshlasangiz, 1 kun bo\'ladi.'}</p></div>
     <div><h2>Tugagan</h2><p class="hm-v">${done} <small>/ ${all} dars</small></p><p><a href="#stats">Statistikani ko'rish</a></p></div>
-    <div><h2>Takrorlash</h2><p class="hm-v">${due} <small>ta so'z</small></p><p>${due?'<a href="#review">Takrorlashni boshlash</a>':'Bugun takrorlaydigan so\'z yo\'q.'}</p></div>
+    <div><h2>Takrorlash</h2><p class="hm-v">${due} <small>ta takror</small></p><p>${due?'<a href="#review">Takrorlashni boshlash</a>':'Bugun takrorlaydigan narsa yo\'q.'}</p></div>
   </section>
   <section class="hm-daily" id="dailyCard" aria-label="Kunlik topshiriq"></section>
   <section class="hm-path"><h2>4 oylik yo'l</h2><div class="hm-cols">${renderPath(now)}</div></section>`;
@@ -180,12 +198,7 @@ const HOME_ACTS={
   achievements(){showAchievementsModal()},
   rank(){showLeaderboardModal()},
   sync(){syncNow()},
-  retake(el){
-    const id=+el.dataset.id;
-    LessonState.resetQuiz(id,LessonState.view(id).qz.length);
-    LessonState.setAt(id,'test',0);
-    openLesson(id,'test');
-  },
+  retake:el=>retakeTest(+el.dataset.id),
   speak:el=>openLesson(+el.dataset.id,'gapirish')
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-home]');if(el)HOME_ACTS[el.dataset.home](el)});

@@ -97,9 +97,6 @@ function recordScore(id,score){
   if(!s.scores[id]||s.scores[id]<score)s.scores[id]=score;
   saveStats(s);
 }
-function getStreak(){
-  return streakOf(getStats().activity);
-}
 function getWeekActivity(){
   const s=getStats(),days=[];const dn=['Yak','Du','Se','Chor','Pay','Jum','Shan'];
   for(let i=6;i>=0;i--){
