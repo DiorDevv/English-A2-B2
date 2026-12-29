@@ -6,6 +6,7 @@
      resetAt: admin oxirgi tozalagan vaqt, faqat server yozadi
      lessons[id]: s:[bosqich, joy, vaqt]  a:{kalit:[qiymat, vaqt, to'g'ri topilganmi 0|1, takror pog'onasi, takror kuni]}
                   b:[eng yaxshi ball, vaqt]  f:[oxirgi tugatish balli, vaqt]  k:[suhbat, vaqt]
+                  x:[o'tkazib yuborilganmi 0|1, vaqt]
      days[sana]: {dev: son}. Har qurilma o'z sonini yozadi, shuning uchun birlashganda hech biri yo'qolmaydi.
    eng_ruDraft = {id:{kalit:qiymat}}: yarim javoblar, serverga ketmaydi. */
 window.RuState=(()=>{
@@ -20,12 +21,13 @@ const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const obj=v=>isObj(v)?v:{};
 const int=(v,max,min=0)=>Number.isInteger(v)&&v>=min&&v<=max;
 const time=v=>int(v,T_MAX,1);
-const okKey=k=>typeof k==='string'&&/^[\p{L}\p{N} _.:#/-]{1,60}$/u.test(k)&&!['__proto__','constructor','prototype'].includes(k);
+const okKey=k=>typeof k==='string'&&/^[\p{L}\p{N} _.:#/-]{1,60}$/u.test(k)&&!['__proto__','constructor','prototype','skip'].includes(k); // 'skip': o'tkazib yuborish avval javob bo'lib yozilgan, endi e'tiborsiz
 const okId=k=>/^(?:0[ab]?|[1-9]\d?|100)$/.test(k);
 const okDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
 const okAt=v=>int(v,9999)||okKey(v);
 const okAns=v=>Array.isArray(v)&&v.length>=3&&v.length<=5&&['1','2','3'].includes(v[0])&&time(v[1])&&int(v[2],1)&&(v.length<4||int(v[3],4))&&(v.length<5||okDay(v[4]));
 const okScore=v=>Array.isArray(v)&&v.length===2&&typeof v[0]==='number'&&v[0]>=0&&v[0]<=100&&time(v[1]);
+const okSkip=v=>Array.isArray(v)&&v.length===2&&int(v[0],1)&&time(v[1]);
 const okStep=v=>Array.isArray(v)&&v.length===3&&typeof v[0]==='string'&&/^[a-z0-9-]{1,20}$/.test(v[0])&&okAt(v[1])&&time(v[2]);
 const pick=(o,ok)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>ok(k,v)));
 const isEmpty=o=>!Object.keys(o).length;
@@ -39,6 +41,7 @@ function clean(d){
     if(okStep(v.s))l.s=v.s;
     if(!isEmpty(a))l.a=a;
     for(const k of ['b','f','k'])if(okScore(v[k]))l[k]=v[k];
+    if(okSkip(v.x))l.x=v.x;
     if(!isEmpty(l))out.lessons[id]=l;
   }
   for(const[day,v]of Object.entries(obj(src.days))){
@@ -77,6 +80,7 @@ function mergeLesson(a,b){
   put('b',top(a.b,b.b,v=>v));
   put('k',top(a.k,b.k,v=>v));
   put('f',top(a.f,b.f,v=>[v[1],v[0]]));
+  put('x',top(a.x,b.x,v=>[v[1],v[0]]));
   return out;
 }
 /* Admin tozalashi: undan oldingi yozuvlar o'chadi, keyin qilingani qoladi.
@@ -87,7 +91,7 @@ function trim(d,at,dev){
   for(const[id,v]of Object.entries(d.lessons)){
     const l={},a=pick(v.a,(k,x)=>x[1]>at);
     if(!isEmpty(a)){l.a=a;today+=Object.values(a).filter(x=>dayKey(x[1])===day).length}
-    for(const k of ['s','f','k'])if(v[k]&&v[k][v[k].length-1]>at)l[k]=v[k];
+    for(const k of ['s','f','k','x'])if(v[k]&&v[k][v[k].length-1]>at)l[k]=v[k];
     if(l.f)l.b=v.b&&v.b[1]>at?v.b:l.f;
     if(!isEmpty(l))out.lessons[id]=l;
   }
@@ -166,7 +170,7 @@ function lesson(id){
   return{
     step:l.s?l.s[0]:null,at:l.s?l.s[1]:0,
     ans:Object.fromEntries(Object.entries(l.a||{}).map(([k,v])=>[k,v[0]])),
-    score:l.b?l.b[0]:null,done:!!l.f,talk:l.k?l.k[0]:0
+    score:l.b?l.b[0]:null,done:!!l.f,talk:l.k?l.k[0]:0,skip:!!(l.x&&l.x[0])
   };
 }
 function setStep(id,step,at=0){
@@ -224,6 +228,16 @@ function talk(id,n){
     const l=lessonIn(d,id);
     if(l.k&&l.k[0]>=n)return false;
     l.k=[n,after(l.k&&l.k[1])];
+  });
+}
+/* Dars o'tkazib yuborildi (on=false qaytaradi). Bu o'qish emas: XP, kun va takrorlashga ta'sir qilmaydi */
+function skip(id,on=true){
+  id=idOf(id);
+  if(id===null)return;
+  change(d=>{
+    const l=lessonIn(d,id),v=on?1:0;
+    if((l.x?l.x[0]:0)===v)return false;
+    l.x=[v,after(l.x&&l.x[1])];
   });
 }
 const outId=id=>/^0[ab]$/.test(id)?id:Number(id);
@@ -395,5 +409,5 @@ if(gt()&&_owner){
   document.addEventListener('DOMContentLoaded',()=>{pull()});
 }
 
-return{STEPS,lesson,setStep,answer,finish,talk,summary,due,review,draft,pull,push,on,merge};
+return{STEPS,lesson,setStep,answer,finish,talk,skip,summary,due,review,draft,pull,push,on,merge};
 })();

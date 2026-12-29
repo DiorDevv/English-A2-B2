@@ -85,9 +85,9 @@ const posts = s => s.calls.filter(c => c.method === 'POST');
 describe('dars holati', () => {
   it('boshlanmagan dars bo\'sh, yozilgani qayta ochilganda joyida', async () => {
     const s = ruServer(), d = await device(s);
-    expect(d.json(d.ru.lesson(6))).toEqual({ step: null, at: 0, ans: {}, score: null, done: false, talk: 0 });
+    expect(d.json(d.ru.lesson(6))).toEqual({ step: null, at: 0, ans: {}, score: null, done: false, talk: 0, skip: false });
     d.ru.setStep(6, 'mashq', 4); d.ru.answer(6, 'm1', '1'); d.ru.answer(6, 'm2', '2'); d.ru.talk(6, 60); d.ru.finish(6, 80); d.ru.finish(6, 50);
-    const want = { step: 'mashq', at: 4, ans: { m1: '1', m2: '2' }, score: 80, done: true, talk: 60 };
+    const want = { step: 'mashq', at: 4, ans: { m1: '1', m2: '2' }, score: 80, done: true, talk: 60, skip: false };
     expect(d.json(d.ru.lesson(6))).toEqual(want);
     d.ru.answer('0a', 'k', 1);
     const again = await device(ruServer(), { storage: d.store() });
@@ -141,6 +141,35 @@ describe('dars holati', () => {
   });
 });
 
+describe('darsni o\'tkazib yuborish', () => {
+  it('XP, kun, javob, bosqich va takrorlashga ta\'sir qilmaydi; qaytarsa bo\'ladi', async () => {
+    const d = await device(ruServer());
+    d.ru.skip('0a'); d.ru.skip('0a'); d.ru.skip('yoq');
+    expect(d.json(d.ru.lesson('0a'))).toEqual({ step: null, at: 0, ans: {}, score: null, done: false, talk: 0, skip: true });
+    d.now += 40 * DAY;
+    expect(d.json([d.ru.summary(), d.ru.due()])).toEqual([{ done: [], scores: {}, days: {}, xp: 0 }, []]);
+    d.ru.skip('0a', false);
+    expect(d.ru.lesson('0a').skip).toBe(false);
+  });
+
+  it('boshqa qurilmaga o\'tadi, oxirgi amal ustun, admin tozalasa o\'chadi', async () => {
+    const s = ruServer(), a = await device(s), b = await device(s);
+    a.ru.skip('0a'); a.ru.skip('0b'); await a.wait(31 * SEC); await b.ru.pull();
+    expect(b.ru.lesson('0a').skip).toBe(true);
+    b.now += 60 * SEC; b.ru.skip('0a', false); await b.wait(31 * SEC); await a.ru.pull();
+    expect([a.ru.lesson('0a').skip, a.ru.lesson('0b').skip]).toEqual([false, true]);
+    a.ru.answer(6, 'x', '1'); s.reset(b.now + 60 * SEC); await a.ru.pull(); await b.ru.pull();
+    expect([a.ru.lesson('0b').skip, b.ru.lesson('0b').skip]).toEqual([false, false]);
+  });
+
+  it('eski "skip" javobi hisobga olinmaydi', async () => {
+    const d = await device(ruServer(), { storage: { eng_ru: { rev: 0, dev: 'a', c: 0, s: 0, data: { lessons: { '0a': { a: { skip: ['1', START, 1] } } } } } } });
+    d.ru.answer('0b', 'skip', '1');
+    expect(d.json(d.ru.lesson('0a'))).toMatchObject({ ans: {}, skip: false });
+    expect(d.ru.summary().xp).toBe(0);
+  });
+});
+
 describe('takrorlash navbati', () => {
   it('xato javob 1, 3, 7, 21 kundan keyin qaytadi, keyin navbatdan chiqadi', async () => {
     const d = await device(ruServer());
@@ -172,6 +201,7 @@ describe('birlashtirish', () => {
     L({ a: { x: ['3', T + 1, 1, 0, '2026-12-30'], y: ['1', T + 5, 1] }, s: ['test', 2, T + 2], b: [40, T + 9], f: [40, T + 9] }),
     L({ a: { x: ['3', T + 1, 0, 0, '2027-01-02'], y: ['1', T + 5, 0, 1, '2026-12-31'] } }),
     { days: { '2026-12-29': { a: 5, b: 1 } } }, { days: { '2026-12-29': { b: 3 }, '2026-12-28': { a: 1 } } },
+    L({ x: [1, T] }), L({ x: [0, T + 1] }), L({ x: [1, T + 1] }),
     { resetAt: T + 3, lessons: { 7: { f: [10, T + 4], b: [10, T + 4] } } },
   ];
   it('tartib, guruhlash va takror natijani o\'zgartirmaydi', async () => {
@@ -305,7 +335,7 @@ describe('admin tozalashi', () => {
     s.reset(d.now + 1);
     d.now += 60 * SEC; d.ru.answer(6, 'new', '1');
     await d.wait(40 * SEC);
-    expect(d.json(d.ru.lesson(6))).toEqual({ step: null, at: 0, ans: { new: '1' }, score: null, done: false, talk: 0 });
+    expect(d.json(d.ru.lesson(6))).toEqual({ step: null, at: 0, ans: { new: '1' }, score: null, done: false, talk: 0, skip: false });
     expect(Object.keys(s.data.lessons[6].a)).toEqual(['new']);
     expect(d.json(d.ru.summary())).toMatchObject({ xp: 1, days: { '2026-12-29': 1 } });
     expect(d.ru.draft(6, 'q')).toBeUndefined();

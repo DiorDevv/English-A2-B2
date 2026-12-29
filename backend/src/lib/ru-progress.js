@@ -1,5 +1,5 @@
 /* Shape of ru_progress.data. The client (js/ru/ru-state.js) writes the same shape and documents what the fields mean.
-     {resetAt?: ms, lessons: {"6": {s:[step,at,ms], a:{key:[val,ms,correct,stage?,day?]}, b:[best,ms], f:[last,ms], k:[talk,ms]}},
+     {resetAt?: ms, lessons: {"6": {s:[step,at,ms], a:{key:[val,ms,correct,stage?,day?]}, b:[best,ms], f:[last,ms], k:[talk,ms], x:[skipped,ms]}},
       days: {"2026-12-29": {device: count}}}
    A wrong type or an unknown field rejects the whole save: nothing is dropped silently. */
 export const RU_MAX_BYTES=512*1024;
@@ -19,9 +19,10 @@ const every=(o,max,ok)=>{const e=Object.entries(o);return e.length<=max&&e.every
 const answer=v=>list(v,3,5)&&['1','2','3'].includes(v[0])&&time(v[1])&&int(v[2],1)&&(v.length<4||int(v[3],4))&&(v.length<5||day(v[4]));
 const scored=v=>list(v,2)&&typeof v[0]==='number'&&v[0]>=0&&v[0]<=100&&time(v[1]);
 const step=v=>list(v,3)&&typeof v[0]==='string'&&/^[a-z0-9-]{1,20}$/.test(v[0])&&(int(v[1],9999)||key(v[1]))&&time(v[2]);
-const lesson=v=>isObj(v)&&only(v,['s','a','b','f','k'])
+const lesson=v=>isObj(v)&&only(v,['s','a','b','f','k','x'])
   &&(v.s===undefined||step(v.s))
   &&(v.a===undefined||(isObj(v.a)&&every(v.a,MAX_KEYS,(k,x)=>key(k)&&answer(x))))
+  &&(v.x===undefined||(list(v.x,2)&&int(v.x[0],1)&&time(v.x[1])))
   &&['b','f','k'].every(k=>v[k]===undefined||scored(v[k]));
 
 /* '' = valid, otherwise the reason */

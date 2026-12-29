@@ -40,7 +40,7 @@ vi.mock('../src/lib/logger.js', () => ({ default: { info() {}, error() {}, warn(
 
 const ID = 5, T = 1767000000000;
 const DATA = {
-  lessons: { 6: { s: ['mashq', 3, T], a: { 'mashq.1': ['2', T, 0, 0, '2026-12-30'], 'mashq.2': ['1', T, 1] }, b: [90, T], f: [80, T], k: [70, T] }, '0a': { s: ['kirish', 0, T] } },
+  lessons: { 6: { s: ['mashq', 3, T], a: { 'mashq.1': ['2', T, 0, 0, '2026-12-30'], 'mashq.2': ['1', T, 1] }, b: [90, T], f: [80, T], k: [70, T], x: [1, T] }, '0a': { s: ['kirish', 0, T] } },
   days: { '2026-12-29': { abc123: 4 } },
 };
 let app, resetAll;
@@ -93,7 +93,7 @@ describe('/ru/progress', () => {
     ['data yo\'q', undefined], ['null', null], ['massiv', []], ['satr', 'x'], ['noma\'lum maydon', { xp: 5 }],
     ['dars 101', { lessons: { 101: {} } }], ['dars -1', { lessons: { '-1': {} } }], ['dars 01', { lessons: { '01': {} } }], ['dars nomi', { lessons: { x: {} } }],
     ['darsda noma\'lum maydon', lesson({ z: 1 })], ['javob qiymati', ans(['4', T, 1])], ['javob vaqti', ans(['1', 'x', 1])], ['javob uzunligi', ans(['1', T, 1, 0, '2026-12-30', 1])],
-    ['takror kuni', ans(['2', T, 0, 0, 'ertaga'])], ['ball 101', lesson({ b: [101, T] })], ['bosqich', lesson({ s: ['<b>', 0, T] })],
+    ['takror kuni', ans(['2', T, 0, 0, 'ertaga'])], ['ball 101', lesson({ b: [101, T] })], ['o\'tkazish qiymati', lesson({ x: [2, T] })], ['o\'tkazish vaqti', lesson({ x: [1] })], ['bosqich', lesson({ s: ['<b>', 0, T] })],
     ['kalitda nol belgi', lesson({ a: { 'a\u0000': ['1', T, 1] } })], ['kun', { days: { bugun: { a: 1 } } }], ['kun soni', { days: { '2026-12-29': { a: -1 } } }], ['resetAt', { resetAt: 'x' }],
   ])('%s: 400, hech narsa yozilmaydi', async (_, data) => {
     expect((await post({ data, rev: 0 })).status).toBe(400);
