@@ -46,3 +46,5 @@
 42. **B1 faktlari (59-60):** 59: to'y mayda, ota-onalar biladi; Farruxning ikki akasi, har birida 3 bola; ikki zal ko'rilgan (tanlovi aytilmagan); to'y 18:00-23:00; Alining ikki do'sti qo'shiq aytadi. 60: bank krediti qimmat, Ali OLMAYDI; noyabrda Moskvaga bir oyga boradi. Suhbatda alt da yo'q son rad etiladi: son erkin bo'lsa vazifada aniq bering.
 
 43. **B1 faktlari (61-62):** 61: noyabr, Moskva; Ali yangi ofis ta'mirini kuzatadi, Igor Petrovichga hisobot beradi, oshxona kafel singani uchun kechikyapti, jumaga va'da. 62: noyabr oxiri, Ali qaytgan; Sergey hisobotni kechiktiradi, Alini jadval uchun ayblaydi, ishni teng bo'lishadi, uzr so'raydi; "вы".
+
+44. **B1 muharriridan (49-52):** (a) har suhbat navbatiga 5-6 qisqa javob yozib `heard` da sinang ("Да, коне́чно", "Не могу́", "Хорошо́", bitta so'zli sabab), o'xshash `alt` bo'lmasa o'tmaydi; (b) so'z tartibi savolida noto'g'ri variantni rus odam aytsa, u xato emas; (c) bot gapi oldingi navbatdagi har qanday javobga (rad, "o'ylab ko'raman") mos kelsin; (d) jadval qatori kartadagi qoidaga bo'ysunsin, istisno so'z izohiga; (e) fakt o'zgarsa kirish, nutq va suhbatni birga tuzating.

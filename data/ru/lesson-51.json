@@ -97,7 +97,7 @@
     "ru": "[чем] бли́же, [тем] доро́же",
     "note": "26-darsdagi чем “-dan ko'ra” edi, bu yerda тем bilan juft yuradi."
    },
-   "text": "O'zbekcha “qancha …, shuncha …” ruscha чем …, тем …. Ikkalasidan keyin ham “-roq” shakli keladi: бли́же, доро́же. Birinchi qism sabab, ikkinchisi natija, o'rtada vergul. Fe'l kerak emas: Чем бо́льше, тем лу́чше.",
+   "text": "O'zbekcha “qancha …, shuncha …” ruscha чем …, тем …. Ikkalasidan keyin ham “-roq” shakli keladi: бли́же, доро́же. Birinchi qism sabab, ikkinchisi natija, o'rtada vergul. Fe'lsiz ham aytiladi: Чем бо́льше, тем лу́чше.",
    "table": {
     "head": [
      "Qancha …",
@@ -214,17 +214,17 @@
      "uz": "Qancha kam uxlasang, shuncha yomon ishlaysan."
     }
    ],
-   "warn": "“Чем я говорю́ бо́льше” emas, чем бо́льше я говорю́: solishtirish so'zi oldinda.",
+   "warn": "“Чем я мно́го говорю́” xato: мно́го emas, “-roq” shakli kerak, u oldinda turadi: чем бо́льше я говорю́.",
    "checks": [
     {
      "q": "Чем ___, тем лу́чше я себя́ чу́вствую.",
      "opts": [
-      "я гуля́ю бо́льше",
+      "я мно́го гуля́ю",
       "бо́льше гуля́ть я",
       "бо́льше я гуля́ю"
      ],
      "a": 2,
-     "why": "чем + бо́льше, keyin odam va fe'l."
+     "why": "чем + “-roq” (бо́льше), keyin odam va fe'l."
     },
     {
      "q": "Чем ра́ньше мы вы́йдем, тем ___ прие́дем.",
@@ -286,9 +286,9 @@
       "soddaroq / osonroq"
      ],
      [
-      "коро́ткий / дли́нный",
-      "{коро́че} / {длинне́е}",
-      "qisqaroq / uzunroq"
+      "коро́ткий",
+      "{коро́че}",
+      "qisqaroq"
      ],
      [
       "жа́рко / до́лго",
@@ -482,7 +482,7 @@
      "why": "как мо́жно + “-roq”: быстре́е."
     },
     {
-     "q": "Путёвка сто́ила сто ты́сяч рубле́й, а сейча́с пятьдеся́т. Она́ ___ деше́вле.",
+     "q": "Путёвка сто́ила сто ты́сяч рубле́й, а сейча́с пятьдеся́т ты́сяч. Она́ ___ деше́вле.",
      "opts": [
       "на два ра́за",
       "два ра́за",
@@ -744,7 +744,7 @@
   {
    "ru": "глубо́кий",
    "uz": "chuqur",
-   "g": "m",
+   "g": "-",
    "form": "глубо́кая, глубо́кое; “-roq”: глу́бже",
    "set": 4,
    "ex": {
@@ -755,7 +755,7 @@
   {
    "ru": "ме́лкий",
    "uz": "sayoz, mayda",
-   "g": "m",
+   "g": "-",
    "form": "ме́лкая, ме́лкое; “-roq”: ме́льче",
    "set": 4,
    "ex": {
@@ -766,7 +766,7 @@
   {
    "ru": "дли́нный",
    "uz": "uzun",
-   "g": "m",
+   "g": "-",
    "form": "дли́нная, дли́нное; “-roq”: длинне́е",
    "set": 4,
    "ex": {
@@ -777,7 +777,7 @@
   {
    "ru": "коро́ткий",
    "uz": "qisqa",
-   "g": "m",
+   "g": "-",
    "form": "коро́ткая, коро́ткое; “-roq”: коро́че",
    "set": 4,
    "ex": {
@@ -788,7 +788,7 @@
   {
    "ru": "ни́зкий",
    "uz": "past",
-   "g": "m",
+   "g": "-",
    "form": "ни́зкая, ни́зкое; “-roq”: ни́же",
    "set": 4,
    "ex": {
@@ -799,7 +799,7 @@
   {
    "ru": "популя́рный",
    "uz": "mashhur",
-   "g": "m",
+   "g": "-",
    "form": "популя́рная, популя́рное",
    "set": 4,
    "ex": {
@@ -810,7 +810,7 @@
   {
    "ru": "беспла́тный",
    "uz": "bepul",
-   "g": "m",
+   "g": "-",
    "form": "беспла́тная, беспла́тное",
    "set": 4,
    "ex": {
@@ -868,12 +868,12 @@
     {
      "q": "Чем ___, тем лу́чше они́ говоря́т.",
      "opts": [
-      "де́ти бо́льше чита́ют",
-      "чита́ют де́ти бо́льше",
+      "де́ти мно́го чита́ют",
+      "чита́ют де́ти мно́го",
       "бо́льше де́ти чита́ют"
      ],
      "a": 2,
-     "why": "чем dan keyin darrov бо́льше."
+     "why": "чем + “-roq”: чем бо́льше де́ти чита́ют."
     },
     {
      "q": "Кра́сная су́мка сто́ит ты́сячу рубле́й, а чёрная три ты́сячи. Чёрная ___ доро́же.",
@@ -1203,23 +1203,23 @@
     },
     {
      "ru": "Це́ны стано́вятся [всё] вы́ше.",
-     "uz": "Narxlar borgan sari yuqori bo'lyapti.",
+     "uz": "Narxlar borgan sari ko'tarilyapti.",
      "add": "“bo'lyapti” ni qo'shing",
      "alt": [
       "Це́ны стано́вятся всё вы́ше и вы́ше."
      ]
     },
     {
-     "ru": "Ле́том це́ны стано́вятся [всё] вы́ше.",
-     "uz": "Yozda narxlar borgan sari oshadi.",
+     "ru": "С ка́ждым днём це́ны стано́вятся [всё] вы́ше.",
+     "uz": "Narxlar kundan kunga ko'tarilyapti.",
      "add": "qachon?",
      "alt": [
       "Це́ны ле́том стано́вятся всё вы́ше."
      ]
     },
     {
-     "ru": "Ле́том це́ны стано́вятся [всё] вы́ше, поэ́тому на́до купи́ть биле́ты [как мо́жно] ра́ньше.",
-     "uz": "Yozda narxlar borgan sari oshadi, shuning uchun chiptalarni iloji boricha erta olish kerak.",
+     "ru": "С ка́ждым днём це́ны стано́вятся [всё] вы́ше, поэ́тому на́до купи́ть биле́ты [как мо́жно] ра́ньше.",
+     "uz": "Narxlar kundan kunga ko'tarilyapti, shuning uchun chiptalarni iloji boricha erta olish kerak.",
      "add": "shuning uchun nima qilish kerak? (chiptalarni iloji boricha erta olish)",
      "alt": [
       "Ле́том це́ны стано́вятся всё вы́ше, поэ́тому ну́жно купи́ть биле́ты как мо́жно ра́ньше.",
@@ -1359,10 +1359,13 @@
      "Я хоте́ла бы пое́хать в Ту́рцию.",
      "Я хочу́ в го́ры.",
      "Я хочу́ пое́хать в Москву́.",
-     "Здра́вствуйте! Я ищу́ путёвку на мо́ре."
+     "Здра́вствуйте! Я ищу́ путёвку на мо́ре.",
+     "В го́ры.",
+     "В Самарка́нд.",
+     "Я хочу́ пое́хать в Самарка́нд."
     ],
     "keys": [
-     "турц|мор|гор|москв|отдохнуть|путевк|июл|август|летом"
+     "турц|мор|гор|москв|отдохнуть|путевк|июл|август|летом|самарканд|хочу|хотим"
     ]
    },
    {
@@ -1372,7 +1375,6 @@
     "a": "А како́й оте́ль деше́вле?",
     "alt": [
      "А кака́я ра́зница в цене́?",
-     "Кака́я ра́зница в цене́?",
      "А ско́лько они́ сто́ят?",
      "А ско́лько сто́ит пе́рвый и ско́лько второ́й?",
      "Ско́лько они́ сто́ят?",
@@ -1411,15 +1413,18 @@
      "Тишина́, потому́ что я хочу́ отдохну́ть.",
      "Чи́стое мо́ре и хоро́ший пляж.",
      "Мо́ре.",
-     "Что́бы мо́ре бы́ло ря́дом."
+     "Что́бы мо́ре бы́ло ря́дом.",
+     "Хоро́шая еда́.",
+     "Для меня́ ва́жно, что́бы бы́ло чи́сто.",
+     "Для меня́ важна́ тишина́."
     ],
     "keys": [
-     "цена|тем|недорого|тих|тише|тишин|море|морю|питани|пляж|ближе|плавать"
+     "цена|тем|недорого|тих|тише|тишин|море|морю|питани|пляж|ближе|плавать|еда|чист"
     ]
    },
    {
-    "bot": "Поня́тно. Мне ка́жется, вам лу́чше взять второ́й. Там чи́сто и споко́йно.",
-    "botUz": "Tushunarli. Menimcha, ikkinchisini olganingiz ma'qul. U yer toza va osuda.",
+    "bot": "Поня́тно. Во второ́м оте́ле о́чень чи́сто и споко́йно, и пляж хоро́ший.",
+    "botUz": "Tushunarli. Ikkinchi mehmonxona juda toza va osuda, plyaji ham yaxshi.",
     "task": "Plyajgacha masofani so'rang: uzoqmi, necha daqiqa?",
     "a": "А пляж далеко́?",
     "alt": [
@@ -1442,8 +1447,8 @@
     ]
    },
    {
-    "bot": "Приме́рно пятна́дцать мину́т. Но путёвки покупа́ют о́чень бы́стро. Что вы реши́ли?",
-    "botUz": "Taxminan o'n besh daqiqa. Lekin yo'llanmalarni juda tez olib ketishyapti. Nimaga qaror qildingiz?",
+    "bot": "Приме́рно два́дцать мину́т. Но путёвки покупа́ют о́чень бы́стро. Что вы реши́ли?",
+    "botUz": "Taxminan yigirma daqiqa. Lekin yo'llanmalarni juda tez olib ketishyapti. Nimaga qaror qildingiz?",
     "task": "Qaroringizni ayting: bittasini tanlang yoki o'ylashga vaqt so'rang.",
     "a": "Хорошо́, я беру́ второ́й оте́ль.",
     "alt": [
@@ -1469,8 +1474,8 @@
     ]
    },
    {
-    "bot": "Договори́лись! У вас есть ещё вопро́сы?",
-    "botUz": "Kelishdik! Yana savollaringiz bormi?",
+    "bot": "Хорошо́! У вас есть ещё вопро́сы?",
+    "botUz": "Yaxshi! Yana savollaringiz bormi?",
     "task": "O'zingiz muhim deb bilgan bitta savol bering: viza, ovqat, internet, ob-havo.",
     "a": "Да. Мне нужна́ ви́за?",
     "alt": [
@@ -1489,10 +1494,16 @@
      "Когда́ мо́жно заплати́ть?",
      "Нет, спаси́бо. Всё поня́тно.",
      "Нет, спаси́бо.",
-     "Нет, вопро́сов нет."
+     "Нет, вопро́сов нет.",
+     "Кака́я там пого́да?",
+     "Кака́я пого́да в а́вгусте?",
+     "А ско́лько там дней?",
+     "Ско́лько дней?",
+     "А бассе́йн есть?",
+     "Там мо́жно пла́вать?"
     ],
     "keys": [
-     "завтрак|виз|питани|интернет|погод|когда|спасибо|нет"
+     "завтрак|виз|питани|интернет|погод|когда|спасибо|нет|дней|бассейн|плавать|можно"
     ]
    }
   ]
@@ -1506,8 +1517,8 @@
    "Nimaga qaror qildingiz va nega",
    "Suhbatdoshga savol"
   ],
-  "model": "Ле́том мы с сестро́й хоти́м пое́хать в Ту́рцию. Мы до́лго выбира́ли оте́ль. Пе́рвый нахо́дится у мо́ря, но он о́чень дорого́й. [Чем] бли́же к мо́рю, [тем] доро́же. Второ́й оте́ль [в два ра́за] деше́вле. Но есть недоста́ток: до пля́жа пятна́дцать мину́т пешко́м. Для меня́ э́то не пробле́ма. [Чем] бо́льше я хожу́, [тем] лу́чше я сплю. И там [гора́здо] ти́ше. Ле́том путёвки стано́вятся [всё] доро́же, поэ́тому мы реши́ли купи́ть их [как мо́жно] ра́ньше. Мы вы́брали второ́й оте́ль, и я о́чень рад. А како́й о́тдых нра́вится вам?",
-  "modelUz": "Yozda opam bilan Turkiyaga bormoqchimiz. Mehmonxonani uzoq tanladik. Birinchisi dengiz bo'yida, lekin juda qimmat. Dengizga qancha yaqin bo'lsa, shuncha qimmat. Ikkinchi mehmonxona ikki baravar arzon. Lekin kamchiligi bor: plyajgacha o'n besh daqiqa piyoda. Men uchun bu muammo emas. Qancha ko'p yursam, shuncha yaxshi uxlayman. U yer ancha tinch ham. Yozda yo'llanmalar borgan sari qimmatlashadi, shuning uchun ularni iloji boricha erta olishga qaror qildik. Ikkinchi mehmonxonani tanladik va men juda xursandman. Sizga qanday dam olish yoqadi?",
+  "model": "Ле́том мы с сестро́й хоти́м пое́хать в Ту́рцию. Мы до́лго выбира́ли оте́ль. Пе́рвый нахо́дится у мо́ря, но он о́чень дорого́й. [Чем] бли́же к мо́рю, [тем] доро́же. Второ́й оте́ль [в два ра́за] деше́вле. Но есть недоста́ток: до пля́жа два́дцать мину́т пешко́м. Для меня́ э́то не пробле́ма. [Чем] бо́льше я хожу́, [тем] лу́чше я сплю. И там [гора́здо] ти́ше. С ка́ждым днём путёвки стано́вятся [всё] доро́же, поэ́тому мы реши́ли купи́ть их [как мо́жно] ра́ньше. Мы вы́брали второ́й оте́ль, и я о́чень рад. А како́й о́тдых нра́вится вам?",
+  "modelUz": "Yozda opam bilan Turkiyaga bormoqchimiz. Mehmonxonani uzoq tanladik. Birinchisi dengiz bo'yida, lekin juda qimmat. Dengizga qancha yaqin bo'lsa, shuncha qimmat. Ikkinchi mehmonxona ikki baravar arzon. Lekin kamchiligi bor: plyajgacha yigirma daqiqa piyoda. Men uchun bu muammo emas. Qancha ko'p yursam, shuncha yaxshi uxlayman. U yer ancha tinch ham. Yo'llanmalar kundan kunga qimmatlashyapti, shuning uchun ularni iloji boricha erta olishga qaror qildik. Ikkinchi mehmonxonani tanladik va men juda xursandman. Sizga qanday dam olish yoqadi?",
   "rounds": [
    60,
    45,
@@ -1545,12 +1556,12 @@
   {
    "q": "Чем ___, тем ме́ньше ошиба́юсь.",
    "opts": [
-    "я повторя́ю ча́ще",
+    "я ча́сто повторя́ю",
     "ча́ще я повторя́ю",
     "повторя́ю я ча́сто"
    ],
    "a": 1,
-   "why": "чем dan keyin darrov ча́ще.",
+   "why": "чем + “-roq”: чем ча́ще я повторя́ю.",
    "rule": 2
   },
   {

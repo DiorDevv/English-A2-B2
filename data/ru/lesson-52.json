@@ -10,7 +10,7 @@
   "Aloqa yomon bo'lsa yoki boshqa odam kerak bo'lsa, nima deyishni bilasiz"
  ],
  "intro": {
-  "scene": "Iyun. Juma kuni Alining Moskvada uchrashuvi bor, lekin o'sha kuni uning ta'tili boshlanadi. U rahbari Igor Petrovichga qo'ng'iroq qilyapti.",
+  "scene": "Iyun. Kelasi juma Alining Moskvada uchrashuvi bor, lekin o'sha kuni uning ta'tili boshlanadi. U uchrashuvni ertaroq kunga ko'chirmoqchi va rahbari Igor Petrovichga qo'ng'iroq qilyapti.",
   "lines": [
    {
     "who": "A",
@@ -129,14 +129,14 @@
      "uz": "Keling, darsni chorshanbaga ko'chiraylik."
     },
     {
-     "ru": "Дире́ктор перенёс обе́д [на] пять часо́в.",
-     "uz": "Direktor tushlikni soat beshga ko'chirdi."
+     "ru": "Дире́ктор перенёс совеща́ние [на] пять часо́в.",
+     "uz": "Direktor majlisni soat beshga ko'chirdi."
     }
    ],
-   "warn": "“В пя́тницу перенесём” boshqa ma'no beradi: ko'chirish ishini juma kuni qilamiz. Yangi kun uchun на.",
+   "warn": "“В пя́тницу перенесём” chalkash eshitiladi: ko'chirish ishini juma kuni qiladigandek. Yangi kunni на bilan ayting: на пя́тницу.",
    "checks": [
     {
-     "q": "Chorshanbaga ko'chiraylik: “Дава́йте перенесём обе́д ___”.",
+     "q": "Chorshanbaga ko'chiraylik: “Дава́йте перенесём совеща́ние ___”.",
      "opts": [
       "в сре́ду",
       "на сре́ду",
@@ -234,7 +234,7 @@
     }
    ],
    "say": {
-    "uz": "Afsuski, men darsni bekor qilishimga to'g'ri keladi.",
+    "uz": "Afsuski, darsni bekor qilishimga to'g'ri keladi.",
     "a": "К сожале́нию, мне придётся отмени́ть уро́к.",
     "alt": [
      "Мне, к сожале́нию, придётся отмени́ть уро́к.",
@@ -425,7 +425,7 @@
     "ru": "Мо́жно А́нн{у}?",
     "note": "Ruslar “gaplashsam maylimi” qismini tashlab ketadi."
    },
-   "text": "Telefonda kim kerakligi “-ni” shaklida aytiladi: Мо́жно А́нну? Мо́жно И́горя Петро́вича? U yo'q bo'lsa, sizdan so'rashadi: Что переда́ть? Javob: Переда́йте, что … va oddiy gap. Kimga aytish kerakligi “-ga” shaklida: Переда́йте ему́, что я опозда́ю.",
+   "text": "Telefonda kim kerakligi “-ni” shaklida aytiladi: Мо́жно А́нну? Rasmiyroq: Позови́те (chaqiring), пожа́луйста, А́нну. U yo'q bo'lsa, sizdan so'rashadi: Что переда́ть? Javob: Переда́йте, что … va oddiy gap. Kimga aytish kerakligi “-ga” shaklida: Переда́йте ему́, что я опозда́ю.",
    "table": {
     "head": [
      "Kim gapiradi",
@@ -435,6 +435,10 @@
      [
       "siz",
       "[Мо́жно] А́нн{у}?"
+     ],
+     [
+      "siz, rasmiyroq",
+      "[Позови́те], пожа́луйста, А́нн{у}."
      ],
      [
       "u yoqdagi",
@@ -453,7 +457,7 @@
    "examples": [
     {
      "ru": "Здра́вствуйте! [Мо́жно] Тиму́р{а}?",
-     "uz": "Assalomu alaykum! Temurni mumkinmi?"
+     "uz": "Assalomu alaykum! Timurni mumkinmi?"
     },
     {
      "ru": "[Переда́йте] ей, [что] встре́чи не бу́дет.",
@@ -505,7 +509,7 @@
    "ru": "перенести́",
    "uz": "ko'chirmoq (boshqa vaqtga)",
    "g": "v",
-   "form": "перенесу́, перенесёшь; перенёс, перенесла́; jufti переноси́ть",
+   "form": "перенесу́, перенесёшь; перенёс, перенесла́; har safar: переноси́ть",
    "set": 1,
    "ex": {
     "ru": "Мы перенесли́ уро́к [на] сре́ду.",
@@ -516,7 +520,7 @@
    "ru": "отмени́ть",
    "uz": "bekor qilmoq",
    "g": "v",
-   "form": "отменю́, отме́нишь; jufti отменя́ть",
+   "form": "отменю́, отме́нишь; har safar: отменя́ть",
    "set": 1,
    "ex": {
     "ru": "Почему́ отмени́ли по́езд?",
@@ -527,7 +531,7 @@
    "ru": "назна́чить",
    "uz": "belgilamoq (vaqt)",
    "g": "v",
-   "form": "назна́чу, назна́чишь; jufti назнача́ть",
+   "form": "назна́чу, назна́чишь; har safar: назнача́ть",
    "set": 1,
    "ex": {
     "ru": "Дире́ктор назна́чил встре́чу [на] четве́рг.",
@@ -538,7 +542,7 @@
    "ru": "подтверди́ть",
    "uz": "tasdiqlamoq",
    "g": "v",
-   "form": "подтвержу́, подтверди́шь; jufti подтвержда́ть",
+   "form": "подтвержу́, подтверди́шь; har safar: подтвержда́ть",
    "set": 1,
    "ex": {
     "ru": "Подтверди́те, пожа́луйста, ваш зака́з.",
@@ -626,7 +630,7 @@
    "ru": "заряди́ть",
    "uz": "quvvatlamoq",
    "g": "v",
-   "form": "заряжу́, заря́дишь; jufti заряжа́ть",
+   "form": "заряжу́, заря́дишь; har safar: заряжа́ть",
    "set": 2,
    "ex": {
     "ru": "Где мо́жно заряди́ть телефо́н?",
@@ -637,7 +641,7 @@
    "ru": "разряди́ться",
    "uz": "quvvati tugamoq",
    "g": "v",
-   "form": "разряди́лся, разряди́лась; jufti разряжа́ться",
+   "form": "разряди́лся, разряди́лась; har safar: разряжа́ться",
    "set": 2,
    "ex": {
     "ru": "У меня́ разряди́лся телефо́н.",
@@ -647,7 +651,7 @@
   {
    "ru": "недосту́пен",
    "uz": "aloqadan tashqarida",
-   "g": "m",
+   "g": "-",
    "form": "недосту́пна, недосту́пны",
    "set": 2,
    "ex": {
@@ -735,7 +739,7 @@
   {
    "ru": "сро́чный",
    "uz": "shoshilinch",
-   "g": "m",
+   "g": "-",
    "form": "сро́чная, сро́чное; сро́чно = shoshilinch",
    "set": 4,
    "ex": {
@@ -761,8 +765,8 @@
    "form": "ko'pligi: обстоя́тельства",
    "set": 4,
    "ex": {
-    "ru": "У меня́ таки́е обстоя́тельства.",
-    "uz": "Menda vaziyat shunaqa."
+    "ru": "У меня́ измени́лись обстоя́тельства.",
+    "uz": "Vaziyatim o'zgardi."
    }
   },
   {
@@ -780,7 +784,7 @@
    "ru": "освободи́ться",
    "uz": "bo'shamoq",
    "g": "v",
-   "form": "освобожу́сь, освободи́шься; jufti освобожда́ться",
+   "form": "освобожу́сь, освободи́шься; har safar: освобожда́ться",
    "set": 4,
    "ex": {
     "ru": "Когда́ вы освободи́тесь?",
@@ -791,7 +795,7 @@
    "ru": "устра́ивать",
    "uz": "ma'qul kelmoq",
    "g": "v",
-   "form": "кого́? меня́ устра́ивает; jufti устро́ить",
+   "form": "кого́? меня́ устра́ивает; bir marta: устро́ить",
    "set": 4,
    "ex": {
     "ru": "Вас устра́ивает цена́?",
@@ -802,7 +806,7 @@
    "ru": "напо́мнить",
    "uz": "eslatmoq",
    "g": "v",
-   "form": "напо́мню, напо́мнишь; jufti напомина́ть",
+   "form": "напо́мню, напо́мнишь; har safar: напомина́ть",
    "set": 4,
    "ex": {
     "ru": "Напо́мни мне накану́не.",
@@ -1409,10 +1413,12 @@
      "Я бу́ду за́нят.",
      "Я бу́ду занята́.",
      "У меня́ мно́го рабо́ты.",
-     "У меня́ день рожде́ния."
+     "У меня́ день рожде́ния.",
+     "У сестры́ сва́дьба.",
+     "У меня́ друга́я встре́ча."
     ],
     "keys": [
-     "экзамен|заболел|болеет|болит|отпуск|врач|уезжаю|город|свадьб|родител|приезжают|командировк|дело|занят|занята|работы|рождения"
+     "экзамен|заболел|болеет|болит|отпуск|врач|уезжаю|город|свадьб|родител|приезжают|командировк|дело|занят|занята|работы|рождения|другая встреча"
     ]
    },
    {
@@ -1438,10 +1444,11 @@
      "А сейча́с слы́шно?",
      "Да, я здесь. Связь плоха́я.",
      "Меня́ слы́шно?",
-     "Вас то́же пло́хо слы́шно."
+     "Вас то́же пло́хо слы́шно.",
+     "Я вы́йду на у́лицу."
     ],
     "keys": [
-     "связь|перезвон|трубк|громче|сигнал|слышно"
+     "связь|перезвон|трубк|громче|сигнал|слышно|на улицу"
     ]
    },
    {
@@ -1481,8 +1488,8 @@
     ]
    },
    {
-    "bot": "В э́то вре́мя я на перегово́рах. А в шесть ве́чера вам удо́бно?",
-    "botUz": "Bu vaqtda muzokaradaman. Kechki oltida-chi, sizga qulaymi?",
+    "bot": "По́нял! До обе́да я на перегово́рах. В шесть ве́чера вам удо́бно?",
+    "botUz": "Tushundim! Tushgacha muzokaradaman. Kechki olti sizga qulaymi?",
     "task": "O'zingiz hal qiling: rozi bo'ling yoki rad etib, boshqa vaqt taklif qiling.",
     "a": "Да, меня́ э́то устра́ивает.",
     "alt": [
@@ -1507,16 +1514,21 @@
      "К сожале́нию, э́то вре́мя мне не подхо́дит. А в семь?",
      "Э́то по́здно. А мо́жно в пять?",
      "Э́то по́здно. Дава́йте в пять.",
-     "Нет, к сожале́нию. А е́сли у́тром?"
+     "Нет, к сожале́нию. А е́сли у́тром?",
+     "Хорошо́.",
+     "Отли́чно!",
+     "К сожале́нию, не подхо́дит.",
+     "А мо́жно в четы́ре?",
+     "Дава́йте за́втра у́тром."
     ],
     "keys": [
-     "устраивает|подходит|неудобно|да|хорошо|поздно|нет|если|пять|семь"
+     "устраивает|подходит|неудобно|да|хорошо|поздно|нет|если|пять|семь|отлично|можно|давайте"
     ]
    },
    {
-    "bot": "Договори́лись. И ещё: А́нны сейча́с нет на рабо́те. Что ей переда́ть?",
-    "botUz": "Kelishdik. Yana bir gap: Anna hozir ishda yo'q. Unga nima deb qo'yay?",
-    "task": "Hamkasbingiz Annaga biror xabar qoldiring. Nima deyishni o'zingiz tanlang.",
+    "bot": "Договори́лись. И ещё: Ната́ши сейча́с нет на рабо́те. Что ей переда́ть?",
+    "botUz": "Kelishdik. Yana bir gap: Natasha hozir ishda yo'q. Unga nima deb qo'yay?",
+    "task": "Hamkasbingiz Natashaga biror xabar qoldiring. Nima deyishni o'zingiz tanlang.",
     "a": "Переда́йте ей, что я звони́л.",
     "alt": [
      "Переда́йте ей, пожа́луйста, что я звони́л.",
@@ -1546,10 +1558,12 @@
      "Что я позвоню́ ве́чером.",
      "Переда́йте, что я позвоню́ за́втра.",
      "Скажи́те, что встре́ча в понеде́льник.",
-     "Скажи́те, что встре́ча во вто́рник."
+     "Скажи́те, что встре́ча во вто́рник.",
+     "Пусть она́ мне позвони́т.",
+     "Переда́йте, что́бы она́ мне позвони́ла."
     ],
     "keys": [
-     "передайте|скажите|перенесли|звонил|перезвоню|привет|ничего|позвоню"
+     "передайте|скажите|перенесли|звонил|перезвоню|привет|ничего|позвоню|позвонит"
     ]
    }
   ]
@@ -1563,8 +1577,8 @@
    "Qaysi kunga va soatga kelishdingiz",
    "Sizga telefon qulaymi yoki yozish, nega"
   ],
-  "model": "В пя́тницу у меня́ должна́ была́ быть встре́ча в Москве́. Но в э́тот день у меня́ начина́ется о́тпуск. Мне пришло́сь позвони́ть И́горю Петро́вичу. Снача́ла он не брал тру́бку. Пото́м он отве́тил, но бы́ло о́чень пло́хо [слы́шно]. Связь прерыва́лась, и он ничего́ не по́нял. Он поду́мал, [что] я хочу́ отмени́ть встре́чу. Я вы́шел на у́лицу и перезвони́л ему́. Я сказа́л: “Дава́йте перенесём встре́чу [на] вто́рник, [на] де́сять часо́в”. Э́то вре́мя его́ устра́ивало. Мы бы́стро договори́лись. Сейча́с я звоню́ то́лько с у́лицы, [потому́ что] там сигна́л лу́чше. А вам удо́бнее звони́ть и́ли писа́ть?",
-  "modelUz": "Juma kuni Moskvada uchrashuvim bo'lishi kerak edi. Lekin o'sha kuni ta'tilim boshlanadi. Igor Petrovichga qo'ng'iroq qilishimga to'g'ri keldi. Avval u go'shakni olmadi. Keyin javob berdi, lekin juda yomon eshitilardi. Aloqa uzilib turdi va u hech narsani tushunmadi. U meni uchrashuvni bekor qilmoqchi deb o'yladi. Men ko'chaga chiqib, unga qayta qo'ng'iroq qildim. “Keling, uchrashuvni seshanbaga, soat o'nga ko'chiraylik”, dedim. Bu vaqt unga ma'qul edi. Tez kelishib oldik. Endi faqat ko'chadan qo'ng'iroq qilaman, chunki u yerda signal yaxshiroq. Sizga qo'ng'iroq qilish qulaymi yoki yozish?",
+  "model": "В пя́тницу у меня́ должна́ была́ быть встре́ча в Москве́. Но в э́тот день у меня́ начина́ется о́тпуск. Мне пришло́сь позвони́ть И́горю Петро́вичу. Снача́ла он не брал тру́бку. Пото́м он отве́тил, но бы́ло о́чень пло́хо [слы́шно]. Связь прерыва́лась, и он ничего́ не по́нял. Он поду́мал, [что] я хочу́ отмени́ть встре́чу. Я вы́шел на у́лицу и перезвони́л ему́. Я сказа́л: “Дава́йте перенесём встре́чу [на] вто́рник, [на] де́сять часо́в”. Э́то вре́мя его́ устро́ило. Мы бы́стро договори́лись. Тепе́рь я звоню́ то́лько с у́лицы, [потому́ что] там сигна́л лу́чше. А вам удо́бнее звони́ть и́ли писа́ть?",
+  "modelUz": "Juma kuni Moskvada uchrashuvim bo'lishi kerak edi. Lekin o'sha kuni ta'tilim boshlanadi. Igor Petrovichga qo'ng'iroq qilishimga to'g'ri keldi. Avval u go'shakni olmadi. Keyin javob berdi, lekin juda yomon eshitilardi. Aloqa uzilib turdi va u hech narsani tushunmadi. U meni uchrashuvni bekor qilmoqchi deb o'yladi. Men ko'chaga chiqib, unga qayta qo'ng'iroq qildim. “Keling, uchrashuvni seshanbaga, soat o'nga ko'chiraylik”, dedim. Bu vaqt unga ma'qul bo'ldi. Tez kelishib oldik. Endi faqat ko'chadan qo'ng'iroq qilaman, chunki u yerda signal yaxshiroq. Sizga qo'ng'iroq qilish qulaymi yoki yozish?",
   "rounds": [
    60,
    45,
