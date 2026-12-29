@@ -28,13 +28,16 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .ru-name>span:first-child{color:var(--c-text-2);font-weight:450}
 .ru-line{display:block;width:100%;min-height:48px;padding:6px 0 0;border:0;background:none;text-align:left}
-.ru-line-b{display:flex;gap:4px}
+.ru-line-b{display:flex;gap:14px}
+.ru-line-g{display:flex;flex:var(--n,1);gap:4px}
 .ru-line-b i{flex:1;height:3px;background:var(--c-line)}
 .ru-line-b .is-done{background:var(--c-line-strong)}
 .ru-line-b .is-now{height:5px;margin-top:-1px;background:var(--c-accent-text)}
 .ru-line-t{display:flex;justify-content:space-between;gap:12px;margin-top:7px;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.4}
 .ru-line-t b{color:var(--c-accent-text);font-weight:650}
-.ru-track ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;padding:8px 0 12px;border-bottom:1px solid var(--c-line)}
+.ru-track{padding:8px 0 12px;border-bottom:1px solid var(--c-line)}
+.ru-track:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.ru-track h2{padding:8px 0 4px;color:var(--c-text-2);font-size:var(--fs-s);font-weight:550;font-stretch:100%;letter-spacing:0}
 .ru-track button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:var(--c-text);line-height:1.25;text-align:left}
 .ru-track button:hover span:last-child{text-decoration:underline;text-underline-offset:.3em}
 .ru-track button:disabled{color:var(--c-text-3);cursor:not-allowed}
@@ -56,6 +59,18 @@ body[data-ru-view=dars]{padding-bottom:0}
 
 .ru-meta{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px;color:var(--c-text-2);font-size:var(--fs-s)}
 .ru-main>.progress{margin-bottom:30px}
+/* Kichik yo'l: qoida kartasi bo'laklari va so'z to'plamlari */
+.ru-parts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:-16px 0 26px;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.5}
+.ru-parts b{font-weight:500}
+.ru-parts .is-done{color:var(--c-ok)}
+.ru-parts .is-now{color:var(--c-accent-text)}
+.ru-parts .is-now b{font-weight:650}
+.ru-info{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--c-accent-text);font-weight:550}
+.ru-info+.ru-scene{margin-top:12px}
+.ru-rest{margin-bottom:34px;padding-bottom:30px;border-bottom:1px solid var(--c-line)}
+.ru-rest .badge{margin-bottom:14px;font-size:var(--fs-s)}
+.ru-rest .ru-text{margin-top:16px}
+.ru-rest .ru-t{margin-top:10px}
 .ru-h{font-size:var(--fs-2xl)}
 .ru-main h2{margin-bottom:10px;font-size:var(--fs-l)}
 .ru-sub{max-width:38em;margin-top:12px;color:var(--c-text-2);font-size:19px;line-height:1.5}
@@ -179,6 +194,17 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-check:last-child{border:0}
 .ru-check-q{margin-bottom:14px;font-size:20px;font-weight:500;line-height:1.4}
 .ru-why.is-ok{color:var(--c-ok)}.ru-why.is-bad{color:var(--c-bad)}
+
+/* Harf kartalari: bosilgani butun qatorga ochiladi */
+.ru-lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:26px}
+.ru-let{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 14px;min-height:72px;padding:12px 16px;border:1px solid var(--c-line-strong);border-radius:var(--r-l);background:none;color:var(--c-text);text-align:left}
+.ru-let:hover{border-color:var(--c-text)}
+.ru-let-l{font-size:32px;font-weight:600;line-height:1.2;white-space:nowrap}
+.ru-let-s{color:var(--c-text-2);font-size:19px}
+.ru-let.is-done .ru-let-s{color:var(--c-ok)}
+.ru-let.is-open{grid-column:1/-1;border-color:var(--c-accent-text);background:var(--c-surface-2)}
+.ru-let-b{grid-column:1/-1;display:grid;gap:6px;line-height:1.45}
+.ru-let-b b{font-size:21px}
 
 /* ── So'z kartasi ── */
 .ru-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:min(380px,48vh);align-content:center;padding:28px 0;border-block:1px solid var(--c-line-strong)}
@@ -332,7 +358,6 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
   .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *){display:block;max-height:64vh;max-height:64dvh;overflow-y:auto;overscroll-behavior:contain;padding-block:18px 0;background:var(--c-surface)}
   .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *) .ru-act{background:var(--c-surface);border:0}
   .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *)>:not(.ru-act){margin-bottom:8px}
-  .ru-track ol{grid-template-columns:1fr 1fr}
   .ru-act:has(>.btn-2:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
   .ru-act>*{min-width:0;padding-inline:14px}
   .ru-act:has(>.btn-text:last-child:nth-child(n+2)){grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center}
@@ -344,6 +369,11 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
 @media(max-width:760px){
   .ru-main>.progress{margin-bottom:22px}
   .ru-sub,.ru-text,.ru-scene{font-size:18px}
+  .ru-parts{gap:4px 16px;margin:-10px 0 20px}
+  .ru-parts li:not(.is-now) b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ru-track:not([hidden]){grid-template-columns:minmax(0,1fr);max-height:70vh;overflow-y:auto}
+  .ru-track ol{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .ru-lets{grid-template-columns:1fr 1fr;gap:10px}
   .ru-q{margin:16px 0 22px}
   .ru-opts,.rut-opts{gap:10px}
   .ru-opts .option{min-height:58px}

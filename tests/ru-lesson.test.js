@@ -3,19 +3,49 @@ import { describe, it, expect, afterEach } from 'vitest';
 import fs from 'node:fs';
 import { loadApp, fakeServer, session, closeAll, settle } from './helpers/load-app.js';
 
-/* Dars ekrani haqiqiy sahifada: ru.html, haqiqiy RuCheck, RuState, RuSpeech va data/ru/lesson-6.json.
-   jsdom'da ovoz va mikrofon yo'q, shuning uchun asosiy yo'l to'liq yozma. voice: RuSpeech soxta ovoz bilan */
-const L = JSON.parse(fs.readFileSync(new URL('../data/ru/lesson-6.json', import.meta.url)));
-const plain = s => s.replace(/\u0301/g, '');
-const drills = L.drills.flatMap((g, gi) => g.items.map((it, i) => ({ type: g.type, it, key: `mashq.${gi}.${i}` })));
+/* Dars ekrani haqiqiy sahifada: ru.html, haqiqiy RuCheck, RuState, RuSpeech. Data: shu yerdagi kichik namuna (2-nashr maydonlari bilan),
+   oxirida data/ru dagi hamma haqiqiy dars. jsdom'da ovoz va mikrofon yo'q, shuning uchun asosiy yo'l to'liq yozma. voice: soxta ovoz bilan */
+const choice = (q, opts, a, why = 'Sababi shu.') => ({ q, opts, a, why });
+const check = choice('“Bankda” qanday bo\'ladi?', ['в банк', 'в ба́нке'], 1);
+const word = (ru, uz, set, form) => ({ ru, uz, g: 'm', set, form, ex: { ru: `Я [в] ба́нк{е}.`, uz: 'Men bankdaman.' } });
+const turn = (bot, a, keys = [], alt = []) => ({ bot, botUz: 'savol', task: 'Javob bering.', a, alt, keys });
+const L = {
+  id: 6, level: 'A1', title: 'Я живу́ в Ташке́нте', uz: "-da qo'shimchasi", minutes: 35, goals: ['Qayerda yashashingizni aytasiz', 'Savol berasiz'],
+  intro: { scene: 'Ikki kishi yozishyapti.', lines: [{ who: 'A', name: 'А́нна', ru: 'Я живу́ [в] Москв{е́}.', uz: 'Men Moskvada yashayman.' }, { who: 'B', name: 'Али́', ru: 'Я на рабо́те.', uz: 'Men ishdaman.' }], find: [choice('So\'z oxirida nima bor?', ['-а', '-е'], 1), choice('Oldida nima bor?', ['в', 'с'], 0)] },
+  rules: [
+    { title: '-da = в + -е', uzbek: { uz: 'Toshkent{da}', ru: '[в] Ташке́нт{е}', note: 'Ikki o\'zgarish.' }, text: 'Oldiga в, oxiriga -е.', table: { head: ['Nima?', 'Qayerda?'], rows: [['банк', '[в] ба́нк{е}'], ['Toshkent{da}', '[в] Ташке́нт{е}']] }, examples: [{ ru: 'Я [в] ба́нк{е}.', uz: 'Men bankdaman.' }], warn: 'в ni unutmang.', checks: [check, choice('Qaysi biri to\'g\'ri?', ['в шко́ле', 'шко́ле'], 0)], say: { uz: 'Men bankda ishlayman.', a: 'Я рабо́таю в ба́нке.', alt: [], why: 'в va -е.' } },
+    { title: 'Harflar', text: 'Yangi harflar.', letters: [{ l: 'Ж ж', uz: 'j', tip: 'til orqada', ex: { ru: 'журна́л', uz: 'jurnal' } }, { l: 'Ы ы', uz: 'i', tip: 'til orqaga', ex: { ru: 'ры́нок', uz: 'bozor' } }], checks: [check] },
+  ],
+  sets: ['Joylar', 'Odamlar'],
+  words: [word('банк', 'bank', 1, '[в] ба́нк{е}'), word('го́род', 'shahar', 1), word('шко́ла', 'maktab', 1), word('ры́нок', 'bozor', 1), word('врач', 'shifokor', 2), word('друг', 'do\'st', 2), word('брат', 'aka', 2), word('студе́нт', 'talaba', 2)],
+  drills: [
+    { type: 'choice', title: 'в yoki на?', desc: 'Tanlang.', items: [choice('Я живу́ ___ Ташке́нте.', ['в', 'на'], 0), choice('Я ___ рабо́те.', ['в', 'на'], 1)] },
+    { type: 'ending', title: 'Oxiri', desc: 'Yozing.', items: [{ q: 'Я рабо́таю в ба́нк___.', a: 'е', full: 'Я рабо́таю в ба́нке.', why: '-е.' }, { q: 'А́нна в шко́л___.', a: 'е', full: 'А́нна в шко́ле.', why: '-е.' }] },
+    { type: 'change', title: 'O\'zgartiring', desc: 'Yozing.', items: [{ q: 'о́фис → Я рабо́таю ...', uz: 'Men ofisda ishlayman.', a: 'Я рабо́таю в о́фисе.', alt: [], why: 'в.' }] },
+    { type: 'order', title: 'Tartib', desc: 'Tuzing.', items: [{ uz: 'Men Toshkentda yashayman.', a: 'Я живу́ в Ташке́нте.', alt: [], extra: ['на'], why: 'в.' }] },
+    { type: 'listen', title: 'Tinglang', desc: 'Yozing.', items: [{ a: 'Где ты живёшь?', uz: 'Sen qayerda yashaysan?', alt: [] }] },
+    { type: 'translate', title: 'Tarjima', desc: 'Yozing.', items: [{ uz: 'Men bankda ishlayman.', a: 'Я рабо́таю в ба́нке.', alt: [], why: 'в.' }] },
+  ],
+  chain: [{ steps: [{ ru: 'Я живу́.', uz: 'Men yashayman.', add: 'kim?' }, { ru: 'Я живу́ [в] Ташке́нт{е}.', uz: 'Men Toshkentda yashayman.', add: 'qayerda?', alt: ['В Ташке́нте я живу́.'] }, { ru: 'Сейча́с я живу́ [в] Ташке́нт{е}.', uz: 'Hozir men Toshkentda yashayman.', add: 'qachon?', alt: ['Я сейча́с живу́ в Ташке́нте.'] }] }],
+  own: [{ ask: 'Где вы живёте?', uz: 'Qayerda yashaysiz?', frame: 'Я живу́ в ___.', hints: ['в Самарка́нде'], must: ['жив'] }, { ask: 'Где вы сейча́с?', uz: 'Hozir qayerdasiz?', frame: 'Сейча́с я ___.', hints: ['до́ма'], must: ['я'] }],
+  talk: [{ scene: 'Bekat.', you: 'Siz: bankda ishlaysiz.', bot: 'О́льга', turns: [turn('Вы живёте здесь?', 'Да, я живу́ здесь.', ['да']), turn('Где вы рабо́таете?', 'Я рабо́таю в ба́нке.', ['банке'])] },
+    { scene: 'Bozor.', you: 'Siz: xaridor.', bot: 'Продаве́ц', turns: [turn('До́брый день!', 'До́брый день!')] }],
+  speech: { task: 'O\'zingiz haqingizda gapiring.', plan: ['Ism', 'Joy'], model: 'Я Али́. Я живу́ [в] Каза́н{и}. Я рабо́таю [в] ба́нк{е}.', modelUz: 'Men Aliman.', rounds: [60, 45, 30], watch: ['в bormi?', 'Oxiri -е?', 'Fe\'l mosmi?'] },
+  quiz: Array.from({ length: 10 }, (_, i) => ({ ...choice(`${i + 1}. Я ___ ба́нке.`, ['на', 'в'], 1), rule: 1 + i % 2 })),
+};
+const plain = s => s.replace(/[\u0301{}[\]]/g, '');
+const drillsOf = L => L.drills.flatMap((g, gi) => g.items.map((it, i) => ({ type: g.type, it, key: `mashq.${gi}.${i}` })));
+const drills = drillsOf(L);
 const server = () => Object.assign(fakeServer(), { intercept: c => (c.path === '/ru/progress' ? { body: c.method === 'GET' ? { data: {}, rev: 0 } : { rev: 1 } } : null) });
 const VOICE = `var said=[],calls=[],heardCb=null,recs=[];Object.assign(RuSpeech,{canSpeak:()=>true,canListen:()=>true,
   say(t,o){said.push(t);window.__end=o.onend},stop(){calls.push('stop')},free(){calls.push('free')},
   listen(o){heardCb=o;return{stop(){o.onend('',{reason:'stop'})}}},
   async record(){const h={url:null,error:null,free(){},async stop(){h.stopped=true;h.url='blob:x'+recs.length;return h.url}};recs.push(h);return h}})`;
 
+const sample = app => { app.window.__L = JSON.stringify(L); app.run("var _f=fetch;fetch=(u,o)=>/lesson-6\\.json/.test(u)?Promise.resolve({ok:true,status:200,json:async()=>JSON.parse(__L)}):_f(u,o)"); };
 async function open(step, { voice = false, storage = session(1) } = {}) {
   const app = await loadApp({ page: 'ru.html', server: server(), hash: '#bosh', storage });
+  sample(app);
   if (voice) app.run(VOICE);
   await app.advance(3000);
   await go(app, step);
@@ -52,65 +82,91 @@ function solve(app, { type: t, it }, ok = true) {
 
 afterEach(async () => { await settle(); closeAll(); });
 
+/* Bir darsni boshidan natijagacha yozma o'tadi. fail: testda birinchi savol xato */
+async function walk(app, L, fail) {
+  const drills = drillsOf(L), talks = [].concat(L.talk || []), seq = [], see = () => { if (seq.at(-1) !== step(app)) seq.push(step(app)); };
+  const ok = where => expect([where, fb(app)?.className]).toEqual([where, 'ru-fb is-ok']);
+  const leave = () => { see(); expect($(app, '[data-act="over"]')).toBeTruthy(); main(app); see(); };
+  see();
+  expect($(app, '.ru-info').textContent).toContain('qism');
+  L.intro.lines.forEach(() => main(app));
+  (L.intro.find || []).forEach(f => { pick(app, f.a); main(app); });
+  see();
+  L.rules.forEach((r, i) => {
+    if (r.uzbek || r.text) main(app);
+    if (r.letters) { r.letters.forEach((l, k) => { $(app, `.ru-let[data-i="${k}"]`).click(); expect($(app, '.ru-let.is-open').textContent).toContain(plain(l.ex.ru).slice(0, 1)); }); main(app); }
+    if (r.table?.rows?.length) main(app);
+    if (r.examples?.length || r.warn) main(app);
+    r.checks.forEach(c => { pick(app, c.a); ok(`qoida ${i}`); main(app); });
+    if (r.say) { type(app, plain(r.say.a)); main(app); ok(`qoida ${i} ayting`); main(app); }
+  });
+  see();
+  for (let left = L.words.length * 3, first = true; !$(app, '[data-act="over"]'); left--) {
+    if (!left) throw new Error("so'zlar tugamadi");
+    if ($(app, '[data-act="show"]')) { act(app, 'show'); act(app, first ? 'repeat' : 'know'); first = false; continue; }
+    const w = L.words.find(x => $(app, '.ru-card-w') ? plain(x.ru) === plain($(app, '.ru-card-w').textContent) : x.uz === $(app, '.ru-q').textContent);
+    if ($(app, '.ru-in')) { type(app, plain(w.ru)); main(app); } else $$(app, '.option').find(o => o.textContent === w.uz).click();
+    ok(w.ru); main(app);
+  }
+  leave();
+  for (const x of drills) { solve(app, x); ok(x.key); main(app); }
+  leave();
+  if (L.chain?.length) {
+    for (const c of L.chain) c.steps.forEach((s, i) => {
+      if (i) expect($(app, '.ru-in').value).toBe(plain(c.steps[i - 1].ru).replace(/[.!?]$/, '') + ' ');
+      type(app, plain(s.ru)); main(app); ok('zanjir ' + s.ru); main(app);
+    });
+    leave();
+  }
+  if (L.own?.length) { for (const o of L.own) { if ($(app, '.ru-hints button')) $(app, '.ru-hints button').click(); else type(app, 'Да, я.'); expect($(app, '.ru-in').value).not.toMatch(/_|в в/); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); } leave(); }
+  if (talks.length) { for (const t of talks.flatMap(t => t.turns)) { type(app, plain(t.a)); main(app); ok('suhbat ' + t.a); main(app); } leave(); }
+  if (L.speech) {
+    for (const s of L.speech.rounds) { main(app); await app.advance(s * 1000 + 500); expect($$(app, '.ru-tick')).toHaveLength(L.speech.watch.length); main(app); }
+    leave();
+  }
+  L.quiz.forEach((q, i) => { pick(app, fail && !i ? (q.a + 1) % q.opts.length : q.a); main(app); });
+  see();
+  return seq;
+}
+const ALL = ['kirish', 'qoida', 'sozlar', 'mashq', 'zanjir', 'ozim', 'suhbat', 'nutq', 'test', 'natija'];
+
 describe('butun dars', () => {
   it('ovoz va mikrofonsiz boshidan natijagacha yozma o\'tiladi', async () => {
     const app = await open('kirish');
-    // Kirish
-    expect($$(app, '.ru-ln')).toHaveLength(1);
+    expect($(app, '.ru-info').textContent).toBe('≈35 daqiqa, 3 qism');
     expect($(app, '.ru-side .note').textContent).toContain('ovoz');
-    for (let i = 0; i < L.intro.lines.length; i++) main(app);
-    for (const f of L.intro.find) { pick(app, f.a); main(app); }
-    expect(step(app)).toBe('qoida');
-    expect(app.window.location.hash).toBe('#dars-6/qoida');
-    // Qoida
-    for (const r of L.rules) { r.checks.forEach((c, k) => $(app, `.option[data-k="${k}"][data-i="${c.a}"]`).click()); expect($$(app, '.ru-why.is-ok')).toHaveLength(r.checks.length); main(app); }
-    // So'zlar: birinchisi takrorlashga
-    L.words.forEach((_, i) => { act(app, 'show'); act(app, i ? 'know' : 'repeat'); });
-    act(app, 'show'); act(app, 'know');
-    expect(state(app).ans['sozlar.0']).toBe('3');
-    for (let i = 0; i < 10; i++) {
-      const w = L.words.find(x => $(app, '.ru-card-w') ? plain(x.ru) === plain($(app, '.ru-card-w').textContent) : x.uz === $(app, '.ru-q').textContent);
-      if ($(app, '.ru-in')) { type(app, plain(w.ru)); main(app); } else $$(app, '.option').find(o => o.textContent === w.uz).click();
-      expect(fb(app).className).toContain('is-ok');
-      main(app);
-    }
-    expect(h1(app)).toBe("So'zlar tayyor");
-    main(app);
-    // Mashq
-    for (const x of drills) { solve(app, x); expect([x.key, fb(app).className]).toEqual([x.key, 'ru-fb is-ok']); main(app); }
-    expect($(app, '.ru-main').textContent).toContain(`${drills.length} / ${drills.length}`);
-    main(app);
-    // Zanjir
-    for (const c of L.chain) c.steps.forEach((s, i) => {
-      if (i) expect($(app, '.ru-in').value).toBe(plain(c.steps[i - 1].ru).replace(/[.!?]$/, '') + ' ');
-      type(app, plain(s.ru)); main(app); expect(fb(app).className).toContain('is-ok'); main(app);
-    });
-    main(app);
-    // O'zim haqimda
-    for (const o of L.own) { $(app, '.ru-hints button').click(); expect($(app, '.ru-in').value).not.toMatch(/_|в в/); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); }
-    main(app);
-    // Suhbat
-    for (const t of L.talk.turns) { type(app, plain(t.a)); main(app); expect(fb(app).className).toContain('is-ok'); main(app); }
-    expect(state(app).talk).toBe(100);
-    main(app);
-    // 3 marta gapirish: mikrofonsiz ham taymer ishlaydi
-    for (const s of L.speech.rounds) {
-      main(app); await app.advance(1000);
-      expect($(app, '.ru-clock').classList.contains('is-on')).toBe(true);
-      await app.advance(s * 1000);
-      expect($$(app, '.ru-tick')).toHaveLength(L.speech.watch.length);
-      main(app);
-    }
-    main(app);
-    // Test: bitta xato
-    L.quiz.forEach((q, i) => { pick(app, i ? q.a : (q.a + 1) % q.opts.length); main(app); });
-    expect(step(app)).toBe('natija');
+    expect(await walk(app, L, true)).toEqual(ALL);
     expect($(app, '.ru-score').textContent).toBe('90%');
     expect($$(app, '.ru-can li')).toHaveLength(L.goals.length);
     expect($$(app, '.ru-miss li')).toHaveLength(1);
-    expect(state(app)).toMatchObject({ step: 'natija', done: true, score: 90 });
+    expect(state(app)).toMatchObject({ step: 'natija', done: true, score: 90, talk: 100 });
+    expect(state(app).ans).toMatchObject({ 'sozlar.0': '3', 'qoida.0.s': '1', 'suhbat.2': '1' });
     main(app); await app.advance(300);
     expect(app.window.location.hash).toBe('#bosh');
+    expect(app.errors).toEqual([]);
+  }, 20000);
+
+  it('chain, own, talk, speech yo\'q dars: bosqichlar yo\'lda ham yo\'q, id satr', async () => {
+    const app = await open('kirish'), { chain, own, talk, speech, ...rest } = L, small = { ...rest, id: '0a' };
+    app.window.__S = JSON.stringify(small);
+    app.run("RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'suhbat',onStep(s){window.__step=s}})");
+    expect([step(app), app.run('__step')]).toEqual(['test', 'test']);
+    expect($(app, '.ru-name').textContent).toContain('Tayyorgarlik');
+    $(app, '[data-act="step"][data-step="kirish"]').click();
+    expect($$(app, '.ru-track button')).toHaveLength(6);
+    expect($$(app, '.ru-track-g')).toHaveLength(3);
+    expect(await walk(app, small)).toEqual(['kirish', 'qoida', 'sozlar', 'mashq', 'test', 'natija']);
+    expect(JSON.parse(app.run("JSON.stringify(RuState.lesson('0a'))"))).toMatchObject({ done: true, score: 100 });
+    expect(app.errors).toEqual([]);
+  }, 20000);
+
+  for (const f of fs.readdirSync(new URL('../data/ru/', import.meta.url)).filter(f => /^lesson-.+\.json$/.test(f))) it(`haqiqiy dars oxirigacha: ${f}`, async () => {
+    const real = JSON.parse(fs.readFileSync(new URL('../data/ru/' + f, import.meta.url))), app = await open('kirish');
+    app.window.__S = JSON.stringify(real);
+    app.run("RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'kirish'})");
+    const seq = await walk(app, real);
+    expect(seq[0] + seq.at(-1)).toBe('kirishnatija');
+    expect($(app, '.ru-score').textContent).toBe('100%');
     expect(app.errors).toEqual([]);
   }, 20000);
 
@@ -174,6 +230,64 @@ describe('mashq', () => {
     main(app);
     expect(fb(app)).toBeNull();
     expect(state(app).ans).toEqual({});
+  });
+});
+
+describe('mayda bo\'laklar', () => {
+  it('qoida kartasi bittadan ochiladi, oxirida o\'zi aytadi: xatoda sabab, keyin qayta urinish', async () => {
+    const app = await open('qoida', { voice: true }), now = () => $(app, '.ru-parts .is-now b').textContent;
+    const seen = [now()];
+    for (let i = 0; i < 2; i++) { main(app); seen.push(now()); }
+    main(app); seen.push(now()); pick(app, 0);
+    expect($(app, '.ru-next')).toBeNull();
+    pick(app, 1); main(app); pick(app, 0); main(app); seen.push(now());
+    expect(seen).toEqual(['Tushuntirish', 'Misol', 'Misol', 'Tekshiruv', 'Ayting']);
+    type(app, 'Я работаю банке'); main(app);
+    expect(fb(app).className).toContain('is-bad');
+    expect($(app, '.ru-tip').textContent).toContain('в');
+    // Ovoz bilan ham tushib qolgan в kechirilmaydi: shu qoidaning o'zi
+    act(app, 'mic'); app.run("heardCb.onresult('я работаю банке',true);heardCb.onend('я работаю банке',{reason:'silence'})"); main(app);
+    expect(fb(app).className).toContain('is-bad');
+    type(app, 'Я работаю в банке'); main(app);
+    expect(fb(app).className).toContain('is-ok');
+    expect(state(app).ans).toMatchObject({ 'qoida.0.0': '3', 'qoida.0.1': '1', 'qoida.0.s': '3' });
+    main(app); main(app);
+    $(app, '.ru-let').click();
+    expect(app.run('said.at(-1)')).toBe('ж. журна́л');
+    expect($(app, '.ru-let.is-open').textContent).toContain('til orqada');
+  });
+
+  it("so'zlar to'plam bo'yicha: kartalar, shu to'plamdan mashq, keyin keyingisi", async () => {
+    const app = await open('sozlar'), asked = [];
+    for (let i = 0; i < 4; i++) { act(app, 'show'); act(app, 'know'); }
+    expect($(app, '.ru-parts .is-now').textContent).toContain('Joylar');
+    while (!$(app, '[data-act="show"]')) { act(app, 'skip'); asked.push(+Object.keys(state(app).ans).length); main(app); }
+    expect(asked).toHaveLength(6);
+    expect(Object.keys(state(app).ans).sort()).toEqual(['sozlar.0', 'sozlar.1', 'sozlar.2', 'sozlar.3']);
+    expect($(app, '.ru-parts .is-now').textContent).toContain('Odamlar');
+    expect(state(app).at).toBe(100);
+  });
+
+  it("belgilar rangga aylanadi, matn, ovoz va aria'da qolmaydi", async () => {
+    const app = await open('kirish', { voice: true });
+    expect($(app, '.ru-dlg .ru-end').textContent).toBe('е́');
+    expect($(app, '.ru-dlg .ru-prep').textContent).toBe('в');
+    main(app); expect($(app, '.ru-dlg li:nth-child(2) mark')).toBeNull(); // belgisiz matnda taxmin yo'q
+    $(app, '.ru-say').click();
+    expect(app.run('said.at(-1)')).toBe('Я живу́ в Москве́.');
+    for (const s of ALL.slice(0, 9)) { await go(app, s); expect([s, $(app, '.ru-lesson').outerHTML.match(/[{}]|\[[а-я]/i)]).toEqual([s, null]); }
+  });
+
+  it('qism oxirida dam olish: "Bugunga yetadi" bosh sahifaga, keyingi bosqichdan davom etadi', async () => {
+    const app = await open('kirish');
+    app.run("RuState.draft(6,'sozlar',{pos:200,v:{}})"); await go(app, 'sozlar');
+    expect($(app, '.ru-rest').textContent).toContain('1-qism tugadi');
+    expect($(app, '.ru-rest').textContent).toContain("8 ta yangi so'z");
+    act(app, 'stopday'); await app.advance(300);
+    expect(app.window.location.hash).toBe('#bosh');
+    expect(state(app).step).toBe('mashq');
+    app.run("location.hash='#dars-6'"); await app.advance(500);
+    expect(step(app)).toBe('mashq');
   });
 });
 
@@ -245,7 +359,7 @@ describe('zanjir, o\'zim haqimda, suhbat', () => {
   });
 
   it("suhbatda tushunarli javob qabul, eshitilmagan so'z aytiladi; yordam bosqichma-bosqich", async () => {
-    const app = await open('suhbat', { voice: true }), T = L.talk.turns;
+    const app = await open('suhbat', { voice: true }), T = L.talk[0].turns;
     expect(app.run('said.at(-1)')).toBe(T[0].bot);
     expect($$(app, '.ru-help-i')).toHaveLength(1);
     act(app, 'help'); act(app, 'help');
@@ -272,10 +386,10 @@ describe('joy va tozalash', () => {
     let app = await open('zanjir');
     type(app, plain(L.chain[0].steps[0].ru)); main(app); main(app);
     type(app, 'Я живу в');
-    app = await app.reopen({ hash: '#dars-6/zanjir' }); await app.advance(3000);
+    app = await app.reopen({ hash: '#bosh' }); sample(app); await go(app, 'zanjir'); await app.advance(3000);
     expect($(app, '.ru-in').value).toBe('Я живу в');
     await go(app, 'mashq'); pick(app, (drills[0].it.a + 1) % 2);
-    app = await app.reopen({ hash: '#dars-6/mashq' }); await app.advance(3000);
+    app = await app.reopen({ hash: '#bosh' }); sample(app); await go(app, 'mashq'); await app.advance(3000);
     expect(fb(app).className).toContain('is-bad');
     main(app);
     expect($(app, '.ru-meta .num').textContent).toBe(`2 / ${drills.length + 1}`);
@@ -318,6 +432,7 @@ describe('test va natija', () => {
     act(app, 'rule'); await app.advance(300);
     expect(step(app)).toBe('qoida');
     expect($(app, '.ru-meta .num').textContent).toBe(`${L.quiz[0].rule} / ${L.rules.length}`);
+    expect($(app, '.ru-vs')).toBeTruthy();
     act(app, 'ret'); await app.advance(300);
     expect(fb(app).className).toContain('is-bad');
     main(app);
