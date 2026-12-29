@@ -121,7 +121,8 @@ const RuApp=(function(){
       message('clock','Tayyorlanmoqda',`"${RuCheck.plain(info.title||'')}" darsi hali ochilmagan. Tayyor bo'lgach, shu yerda paydo bo'ladi.`,homeLink);
       arrive('h1');return;
     }
-    if(!r.step){location.replace(lessonHash(r.id,RuState.lesson(r.id).step||'kirish'));return}
+    /* Saqlangan nom boshqa versiyadan bo'lishi mumkin: noma'lumi cheksiz yo'naltirmasin */
+    if(!r.step){const s=RuState.lesson(r.id).step;location.replace(lessonHash(r.id,STEPS.includes(s)?s:'kirish'));return}
     close();loading();
     const lesson=await getLesson(r.id);
     if(!live())return;
