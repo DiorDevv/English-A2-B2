@@ -169,19 +169,27 @@ const RuApp=(function(){
 
   /* ── Takrorlash (#takror) ── navbat RuState.due() dan bir marta olinadi, savol dars data'sidan topiladi */
   const RuReview=(function(){
-    let list=[],at=0,right=0,item=null,answered=false,nearUsed=false,off=null;
+    let list=[],lessons={},at=0,right=0,item=null,answered=false,nearUsed=false,off=null;
     const TASK={choice:'To\'g\'ri variantni tanlang',write:'Ruscha yozing',ending:'Qo\'shimchani yozing',listen:'Eshitganingizni yozing'};
+
+    const itemOf=d=>findItem(lessons[String(d.id)],d.key);
 
     async function start(live){
       document.title='Takrorlash | LinguaLevel';
       const due=RuState.due();
-      const lessons={};
+      lessons={};
       // Oflaynda faqat ochilgan darslar keshda bo'ladi: bori so'raladi, bittasi yo'qligi qolganiga xalaqit bermaydi
       let lost=null;
       await Promise.all([...new Set(due.map(d=>String(d.id)))].map(id=>getLesson(id).then(l=>{lessons[id]=l},e=>{lost=e})));
       if(!live())return;
-      // Mazmun o'zgarib, topilmay qolgan savol o'tkazib yuboriladi
-      list=due.map(d=>({...d,item:findItem(lessons[String(d.id)],d.key)})).filter(d=>d.item);
+      const all=due.map(d=>({...d,item:itemOf(d)}));
+      list=all.filter(d=>d.item);
+      /* Mazmun o'zgarib, topilmay qolgan savol navbatdan chiqariladi: aks holda bosh sahifadagi sonda abadiy qoladi.
+         Oflaynda emas: keshdagi eski darsda yangi savol bo'lmasligi mumkin */
+      if(navigator.onLine!==false)for(const id of Object.keys(lessons)){
+        const keys=all.filter(d=>!d.item&&String(d.id)===id).map(d=>d.key);
+        if(keys.length)RuState.drop?.(id,keys);
+      }
       at=0;right=0;
       if(!list.length&&lost)throw lost;
       if(!list.length){message('check','Hozircha takrorlaydigan savol yo\'q','Darsda xato qilgan savollaringiz vaqti kelganda shu yerda paydo bo\'ladi.',homeLink);arrive('h1');return}
@@ -264,7 +272,7 @@ const RuApp=(function(){
     }
     function end(){
       leave();
-      const again=RuState.due().length;
+      const again=RuState.due().some(itemOf); // faqat hozir so'rab bo'ladigan savol
       message('check',`${list.length} tadan ${right} ta to'g'ri`,again?'Xato qilganlaringizni hozir yana bir marta qaytarsangiz, yaxshi esda qoladi.':right===list.length?'Hammasi to\'g\'ri. Keyingi takrorlash vaqti kelganda shu yerda chiqadi.':'Xato qilganlaringiz keyinroq yana so\'raladi.',
         again?`<button type="button" class="btn" data-ru-act="retry">Yana takrorlash</button><p><a class="btn-text" href="#bosh">Bosh sahifaga</a></p>`:homeLink);
       arrive('h1');

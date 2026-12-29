@@ -39,18 +39,18 @@ router.post('/', async (req, res) => {
       `UPDATE ru_progress SET rev=rev+1, updated_at=NOW(),
          data=$2::jsonb || CASE WHEN data->'resetAt' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('resetAt',data->'resetAt') END
        WHERE user_id=$1 AND rev=$3 AND COALESCE((data->>'resetAt')::bigint,0)<=$4::bigint
-       RETURNING data, rev`,
+       RETURNING rev`,
       [req.user.id, json, rev, resetAt]
     );
     if (!rows.length && rev === 0) {
       ({ rows } = await pool.query(
         `INSERT INTO ru_progress(user_id,data,rev) VALUES($1,$2::jsonb,1)
-         ON CONFLICT(user_id) DO NOTHING RETURNING data, rev`,
+         ON CONFLICT(user_id) DO NOTHING RETURNING rev`,
         [req.user.id, json]
       ));
     }
     if (!rows.length) return res.status(409).json({ error: 'Natijalar yangilangan', ...await load(req.user.id), now: Date.now() });
-    res.json({ data: rows[0].data, rev: rows[0].rev });
+    res.json({ rev: rows[0].rev }); // data is not echoed: the client keeps its own copy and only needs the rev
   } catch (err) {
     logger.error('Ru progress save error:', err);
     res.status(500).json({ error: 'Server error' });

@@ -20,7 +20,7 @@ function ruServer() {
     if (body.rev !== s.rev || (body.data.resetAt || 0) < (s.data.resetAt || 0)) return { status: 409, body: { error: 'x', data: s.data, rev: s.rev } };
     const { resetAt, ...rest } = body.data;
     s.data = { ...rest, ...(s.data.resetAt ? { resetAt: s.data.resetAt } : {}) };
-    return { body: { data: s.data, rev: ++s.rev } };
+    return { body: { rev: ++s.rev } };
   };
   return s;
 }
@@ -47,6 +47,8 @@ async function device(server, { storage = {}, now = START, user = 1, online = tr
     if (!d.online) throw new TypeError('Failed to fetch');
     const call = { now: d.now, method: o.method || 'GET', keepalive: !!o.keepalive, auth: o.headers.Authorization, body: o.body && JSON.parse(o.body) };
     server.calls.push(call);
+    if (d.abort) throw new TypeError('aborted');
+    if (d.slow) await d.slow;
     const { status = 200, body } = structuredClone(server.handle(call)), text = JSON.stringify(body);
     return { ok: status < 300, status, text: async () => text, json: async () => JSON.parse(text) };
   };
@@ -138,6 +140,32 @@ describe('dars holati', () => {
     d.ru.answer(6, 'a', '1'); off(); d.ru.answer(6, 'b', '1');
     expect(n).toBe(1);
     expect(Object.keys(d.ru.lesson(6).ans)).toEqual(['a', 'b']);
+  });
+});
+
+describe('drop: savoli yo\'qolgan javob', () => {
+  it('navbat, javob va XP dan chiqadi; kun, ball va boshqa javoblar o\'zgarmaydi', async () => {
+    const d = await device(ruServer());
+    d.ru.answer(6, 'x', '2'); d.ru.answer(6, 'x', '3'); d.ru.answer(6, 'y', '2'); d.ru.answer(6, 'z', '1'); d.ru.finish(6, 80);
+    const { days, scores } = d.json(d.ru.summary());
+    d.now += DAY;
+    d.ru.drop(6, ['x', 'yoq', '__proto__']); d.ru.drop(7, ['x']); d.ru.drop('buzuq', ['x']); d.ru.drop(6, null);
+    expect(d.json(d.ru.due())).toEqual([{ id: 6, key: 'y' }]);
+    expect(d.json(d.ru.lesson(6))).toMatchObject({ ans: { y: '2', z: '1' }, done: true, score: 80 });
+    expect(d.json(d.ru.summary())).toEqual({ done: [6], scores, days, xp: 21 });
+    const c = d.raw().c; d.ru.drop(6, ['x']);
+    expect(d.raw().c).toBe(c); // takror chaqirish serverga yangi so'rov tug'dirmaydi
+  });
+
+  it('eski nusxasi bor qurilma bilan birlashganda qaytmaydi; yangi javob esa odatdagidek yoziladi', async () => {
+    const s = ruServer(), a = await device(s), b = await device(s);
+    a.ru.answer(6, 'x', '2'); await a.wait(31 * SEC); await b.ru.pull();
+    a.now += DAY; b.now += DAY;
+    a.ru.drop(6, ['x']); b.ru.answer(6, 'y', '1');
+    await b.wait(31 * SEC); await a.wait(31 * SEC); await b.ru.pull(); await b.wait(31 * SEC); await a.ru.pull();
+    for (const d of [a, b]) expect(d.json([d.ru.due(), d.ru.lesson(6).ans])).toEqual([[], { y: '1' }]);
+    b.ru.answer(6, 'x', '2'); b.now += DAY;
+    expect(b.json(b.ru.due())).toEqual([{ id: 6, key: 'x' }]);
   });
 });
 
@@ -318,13 +346,40 @@ describe('server bilan sinxron', () => {
     expect(posts(s)).toHaveLength(1);
   });
 
-  it('64 KB dan katta natija yopilishda ham yo\'qolmaydi', async () => {
-    const s = ruServer(), a = Object.fromEntries(Array.from({ length: 400 }, (_, i) => ['savol-' + i, ['1', START, 1]]));
-    const d = await device(s, { storage: { eng_ru: { rev: 0, dev: 'a', c: 1, s: 0, data: { lessons: { 1: { a }, 2: { a }, 3: { a }, 4: { a }, 5: { a } } } } } });
-    d.ru.answer(6, 'a', '1');
-    await d.fire(d.w, 'pagehide'); await settle();
-    expect(posts(s).some(c => c.keepalive)).toBe(false);
-    expect(Object.keys(s.data.lessons)).toHaveLength(6);
+  describe('64 KB dan katta natija', () => {
+    const a = Object.fromEntries(Array.from({ length: 400 }, (_, i) => ['savol-' + i, ['1', START, 1]]));
+    const big = { eng_ru: { rev: 0, dev: 'a', c: 1, s: 0, data: { lessons: { 1: { a }, 2: { a }, 3: { a }, 4: { a }, 5: { a } } } } };
+    const hide = async d => { d.hidden = true; await d.fire(d.w.document, 'visibilitychange'); await settle(); };
+
+    it('sahifa yashirilganda oddiy so\'rov bilan darrov ketadi', async () => {
+      const s = ruServer(), d = await device(s, { storage: big });
+      d.ru.answer(6, 'a', '1'); await hide(d);
+      expect(posts(s).map(c => c.keepalive)).toEqual([false]);
+      expect(Object.keys(s.data.lessons)).toHaveLength(6);
+      await d.wait(60 * SEC);
+      expect(posts(s)).toHaveLength(1);
+    });
+
+    it('oldingi so\'rov ketayotganda berilgan javob uning ortidan ketadi', async () => {
+      const s = ruServer(), d = await device(s, { storage: big });
+      let go; d.slow = new Promise(r => { go = r; });
+      d.ru.push(); d.ru.answer(6, 'a', '1'); await hide(d);
+      expect(posts(s)).toHaveLength(1);
+      d.slow = null; go(); await settle(); await settle();
+      expect(posts(s)).toHaveLength(2);
+      expect(s.data.lessons[6].a.a[0]).toBe('1');
+    });
+
+    it('yopilishda so\'rov uzilsa, natija keyingi ochilishda yuboriladi', async () => {
+      const s = ruServer(), d = await device(s, { storage: big });
+      d.ru.answer(6, 'a', '1'); d.abort = true; await hide(d); await d.fire(d.w, 'pagehide'); await settle();
+      expect(s.data).toEqual({});
+      const next = await device(s, { storage: d.store() });
+      expect(next.ru.lesson(6).ans.a).toBe('1');
+      await next.wait(5 * SEC);
+      expect(Object.keys(s.data.lessons)).toHaveLength(6);
+      expect(s.data.lessons[6].a.a[0]).toBe('1');
+    });
   });
 });
 

@@ -55,9 +55,9 @@ const post = (body, id = ID) => request(app).post('/ru').set('Authorization', to
 const get = (id = ID) => request(app).get('/ru').set('Authorization', token(id));
 
 describe('/ru/progress', () => {
-  it('yangi user: bo\'sh natija, rev 0; saqlash rev ni oshiradi va aynan yuborilgani qaytadi', async () => {
+  it('yangi user: bo\'sh natija, rev 0; saqlash rev ni oshiradi va faqat rev qaytaradi', async () => {
     expect((await get()).body).toMatchObject({ data: {}, rev: 0 });
-    expect((await post({ data: DATA, rev: 0 })).body).toEqual({ data: DATA, rev: 1 });
+    expect((await post({ data: DATA, rev: 0 })).body).toEqual({ rev: 1 });
     expect((await post({ data: DATA, rev: 1 })).body.rev).toBe(2);
     expect((await get()).body).toMatchObject({ data: DATA, rev: 2 });
   });
@@ -127,7 +127,8 @@ describe('admin to\'liq tozalashi', () => {
     expect((await get()).body).toMatchObject({ data: { resetAt: 5000 }, rev: 2 });
     expect((await post({ data: DATA, rev: 1 })).status).toBe(409);
     expect((await post({ data: DATA, rev: 2 })).status).toBe(409); // rev to'g'ri, lekin tozalashdan bexabar
-    expect((await post({ data: { ...DATA, resetAt: 5000 }, rev: 2 })).body).toEqual({ data: { ...DATA, resetAt: 5000 }, rev: 3 });
+    expect((await post({ data: { ...DATA, resetAt: 5000 }, rev: 2 })).body).toEqual({ rev: 3 });
+    expect((await get()).body).toMatchObject({ data: { ...DATA, resetAt: 5000 }, rev: 3 });
   });
 
   it('natijasi hali serverga yetmagan user ham tozalash belgisini oladi', async () => {
@@ -139,8 +140,10 @@ describe('admin to\'liq tozalashi', () => {
   });
 
   it('mijoz resetAt ni o\'zi o\'ylab topa olmaydi', async () => {
-    expect((await post({ data: { ...DATA, resetAt: 9e12 }, rev: 0 })).body.data).toEqual(DATA);
+    await post({ data: { ...DATA, resetAt: 9e12 }, rev: 0 });
+    expect((await get()).body.data).toEqual(DATA);
     await resetAll(pool, [ID], 5000);
-    expect((await post({ data: { resetAt: 9e12 }, rev: 2 })).body.data).toEqual({ resetAt: 5000 });
+    expect((await post({ data: { resetAt: 9e12 }, rev: 2 })).status).toBe(200);
+    expect((await get()).body.data).toEqual({ resetAt: 5000 });
   });
 });

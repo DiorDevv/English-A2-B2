@@ -15,7 +15,7 @@ const RuHome=(function(){
   /* Dars ochilib, biror ish qilinganmi */
   function started(id){
     const p=RuState.lesson(id);
-    return !!p&&!p.done&&((p.step&&p.step!=='kirish')||Number(p.at)>0||Object.keys(p.ans||{}).some(k=>k!==SKIP));
+    return !!p&&!p.done&&((p.step&&p.step!=='kirish')||Number(p.at)>0||Object.keys(p.ans||{}).length>0);
   }
   const unfinished=(course,sum)=>lessonsOf(course).filter(l=>l.ready&&!isDone(sum,l.id));
 

@@ -261,6 +261,43 @@ describe('ko\'p darsli kurs', () => {
     expect([[...$(app, '.rut-fb').classList].includes('is-ok'), text(app, '.rut-right')]).toEqual([true, 'Я живу в Ташкенте.']);
     expect($(app, '#root').textContent).not.toMatch(/[{}[\]]/);
   });
+  /* Navbat soxta: RuState.drop chaqirilgan kalitlar undan chiqadi */
+  const queue = keys => `var dropped=[],Q=${JSON.stringify(keys)};RuState.due=()=>Q.slice();RuState.review=(id,k)=>{Q=Q.filter(d=>d.key!==k)};RuState.drop=(id,ks)=>{dropped.push([String(id),[...ks]]);Q=Q.filter(d=>!(String(d.id)===String(id)&&ks.includes(d.key)))};`;
+  it('takror: mazmundan o\'chgan savollar navbatdan chiqadi, yuklanmagan darsniki va oflaynda hech narsa chiqmaydi', async () => {
+    const keys = [{ id: 6, key: 'qoida.9.9' }, { id: 6, key: 'test.99' }, { id: 6, key: 'test.0' }, { id: 7, key: 'test.0' }];
+    const app = await many(['6'], queue(keys) + 'gone=["7"];');
+    await go(app, '#takror');
+    expect(text(app, '.rut-count')).toBe('1 / 1');
+    expect(JSON.parse(app.run('JSON.stringify(dropped)'))).toEqual([['6', ['qoida.9.9', 'test.99']]]);
+    await go(app, '#bosh');
+    expect(app.run('Q.length')).toBe(2);
+    const off = await many(['6'], queue(keys));
+    await go(off, '#dars-6'); await off.setOnline(false); await go(off, '#takror');
+    expect([text(off, '.rut-count'), off.run('dropped.length')]).toEqual(['1 / 2', 0]);
+  });
+  it('takror: faqat arvoh qolsa bo\'sh ekran va son 0; "Yana takrorlash" faqat haqiqiy savol qolganda', async () => {
+    const app = await many(['6'], queue([{ id: 6, key: 'qoida.9.9' }]));
+    await go(app, '#takror');
+    expect(text(app, 'h1')).toContain('savol yo\'q');
+    await go(app, '#bosh');
+    expect(text(app, '.ruh-v')).toBe('0 ta savol');
+    // yuklanmagan dars savoli navbatda turibdi, lekin hozir so'rab bo'lmaydi
+    const one = await many(['6'], queue([{ id: 6, key: 'test.0' }, { id: 7, key: 'test.1' }]) + 'gone=["7"];');
+    await go(one, '#takror'); await click(one, '.option'); await click(one, '[data-rut=next]');
+    expect([text(one, 'h1').startsWith('1 tadan'), !!$(one, '[data-ru-act=retry]')]).toEqual([true, false]);
+    // javobdan keyin ham savol qolgan bo'lsa tugma bor
+    const more = await many(['6'], queue([{ id: 6, key: 'test.0' }]) + 'RuState.review=()=>{};');
+    await go(more, '#takror'); await click(more, '.option'); await click(more, '[data-rut=next]');
+    expect(!!$(more, '[data-ru-act=retry]')).toBe(true);
+  });
+  it('takror: arvoh savol haqiqiy RuState.drop bilan ham butunlay chiqadi, ball va kun qo\'shilmaydi', async () => {
+    const app = await many(['6'], 'RuState.answer(6,"qoida.9.9","2");var _t=__now;__now=()=>_t()+864e5;');
+    const before = app.run('JSON.stringify([RuState.summary().xp,RuState.summary().days])');
+    expect(text(app, '.ruh-v')).toBe('1 ta savol');
+    await go(app, '#takror'); await go(app, '#bosh');
+    expect([text(app, '.ruh-v'), app.run('RuState.due().length')]).toEqual(['0 ta savol', 0]);
+    expect(app.run('JSON.stringify([RuState.summary().xp,RuState.summary().days])')).toBe(before);
+  });
   it('takror: hech bir dars yuklanmasa "Qayta urinish"', async () => {
     const app = await many(['0a'], 'RuState.due=()=>[{id:7,key:"test.0"}];gone=["7"];');
     await go(app, '#takror');
@@ -301,7 +338,7 @@ describe('sw.js: dars mazmuni', () => {
     const put = (n, k, v) => { if (!stores.has(n)) stores.set(n, new Map()); stores.get(n).set(k, v); };
     let online = true;
     const env = {
-      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {} }, clients: {}, Response: class { constructor(b, o) { Object.assign(this, o); } },
+      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {} } }, clients: {}, Response: class { constructor(b, o) { Object.assign(this, o); } },
       Request: class { constructor(u) { this.url = u; } },
       fetch: async () => { if (!online) throw new TypeError('x'); return { ok: true, body: 'yangi', clone() { return 'yangi'; } }; },
       caches: { open: async n => ({ add: async q => put(n, q.url, 'pre'), put: async (q, v) => put(n, q.url, v) }), keys: async () => [...stores.keys()], delete: async n => stores.delete(n),
@@ -403,6 +440,19 @@ describe('haqiqiy dars ekrani bilan', () => {
     expect([$(app, '.ru-lesson').dataset.step, place(app)]).toEqual(['mashq', at]);
     await click(app, '[data-act=exit]');
     expect([hash(app), !!$(app, '.ru-lesson'), text(app, '.ruh-where')]).toEqual(['#bosh', false, '6-dars, Mashq bosqichida to\'xtagansiz']);
+    expect(app.errors).toEqual([]);
+  });
+
+  it('testda javob berib, Kirishga qaytib chiqilsa ham bosh sahifa va darslar ochiladi', async () => {
+    ready = ['1', '6'];
+    const app = await real('#dars-6/kirish');
+    await click(app, '[data-act=step][data-step=test]');
+    await click(app, '.option');
+    await click(app, '[data-act=step][data-step=kirish]');
+    await click(app, '[data-act=exit]');
+    expect([hash(app), !!$(app, '.ruh'), $(app, '.ruh-go .btn-text')?.getAttribute('href')]).toEqual(['#bosh', true, '#dars-6']);
+    await go(app, '#darslar');
+    expect([...app.document.querySelectorAll('.ruh-state')].map(x => x.textContent)).toContain('Davom etmoqda');
     expect(app.errors).toEqual([]);
   });
 

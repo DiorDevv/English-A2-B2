@@ -16,7 +16,7 @@ const PRECACHE=[
   '/js/ai-tutor.js?v=33','/js/router.js?v=33','/js/daily-challenge.js?v=33',
   '/js/certificate.js?v=33','/js/bottom-nav.js?v=33',
   '/css/review.css?v=33','/js/storage-migrate.js?v=33','/js/review-view.js?v=33',
-  // Rus tili kursi. Dars mazmuni (data/ru/lesson-*.json) bu yerda yo'q: birinchi ochilganda pastdagi fetch uni keshga qo'yadi
+  // Rus tili kursi. Dars mazmuni (data/ru/lesson-*.json) bu yerda yo'q: ochilgan dars pastdagi fetch orqali keshga tushadi
   '/ru.html','/css/ru.css?v=33','/css/fonts/ll-cyr.woff2','/js/course.js?v=33',
   '/js/ru/ru-check.js?v=33','/js/ru/ru-speech.js?v=33','/js/ru/ru-state.js?v=33','/js/ru/ru-lesson.js?v=33','/js/ru/ru-home.js?v=33','/js/ru/ru-app.js?v=33',
   '/data/ru/course.json',
@@ -32,6 +32,9 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil(
     caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+      // Birinchi tashrifda ochiq turgan sahifa ham shu worker orqali yuklasin: usiz u ochgan dars oflaynga saqlanmaydi.
+      // Xavfsiz: fetch avval tarmoqdan oladi, sahifalar controllerchange'da qayta yuklanmaydi
+      .then(()=>clients.claim())
   );
 });
 self.addEventListener('fetch',e=>{

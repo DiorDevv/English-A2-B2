@@ -31,6 +31,9 @@ const okSkip=v=>Array.isArray(v)&&v.length===2&&int(v[0],1)&&time(v[1]);
 const okStep=v=>Array.isArray(v)&&v.length===3&&typeof v[0]==='string'&&/^[a-z0-9-]{1,20}$/.test(v[0])&&okAt(v[1])&&time(v[2]);
 const pick=(o,ok)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>ok(k,v)));
 const isEmpty=o=>!Object.keys(o).length;
+/* Savoli endi yo'q javob (drop): xato, lekin oxirgi pog'onada va kunsiz. Boshqa yo'l bilan bunday yozuv chiqmaydi.
+   Yozuv o'chirilmaydi: o'chirilsa, boshqa qurilmadagi eski nusxasi birlashganda qaytib kelardi */
+const isDropped=v=>v[0]==='2'&&v[3]===GAPS.length;
 
 function clean(d){
   const out={lessons:{},days:{}},src=obj(d);
@@ -89,7 +92,7 @@ function trim(d,at,dev){
   const out={lessons:{},days:{}},day=dayKey(at);
   let today=0;
   for(const[id,v]of Object.entries(d.lessons)){
-    const l={},a=pick(v.a,(k,x)=>x[1]>at);
+    const l={},a=pick(v.a,(k,x)=>x[1]>at&&!isDropped(x));
     if(!isEmpty(a)){l.a=a;today+=Object.values(a).filter(x=>dayKey(x[1])===day).length}
     for(const k of ['s','f','k','x'])if(v[k]&&v[k][v[k].length-1]>at)l[k]=v[k];
     if(l.f)l.b=v.b&&v.b[1]>at?v.b:l.f;
@@ -169,7 +172,7 @@ function lesson(id){
   const l=read().data.lessons[String(id)]||{};
   return{
     step:l.s?l.s[0]:null,at:l.s?l.s[1]:0,
-    ans:Object.fromEntries(Object.entries(l.a||{}).map(([k,v])=>[k,v[0]])),
+    ans:Object.fromEntries(Object.entries(l.a||{}).filter(([,v])=>!isDropped(v)).map(([k,v])=>[k,v[0]])),
     score:l.b?l.b[0]:null,done:!!l.f,talk:l.k?l.k[0]:0,skip:!!(l.x&&l.x[0])
   };
 }
@@ -206,6 +209,17 @@ function review(id,key,ok){
     a[key]=[val,after(old&&old[1]),ok||old&&old[2]?1:0,n];
     if(n<GAPS.length)a[key].push(later(GAPS[n]));
     countDay(d,st.dev);
+  });
+}
+/* Dars mazmuni o'zgarib, savoli topilmaydigan kalitlar navbatdan va natijadan chiqadi. XP ham, kun ham qo'shilmaydi.
+   Shu kalitga keyin yangi savol qo'yilib, javob berilsa, u odatdagidek yoziladi */
+function drop(id,keys){
+  id=idOf(id);
+  if(id===null||!Array.isArray(keys))return;
+  change(d=>{
+    const a=(d.lessons[id]||{}).a||{},old=keys.map(String).filter(k=>Object.hasOwn(a,k)&&!isDropped(a[k]));
+    if(!old.length)return false;
+    old.forEach(k=>{a[k]=['2',after(a[k][1]),0,GAPS.length]});
   });
 }
 function finish(id,score){
@@ -247,7 +261,7 @@ function summary(){
     if(l.f){out.done.push(outId(id));out.xp+=XP_LESSON}
     if(l.b)out.scores[id]=l.b[0];
     // XP saqlanmaydi, natijadan hisoblanadi: qayta ishlash yoki ikki qurilma uni ikki marta bermaydi
-    out.xp+=Object.values(l.a||{}).filter(v=>v[2]).length*XP_ANSWER;
+    out.xp+=Object.values(l.a||{}).filter(v=>v[2]&&!isDropped(v)).length*XP_ANSWER;
   }
   out.done.sort((a,b)=>parseInt(a)-parseInt(b)||(String(a)<String(b)?-1:1));
   for(const[k,v]of Object.entries(d.days))out.days[k]=Object.values(v).reduce((n,x)=>n+x,0);
@@ -373,14 +387,19 @@ function push(){
   });
   return _pushing;
 }
-/* Sahifa yopilganda: keepalive so'rov. Brauzer uni ~64 KB bilan cheklaydi, kattasi oddiy yo'l bilan ketadi
-   (yopilsa uziladi, belgi qoladi va keyingi ochilishda yuboriladi) */
+/* Sahifa yopilganda: keepalive so'rov. Brauzer uni ~64 KB bilan cheklaydi, kattasi oddiy so'rov bilan ketadi:
+   sahifa yashirilganda (boshqa tab, ekran o'chishi) u tugaydi, yopilganda uzilishi mumkin. Uzilsa belgi qoladi va
+   natija keyingi ochilishda yuboriladi */
 function flushOnHide(){
   const t=gt();
   if(!t||!ownerOk()||!navigator.onLine||!isDirty())return;
   const st=read(),body=bodyOf(st);
   if(st.c===_hidden)return;
-  if(new Blob([body]).size>KEEPALIVE_MAX){push();return}
+  if(new Blob([body]).size>KEEPALIVE_MAX){
+    // Oldingi so'rov hali ketayotgan bo'lsa, unga kirmay qolgan javoblar uning ortidan darrov ketadi
+    if(_pushing)_pushing.then(()=>{if(Date.now()>=_hold)push()});else push();
+    return;
+  }
   _hidden=st.c;
   fetch(API+PATH,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body})
     .then(async r=>{
@@ -409,5 +428,5 @@ if(gt()&&_owner){
   document.addEventListener('DOMContentLoaded',()=>{pull()});
 }
 
-return{STEPS,lesson,setStep,answer,finish,talk,skip,summary,due,review,draft,pull,push,on,merge};
+return{STEPS,lesson,setStep,answer,finish,talk,skip,summary,due,review,drop,draft,pull,push,on,merge};
 })();
