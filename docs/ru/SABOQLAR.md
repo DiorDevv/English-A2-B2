@@ -1,0 +1,16 @@
+# 1-blok muharrirlari topgan xatolar: qaytarma
+1. Xato umumlashma: "odamlar haqidagi so'zlar alohida", "они́ = odamlar uchun". Qoidani yozgach, darsning o'zidagi misollarga zid emasligini tekshir.
+2. Savol tabiiy ruscha bo'lsin: "Како́й ваш телефо́н?" raqam so'rashdek eshitiladi. Har savolni "rus odam shunday so'raydimi?" deb o'qi.
+3. Personaj faktlari darslararo bir xil: Али́ Toshkentda, bozorda (на ры́нке) ishlaydi, 13-darsdan keyin ofisda; Мади́на uning opasi, maktabda o'qituvchi (28 yosh); А́нна Moskvada, shifoxonada shifokor; О́льга Toshkentda qo`shni, shifokor (врач), shifoxonada ishlaydi (1-dars).
+4. alt: faqat tabiiy variantlar, odatda 15 tagacha. Sun'iy tartiblarni ko'paytirma.
+5. Bitta javobli ikki mashq bo'lmasin; ikki javobi to'g'ri savol bo'lmasin.
+6. Istisno/ko'chish (o tushib qolishi, urg'u ko'chishi) darsda uchrasa, `why` yoki izohda bir gap bilan aytilsin.
+7. `minutes` maydoni: 45 (haqiqiy hisob; 0a, 0b: 35).
+8. Karta bitta fikr. Zich bo'lsa bo'l (ko'pi bilan 6 karta), qolganini words izohiga.
+9. Yangi so'z faqat hali o'rgatilmagani: `node scripts/ru-lint.mjs <id>` bilan tekshir (oldingi darslar data/ru da).
+10. O'quvchi jinsi: "men" gaplarida erkak/ayol shakli ikkalasi ham qabul qilinsin va `why` da aytilsin (рабо́тал/рабо́тала, до́лжен/должна́).
+11. Suhbat voqeasi mos bo`lsin: bot gapi sahnaga zid bo`lmasin (ko`chada turib "uydaman" demasin) va keyingi savolga olib borsin. Zanjir gaplari ham hayotda aytiladigan bo`lsin.
+12. "нет" faqat "yo`q" degan javob deb yozma (9-darsda нет + ... bor).
+13. Faktlar (9-darsdan): Али́ 25 yosh, oilada 4 kishi, dushanba dam oladi, mashinasi eski; Мади́на mashinasi yo'q, velosipedi bor; О́льга shanba-yakshanba dam oladi.
+14. RuCheck.check raqam va so'zni teng ko'radi ("25" = "два́дцать пять", "9:00"): raqamli variantlarni alt'ga yozma.
+15. 15-16-darslardan: Али́ endi ofisda; hamkasbi Тиму́р (Samarqanddan, akasi firma direktori); А́нна yozda Toshkentga ta'tilga keladi. "пода́рок", "чей" 15 da o'rgatiladi; "вку́сный" 7 da.
