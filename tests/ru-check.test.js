@@ -59,6 +59,28 @@ describe('check: to\'g\'ri javob rad etilmaydi', () => {
     expect(check('Это Али', 'Э́то — Али́.').ok).toBe(true);
     for (const x of ['по русски', 'по–русски', 'по - русски']) expect(check(`Я говорю ${x}`, 'Я говорю́ по-ру́сски.').ok).toBe(true);
   });
+  it.each([
+    ['В 5 часов', 'В пять часо́в.'], ['Мне 20 лет', 'Мне два́дцать лет.'], ['150 рублей', 'Сто пятьдеся́т рубле́й.'], ['Сто пятьдесят рублей', '150 рубле́й.'],
+    ['в 9:00', 'В де́вять часо́в.'], ['в девять часов', 'В 9:00.'], ['в 2:00', 'В два часа́.'], ['2 книги', 'Две кни́ги.'], ['2 000 сумов', 'Две ты́сячи су́мов.'],
+    ['2 тысячи сумов', 'Две ты́сячи су́мов.'], ['2500 сумов', 'Две ты́сячи пятьсо́т су́мов.'], ['Мне 25 лет', 'Мне два́дцать пять лет.'], ['в 9:30', 'В де́вять три́дцать.'],
+  ])('son raqamda ham, so\'zda ham: %s', (given, a) => { expect(check(given, a)).toMatchObject({ ok: true, near: false }); });
+  it('son boshqa yoki shakli xato bo\'lsa o\'tmaydi', () => {
+    for (const [given, a] of [['В 6 часов', 'В пять часо́в.'], ['Два книги', 'Две кни́ги.'], ['Одна дом', 'Оди́н дом.'], ['Две тысяч', 'Две ты́сячи.'], ['2 тысяч', 'Две ты́сячи.'], ['5 рубль', 'Пять рубле́й.'], ['20 5 лет', 'Два́дцать пять лет.']]) {
+      expect([given, check(given, a).ok, check(given, a).near]).toEqual([given, false, false]);
+    }
+    expect(check('Два книги', 'Две кни́ги.').tip).toMatch(/ayol jinsidagi.*Две кни́ги/);
+    expect(check('Один книга', 'Одна́ кни́га.').tip).toMatch(/ayol jinsida.*Одна́/);
+    expect(check('5 рубль', 'Пять рубле́й.')).toMatchObject({ tip: expect.stringMatching(/5 va undan katta.*Пять рубле́й/), diff: { given: [{ t: '5', off: false }, { t: 'рубль', off: true }] } });
+  });
+  it('"я" bilan o\'tgan zamon: alt berilsa ikkala jins ham to\'g\'ri', () => {
+    const both = { alt: ['Вчера́ я рабо́тала.'], keys: [] };
+    for (const x of ['Вчера я работал', 'Вчера я работала']) {
+      expect(check(x, 'Вчера́ я рабо́тал.', both).ok).toBe(true);
+      expect(heard(x, 'Вчера́ я рабо́тал.', both).ok).toBe(true);
+    }
+    expect(check('Вчера я работали', 'Вчера́ я рабо́тал.', both).tip).toMatch(/-л erkak, -ла ayol/);
+    expect(check('Вчера я работать', 'Вчера́ я рабо́тал.', both).tip).toMatch(/O'tgan zamon kerak/);
+  });
   it('alt va qo\'shimcha savoli', () => {
     expect(check('В Ташкенте я живу', LIVE, { alt: ['В Ташке́нте я живу́.'] }).ok).toBe(true);
     for (const x of ['е', '-е', 'E', 'e', 'Е.']) expect(check(x, 'е').ok).toBe(true);
@@ -120,6 +142,7 @@ describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
     ['Я вчера работаю', 'Я вчера́ рабо́тал.', /O'tgan zamon/],
     ['Она работал', 'Она́ рабо́тала.', /-ла ayol/],
     ['У меня нет машина', 'У меня́ нет маши́ны.', /нет маши́ны/],
+    ['у меня́ нет маши́на', 'У меня́ нет маши́ны.', /«нет» dan keyin.*нет маши́ны/],
     ['Два час', 'Два часа́.', /2, 3, 4 dan keyin/],
     ['Пять рубль', 'Пять рубле́й.', /5 va undan katta/],
     ['Я из Ташкент', 'Я из Ташке́нта.', /«из» dan keyin/],

@@ -50,9 +50,10 @@ function latin(s){
 
 /* ── Taqqoslash ── */
 /* Matn → {shown: bo'shliq bilan ajratilgan asl so'zlar, list: [{w, src}]}. "по-ру́сски" ikki so'z, bitta asl so'z */
+const oclock=t=>t.replace(/(\d{1,2}):00(?!\d)/g,(_,h)=>`${Number(h)} ${/^0?1$|^21$/.test(h)?'час':/^(0?[234]|2[234])$/.test(h)?'часа':'часов'}`); // 9:00 = 9 часо́в
 function tokens(text){
   const shown=clean(text).trim().split(/\s+/).filter(Boolean);
-  return{shown,list:shown.flatMap((t,src)=>norm(t).split(' ').filter(Boolean).map(w=>({w,src})))};
+  return{shown,list:shown.flatMap((t,src)=>norm(oclock(t)).split(' ').filter(Boolean).map(w=>({w,src})))};
 }
 const joined=t=>t.list.map(x=>x.w).join(' ');
 const bare=t=>String(t||'').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\u0301]+$/gu,'');
@@ -143,6 +144,7 @@ const phrase=(r,from,to)=>r.shown.slice(r.list[from].src,r.list[to].src+1).map(b
 
 /* Yolg'on sabab aytishdan ko'ra jim turiladi: gapning o'zida dalil bo'lsagina izoh beriladi */
 const FORMS={'я':'меня мне мной мною','ты':'тебя тебе тобой','он':'его ему им него нему ним нем','она':'ее ей нее ней','мы':'нас нам нами','вы':'вас вам вами','они':'их им ими них ним ними'};
+const ONE={'один':'m','одна':'f','одно':'n'};
 const WHO_GENDER={'он':'m','она':'f','оно':'n','они':'pl'};
 /* "я" shaklida o'zak undoshi almashadigan fe'llar */
 const SHIFT={'люблю':'люб','вижу':'вид','сижу':'сид','хожу':'ход','езжу':'езд','готовлю':'готов','куплю':'куп','сплю':'сп','прошу':'прос','пишу':'пис','плачу':'плат','встречу':'встрет'};
@@ -170,6 +172,8 @@ function endingTip(g,r,i,j){
   const count=/^\d+$/.test(head)?Number(head):Object.hasOwn(NUMBER,head)?NUMBER[head]:null;
   const changes=at>=0||none||count!==null;
 
+  if((a==='два'&&b==='две')||(a==='две'&&b==='два'))return b==='две'?`«Две» ayol jinsidagi so'z bilan keladi: ${phrase(r,j,Math.min(j+1,r.list.length-1))}.`:`«Два» erkak va o'rta jinsdagi so'z bilan keladi: ${phrase(r,j,Math.min(j+1,r.list.length-1))}.`;
+  if(ONE[a]&&ONE[b])return`Bu yerdagi so'z ${GENDER_UZ[ONE[b]]}, shuning uchun «${right}».`;
   if(a==='нет'&&b==='не')return`Inkorda so'z oldiga «не» qo'yiladi. «Нет» — "yo'q" degan javob.`;
   if((a==='кто'&&b==='что')||(a==='что'&&b==='кто'))return'«Кто» = kim (odam), «что» = nima (narsa).';
   if(WHO_GENDER[a]&&WHO_GENDER[b])return`Bu yerda gap ${GENDER_UZ[WHO_GENDER[b]].replace(/ \(.*/,'')}gi so'z yoki odam haqida: «${right}».`.replace("ko'plikdagi so'z yoki odam","bir nechta odam yoki narsa");
@@ -326,24 +330,24 @@ function check(given,{a,alt=[],q,full}={}){
   const text=String(given??''),answers=[a,...(alt||[])].filter(x=>x!=null&&norm(x)).map(String);
   const g=tokens(text),key=joined(g);
   const accepted=[...answers,...wholeForms(q,full,String(a??''))];
-  const hit=key&&accepted.find(x=>norm(x)===key);
+  const hit=key&&accepted.find(x=>{const r=tokens(x);return joined(r)===key||joined(matchNumbers(g,r))===joined(r)});
   if(hit)return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(hit).shown.map(t=>({t,off:false}))},tip:''};
   if(!key||!answers.length)return{ok:false,near:false,diff:{given:[],right:tokens(answers[0]).shown.map(t=>({t,off:true}))},tip:'Javob hali yozilmagan.'};
 
   let best=null;
   answers.forEach(x=>{
-    const r=tokens(x),al=align(g.list,r.list),far=distance(key,joined(r));
-    if(!best||al.cost<best.al.cost||(al.cost===best.al.cost&&far<best.far))best={r,al,far};
+    const r=tokens(x),mine=matchNumbers(g,r),al=align(mine.list,r.list),far=distance(joined(mine),joined(r));
+    if(!best||al.cost<best.al.cost||(al.cost===best.al.cost&&far<best.far))best={r,al,far,mine};
   });
-  const {r,al,far}=best;
-  const diff={given:mark(g,al.ops,0,g,r),right:mark(r,al.ops,1,g,r)};
+  const {r,al,far,mine}=best;
+  const diff={given:mark(mine,al.ops,0,mine,r),right:mark(r,al.ops,1,mine,r)};
   if(latin(text))return{ok:false,near:false,diff,tip:latinTip(text,answers)};
   /* Faqat qo'shimcha yozilgan: sabab butun gapga qo'yib ko'riladi */
   if(typeof q==='string'&&/[\p{L}\u0301]_{2,}/u.test(q)&&g.list.length===1&&key.length<=4){
     const g2=tokens(q.replace(BLANK,bare(text))),r2=tokens(full||q.replace(BLANK,bare(a)));
     return{ok:false,near:false,diff,tip:explain(g2,r2,align(g2.list,r2.list).ops).tip};
   }
-  const {tip,grammar}=explain(g,r,al.ops);
+  const {tip,grammar}=explain(mine,r,al.ops);
   return{ok:false,near:!grammar&&far===1&&joined(r).length>2,diff,tip};
 }
 
@@ -386,16 +390,33 @@ function numbers(list){
     const digits=/^\d+$/.test(x.w),v=digits?Number(x.w):Object.hasOwn(NUMBER,x.w)?NUMBER[x.w]:null;
     if(v===null){open=null;out.push(x);return}
     const sum=open?Number(open.w):0;
-    if(open&&v===1000&&!digits&&sum>0&&sum<1000){open.w=String(sum*1000);open.last=1000;return}
-    if(open&&digits&&open.digits&&x.w.length===3){open.w+=x.w;return}
-    if(open&&!digits&&!open.digits&&v>0&&v<open.last&&(open.last>=100?v<open.last:open.last>=20&&v<10)){open.w=String(sum+v);open.last=v;return}
-    open={w:String(v),src:x.src,last:v,digits};
+    const join=w=>{open.w=String(w);open.parts.push(x)};
+    if(open&&v===1000&&!digits&&sum>0&&sum<1000){join(sum*1000);open.last=1000;open.digits=false;return}
+    if(open&&digits&&open.digits&&x.w.length===3){join(open.w+x.w);return}
+    if(open&&digits&&open.last===1000&&!open.digits&&v>0&&v<1000){join(sum+v);open.last=1;return}
+    if(open&&!digits&&!open.digits&&v>0&&v<open.last&&(open.last>=100?v<open.last:open.last>=20&&v<10)){join(sum+v);open.last=v;return}
+    open={w:String(v),src:x.src,last:v,digits,parts:[x]};
     out.push(open);
   });
   return out;
 }
 const QUESTION=setOf('где куда откуда когда почему кто что сколько как');
 const PRONOUN=/^(я|ты|он|она|оно|мы|вы|они)$/;
+/* Yozma javobda "5" = "пять": o'quvchi yozgan son kutilgan yozuvga keltiriladi. Ikkalasi ham so'z bilan bo'lsa tegilmaydi:
+   два/две, ты́сячи/ты́сяч farqi xatoligicha qoladi */
+const DIGIT=/^\d+$/;
+function matchNumbers(g,r){
+  const free=numbers(r.list).filter(x=>x.parts);
+  const list=numbers(g.list).flatMap(x=>{
+    if(!x.parts)return[x];
+    const at=free.findIndex(y=>{
+      const theirs=y.parts.map(z=>z.w),spelled=theirs.filter(w=>!DIGIT.test(w)),mine=x.parts.map(z=>z.w).filter(w=>!DIGIT.test(w));
+      return Number(y.w)===Number(x.w)&&(mine.length<x.parts.length||spelled.length<theirs.length)&&(!spelled.length||mine.every(w=>spelled.includes(w)));
+    });
+    return at<0?x.parts:free.splice(at,1)[0].parts.map(z=>({w:z.w,src:x.src}));
+  });
+  return{shown:g.shown,list};
+}
 const FILLERS=/^(ну+|э+|а{2,}|э+м+|м+|хм+|вот|значит|типа|короче)$/;
 const spoken=text=>{
   const t=tokens(String(text??'').replace(/(\d+):00/g,'$1 часов').replace(/(\d)[ \u00A0](?=000(?!\d))/g,'$1'));
