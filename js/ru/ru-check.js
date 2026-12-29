@@ -56,6 +56,8 @@ function tokens(text){
   return{shown,list:shown.flatMap((t,src)=>norm(oclock(t)).split(' ').filter(Boolean).map(w=>({w,src})))};
 }
 const joined=t=>t.list.map(x=>x.w).join(' ');
+/* Gapning k-so'zi, urg'usi bilan, tinishsiz */
+const said=(t,k)=>bare(t.shown[t.list[k].src]);
 const bare=t=>String(t||'').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\u0301]+$/gu,'');
 
 /* Harflar farqi; yonma-yon ikki harf almashsa ham bitta xato */
@@ -158,20 +160,15 @@ const BEFORE_INF=/^(хочу|хоче|хоти|могу|може|можно|не
 const DESCRIBES=/(.ыми|.ими|ый|ий|ой|ая|яя|ое|ее|ые|ие|ую|юю|ого|его|ых|их|ому|ему|ом|ем)$|^(мо|тво|сво)[йяеиюё]$|^(наш|ваш)[аеиу]?$|^эт(от|а|о|и|у)$/;
 
 /* Yurish fe'llari: piyoda/ulovda va hozir bir tomonga/doim. Bitta harf farq qilsa ham (идём — е́дем) bu imlo emas, ma'no */
-const TRAVEL=[
-  [/^(ид(у|ешь|ет|ем|ете|ут)|идти|ш[её]л|шл[аи])$/,'foot','once'],[/^(ед(у|ешь|ет|ем|ете|ут)|ехать|ехал[аи]?)$/,'ride','once'],
-  [/^(хожу|ход(ишь|ит|им|ите|ят|ить)|ходил[аи]?)$/,'foot','often'],[/^(езжу|езд(ишь|ит|им|ите|ят|ить)|ездил[аи]?)$/,'ride','often'],
-  [/^(пойд(у|ешь|ет|ем|ете|ут)|пойти|пош[её]л|пошл[аи])$/,'foot','start'],[/^(поед(у|ешь|ет|ем|ете|ут)|поехать|поехал[аи]?)$/,'ride','start'],
-  [/^(прид(у|ешь|ет|ем|ете|ут)|прийти|приш[её]л|пришл[аи])$/,'foot','come'],[/^(приед(у|ешь|ет|ем|ете|ут)|приехать|приехал[аи]?)$/,'ride','come']];
 function travelTip(a,b,right){
-  const x=TRAVEL.find(([re])=>re.test(a)),y=TRAVEL.find(([re])=>re.test(b));
-  if(!x||!y||x===y)return'';
+  const kind=w=>{const m=moveOf(w);return m&&/^(foot|ride)$/.test(m.root)&&(!m.pre||(!m.often&&/^(по|при)$/.test(m.pre)))?[0,m.root,m.pre||(m.often?'often':'once')]:null},x=kind(a),y=kind(b);
+  if(!x||!y||String(x)===String(y))return'';
   const how=x[1]!==y[1]?" Piyoda: идти́, ulovda: е́хать.":'',when=x[2]!==y[2]&&/once|often/.test(x[2])&&/once|often/.test(y[2])?" Hozir bir tomonga: иду́, е́ду. Doim yoki borib-kelish: хожу́, е́зжу.":'';
   return how||when?`Bu yerda «${right}» kerak.${how}${when}`:'';
 }
 /* ── A2: old qo'shimchali harakat fe'llari ── "вы́шел" → {pre:'вы', root:'foot', often:false, past:'л'} */
 const PRE='(при|у|во|в|вы|пере|до|подо|под|ото|от|зо|за|про|по|со|с)?ъ?';
-const MOVE=[['foot',0,'(?:шел|шл[аио]|й?ти|й?д(?:у|ешь|ет|ем|ете|ут)|йд(?:и|ите))'],['foot',1,'(?:хожу|ход(?:ишь|ит|им|ите|ят|ить|ил[аио]?|и))'],['ride',0,'(?:ехал[аио]?|ехать|ед(?:у|ешь|ет|ем|ете|ут))'],['ride',1,'(?:езжа(?:ю|ешь|ет|ем|ете|ют|ть|л[аио]?|й|йте)|езжу|езд(?:ишь|ит|им|ите|ят|ить|ил[аи]?))'],
+const MOVE=[['foot',0,'(?:ид(?:у|ешь|ет|ем|ете|ут|ти)|шел|шл[аио]|й?ти|й?д(?:у|ешь|ет|ем|ете|ут)|йд(?:и|ите))'],['foot',1,'(?:хожу|ход(?:ишь|ит|им|ите|ят|ить|ил[аио]?|и))'],['ride',0,'(?:ехал[аио]?|ехать|ед(?:у|ешь|ет|ем|ете|ут))'],['ride',1,'(?:езжа(?:ю|ешь|ет|ем|ете|ют|ть|л[аио]?|й|йте)|езжу|езд(?:ишь|ит|им|ите|ят|ить|ил[аи]?))'],
   ['fly',0,'(?:лете(?:л[аио]?|ть)|лечу|лет(?:ишь|ит|им|ите|ят))'],['fly',1,'лета(?:ю|ешь|ет|ем|ете|ют|ть|л[аио]?)'],['carry',0,'нес(?:у|ешь|ет|ем|ете|ут|ти|л[аио]|и|ите)?'],['carry',1,'(?:ношу|нос(?:ишь|ит|им|ите|ят|ить|ил[аио]?))'],
   ['drive',0,'вез(?:у|ешь|ет|ем|ете|ут|ти|л[аио]|и|ите)?'],['drive',1,'воз(?:ишь|ит|им|ите|ят|ить|ил[аио]?)'],['lead',0,'(?:вел[аио]?|вести|вед(?:у|ешь|ет|ем|ете|ут|и|ите))'],['lead',1,'вод(?:ишь|ит|им|ите|ят|ить|ил[аио]?)']].map(([root,often,re])=>({root,often:!!often,re:new RegExp(`^${PRE}${re}$`)}));
 const PRE_SAME={'во':'в','подо':'под','ото':'от','зо':'за','со':'с'};
@@ -194,6 +191,7 @@ function moveTip(a,b,right){
     if(!mean[y.pre])return'';
     return`Bu yerda «${right}» kerak: ${y.pre}- — ${mean[y.pre]}${x.root!==y.root?', '+WAY_UZ[y.root]:''}.${mean[x.pre]?` ${x.pre[0].toUpperCase()+x.pre.slice(1)}- esa ${mean[x.pre]}.`:''}`;
   }
+  if(x.root!==y.root&&isCarry(y)&&/^(пере|про|по|за|под)$/.test(y.pre))return''; // "перевёл де́ньги, перенёс встре́чу": ko'chma ma'no
   if(x.root!==y.root)return isCarry(y)?`Bu yerda «${right}» kerak. Нести́ — qo'lda, везти́ — ulovda, вести́ — odam yoki hayvonni yetaklab.`
     :y.pre==='пере'?`Bu yerda «${right}» kerak. Ko'chani piyoda kesib o'tish: перейти́, yangi uyga ko'chish: перее́хать.`
     :`Bu yerda «${right}» kerak. Piyoda: идти́, ulovda: е́хать${x.root==='fly'||y.root==='fly'?', uchib: лете́ть':''}.`;
@@ -248,7 +246,7 @@ function aspectTip(a,b,words,j,right,r){
   if(INF.test(b)&&INF.test(a)){
     const k=words.slice(0,j).findLastIndex(w=>START.test(w)||DONE.test(w)||w==='нельзя'),A=aspectOf(a),B=aspectOf(b),pair=A&&B&&A.n===B.n&&A.done!==B.done,PRE=/^(с|за|по|при|на|вы|про|от|вы|у)$/;
     if(k>=0&&j-k<=3&&!words.slice(k+1,j).some(w=>INF.test(w))){
-      const w=words[k],name=bare(r.shown[r.list[k].src]).toLowerCase();
+      const w=words[k],name=said(r,k).toLowerCase();
       const more=pair?A.done:a.endsWith(b)&&PRE.test(a.slice(0,-b.length)),less=pair?B.done:b.endsWith(a)&&PRE.test(b.slice(0,-a.length));
       if(w==='нельзя'){if(more||less)return`Нельзя́ + jarayon so'zi: mumkin emas, taqiq. Нельзя́ + natija so'zi: iloji yo'q. Bu yerda «${right}».`}
       else if(START.test(w)&&more)return`«${name}» dan keyin faqat jarayon so'zi keladi: «${right}».`;
@@ -256,6 +254,7 @@ function aspectTip(a,b,words,j,right,r){
     }
   }
   const x=aspectOf(a),y=aspectOf(b);
+  if(/^(при(шлось|дется)|хочется|хотелось)$/.test(words[j-1])&&infForm(a)&&infForm(b))return''; // ikkala tur ham bo'laveradi
   if(!x||!y||x.n!==y.n||(/(ть|чь|ти)$/.test(a)&&!/(ть|чь|ти)$/.test(b)))return'';
   const before=words.slice(Math.max(0,j-3),j);
   if(x.done&&!y.done){
@@ -345,7 +344,7 @@ const ORDINAL={'первого':1,'второго':2,'третьего':3,'че�
 function compareTip(g,r,missing,extra){
   const G=g.list.map(x=>x.w),W=r.list.map(x=>x.w),c=W.findIndex(w=>isCompare(w));
   if(c<0)return'';
-  const word=(t,k)=>bare(t.shown[t.list[k].src]),chem=W.indexOf('чем',c),gc=G.findIndex(w=>isCompare(w)),wrong=gc>=0&&/^(из|от|с|до)$/.test(G[gc+1]||'')?gc+1:-1;
+  const word=said,chem=W.indexOf('чем',c),gc=G.findIndex(w=>isCompare(w)),wrong=gc>=0&&/^(из|от|с|до)$/.test(G[gc+1]||'')?gc+1:-1;
   if(extra.some(i=>G[i]==='более'&&isCompare(G[i+1]||'')))return`«Бо́лее» ortiqcha: «${word(r,c)}» ning o'zida "-roq" ma'nosi bor.`;
   if(wrong>=0&&extra.includes(wrong)){
     if(chem>=0&&!G.includes('чем'))return`Qiyosda "-dan" «${G[wrong]}» emas, «чем» bilan aytiladi: ${phrase(r,chem,Math.min(chem+1,W.length-1))}.`;
@@ -360,7 +359,7 @@ function halfTip(a,b,W,j,r){
   const mine=ORDINAL[a]||NUMBER[a]||(/^\d+$/.test(a)?Number(a):0),full=phrase(r,j-1,j);
   if(!mine||mine>12)return'';
   if(mine%12===ORDINAL[b]-1)return`Ruschada keyingi soat aytiladi: ${full}.`;
-  return ORDINAL[a]?'':`«${bare(r.shown[r.list[j-1].src])}» dan keyin tartib son -ого bilan keladi: ${full}.`;
+  return ORDINAL[a]?'':`«${said(r,j-1)}» dan keyin tartib son -ого bilan keladi: ${full}.`;
 }
 /* Odam oldiga к, odam oldida у */
 const PERSON=/^(врач|доктор|друг|друз|брат|сест|мам|пап|родител|директор|начальник|сосед|учител|бабушк|дедушк|коллег|анн[аеуы]|али$|ольг|мадин|тимур|стоматолог|терапевт|клиент|мастер|парикмахер|дяд|тет[яеию]|сын|доч|муж|жен|подруг|адвокат|нотариус|менеджер|сотрудник|нему|ней|ним|них|нее|него|мне|меня|тебе|тебя|нам|нас|вам|вас)/;
@@ -387,7 +386,7 @@ function manyTip(a,b,words,j,at,head,right,r){
   if(t==='in')return/^(в|во|на)$/.test(prep)?`Qayerda? savoliga ko'plikda -ах/-ях: ${full}.`:/^(о|об)$/.test(prep)?`"Haqida" ma'nosida ko'plikda -ах/-ях: ${full}.`:'';
   if(t==='with'){
     if(/^(с|со)$/.test(prep))return`"Bilan" ma'nosida ko'plikda -ами/-ями${/ьми$/.test(b)?' (де́ти, лю́ди: -ьми)':''}: ${full}.`;
-    if(/^(под|над|за|перед|между)$/.test(prep)||(!prep&&WITHOUT_S.test(head)))return`«${prep?bare(r.shown[r.list[at].src]).toLowerCase():bare(r.shown[r.list[words.lastIndexOf(head,j)].src])}» dan keyin ko'plikda -ами/-ями: ${full}.`;
+    if(/^(под|над|за|перед|между)$/.test(prep)||(!prep&&WITHOUT_S.test(head)))return`«${prep?said(r,at).toLowerCase():said(r,words.lastIndexOf(head,j))}» dan keyin ko'plikda -ами/-ями: ${full}.`;
     return'';
   }
   if(/^(к|ко|по)$/.test(prep))return`«${prep}» dan keyin ko'plikda -ам/-ям: ${full}.`;
@@ -458,13 +457,13 @@ function wholeTip(g,r){
   const d=W.findIndex((w,k)=>w==='друг'&&PREPS.has(W[k+1])&&/^друг/.test(W[k+2]||''));
   if(d>=0){const e=G.findIndex((w,k)=>w==='друг'&&/^друг/.test(G[k+1]||''));if(e>=0)return`"Bir-biri" da predlog o'rtaga tushadi: ${phrase(r,d,d+2)}.`}
   const no=W.indexOf('не'),NI=/^ни(кто|что|кого|чего|кому|чему|кем|чем|когда|где|куда|как(ой|ая|ое|ие|ого|ому|им|их|ую|ом))?$/,own=G.find(w=>NI.test(w)&&W.includes(w));
-  if(no>=0&&own&&!G.includes('не')&&!G.includes('нет')&&no+1<W.length)return`Ruschada ham ikki inkor kerak: «${bare(r.shown[r.list[W.indexOf(own)].src]).toLowerCase()}» bor gapda fe'l oldiga «не» qo'yiladi: ${phrase(r,no,no+1)}.`;
+  if(no>=0&&own&&!G.includes('не')&&!G.includes('нет')&&no+1<W.length)return`Ruschada ham ikki inkor kerak: «${said(r,W.indexOf(own)).toLowerCase()}» bor gapda fe'l oldiga «не» qo'yiladi: ${phrase(r,no,no+1)}.`;
   const c=W.indexOf('чтобы');
   if(c>=0&&!G.includes('чтобы')){
     const f=G.findIndex((w,k)=>w==='для'&&infForm(G[k+1]||''));
     if(f>=0&&infForm(W[c+1]||'')&&!W.includes('для'))return`«Для» dan keyin fe'l kelmaydi. Fe'l oldida «что́бы»: ${phrase(r,c,c+1)}.`;
     if(G.includes('что')&&!W.includes('что'))return"Istak, iltimos yoki maqsad aytilganda «что» emas, «что́бы» keladi. «Что» faqat xabar uchun.";
-    if(/^хо(ч|т)/.test(W[c-1]||'')&&G.includes(W[c-1])&&!G.includes('что')&&pastForm(W.slice(c+1).find(w=>pastForm(w))||''))return`Boshqa odam qilishini istasangiz: ${bare(r.shown[r.list[c-1].src]).toLowerCase()}, что́бы ... -л.`;
+    if(/^хо(ч|т)/.test(W[c-1]||'')&&G.includes(W[c-1])&&!G.includes('что')&&pastForm(W.slice(c+1).find(w=>pastForm(w))||''))return`Boshqa odam qilishini istasangiz: ${said(r,c-1).toLowerCase()}, что́бы ... -л.`;
   }
   if(c<0&&G.includes('чтобы')&&W.includes('что')&&!G.includes('что'))return'«Что» xabar uchun (bor narsa), «что́бы» esa istak va maqsad uchun. Bu yerda «что».';
   /* кото́рый: predlogi va ortiqcha "u" */
@@ -476,7 +475,7 @@ function wholeTip(g,r){
       const tail=again>0&&PREPS.has(G[again-1])&&samePrep(G[again-1],pr)?` «${shownG(again-1,again)}» esa ortiqcha.`:'';
       return`Predlog «кото́рый» ning oldida turadi: ${phrase(r,kr-1,kr)}.${tail}`;
     }
-    if(!pr&&pg&&!W.includes(pg))return`Bu yerda «${bare(r.shown[r.list[kr].src])}» oldiga predlog qo'yilmaydi.`;
+    if(!pr&&pg&&!W.includes(pg))return`Bu yerda «${said(r,kr)}» oldiga predlog qo'yilmaydi.`;
     if(again>0&&G.length===W.length+1)return`«Кото́рый» ning o'zi "u" o'rnida turibdi, «${shownG(again,again)}» ortiqcha.`;
   }
   const has=(T,...x)=>T.findIndex((w,k)=>x.every((y,n)=>T[k+n]===y));
@@ -502,7 +501,7 @@ function wholeTip(g,r){
 
 /* Bir xil o'zak, boshqa qo'shimcha → izoh; qo'shimcha xato, lekin sababi noaniq → ''; qo'shimchaga aloqasi yo'q → null */
 function endingTip(g,r,i,j){
-  const a=g.list[i].w,b=r.list[j].w,right=bare(r.shown[r.list[j].src]);
+  const a=g.list[i].w,b=r.list[j].w,right=said(r,j);
   const words=r.list.map(x=>x.w),near=prepBefore(r.list,j),pair=near<0&&words[j-1]==='и'?words.lastIndexOf('между',j-2):-1,at=pair>=0&&j-pair<6?pair:near,h=headBefore(r.list,j),head=h>=0?words[h]:'';
   /* "Нет, ..." javob, "нет маши́ны" esa yo'qlik */
   const none=head==='нет'&&!/[,.!]$/.test(r.shown[r.list[h].src]);
@@ -514,16 +513,22 @@ function endingTip(g,r,i,j){
     const lack=words.includes('у')||r.list.slice(j+1,j+4).some(x=>/[аяыи]$/.test(x.w)&&!WORDS_ALONE.has(x.w)&&!/ли$/.test(x.w));
     if(lack)return`Yo'q narsa haqida doim ${b==='было'?'«не́ было»':'«не бу́дет»'}, narsaning rodi va soniga qaramaydi.`;
   }
+  if(Object.hasOwn(OBLIQUE,b)&&!(at>=0&&/^(из|от|до|без|для|у|с|со|около|после)$/.test(words[at])&&/и$/.test(b)))return'';
+  /* "сде́лала — сде́лана", "закры́л — закры́т": ega va ish almashadi, imlo emas */
+  if((/(а|я|е)н[аоы]?$/.test(b)||/(кры|мы|би|ня|зя|де)т[аоы]?$/.test(b))&&/л[аои]?$/.test(a)&&samePrefix(a,b)>=Math.max(3,b.replace(/[аоы]$/,'').length-1))return'';
+  if(/л[аои]?с[ья]$/.test(a)&&/тся$/.test(b)&&samePrefix(a,b)>2)return'';
   const late=clauseTip(a,b,words,j,right,r);
   if(late)return late;
   const many=manyTip(a,b,words,j,at,head,right,r);
   if(many)return many;
   const way=moveTip(a,b,right)||standTip(a,b,right);
   if(way)return way;
+  const from=moveOf(a),into=moveOf(b);
+  if(from&&into&&from.root!==into.root&&isCarry(from)&&isCarry(into))return''; // "перевёз — перевёл": imlo emas
   if(((QUANTITY.test(head)&&!/^во?$/.test(words[h-1]||''))||none)&&!modOf(a)&&!modOf(b)?.sure&&((samePrefix(a,b)>1&&a!==b.replace(/й$/,'и'))||(/^человек/.test(a)&&b==='людей'))&&pluralOf(b)&&!WORDS_ALONE.has(a)&&(b!=='денег'||/^деньг/.test(a)))
-    return`«${bare(r.shown[r.list[h].src]).toLowerCase()}» dan keyin ko'plikning maxsus shakli keladi (-ов/-ев, -ей yoki oxiri tushadi): ${phrase(r,h,j)}.`;
+    return`«${said(r,h).toLowerCase()}» dan keyin ko'plikning maxsus shakli keladi (-ов/-ев, -ей yoki oxiri tushadi): ${phrase(r,h,j)}.`;
   if(QUANTITY.test(head)&&!/^во?$/.test(words[h-1]||'')&&!modOf(a)&&!modOf(b)&&!WORDS_ALONE.has(a)&&!WORDS_ALONE.has(b)&&(b==='времени'?/^врем/.test(a):samePrefix(a,b)>=b.length-1&&/[аяыи]$/.test(b)&&/[аяоеь]$|[^аеиоуыэюя]$/.test(a)&&!/л[аи]$/.test(b)))
-    return`«${bare(r.shown[r.list[h].src]).toLowerCase()}» dan keyin so'z oxiri o'zgaradi: ${phrase(r,h,j)}.`;
+    return`«${said(r,h).toLowerCase()}» dan keyin so'z oxiri o'zgaradi: ${phrase(r,h,j)}.`;
   if(count>4&&b==='дней'&&/^д(ень|ни|ня)$/.test(a)&&(count%10>4||count%10===0||(count%100>10&&count%100<20)))return`5 va undan katta sondan keyin so'z boshqa shaklda: ${phrase(r,h,j)}.`;
   const half=halfTip(a,b,words,j,r);
   if(half)return half;
@@ -559,7 +564,7 @@ function endingTip(g,r,i,j){
   /* хочу́ + -ть */
   if(/(ть|ти|чь)$/.test(b)&&at<0){
     const k=words.slice(0,j).findLastIndex(w=>BEFORE_INF.test(w)),stem=b.replace(/(ать|ять|ить|еть|ть|ти|чь)$/,'');
-    if(k>=0&&j-k<=3&&stem.length>1&&(a.startsWith(stem.slice(0,-1))||sameVerb(a,b))&&(VERB_END.test(a)||/л[аои]?$/.test(a)))return`«${bare(r.shown[r.list[k].src])}» dan keyin fe'l -ть shaklida turadi: «${right}».`;
+    if(k>=0&&j-k<=3&&stem.length>1&&(a.startsWith(stem.slice(0,-1))||sameVerb(a,b))&&(VERB_END.test(a)||/л[аои]?$/.test(a)))return`«${said(r,k)}» dan keyin fe'l -ть shaklida turadi: «${right}».`;
   }
   if(/^(утром|днем|вечером|ночью|летом|зимой|весной|осенью)$/.test(b)&&samePrefix(a,b)>2)return`Qachon? savoliga: «${right}».`;
   /* A1 da olmosh tashlanmaydi: "вы" siz -те bu iltimos */
@@ -568,8 +573,8 @@ function endingTip(g,r,i,j){
   if(vb){
     const stem=b.slice(0,vb.index),tail=a.startsWith(stem)?a.slice(stem.length):null,who=personOf(r,j);
     const verb=who||!/[ую]$/.test(b); // -у/-ю otda ham bo'ladi: кни́гу
-    if(verb&&stem.length>1&&tail!==null&&(VERB_TAIL.test(tail)||(who&&NOUN_TAIL.test(tail)))){
-      const name=who&&bare(r.shown[r.list[words.findIndex(w=>who[0].split(' ').includes(w))].src]).toLowerCase();
+    if(verb&&stem.length>1&&tail!==null&&(VERB_TAIL.test(tail)||(who&&NOUN_TAIL.test(tail)&&!(/[ую]$/.test(b)&&(b==='всю'||words[j-1]==='благодаря'))))){
+      const name=who&&said(r,words.findIndex(w=>who[0].split(' ').includes(w))).toLowerCase();
       if(/ть$/.test(tail))return`Fe'l lug'atdagi shaklda qolgan. ${who?`«${name}» bilan: `:'Kim qilishiga moslang: '}«${right}».`;
       if(who&&who[2].test(a))return`Bu fe'lning qo'shimchasi boshqa guruhdan: «${right}».`;
       if(who)return`«${name}» bilan fe'l ${who[1]} qo'shimchasini oladi: «${right}».`;
@@ -577,7 +582,7 @@ function endingTip(g,r,i,j){
       if(/[уюая]т$/.test(b))return`Bir necha odam (они́) haqida: fe'l -ут/-ют yoki -ат/-ят bilan tugaydi: «${right}».`;
       return'';
     }
-    if(who&&tail!==null)return null; // "живёш": qo'shimcha to'g'ri tanlangan, imlosi xato
+    if(who&&tail!==null&&b!=='всю'&&words[j-1]!=='благодаря')return null; // "живёш": qo'shimcha to'g'ri tanlangan, imlosi xato
   }
   const pb=at<0&&!NOT_PAST.test(b)&&b.match(/^(.*[аяиеуы])л(|а|о|и)$/);
   if(pb&&pb[1].length>1){
@@ -592,13 +597,15 @@ function endingTip(g,r,i,j){
   if(sameAdj(ea,eb)&&adjGender(ea[1])!==adjGender(eb[1]))return changes?'':`Bu yerdagi so'z ${GENDER_UZ[adjGender(eb[1])]}, sifat ham shunga mos: «${right}».`;
   if(ea&&/о$/.test(b)&&a.slice(0,ea.index)===b.slice(0,-1)&&at<0)return`«Qanday?» savoliga javob -о bilan tugaydi: «${right}».`;
   if(a.at(-1)===b.at(-1)&&a.length===b.length&&a.at(-2)!==b.at(-2)&&!ea)return null; // farq so'z ichida: imlo
+  /* "е́дем на неде́лю" muddat, "несмотря́ на пого́ду" to'siq: qayerga? emas */
+  if(at>=0&&words[at]==='на'&&(words[at-1]==='несмотря'||/^(недел|месяц|час|минут|день|дня|год)/.test(b)&&!/[еи]$/.test(b)))return'';
   if(at>=0&&/^(в|во|на)$/.test(words[at])&&!DAYS.test(b)&&(/[еи]$/.test(a)||(LOCATIVE_U.has(a)&&a.slice(0,-1)===b))&&!/[еи]$|[ая]х$/.test(b)&&words.some((w,k)=>MOVES.test(w)||(k<at&&PUT(w))))
-    return`Qayerga? savoliga (-ga ma'nosi): ${phrase(r,at,j)}. «${bare(g.shown[g.list[i].src])}» esa qayerda? savoliga javob.`;
+    return`Qayerga? savoliga (-ga ma'nosi): ${phrase(r,at,j)}. «${said(g,i)}» esa qayerda? savoliga javob.`;
   const ta=a.slice(p),tb=b.slice(p);
   if(!NOUN_TAIL.test(ta)||!NOUN_TAIL.test(tb))return null;
   const base=/[аяоеьй]$/.test(a)||/[^аеиоуыэюя]$/.test(a); // so'z bosh shaklda qolganga o'xshaydi
   if(at>=0){
-    const prep=words[at],full=phrase(r,at,j),named=`«${bare(r.shown[r.list[at].src]).toLowerCase()}»`;
+    const prep=words[at],full=phrase(r,at,j),named=`«${said(r,at).toLowerCase()}»`;
     if(/^(в|во|на)$/.test(prep)){
       if(/^(среду|пятницу|субботу)$/.test(b))return`Kun aytilganda (qachon?) -а o'rniga -у: ${full}.`;
       if(/^(понедельник|вторник|четверг|воскресенье)$/.test(b))return`Kun aytilganda (qachon?) bu so'z o'zgarmaydi: ${full}.`;
@@ -643,7 +650,7 @@ function endingTip(g,r,i,j){
   const root=a.replace(/[аяоеьй]$/,'').replace(/е(?=[^аеиоуыэюя]$)/,''),instr=(b.startsWith(root)&&/^(ом|ем|ой|ей)$/.test(b.slice(root.length)))||(/ь$/.test(a)&&b===a+'ю');
   if(instr&&!/(ой|ей|ый|ий|ая|яя|ом|ем)$/.test(a)&&!GENDER[b]){
     if(/^(работа|был|буд|быть|стать|стал|стан)/.test(head))return`Kasb "kim bo'lib?" savoliga -ом/-ем yoki -ой/-ей oladi: «${right}».`;
-    if(WITHOUT_S.test(head))return`«${bare(r.shown[r.list[h].src])}» dan keyin so'z -ом/-ем yoki -ой/-ей oladi: «${right}».`;
+    if(WITHOUT_S.test(head))return`«${said(r,h)}» dan keyin so'z -ом/-ем yoki -ой/-ей oladi: «${right}».`;
     if(aspectOf(head)||/^(ем|ест|едят|режу|рису|плати)/.test(head))return`"Nima bilan?" (asbob) savoliga so'z -ом/-ем yoki -ой/-ей oladi, «с» siz: «${right}».`;
   }
   if(object&&/(ов|ев|ей)$/.test(b)&&/[ыия]$/.test(a)&&a.slice(0,-1)!==b.slice(0,-1)&&!modOf(b)?.sure)return`-ni ma'nosida odamlar (ko'plik) -ов/-ев yoki -ей oladi: «${right}».`;
@@ -666,7 +673,7 @@ function prepTip(g,r,i,j){
   if(samePrep(a,b))return`Talaffuz qulay bo'lishi uchun bu yerda «${b}»: ${full}.`;
   const why=!/^(в|во|на)$/.test(a)||!/[еиу]$/.test(r.list[next].w)?'':b==='на'
     ?" «на» ustida ma'nosida va рабо́та, ры́нок, у́лица kabi so'zlar bilan keladi.":/^во?$/.test(b)?" «в» ichida ma'nosida, shahar va mamlakat bilan keladi.":'';
-  return`Bu yerda «${bare(r.shown[r.list[j].src]).toLowerCase()}» kerak, «${a}» emas: ${full}.${why}`;
+  return`Bu yerda «${said(r,j).toLowerCase()}» kerak, «${a}» emas: ${full}.${why}`;
 }
 
 /* Lotincha yozilgan javobni kirillga o'girish: "ya jivu", "z ;bde" (inglizcha klaviaturada ruscha terilgan) */
@@ -688,38 +695,40 @@ function latinTip(given,answers){
 }
 
 /* → {tip, grammar}: grammar bo'lsa, farq bitta harf bo'lsa ham "deyarli to'g'ri" emas */
+/* Sababi grammatika (imlo emas): "deyarli to'g'ri" deyilmaydi */
+const rule=tip=>({tip,grammar:true});
 function explain(g,r,ops){
   const bad=ops.filter(([i,j])=>i<0||j<0||g.list[i].w!==r.list[j].w);
-  const word=(t,k)=>bare(t.shown[t.list[k].src]);
+  const word=said;
   const sorted=t=>t.list.map(x=>x.w).sort().join(' ');
   const whole=wholeTip(g,r);
-  if(whole)return{tip:whole,grammar:true};
-  if(sorted(g)===sorted(r)&&/ потому что .+/.test(joined(r))&&/(^| )потому что$/.test(joined(g)))return{tip:`«Потому́ что» sababdan oldin turadi: ${r.shown.join(' ')}`,grammar:true};
+  if(whole)return rule(whole);
+  if(sorted(g)===sorted(r)&&/ потому что .+/.test(joined(r))&&/(^| )потому что$/.test(joined(g)))return rule(`«Потому́ что» sababdan oldin turadi: ${r.shown.join(' ')}`);
   /* "бра́та кни́га": o'zbekcha tartib. O'ngda ikki ot yonma-yon, ikkinchisi -ning shaklida */
   if(sorted(g)===sorted(r)){
     const G=g.list.map(x=>x.w),W=r.list.map(x=>x.w),plainNoun=w=>w.length>2&&!WORDS_ALONE.has(w)&&!PREPS.has(w)&&!GENDER[w]&&!DESCRIBES.test(w)&&(!VERB_END.test(w)||/^(кабин|бил|сов|отв|интерн|пак|цв|предм|буф|порт|серв)[её]т$|^(брат|салат|сын|аппарат|результат)$/.test(w))&&!TIME_WORDS.has(w)&&!/(ть|ти)$/.test(w)&&(NOT_PAST.test(w)||!/[аяиеыу]л[аои]?$/.test(w));
     const j=W.findIndex((w,k)=>k+1<W.length&&G[k]===W[k+1]&&G[k+1]===w&&W.every((v,n)=>n===k||n===k+1||v===G[n]));
-    if(j>=0&&plainNoun(W[j])&&plainNoun(W[j+1])&&/[аяыи]$/.test(W[j+1]))return{tip:`Tartib o'zbekchaga teskari: avval narsa, keyin egasi (-ning): ${phrase(r,j,j+1)}.`,grammar:true};
+    if(j>=0&&plainNoun(W[j])&&plainNoun(W[j+1])&&/[аяыи]$/.test(W[j+1]))return rule(`Tartib o'zbekchaga teskari: avval narsa, keyin egasi (-ning): ${phrase(r,j,j+1)}.`);
   }
-  if(sorted(g)===sorted(r))return{tip:`So'zlar to'g'ri, tartibi boshqacha: ${r.shown.join(' ')}`,grammar:true};
+  if(sorted(g)===sorted(r))return rule(`So'zlar to'g'ri, tartibi boshqacha: ${r.shown.join(' ')}`);
   const pairs=bad.filter(([i,j])=>i>=0&&j>=0),missing=bad.filter(([i])=>i<0).map(x=>x[1]),extra=bad.filter(([,j])=>j<0).map(x=>x[0]);
   const cmp=compareTip(g,r,missing,extra);
-  if(cmp)return{tip:cmp,grammar:true};
+  if(cmp)return rule(cmp);
   /* "в пе́рвое ма́я": sana predlogsiz */
   const date=r.list.findIndex((x,j)=>/(ого|его)$/.test(x.w)&&MONTH.test(r.list[j+1]?.w||'')&&!(j>0&&PREPS.has(r.list[j-1].w)));
-  if(date>=0&&extra.some(i=>/^(в|во|на)$/.test(g.list[i].w)&&modOf(g.list[i+1]?.w||'')?.stem===modOf(r.list[date].w).stem))return{tip:`Sana oldiga predlog qo'yilmaydi, qachon? savoliga -ого: ${phrase(r,date,date+1)}.`,grammar:true};
+  if(date>=0&&extra.some(i=>/^(в|во|на)$/.test(g.list[i].w)&&modOf(g.list[i+1]?.w||'')?.stem===modOf(r.list[date].w).stem))return rule(`Sana oldiga predlog qo'yilmaydi, qachon? savoliga -ого: ${phrase(r,date,date+1)}.`);
   for(const [i,j] of pairs){const tip=travelTip(g.list[i].w,r.list[j].w,word(r,j));if(tip)return{tip,grammar:true}}
-  for(const [i,j] of pairs)if(PREPS.has(g.list[i].w)&&PREPS.has(r.list[j].w))return{tip:prepTip(g,r,i,j),grammar:true};
+  for(const [i,j] of pairs)if(PREPS.has(g.list[i].w)&&PREPS.has(r.list[j].w))return rule(prepTip(g,r,i,j));
   /* по-ру́сски → порусски: so'zlar yopishib yozilgan, yetishmayotgan so'z emas */
   if(joined(g).replace(/ /g,'')===joined(r).replace(/ /g,''))return{tip:`Harflar to'g'ri, so'zlar ajratilishi boshqacha: ${r.shown.join(' ')}`,grammar:false};
   /* "о́коло с до́мом" */
   const odd=extra.find(i=>/^со?$/.test(g.list[i].w)&&/^(около|напротив|мимо)$/.test(g.list[i-1]?.w||'')&&r.list.some(x=>x.w===g.list[i-1].w));
-  if(odd!==undefined){const k=r.list.findIndex(x=>x.w===g.list[odd-1].w);return{tip:`«${word(r,k)}» dan keyin «с» qo'yilmaydi: ${phrase(r,k,Math.max(nounAfter(r,k),Math.min(k+1,r.list.length-1)))}.`,grammar:true}}
+  if(odd!==undefined){const k=r.list.findIndex(x=>x.w===g.list[odd-1].w);return rule(`«${word(r,k)}» dan keyin «с» qo'yilmaydi: ${phrase(r,k,Math.max(nounAfter(r,k),Math.min(k+1,r.list.length-1)))}.`)}
   const lostPrep=missing.find(j=>PREPS.has(r.list[j].w));
-  if(lostPrep!==undefined&&r.list[lostPrep].w==='по'&&/ски$/.test(r.list[lostPrep+1]?.w||''))return{tip:`«Qaysi tilda?» savoliga boshida по-, oxirida -ски: ${phrase(r,lostPrep,lostPrep+1)}.`,grammar:true};
-  if(lostPrep!==undefined&&movePrepTip(r,lostPrep))return{tip:movePrepTip(r,lostPrep),grammar:true};
-  if(lostPrep!==undefined&&r.list[lostPrep].w==='у'&&r.list.some(x=>x.w==='есть'||x.w==='нет'))return{tip:`"Menda bor / yo'q" qolipi «у» bilan boshlanadi: ${phrase(r,lostPrep,Math.min(lostPrep+1,r.list.length-1))}.`,grammar:true};
-  if(lostPrep!==undefined)return{tip:`«${word(r,lostPrep)}» tushib qolgan: ${phrase(r,lostPrep,Math.min(lostPrep+1,r.list.length-1))}.${/^(в|во|на|из|с|со|у|к|о|об|от|до)$/.test(r.list[lostPrep].w)?" O'zbekcha qo'shimcha o'rnida ruschada oldiga alohida so'z ham kerak.":''}`,grammar:true};
+  if(lostPrep!==undefined&&r.list[lostPrep].w==='по'&&/ски$/.test(r.list[lostPrep+1]?.w||''))return rule(`«Qaysi tilda?» savoliga boshida по-, oxirida -ски: ${phrase(r,lostPrep,lostPrep+1)}.`);
+  if(lostPrep!==undefined&&movePrepTip(r,lostPrep))return rule(movePrepTip(r,lostPrep));
+  if(lostPrep!==undefined&&r.list[lostPrep].w==='у'&&r.list.some(x=>x.w==='есть'||x.w==='нет'))return rule(`"Menda bor / yo'q" qolipi «у» bilan boshlanadi: ${phrase(r,lostPrep,Math.min(lostPrep+1,r.list.length-1))}.`);
+  if(lostPrep!==undefined)return rule(`«${word(r,lostPrep)}» tushib qolgan: ${phrase(r,lostPrep,Math.min(lostPrep+(r.list[lostPrep+1]?.src===r.list[lostPrep].src?2:1),r.list.length-1))}.${/^(в|во|на|из|с|со|у|к|о|об|от|до)$/.test(r.list[lostPrep].w)?" O'zbekcha qo'shimcha o'rnida ruschada oldiga alohida so'z ham kerak.":''}`);
   /* "кни́гы", "живу́т хорошы": harf qoidasi */
   for(const [i,j] of pairs){
     const x=g.list[i].w,y=r.list[j].w,k=samePrefix(x,y);
@@ -727,23 +736,23 @@ function explain(g,r,ops){
   }
   let silent=false;
   for(const [i,j] of pairs){const tip=endingTip(g,r,i,j);if(tip)return{tip,grammar:true};if(tip==='')silent=true}
-  if(silent)return{tip:'',grammar:true};
-  if(missing.length&&!pairs.length&&!extra.length)return{tip:`So'z yetishmaydi: ${missing.map(j=>`«${word(r,j)}»`).join(', ')}.`,grammar:true};
+  if(silent)return rule('');
+  if(missing.length&&!pairs.length&&!extra.length)return rule(`So'z yetishmaydi: ${missing.map(j=>`«${word(r,j)}»`).join(', ')}.`);
   if(extra.length&&!pairs.length&&!missing.length){
     const x=g.list[extra[0]].w,left=g.list[extra[0]-1]?.w,to=ops.find(([i])=>i===extra[0]+1)?.[1];
-    if(extra.length===1&&/^буд[уе]/.test(x)&&to>=0&&aspectOf(r.list[to].w)?.done&&!isPast(r.list[to].w)&&VERB_END.test(r.list[to].w))return{tip:`«${word(g,extra[0])}» ortiqcha: «${word(r,to)}» ning o'zi kelasi zamon.`,grammar:true};
+    if(extra.length===1&&/^буд[уе]/.test(x)&&to>=0&&aspectOf(r.list[to].w)?.done&&!isPast(r.list[to].w)&&VERB_END.test(r.list[to].w))return rule(`«${word(g,extra[0])}» ortiqcha: «${word(r,to)}» ning o'zi kelasi zamon.`);
     if(extra.length===1&&/^со?$/.test(x)&&!r.list.some(y=>/^со?$/.test(y.w))&&to>=0&&/(ом|ем|ой|ей|ью|ами|ями|ым|им)$/.test(r.list[to].w))return WITHOUT_S.test(r.list[to-1]?.w||'')?{tip:`Bu ${/^довол/.test(r.list[to-1].w)?"so'zdan":"fe'ldan"} keyin «с» qo'yilmaydi: ${phrase(r,to-1,Math.max(to,nounAfter(r,to)>=0&&modOf(r.list[to].w)?.sure?nounAfter(r,to):to))}.`,grammar:true}:{tip:`Asbob bilan qilinganda «с» qo'yilmaydi: «${word(r,to)}». «С» — odam yoki narsa bilan birga.`,grammar:true};
-    if(extra.length===1&&/^котор/.test(left||'')&&FORMS[x])return{tip:`«${word(g,extra[0]-1)}» ning o'zi "u" o'rnida turibdi, «${word(g,extra[0])}» ortiqcha.`,grammar:true};
-    if(extra.some(i=>/^(есть|быть|является|являюсь)$/.test(g.list[i].w))&&!r.list.some(x=>x.w==='у'||/^б[уы]/.test(x.w)))return{tip:`«${word(g,extra[0])}» ortiqcha: hozirgi zamonda ruschada "-man, -dir" aytilmaydi.`,grammar:true};
-    return{tip:`Ortiqcha so'z: ${extra.map(i=>`«${word(g,i)}»`).join(', ')}.`,grammar:true};
+    if(extra.length===1&&/^котор/.test(left||'')&&FORMS[x])return rule(`«${word(g,extra[0]-1)}» ning o'zi "u" o'rnida turibdi, «${word(g,extra[0])}» ortiqcha.`);
+    if(extra.some(i=>/^(есть|быть|является|являюсь)$/.test(g.list[i].w))&&!r.list.some(x=>x.w==='у'||/^б[уы]/.test(x.w)))return rule(`«${word(g,extra[0])}» ortiqcha: hozirgi zamonda ruschada "-man, -dir" aytilmaydi.`);
+    return rule(`Ortiqcha so'z: ${extra.map(i=>`«${word(g,i)}»`).join(', ')}.`);
   }
   if(bad.length===1&&pairs.length){
     const [i,j]=pairs[0],a=g.list[i].w,b=r.list[j].w;
-    if(!WORDS_ALONE.has(a)&&!WORDS_ALONE.has(b)&&b.length>2&&distance(a,b)===1)return{tip:`Imlo: bitta harf farq qiladi. To'g'risi «${word(r,j)}».`,grammar:false};
-    return{tip:samePrefix(a,b)>2?'':`Bu yerda boshqa so'z kerak: «${word(r,j)}».`,grammar:true};
+    if(!WORDS_ALONE.has(a)&&!WORDS_ALONE.has(b)&&b.length>2&&distance(a,b)===1&&![a,b].every(w=>/^(чем|тем|все[хм]?|весь|всю|вся)$/.test(w))&&!(isCompare(b)&&ADJ_END.test(a)))return{tip:`Imlo: bitta harf farq qiladi. To'g'risi «${word(r,j)}».`,grammar:false};
+    return rule(samePrefix(a,b)>2?'':`Bu yerda boshqa so'z kerak: «${word(r,j)}».`);
   }
-  if(missing.length&&g.list.length<r.list.length)return{tip:`So'z yetishmaydi: ${missing.map(j=>`«${word(r,j)}»`).join(', ')}.`,grammar:true};
-  return{tip:'',grammar:true};
+  if(missing.length&&g.list.length<r.list.length)return rule(`So'z yetishmaydi: ${missing.map(j=>`«${word(r,j)}»`).join(', ')}.`);
+  return rule('');
 }
 
 /* ── Suhbatda o'z ismi ── "Меня́ зову́т Али́" kutilsa ham, odam o'z ismini aytadi. Faqat suhbat navbatida (bot berilgan) ishlaydi:
@@ -805,7 +814,7 @@ function check(given,{a,alt=[],q,full,bot}={}){
     if(possess(norm(String(a??'')))&&joined({list:ownSwap(mine.list,r)})===joined(r))return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(a).shown.map(t=>({t,off:false}))},tip:''};
   }
   const accepted=[...answers,...wholeForms(q,full,String(a??''))];
-  const hit=key&&accepted.find(x=>{const r=tokens(x);return joined(r)===key||joined(adapt(g,r))===joined(r)});
+  const hit=key&&accepted.find(x=>{const r=tokens(x);if(joined(r)===key)return true;const mine=joined(adapt(g,r));return mine===joined(r)||(r.list.some(y=>y.w==='бы')&&wouldForms(r).includes(mine))});
   if(hit)return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(hit).shown.map(t=>({t,off:false}))},tip:''};
   if(!key||!answers.length)return{ok:false,near:false,diff:{given:[],right:tokens(answers[0]).shown.map(t=>({t,off:true}))},tip:'Javob hali yozilmagan.'};
 
@@ -884,6 +893,39 @@ const ORDER_STEMS={'перв':1,'втор':2,'трет':3,'четверт':4,'п
 function ordinalOf(w){
   const m=w.match(/^(.+?)(?:(ый|ий|ой|ая|ое|ые|ого|ому|ым|ом|ую|ых)|ь(я|е|его|ему|им|ем|ей|ю|и|их))$/);
   return m&&Object.hasOwn(ORDER_STEMS,m[1])&&(m[1]==='трет'?m[3]||m[2]==='ий':m[2])?{n:ORDER_STEMS[m[1]],end:m[2]||m[3]}:null;
+}
+/* Kelishikdagi son: "двух", "пяти́". "2 ты́сяч", "к 5 часа́м" deb yozish to'g'ri */
+const OBLIQUE={'двух':2,'двум':2,'двумя':2,'трех':3,'трем':3,'тремя':3,'четырех':4,'четырем':4,'четырьмя':4,'пяти':5,'шести':6,'семи':7,'восьми':8,'девяти':9,'десяти':10,'одиннадцати':11,'двенадцати':12,'пятнадцати':15,'двадцати':20,'тридцати':30,'сорока':40,'пятидесяти':50};
+function obliqueDigits(list,r,loose){
+  const out=[...list];
+  let from=0;
+  r.list.forEach((y,j)=>{
+    const n=OBLIQUE[y.w],unit=n>=20&&OBLIQUE[r.list[j+1]?.w]<10?OBLIQUE[r.list[j+1].w]:0;
+    if(!Object.hasOwn(OBLIQUE,y.w)||(n<10&&OBLIQUE[r.list[j-1]?.w]>=20))return;
+    const i=out.findIndex((x,k)=>k>=from&&x.w===String(n+unit));
+    if(i<0)return;
+    const hours=loose&&/^час/.test(out[i+1]?.w||'')&&out[i+1].src===out[i].src&&!/^час/.test(r.list[j+(unit?2:1)]?.w||''); // ovoz "9:00" deb yozadi
+    out.splice(i,hours?2:1,{...out[i],w:y.w},...(unit?[{...out[i],w:r.list[j+1].w}]:[]));
+    from=i+1;
+  });
+  return out;
+}
+/* "Я бы пришёл" = "я пришёл бы", "б" = "бы"; "е́сли бы" li gapda ikki bo'lak o'rni almashsa ham to'g'ri */
+function wouldForms(r){
+  const cut=[[]];
+  r.list.forEach((x,k)=>{cut.at(-1).push(x.w);if(/,$/.test(r.shown[x.src])&&r.list[k+1]&&r.list[k+1].src!==x.src)cut.push([])});
+  const VERB=w=>pastForm(w)||/^(мог|помог|смог)$/.test(w);
+  const forms=cut.map(p=>{
+    const k=p.indexOf('бы'),v=p.findIndex(VERB);
+    if(k<0||p[k-1]==='если'||p.indexOf('бы',k+1)>=0||v<0)return[p.join(' ')];
+    const rest=p.filter((_,n)=>n!==k),at=rest.findIndex(VERB),pre=rest[at-1]==='не'?at-1:at; // "я бы не пришёл", "не бы" emas
+    return[p.join(' '),[...rest.slice(0,at+1),'бы',...rest.slice(at+1)].join(' '),...(pre>0?[[...rest.slice(0,pre),'бы',...rest.slice(pre)].join(' ')]:[])];
+  });
+  let all=[''];
+  if(forms.length>4)return[];
+  forms.forEach(f=>{all=all.flatMap(x=>f.map(y=>(x+' '+y).trim()))});
+  if(cut.length===2&&cut.some(p=>p[0]==='если'&&p[1]==='бы'))forms[1].forEach(y=>forms[0].forEach(x=>all.push(y+' '+x)));
+  return all;
 }
 /* Kutilgan gapdagi sonlar, tartib sonlar bilan: "два́дцать пе́рвого" = 21 */
 function numberGroups(list){
@@ -999,6 +1041,8 @@ function adapt(g,r,loose){
     if(i>=0)list=[...list.slice(0,i),...(k>=0?[{...list[i],w:r.list[k].w},{...list[i],w:r.list[k+1].w}]:[{...list[i],w:half}]),...list.slice(i+2)];
   }
   if(!g.asked)list=ownSwap(list,r);
+  if(list.some(x=>DIGIT.test(x.w)))list=obliqueDigits(list,r,loose);
+  if(r.list.some(x=>x.w==='бы'))list=list.map(x=>x.w==='б'?{...x,w:'бы'}:x);
   if(loose)list=splitNot(list,r.list);
   const m=matchNumbers({...g,list},r,loose),oral=new Set(r.list.map(x=>x.w).filter((w,i,all)=>/ее$/.test(w)&&isCompare(w)&&!PREPS.has(all[i-1])));
   return{...m,list:m.list.map(x=>/ей$/.test(x.w)&&oral.has(x.w.slice(0,-1)+'е')?{...x,w:x.w.slice(0,-1)+'е'}:x)};
@@ -1087,6 +1131,7 @@ function heard(transcript,{a,alt=[],keys=[],bot}={}){
     const no=t=>t.some(y=>y.w==='не');
     /* "далеко́" — "недалеко́": ma'no teskari, qolgan so'zlar mos kelsa ham */
     const opposite=r.list.some((y,j)=>got[j]<1&&h.some((z,i)=>free.has(i)&&z.w.length>3&&y.w.length>3&&(y.w==='не'+z.w||z.w==='не'+y.w)))||nobody(r.list)*nobody(h)===-1
+      ||r.list.some((y,j)=>got[j]<1&&OBLIQUE[y.w]&&h.some((z,i)=>free.has(i)&&(OBLIQUE[z.w]||(DIGIT.test(z.w)?Number(z.w):NUMBER[z.w])||OBLIQUE[y.w])!==OBLIQUE[y.w]))
       /* "Он взял его́ телефо́н" — "свой телефо́н" emas */
       ||r.list.some((y,j)=>got[j]<1&&h.some((z,i)=>free.has(i)&&((OWN.test(y.w)&&THEIRS.test(z.w))||(THEIRS.test(y.w)&&OWN.test(z.w))||(r.list.some(x=>/^(он|она|они)$/.test(x.w))&&((OWN.test(y.w)&&MINE.test(z.w))||(MINE.test(y.w)&&OWN.test(z.w)))))));
     /* "не" yoki so'roq so'zi tushib qolsa, gapning ma'nosi boshqa: "Он рабо́тает" — "Где он рабо́тает?" emas */
