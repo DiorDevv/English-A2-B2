@@ -23,8 +23,9 @@ const VOWEL = /[аеёиоуыэюя]/gi;
 
 /* Urg'u xatosi: '' — to'g'ri. O'zak va qo'shimcha bo'laklari (-ии, ба́нк___) tekshirilmaydi */
 function stressErrors(raw) {
-  /* Istisno: "не́ был, не́ было, не́ были" da urg'u не ga o'tadi ("не была́" da esa yo'q) */
-  const s = R.clean(raw).normalize('NFC').replace(/(?<![\u0400-\u04FF\u0301])(н)е\u0301(\s+)бы(л[ои]?)(?![\u0400-\u04FF\u0301])/gi, '$1е$2б$3');
+  /* Istisno: "не́ за что" (arzimaydi) va "не́ был, не́ было, не́ были" da urg'u не ga o'tadi ("не была́" da esa yo'q) */
+  const s = R.clean(raw).normalize('NFC').replace(/(?<![\u0400-\u04FF\u0301])(н)е\u0301(\s+)бы(л[ои]?)(?![\u0400-\u04FF\u0301])/gi, '$1е$2б$3')
+    .replace(/(?<![\u0400-\u04FF\u0301])(н)е\u0301(\s+за\s+что)(?![\u0400-\u04FF\u0301])/gi, '$1е$2');
   const out = [];
   /* Chiziqchali so'z bitta so'z: кто́-то, како́й-нибудь, чуть-чу́ть */
   for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+(?:-[\u0400-\u04FF\u0301]+)*/g)) {
@@ -87,7 +88,7 @@ const parsed = files.map(name => { try { return [name, read(name)]; } catch (e) 
 
 describe('urg\'u tekshiruvi', () => {
   it('не́ faqat был/было/были oldidan', () => {
-    expect(['Я не́ был до́ма.', 'Его́ не́ было.', 'Не́ были', 'Она́ не была́ до́ма.', 'Я не́ бы{ли}'].flatMap(stressErrors)).toEqual([]);
+    expect(['Я не́ был до́ма.', 'Его́ не́ было.', 'Не́ были', 'Она́ не была́ до́ма.', 'Я не́ бы{ли}', 'Не́ за что!'].flatMap(stressErrors)).toEqual([]);
     expect(['Кто́-то', 'како́й-нибудь', 'чуть-чу́ть', 'по-ру́сски', 'всё-таки'].flatMap(stressErrors)).toEqual([]);
     for (const s of ['кто-то', 'какой-нибудь', 'Она́ не́ была́', 'Она́ не́ была', 'Я не́ врач', 'До́м', 'было', 'не было']) expect([s, stressErrors(s).length > 0]).toEqual([s, true]);
   });
