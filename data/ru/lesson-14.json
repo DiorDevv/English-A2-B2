@@ -1,0 +1,1899 @@
+{
+ "id": 14,
+ "level": "A1",
+ "title": "Я е́зжу на авто́бусе",
+ "uz": "Avtobusda qatnayman",
+ "minutes": 45,
+ "goals": [
+  "Piyoda yoki ulovda ketayotganingizni aytasiz: иду́, е́ду",
+  "Hozir va doim farqini aytasiz: е́ду на рабо́ту, ка́ждый день е́зжу на рабо́ту",
+  "Qayerga borib kelganingizni aytasiz va yo'l so'raysiz: Как дойти́ до метро́?"
+ ],
+ "intro": {
+  "scene": "Ertalab bekatda Ali qo'shnisi Olgani uchratdi. Ikkalasi avtobus kutyapti va yo'l haqida gaplashyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Приве́т, Али́! Куда́ ты е́д{ешь}?",
+    "uz": "Salom, Ali! Qayerga ketyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т, О́льга! Я е́д{у} на рабо́ту, в о́фис.",
+    "uz": "Salom, Olga! Men ishga, ofisga ketyapman."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Ты ка́ждый день е́зд{ишь} [на] авто́бус{е}?",
+    "uz": "Har kuni avtobusda qatnaysanmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, я всегда́ е́зж{у} [на] авто́бус{е}. Моя́ маши́на ста́рая. А ты?",
+    "uz": "Ha, men doim avtobusda qatnayman. Mashinam eski. Sen-chi?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А я обы́чно хож{у́} на рабо́ту [пешко́м]. Но сего́дня я е́д{у} в центр.",
+    "uz": "Men esa odatda ishga piyoda boraman. Lekin bugun markazga ketyapman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А где ты была́ вчера́?",
+    "uz": "Kecha qayerda eding?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Вчера́ я е́зди{ла} в Самарка́нд [на] по́езд{е}.",
+    "uz": "Kecha men poyezdda Samarqandga bordim."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Как хорошо́! А вот и наш авто́бус!",
+    "uz": "Qanday yaxshi! Mana avtobusimiz ham keldi!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Olga bugun avtobusda markazga ketyapti. Qaysi so'zni aytdi?",
+    "opts": [
+     "хожу́",
+     "е́ду"
+    ],
+    "a": 1,
+    "why": "Bugun, ulovda, bir tomonga: Сего́дня я е́ду в центр."
+   },
+   {
+    "q": "Olga odatda ishga piyoda boradi. Buni qaysi so'z bilan aytdi?",
+    "opts": [
+     "хожу́",
+     "е́ду",
+     "е́зжу"
+    ],
+    "a": 0,
+    "why": "Odatda, piyoda: Я обы́чно хожу́ на рабо́ту пешко́м."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Piyoda: иду́. Ulovda: е́ду",
+   "uzbek": {
+    "uz": "Samarqandga ket{yapman}.",
+    "ru": "Я е́д{у} в Самарка́нд.",
+    "note": "O'zbekchada piyoda ham, mashinada ham “ketyapman”. Ruschada ikki xil fe'l."
+   },
+   "text": "O'z oyog'ingiz bilan ketsangiz, иду́. Avtobus, mashina yoki poyezdda ketsangiz, е́ду. Boshqa shahar va davlatga piyoda borilmaydi, shuning uchun u yerga doim е́ду. Lug'atda bu fe'l е́хать, odam bilan esa ед- qoladi. “-ga” qoidasi 13-darsdagidek: в парк, на рабо́ту.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Piyoda",
+     "Ulovda"
+    ],
+    "rows": [
+     [
+      "я",
+      "ид{у́}",
+      "е́д{у}"
+     ],
+     [
+      "ты",
+      "ид{ёшь}",
+      "е́д{ешь}"
+     ],
+     [
+      "он, она́",
+      "ид{ёт}",
+      "е́д{ет}"
+     ],
+     [
+      "мы",
+      "ид{ём}",
+      "е́д{ем}"
+     ],
+     [
+      "вы",
+      "ид{ёте}",
+      "е́д{ете}"
+     ],
+     [
+      "они́",
+      "ид{у́т}",
+      "е́д{ут}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я ид{у́} в апте́ку, она́ ря́дом.",
+     "uz": "Men dorixonaga ketyapman, u yaqin. (piyoda)"
+    },
+    {
+     "ru": "Мы е́д{ем} в аэропо́рт.",
+     "uz": "Biz aeroportga ketyapmiz. (ulovda)"
+    },
+    {
+     "ru": "Мой брат е́д{ет} в Росси́ю.",
+     "uz": "Akam Rossiyaga ketyapti."
+    }
+   ],
+   "warn": "“Я иду́ в Москву́” desangiz, rus odam “Moskvaga piyoda ketyapti” deb tushunadi. To'g'risi: Я е́ду в Москву́.",
+   "checks": [
+    {
+     "q": "Siz mashinadasiz va aytyapsiz: Я ___ в центр.",
+     "opts": [
+      "иду́",
+      "е́ду"
+     ],
+     "a": 1,
+     "why": "Mashina ulov, demak е́ду."
+    },
+    {
+     "q": "Мы ___ в Бухару́.",
+     "opts": [
+      "е́дем",
+      "идём"
+     ],
+     "a": 0,
+     "why": "Boshqa shaharga piyoda borilmaydi: е́дем."
+    }
+   ],
+   "say": {
+    "uz": "Biz Samarqandga ketyapmiz.",
+    "a": "Мы е́дем в Самарка́нд.",
+    "alt": [
+     "Мы сейча́с е́дем в Самарка́нд.",
+     "Сейча́с мы е́дем в Самарка́нд.",
+     "Мы в Самарка́нд е́дем.",
+     "Е́дем в Самарка́нд."
+    ],
+    "why": "Boshqa shahar, demak ulovda: мы е́дем."
+   }
+  },
+  {
+   "title": "Piyoda: hozir иду́, doim хожу́",
+   "uzbek": {
+    "uz": "Hozir ket{yapman}. Har kuni bor{aman}.",
+    "ru": "Сейча́с я ид{у́}. Ка́ждый день я хож{у́}.",
+    "note": "O'zbekchada farq qo'shimchada: -yapman va -aman. Ruschada fe'lning o'zi almashadi."
+   },
+   "text": "Иду́: hozir yo'ldasiz, bir tomonga ketyapsiz. Хожу́: borasiz, qaytasiz, yana borasiz, ya'ni qatnaysiz. Shuning uchun ка́ждый день, ча́сто, обы́чно, всегда́ bilan хожу́ keladi. Lug'atda ходи́ть. “Я” bilan д o'rniga ж: я хожу́, lekin ты хо́дишь.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Hozir",
+     "Doim"
+    ],
+    "rows": [
+     [
+      "я",
+      "ид{у́}",
+      "хож{у́}"
+     ],
+     [
+      "ты",
+      "ид{ёшь}",
+      "хо́д{ишь}"
+     ],
+     [
+      "он, она́",
+      "ид{ёт}",
+      "хо́д{ит}"
+     ],
+     [
+      "мы",
+      "ид{ём}",
+      "хо́д{им}"
+     ],
+     [
+      "вы",
+      "ид{ёте}",
+      "хо́д{ите}"
+     ],
+     [
+      "они́",
+      "ид{у́т}",
+      "хо́д{ят}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Сейча́с я ид{у́} в парк.",
+     "uz": "Hozir men parkka ketyapman."
+    },
+    {
+     "ru": "Я ча́сто хож{у́} в парк.",
+     "uz": "Men parkka tez-tez boraman."
+    },
+    {
+     "ru": "Де́ти хо́д{ят} в шко́лу.",
+     "uz": "Bolalar maktabga qatnaydi."
+    }
+   ],
+   "warn": "Odat haqida “Я ка́ждый день иду́ на рабо́ту” demang. Har kuni borib kelasiz, shuning uchun Я ка́ждый день хожу́ на рабо́ту.",
+   "checks": [
+    {
+     "q": "Мади́на ка́ждый день ___ в шко́лу.",
+     "opts": [
+      "идёт",
+      "хо́дит"
+     ],
+     "a": 1,
+     "why": "ка́ждый день = qatnaydi: хо́дит."
+    },
+    {
+     "q": "Али́, куда́ ты сейча́с ___?",
+     "opts": [
+      "хо́дишь",
+      "идёшь"
+     ],
+     "a": 1,
+     "why": "Hozir, bir tomonga: идёшь."
+    }
+   ],
+   "say": {
+    "uz": "Men tez-tez kutubxonaga boraman.",
+    "a": "Я ча́сто хожу́ в библиоте́ку.",
+    "alt": [
+     "Я ча́сто е́зжу в библиоте́ку.",
+     "Я хожу́ в библиоте́ку ча́сто.",
+     "Ча́сто хожу́ в библиоте́ку.",
+     "Я ча́сто в библиоте́ку хожу́.",
+     "Ча́сто е́зжу в библиоте́ку.",
+     "Хожу́ в библиоте́ку ча́сто.",
+     "Ча́сто в библиоте́ку хожу́."
+    ],
+    "why": "“Tez-tez” = ча́сто, demak хожу́. Ulovda qatnasangiz, е́зжу ham to'g'ri."
+   }
+  },
+  {
+   "title": "Ulovda: hozir е́ду, doim е́зжу",
+   "uzbek": {
+    "uz": "Hozir ket{yapman}. Har kuni bor{aman}.",
+    "ru": "Сейча́с я е́д{у}. Ка́ждый день я е́зж{у}.",
+    "note": "Oldingi kartadagi farqning o'zi, faqat ulovda."
+   },
+   "text": "Е́ду: hozir ulovdaman, bir tomonga ketyapman. Е́зжу: ulovda borib-qaytaman, ya'ni qatnayman. Shuning uchun ка́ждый день, ча́сто, обы́чно bilan е́зжу keladi. Lug'atda е́здить. “Я” bilan д yana ж ga almashadi: я е́зжу, lekin ты е́здишь.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Hozir",
+     "Doim"
+    ],
+    "rows": [
+     [
+      "я",
+      "е́д{у}",
+      "е́зж{у}"
+     ],
+     [
+      "ты",
+      "е́д{ешь}",
+      "е́зд{ишь}"
+     ],
+     [
+      "он, она́",
+      "е́д{ет}",
+      "е́зд{ит}"
+     ],
+     [
+      "мы",
+      "е́д{ем}",
+      "е́зд{им}"
+     ],
+     [
+      "вы",
+      "е́д{ете}",
+      "е́зд{ите}"
+     ],
+     [
+      "они́",
+      "е́д{ут}",
+      "е́зд{ят}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Сейча́с Али́ е́д{ет} на рабо́ту.",
+     "uz": "Hozir Ali ishga ketyapti. (ulovda)"
+    },
+    {
+     "ru": "Али́ ка́ждый день е́зд{ит} на рабо́ту.",
+     "uz": "Ali har kuni ishga qatnaydi. (ulovda)"
+    },
+    {
+     "ru": "Мы ча́сто е́зд{им} в село́.",
+     "uz": "Biz qishloqqa tez-tez boramiz."
+    }
+   ],
+   "warn": "“Я ча́сто е́ду в Самарка́нд” xato: tez-tez bo'lsa, е́зжу. “Я е́здю” degan so'z ham yo'q: я е́зжу (“yejju” deb o'qiladi).",
+   "checks": [
+    {
+     "q": "Сейча́с мы ___ в аэропо́рт.",
+     "opts": [
+      "е́дем",
+      "е́здим"
+     ],
+     "a": 0,
+     "why": "Hozir yo'ldamiz, bir tomonga: е́дем."
+    },
+    {
+     "q": "О́льга ча́сто ___ в Бухару́.",
+     "opts": [
+      "е́дет",
+      "хо́дит",
+      "е́здит"
+     ],
+     "a": 2,
+     "why": "Tez-tez va boshqa shaharga (ulovda): е́здит."
+    }
+   ],
+   "say": {
+    "uz": "Men tez-tez Samarqandga boraman.",
+    "a": "Я ча́сто е́зжу в Самарка́нд.",
+    "alt": [
+     "Я е́зжу в Самарка́нд ча́сто.",
+     "Ча́сто е́зжу в Самарка́нд.",
+     "Я ча́сто в Самарка́нд е́зжу.",
+     "Я ча́сто быва́ю в Самарка́нде.",
+     "Е́зжу в Самарка́нд ча́сто.",
+     "Ча́сто в Самарка́нд е́зжу.",
+     "Ча́сто быва́ю в Самарка́нде."
+    ],
+    "why": "Boshqa shahar (ulovda) va tez-tez (doim): е́зжу."
+   }
+  },
+  {
+   "title": "To'rttasidan qaysi biri? Ikki savol",
+   "uzbek": {
+    "uz": "Hozir ket{yapman}. Har kuni bor{aman}.",
+    "ru": "Я ид{у́}, я е́д{у}. Я хож{у́}, я е́зж{у}.",
+    "note": "Yangi so'z yo'q: oldingi uch kartani bitta jadvalga yig'amiz."
+   },
+   "text": "Gapirishdan oldin o'zingizga ikki savol bering. Birinchisi: piyodami yoki ulovdami? Ikkinchisi: hozirmi yoki doimmi? Ikki javob jadvalda bitta fe'lni ko'rsatadi. Masalan, ulovda va doim: е́зжу.",
+   "table": {
+    "head": [
+     "Qanday?",
+     "Hozir",
+     "Doim"
+    ],
+    "rows": [
+     [
+      "Piyoda",
+      "я ид{у́}",
+      "я хож{у́}"
+     ],
+     [
+      "Ulovda",
+      "я е́д{у}",
+      "я е́зж{у}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Сейча́с я ид{у́} в магази́н.",
+     "uz": "Hozir men do'konga ketyapman. (piyoda, hozir)"
+    },
+    {
+     "ru": "Я ка́ждый день хож{у́} в магази́н.",
+     "uz": "Men har kuni do'konga boraman. (piyoda, doim)"
+    },
+    {
+     "ru": "Сейча́с я е́д{у} в центр.",
+     "uz": "Hozir men markazga ketyapman. (ulovda, hozir)"
+    },
+    {
+     "ru": "Я ка́ждый день е́зж{у} в центр.",
+     "uz": "Men har kuni markazga boraman. (ulovda, doim)"
+    }
+   ],
+   "warn": "“Я ча́сто иду́ в Самарка́нд” gapida ikkita xato bor: boshqa shahar, demak ulovda; tez-tez, demak doim. To'g'risi: Я ча́сто е́зжу в Самарка́нд.",
+   "checks": [
+    {
+     "q": "Siz har kuni bozorga piyoda borasiz: Я ка́ждый день ___ на ры́нок.",
+     "opts": [
+      "иду́",
+      "хожу́",
+      "е́зжу"
+     ],
+     "a": 1,
+     "why": "Piyoda va doim: хожу́."
+    },
+    {
+     "q": "Siz hozir taksidasiz: Я ___ домо́й.",
+     "opts": [
+      "е́ду",
+      "иду́",
+      "е́зжу"
+     ],
+     "a": 0,
+     "why": "Ulovda va hozir: е́ду."
+    }
+   ],
+   "say": {
+    "uz": "Men har kuni ishga boraman. (ulovda)",
+    "a": "Я ка́ждый день е́зжу на рабо́ту.",
+    "alt": [
+     "Ка́ждый день я е́зжу на рабо́ту.",
+     "Я е́зжу на рабо́ту ка́ждый день.",
+     "Я е́зжу ка́ждый день на рабо́ту.",
+     "Ка́ждый день е́зжу на рабо́ту.",
+     "Е́зжу на рабо́ту ка́ждый день.",
+     "Я ка́ждый день на рабо́ту е́зжу."
+    ],
+    "why": "Ulovda va doim: е́зжу."
+   }
+  },
+  {
+   "title": "Avtobusda = на авто́бусе",
+   "uzbek": {
+    "uz": "avtobus{da}",
+    "ru": "[на] авто́бус{е}",
+    "note": "Bu yerda “-da” nimada borishni bildiradi. Doim на bilan, в bilan emas."
+   },
+   "text": "Nimada borishni aytish uchun на va so'z oxirida -е kerak: на авто́бусе, на маши́не. метро́ va такси́ o'zgarmaydi: на метро́, на такси́. “Piyoda” bitta so'z: пешко́м. Savol: На чём вы е́здите? (nimada?) Samolyot uchun tayyor ibora bor: Я лечу́ на самолёте (uchyapman).",
+   "table": {
+    "head": [
+     "Nima?",
+     "Nimada?"
+    ],
+    "rows": [
+     [
+      "авто́бус",
+      "[на] авто́бус{е}"
+     ],
+     [
+      "маши́на",
+      "[на] маши́н{е}"
+     ],
+     [
+      "по́езд",
+      "[на] по́езд{е}"
+     ],
+     [
+      "метро́",
+      "[на] метро́"
+     ],
+     [
+      "такси́",
+      "[на] такси́"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я е́зжу на рабо́ту [на] маши́н{е}.",
+     "uz": "Men ishga mashinada qatnayman."
+    },
+    {
+     "ru": "Мы е́дем в центр [на] метро́.",
+     "uz": "Biz markazga metroda ketyapmiz."
+    },
+    {
+     "ru": "[На чём] вы е́здите на рабо́ту?",
+     "uz": "Siz ishga nimada borasiz?"
+    }
+   ],
+   "warn": "Nimada borishni aytganda “в авто́бусе” emas, на авто́бусе deng. В авто́бусе “avtobusning ichida” degani: Мой телефо́н в авто́бусе. Пешко́м oldida на yo'q.",
+   "checks": [
+    {
+     "q": "Мы е́дем в Хиву́ ___.",
+     "opts": [
+      "на по́езде",
+      "в по́езд",
+      "по́езд"
+     ],
+     "a": 0,
+     "why": "Nimada? на + -е: на по́езде."
+    },
+    {
+     "q": "Поликли́ника ря́дом, я хожу́ туда́ ___.",
+     "opts": [
+      "на пешко́м",
+      "пешко́м"
+     ],
+     "a": 1,
+     "why": "пешко́м oldida на kerak emas."
+    }
+   ],
+   "say": {
+    "uz": "Men odatda ishga metroda boraman.",
+    "a": "Я обы́чно е́зжу на рабо́ту на метро́.",
+    "alt": [
+     "Обы́чно я е́зжу на рабо́ту на метро́.",
+     "Я обы́чно е́зжу на метро́ на рабо́ту.",
+     "Обы́чно я е́зжу на метро́ на рабо́ту.",
+     "На рабо́ту я обы́чно е́зжу на метро́.",
+     "Я е́зжу на рабо́ту обы́чно на метро́.",
+     "Обы́чно е́зжу на рабо́ту на метро́.",
+     "Обы́чно е́зжу на метро́ на рабо́ту.",
+     "Е́зжу на рабо́ту обы́чно на метро́."
+    ],
+    "why": "Odatda = doim, metro = ulov: е́зжу. метро́ o'zgarmaydi."
+   }
+  },
+  {
+   "title": "Bordim (va qaytdim): ходи́л, е́здил",
+   "uzbek": {
+    "uz": "Kecha Samarqandga bor{dim}.",
+    "ru": "Вчера́ я е́зди{л} в Самарка́нд.",
+    "note": "Erkak aytsa е́здил, ayol aytsa е́здила. Bu 11-darsdagi qoida."
+   },
+   "text": "Borib keldingiz, hozir qaytgansiz. Bu ham borib-qaytish, shuning uchun “doim” fe'llari olinadi. Piyoda yoki shahar ichida ходи́л, boshqa shaharga е́здил. Был ham deyarli shu ma'noda, faqat savol boshqa: был где? в Самарка́нде, е́здил куда́? в Самарка́нд.",
+   "table": {
+    "head": [
+     "Где? + был",
+     "Куда́? + ходи́л, е́здил"
+    ],
+    "rows": [
+     [
+      "Он бы{л} в теа́тре.",
+      "Он ходи́{л} в теа́тр."
+     ],
+     [
+      "Она́ бы{ла́} на ры́нке.",
+      "Она́ ходи́{ла} на ры́нок."
+     ],
+     [
+      "Мы бы́{ли} в Москве́.",
+      "Мы е́зди{ли} в Москву́."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вчера́ мы ходи́{ли} в кино́.",
+     "uz": "Kecha biz kinoga bordik."
+    },
+    {
+     "ru": "А́нна е́зди{ла} в Каза́нь на по́езде.",
+     "uz": "Anna Qozonga poyezdda bordi."
+    },
+    {
+     "ru": "Куда́ вы е́зди{ли} в суббо́ту?",
+     "uz": "Shanba kuni qayerga bordingiz?"
+    }
+   ],
+   "warn": "“Вчера́ я е́здил в Самарка́нде” xato: е́здил dan keyin “-ga” shakli keladi, в Самарка́нд. Был bilan esa “-da”: был в Самарка́нде.",
+   "checks": [
+    {
+     "q": "Вчера́ Мади́на ___ в Бухару́.",
+     "opts": [
+      "была́",
+      "е́здила",
+      "е́здил"
+     ],
+     "a": 1,
+     "why": "в Бухару́ “-ga” shaklida, Madina ayol: е́здила."
+    },
+    {
+     "q": "Мы ходи́ли ___.",
+     "opts": [
+      "в музе́е",
+      "в музе́й"
+     ],
+     "a": 1,
+     "why": "ходи́ли куда́? “-ga” kerak: в музе́й."
+    }
+   ],
+   "say": {
+    "uz": "Kecha biz teatrga bordik.",
+    "a": "Вчера́ мы ходи́ли в теа́тр.",
+    "alt": [
+     "Мы вчера́ ходи́ли в теа́тр.",
+     "Мы ходи́ли вчера́ в теа́тр.",
+     "Мы ходи́ли в теа́тр вчера́.",
+     "Вчера́ ходи́ли в теа́тр.",
+     "Вчера́ мы е́здили в теа́тр.",
+     "Мы вчера́ е́здили в теа́тр.",
+     "Вчера́ мы бы́ли в теа́тре.",
+     "Мы вчера́ бы́ли в теа́тре."
+    ],
+    "why": "Borib keldik: ходи́ли. Мы бы́ли в теа́тре desangiz ham ma'no shu."
+   }
+  },
+  {
+   "title": "Yo'l so'raymiz: Как дойти́ до …?",
+   "uzbek": {
+    "uz": "Metroga qanday boraman?",
+    "ru": "[Как дойти́ до] метро́?",
+    "note": "Bu tayyor ibora, yaxlit yodlang. Piyoda boradigan joyni so'raganda aytiladi."
+   },
+   "text": "До dan keyin joy nomi keladi, uning oxiri ham o'zgaradi. Qoidasini 15-darsda ko'rasiz, hozircha tayyor bo'laklarni oling. Javobda пря́мо, нале́во, напра́во eshitasiz. Avtobusning o'zi haqida идёт deyiladi: Како́й авто́бус идёт в центр?",
+   "table": {
+    "head": [
+     "Qayerga?",
+     "Tayyor savol"
+    ],
+    "rows": [
+     [
+      "metro",
+      "[Как дойти́ до] метро́?"
+     ],
+     [
+      "vokzal",
+      "[Как дойти́ до] вокза́ла?"
+     ],
+     [
+      "bozor",
+      "[Как дойти́ до] ры́нка?"
+     ],
+     [
+      "markaz",
+      "[Как дойти́ до] це́нтра?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Извини́те, [как дойти́ до] метро́?",
+     "uz": "Kechirasiz, metroga qanday boraman?"
+    },
+    {
+     "ru": "Пря́мо, а пото́м нале́во.",
+     "uz": "To'g'riga, keyin chapga."
+    },
+    {
+     "ru": "Како́й авто́бус идёт на вокза́л?",
+     "uz": "Vokzalga qaysi avtobus boradi?"
+    }
+   ],
+   "warn": "“Как я иду́ в метро́?” deb yo'l so'ralmaydi. Как дойти́ до … deb boshlang, oldiga Извини́те qo'shsangiz, xushmuomala bo'ladi.",
+   "checks": [
+    {
+     "q": "Ko'chada metroga yo'l so'rang.",
+     "opts": [
+      "Извини́те, где идёт метро́?",
+      "Извини́те, как дойти́ до метро́?"
+     ],
+     "a": 1,
+     "why": "Yo'l so'rash iborasi: Как дойти́ до …?"
+    },
+    {
+     "q": "Sizga “Пря́мо, а пото́м напра́во” deyishdi. Qanday yurasiz?",
+     "opts": [
+      "To'g'riga, keyin o'ngga",
+      "To'g'riga, keyin chapga"
+     ],
+     "a": 0,
+     "why": "напра́во = o'ngga, нале́во = chapga."
+    }
+   ],
+   "say": {
+    "uz": "Kechirasiz, vokzalga qanday boraman?",
+    "a": "Извини́те, как дойти́ до вокза́ла?",
+    "alt": [
+     "Извини́те, как дое́хать до вокза́ла?",
+     "Извини́те, как добра́ться до вокза́ла?",
+     "Извини́те, как пройти́ до вокза́ла?",
+     "Извини́те, как пройти́ к вокза́лу?",
+     "Как дойти́ до вокза́ла?",
+     "Извини́те, пожа́луйста, как дойти́ до вокза́ла?",
+     "Скажи́те, пожа́луйста, как дойти́ до вокза́ла?"
+    ],
+    "why": "Извини́те + tayyor ibora: как дойти́ до вокза́ла."
+   }
+  }
+ ],
+ "sets": [
+  "Yurish va masofa",
+  "Transport",
+  "Yo'lda",
+  "Yo'l so'rash"
+ ],
+ "words": [
+  {
+   "ru": "ходи́ть",
+   "uz": "bormoq, qatnamoq (piyoda)",
+   "g": "v",
+   "set": 1,
+   "form": "я хож{у́}",
+   "ex": {
+    "ru": "Я хож{у́} в спортза́л.",
+    "uz": "Men sport zaliga qatnayman."
+   }
+  },
+  {
+   "ru": "е́хать",
+   "uz": "ketmoq, bormoq (ulovda, hozir)",
+   "g": "v",
+   "set": 1,
+   "form": "я е́д{у}",
+   "ex": {
+    "ru": "Мы е́д{ем} домо́й.",
+    "uz": "Biz uyga ketyapmiz."
+   }
+  },
+  {
+   "ru": "е́здить",
+   "uz": "bormoq, qatnamoq (ulovda)",
+   "g": "v",
+   "set": 1,
+   "form": "я е́зж{у}",
+   "ex": {
+    "ru": "Он ча́сто е́зд{ит} в Москву́.",
+    "uz": "U Moskvaga tez-tez boradi."
+   }
+  },
+  {
+   "ru": "пешко́м",
+   "uz": "piyoda",
+   "g": "-",
+   "set": 1,
+   "form": "[пешко́м]",
+   "ex": {
+    "ru": "Мади́на хо́дит в шко́лу [пешко́м].",
+    "uz": "Madina maktabga piyoda boradi."
+   }
+  },
+  {
+   "ru": "обра́тно",
+   "uz": "orqaga, qaytishda",
+   "g": "-",
+   "set": 1,
+   "form": "обра́тно",
+   "ex": {
+    "ru": "Туда́ я е́ду [на] авто́бус{е}, а обра́тно иду́ [пешко́м].",
+    "uz": "U yoqqa avtobusda ketyapman, qaytishda esa piyoda."
+   }
+  },
+  {
+   "ru": "раз",
+   "uz": "marta",
+   "g": "m",
+   "set": 1,
+   "form": "оди́н раз",
+   "ex": {
+    "ru": "Я е́зж{у} туда́ оди́н раз в ме́сяц.",
+    "uz": "Men u yerga oyda bir marta boraman."
+   }
+  },
+  {
+   "ru": "бли́зко",
+   "uz": "yaqin",
+   "g": "-",
+   "set": 1,
+   "form": "бли́зко",
+   "ex": {
+    "ru": "Мой о́фис бли́зко, я хож{у́} [пешко́м].",
+    "uz": "Ofisim yaqin, men piyoda boraman."
+   }
+  },
+  {
+   "ru": "далеко́",
+   "uz": "uzoq",
+   "g": "-",
+   "set": 1,
+   "form": "далеко́",
+   "ex": {
+    "ru": "Вокза́л далеко́.",
+    "uz": "Vokzal uzoq."
+   }
+  },
+  {
+   "ru": "авто́бус",
+   "uz": "avtobus",
+   "g": "m",
+   "set": 2,
+   "form": "[на] авто́бус{е}",
+   "ex": {
+    "ru": "Я е́ду домо́й [на] авто́бус{е}.",
+    "uz": "Men uyga avtobusda ketyapman."
+   }
+  },
+  {
+   "ru": "маршру́тка",
+   "uz": "marshrutka",
+   "g": "f",
+   "set": 2,
+   "form": "[на] маршру́тк{е}",
+   "ex": {
+    "ru": "Студе́нты е́здят [на] маршру́тк{е}.",
+    "uz": "Talabalar marshrutkada qatnaydi."
+   }
+  },
+  {
+   "ru": "по́езд",
+   "uz": "poyezd",
+   "g": "m",
+   "set": 2,
+   "form": "[на] по́езд{е}",
+   "ex": {
+    "ru": "Мы е́дем в Бухару́ [на] по́езд{е}.",
+    "uz": "Biz Buxoroga poyezdda ketyapmiz."
+   }
+  },
+  {
+   "ru": "электри́чка",
+   "uz": "elektrichka (shahar atrofi poyezdi)",
+   "g": "f",
+   "set": 2,
+   "form": "[на] электри́чк{е}",
+   "ex": {
+    "ru": "О́льга е́здит в село́ [на] электри́чк{е}.",
+    "uz": "Olga qishloqqa elektrichkada boradi."
+   }
+  },
+  {
+   "ru": "трамва́й",
+   "uz": "tramvay",
+   "g": "m",
+   "set": 2,
+   "form": "[на] трамва́{е}",
+   "ex": {
+    "ru": "В Москве́ я е́здил [на] трамва́{е}.",
+    "uz": "Moskvada men tramvayda yurdim. (ayol aytsa: е́здила)"
+   }
+  },
+  {
+   "ru": "самока́т",
+   "uz": "samokat",
+   "g": "m",
+   "set": 2,
+   "form": "[на] самока́т{е}",
+   "ex": {
+    "ru": "Мой брат е́здит [на] самока́т{е}.",
+    "uz": "Akam samokatda yuradi."
+   }
+  },
+  {
+   "ru": "самолёт",
+   "uz": "samolyot",
+   "g": "m",
+   "set": 2,
+   "form": "[на] самолёт{е}",
+   "ex": {
+    "ru": "Я лечу́ в Москву́ [на] самолёт{е}.",
+    "uz": "Men Moskvaga samolyotda uchyapman. (Я лечу́ = uchyapman, tayyor ibora)"
+   }
+  },
+  {
+   "ru": "доро́га",
+   "uz": "yo'l",
+   "g": "f",
+   "set": 3,
+   "form": "доро́га",
+   "ex": {
+    "ru": "Доро́га в село́ плоха́я.",
+    "uz": "Qishloqqa boradigan yo'l yomon."
+   }
+  },
+  {
+   "ru": "про́бка",
+   "uz": "tirbandlik, probka",
+   "g": "f",
+   "set": 3,
+   "form": "про́бка",
+   "ex": {
+    "ru": "У́тром в це́нтре всегда́ про́бка.",
+    "uz": "Ertalab markazda doim tirbandlik."
+   }
+  },
+  {
+   "ru": "аэропо́рт",
+   "uz": "aeroport",
+   "g": "m",
+   "set": 3,
+   "form": "в аэропо́рт",
+   "ex": {
+    "ru": "Они́ е́д{ут} в аэропо́рт [на] такси́.",
+    "uz": "Ular aeroportga taksida ketyapti."
+   }
+  },
+  {
+   "ru": "автовокза́л",
+   "uz": "avtovokzal",
+   "g": "m",
+   "set": 3,
+   "form": "на автовокза́л",
+   "ex": {
+    "ru": "Я е́д{у} на автовокза́л.",
+    "uz": "Men avtovokzalga ketyapman."
+   }
+  },
+  {
+   "ru": "платфо́рма",
+   "uz": "platforma, perron",
+   "g": "f",
+   "set": 3,
+   "form": "на платфо́рме",
+   "ex": {
+    "ru": "По́езд уже́ на платфо́рме.",
+    "uz": "Poyezd allaqachon platformada."
+   }
+  },
+  {
+   "ru": "ка́сса",
+   "uz": "kassa",
+   "g": "f",
+   "set": 3,
+   "form": "в ка́ссе",
+   "ex": {
+    "ru": "Биле́ты мо́жно купи́ть в ка́ссе.",
+    "uz": "Chiptalarni kassada sotib olsa bo'ladi."
+   }
+  },
+  {
+   "ru": "расписа́ние",
+   "uz": "jadval (transport, dars)",
+   "g": "n",
+   "set": 3,
+   "form": "расписа́ние",
+   "ex": {
+    "ru": "Вот но́вое расписа́ние.",
+    "uz": "Mana yangi jadval."
+   }
+  },
+  {
+   "ru": "удо́бно",
+   "uz": "qulay",
+   "g": "-",
+   "set": 3,
+   "form": "удо́бно",
+   "ex": {
+    "ru": "[На] метро́ о́чень удо́бно.",
+    "uz": "Metroda juda qulay."
+   }
+  },
+  {
+   "ru": "как дойти́ до ...?",
+   "uz": "... ga qanday boraman?",
+   "g": "-",
+   "set": 4,
+   "form": "[как дойти́ до] метро́",
+   "ex": {
+    "ru": "Извини́те, [как дойти́ до] це́нтра?",
+    "uz": "Kechirasiz, markazga qanday boraman?"
+   }
+  },
+  {
+   "ru": "пря́мо",
+   "uz": "to'g'riga",
+   "g": "-",
+   "set": 4,
+   "form": "пря́мо",
+   "ex": {
+    "ru": "Вы идёте пря́мо, а пото́м напра́во.",
+    "uz": "Siz to'g'riga yurasiz, keyin o'ngga."
+   }
+  },
+  {
+   "ru": "нале́во",
+   "uz": "chapga",
+   "g": "-",
+   "set": 4,
+   "form": "нале́во",
+   "ex": {
+    "ru": "Снача́ла пря́мо, пото́м нале́во.",
+    "uz": "Avval to'g'riga, keyin chapga."
+   }
+  },
+  {
+   "ru": "напра́во",
+   "uz": "o'ngga",
+   "g": "-",
+   "set": 4,
+   "form": "напра́во",
+   "ex": {
+    "ru": "Апте́ка там, напра́во.",
+    "uz": "Dorixona u yerda, o'ng tomonga yurasiz."
+   }
+  },
+  {
+   "ru": "ря́дом",
+   "uz": "yonginada, juda yaqin",
+   "g": "-",
+   "set": 4,
+   "form": "ря́дом",
+   "ex": {
+    "ru": "Шко́ла ря́дом, де́ти хо́д{ят} туда́ [пешко́м].",
+    "uz": "Maktab yonginada, bolalar u yerga piyoda boradi."
+   }
+  },
+  {
+   "ru": "светофо́р",
+   "uz": "svetofor",
+   "g": "m",
+   "set": 4,
+   "form": "светофо́р",
+   "ex": {
+    "ru": "Вот светофо́р, а там остано́вка.",
+    "uz": "Mana svetofor, bekat esa u yerda."
+   }
+  },
+  {
+   "ru": "перехо́д",
+   "uz": "piyodalar o'tish joyi",
+   "g": "m",
+   "set": 4,
+   "form": "перехо́д",
+   "ex": {
+    "ru": "Извини́те, где здесь перехо́д?",
+    "uz": "Kechirasiz, bu yerda o'tish joyi qayerda?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qaysi fe'l?",
+   "desc": "Ikki savol bering: piyodami yoki ulovdami? Hozirmi yoki doimmi?",
+   "items": [
+    {
+     "q": "Siz poyezddasiz: Я ___ в Самарка́нд.",
+     "opts": [
+      "иду́",
+      "е́ду",
+      "хожу́"
+     ],
+     "a": 1,
+     "why": "Poyezd = ulov, hozir = bir tomonga: е́ду."
+    },
+    {
+     "q": "Мы ка́ждый день ___ в парк пешко́м.",
+     "opts": [
+      "хо́дим",
+      "идём",
+      "е́здим"
+     ],
+     "a": 0,
+     "why": "Har kuni va piyoda: хо́дим."
+    },
+    {
+     "q": "Мой брат обы́чно ___ на рабо́ту на маши́не.",
+     "opts": [
+      "е́дет",
+      "хо́дит",
+      "е́здит"
+     ],
+     "a": 2,
+     "why": "Odatda va mashinada: е́здит."
+    },
+    {
+     "q": "Они́ е́дут домо́й ___ такси́.",
+     "opts": [
+      "на",
+      "в"
+     ],
+     "a": 0,
+     "why": "Nimada? Doim на: на такси́."
+    },
+    {
+     "q": "Вчера́ А́нна ___ в Каза́нь.",
+     "opts": [
+      "е́дет",
+      "е́здила"
+     ],
+     "a": 1,
+     "why": "Kecha borib kelgan, Anna ayol: е́здила."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Сейча́с мы е́д___ в аэропо́рт.",
+     "a": "ем",
+     "full": "Сейча́с мы е́дем в аэропо́рт.",
+     "why": "мы bilan -ем: мы е́дем."
+    },
+    {
+     "q": "Де́ти хо́д___ в шко́лу пешко́м.",
+     "a": "ят",
+     "full": "Де́ти хо́дят в шко́лу пешко́м.",
+     "why": "де́ти = они́, ходи́ть 2-turdagi fe'l: хо́дят."
+    },
+    {
+     "q": "Я ка́ждый день е́зж___ в центр.",
+     "a": "у",
+     "full": "Я ка́ждый день е́зжу в центр.",
+     "why": "я bilan -у: я е́зжу."
+    },
+    {
+     "q": "О́льга е́здит на рабо́ту на маршру́тк___.",
+     "a": "е",
+     "full": "О́льга е́здит на рабо́ту на маршру́тке.",
+     "why": "Nimada? на + -е: на маршру́тке."
+    },
+    {
+     "q": "Вчера́ Мади́на ходи́___ на вы́ставку.",
+     "a": "ла",
+     "full": "Вчера́ Мади́на ходи́ла на вы́ставку.",
+     "why": "Мади́на = она́: -ла."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Berilgan boshlanishga moslab, to'liq gap yozing.",
+   "items": [
+    {
+     "q": "Сейча́с я иду́ в бассе́йн. → Ка́ждый день ...",
+     "uz": "Har kuni men basseynga boraman.",
+     "a": "Ка́ждый день я хожу́ в бассе́йн.",
+     "alt": [
+      "Я ка́ждый день хожу́ в бассе́йн.",
+      "Я хожу́ в бассе́йн ка́ждый день.",
+      "Ка́ждый день хожу́ в бассе́йн.",
+      "Я хожу́ ка́ждый день в бассе́йн.",
+      "Хожу́ в бассе́йн ка́ждый день.",
+      "Хожу́ ка́ждый день в бассе́йн."
+     ],
+     "why": "Hozir иду́, har kuni хожу́."
+    },
+    {
+     "q": "Али́ ка́ждый день е́здит в центр. → Сейча́с ...",
+     "uz": "Hozir Ali markazga ketyapti.",
+     "a": "Сейча́с Али́ е́дет в центр.",
+     "alt": [
+      "Али́ сейча́с е́дет в центр.",
+      "Али́ е́дет сейча́с в центр.",
+      "Али́ е́дет в центр сейча́с."
+     ],
+     "why": "Har kuni е́здит, hozir е́дет."
+    },
+    {
+     "q": "электри́чка → Мы е́дем в село́ ...",
+     "uz": "Biz qishloqqa elektrichkada ketyapmiz.",
+     "a": "Мы е́дем в село́ на электри́чке.",
+     "alt": [
+      "Мы е́дем на электри́чке в село́.",
+      "На электри́чке мы е́дем в село́.",
+      "Мы на электри́чке е́дем в село́."
+     ],
+     "why": "Nimada? на + -е: на электри́чке."
+    },
+    {
+     "q": "Мы бы́ли в теа́тре. → Мы ходи́ли ...",
+     "uz": "Biz teatrga bordik.",
+     "a": "Мы ходи́ли в теа́тр.",
+     "alt": [
+      "Мы в теа́тр ходи́ли."
+     ],
+     "why": "бы́ли где? в теа́тре. ходи́ли куда́? в теа́тр."
+    },
+    {
+     "q": "Я е́зжу на рабо́ту на метро́. → На чём вы ...?",
+     "uz": "Siz ishga nimada borasiz?",
+     "a": "На чём вы е́здите на рабо́ту?",
+     "alt": [
+      "А на чём вы е́здите на рабо́ту?",
+      "Вы на чём е́здите на рабо́ту?",
+      "На чём вы на рабо́ту е́здите?",
+      "На рабо́ту вы на чём е́здите?"
+     ],
+     "why": "“Nimada?” = На чём? вы bilan е́здите."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz Moskvaga tez-tez borasizmi?",
+     "a": "Вы ча́сто е́здите в Москву́?",
+     "alt": [
+      "Вы е́здите в Москву́ ча́сто?",
+      "Ча́сто вы е́здите в Москву́?",
+      "Вы в Москву́ ча́сто е́здите?",
+      "Вы е́здите ча́сто в Москву́?"
+     ],
+     "extra": [
+      "хо́дите"
+     ],
+     "why": "Boshqa shahar va tez-tez: е́здите."
+    },
+    {
+     "uz": "Ali do'konga piyoda ketyapti.",
+     "a": "Али́ идёт в магази́н пешко́м.",
+     "alt": [
+      "Али́ идёт пешко́м в магази́н.",
+      "Али́ пешко́м идёт в магази́н.",
+      "В магази́н Али́ идёт пешко́м."
+     ],
+     "extra": [
+      "на",
+      "е́дет"
+     ],
+     "why": "Piyoda, hozir: идёт. пешко́м oldida на yo'q."
+    },
+    {
+     "uz": "Bozorga qanday boraman?",
+     "a": "Как дойти́ до ры́нка?",
+     "alt": [
+      "До ры́нка как дойти́?"
+     ],
+     "extra": [
+      "иду́"
+     ],
+     "why": "Yo'l so'rash iborasi: Как дойти́ до …?"
+    },
+    {
+     "uz": "Avval to'g'riga, keyin o'ngga.",
+     "a": "Снача́ла пря́мо, пото́м напра́во.",
+     "alt": [],
+     "extra": [
+      "нале́во"
+     ],
+     "why": "напра́во = o'ngga. нале́во (chapga) ortiqcha."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Вы е́дете на вокза́л?",
+     "uz": "Siz vokzalga ketyapsizmi?",
+     "alt": []
+    },
+    {
+     "a": "Она́ ка́ждый день хо́дит на трениро́вку.",
+     "uz": "U har kuni mashg'ulotga boradi.",
+     "alt": []
+    },
+    {
+     "a": "Како́й авто́бус идёт в центр?",
+     "uz": "Markazga qaysi avtobus boradi?",
+     "alt": []
+    },
+    {
+     "a": "Вчера́ мы е́здили в Хиву́.",
+     "uz": "Kecha biz Xivaga bordik.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval “piyodami? hozirmi?” deb o'ylang, keyin yozing.",
+   "items": [
+    {
+     "uz": "Hozir men uyga avtobusda ketyapman.",
+     "a": "Сейча́с я е́ду домо́й на авто́бусе.",
+     "alt": [
+      "Я сейча́с е́ду домо́й на авто́бусе.",
+      "Сейча́с я е́ду на авто́бусе домо́й.",
+      "Я сейча́с е́ду на авто́бусе домо́й.",
+      "Я е́ду домо́й на авто́бусе сейча́с.",
+      "Я е́ду сейча́с домо́й на авто́бусе.",
+      "Сейча́с е́ду домо́й на авто́бусе.",
+      "Сейча́с е́ду на авто́бусе домо́й.",
+      "Е́ду домо́й на авто́бусе сейча́с.",
+      "Е́ду сейча́с домо́й на авто́бусе."
+     ],
+     "why": "Hozir + avtobus: е́ду. “Avtobusda” = на авто́бусе."
+    },
+    {
+     "uz": "Bozor yaqin, men u yerga piyoda boraman.",
+     "a": "Ры́нок ря́дом, я хожу́ туда́ пешко́м.",
+     "alt": [
+      "Ры́нок ря́дом, я иду́ туда́ пешко́м.",
+      "Ры́нок ря́дом, я туда́ хожу́ пешко́м.",
+      "Ры́нок ря́дом, я туда́ иду́ пешко́м.",
+      "Ры́нок ря́дом, я хожу́ пешко́м туда́.",
+      "Ры́нок ря́дом, я иду́ пешко́м туда́.",
+      "Ры́нок ря́дом, хожу́ туда́ пешко́м.",
+      "Ры́нок ря́дом, иду́ туда́ пешко́м.",
+      "Ры́нок бли́зко, я хожу́ туда́ пешко́м.",
+      "Ры́нок недалеко́, я хожу́ туда́ пешко́м.",
+      "Ры́нок ря́дом, туда́ я хожу́ пешко́м.",
+      "Ры́нок бли́зко, я иду́ туда́ пешко́м.",
+      "Ры́нок бли́зко, я туда́ хожу́ пешко́м.",
+      "Ры́нок бли́зко, хожу́ туда́ пешко́м."
+     ],
+     "why": "Odat: хожу́. Hozir ketayotgan bo'lsangiz, иду́ ham to'g'ri. “U yerga” = туда́."
+    },
+    {
+     "uz": "Ular markazga metroda qatnaydi.",
+     "a": "Они́ е́здят в центр на метро́.",
+     "alt": [
+      "Они́ е́здят на метро́ в центр.",
+      "В центр они́ е́здят на метро́.",
+      "Они́ в центр е́здят на метро́."
+     ],
+     "why": "“Qatnaydi” = doim, metro = ulov: е́здят."
+    },
+    {
+     "uz": "Kecha men Buxoroga bordim.",
+     "a": "Вчера́ я е́здил в Бухару́.",
+     "alt": [
+      "Вчера́ я е́здила в Бухару́.",
+      "Я вчера́ е́здил в Бухару́.",
+      "Я вчера́ е́здила в Бухару́.",
+      "Я е́здил вчера́ в Бухару́.",
+      "Я е́здил в Бухару́ вчера́.",
+      "Я е́здила вчера́ в Бухару́.",
+      "Я е́здила в Бухару́ вчера́.",
+      "Вчера́ я был в Бухаре́.",
+      "Вчера́ я была́ в Бухаре́.",
+      "Вчера́ е́здил в Бухару́.",
+      "Вчера́ е́здила в Бухару́.",
+      "Е́здил вчера́ в Бухару́.",
+      "Е́здил в Бухару́ вчера́.",
+      "Е́здила вчера́ в Бухару́.",
+      "Е́здила в Бухару́ вчера́."
+     ],
+     "why": "Borib keldingiz: erkak е́здил, ayol е́здила. “-ga”: в Бухару́."
+    },
+    {
+     "uz": "Akam Rossiyaga poyezdda ketyapti.",
+     "a": "Мой брат е́дет в Росси́ю на по́езде.",
+     "alt": [
+      "Мой ста́рший брат е́дет в Росси́ю на по́езде.",
+      "Брат е́дет в Росси́ю на по́езде.",
+      "Мой брат е́дет на по́езде в Росси́ю.",
+      "Мой брат сейча́с е́дет в Росси́ю на по́езде.",
+      "В Росси́ю мой брат е́дет на по́езде."
+     ],
+     "why": "Hozir, ulovda: е́дет. Росси́я → в Росси́ю."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "7-13-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Menda chipta yo'q.",
+     "a": "У меня́ нет биле́та.",
+     "alt": [
+      "Нет у меня́ биле́та.",
+      "Биле́та у меня́ нет.",
+      "У меня́ биле́та нет."
+     ],
+     "why": "нет + биле́та. “Menda” = у меня́."
+    },
+    {
+     "uz": "Kecha markazda katta tirbandlik bor edi.",
+     "a": "Вчера́ в це́нтре была́ больша́я про́бка.",
+     "alt": [
+      "В це́нтре вчера́ была́ больша́я про́бка.",
+      "Вчера́ была́ больша́я про́бка в це́нтре.",
+      "Больша́я про́бка была́ вчера́ в це́нтре.",
+      "Вчера́ в це́нтре бы́ли больши́е про́бки."
+     ],
+     "why": "про́бка = она́: была́ больша́я. “Markazda” = в це́нтре."
+    },
+    {
+     "uz": "Poyezdimiz soat beshda.",
+     "a": "Наш по́езд в пять часо́в.",
+     "alt": [
+      "Наш по́езд в пять.",
+      "В пять часо́в наш по́езд.",
+      "У нас по́езд в пять часо́в.",
+      "Наш по́езд в семна́дцать часо́в."
+     ],
+     "why": "“Soat beshda” = в пять часо́в. Fe'l kerak emas."
+    },
+    {
+     "uz": "Bu yerda chipta sotib olsa bo'ladimi?",
+     "a": "Здесь мо́жно купи́ть биле́т?",
+     "alt": [
+      "Тут мо́жно купи́ть биле́т?",
+      "Мо́жно здесь купи́ть биле́т?",
+      "Мо́жно тут купи́ть биле́т?",
+      "Здесь мо́жно купи́ть биле́ты?",
+      "Тут мо́жно купи́ть биле́ты?",
+      "Мо́жно купи́ть биле́т здесь?",
+      "Мо́жно купи́ть здесь биле́т?",
+      "Биле́т здесь мо́жно купи́ть?",
+      "Биле́т тут мо́жно купи́ть?"
+     ],
+     "why": "мо́жно + -ть: мо́жно купи́ть."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я е́зж{у} на рабо́ту.",
+     "uz": "Men ishga qatnayman.",
+     "add": "kim? nima qiladi? qayerga?",
+     "alt": [
+      "Я на рабо́ту е́зжу.",
+      "Е́зжу на рабо́ту."
+     ]
+    },
+    {
+     "ru": "Я е́зж{у} на рабо́ту [на] авто́бус{е}.",
+     "uz": "Men ishga avtobusda qatnayman.",
+     "add": "nimada?",
+     "alt": [
+      "Я е́зжу на авто́бусе на рабо́ту.",
+      "Е́зжу на рабо́ту на авто́бусе.",
+      "На рабо́ту я е́зжу на авто́бусе."
+     ]
+    },
+    {
+     "ru": "Ка́ждый день я е́зж{у} на рабо́ту [на] авто́бус{е}.",
+     "uz": "Har kuni men ishga avtobusda qatnayman.",
+     "add": "qanchalik tez-tez?",
+     "alt": [
+      "Я ка́ждый день е́зжу на рабо́ту на авто́бусе.",
+      "Я е́зжу на рабо́ту на авто́бусе ка́ждый день.",
+      "Ка́ждый день я е́зжу на авто́бусе на рабо́ту.",
+      "Я ка́ждый день е́зжу на авто́бусе на рабо́ту.",
+      "Ка́ждый день е́зжу на рабо́ту на авто́бусе.",
+      "Я е́зжу на рабо́ту ка́ждый день на авто́бусе."
+     ]
+    },
+    {
+     "ru": "Ка́ждый день я е́зж{у} на рабо́ту [на] авто́бус{е}, а домо́й хож{у́} [пешко́м].",
+     "uz": "Har kuni men ishga avtobusda qatnayman, uyga esa piyoda boraman.",
+     "add": "uyga-chi? (esa = а)",
+     "alt": [
+      "Я ка́ждый день е́зжу на рабо́ту на авто́бусе, а домо́й хожу́ пешко́м.",
+      "Ка́ждый день я е́зжу на рабо́ту на авто́бусе, а домо́й я хожу́ пешко́м.",
+      "Ка́ждый день я е́зжу на рабо́ту на авто́бусе, а домо́й иду́ пешко́м.",
+      "Я ка́ждый день е́зжу на рабо́ту на авто́бусе, а домо́й иду́ пешко́м.",
+      "Я е́зжу на рабо́ту на авто́бусе ка́ждый день, а домо́й хожу́ пешко́м.",
+      "Ка́ждый день е́зжу на рабо́ту на авто́бусе, а домо́й хожу́ пешко́м."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы е́д{ем} в Бухару́.",
+     "uz": "Biz Buxoroga boramiz.",
+     "add": "kim? qayerga? (ulovda)",
+     "alt": [
+      "Е́дем в Бухару́."
+     ]
+    },
+    {
+     "ru": "Мы е́д{ем} в Бухару́ [на] по́езд{е}.",
+     "uz": "Biz Buxoroga poyezdda boramiz.",
+     "add": "nimada?",
+     "alt": [
+      "Мы е́дем на по́езде в Бухару́.",
+      "Е́дем в Бухару́ на по́езде.",
+      "В Бухару́ мы е́дем на по́езде."
+     ]
+    },
+    {
+     "ru": "За́втра мы е́д{ем} в Бухару́ [на] по́езд{е}.",
+     "uz": "Ertaga biz Buxoroga poyezdda boramiz.",
+     "add": "qachon?",
+     "alt": [
+      "Мы за́втра е́дем в Бухару́ на по́езде.",
+      "За́втра мы е́дем на по́езде в Бухару́.",
+      "Мы е́дем за́втра в Бухару́ на по́езде.",
+      "За́втра е́дем в Бухару́ на по́езде.",
+      "Мы е́дем в Бухару́ на по́езде за́втра."
+     ]
+    },
+    {
+     "ru": "За́втра у́тром мы е́д{ем} в Бухару́ [на] по́езд{е}.",
+     "uz": "Ertaga ertalab biz Buxoroga poyezdda boramiz.",
+     "add": "kunning qaysi payti?",
+     "alt": [
+      "Мы за́втра у́тром е́дем в Бухару́ на по́езде.",
+      "За́втра у́тром мы е́дем на по́езде в Бухару́.",
+      "Мы е́дем за́втра у́тром в Бухару́ на по́езде.",
+      "За́втра мы у́тром е́дем в Бухару́ на по́езде.",
+      "За́втра у́тром е́дем в Бухару́ на по́езде.",
+      "Мы е́дем в Бухару́ на по́езде за́втра у́тром."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы ходи́{ли} в кино́.",
+     "uz": "Biz kinoga bordik.",
+     "add": "kim? nima qildi? qayerga?",
+     "alt": [
+      "Ходи́ли в кино́.",
+      "Мы ходи́ли в кинотеа́тр."
+     ]
+    },
+    {
+     "ru": "Вчера́ мы ходи́{ли} в кино́.",
+     "uz": "Kecha biz kinoga bordik.",
+     "add": "qachon?",
+     "alt": [
+      "Мы вчера́ ходи́ли в кино́.",
+      "Мы ходи́ли вчера́ в кино́.",
+      "Мы ходи́ли в кино́ вчера́.",
+      "Вчера́ ходи́ли в кино́.",
+      "Вчера́ мы ходи́ли в кинотеа́тр."
+     ]
+    },
+    {
+     "ru": "Вчера́ ве́чером мы ходи́{ли} в кино́.",
+     "uz": "Kecha kechqurun biz kinoga bordik.",
+     "add": "kunning qaysi payti?",
+     "alt": [
+      "Мы вчера́ ве́чером ходи́ли в кино́.",
+      "Мы ходи́ли вчера́ ве́чером в кино́.",
+      "Мы ходи́ли в кино́ вчера́ ве́чером.",
+      "Вчера́ мы ве́чером ходи́ли в кино́.",
+      "Вчера́ ве́чером ходи́ли в кино́.",
+      "Вчера́ мы ходи́ли в кино́ ве́чером."
+     ]
+    },
+    {
+     "ru": "Вчера́ ве́чером мы ходи́{ли} в кино́, а пото́м гуля́ли.",
+     "uz": "Kecha kechqurun biz kinoga bordik, keyin sayr qildik.",
+     "add": "keyin nima qildingiz? (keyin = а пото́м)",
+     "alt": [
+      "Мы вчера́ ве́чером ходи́ли в кино́, а пото́м гуля́ли.",
+      "Вчера́ ве́чером мы ходи́ли в кино́, пото́м гуля́ли.",
+      "Вчера́ ве́чером мы ходи́ли в кино́, и пото́м гуля́ли.",
+      "Вчера́ ве́чером мы ходи́ли в кино́, а пото́м мы гуля́ли.",
+      "Вчера́ ве́чером ходи́ли в кино́, а пото́м гуля́ли.",
+      "Мы ходи́ли в кино́ вчера́ ве́чером, а пото́м гуля́ли."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "На чём вы обы́чно е́здите?",
+   "uz": "Odatda nimada yurasiz?",
+   "frame": "Обы́чно я е́зжу ___.",
+   "hints": [
+    "на авто́бусе",
+    "на метро́",
+    "на маши́не",
+    "Обы́чно я хожу́ пешко́м."
+   ],
+   "must": [
+    "я"
+   ]
+  },
+  {
+   "ask": "Куда́ вы ча́сто хо́дите?",
+   "uz": "Qayerga tez-tez borasiz?",
+   "frame": "Я ча́сто хожу́ ___.",
+   "hints": [
+    "в парк",
+    "на ры́нок",
+    "в спортза́л",
+    "в библиоте́ку"
+   ],
+   "must": [
+    "хожу"
+   ]
+  },
+  {
+   "ask": "Ва́ша рабо́та далеко́?",
+   "uz": "Ishingiz uzoqmi?",
+   "frame": "Моя́ рабо́та ___.",
+   "hints": [
+    "ря́дом, я хожу́ туда́ пешко́м",
+    "далеко́, я е́зжу туда́ на метро́",
+    "Я не рабо́таю. Мой университе́т далеко́."
+   ],
+   "must": [
+    "работа"
+   ]
+  },
+  {
+   "ask": "Куда́ вы е́здили неда́вно?",
+   "uz": "Yaqinda qayerga bordingiz?",
+   "frame": "Неда́вно я ___.",
+   "hints": [
+    "е́здил в Самарка́нд",
+    "е́здила в Самарка́нд",
+    "е́здил в село́",
+    "е́здила в село́"
+   ],
+   "must": [
+    "езд"
+   ]
+  },
+  {
+   "ask": "Куда́ вы е́дете в воскресе́нье?",
+   "uz": "Yakshanba kuni qayerga borasiz?",
+   "frame": "В воскресе́нье я е́ду ___.",
+   "hints": [
+    "в го́род на авто́бусе",
+    "в Ташке́нт на по́езде",
+    "в село́ на маши́не"
+   ],
+   "must": [
+    "еду"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz Samarqandga mehmon bo'lib kelgansiz. Bekatda Rustam bilan gaplashib qoldingiz.",
+  "you": "Siz: Toshkentdansiz, bugun poyezdda uyga qaytasiz. Samarqandga har oy borasiz.",
+  "bot": "Руста́м, bekatdagi yo'lovchi",
+  "turns": [
+   {
+    "bot": "До́брый день! Вы то́же ждёте авто́бус?",
+    "botUz": "Xayrli kun! Siz ham avtobus kutyapsizmi?",
+    "task": "“Yo'q” deng va vokzalga qanday borishni so'rang.",
+    "a": "Нет. Извини́те, как дойти́ до вокза́ла?",
+    "alt": [
+     "Нет. Как дойти́ до вокза́ла?",
+     "Нет. Извини́те, как дое́хать до вокза́ла?",
+     "Нет. Извини́те, как добра́ться до вокза́ла?",
+     "Нет. Извини́те, как пройти́ до вокза́ла?",
+     "Нет. Как дое́хать до вокза́ла?",
+     "Нет. Как добра́ться до вокза́ла?",
+     "Нет. Как пройти́ до вокза́ла?",
+     "Извини́те, как дойти́ до вокза́ла?",
+     "Как дойти́ до вокза́ла?",
+     "Нет. Скажи́те, пожа́луйста, как дойти́ до вокза́ла?"
+    ],
+    "keys": [
+     "как",
+     "вокзала"
+    ]
+   },
+   {
+    "bot": "Э́то далеко́. Туда́ идёт авто́бус. А куда́ вы е́дете?",
+    "botUz": "Bu uzoq. U yerga avtobus boradi. Siz qayerga ketyapsiz?",
+    "task": "Toshkentga ketayotganingizni ayting.",
+    "a": "Я е́ду в Ташке́нт.",
+    "alt": [
+     "Е́ду в Ташке́нт.",
+     "В Ташке́нт.",
+     "Я е́ду домо́й, в Ташке́нт.",
+     "Домо́й, в Ташке́нт.",
+     "Сего́дня я е́ду в Ташке́нт."
+    ],
+    "keys": [
+     "ташкент"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А на чём вы е́дете? На авто́бусе?",
+    "botUz": "Tushunarli. Nimada ketyapsiz? Avtobusdami?",
+    "task": "“Yo'q” deng va poyezdda ketayotganingizni ayting.",
+    "a": "Нет, я е́ду на по́езде.",
+    "alt": [
+     "Нет, на по́езде.",
+     "Нет, е́ду на по́езде.",
+     "Нет, я е́ду домо́й на по́езде.",
+     "Я е́ду на по́езде.",
+     "Е́ду на по́езде.",
+     "На по́езде."
+    ],
+    "keys": [
+     "поезде"
+    ]
+   },
+   {
+    "bot": "Хорошо́! На по́езде удо́бно. Вы ча́сто е́здите сюда́?",
+    "botUz": "Yaxshi! Poyezdda qulay. Bu yerga tez-tez kelasizmi?",
+    "task": "“Ha” deng va bu yerga har oy kelishingizni ayting.",
+    "a": "Да, я е́зжу сюда́ ка́ждый ме́сяц.",
+    "alt": [
+     "Да, ка́ждый ме́сяц.",
+     "Да, я ка́ждый ме́сяц е́зжу сюда́.",
+     "Да, я сюда́ е́зжу ка́ждый ме́сяц.",
+     "Да, е́зжу сюда́ ка́ждый ме́сяц.",
+     "Да, е́зжу ка́ждый ме́сяц.",
+     "Да, оди́н раз в ме́сяц.",
+     "Да, я е́зжу сюда́ оди́н раз в ме́сяц."
+    ],
+    "keys": [
+     "месяц"
+    ]
+   },
+   {
+    "bot": "А куда́ вы здесь ходи́ли вчера́?",
+    "botUz": "Kecha bu yerda qayerga bordingiz?",
+    "task": "Kecha muzeyga borganingizni ayting.",
+    "a": "Вчера́ я ходи́л в музе́й.",
+    "alt": [
+     "Вчера́ я ходи́ла в музе́й.",
+     "Я вчера́ ходи́л в музе́й.",
+     "Я вчера́ ходи́ла в музе́й.",
+     "Я ходи́л в музе́й.",
+     "Я ходи́ла в музе́й.",
+     "В музе́й.",
+     "Ходи́л в музе́й.",
+     "Ходи́ла в музе́й.",
+     "Вчера́ мы ходи́ли в музе́й."
+    ],
+    "keys": [
+     "музей"
+    ]
+   },
+   {
+    "bot": "О́чень интере́сно! А вот и авто́бус!",
+    "botUz": "Juda qiziq! Mana avtobus ham keldi!",
+    "task": "Bu avtobus vokzalga boradimi, so'rang.",
+    "a": "Э́тот авто́бус идёт на вокза́л?",
+    "alt": [
+     "Он идёт на вокза́л?",
+     "Авто́бус идёт на вокза́л?",
+     "А э́тот авто́бус идёт на вокза́л?",
+     "Э́тот авто́бус е́дет на вокза́л?",
+     "Он е́дет на вокза́л?",
+     "На вокза́л?"
+    ],
+    "keys": [
+     "вокзал"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Yo'lingiz haqida gapiring: ishga yoki o'qishga nimada borasiz, qayerga piyoda borasiz, yaqinda qayerga bordingiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qayerda yashaysiz va ishingiz (o'qishingiz) uzoqmi?",
+   "U yerga nimada borasiz?",
+   "Qayerga piyoda borasiz?",
+   "Yaqinda qaysi shaharga bordingiz va nimada?",
+   "Hozir qayerga ketyapsiz?"
+  ],
+  "model": "Приве́т! Я Али́. Я живу́ в Ташке́нте и рабо́таю в о́фисе. Мой о́фис далеко́. Ка́ждый день я е́зж{у} на рабо́ту [на] авто́бус{е}. У́тром на доро́ге ча́сто про́бка. А ры́нок ря́дом, туда́ я хож{у́} [пешко́м]. Неда́вно я е́зди{л} в Самарка́нд [на] по́езд{е}. Там о́чень краси́во! Сейча́с я е́д{у} домо́й. А [на чём] вы е́здите?",
+  "modelUz": "Salom! Men Aliman. Toshkentda yashayman va ofisda ishlayman. Ofisim uzoq. Har kuni ishga avtobusda qatnayman. Ertalab yo'lda ko'pincha tirbandlik bo'ladi. Bozor esa yaqin, u yerga piyoda boraman. Yaqinda poyezdda Samarqandga bordim. U yer juda chiroyli! Hozir uyga ketyapman. Siz nimada yurasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Har kuni bo'lsa, е́зжу yoki хожу́. “Ка́ждый день я е́ду” demadingizmi?",
+   "Nimada? Doim на: на авто́бусе, на метро́. Piyoda = пешко́м, на yo'q.",
+   "O'tgan safar: erkak е́здил, ayol е́здила. Keyin “-ga” shakli: в Самарка́нд."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men Moskvaga ketyapman” qanday bo'ladi?",
+   "opts": [
+    "Я иду́ в Москву́.",
+    "Я хожу́ в Москву́.",
+    "Я е́ду в Москву́."
+   ],
+   "a": 2,
+   "rule": 1,
+   "why": "Boshqa shaharga ulovda boriladi, hozir ketyapsiz: е́ду."
+  },
+  {
+   "q": "Де́ти ка́ждый день ___ в шко́лу пешко́м.",
+   "opts": [
+    "хо́дят",
+    "иду́т",
+    "е́дут"
+   ],
+   "a": 0,
+   "rule": 4,
+   "why": "Har kuni va piyoda: хо́дят."
+  },
+  {
+   "q": "Я ча́сто ___ в Самарка́нд.",
+   "opts": [
+    "е́ду",
+    "е́зжу",
+    "иду́"
+   ],
+   "a": 1,
+   "rule": 3,
+   "why": "Tez-tez va ulovda: е́зжу."
+  },
+  {
+   "q": "Мади́на е́здит на рабо́ту ___.",
+   "opts": [
+    "в маршру́тке",
+    "на маршру́тку",
+    "на маршру́тке"
+   ],
+   "a": 2,
+   "rule": 5,
+   "why": "Nimada? на + -е: на маршру́тке."
+  },
+  {
+   "q": "“Kecha Anna muzeyga bordi” qanday bo'ladi?",
+   "opts": [
+    "Вчера́ А́нна ходи́ла в музе́е.",
+    "Вчера́ А́нна ходи́ла в музе́й.",
+    "Вчера́ А́нна ходи́л в музе́й."
+   ],
+   "a": 1,
+   "rule": 6,
+   "why": "Anna ayol: ходи́ла. Qayerga? в музе́й."
+  },
+  {
+   "q": "Bozorga piyoda qanday borishni so'raysiz. Nima deysiz?",
+   "opts": [
+    "Как дойти́ до ры́нка?",
+    "Куда́ идёт ры́нок?",
+    "На чём ры́нок?"
+   ],
+   "a": 0,
+   "rule": 7,
+   "why": "Yo'l so'rash iborasi: Как дойти́ до …?"
+  },
+  {
+   "q": "Сейча́с Али́ ___ на такси́ в аэропо́рт.",
+   "opts": [
+    "е́здит",
+    "е́дет",
+    "хо́дит"
+   ],
+   "a": 1,
+   "rule": 3,
+   "why": "Hozir, bir tomonga, ulovda: е́дет."
+  },
+  {
+   "q": "Куда́ ты сейча́с ___? — В магази́н, он ря́дом.",
+   "opts": [
+    "идёшь",
+    "хо́дишь",
+    "е́здишь"
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "Hozir va yaqin joyga: идёшь."
+  },
+  {
+   "q": "“Talabalar universitetga metroda qatnaydi”: Студе́нты е́здят в университе́т ___.",
+   "opts": [
+    "на метре́",
+    "на метро́",
+    "в метро́"
+   ],
+   "a": 1,
+   "rule": 5,
+   "why": "Nimada? Doim на. метро́ o'zgarmaydi: на метро́."
+  },
+  {
+   "q": "Вчера́ мы ___ в Бухару́ на по́езде.",
+   "opts": [
+    "ходи́ли",
+    "е́здим",
+    "е́здили"
+   ],
+   "a": 2,
+   "rule": 6,
+   "why": "Kecha, boshqa shaharga, poyezdda: е́здили."
+  }
+ ]
+}
