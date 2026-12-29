@@ -56,3 +56,5 @@
 47. **B1 faktlari (65-66):** 65: yanvar; Anna Aliga roman bergan, u ikki kunda o'qib bitirib yig'lagan; Igor Petrovich hisobotda xato topgan, Ali qayta qilgan. 66: fevral; Igor Petrovich Aliga Moskvaga butunlay ko'chishni taklif qilgan, Olga "rozi bo'l" deydi, Farrux qarshi, Ali hali qaror qilmagan.
 
 48. **B1 faktlari (55-56):** 55: avgust; Alining beli og'riydi (dengizdan keyin og'ir chamadon), seshanbaga shifokorga yoziladi, dori kuniga 2 marta, massaj; keyin sartarosh. 56: avgust oxiri; Sergey ta'tildan qaytgan ("вы"), Ali ancha yaxshi, jumagacha hisobot.
+
+49. **B1 muharriridan (53-58):** (a) har navbatga 2-3 so'zli 4-6 ta alt ("Не зна́ю.", "До среды́."), lekin alt bot gapining bo'lagi bo'lmasin; (b) "faqat", "doim" degan qoidani shu darsning nutq modeli va so'z misollarida ham sinang; (c) har kartaning qoidasi majburiy savollarda kamida bir marta bo'lsin; (d) "predlog" (в, на, за) va "bo'lak" (fe'l boshi) atamalari aralashmasin; (e) Ali yomon suzadi, sho'ng'ishni o'rgangan (54, 57).
