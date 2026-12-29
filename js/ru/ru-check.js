@@ -749,7 +749,7 @@ function explain(g,r,ops){
   }
   if(bad.length===1&&pairs.length){
     const [i,j]=pairs[0],a=g.list[i].w,b=r.list[j].w;
-    if(!WORDS_ALONE.has(a)&&!WORDS_ALONE.has(b)&&b.length>2&&distance(a,b)===1&&![a,b].every(w=>/^(чем|тем|все[хм]?|весь|всю|вся)$/.test(w))&&!(isCompare(b)&&ADJ_END.test(a)))return{tip:`Imlo: bitta harf farq qiladi. To'g'risi «${word(r,j)}».`,grammar:false};
+    if(!WORDS_ALONE.has(a)&&!WORDS_ALONE.has(b)&&b.length>2&&distance(a,b)===1&&![a,b].every(w=>/^(чем|тем|все[хм]?|весь|всю|вся)$/.test(w))&&!(isCompare(b)&&ADJ_END.test(a)&&!/ее$/.test(a)))return{tip:`Imlo: bitta harf farq qiladi. To'g'risi «${word(r,j)}».`,grammar:false};
     return rule(samePrefix(a,b)>2?'':`Bu yerda boshqa so'z kerak: «${word(r,j)}».`);
   }
   if(missing.length&&g.list.length<r.list.length)return rule(`So'z yetishmaydi: ${missing.map(j=>`«${word(r,j)}»`).join(', ')}.`);

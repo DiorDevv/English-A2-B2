@@ -12,6 +12,13 @@ const check = (given, a, more = {}) => json(R.check(given, { a, ...more }));
 const heard = (said, a, more = {}) => json(R.heard(said, { a, ...more }));
 const LIVE = 'Я живу́ в Ташке́нте.', WORK = 'Я рабо́таю в шко́ле.';
 
+it('"-ее" li so\'zdagi bitta harf xatosi imlo xatosi deb aytiladi, boshqa so\'z deb emas', () => {
+  for (const [x, a] of [['Поезд удбнее, чем автобус', 'По́езд удо́бнее, чем авто́бус.'], ['Январь холднее, чем декабрь', 'Янва́рь холодне́е, чем дека́брь.'], ['Нет, я не был в муее', 'Нет, я не́ был в музе́е.'], ['Говорите медлннее', 'Говори́те ме́дленнее.']]) {
+    const r = check(x, a);
+    expect([x, r.ok, /^Imlo: bitta harf/.test(r.tip || '')]).toEqual([x, false, true]);
+  }
+});
+
 describe('plain, norm, stress', () => {
   it('faqat urg\'u olinadi: й va ё NFD ko\'rinishda ham buzilmaydi', () => {
     expect(R.plain('мо́й чёрный ча́й')).toBe('мой чёрный чай');
