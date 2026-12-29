@@ -1,0 +1,120 @@
+# B1 so'zlari (49-68-darslar)
+Jami 534 so'z. Har dars 26-28 so'z, 4 to'plam (`set` 1..4, 6-8 tadan); 56 va 68 da 12-14 so'z, 2 to'plam. A1-A2 `words[].ru` va boshqa B1 darslari bilan takror yo'q (skript bilan tekshirilgan).
+- Fe'lning jarayon/natija jufti `form` da beriladi, alohida so'z emas. Tarjima qisqa, yozuvchi misol bilan aniqlashtiradi.
+- Urg'usi ko'chadigan shakl `form` da ko'rsatilsin (поня́ть: по́нял, поняла́; пережи́ть kabi).
+
+## 49 Е́сли бы я знал (28)
+1. **Agar va aks holda** (7): тогда́ (u holda, o'shanda); ина́че (aks holda); наоборо́т (aksincha); всё-таки (baribir); на твоём ме́сте (sening o'rningda); скоре́е всего́ (katta ehtimol bilan); по кра́йней ме́ре (hech bo'lmasa)
+2. **Afsus va orzu** (7): жаль (afsus, achinarli); пожале́ть (afsuslanmoq); мечта́ (orzu); предста́вить (tasavvur qilmoq); упусти́ть (boy bermoq); неуда́ча (omadsizlik); рискну́ть (tavakkal qilmoq)
+3. **Hayot yo'li** (7): судьба́ (taqdir); вы́бор (tanlov); поступи́ть (o'qishga kirmoq); око́нчить (bitirmoq (o'qishni)); вы́играть (yutmoq); лотере́я (lotereya); бога́тый (boy)
+4. **Odamlar orasida** (7): отказа́ться (rad etmoq); поня́ть (tushunmoq (bir marta)); прости́ть (kechirmoq); поблагодари́ть (rahmat aytmoq); потра́тить (sarflamoq); догада́ться (fahmlamoq); попа́сть (tushib qolmoq, yetib bormoq)
+
+## 50 Мне пришло́сь, мне хо́чется (28)
+1. **Majburiyat** (7): пришло́сь (to'g'ri keldi, majbur bo'ldi); придётся (to'g'ri keladi); хо́чется (ko'ngil tusaydi); удало́сь (uddaladi, muvaffaq bo'ldi); вы́нужден (majbur); обя́зан (burchli); заста́вить (majburlamoq)
+2. **Kayfiyat** (7): настрое́ние (kayfiyat); уста́лость (charchoq); лень (erinish); не́когда (vaqt yo'q); оби́дно (alam qiladi); доса́дно (attang); терпе́ние (sabr)
+3. **Tabiat qo'ynida** (7): бе́рег (qirg'oq); о́стров (orol); волна́ (to'lqin); костёр (gulxan); пала́тка (chodir); рыба́лка (baliq ovi); мяч (to'p)
+4. **Ish va dam** (7): дежу́рить (navbatchilik qilmoq); замени́ть (o'rniga ishlamoq, almashtirmoq); отложи́ть (keyinga surmoq); отдохну́ть (dam olmoq (bir marta)); погуля́ть (biroz sayr qilmoq); поболта́ть (gurunglashmoq); перекуси́ть (yengil tamaddi qilmoq)
+
+## 51 Чем бо́льше, тем лу́чше (28)
+1. **Yangi “-roq” lar** (7): бли́же (yaqinroq); да́льше (uzoqroq, davomi); ча́ще (tez-tezroq); ре́же (kamroq (kam-kam)); ти́ше (sekinroq (ovoz)); гро́мче (balandroq (ovoz)); про́ще (osonroq, soddaroq)
+2. **Farq qancha** (7): гора́здо (ancha); как мо́жно (iloji boricha); приме́рно (taxminan); в два ра́за (ikki baravar); ра́зница (farq); преиму́щество (afzallik); недоста́ток (kamchilik)
+3. **Dam olish joyi** (7): куро́рт (kurort); оте́ль (mehmonxona); путёвка (yo'llanma); тураге́нтство (sayohat agentligi); пита́ние (ovqatlanish); песо́к (qum); кли́мат (iqlim)
+4. **Qanaqa** (7): глубо́кий (chuqur); ме́лкий (sayoz, mayda); дли́нный (uzun); коро́ткий (qisqa); ни́зкий (past); популя́рный (mashhur); беспла́тный (bepul)
+
+## 52 Дава́йте перенесём встре́чу (28)
+1. **Uchrashuv** (7): перенести́ (ko'chirmoq); отмени́ть (bekor qilmoq); назна́чить (belgilamoq); подтверди́ть (tasdiqlamoq); накану́не (bir kun oldin); в любо́е вре́мя (istalgan vaqtda); в тече́ние дня (kun davomida)
+2. **Telefon** (7): тру́бка (go'shak); сеть (tarmoq); сигна́л (signal); автоотве́тчик (avtojavob); заряди́ть (quvvatlamoq); разряди́ться (quvvati tugamoq); недосту́пен (aloqadan tashqarida)
+3. **Telefonda aytiladi** (7): алло́ (allo); пло́хо слы́шно (yomon eshitilyapti); связь прерыва́ется (aloqa uzilyapti); вы не туда́ попа́ли (adashib tushdingiz); не клади́те тру́бку (go'shakni qo'ymang); что переда́ть? (nima deb qo'yay?); я вас слу́шаю (eshitaman)
+4. **Bandlik** (7): сро́чный (shoshilinch); неудо́бно (noqulay); обстоя́тельство (holat, sharoit); перегово́ры (muzokara); освободи́ться (bo'shamoq); устра́ивать (ma'qul kelmoq); напо́мнить (eslatmoq)
+
+## 53 Из-за дождя́, благодаря́ дру́гу (28)
+1. **Sabab so'zlari** (7): из-за (tufayli (yomon sabab)); благодаря́ (sharofati bilan); несмотря́ на (qaramay); из-за того́ что (-gani tufayli); благодаря́ тому́ что (-gani sharofati bilan); по оши́бке (adashib); по како́й причи́не (qanday sababga ko'ra)
+2. **Ob-havo** (7): бу́ря (bo'ron); гроза́ (momaqaldiroq); тума́н (tuman); моро́з (ayoz); гололёд (yaxmalak); ли́вень (jala); о́блако (bulut)
+3. **Aeroport** (7): вы́лет (uchish); заде́ржка (kechikish); объявле́ние (e'lon); табло́ (tablo); стюарде́сса (styuardessa); пило́т (uchuvchi); приземли́ться (qo'nmoq)
+4. **Natija** (7): успе́шно (muvaffaqiyatli); тру́дность (qiyinchilik); ожида́ние (kutish); неприя́тность (ko'ngilsizlik); пережива́ть (xavotirlanmoq); вы́держать (chidamoq); по́льза (foyda)
+
+## 54 За неде́лю, на неде́лю (28)
+1. **Muddat** (7): секу́нда (soniya); полчаса́ (yarim soat); су́тки (bir kecha-kunduz); полго́да (yarim yil); вре́менно (vaqtincha); на днях (shu kunlarda); впереди́ (oldinda)
+2. **Dengizda** (7): купа́льник (cho'milish kiyimi); зага́р (oftobda qoraygan rang); ныря́ть (sho'ng'imoq); я́хта (yaxta); раку́шка (chig'anoq); со́лнечный (quyoshli); прогу́лка (sayr)
+3. **Tanishuv** (7): знако́мство (tanishuv); симпати́чный (yoqimtoy); прия́тный (yoqimli); холосто́й (bo'ydoq); понра́виться (yoqib qolmoq); влюби́ться (sevib qolmoq); свида́ние (uchrashuv (oshiqlar))
+4. **Ish va reja** (7): рассчи́тывать (mo'ljallamoq); подгото́вить (tayyorlamoq); сдать (topshirmoq); провести́ (o'tkazmoq); дли́ться (davom etmoq (muddat)); заплани́ровать (rejalamoq); уложи́ться (ulgurmoq (muddatga))
+
+## 55 У врача́ и в парикма́херской (28)
+1. **Qabulda** (7): записа́ться (yozilmoq (qabulga)); осмо́тр (ko'rik); пла́тный (pulli); страхо́вка (sug'urta); симпто́м (alomat); рентге́н (rentgen); диа́гноз (tashxis)
+2. **Tana** (7): поясни́ца (bel); плечо́ (yelka); ше́я (bo'yin); коле́но (tizza); па́лец (barmoq); у́хо (quloq); грудь (ko'krak)
+3. **Davolanish** (7): боль (og'riq); ра́на (yara); мазь (malham); ка́пли (tomchi dori); масса́ж (massaj); тошни́т (ko'ngil ayniyapti); кружи́тся голова́ (bosh aylanyapti)
+4. **Sartaroshda** (7): постри́чься (soch oldirmoq); стри́жка (soch olish); причёска (soch turmagi); чёлка (peshona sochi); виски́ (chakka); покра́сить (bo'yamoq); побри́ться (soqol olmoq)
+
+## 56 Говори́м са́ми: по́сле о́тпуска (13)
+1. **Ta'til haqida** (7): как отдохну́ли? (qanday dam oldingiz?); вре́мя пролете́ло (vaqt uchib o'tdi); незабыва́емый (unutilmas); бо́льше всего́ (eng ko'p); в о́бщем (umuman olganda); представля́ете? (tasavvur qilyapsizmi?); вот бы сно́ва (qani yana bo'lsa)
+2. **Telefon va shifokor** (6): что вас беспоко́ит? (nima bezovta qilyapti?); поправля́йтесь (tuzalib keting); ничего́ серьёзного (jiddiy narsa emas); без измене́ний (o'zgarishsiz); созвони́мся (telefonlashamiz); договори́мся так (shunday kelishamiz)
+
+## 57 Бежа́л, плыл, обошёл (29)
+1. **Harakat** (8): побежа́ть (yugurib ketmoq); плыть (suzmoq (bir tomonga)); обойти́ (aylanib o'tmoq); объе́хать (ulovda aylanib o'tmoq); сходи́ть (borib kelmoq); съе́здить (ulovda borib kelmoq); подня́ться (ko'tarilmoq); спусти́ться (tushmoq)
+2. **Tog' va o'rmon** (7): лес (o'rmon); тропи́нка (so'qmoq); скала́ (qoya); водопа́д (sharshara); пеще́ра (g'or); верши́на (cho'qqi); трава́ (o't, maysa)
+3. **Jonivorlar** (7): пти́ца (qush); орёл (burgut); ло́шадь (ot); овца́ (qo'y); змея́ (ilon); медве́дь (ayiq); кома́р (chivin)
+4. **Yo'lda** (7): верёвка (arqon); фона́рь (fonar); те́рмос (termos); я́года (reza meva); промо́кнуть (ho'l bo'lmoq); замёрзнуть (sovqotmoq); поскользну́ться (sirg'anib ketmoq)
+
+## 58 То есть, как бу́дто (29)
+1. **Aniqlashtirish** (7): то есть (ya'ni); как бу́дто (go'yo); для того́ что́бы (uchun (maqsad)); и́менно (aynan); други́ми слова́ми (boshqacha aytganda); верне́е (to'g'rirog'i); в смы́сле (qaysi ma'noda)
+2. **Tushunish** (7): смысл (ma'no); уточни́ть (aniqlashtirmoq); поясни́ть (izohlamoq); перепу́тать (adashtirmoq); запу́таться (chalkashmoq); подро́бно (batafsil); намекну́ть (shama qilmoq)
+3. **Narsani tasvirlash** (8): шту́ка (narsa, matoh); предме́т (buyum); фо́рма (shakl); материа́л (material); деревя́нный (yog'och); стекля́нный (shisha (shishadan)); желе́зный (temir); кру́глый (dumaloq)
+4. **Topshiriq** (7): поруче́ние (topshiriq); табли́ца (jadval); спи́сок (ro'yxat); чернови́к (qoralama); образе́ц (namuna); ко́пия (nusxa); па́пка (papka)
+
+## 59 С двумя́ друзья́ми, у всех (28)
+1. **Sanoq** (7): дво́е (ikki kishi); тро́е (uch kishi); о́ба (ikkalasi); вдвоём (ikkovlon); втроём (uchovlon); полтора́ (bir yarim); деся́ток (o'nta, o'nlik)
+2. **To'y** (7): пожени́ться (turmush qurmoq); кольцо́ (uzuk); костю́м (kostyum); буке́т (guldasta); зал (zal); па́ра (juft); торжество́ (tantana)
+3. **Hamma** (7): весь (butun); все (hamma); ка́ждый (har bir); родня́ (qarindosh-urug'); молодёжь (yoshlar); близнецы́ (egizaklar); зять (kuyov)
+4. **Hisob-kitob** (7): посчита́ть (hisoblamoq); су́мма (summa); расхо́ды (xarajatlar); бюдже́т (byudjet); раздели́ть (bo'lmoq); коли́чество (miqdor); ли́шний (ortiqcha)
+
+## 60 В ба́нке: креди́т и регистра́ция (28)
+1. **Pul** (7): креди́т (kredit); проце́нт (foiz); вклад (omonat); валю́та (valyuta); коми́ссия (vositachilik haqi); платёж (to'lov); долг (qarz)
+2. **Bankda qilamiz** (7): офо́рмить (rasmiylashtirmoq); одолжи́ть (qarz bermoq); вы́платить (to'lab bo'lmoq); снять де́ньги (pul yechmoq); оплати́ть (haqini to'lamoq); попо́лнить (to'ldirmoq (hisobni)); заблоки́ровать (bloklamoq)
+3. **Hujjat** (7): регистра́ция (ro'yxatdan o'tish); зарегистри́роваться (ro'yxatdan o'tmoq); гражда́нство (fuqarolik); бланк (blanka); печа́ть (muhr); удостовере́ние (guvohnoma); действи́телен (amal qiladi)
+4. **Idorada** (7): тало́н (talon); обрати́ться (murojaat qilmoq); пода́ть (topshirmoq (hujjat)); переры́в (tanaffus); госуда́рственный (davlatga oid); отделе́ние (bo'linma); вы́годный (foydali)
+
+## 61 Всё сде́лано (29)
+1. **Qilingan** (8): сде́лан (qilingan); напи́сан (yozilgan); ку́плен (sotib olingan); подпи́сан (imzolangan); опла́чен (to'langan); постро́ен (qurilgan); отремонти́рован (ta'mirlangan); разби́т (singan)
+2. **Ta'mir** (7): кра́ска (bo'yoq); пли́тка (kafel); обо́и (gulqog'oz); кирпи́ч (g'isht); труба́ (quvur); кран (jo'mrak); эле́ктрик (elektrik)
+3. **Bino** (7): зда́ние (bino); строи́тель (quruvchi); подва́л (yerto'la); стекло́ (shisha (oyna)); вы́веска (peshlavha); освеще́ние (yoritish); обору́дование (jihozlar)
+4. **Hisobot** (7): по́лностью (to'liq); части́чно (qisman); эта́п (bosqich); зака́зчик (buyurtmachi); отчита́ться (hisobot bermoq); установи́ть (o'rnatmoq); заверши́ть (yakunlamoq)
+
+## 62 Спор на рабо́те (28)
+1. **Nizo** (7): спор (bahs, tortishuv); конфли́кт (nizo); ссо́ра (janjal); вина́ (ayb); гру́бый (qo'pol); критикова́ть (tanqid qilmoq); обвиня́ть (ayblamoq)
+2. **Yechim** (7): компроми́сс (murosa); уступи́ть (yon bermoq); вы́слушать (oxirigacha tinglamoq); обсуди́ть (muhokama qilmoq); вме́сто (o'rniga); справедли́вый (adolatli); по́ровну (teng (bo'lib))
+3. **Ish joyi** (7): нача́льство (rahbariyat); нагру́зка (yuklama); отве́тственность (mas'uliyat); дисципли́на (intizom); коллекти́в (jamoa); больни́чный (kasallik varaqasi); распредели́ть (taqsimlamoq)
+4. **Kelishuv iboralari** (7): де́ло в том, что (gap shundaki); дава́йте так (keling, bunday qilamiz); что е́сли...? (... bo'lsa-chi?); име́ть в виду́ (nazarda tutmoq); непра́в (nohaq); прости́те за опозда́ние (kechikkanim uchun uzr); э́то бо́льше не повтори́тся (bu boshqa takrorlanmaydi)
+
+## 63 Чита́ем но́вости (28)
+1. **Xabar** (7): заголо́вок (sarlavha); исто́чник (manba); собы́тие (voqea); происше́ствие (hodisa); коммента́рий (izoh); сообща́ть (xabar bermoq); опубликова́ть (e'lon qilmoq)
+2. **Jamiyat** (7): прави́тельство (hukumat); президе́нт (prezident); зако́н (qonun); о́бщество (jamiyat); населе́ние (aholi); эконо́мика (iqtisodiyot); вы́боры (saylov)
+3. **Hodisalar** (7): пожа́р (yong'in); землетрясе́ние (zilzila); спаса́тель (qutqaruvchi); пострада́вший (jabrlanuvchi); свиде́тель (guvoh); уча́стник (ishtirokchi); поги́бнуть (halok bo'lmoq)
+4. **Rivojlanish** (7): разви́тие (rivojlanish); увели́читься (ko'paymoq); сни́зиться (pasaymoq); предприя́тие (korxona); иссле́дование (tadqiqot); учёный (olim); откры́тие (kashfiyot, ochilish)
+
+## 64 Говоря́т, что… (28)
+1. **Kim aytdi** (7): я́кобы (go'yoki (ishonmayman)); вро́де (chamasi, shekilli); по слова́м (...ning aytishicha); информа́ция (ma'lumot); пове́рить (ishonmoq (bir marta)); убеди́ться (ishonch hosil qilmoq); преувели́чивать (oshirib yubormoq)
+2. **Gap fe'llari** (7): призна́ться (tan olmoq); утвержда́ть (ta'kidlamoq); переспроси́ть (qayta so'ramoq); уговори́ть (ko'ndirmoq); похвали́ть (maqtamoq); руга́ть (urishmoq, so'kmoq); спле́тня (g'iybat)
+3. **Odam qanaqa** (7): любопы́тный (qiziquvchan); болтли́вый (sergap); и́скренний (samimiy); ве́рный (sodiq, to'g'ri); хи́трый (ayyor); дове́рие (ishonch); зави́довать (hasad qilmoq)
+4. **Qaror** (7): контра́кт (shartnoma); продли́ть (uzaytirmoq); оконча́тельно (uzil-kesil); переду́мать (fikridan qaytmoq); сомнева́ться (shubhalanmoq); подозрева́ть (gumon qilmoq); вы́яснить (aniqlamoq)
+
+## 65 Дочита́л, переде́лал, заговори́л (28)
+1. **Oxirigacha, qaytadan** (7): доде́лать (qilib bitirmoq); дочита́ть (oxirigacha o'qimoq); досмотре́ть (oxirigacha ko'rmoq); переде́лать (qaytadan qilmoq); переписа́ть (qaytadan yozmoq); перечита́ть (qayta o'qimoq); пересчита́ть (qayta sanamoq)
+2. **Birdan, biroz** (7): заговори́ть (gapira boshlamoq); засмея́ться (kulib yubormoq); запла́кать (yig'lab yubormoq); запе́ть (kuylab yubormoq); поговори́ть (biroz gaplashmoq); посиде́ть (biroz o'tirmoq); помолча́ть (biroz jim turmoq)
+3. **Kitob** (7): рома́н (roman); расска́з (hikoya); геро́й (qahramon); а́втор (muallif); глава́ (bob); страни́ца (sahifa); сюже́т (syujet)
+4. **Qanday** (7): за́ново (qaytadan); незаме́тно (sezilmay); подря́д (ketma-ket); внача́ле (boshida); увлека́тельный (maroqli); ску́чный (zerikarli); увле́чься (berilib ketmoq)
+
+## 66 Я счита́ю, что… (28)
+1. **Fikr va tartib** (7): счита́ть (deb hisoblamoq, sanamoq); убеждён (ishonchi komil); во-пе́рвых (birinchidan); во-вторы́х (ikkinchidan); к тому́ же (buning ustiga); допу́стим (aytaylik); в при́нципе (umuman olganda)
+2. **Dalil** (7): аргуме́нт (dalil); факт (fakt); приме́р (misol); доказа́ть (isbotlamoq); убеди́ть (ishontirmoq); зави́сеть (bog'liq bo'lmoq); вы́вод (xulosa)
+3. **Ko'chish haqida** (7): чужо́й (begona); привы́чный (odatdagi); одино́чество (yolg'izlik); тоскова́ть (qo'msamoq); перспекти́ва (istiqbol); сто́имость (qiymat, narx); стаби́льный (barqaror)
+4. **Baho** (7): разу́мный (oqilona); спо́рный (bahsli); очеви́дно (ravshan); я́сно (aniq, tushunarli); глу́пый (ahmoqona); му́дрый (dono); взве́сить (o'ylab ko'rmoq, tortmoq)
+
+## 67 Сочу́вствую! Поздравля́ю! (28)
+1. **Quvonch** (7): сча́стье (baxt); любо́вь (muhabbat); ра́дость (quvonch); тост (qadah so'zi); молодожёны (kelin-kuyov); годовщи́на (yillik); обня́ть (quchoqlamoq)
+2. **Qayg'u** (7): у́мер (vafot etdi); го́ре (qayg'u); поте́ря (yo'qotish); по́хороны (dafn); сочу́вствовать (hamdard bo'lmoq); соболе́знование (ta'ziya); держи́тесь (bardam bo'ling)
+3. **His** (7): пла́кать (yig'lamoq); слеза́ (ko'z yoshi); уте́шить (yupatmoq); гру́стный (g'amgin); го́рдость (faxr); волне́ние (hayajon); тро́гательный (ta'sirli)
+4. **Hikoya** (7): всё начало́сь с того́, что (hammasi shundan boshlandiki); предста́вьте себе́ (tasavvur qiling); как раз (ayni); в тот моме́нт (o'sha payt); к моему́ удивле́нию (hayron qolarlisi); с тех пор (o'shandan beri); коро́че говоря́ (qisqasi)
+
+## 68 Говори́м свобо́дно (14)
+1. **To'xtamay gapirish** (7): че́стно говоря́ (ochig'ini aytganda); наско́лько я зна́ю (bilishimcha); да́йте поду́мать (o'ylab olay); хоро́ший вопро́с (yaxshi savol); как говори́тся (aytganlaridek); е́сли я пра́вильно по́нял (to'g'ri tushungan bo'lsam); верне́мся к те́ме (mavzuga qaytaylik)
+2. **To'y va xayrlashuv** (7): го́рько! (achchiq! (to'yda aytiladi)); сове́т да любо́вь (baxtli bo'linglar); за молоды́х! (yoshlar uchun!); ско́лько лет, ско́лько зим! (necha zamonlar!); береги́те себя́ (o'zingizni asrang); до но́вых встреч (yana ko'rishguncha); всё впереди́ (hammasi hali oldinda)
