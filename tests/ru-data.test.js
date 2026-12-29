@@ -258,6 +258,11 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
       }).map(s => `chain.${i}: ${s.ru}`))).toEqual([]);
     });
 
+    /* Yordam so'zi bosilganda bitta bo'sh joy to'ladi: ikkinchisi javobda ochiq qolib ketardi */
+    it('o\'zim haqimda: qolipda bitta bo\'sh joy', () => {
+      expect(own.filter(o => (o.frame.match(/_{2,}/g) || []).length !== 1).map(o => o.frame)).toEqual([]);
+    });
+
     it('o\'zim haqimda: must o\'zagi qolipda yoki namunada bor', () => {
       expect(own.filter(o => !(o.hints || []).length || !(o.must || []).length || !o.must.every(m => R.norm([o.frame, ...o.hints].join(' ')).split(' ').some(w => w.startsWith(R.norm(m))))).map(o => o.ask)).toEqual([]);
     });
