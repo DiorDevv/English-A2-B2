@@ -141,8 +141,8 @@
     {
      "q": "Свобо́дного вре́мени в сре́ду нет. Запиши́те меня́ ___.",
      "opts": [
-      "четве́ргу",
-      "в четве́рге",
+      "четвергу́",
+      "в четверге́",
       "на четве́рг"
      ],
      "a": 2,
@@ -260,7 +260,7 @@
     "ru": "[два ра́за] [в] день",
     "note": "O'zbekcha “kuniga”, ruscha в день."
    },
-   "text": "Shifokor to'rt narsani aytadi: necha marta, ovqatdan oldinmi yoki keyin, qancha vaqt va nimaga qarshi. до va по́сле dan keyin “-ning” shakli: до еды́. Muddat bo'laksiz: неде́лю. Tushunmasangiz, so'rang: Ско́лько раз в день?",
+   "text": "Shifokor to'rt narsani aytadi: necha marta, ovqatdan oldinmi yoki keyin, qancha vaqt va nimaga qarshi. до va по́сле dan keyin “-ning” shakli: до еды́. Muddat predlogsiz: неде́лю. Tushunmasangiz, so'rang: Ско́лько раз в день?",
    "table": {
     "head": [
      "Savol",
