@@ -1,10 +1,23 @@
 // @vitest-environment node
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import { loadApp, fakeServer, session, closeAll, settle } from './helpers/load-app.js';
 
 /* Dars ekrani haqiqiy sahifada: ru.html, haqiqiy RuCheck, RuState, RuSpeech. Data: shu yerdagi kichik namuna (2-nashr maydonlari bilan),
    oxirida data/ru dagi hamma haqiqiy dars. jsdom'da ovoz va mikrofon yo'q, shuning uchun asosiy yo'l to'liq yozma. voice: soxta ovoz bilan */
+/* Test kursi: tayyor darslarni test o'zi belgilaydi, saytda yangi dars ochilsa bu testlar o'zgarmaydi (ru-app.test.js dagidek) */
+let ready;
+const readFile = fs.readFileSync.bind(fs);
+beforeEach(() => {
+  ready = ['6'];
+  vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
+    const text = readFile(file, ...rest);
+    if (!String(file).endsWith('data/ru/course.json')) return text;
+    const course = JSON.parse(text);
+    course.stages.forEach(s => (s.lessons || []).forEach(l => { l.ready = ready.includes(String(l.id)); }));
+    return JSON.stringify(course);
+  });
+});
 const choice = (q, opts, a, why = 'Sababi shu.') => ({ q, opts, a, why });
 const check = choice('“Bankda” qanday bo\'ladi?', ['в банк', 'в ба́нке'], 1);
 const word = (ru, uz, set, form) => ({ ru, uz, g: 'm', set, form, ex: { ru: `Я [в] ба́нк{е}.`, uz: 'Men bankdaman.' } });
@@ -80,7 +93,7 @@ function solve(app, { type: t, it }, ok = true) {
   main(app);
 }
 
-afterEach(async () => { await settle(); closeAll(); });
+afterEach(async () => { await settle(); closeAll(); vi.restoreAllMocks(); });
 
 /* Bir darsni boshidan natijagacha yozma o'tadi. fail: testda birinchi savol xato */
 async function walk(app, L, fail) {
@@ -118,7 +131,7 @@ async function walk(app, L, fail) {
     });
     leave();
   }
-  if (L.own?.length) { for (const o of L.own) { if ($(app, '.ru-hints button')) $(app, '.ru-hints button').click(); else type(app, 'Да, я.'); expect($(app, '.ru-in').value).not.toMatch(/_|в в/); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); } leave(); }
+  if (L.own?.length) { for (const o of L.own) { if ($(app, '.ru-hints button')) $(app, '.ru-hints button').click(); else type(app, 'Да, я.'); expect($(app, '.ru-in').value).not.toMatch(/_|(^| )в в /); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); } leave(); }
   if (talks.length) { for (const t of talks.flatMap(t => t.turns)) { type(app, plain(t.a)); main(app); ok('suhbat ' + t.a); main(app); } leave(); }
   if (L.speech) {
     for (const s of L.speech.rounds) { main(app); await app.advance(s * 1000 + 500); expect($$(app, '.ru-tick')).toHaveLength(L.speech.watch.length); main(app); }
@@ -293,6 +306,23 @@ describe('mayda bo\'laklar', () => {
 });
 
 describe('sabab va keyingi dars', () => {
+  it("keyingi dars tayyor bo'lsa natijadan o'shanga o'tadi", async () => {
+    ready = ['6', '7'];
+    const app = await open('kirish');
+    app.run("RuState.finish(6,90);RuState.draft(6,'test',{pos:0,v:{},score:90})"); await go(app, 'natija');
+    expect($(app, '.ru-next').textContent).toContain('Keyingi dars');
+    main(app); await app.advance(300);
+    expect(app.window.location.hash).toContain('#dars-7');
+  });
+
+  it("bir nechta suhbat: oxirgi javobdan keyin keyingi suhbat, o'z sahnasi bilan", async () => {
+    const app = await open('suhbat');
+    for (const t of L.talk[0].turns) { type(app, plain(t.a)); main(app); if (t === L.talk[0].turns[1]) expect($(app, '.ru-next').textContent).toBe('Keyingi suhbat'); main(app); }
+    expect($(app, '.ru-meta').textContent).toContain('2-suhbat, jami 2');
+    expect($(app, '.ru-scene').textContent).toContain('Bozor.');
+    expect($$(app, '.ru-dlg li')).toHaveLength(1);
+  });
+
   it("rod belgisi 2-darsdan boshlab ko'rinadi", async () => {
     const app = await open('kirish'); app.window.__S = JSON.stringify(L);
     const badge = id => { app.run(`RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),{...JSON.parse(__S),id:${JSON.stringify(id)}},{step:'sozlar'})`); return $(app, '.ru-g')?.textContent || ''; };
