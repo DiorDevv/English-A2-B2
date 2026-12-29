@@ -68,9 +68,9 @@ function markErrors(at, s) {
 }
 /* Daraja → darslari tartib bilan. A2 va B1 yo butunlay bo'sh, yo to'liq ro'yxat (yozilmagani ready:false) */
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
-const LEVELS = { A1: ['0a', '0b', ...range(1, 24)], A2: range(25, 48), B1: range(49, 80) };
+const LEVELS = { A1: ['0a', '0b', ...range(1, 24)], A2: range(25, 48), B1: range(49, 68) };
 /* Yakuniy suhbat darslari: raqami → so'zlar soni [eng kam, eng ko'p] */
-const REVIEW = { 12: [10, 14], 24: [12, 16], 36: [10, 14], 48: [12, 16] };
+const REVIEW = { 12: [10, 14], 24: [12, 16], 36: [10, 14], 48: [12, 16], 56: [10, 14], 68: [12, 16] };
 function courseErrors(course) {
   const out = [], ids = list => (list || []).map(x => String(x.id ?? x));
   if (ids(course.stages).join() !== Object.keys(LEVELS).join()) return [`darajalar: ${ids(course.stages)}`];
@@ -97,16 +97,17 @@ describe('urg\'u tekshiruvi', () => {
 describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   const course = hasCourse ? read('course.json') : { stages: [] };
   it('darajalar, darslar tartibi, bloklar va majburiy matnlar joyida', () => { expect(courseErrors(course)).toEqual([]); });
-  it('A2 qo\'shilganda: to\'liq ro\'yxat o\'tadi, chala, tartibsiz yoki bloksiz dars ushlanadi', () => {
+  it.each(['A2', 'B1'])('%s: to\'liq yoki bo\'sh ro\'yxat o\'tadi, chala, tartibsiz yoki bloksiz dars ushlanadi', level => {
     const a2 = fn => {
-      const c = structuredClone(course), s = c.stages.find(x => x.id === 'A2');
-      s.lessons = LEVELS.A2.map(id => ({ id: +id, title: 'Дом', uz: 'x', rule: 'x', can: 'x', ready: false }));
+      const c = structuredClone(course), s = c.stages.find(x => x.id === level);
+      s.lessons = LEVELS[level].map(id => ({ id: +id, title: 'Дом', uz: 'x', rule: 'x', can: 'x', ready: false }));
       s.blocks = [{ title: 'x', ids: s.lessons.slice(0, 12).map(l => l.id) }, { title: 'y', ids: s.lessons.slice(12).map(l => l.id) }];
       fn?.(s);
       return courseErrors(c);
     };
     expect(a2()).toEqual([]);
-    for (const broken of [s => s.lessons.pop(), s => s.lessons.reverse(), s => s.blocks[1].ids.pop(), s => { delete s.lessons[3].can; }]) expect(a2(broken)).not.toEqual([]);
+    expect(a2(s => { s.lessons = []; delete s.blocks; })).toEqual([]);
+    for (const broken of [s => s.lessons.pop(), s => s.lessons.reverse(), s => s.blocks[1].ids.pop(), s => { s.count++; }, s => { delete s.lessons[3].can; }]) expect(a2(broken)).not.toEqual([]);
   });
   it('urg\'usi to\'g\'ri', () => {
     expect(strings(course).flatMap(([at, s]) => stressErrors(s).map(e => `${at} ${e}`))).toEqual([]);

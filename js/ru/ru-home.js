@@ -53,8 +53,9 @@ const RuHome=(function(){
   /* Daraja tugaganda qisqa xabar: keyingi darajaning darsi boshlanguncha turadi */
   function ended(course,a,sum){
     const from=levelAt(course),s=stagesOf(course)[from],at=a.lesson?stageAt(course,a.lesson.id):from;
-    if(!complete(s,sum)||(a.kind==='lesson'&&(a.started||at===from)))return'';
-    const text=`${s.id} darajasini tugatdingiz`;
+    const done=complete(s,sum); // chala daraja: faqat pastroq darajada qolgan dars taklif qilinsa aytiladi
+    if(a.kind==='lesson'?a.started||at===from||(!done&&at>from):!done)return'';
+    const text=done?`${s.id} darajasini tugatdingiz`:`${s.id} ning tayyor darslari tugadi`;
     return a.kind!=='lesson'?text:`${text}. ${at>from?`Endi ${stagesOf(course)[at].id}`:`${stagesOf(course)[at].id} da qolgan dars`}: ${label(a.lesson.id)}`;
   }
 
@@ -93,22 +94,23 @@ const RuHome=(function(){
     const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t">${l.topic?`<span class="ruh-name"><b>${topic(l)}</b>${ruName(l,'span')}</span>`:`<b lang="ru">${RuCheck.stress(l.title||'')}</b>`}<span class="ruh-rule">${esc(l.can||l.uz||'')}</span></span><span class="ruh-state${text==='Tayyor'?' is-plain':''}">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
     return`<li class="ruh-item is-${st}">${l.ready?`<a class="ruh-row" href="#dars-${esc(l.id)}"${now?' aria-current="step"':''}>${inner}</a>`:`<div class="ruh-row">${inner}</div>`}</li>`;
   }
+  const tally=(done,n,soon)=>`${done} / ${n} dars tugagan${soon?`, ${soon} tasi tayyorlanmoqda`:''}`;
   /* Daraja darslari kichik bloklarda; blok yozilmagan bo'lsa bitta ro'yxat */
   function blocks(stage,a,sum){
     const all=stage.lessons||[],list=ls=>`<ol class="ruh-list">${ls.map(l=>row(l,a,sum)).join('')}</ol>`;
     if(!(stage.blocks||[]).length)return list(all);
     return stage.blocks.map(b=>{
-      const ls=all.filter(l=>b.ids.some(id=>same(id,l.id))),done=ls.filter(l=>isDone(sum,l.id)).length;
-      return`<section class="ruh-block"><h3>${esc(b.title)}</h3><p class="muted">${ls.some(l=>l.ready)?`${done} / ${ls.length} dars tugagan`:`${ls.length} ta dars, tayyorlanmoqda`}</p>${list(ls)}</section>`;
+      const ls=all.filter(l=>b.ids.some(id=>same(id,l.id))),done=ls.filter(l=>isDone(sum,l.id)).length,soon=ls.filter(l=>!l.ready).length;
+      return`<section class="ruh-block${soon&&soon<ls.length?' is-mixed':''}"><h3>${esc(b.title)}</h3><p class="muted">${soon<ls.length?tally(done,ls.length,soon):`${ls.length} ta dars, tayyorlanmoqda`}</p>${list(ls)}</section>`;
     }).join('');
   }
 
   /* Joriy bo'lmagan daraja: darslari bo'lsa bosilganda ochiladigan qator, bo'lmasa faqat nomi */
   function level(s,a,sum){
     const ls=s.lessons||[],n=ls.filter(l=>isDone(sum,l.id)||!skipped(l.id)).length||s.count,ready=ls.some(l=>l.ready);
-    const info=ready?`${ls.filter(l=>isDone(sum,l.id)).length} / ${n} dars tugagan`:`${n?n+' dars, k':'K'}eyinroq ochiladi`;
+    const info=ready?tally(ls.filter(l=>isDone(sum,l.id)).length,n,ls.filter(l=>!l.ready).length):`${n?n+' dars, k':'K'}eyinroq ochiladi`;
     const inner=`<b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${info}</span>`;
-    return ls.length?`<details class="ruh-level" data-level="${esc(s.id)}"><summary class="ruh-stage">${inner}</summary>${blocks(s,a,sum)}</details>`:`<div class="ruh-stage">${inner}</div>`;
+    return ls.length?`<details class="ruh-level" data-level="${esc(s.id)}"><summary class="ruh-stage">${inner}</summary>${ready?'':'<p class="muted">Darslar hali tayyorlanmoqda. Hozircha mavzular bilan tanishib turing.</p>'}${blocks(s,a,sum)}</details>`:`<div class="ruh-stage">${inner}</div>`;
   }
 
   function html(course,sum){

@@ -380,7 +380,7 @@ span.ruh-ru{color:var(--c-text-2)}
 .ruh-row>.ic{width:19px;height:19px;color:var(--c-text-2)}
 .ruh-item.is-soon .ruh-row{min-height:46px;padding:7px 0}
 .is-soon .ruh-t b{font-size:var(--fs-m);font-weight:500}
-.is-soon :is(.ruh-n,.ruh-t b,.ruh-rule,.ruh-state){color:var(--c-text-3)}
+.is-soon :is(.ruh-n,.ruh-t b,.ruh-ru,.ruh-rule,.ruh-state){color:var(--c-text-3)}
 .is-done :is(.ruh-state,.ruh-row>.ic){color:var(--c-ok)}
 .ruh-item.is-now .ruh-row{margin:0 -18px;padding:16px 18px;border-color:transparent;border-radius:var(--r-m);background:var(--c-surface-2)}
 .ruh-item.is-now :is(.ruh-n,.ruh-t b,.ruh-state,.ic){color:var(--c-accent-text)}
@@ -529,7 +529,7 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ruh-t{grid-template-columns:minmax(0,1fr)}
   .ruh-state{grid-column:2;grid-row:2}
   .ruh-row>.ic{grid-column:3;grid-row:1}
-  :is(.is-soon .ruh-state,.ruh-state.is-plain){display:none}
+  :is(.ruh-block:not(.is-mixed) .is-soon .ruh-state,.ruh-state.is-plain){display:none}
   /* Tugagan dars: belgi tagida faqat ball, so'zi ekran o'quvchiga qoladi */
   .is-done .ruh-row{position:relative;grid-template-columns:26px minmax(0,1fr) auto}
   .is-done .ruh-row>.ic{align-self:start;justify-self:end}

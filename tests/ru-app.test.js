@@ -349,9 +349,10 @@ describe('dars mavzusi (topic)', () => {
 /* A2 darslari soxta (mazmuni hali yo'q): 25-48, to'rt blok. Hammasi tayyor, dars fayli o'rniga 6-dars */
 describe('A1 dan A2 ga', () => {
   const A1 = ['0a', '0b', ...Array.from({ length: 24 }, (_, i) => i + 1)], finish = ids => ids.map(id => `RuState.finish(${JSON.stringify(id)},90);`).join('');
-  const levels = async (before = '', a2 = true) => {
+  /* b1: B1 ning tayyor darslari soni (haqiqiy course.json dagi 20 dars, tayyorligini test belgilaydi) */
+  const levels = async (before = '', a2 = true, b1 = 0) => {
     const app = await openRu({ before: `var _f=fetch;fetch=(u,o)=>_f(/lesson-/.test(u)?'/data/ru/lesson-6.json':u,o);${before}` });
-    app.run(`RuApp.getCourse().then(c=>{const s=c.stages;s[0].lessons.forEach(l=>{l.ready=true});s[1].lessons=Array.from({length:24},(_,i)=>({id:25+i,title:'Дом',uz:'x',can:'uy haqida aytasiz',ready:${a2}}));
+    app.run(`RuApp.getCourse().then(c=>{const s=c.stages;s[0].lessons.forEach(l=>{l.ready=true});s[2].lessons.forEach((l,i)=>{l.ready=i<${b1}});s[1].lessons=Array.from({length:24},(_,i)=>({id:25+i,title:'Дом',uz:'x',can:'uy haqida aytasiz',ready:${a2}}));
       s[1].blocks=[0,1,2,3].map(b=>({title:'Blok '+(b+1),ids:s[1].lessons.slice(b*6,b*6+6).map(l=>l.id)}))})`);
     await go(app, '#darslar'); await go(app, '#bosh');
     return app;
@@ -359,10 +360,13 @@ describe('A1 dan A2 ga', () => {
   const main = app => $(app, '.ruh-go .btn').getAttribute('href'), title = app => text(app, '#darslar h2');
   const folds = app => [...app.document.querySelectorAll('.ruh-level')].map(d => [d.dataset.level, d.open, d.querySelector('summary .muted').textContent, d.querySelectorAll('.ruh-item').length]);
 
+  const B1 = ['B1', false, '20 dars, keyinroq ochiladi', 20], A2 = Array.from({ length: 24 }, (_, i) => 25 + i);
+  const inB1 = (app, sel) => [...app.document.querySelectorAll(`[data-level=B1] ${sel}`)];
+
   it('A1 o\'quvchisi: A1 ochiq, A2 yig\'ilgan, lekin darslari bosiladi', async () => {
     const app = await levels(finish(['0a', '0b', 1]));
     expect([main(app), title(app), app.document.querySelectorAll('#darslar .ruh-item').length]).toEqual(['#dars-2', 'A1: Oddiy suhbat', 26]);
-    expect(folds(app)).toEqual([['A2', false, '0 / 24 dars tugagan', 24]]);
+    expect(folds(app)).toEqual([['A2', false, '0 / 24 dars tugagan', 24], B1]);
     expect($(app, '.ruh-stages>.muted').textContent).toContain('A1 ni bilsangiz');
     expect(app.document.querySelectorAll('.ruh-level a.ruh-row')).toHaveLength(24);
     // ro'yxat qayta chizilsa (server nusxasi keldi) ochib qo'yilgani yopilmaydi
@@ -377,7 +381,7 @@ describe('A1 dan A2 ga', () => {
     expect(JSON.parse(app.run('JSON.stringify(__o.next())'))).toEqual({ id: 25, label: '25-dars', title: 'Дом', level: 'A2' });
     await go(app, '#bosh');
     expect([text(app, '.ruh-where'), main(app), title(app)]).toEqual(['A1 darajasini tugatdingiz. Endi A2: 25-dars', '#dars-25', 'A2: Kundalik hayot']);
-    expect(folds(app)).toEqual([['A1', false, '26 / 26 dars tugagan', 26]]);
+    expect(folds(app)).toEqual([['A1', false, '26 / 26 dars tugagan', 26], B1]);
     await go(app, '#dars-24'); app.run('__o.onExit("next")'); await app.advance(300);
     expect([hash(app), mounts(app).at(-1).step]).toEqual(['#dars-25/kirish', 'kirish']);
     app.run('RuState.setStep(25,"mashq",1)'); await go(app, '#bosh');
@@ -393,13 +397,44 @@ describe('A1 dan A2 ga', () => {
     expect([main(peek), $(peek, '.ruh-go .btn-text').getAttribute('href'), title(peek)]).toEqual(['#dars-2', '#dars-25', 'A1: Oddiy suhbat']);
   });
   it('A2 tugab, A1 da dars qolgan bo\'lsa o\'sha taklif qilinadi (tayyorgarlik emas)', async () => {
-    const app = await levels(finish(Array.from({ length: 24 }, (_, i) => 25 + i)));
+    const app = await levels(finish(A2));
     expect([text(app, '.ruh-where'), main(app)]).toEqual(['A2 darajasini tugatdingiz. A1 da qolgan dars: 1-dars', '#dars-1']);
+  });
+  it('48 dan 49 ga, B1 hali tayyor emas: natijadan bosh sahifaga, A2 tugagani aytiladi, B1 mavzulari ochilib ko\'rinadi', async () => {
+    const app = await levels(finish([...A1, ...A2.slice(0, -1)]));
+    await go(app, '#dars-48'); app.run('RuState.finish(48,90)');
+    expect(app.run('__o.next()')).toBeNull();
+    app.run('__o.onExit("next")'); await app.advance(300);
+    expect([hash(app), text(app, '.ruh-where'), text(app, 'h1'), title(app)]).toEqual(['#bosh', 'A2 darajasini tugatdingiz', 'Bugungi ish bajarildi', 'A2: Kundalik hayot']);
+    expect(folds(app)).toEqual([['A1', false, '26 / 26 dars tugagan', 26], B1]);
+    expect([inB1(app, 'a').length, inB1(app, '.is-mixed').length, inB1(app, '.ruh-name b').length]).toEqual([0, 0, 20]);
+    expect(new Set(inB1(app, '.ruh-state').map(x => x.textContent))).toEqual(new Set(['Tayyorlanmoqda']));
+    expect(text(app, '[data-level=B1]>.muted')).toContain('hali tayyorlanmoqda');
+    await go(app, '#dars-49');
+    expect(text(app, 'h1')).toBe('Tayyorlanmoqda');
+  });
+  it('48 dan 49 ga, B1 qisman tayyor (49-54): keyingi dars 49; tayyorlari bosiladi, qolgani soni bilan aytiladi', async () => {
+    const app = await levels(finish([...A1, ...A2.slice(0, -1)]), true, 6);
+    expect(folds(app)[1]).toEqual(['B1', false, '0 / 20 dars tugagan, 14 tasi tayyorlanmoqda', 20]);
+    expect(inB1(app, 'a.ruh-row').map(a => a.getAttribute('href'))).toEqual([49, 50, 51, 52, 53, 54].map(n => `#dars-${n}`));
+    expect(inB1(app, '.ruh-block').map(b => [b.classList.contains('is-mixed'), b.querySelector('.muted').textContent]).slice(0, 3))
+      .toEqual([[false, '0 / 4 dars tugagan'], [true, '0 / 5 dars tugagan, 3 tasi tayyorlanmoqda'], [false, '5 ta dars, tayyorlanmoqda']]);
+    await go(app, '#dars-48'); app.run('RuState.finish(48,90)');
+    expect(JSON.parse(app.run('JSON.stringify(__o.next())'))).toMatchObject({ id: 49, label: '49-dars', level: 'B1' });
+    await go(app, '#bosh');
+    expect([text(app, '.ruh-where'), main(app), title(app)]).toEqual(['A2 darajasini tugatdingiz. Endi B1: 49-dars', '#dars-49', 'B1: Erkin gaplashish']);
+    app.run([49, 50, 51, 52, 53, 54].map(n => `RuState.finish(${n},90)`).join(';')); await app.advance(300);
+    expect([text(app, '.ruh-where'), text(app, 'h1'), title(app)]).toEqual(['Tayyor darslar tugadi', 'Bugungi ish bajarildi', 'B1: Erkin gaplashish']);
+  });
+  it('B1 ning tayyor darslari tugab, pastda dars qolgan bo\'lsa sababi aytiladi', async () => {
+    const app = await levels(finish(A1), true, 2);
+    app.run(finish([49, 50])); await app.advance(300);
+    expect([text(app, '.ruh-where'), main(app)]).toEqual(['B1 ning tayyor darslari tugadi. A2 da qolgan dars: 25-dars', '#dars-25']);
   });
   it('A2 hali tayyor emas: A1 tugagani aytiladi, #dars-25 "Tayyorlanmoqda"', async () => {
     const app = await levels(finish(A1), false);
     expect([text(app, '.ruh-where'), text(app, 'h1'), title(app)]).toEqual(['A1 darajasini tugatdingiz', 'Bugungi ish bajarildi', 'A1: Oddiy suhbat']);
-    expect(folds(app)).toEqual([['A2', false, '24 dars, keyinroq ochiladi', 24]]);
+    expect(folds(app)).toEqual([['A2', false, '24 dars, keyinroq ochiladi', 24], B1]);
     await go(app, '#dars-25');
     expect(text(app, 'h1')).toBe('Tayyorlanmoqda');
   });
