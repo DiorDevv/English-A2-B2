@@ -1,0 +1,1656 @@
+{
+ "id": 23,
+ "level": "A1",
+ "title": "Что, кото́рый",
+ "uz": "Uzun gap tuzish",
+ "minutes": 45,
+ "goals": [
+  "Birovning gapini boshqaga yetkazasiz: Он сказа́л, что он до́ма",
+  "Savol va topshiriqni yetkazasiz: Он спроси́л, где я. Он сказа́л, что́бы я позвони́л",
+  "Qaysi odam haqida gapirayotganingizni aniqlashtirasiz: друг, кото́рый живёт в Москве́"
+ ],
+ "intro": {
+  "scene": "Ali bugun ishga bormadi. Opasi Madina buni Olgadan eshitib, telefon qildi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Приве́т, Али́! О́льга сказа́ла, [что] ты сего́дня до́ма. Что случи́лось?",
+    "uz": "Salom, Ali! Olga bugun uydasan dedi. Nima bo'ldi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "У меня́ температу́ра. Врач сказа́л, [что́бы] я отдыха́{л}.",
+    "uz": "Isitmam bor. Shifokor dam ol dedi."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Поня́тно. А како́й врач?",
+    "uz": "Tushunarli. Qaysi shifokor?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Молодо́й врач, кото́р{ый} ра́ньше рабо́тал в больни́це.",
+    "uz": "Oldin shifoxonada ishlagan yosh shifokor."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "А что он спроси́л?",
+    "uz": "U nimani so'radi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Он спроси́л, [где] я рабо́таю. Я отве́тил, [что] я рабо́таю в о́фисе.",
+    "uz": "U qayerda ishlashimni so'radi. Men ofisda ishlayman deb javob berdim."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Хорошо́. Кста́ти, ма́ма спроси́ла, [когда́] ты придёшь.",
+    "uz": "Yaxshi. Aytgancha, onam qachon kelishingni so'radi."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Скажи́ ма́ме, [что] я приду́ в суббо́ту!",
+    "uz": "Onamga ayt, shanba kuni kelaman!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Olga bugun uydasan dedi” = О́льга сказа́ла, что ты сего́дня до́ма. Ruschada “dedi” qayerda turibdi?",
+    "opts": [
+     "Gapning oxirida, o'zbekchadagidek",
+     "Gapning boshida, undan keyin что"
+    ],
+    "a": 1,
+    "why": "Ruschada avval kim aytgani: О́льга сказа́ла. Keyin что va gapning o'zi."
+   },
+   {
+    "q": "“Oldin shifoxonada ishlagan shifokor” = врач, кото́рый ра́ньше рабо́тал в больни́це. “Ishlagan” qismi qayerda turibdi?",
+    "opts": [
+     "Shifokor so'zidan keyin",
+     "Shifokor so'zidan oldin"
+    ],
+    "a": 0,
+    "why": "O'zbekchada “ishlagan” oldinda, ruschada esa avval odam (врач), keyin кото́рый va u haqidagi gap."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "“... dedi” → сказа́л, что ...",
+   "uzbek": {
+    "uz": "Olga Anna uyda {dedi}.",
+    "ru": "О́льга сказа́ла, [что] А́нна до́ма.",
+    "note": "“Dedi” oxirdan boshga o'tadi, orasida что turadi."
+   },
+   "text": "O'zbekchada avval gap, oxirida “dedi” yoki “deb aytdi”. Ruschada teskari: avval kim aytgani (О́льга сказа́ла), keyin что, oxirida gapning o'zi. Bu что “nima” emas, ikki gapni ulaydigan ko'prik, u tez va urg'usiz aytiladi. Yozuvda oldiga vergul qo'yiladi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Ali vaqtim yo'q {dedi}.",
+      "Али́ сказа́л, [что] у него́ нет вре́мени."
+     ],
+     [
+      "U ishdaman {deb} javob berdi.",
+      "Он отве́тил, [что] он на рабо́те."
+     ],
+     [
+      "Anna Toshkentda {deb} eshitdim.",
+      "Я слы́шал, [что] А́нна в Ташке́нте."
+     ],
+     [
+      "U shifokor {ekanini} bilaman.",
+      "Я зна́ю, [что] он врач."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мади́на сказа́ла, [что] магази́н закры́т.",
+     "uz": "Madina do'kon yopiq dedi."
+    },
+    {
+     "ru": "Я ду́маю, [что] э́то до́рого.",
+     "uz": "Menimcha, bu qimmat (qimmat deb o'ylayman)."
+    }
+   ],
+   "warn": "O'zbekcha tartib qolib ketadi: “А́нна до́ма, О́льга сказа́ла что”. что doim o'rtada: сказа́ла, что ... “Deb” uchun boshqa so'z qidirmang, uning ishini что qiladi.",
+   "checks": [
+    {
+     "q": "“Ali do'kon ochiq dedi” qanday bo'ladi?",
+     "opts": [
+      "Магази́н откры́т что Али́ сказа́л.",
+      "Али́ сказа́л, что магази́н откры́т.",
+      "Али́ что сказа́л, магази́н откры́т."
+     ],
+     "a": 1,
+     "why": "Kim aytdi → что → gapning o'zi."
+    },
+    {
+     "q": "Я зна́ю, ___ О́льга врач.",
+     "opts": [
+      "кто",
+      "что"
+     ],
+     "a": 1,
+     "why": "“Olga shifokor ekanini” bilaman: gaplarni что ulaydi."
+    }
+   ],
+   "say": {
+    "uz": "Olga Anna ishda dedi.",
+    "a": "О́льга сказа́ла, что А́нна на рабо́те.",
+    "alt": [
+     "О́льга сказа́ла, что А́нна сейча́с на рабо́те."
+    ],
+    "why": "Avval О́льга сказа́ла, keyin что, oxirida А́нна на рабо́те."
+   }
+  },
+  {
+   "title": "Zamon o'zgarmaydi, faqat “men” → “u”",
+   "uzbek": {
+    "uz": "Ali: “Men ishlayap{man}”. → Ali ishlayapti dedi.",
+    "ru": "Али́ сказа́л, [что] он рабо́та{ет}.",
+    "note": "“Dedi” o'tgan zamonda, lekin рабо́тает hozirgi zamonda qoladi."
+   },
+   "text": "Katta yengillik: odam qaysi zamonda aytgan bo'lsa, o'sha zamon qoladi. Faqat shaxs almashadi: uning “men”i siz uchun “u” bo'ladi, shuning uchun fe'l oxiri ham “u”ga moslashadi. Ikkinchi он tushib qolishi ham mumkin: Али́ сказа́л, что рабо́тает.",
+   "table": {
+    "head": [
+     "U shunday dedi",
+     "Siz yetkazasiz"
+    ],
+    "rows": [
+     [
+      "Я рабо́таю.",
+      "Он сказа́л, [что] он рабо́та{ет}."
+     ],
+     [
+      "Я был до́ма.",
+      "Он сказа́л, [что] он был до́ма."
+     ],
+     [
+      "Я бу́ду до́ма.",
+      "Он сказа́л, [что] он бу́д{ет} до́ма."
+     ],
+     [
+      "Я приду́ за́втра.",
+      "Он сказа́л, [что] он прид{ёт} за́втра."
+     ],
+     [
+      "У меня́ нет вре́мени.",
+      "Он сказа́л, [что] у {него́} нет вре́мени."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "А́нна сказа́ла, [что] она́ позвон{и́т} ве́чером.",
+     "uz": "Anna kechqurun qo'ng'iroq qilaman dedi."
+    },
+    {
+     "ru": "Сосе́д сказа́л, [что] он вчера́ рабо́тал.",
+     "uz": "Qo'shni kecha ishladim dedi."
+    }
+   ],
+   "warn": "“Men”ni o'zgartirmay qoldirish: “Али́ сказа́л, что я рабо́таю”. Bu “Ali meni ishlaydi dedi” degani bo'lib qoladi.",
+   "checks": [
+    {
+     "q": "А́нна: “Я сейча́с отдыха́ю”. → А́нна сказа́ла, что она́ сейча́с ___.",
+     "opts": [
+      "отдыха́ю",
+      "отдыха́ла",
+      "отдыха́ет"
+     ],
+     "a": 2,
+     "why": "Zamon qoladi (hozir), faqat я → она́: отдыха́ет."
+    },
+    {
+     "q": "О́льга: “Я приду́ ве́чером”. → О́льга сказа́ла, что она́ ___ ве́чером.",
+     "opts": [
+      "приду́",
+      "придёт",
+      "пришла́"
+     ],
+     "a": 1,
+     "why": "Kelaman degan edi, kelasi zamon qoladi: она́ придёт."
+    }
+   ],
+   "say": {
+    "uz": "Ali kechqurun uyda bo'laman dedi.",
+    "a": "Али́ сказа́л, что ве́чером бу́дет до́ма.",
+    "alt": [
+     "Али́ сказа́л, что он ве́чером бу́дет до́ма.",
+     "Али́ сказа́л, что бу́дет до́ма ве́чером.",
+     "Али́ сказа́л, что он бу́дет до́ма ве́чером.",
+     "Али́ сказа́л, что бу́дет ве́чером до́ма.",
+     "Али́ сказа́л, что он бу́дет ве́чером до́ма.",
+     "Али́ сказа́л, что ве́чером он бу́дет до́ма."
+    ],
+    "why": "Uning gapi: Я бу́ду до́ма. я → он, shuning uchun бу́ду → бу́дет."
+   }
+  },
+  {
+   "title": "“... so'radi” → спроси́л, где / когда́ ...",
+   "uzbek": {
+    "uz": "Olga Ali {qayerdaligini} so'radi.",
+    "ru": "О́льга спроси́ла, [где] Али́.",
+    "note": "Savol so'zining o'zi ko'prik bo'ladi, что qo'shilmaydi."
+   },
+   "text": "Savolni yetkazganda где, когда́, ско́лько, как, почему́, что (nima) kabi savol so'zi o'z joyida qoladi va ikki gapni o'zi ulaydi. Shuning uchun yana bitta что qo'shilmaydi. Zamon o'zgarmaydi, faqat “siz” va “sen” o'rniga “men” yoki “u” aytiladi. “Bilmayman” ham shu qolipda: Я не зна́ю, где он.",
+   "table": {
+    "head": [
+     "Savol",
+     "Yetkazish"
+    ],
+    "rows": [
+     [
+      "Где вы рабо́таете?",
+      "Он спроси́л, [где] я рабо́та{ю}."
+     ],
+     [
+      "Когда́ ты придёшь?",
+      "Ма́ма спроси́ла, [когда́] я прид{у́}."
+     ],
+     [
+      "Ско́лько э́то сто́ит?",
+      "Она́ спроси́ла, [ско́лько] э́то сто́ит."
+     ],
+     [
+      "Как вас зову́т?",
+      "Он спроси́л, [как] меня́ зову́т."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он спроси́л, [что] я де́лаю.",
+     "uz": "U nima qilayotganimni so'radi."
+    },
+    {
+     "ru": "Я не зна́ю, [когда́] он придёт.",
+     "uz": "Uning qachon kelishini bilmayman."
+    }
+   ],
+   "warn": "“Он спроси́л, что где Али́” xato: ikkita ko'prik bo'lmaydi. Savol so'zi yo'q, javobi “ha” yoki “yo'q” bo'lgan savolni hozircha o'zini ayting: Он спроси́л: “Ты до́ма?”",
+   "checks": [
+    {
+     "q": "“Xaridor narxini so'radi: bu qancha turadi?” Покупа́тель спроси́л, ___ э́то сто́ит.",
+     "opts": [
+      "ско́лько",
+      "что ско́лько",
+      "что"
+     ],
+     "a": 0,
+     "why": "Savol so'zining o'zi yetarli: ско́лько."
+    },
+    {
+     "q": "“Uning qayerda yashashini bilmayman” qanday bo'ladi?",
+     "opts": [
+      "Я не зна́ю, что где он живёт.",
+      "Я не зна́ю, где он живёт."
+     ],
+     "a": 1,
+     "why": "где gaplarni o'zi ulaydi, что ortiqcha."
+    }
+   ],
+   "say": {
+    "uz": "U (erkak) qayerda ishlashimni so'radi.",
+    "a": "Он спроси́л, где я рабо́таю.",
+    "alt": [
+     "Он спроси́л у меня́, где я рабо́таю.",
+     "Он спроси́л меня́, где я рабо́таю."
+    ],
+    "why": "Uning savoli: Где вы рабо́таете? вы → я, shuning uchun рабо́таю."
+   }
+  },
+  {
+   "title": "“Qil” dedi → сказа́л, что́бы + -л",
+   "uzbek": {
+    "uz": "Onam non {ol} dedi.",
+    "ru": "Ма́ма сказа́ла, [что́бы] я купи́{л} хлеб.",
+    "note": "Ayol o'zi haqida aytsa: что́бы я купи́ла хлеб."
+   },
+   "text": "Xabar bilan topshiriq farq qiladi. Xabar: сказа́л, что ... (nima bo'lganini aytdi). Topshiriq: сказа́л, что́бы ... (qil dedi). что́бы dan keyin kim qilishi va fe'lning -л shakli keladi. Bu yerda -л o'tgan zamon emas, shunchaki tayyor qolip: ish hali qilinmagan.",
+   "table": {
+    "head": [
+     "U shunday dedi",
+     "Siz yetkazasiz"
+    ],
+    "rows": [
+     [
+      "Отдыха́йте!",
+      "Врач сказа́л, [что́бы] я отдыха́{л}."
+     ],
+     [
+      "Позвони́ бра́ту!",
+      "Ма́ма сказа́ла, [что́бы] я позвони́{л} бра́ту."
+     ],
+     [
+      "Напиши́те письмо́!",
+      "Он сказа́л, [что́бы] мы написа́{ли} письмо́."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Скажи́ Али́, [что́бы] он позвони́{л}.",
+     "uz": "Aliga ayt, qo'ng'iroq qilsin."
+    },
+    {
+     "ru": "О́льга сказа́ла, [что́бы] мы говори́{ли} по-ру́сски.",
+     "uz": "Olga ruscha gaplashinglar dedi."
+    }
+   ],
+   "warn": "“Ма́ма сказа́ла, что́бы я куплю́” xato. что́бы dan keyin куплю́ ham, купи́ть ham emas, faqat купи́л (ayol: купи́ла).",
+   "checks": [
+    {
+     "q": "“Onam suv ol dedi”: Ма́ма сказа́ла, ___ я купи́л во́ду.",
+     "opts": [
+      "что́бы",
+      "что"
+     ],
+     "a": 0,
+     "why": "Bu topshiriq: что́бы. “что я купи́л” desangiz, “suv oldi dedi” degan xabar bo'lib qoladi."
+    },
+    {
+     "q": "Врач сказа́л, что́бы она́ ___.",
+     "opts": [
+      "отдыха́ет",
+      "отдыха́ла",
+      "отдыха́ть"
+     ],
+     "a": 1,
+     "why": "что́бы + -л shakli, она́ bilan: отдыха́ла."
+    }
+   ],
+   "say": {
+    "uz": "Boshliq menga bankka qo'ng'iroq qil dedi.",
+    "a": "Нача́льник сказа́л, что́бы я позвони́л в банк.",
+    "alt": [
+     "Нача́льник сказа́л, что́бы я позвони́ла в банк.",
+     "Нача́льник сказа́л мне позвони́ть в банк.",
+     "Нача́льник сказа́л позвони́ть в банк.",
+     "Нача́льник сказа́л мне, что́бы я позвони́л в банк.",
+     "Нача́льник сказа́л мне, что́бы я позвони́ла в банк."
+    ],
+    "why": "Topshiriq, shuning uchun что́бы + позвони́л. Ayol aytsa: позвони́ла."
+   }
+  },
+  {
+   "title": "“...-gan odam” → челове́к, кото́рый ...",
+   "uzbek": {
+    "uz": "shu yerda yasha{ydigan} odam",
+    "ru": "челове́к, кото́р{ый} живёт здесь",
+    "note": "O'zbekchada izoh oldinda, ruschada odamdan keyin."
+   },
+   "text": "“Ishlaydigan, yashaydigan, kelgan” kabi izohni ruscha aytish uchun avval odamni ayting, keyin кото́рый deng va u nima qilishini oddiy gapdek qo'shing. кото́рый bu yerda “u”ning o'rnida turadi, shuning uchun yana он qo'shilmaydi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "bankda ishla{ydigan} do'st",
+      "друг, кото́р{ый} рабо́тает в ба́нке"
+     ],
+     [
+      "bizni kuta{yotgan} odam",
+      "челове́к, кото́р{ый} нас ждёт"
+     ],
+     [
+      "kecha qo'ng'iroq qil{gan} mijoz",
+      "клие́нт, кото́р{ый} вчера́ звони́л"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то мой сосе́д, кото́р{ый} хорошо́ говори́т по-ру́сски.",
+     "uz": "Bu ruscha yaxshi gapiradigan qo'shnim."
+    },
+    {
+     "ru": "Я зна́ю челове́ка, кото́р{ый} живёт здесь.",
+     "uz": "Men shu yerda yashaydigan odamni bilaman."
+    }
+   ],
+   "warn": "“челове́к, кото́рый он живёт здесь” xato: кото́рый allaqachon “u” degani. Yana bir xato: o'zbekcha tartib, ya'ni izohni odamdan oldin aytish.",
+   "checks": [
+    {
+     "q": "Qaysi gap to'g'ri?",
+     "opts": [
+      "Э́то друг, кото́рый живёт в Москве́.",
+      "Э́то друг, кото́рый он живёт в Москве́.",
+      "Э́то кото́рый живёт в Москве́ друг."
+     ],
+     "a": 0,
+     "why": "Avval odam, keyin кото́рый, он kerak emas."
+    },
+    {
+     "q": "“Bizni kutayotgan haydovchi” qanday bo'ladi?",
+     "opts": [
+      "нас ждёт, кото́рый води́тель",
+      "води́тель, кото́рый нас ждёт"
+     ],
+     "a": 1,
+     "why": "Avval води́тель, keyin кото́рый va u nima qilyapti."
+    }
+   ],
+   "say": {
+    "uz": "Moskvada yashaydigan do'stim bor.",
+    "a": "У меня́ есть друг, кото́рый живёт в Москве́.",
+    "alt": [
+     "У меня́ есть подру́га, кото́рая живёт в Москве́."
+    ],
+    "why": "Avval “do'stim bor”, keyin кото́рый живёт в Москве́."
+   }
+  },
+  {
+   "title": "кото́рый, кото́рая, кото́рое, кото́рые",
+   "uzbek": {
+    "uz": "maktabda ishla{ydigan} ayol",
+    "ru": "же́нщина, кото́р{ая} рабо́тает в шко́ле",
+    "note": "кото́рый sifatga o'xshab o'zgaradi: но́вый, но́вая, но́вое, но́вые."
+   },
+   "text": "кото́рый o'zidan oldingi so'zga qaraydi: он bo'lsa кото́рый, она́ bo'lsa кото́рая, оно́ bo'lsa кото́рое, ko'plik bo'lsa кото́рые. Keyingi fe'l ham shunga mos. Hozircha faqat ishni o'sha odam yoki narsaning o'zi qilgan gaplarni tuzamiz. “Men o'qigan kitob” kabi gaplarni A2 da o'rganasiz.",
+   "table": {
+    "head": [
+     "Kim? Nima?",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "он",
+      "мужчи́на, кото́р{ый} нас ждёт"
+     ],
+     [
+      "она́",
+      "же́нщина, кото́р{ая} нас ждёт"
+     ],
+     [
+      "оно́",
+      "окно́, кото́р{ое} всегда́ закры́то"
+     ],
+     [
+      "они́",
+      "лю́ди, кото́р{ые} нас ждут"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "У меня́ есть сестра́, кото́р{ая} живёт в Самарка́нде.",
+     "uz": "Samarqandda yashaydigan opam bor."
+    },
+    {
+     "ru": "Э́то лю́ди, кото́р{ые} ка́ждый день у́чат ру́сский язы́к.",
+     "uz": "Bular har kuni rus tilini o'rganadigan odamlar."
+    }
+   ],
+   "warn": "O'zbekchada -gan hech qachon o'zgarmaydi, shuning uchun hammaga кото́рый deyiladi. “сестра́, кото́рый живёт” xato, to'g'risi: сестра́, кото́рая живёт.",
+   "checks": [
+    {
+     "q": "У меня́ есть подру́га, ___ рабо́тает в апте́ке.",
+     "opts": [
+      "кото́рый",
+      "кото́рые",
+      "кото́рая"
+     ],
+     "a": 2,
+     "why": "подру́га = она́: кото́рая."
+    },
+    {
+     "q": "Де́ти, кото́рые ___ ря́дом, о́чень весёлые.",
+     "opts": [
+      "живу́т",
+      "живёт"
+     ],
+     "a": 0,
+     "why": "де́ти = они́: кото́рые живу́т."
+    }
+   ],
+   "say": {
+    "uz": "Shu yerda ishlaydigan qizning ismi nima?",
+    "a": "Как зову́т де́вушку, кото́рая здесь рабо́тает?",
+    "alt": [
+     "Как зову́т де́вушку, кото́рая тут рабо́тает?",
+     "Как зову́т де́вушку, кото́рая рабо́тает здесь?",
+     "Как зову́т де́вушку, кото́рая рабо́тает тут?"
+    ],
+    "why": "де́вушка = она́, shuning uchun кото́рая. Avval qiz, keyin izoh."
+   }
+  }
+ ],
+ "sets": [
+  "Aytish va so'rash",
+  "Odamlar",
+  "Voqea",
+  "Qanday? Qaysi?"
+ ],
+ "words": [
+  {
+   "ru": "спроси́ть",
+   "uz": "so'ramoq (savol bermoq)",
+   "g": "v",
+   "form": "он спроси́л, [где] я",
+   "set": 1,
+   "ex": {
+    "ru": "Она́ спроси́ла, [где] апте́ка.",
+    "uz": "U dorixona qayerdaligini so'radi."
+   }
+  },
+  {
+   "ru": "спра́шивать",
+   "uz": "so'ramoq (tez-tez, jarayon so'zi)",
+   "g": "v",
+   "form": "он спра́шивает, [где] я",
+   "set": 1,
+   "ex": {
+    "ru": "Он ча́сто спра́шивает, [где] я.",
+    "uz": "U tez-tez qayerdaligimni so'raydi."
+   }
+  },
+  {
+   "ru": "рассказа́ть",
+   "uz": "aytib bermoq, hikoya qilmoq",
+   "g": "v",
+   "form": "он рассказа́л, [что] ...",
+   "set": 1,
+   "ex": {
+    "ru": "Расскажи́те, [где] вы бы́ли!",
+    "uz": "Aytib bering, qayerda edingiz!"
+   }
+  },
+  {
+   "ru": "узна́ть",
+   "uz": "bilib olmoq",
+   "g": "v",
+   "form": "он узна́л, [что] ...",
+   "set": 1,
+   "ex": {
+    "ru": "Я узна́л, [где] живёт А́нна.",
+    "uz": "Men Anna qayerda yashashini bilib oldim."
+   }
+  },
+  {
+   "ru": "слы́шать",
+   "uz": "eshitmoq",
+   "g": "v",
+   "form": "я слы́шу, он слы́шал",
+   "set": 1,
+   "ex": {
+    "ru": "Я слы́шал, [что] он за́втра придёт.",
+    "uz": "Ertaga u keladi deb eshitdim."
+   }
+  },
+  {
+   "ru": "попроси́ть",
+   "uz": "iltimos qilmoq",
+   "g": "v",
+   "form": "он попроси́л, [что́бы] ...",
+   "set": 1,
+   "ex": {
+    "ru": "Он попроси́л, [что́бы] я позвони́{л}.",
+    "uz": "U qo'ng'iroq qilishimni iltimos qildi."
+   }
+  },
+  {
+   "ru": "объясни́ть",
+   "uz": "tushuntirmoq",
+   "g": "v",
+   "form": "он объясни́л, [почему́] ...",
+   "set": 1,
+   "ex": {
+    "ru": "Она́ объясни́ла, [как] туда́ идти́.",
+    "uz": "U u yerga qanday borishni tushuntirdi."
+   }
+  },
+  {
+   "ru": "же́нщина",
+   "uz": "ayol",
+   "g": "f",
+   "form": "же́нщина, кото́р{ая}",
+   "set": 2,
+   "ex": {
+    "ru": "Кто э́та же́нщина, кото́р{ая} там сиди́т?",
+    "uz": "Anavi yerda o'tirgan ayol kim?"
+   }
+  },
+  {
+   "ru": "мужчи́на",
+   "uz": "erkak kishi",
+   "g": "m",
+   "form": "мужчи́на, кото́р{ый}",
+   "set": 2,
+   "ex": {
+    "ru": "Вас ждёт мужчи́на, кото́р{ый} вчера́ звони́л.",
+    "uz": "Sizni kecha qo'ng'iroq qilgan erkak kutyapti."
+   }
+  },
+  {
+   "ru": "знако́мый",
+   "uz": "tanish (odam)",
+   "g": "m",
+   "form": "знако́мый, кото́р{ый}",
+   "set": 2,
+   "ex": {
+    "ru": "У меня́ есть знако́мый, кото́р{ый} рабо́тает в поли́ции.",
+    "uz": "Politsiyada ishlaydigan tanishim bor."
+   }
+  },
+  {
+   "ru": "хозя́йка",
+   "uz": "uy egasi (ayol)",
+   "g": "f",
+   "form": "хозя́йка, кото́р{ая}",
+   "set": 2,
+   "ex": {
+    "ru": "Хозя́йка сказа́ла, [что] кварти́ра свобо́дна.",
+    "uz": "Uy egasi kvartira bo'sh dedi."
+   }
+  },
+  {
+   "ru": "тури́ст",
+   "uz": "sayyoh",
+   "g": "m",
+   "form": "тури́ст, кото́р{ый}",
+   "set": 2,
+   "ex": {
+    "ru": "Тури́ст спроси́л, [где] музе́й.",
+    "uz": "Sayyoh muzey qayerdaligini so'radi."
+   }
+  },
+  {
+   "ru": "покупа́тель",
+   "uz": "xaridor",
+   "g": "m",
+   "form": "покупа́тель, кото́р{ый}",
+   "set": 2,
+   "ex": {
+    "ru": "Покупа́тель сказа́л, [что] э́то до́рого.",
+    "uz": "Xaridor bu qimmat dedi."
+   }
+  },
+  {
+   "ru": "арти́ст",
+   "uz": "artist, aktyor",
+   "g": "m",
+   "form": "арти́ст, кото́р{ый}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то арти́ст, кото́р{ый} хорошо́ поёт.",
+    "uz": "Bu yaxshi qo'shiq aytadigan artist."
+   }
+  },
+  {
+   "ru": "исто́рия",
+   "uz": "voqea, hikoya; tarix",
+   "g": "f",
+   "form": "интере́сная исто́рия",
+   "set": 3,
+   "ex": {
+    "ru": "Он рассказа́л интере́сную исто́рию.",
+    "uz": "U qiziq voqeani aytib berdi."
+   }
+  },
+  {
+   "ru": "случи́ться",
+   "uz": "yuz bermoq, bo'lib qolmoq",
+   "g": "v",
+   "form": "что случи́лось?",
+   "set": 3,
+   "ex": {
+    "ru": "Я не зна́ю, [что] случи́лось.",
+    "uz": "Nima bo'lganini bilmayman."
+   }
+  },
+  {
+   "ru": "ава́рия",
+   "uz": "avariya",
+   "g": "f",
+   "form": "на доро́ге ава́рия",
+   "set": 3,
+   "ex": {
+    "ru": "О́льга сказа́ла, [что] на у́лице ава́рия.",
+    "uz": "Olga ko'chada avariya bor dedi."
+   }
+  },
+  {
+   "ru": "вдруг",
+   "uz": "to'satdan, birdan",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вдруг он спроси́л, [как] меня́ зову́т.",
+    "uz": "To'satdan u ismimni so'radi."
+   }
+  },
+  {
+   "ru": "потеря́ть",
+   "uz": "yo'qotib qo'ymoq",
+   "g": "v",
+   "form": "он потеря́л, она́ потеря́ла",
+   "set": 3,
+   "ex": {
+    "ru": "Она́ сказа́ла, [что] потеря́ла ключ.",
+    "uz": "U kalitni yo'qotib qo'ydim dedi."
+   }
+  },
+  {
+   "ru": "найти́",
+   "uz": "topmoq",
+   "g": "v",
+   "form": "он нашёл, она́ нашла́",
+   "set": 3,
+   "ex": {
+    "ru": "Мужчи́на, кото́р{ый} нашёл па́спорт, нас ждёт.",
+    "uz": "Pasportni topgan erkak bizni kutyapti."
+   }
+  },
+  {
+   "ru": "уви́деть",
+   "uz": "ko'rib qolmoq",
+   "g": "v",
+   "form": "он уви́дел, она́ уви́дела",
+   "set": 3,
+   "ex": {
+    "ru": "Он уви́дел, [что] магази́н закры́т.",
+    "uz": "U do'kon yopiqligini ko'rdi."
+   }
+  },
+  {
+   "ru": "друго́й",
+   "uz": "boshqa",
+   "g": "m",
+   "form": "друго́й, друга́я, друго́е, други́е",
+   "set": 4,
+   "ex": {
+    "ru": "Он сказа́л, [что] хо́чет друго́й телефо́н.",
+    "uz": "U boshqa telefon xohlayman dedi."
+   }
+  },
+  {
+   "ru": "у́мный",
+   "uz": "aqlli",
+   "g": "m",
+   "form": "у́мный, у́мная, у́мные",
+   "set": 4,
+   "ex": {
+    "ru": "У меня́ есть брат, кото́р{ый} о́чень у́мный.",
+    "uz": "Juda aqlli ukam bor."
+   }
+  },
+  {
+   "ru": "весёлый",
+   "uz": "quvnoq, xushchaqchaq",
+   "g": "m",
+   "form": "весёлый, весёлая, весёлые",
+   "set": 4,
+   "ex": {
+    "ru": "О́льга говори́т, [что] он весёлый.",
+    "uz": "Olga uni quvnoq deydi."
+   }
+  },
+  {
+   "ru": "изве́стный",
+   "uz": "mashhur, taniqli",
+   "g": "m",
+   "form": "изве́стный, изве́стная",
+   "set": 4,
+   "ex": {
+    "ru": "Я узна́л, [что] он изве́стный врач.",
+    "uz": "Men u mashhur shifokor ekanini bilib oldim."
+   }
+  },
+  {
+   "ru": "ве́жливый",
+   "uz": "xushmuomala, odobli",
+   "g": "m",
+   "form": "ве́жливый, ве́жливая",
+   "set": 4,
+   "ex": {
+    "ru": "Она́ сказа́ла, [что] вы ве́жливый челове́к.",
+    "uz": "U sizni odobli odam dedi."
+   }
+  },
+  {
+   "ru": "откры́т",
+   "uz": "ochiq (do'kon, bank)",
+   "g": "-",
+   "form": "откры́т, откры́та, откры́то",
+   "set": 4,
+   "ex": {
+    "ru": "Вы не зна́ете, [когда́] откры́т банк?",
+    "uz": "Bank qachon ochiq bo'lishini bilmaysizmi?"
+   }
+  },
+  {
+   "ru": "закры́т",
+   "uz": "yopiq",
+   "g": "-",
+   "form": "закры́т, закры́та, закры́то",
+   "set": 4,
+   "ex": {
+    "ru": "Он отве́тил, [что] апте́ка закры́та.",
+    "uz": "U dorixona yopiq deb javob berdi."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qaysi ko'prik kerak?",
+   "desc": "Xabar: что. Savol: где, когда́. Topshiriq: что́бы. “-gan odam”: кото́рый. Bo'sh joyga mosini tanlang.",
+   "items": [
+    {
+     "q": "Али́ сказа́л, ___ он сего́дня рабо́тает.",
+     "opts": [
+      "что",
+      "что́бы",
+      "кото́рый"
+     ],
+     "a": 0,
+     "why": "Bu xabar: сказа́л, что ..."
+    },
+    {
+     "q": "Тури́ст спроси́л, ___ вокза́л.",
+     "opts": [
+      "что",
+      "где",
+      "кото́рый"
+     ],
+     "a": 1,
+     "why": "Savolni yetkazyapmiz, savol so'zi: где."
+    },
+    {
+     "q": "У меня́ есть сосе́дка, ___ хорошо́ гото́вит.",
+     "opts": [
+      "кото́рый",
+      "что",
+      "кото́рая"
+     ],
+     "a": 2,
+     "why": "“Yaxshi pishiradigan qo'shni”, сосе́дка = она́: кото́рая."
+    },
+    {
+     "q": "“Opam dori ol dedi”: Сестра́ сказа́ла, ___ я купи́л лека́рство.",
+     "opts": [
+      "кто",
+      "что́бы",
+      "что"
+     ],
+     "a": 1,
+     "why": "“Ol” degan topshiriq: что́бы + купи́л."
+    },
+    {
+     "q": "“Qachon kelishini bilmayman”: Я не зна́ю, ___ он придёт.",
+     "opts": [
+      "что́бы",
+      "кото́рый",
+      "когда́"
+     ],
+     "a": 2,
+     "why": "Qachon = когда́, u gaplarni o'zi ulaydi."
+    },
+    {
+     "q": "Лю́ди, ___ живу́т здесь, о́чень до́брые.",
+     "opts": [
+      "кото́рые",
+      "кото́рый",
+      "что"
+     ],
+     "a": 0,
+     "why": "лю́ди = они́: кото́рые."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "кото́р... oxirini yozing",
+   "desc": "Oldingi so'zga qarang: он, она́, оно́ yoki они́? Faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Э́то друг, кото́р___ живёт в Росси́и.",
+     "a": "ый",
+     "full": "Э́то друг, кото́рый живёт в Росси́и.",
+     "why": "друг = он: кото́рый."
+    },
+    {
+     "q": "Вас ждёт же́нщина, кото́р___ вчера́ звони́ла.",
+     "a": "ая",
+     "full": "Вас ждёт же́нщина, кото́рая вчера́ звони́ла.",
+     "why": "же́нщина = она́: кото́рая звони́ла."
+    },
+    {
+     "q": "Там сидя́т тури́сты, кото́р___ не говоря́т по-ру́сски.",
+     "a": "ые",
+     "full": "Там сидя́т тури́сты, кото́рые не говоря́т по-ру́сски.",
+     "why": "тури́сты = они́: кото́рые."
+    },
+    {
+     "q": "Где письмо́, кото́р___ бы́ло здесь?",
+     "a": "ое",
+     "full": "Где письмо́, кото́рое бы́ло здесь?",
+     "why": "письмо́ = оно́: кото́рое бы́ло."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni boshqaga yetkazing",
+   "desc": "Kimdir gapirdi. Uning gapini uchinchi odamga yetkazing. “Men” va “siz” kimga aylanishini o'ylang.",
+   "items": [
+    {
+     "q": "А́нна: “Я рабо́таю в больни́це”. → А́нна сказа́ла, ...",
+     "uz": "Anna shifoxonada ishlayman dedi.",
+     "a": "А́нна сказа́ла, что она́ рабо́тает в больни́це.",
+     "alt": [
+      "А́нна сказа́ла, что рабо́тает в больни́це.",
+      "Она́ сказа́ла, что она́ рабо́тает в больни́це.",
+      "Она́ сказа́ла, что рабо́тает в больни́це."
+     ],
+     "why": "Zamon qoladi, я → она́: рабо́тает."
+    },
+    {
+     "q": "Мужчи́на: “Где вы живёте?” → Мужчи́на спроси́л, ...",
+     "uz": "Erkak qayerda yashashimni so'radi.",
+     "a": "Мужчи́на спроси́л, где я живу́.",
+     "alt": [
+      "Мужчи́на спроси́л, где мы живём.",
+      "Мужчи́на спроси́л меня́, где я живу́.",
+      "Мужчи́на спроси́л у меня́, где я живу́."
+     ],
+     "why": "где o'zi ulaydi, вы → я: живу́."
+    },
+    {
+     "q": "Нача́льник: “Напиши́те отчёт!” → Нача́льник сказа́л, ...",
+     "uz": "Boshliq hisobot yoz dedi.",
+     "a": "Нача́льник сказа́л, что́бы я написа́л отчёт.",
+     "alt": [
+      "Нача́льник сказа́л, что́бы я написа́ла отчёт.",
+      "Нача́льник сказа́л, что́бы мы написа́ли отчёт.",
+      "Нача́льник сказа́л мне написа́ть отчёт.",
+      "Нача́льник сказа́л написа́ть отчёт.",
+      "Нача́льник сказа́л мне, что́бы я написа́л отчёт.",
+      "Нача́льник сказа́л мне, что́бы я написа́ла отчёт."
+     ],
+     "why": "Topshiriq: что́бы + написа́л (ayol: написа́ла)."
+    },
+    {
+     "q": "Э́то де́вушка. Она́ рабо́тает в апте́ке. → Э́то де́вушка, ...",
+     "uz": "Bu dorixonada ishlaydigan qiz.",
+     "a": "Э́то де́вушка, кото́рая рабо́тает в апте́ке.",
+     "alt": [],
+     "why": "она́ o'rniga кото́рая, qolgani o'zgarmaydi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men Anna Moskvada yashashini bilaman.",
+     "a": "Я зна́ю, что А́нна живёт в Москве́.",
+     "alt": [
+      "Я зна́ю, что А́нна в Москве́ живёт.",
+      "Я зна́ю, что в Москве́ живёт А́нна."
+     ],
+     "extra": [
+      "кото́рая"
+     ],
+     "why": "Avval Я зна́ю, keyin что va gapning o'zi."
+    },
+    {
+     "uz": "Bu Rossiyada ishlaydigan akam.",
+     "a": "Э́то мой брат, кото́рый рабо́тает в Росси́и.",
+     "alt": [
+      "Э́то мой брат, кото́рый в Росси́и рабо́тает."
+     ],
+     "extra": [
+      "он"
+     ],
+     "why": "кото́рый bor joyda он kerak emas."
+    },
+    {
+     "uz": "Xaridor bu qancha turishini so'radi.",
+     "a": "Покупа́тель спроси́л, ско́лько э́то сто́ит.",
+     "alt": [
+      "Покупа́тель спроси́л, ско́лько сто́ит э́то."
+     ],
+     "extra": [
+      "что"
+     ],
+     "why": "спроси́л, ско́лько ...: что qo'shilmaydi."
+    },
+    {
+     "uz": "Olga menga derazani yop dedi.",
+     "a": "О́льга сказа́ла, что́бы я закры́л окно́.",
+     "alt": [
+      "О́льга сказа́ла, что́бы я окно́ закры́л."
+     ],
+     "extra": [
+      "закро́ю"
+     ],
+     "why": "Topshiriq: что́бы dan keyin -л shakli, закры́л (ayol: закры́ла)."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Kundalik suhbatda tez-tez eshitiladigan uzun gaplar. Avval butun gapni tinglang.",
+   "items": [
+    {
+     "a": "Он сказа́л, что у него́ нет вре́мени.",
+     "uz": "U vaqtim yo'q dedi.",
+     "alt": []
+    },
+    {
+     "a": "Вы не зна́ете, где здесь апте́ка?",
+     "uz": "Bu yerda dorixona qayerdaligini bilmaysizmi?",
+     "alt": []
+    },
+    {
+     "a": "Что случи́лось? Расскажи́те!",
+     "uz": "Nima bo'ldi? Aytib bering!",
+     "alt": []
+    },
+    {
+     "a": "Кто э́та де́вушка, кото́рая вас ждёт?",
+     "uz": "Sizni kutayotgan qiz kim?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval o'ylang: xabarmi, savolmi, topshiriqmi yoki “-gan odam”mi? Keyin yozing.",
+   "items": [
+    {
+     "uz": "Kechirasiz, boshliq qayerdaligini bilasizmi?",
+     "a": "Извини́те, вы зна́ете, где нача́льник?",
+     "alt": [
+      "Извини́те, вы не зна́ете, где нача́льник?",
+      "Прости́те, вы зна́ете, где нача́льник?",
+      "Прости́те, вы не зна́ете, где нача́льник?",
+      "Извини́те, вы зна́ете, где сейча́с нача́льник?",
+      "Извини́те, вы зна́ете, где нача́льник сейча́с?",
+      "Извини́те, вы не зна́ете, где сейча́с нача́льник?",
+      "Извини́те, вы не зна́ете, где нача́льник сейча́с?"
+     ],
+     "why": "вы зна́ете, где ...: savol so'zi o'zi ulaydi."
+    },
+    {
+     "uz": "Uy egasi (erkak) kvartira bo'sh dedi.",
+     "a": "Хозя́ин сказа́л, что кварти́ра свобо́дна.",
+     "alt": [
+      "Хозя́ин сказа́л, что кварти́ра свобо́дная.",
+      "Хозя́ин сказа́л, что кварти́ра пуста́я.",
+      "Хозя́ин кварти́ры сказа́л, что э́та кварти́ра свобо́дна.",
+      "Хозя́ин кварти́ры сказа́л, что кварти́ра свобо́дна.",
+      "Хозя́ин сказа́л, что э́та кварти́ра свобо́дна."
+     ],
+     "why": "Хозя́ин сказа́л, keyin что. кварти́ра = она́: свобо́дна."
+    },
+    {
+     "uz": "Bu yerda o'zbekcha gapiradigan odam bormi?",
+     "a": "Здесь есть челове́к, кото́рый говори́т по-узбе́кски?",
+     "alt": [
+      "Тут есть челове́к, кото́рый говори́т по-узбе́кски?",
+      "Есть здесь челове́к, кото́рый говори́т по-узбе́кски?",
+      "Есть тут челове́к, кото́рый говори́т по-узбе́кски?",
+      "Здесь есть лю́ди, кото́рые говоря́т по-узбе́кски?",
+      "У вас есть челове́к, кото́рый говори́т по-узбе́кски?"
+     ],
+     "why": "Avval “odam bormi”, keyin кото́рый говори́т по-узбе́кски."
+    },
+    {
+     "uz": "U (ayol) mening ismimni so'radi.",
+     "a": "Она́ спроси́ла, как меня́ зову́т.",
+     "alt": [
+      "Она́ спроси́ла у меня́, как меня́ зову́т.",
+      "Она́ спроси́ла моё и́мя.",
+      "Она́ меня́ спроси́ла, как меня́ зову́т."
+     ],
+     "why": "Savol edi: Как вас зову́т? вас → меня́."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Kecha men kalitni yo'qotib qo'ydim.",
+     "a": "Вчера́ я потеря́л ключ.",
+     "alt": [
+      "Вчера́ я потеря́ла ключ.",
+      "Вчера́ я потеря́л ключи́.",
+      "Вчера́ я потеря́ла ключи́.",
+      "Я вчера́ потеря́л ключ.",
+      "Я вчера́ потеря́ла ключ.",
+      "Вчера́ потеря́л ключ.",
+      "Вчера́ потеря́ла ключ."
+     ],
+     "why": "Natija bor, o'tgan zamon: потеря́л, ayol aytsa потеря́ла."
+    },
+    {
+     "uz": "Men boshqa kurtkani ko'rmoqchiman.",
+     "a": "Я хочу́ посмотре́ть другу́ю ку́ртку.",
+     "alt": [
+      "Хочу́ посмотре́ть другу́ю ку́ртку.",
+      "Я хоте́л бы посмотре́ть другу́ю ку́ртку.",
+      "Я хоте́ла бы посмотре́ть другу́ю ку́ртку."
+     ],
+     "why": "хочу́ + -ть. Nimani? друга́я ку́ртка → другу́ю ку́ртку."
+    },
+    {
+     "uz": "Menga boshqa dori kerak.",
+     "a": "Мне ну́жно друго́е лека́рство.",
+     "alt": [
+      "Мне друго́е лека́рство ну́жно."
+     ],
+     "why": "Menga = мне. лека́рство = оно́: ну́жно, друго́е."
+    },
+    {
+     "uz": "Dorixona ertaga ochiq bo'ladimi?",
+     "a": "Апте́ка за́втра бу́дет откры́та?",
+     "alt": [
+      "Апте́ка за́втра откры́та?",
+      "За́втра апте́ка бу́дет откры́та?",
+      "За́втра апте́ка откры́та?",
+      "Апте́ка бу́дет откры́та за́втра?"
+     ],
+     "why": "Ertaga: бу́дет. апте́ка = она́: откры́та."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "О́льга сказа́ла, [что] А́нна до́ма.",
+     "uz": "Olga Anna uyda dedi.",
+     "add": "kim aytdi? nima dedi?",
+     "alt": [
+      "О́льга сказа́ла, что А́нна сейча́с до́ма."
+     ]
+    },
+    {
+     "ru": "О́льга сказа́ла, [что] А́нна сего́дня до́ма.",
+     "uz": "Olga Anna bugun uyda dedi.",
+     "add": "qachon?",
+     "alt": [
+      "О́льга сказа́ла, что сего́дня А́нна до́ма.",
+      "О́льга сказа́ла, что А́нна до́ма сего́дня."
+     ]
+    },
+    {
+     "ru": "О́льга сказа́ла, [что] А́нна сего́дня до́ма и отдыха́ет.",
+     "uz": "Olga Anna bugun uyda va dam olyapti dedi.",
+     "add": "Anna nima qilyapti? (va = и)",
+     "alt": [
+      "О́льга сказа́ла, что сего́дня А́нна до́ма, отдыха́ет.",
+      "О́льга сказа́ла, что сего́дня А́нна до́ма и отдыха́ет.",
+      "О́льга сказа́ла, что А́нна сего́дня до́ма, отдыха́ет."
+     ]
+    },
+    {
+     "ru": "О́льга сказа́ла, [что] А́нна сего́дня до́ма и отдыха́ет, и спроси́ла, [где] ты.",
+     "uz": "Olga Anna bugun uyda va dam olyapti dedi va sening qayerdaligingni so'radi.",
+     "add": "Olga yana nimani so'radi?",
+     "alt": [
+      "О́льга сказа́ла, что сего́дня А́нна до́ма и отдыха́ет, и спроси́ла, где ты.",
+      "О́льга сказа́ла, что сего́дня А́нна до́ма и отдыха́ет, и спроси́ла, где вы.",
+      "О́льга сказа́ла, что сего́дня А́нна до́ма и отдыха́ет, а ещё спроси́ла, где ты.",
+      "О́льга сказа́ла, что сего́дня А́нна до́ма и отдыха́ет, а ещё спроси́ла, где вы.",
+      "О́льга сказа́ла, что А́нна сего́дня до́ма и отдыха́ет, и спроси́ла, где вы.",
+      "О́льга сказа́ла, что А́нна сего́дня до́ма и отдыха́ет, а ещё спроси́ла, где ты.",
+      "О́льга сказа́ла, что А́нна сего́дня до́ма и отдыха́ет, а ещё спроси́ла, где вы."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ есть друг.",
+     "uz": "Do'stim bor.",
+     "add": "kimingiz bor?",
+     "alt": [
+      "У меня́ есть подру́га."
+     ]
+    },
+    {
+     "ru": "У меня́ есть друг, кото́р{ый} живёт в Москве́.",
+     "uz": "Moskvada yashaydigan do'stim bor.",
+     "add": "qayerda yashaydigan do'st?",
+     "alt": [
+      "У меня́ есть подру́га, кото́рая живёт в Москве́."
+     ]
+    },
+    {
+     "ru": "У меня́ есть друг, кото́р{ый} живёт и рабо́тает в Москве́.",
+     "uz": "Moskvada yashaydigan va ishlaydigan do'stim bor.",
+     "add": "yana nima qiladi? (va = и)",
+     "alt": [
+      "У меня́ есть друг, кото́рый живёт в Москве́ и рабо́тает там.",
+      "У меня́ есть друг, кото́рый живёт в Москве́ и рабо́тает.",
+      "У меня́ есть подру́га, кото́рая живёт и рабо́тает в Москве́."
+     ]
+    },
+    {
+     "ru": "У меня́ есть друг, кото́р{ый} живёт и рабо́тает в Москве́ и хорошо́ говори́т по-узбе́кски.",
+     "uz": "Moskvada yashab ishlaydigan va o'zbekcha yaxshi gapiradigan do'stim bor.",
+     "add": "qaysi tilda yaxshi gapiradi?",
+     "alt": [
+      "У меня́ есть друг, кото́рый живёт и рабо́тает в Москве́, хорошо́ говори́т по-узбе́кски.",
+      "У меня́ есть подру́га, кото́рая живёт и рабо́тает в Москве́ и хорошо́ говори́т по-узбе́кски."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Ма́ма сказа́ла, [что́бы] я купи́{л} хлеб.",
+     "uz": "Onam non ol dedi.",
+     "add": "kim? qanday topshiriq berdi?",
+     "alt": [
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб.",
+      "Ма́ма сказа́ла мне купи́ть хлеб.",
+      "Ма́ма сказа́ла купи́ть хлеб."
+     ]
+    },
+    {
+     "ru": "Ма́ма сказа́ла, [что́бы] я купи́{л} хлеб и молоко́.",
+     "uz": "Onam non va sut ol dedi.",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́.",
+      "Ма́ма сказа́ла, что́бы я купи́л молоко́ и хлеб.",
+      "Ма́ма сказа́ла, что́бы я купи́ла молоко́ и хлеб.",
+      "Ма́ма сказа́ла мне купи́ть хлеб и молоко́.",
+      "Ма́ма сказа́ла купи́ть хлеб и молоко́."
+     ]
+    },
+    {
+     "ru": "Ма́ма сказа́ла, [что́бы] я купи́{л} хлеб и молоко́, и спроси́ла, [когда́] я приду́.",
+     "uz": "Onam non va sut ol dedi va qachon kelishimni so'radi.",
+     "add": "onangiz yana nimani so'radi? (qachon kelasan?)",
+     "alt": [
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я приду́.",
+      "Ма́ма сказа́ла, что́бы я купи́л хлеб и молоко́, и спроси́ла, когда́ я бу́ду до́ма.",
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я бу́ду до́ма.",
+      "Ма́ма сказа́ла, что́бы я купи́л молоко́ и хлеб, и спроси́ла, когда́ я приду́.",
+      "Ма́ма сказа́ла, что́бы я купи́ла молоко́ и хлеб, и спроси́ла, когда́ я приду́.",
+      "Ма́ма сказа́ла, что́бы я купи́л молоко́ и хлеб, и спроси́ла, когда́ я бу́ду до́ма.",
+      "Ма́ма сказа́ла, что́бы я купи́ла молоко́ и хлеб, и спроси́ла, когда́ я бу́ду до́ма.",
+      "Ма́ма сказа́ла мне купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́.",
+      "Ма́ма сказа́ла купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́."
+     ]
+    },
+    {
+     "ru": "Ма́ма сказа́ла, [что́бы] я купи́{л} хлеб и молоко́, и спроси́ла, [когда́] я приду́, а я отве́тил, [что] приду́ ве́чером.",
+     "uz": "Onam non va sut ol dedi va qachon kelishimni so'radi, men esa kechqurun kelaman deb javob berdim.",
+     "add": "siz nima deb javob berdingiz? (esa = а)",
+     "alt": [
+      "Ма́ма сказа́ла, что́бы я купи́л хлеб и молоко́, и спроси́ла, когда́ я приду́, а я отве́тил, что я приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я приду́, а я отве́тила, что я приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я приду́, а я отве́тила, что приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́л хлеб и молоко́, и спроси́ла, когда́ я приду́, и я отве́тил, что я приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я приду́, и я отве́тила, что я приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́л хлеб и молоко́, и спроси́ла, когда́ я приду́, и я отве́тил, что приду́ ве́чером.",
+      "Ма́ма сказа́ла, что́бы я купи́ла хлеб и молоко́, и спроси́ла, когда́ я приду́, и я отве́тила, что приду́ ве́чером.",
+      "Ма́ма сказа́ла мне купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́, а я отве́тил, что приду́ ве́чером.",
+      "Ма́ма сказа́ла мне купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́, а я отве́тила, что приду́ ве́чером.",
+      "Ма́ма сказа́ла купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́, а я отве́тил, что приду́ ве́чером.",
+      "Ма́ма сказа́ла купи́ть хлеб и молоко́ и спроси́ла, когда́ я приду́, а я отве́тила, что приду́ ве́чером."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вам сего́дня сказа́ли до́ма и́ли на рабо́те?",
+   "uz": "Bugun uyda yoki ishda sizga nima deyishdi? O'sha gapni yetkazing.",
+   "frame": "Мне сказа́ли, что ___.",
+   "hints": [
+    "за́втра бу́дет встре́ча",
+    "магази́н сего́дня закры́т",
+    "я хорошо́ рабо́таю"
+   ],
+   "must": [
+    "сказал",
+    "что"
+   ]
+  },
+  {
+   "ask": "Каки́е но́вости вы слы́шали?",
+   "uz": "Qanday yangiliklar eshitdingiz?",
+   "frame": "Я ___.",
+   "hints": [
+    "слы́шал, что за́втра бу́дет хоро́шая пого́да",
+    "слы́шала, что за́втра бу́дет хоро́шая пого́да",
+    "слы́шал, что мой друг сейча́с живёт в Москве́",
+    "слы́шала, что моя́ подру́га сейча́с живёт в Москве́"
+   ],
+   "must": [
+    "слыша",
+    "что"
+   ]
+  },
+  {
+   "ask": "Что вас ча́сто спра́шивают?",
+   "uz": "Sizdan ko'pincha nimani so'rashadi?",
+   "frame": "Меня́ ча́сто спра́шивают, ___.",
+   "hints": [
+    "где я рабо́таю",
+    "ско́лько мне лет",
+    "почему́ я учу́ ру́сский язы́к"
+   ],
+   "must": [
+    "спрашива"
+   ]
+  },
+  {
+   "ask": "Что вас попроси́ли сде́лать?",
+   "uz": "Sizdan nima qilishni so'rashdi? Kim aytganini ham ayting.",
+   "frame": "Ма́ма сказа́ла, что́бы я ___.",
+   "hints": [
+    "купи́л проду́кты",
+    "купи́ла проду́кты",
+    "позвони́л бра́ту",
+    "позвони́ла бра́ту"
+   ],
+   "must": [
+    "чтобы"
+   ]
+  },
+  {
+   "ask": "У вас есть друг и́ли подру́га? Расскажи́те!",
+   "uz": "Do'stingiz yoki dugonangiz bormi? U qayerda yashaydi, nima qiladi? Bitta gapda ayting (кото́рый, кото́рая).",
+   "frame": "У меня́ есть ___.",
+   "hints": [
+    "друг, кото́рый живёт в Росси́и и рабо́тает на заво́де",
+    "подру́га, кото́рая хорошо́ гото́вит",
+    "знако́мый, кото́рый говори́т по-англи́йски"
+   ],
+   "must": [
+    "котор"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Ofis, ertalab. Hamkasbingiz Viktor kecha ishda yo'q edi va nima gap bo'lganini sizdan so'rayapti.",
+  "you": "Siz: kecha boshliq bilan gaplashgansiz. Uning gaplarini Viktorga yetkazasiz.",
+  "bot": "Ви́ктор, hamkasbingiz",
+  "turns": [
+   {
+    "bot": "До́брое у́тро! Вчера́ я был в поликли́нике. Что сказа́л нача́льник?",
+    "botUz": "Xayrli tong! Kecha poliklinikada edim. Boshliq nima dedi?",
+    "task": "Boshliq “uchrashuv juma kuni bo'ladi” deganini ayting.",
+    "a": "Он сказа́л, что встре́ча бу́дет в пя́тницу.",
+    "alt": [
+     "Он сказа́л, что в пя́тницу бу́дет встре́ча.",
+     "Нача́льник сказа́л, что встре́ча бу́дет в пя́тницу.",
+     "Нача́льник сказа́л, что в пя́тницу бу́дет встре́ча.",
+     "До́брое у́тро! Он сказа́л, что встре́ча бу́дет в пя́тницу.",
+     "До́брое у́тро! Он сказа́л, что в пя́тницу бу́дет встре́ча.",
+     "Он сказа́л, что встре́ча в пя́тницу.",
+     "Встре́ча в пя́тницу."
+    ],
+    "keys": [
+     "пятниц"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А обо мне он спра́шивал?",
+    "botUz": "Tushunarli. Men haqimda ham so'radimi?",
+    "task": "“Ha” deng va boshliq Viktor qayerdaligini so'raganini ayting.",
+    "a": "Да, он спроси́л, где вы.",
+    "alt": [
+     "Да, он спра́шивал, где вы.",
+     "Да, он спроси́л, где вы бы́ли.",
+     "Да, он спроси́л, где вы сейча́с.",
+     "Да, он спроси́л, почему́ вас нет.",
+     "Да, нача́льник спроси́л, где вы.",
+     "Он спроси́л, где вы.",
+     "Он спра́шивал, где вы.",
+     "Он спроси́л, где вы бы́ли.",
+     "Нача́льник спроси́л, где вы."
+    ],
+    "keys": [
+     "где|почему"
+    ]
+   },
+   {
+    "bot": "Пра́вда? И что вы отве́тили?",
+    "botUz": "Rostdanmi? Siz nima deb javob berdingiz?",
+    "task": "Boshliqqa “Viktor poliklinikada” deb javob bergansiz. Shuni Viktorning o'ziga ayting (Viktor → siz).",
+    "a": "Я отве́тил, что вы в поликли́нике.",
+    "alt": [
+     "Я отве́тила, что вы в поликли́нике.",
+     "Я сказа́л, что вы в поликли́нике.",
+     "Я сказа́ла, что вы в поликли́нике.",
+     "Я сказа́л, что вы бы́ли в поликли́нике.",
+     "Я сказа́ла, что вы бы́ли в поликли́нике.",
+     "Я отве́тил, что вы бы́ли в поликли́нике.",
+     "Я отве́тила, что вы бы́ли в поликли́нике.",
+     "Я отве́тил, что ты в поликли́нике.",
+     "Я отве́тила, что ты в поликли́нике."
+    ],
+    "keys": [
+     "поликлиник"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! А что мне ну́жно сде́лать?",
+    "botUz": "Rahmat! Men nima qilishim kerak?",
+    "task": "Boshliqning topshirig'ini yetkazing: Viktor hisobot yozsin.",
+    "a": "Он сказа́л, что́бы вы написа́ли отчёт.",
+    "alt": [
+     "Нача́льник сказа́л, что́бы вы написа́ли отчёт.",
+     "Он сказа́л, что́бы ты написа́л отчёт.",
+     "Он попроси́л, что́бы вы написа́ли отчёт.",
+     "Он хо́чет, что́бы вы написа́ли отчёт.",
+     "Он сказа́л, что вам ну́жно написа́ть отчёт.",
+     "Вам ну́жно написа́ть отчёт.",
+     "Написа́ть отчёт."
+    ],
+    "keys": [
+     "отчет"
+    ]
+   },
+   {
+    "bot": "Хорошо́, напишу́. А кто э́та же́нщина? Я её не зна́ю.",
+    "botUz": "Yaxshi, yozaman. Bu ayol kim? Men uni tanimayman.",
+    "task": "Bu yangi hamkasb, oldin bankda ishlagan (кото́рая ...).",
+    "a": "Э́то но́вая колле́га, кото́рая ра́ньше рабо́тала в ба́нке.",
+    "alt": [
+     "Э́то на́ша но́вая колле́га, кото́рая рабо́тала в ба́нке.",
+     "Э́то но́вая колле́га, кото́рая рабо́тала в ба́нке.",
+     "Э́то же́нщина, кото́рая ра́ньше рабо́тала в ба́нке.",
+     "Э́то но́вая колле́га. Она́ ра́ньше рабо́тала в ба́нке.",
+     "Э́то но́вая колле́га. Ра́ньше она́ рабо́тала в ба́нке."
+    ],
+    "keys": [
+     "банке"
+    ]
+   },
+   {
+    "bot": "Как интере́сно! А вы зна́ете, как её зову́т?",
+    "botUz": "Qanday qiziq! Ismi nimaligini bilasizmi?",
+    "task": "Uning ismini bilmasligingizni ayting.",
+    "a": "Нет, я не зна́ю, как её зову́т.",
+    "alt": [
+     "Нет, не зна́ю, как её зову́т.",
+     "Не зна́ю, как её зову́т.",
+     "К сожале́нию, я не зна́ю.",
+     "К сожале́нию, я не зна́ю, как её зову́т.",
+     "К сожале́нию, не зна́ю.",
+     "К сожале́нию, не зна́ю, как её зову́т.",
+     "Нет, к сожале́нию, я не зна́ю.",
+     "Нет, к сожале́нию, не зна́ю.",
+     "Нет, я не зна́ю.",
+     "Нет, не зна́ю."
+    ],
+    "keys": [
+     "не",
+     "зна"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Bitta qiziq voqeani aytib bering: qayerda edingiz, kim nima dedi, nima so'radi, oxiri nima bo'ldi. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qachon va qayerda edingiz? Nima bo'ldi?",
+   "Siz nimani so'radingiz? Sizga nima deb javob berishdi? (сказа́л, что ...)",
+   "Qanday odamni ko'rdingiz? (челове́к, кото́рый ...)",
+   "U nima dedi va nimani so'radi?",
+   "Oxirida nima bo'ldi? Kim sizga nima qil dedi? (что́бы ...)"
+  ],
+  "model": "Я расскажу́ одну́ исто́рию. Вчера́ я был на ры́нке и потеря́л кошелёк. Я спроси́л продавца́, [где] мой кошелёк. Он отве́тил, [что] не зна́ет. Там была́ же́нщина, кото́р{ая} рабо́тает на ры́нке. Вдруг она́ спроси́ла, [как] меня́ зову́т. Я сказа́л, [что] меня́ зову́т Али́. Она́ сказа́ла, [что] нашла́ мой кошелёк! Там была́ моя́ ка́рта. Я сказа́л спаси́бо и позвони́л сестре́. Мади́на сказа́ла, [что́бы] я купи́{л} же́нщине торт. Есть лю́ди, кото́р{ые} всегда́ помога́ют!",
+  "modelUz": "Bitta voqeani aytib beraman. Kecha bozorda edim va hamyonimni yo'qotib qo'ydim. Sotuvchidan hamyonim qayerdaligini so'radim. U bilmayman deb javob berdi. U yerda bozorda ishlaydigan bir ayol bor edi. Birdan u ismimni so'radi. Men ismim Ali dedim. U hamyoningizni topdim dedi! Ichida kartam bor edi. Men rahmat aytdim va opamga qo'ng'iroq qildim. Madina ayolga tort ol dedi. Doim yordam beradigan odamlar bor!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "“Dedi” oldinda turdimi? Он сказа́л, что ... Gap oxirida emas.",
+   "“Men” va “siz” almashdimi? U “bilmayman” degan bo'lsa: Он сказа́л, что он не зна́ет.",
+   "кото́рый oldingi so'zga mosmi? друг, кото́рый; же́нщина, кото́рая; лю́ди, кото́рые."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Madina vaqtim yo'q dedi” qanday bo'ladi?",
+   "opts": [
+    "У неё нет вре́мени, Мади́на что сказа́ла.",
+    "Мади́на сказа́ла, что у неё нет вре́мени.",
+    "Мади́на сказа́ла, что́бы у неё нет вре́мени."
+   ],
+   "a": 1,
+   "why": "Avval kim aytgani, keyin что va xabar.",
+   "rule": 1
+  },
+  {
+   "q": "Али́: “Я живу́ в Ташке́нте”. → Али́ сказа́л, что он ___ в Ташке́нте.",
+   "opts": [
+    "живёт",
+    "живу́",
+    "жил"
+   ],
+   "a": 0,
+   "why": "Zamon qoladi, faqat я → он: живёт.",
+   "rule": 2
+  },
+  {
+   "q": "Ма́ма спроси́ла, ___ я приду́ домо́й.",
+   "opts": [
+    "что",
+    "что́бы",
+    "когда́"
+   ],
+   "a": 2,
+   "why": "Savolni savol so'zi ulaydi: когда́.",
+   "rule": 3
+  },
+  {
+   "q": "“Shifokor ko'p suv ich dedi”: Врач сказа́л, что́бы я ___ мно́го воды́.",
+   "opts": [
+    "пью",
+    "пил",
+    "пить"
+   ],
+   "a": 1,
+   "why": "что́бы + -л shakli: пил (ayol: пила́).",
+   "rule": 4
+  },
+  {
+   "q": "Э́то знако́мый, ___ рабо́тает в магази́не.",
+   "opts": [
+    "кото́рый",
+    "кото́рый он",
+    "что он"
+   ],
+   "a": 0,
+   "why": "кото́рый “u”ning o'rnida turadi, он qo'shilmaydi.",
+   "rule": 5
+  },
+  {
+   "q": "Я зна́ю же́нщину, ___ говори́т по-узбе́кски.",
+   "opts": [
+    "кото́рый",
+    "кото́рые",
+    "кото́рая"
+   ],
+   "a": 2,
+   "why": "же́нщина = она́: кото́рая.",
+   "rule": 6
+  },
+  {
+   "q": "Qaysi gap topshiriq (“qil” dedi) ma'nosida?",
+   "opts": [
+    "Он сказа́л, что я позвони́л.",
+    "Он сказа́л, что́бы я позвони́л.",
+    "Он спроси́л, когда́ я позвони́л."
+   ],
+   "a": 1,
+   "why": "что́бы = topshiriq. что = xabar, когда́ = savol.",
+   "rule": 4
+  },
+  {
+   "q": "О́льга: “Я бу́ду до́ма”. → О́льга сказа́ла, что она́ ___ до́ма.",
+   "opts": [
+    "бу́ду",
+    "была́",
+    "бу́дет"
+   ],
+   "a": 2,
+   "why": "Kelasi zamon qoladi, она́ bilan: бу́дет.",
+   "rule": 2
+  },
+  {
+   "q": "“Bankning qayerdaligini bilmayman” qanday bo'ladi?",
+   "opts": [
+    "Я не зна́ю, где банк.",
+    "Я не зна́ю, что где банк.",
+    "Я не зна́ю банк где что."
+   ],
+   "a": 0,
+   "why": "где gaplarni o'zi ulaydi.",
+   "rule": 3
+  },
+  {
+   "q": "Лю́ди, кото́рые ___ в ба́нке, говоря́т по-англи́йски.",
+   "opts": [
+    "рабо́тает",
+    "рабо́тают",
+    "рабо́тать"
+   ],
+   "a": 1,
+   "why": "лю́ди = они́, кото́рые ham ko'plik: рабо́тают.",
+   "rule": 6
+  }
+ ]
+}

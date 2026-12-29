@@ -235,7 +235,7 @@
      "uz": "Do'stim bilan, shifokor bo'lib",
      "rule": "Vosita kelishigi",
      "can": "Kim bilan va kim bo'lib ishlashingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 22,
@@ -243,7 +243,7 @@
      "uz": "Ish haqida, chunki",
      "rule": "о + -е; sabab aytish",
      "can": "Fikringizni va uning sababini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 23,
@@ -251,7 +251,7 @@
      "uz": "Uzun gap tuzish",
      "rule": "Ikki gapni bog'lash",
      "can": "Eshitganingizni boshqaga yetkazasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 24,
@@ -259,7 +259,7 @@
      "uz": "Yakuniy suhbat",
      "rule": "A1 ning hamma qoidalari",
      "can": "To'rtta suhbatda qatnashasiz va o'zingiz haqingizda 2 daqiqa gapirasiz",
-     "ready": false
+     "ready": true
     }
    ]
   },
