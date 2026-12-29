@@ -56,6 +56,7 @@
     {
      "id": "0a",
      "title": "Алфави́т",
+     "topic": "Alifbo: harflar va tovushlar",
      "uz": "Harflar va tovushlar",
      "rule": "33 harf, o'zbekchada yo'q tovushlar",
      "can": "Rus harflarini taniysiz va oddiy so'zlarni o'qiysiz",
@@ -64,6 +65,7 @@
     {
      "id": "0b",
      "title": "Чита́ем слова́",
+     "topic": "O'qish qoidalari: urg'u, yumshoq undosh",
      "uz": "So'zlarni o'qish va salomlashish",
      "rule": "Urg'u, urg'usiz о, yumshoq undosh",
      "can": "So'zni to'g'ri o'qiysiz va ruscha salomlashasiz",
@@ -72,6 +74,7 @@
     {
      "id": 1,
      "title": "Э́то Али́",
+     "topic": "Bu kim? Men talabaman (“-man” yo'q)",
      "uz": "Bu Ali. Men talabaman",
      "rule": "“Bo'lmoq” fe'lisiz gap",
      "can": "O'zingizni va boshqa odamni tanishtirasiz",
@@ -80,6 +83,7 @@
     {
      "id": 2,
      "title": "Моя́ кни́га",
+     "topic": "So'zning rodi: mening, sening",
      "uz": "Mening kitobim",
      "rule": "Rod: мой, моя́, моё",
      "can": "Narsani ko'rsatib, kimniki ekanini aytasiz",
@@ -88,6 +92,7 @@
     {
      "id": 3,
      "title": "Но́вые дома́",
+     "topic": "Sifat va ko'plik: yangi uylar",
      "uz": "Yangi uylar",
      "rule": "Sifat va ko'plik",
      "can": "Odam va narsa qanday ekanini tasvirlaysiz",
@@ -96,6 +101,7 @@
     {
      "id": 4,
      "title": "Я рабо́таю",
+     "topic": "Hozirgi zamon, 1-tur: ishlayman",
      "uz": "Men ishlayman",
      "rule": "Hozirgi zamon: -аю, -аешь",
      "can": "Hozir va odatda nima qilishingizni aytasiz",
@@ -104,6 +110,7 @@
     {
      "id": 5,
      "title": "Я говорю́ по-ру́сски",
+     "topic": "Hozirgi zamon, 2-tur: gapiraman",
      "uz": "Men ruscha gapiraman",
      "rule": "Hozirgi zamon: -ю, -ишь",
      "can": "Qaysi tilda gapirishingizni va nimani yaxshi ko'rishingizni aytasiz",
@@ -112,6 +119,7 @@
     {
      "id": 6,
      "title": "Я живу́ в Ташке́нте",
+     "topic": "-da: qayerda? (Toshkentda)",
      "uz": "Qayerda? -da qo'shimchasi",
      "rule": "в/на + -е, -и; жить",
      "can": "Qayerda yashashingiz va ishlashingizni aytasiz",
@@ -120,6 +128,7 @@
     {
      "id": 7,
      "title": "Я чита́ю кни́гу",
+     "topic": "-ni: nimani? kimni? (kitobni)",
      "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
      "rule": "Tushum kelishigi",
      "can": "Nima o'qishingiz, yeyishingiz va kimni ko'rishingizni aytasiz",
@@ -128,6 +137,7 @@
     {
      "id": 8,
      "title": "Я хочу́ купи́ть",
+     "topic": "-moqchiman, qila olaman, mumkinmi?",
      "uz": "Sotib olmoqchiman",
      "rule": "хочу́, могу́ + fe'l",
      "can": "Xohishingizni aytasiz, ruxsat so'raysiz va buyurtma berasiz",
@@ -136,6 +146,7 @@
     {
      "id": 9,
      "title": "У меня́ есть",
+     "topic": "Menda bor, menda yo'q",
      "uz": "Menda bor, menda yo'q",
      "rule": "у меня́ есть / нет",
      "can": "Nimangiz bor va nimangiz yo'qligini aytasiz",
@@ -144,6 +155,7 @@
     {
      "id": 10,
      "title": "Два часа́, пять рубле́й",
+     "topic": "Sonlar: narx, soat, yosh",
      "uz": "Son, narx va vaqt",
      "rule": "Sondan keyingi shakl",
      "can": "Narx, vaqt va yoshni aytasiz",
@@ -152,6 +164,7 @@
     {
      "id": 11,
      "title": "Вчера́ я рабо́тал",
+     "topic": "O'tgan zamon: qildim, qildi",
      "uz": "Kecha ishladim",
      "rule": "O'tgan zamon: -л, -ла, -ли",
      "can": "Kecha nima bo'lganini aytib berasiz",
@@ -160,6 +173,7 @@
     {
      "id": 12,
      "title": "Говори́м са́ми",
+     "topic": "Takror (1-11): gapirish sinovi",
      "uz": "Gapirish sinovi",
      "rule": "1-11-darslar birga",
      "can": "Uchta hayotiy suhbatni o'zingiz olib borasiz",
@@ -168,6 +182,7 @@
     {
      "id": 13,
      "title": "Я иду́ в банк",
+     "topic": "-ga, joyga: qayerga? (bankka)",
      "uz": "Qayerga? -ga qo'shimchasi",
      "rule": "в/на + tushum; иду́",
      "can": "Qayerga ketayotganingizni aytasiz",
@@ -176,6 +191,7 @@
     {
      "id": 14,
      "title": "Я е́зжу на авто́бусе",
+     "topic": "Harakat fe'llari 1: piyoda va ulovda",
      "uz": "Avtobusda qatnayman",
      "rule": "идти́, ходи́ть, е́хать, е́здить",
      "can": "Yo'lni va nimada borishingizni aytasiz",
@@ -184,6 +200,7 @@
     {
      "id": 15,
      "title": "Из Ташке́нта, кни́га бра́та",
+     "topic": "-dan va -ning: Toshkentdan, akamning",
      "uz": "-dan va -ning qo'shimchalari",
      "rule": "Qaratqich kelishigi",
      "can": "Qayerdanligingizni va narsa kimniki ekanini aytasiz",
@@ -192,6 +209,7 @@
     {
      "id": 16,
      "title": "За́втра я бу́ду рабо́тать",
+     "topic": "Kelasi zamon 1: ishlayman, bo'laman",
      "uz": "Ertaga ishlayman",
      "rule": "Kelasi zamon: бу́ду + fe'l",
      "can": "Ertangi rejangizni aytasiz",
@@ -200,6 +218,7 @@
     {
      "id": 17,
      "title": "Де́лал и сде́лал",
+     "topic": "Jarayon yoki natija 1: o'qidim, bitirdim",
      "uz": "Qilardim va qilib bo'ldim",
      "rule": "Fe'lning ikki turi",
      "can": "Ish tugadimi yoki shunchaki qilindimi, farqini aytasiz",
@@ -208,6 +227,7 @@
     {
      "id": 18,
      "title": "Я сде́лаю",
+     "topic": "Kelasi zamon 2: natija (qilib qo'yaman)",
      "uz": "Qilib qo'yaman",
      "rule": "Tugallangan kelasi zamon",
      "can": "Va'da berasiz va uchrashuvga kelishasiz",
@@ -216,6 +236,7 @@
     {
      "id": 19,
      "title": "Да́йте, скажи́те",
+     "topic": "Buyruq 1: bering, ayting, qilmang",
      "uz": "Bering, ayting",
      "rule": "Buyruq va iltimos",
      "can": "Iltimos qilasiz va yo'l so'raysiz",
@@ -224,6 +245,7 @@
     {
      "id": 20,
      "title": "Мне ну́жно, звоню́ бра́ту",
+     "topic": "-ga, odamga: akamga, menga kerak",
      "uz": "Menga kerak, akamga qo'ng'iroq qilaman",
      "rule": "Jo'nalish kelishigi",
      "can": "Nima kerakligi va nima yoqishini aytasiz",
@@ -232,6 +254,7 @@
     {
      "id": 21,
      "title": "С дру́гом, врачо́м",
+     "topic": "Bilan: do'stim bilan; kim bo'lib ishlash",
      "uz": "Do'stim bilan, shifokor bo'lib",
      "rule": "Vosita kelishigi",
      "can": "Kim bilan va kim bo'lib ishlashingizni aytasiz",
@@ -240,6 +263,7 @@
     {
      "id": 22,
      "title": "О рабо́те, потому́ что",
+     "topic": "Haqida; chunki, shuning uchun",
      "uz": "Ish haqida, chunki",
      "rule": "о + -е; sabab aytish",
      "can": "Fikringizni va uning sababini aytasiz",
@@ -248,6 +272,7 @@
     {
      "id": 23,
      "title": "Что, кото́рый",
+     "topic": "Gap ulash 1: dedi, so'radi, -gan odam",
      "uz": "Uzun gap tuzish",
      "rule": "Ikki gapni bog'lash",
      "can": "Eshitganingizni boshqaga yetkazasiz",
@@ -256,6 +281,7 @@
     {
      "id": 24,
      "title": "Разгово́р",
+     "topic": "Takror (A1): yakuniy suhbat",
      "uz": "Yakuniy suhbat",
      "rule": "A1 ning hamma qoidalari",
      "can": "To'rtta suhbatda qatnashasiz va o'zingiz haqingizda 2 daqiqa gapirasiz",
@@ -271,6 +297,7 @@
     {
      "id": 25,
      "title": "В моём но́вом до́ме",
+     "topic": "-da sifat bilan: yangi uyda",
      "uz": "Yangi uyimda",
      "rule": "\"-da\" sifat bilan: в но́вом, в но́вой",
      "can": "Uyingiz qanaqa va nima qayerda ekanini batafsil aytasiz",
@@ -279,6 +306,7 @@
     {
      "id": 26,
      "title": "Лу́чше и деше́вле",
+     "topic": "Solishtirish: yaxshiroq, eng yaxshi",
      "uz": "Yaxshiroq va arzonroq",
      "rule": "\"-roq\": -ее, чем, са́мый",
      "can": "Ikki narsani solishtirib, tanlovingizni tushuntirasiz",
@@ -287,6 +315,7 @@
     {
      "id": 27,
      "title": "У моего́ ста́ршего бра́та",
+     "topic": "-ning, -ni sifat bilan: katta akamning",
      "uz": "Akamda, akamning",
      "rule": "\"-ning\" sifat bilan: -ого, -ой",
      "can": "Oilangiz va tanishingizni batafsil tasvirlaysiz",
@@ -295,6 +324,7 @@
     {
      "id": 28,
      "title": "Пе́рвое ма́я",
+     "topic": "Tartib son, sana: birinchi may",
      "uz": "Birinchi may",
      "rule": "\"-nchi\" va sana: пе́рвого ма́я",
      "can": "Sana, tug'ilgan kun, qavat va \"yarim\"li vaqtni aytasiz",
@@ -303,6 +333,7 @@
     {
      "id": 29,
      "title": "С мои́м дру́гом, моему́ дру́гу",
+     "topic": "Bilan va -ga sifat bilan: yangi do'stga",
      "uz": "Do'stim bilan, do'stimga",
      "rule": "\"bilan\" va \"-ga\" sifat bilan: -ым, -ому",
      "can": "Odamlarni tanishtirasiz, kim bilan va kimga ekanini aytasiz",
@@ -311,6 +342,7 @@
     {
      "id": 30,
      "title": "Учу́сь, встреча́емся",
+     "topic": "-ся li fe'llar: o'qiyman, uchrashamiz",
      "uz": "O'qiyman, uchrashamiz",
      "rule": "Fe'l + -ся: учу́сь, встреча́емся",
      "can": "Kun tartibingiz, qiziqishingiz va his-tuyg'ungizni aytasiz",
@@ -319,6 +351,7 @@
     {
      "id": 31,
      "title": "Мно́го друзе́й",
+     "topic": "Ko'plikda -ning, -ni: ko'p do'stlar",
      "uz": "Do'stlar ko'p",
      "rule": "Ko'plikda \"-ning\" va son bilan: -ов, -ей",
      "can": "Miqdorni aytasiz, bozorda bemalol gaplashasiz",
@@ -327,6 +360,7 @@
     {
      "id": 32,
      "title": "Пришёл и ушёл",
+     "topic": "Harakat fe'llari 2: keldi, ketdi",
      "uz": "Keldi va ketdi",
      "rule": "Yo'l fe'llari: при-, у-",
      "can": "Kim keldi, kim ketdi, aytasiz va kutib olasiz",
@@ -335,6 +369,7 @@
     {
      "id": 33,
      "title": "Стои́т под столо́м",
+     "topic": "Joylashuv: turibdi; tagida, oldida",
      "uz": "Stol tagida turibdi",
      "rule": "стои́т, лежи́т, виси́т; под, над, за",
      "can": "Narsa va joy qayerda ekanini aniq aytasiz",
@@ -343,6 +378,7 @@
     {
      "id": 34,
      "title": "Вошёл, вы́шел, перешёл",
+     "topic": "Harakat fe'llari 3: kirdi, chiqdi, o'tdi",
      "uz": "Kirdi, chiqdi, o'tdi",
      "rule": "Yo'l fe'llari: в-, вы-, пере-, до-",
      "can": "Yo'lni bosqichma-bosqich tushuntirasiz",
@@ -351,6 +387,7 @@
     {
      "id": 35,
      "title": "Принёс и привёз",
+     "topic": "Harakat fe'llari 4: olib keldi, eltdi",
      "uz": "Olib keldi",
      "rule": "нести́, везти́, вести́",
      "can": "Olib kelish, eltib berish haqida gaplashasiz",
@@ -359,6 +396,7 @@
     {
      "id": 36,
      "title": "Говори́м са́ми: пое́здка и кварти́ра",
+     "topic": "Takror (25-35): safar va kvartira",
      "uz": "Gapirish sinovi: safar va kvartira",
      "rule": "25-35-darslar takrori",
      "can": "Vokzal, mehmonxona va uy ijarasida gaplashasiz",
@@ -367,6 +405,7 @@
     {
      "id": 37,
      "title": "В магази́нах, с друзья́ми",
+     "topic": "Ko'plikda -da, -ga, bilan: do'stlarga",
      "uz": "Do'konlarda, do'stlar bilan",
      "rule": "Ko'plikda \"-da\", \"-ga\", \"bilan\"",
      "can": "Odatlar, an'analar va joylar haqida gapirasiz",
@@ -375,6 +414,7 @@
     {
      "id": 38,
      "title": "На́чал де́лать, забы́л сде́лать",
+     "topic": "Jarayon yoki natija 2: ulgurdim, unutdim",
      "uz": "Boshladim, unutdim",
      "rule": "Ikkinchi fe'lni tanlash",
      "can": "Nimani boshlaganingiz, ulgurmaganingiz va qilishingiz kerakligini aytasiz",
@@ -383,6 +423,7 @@
     {
      "id": 39,
      "title": "Положи́л на стол",
+     "topic": "Joylashtirish: qo'ydi, ildi, o'tirdi",
      "uz": "Stolga qo'ydi",
      "rule": "положи́ть, поста́вить, пове́сить",
      "can": "Narsani qayerga qo'yishni aytasiz",
@@ -391,6 +432,7 @@
     {
      "id": 40,
      "title": "Закро́йте, не закрыва́йте",
+     "topic": "Buyruq 2: yoping, yopmang, u qilsin",
      "uz": "Yoping, yopmang",
      "rule": "Buyruqda fe'l tanlash",
      "can": "Yo'riqnoma berasiz, ogohlantirasiz, mehmon taklif qilasiz",
@@ -399,6 +441,7 @@
     {
      "id": 41,
      "title": "Я хочу́, что́бы ты…",
+     "topic": "Istak va maqsad: kelishingni xohlayman",
      "uz": "Sen ...ishingni xohlayman",
      "rule": "что́бы + -л",
      "can": "Boshqadan nima istashingiz va maqsadingizni aytasiz",
@@ -407,6 +450,7 @@
     {
      "id": 42,
      "title": "Свой, себя́, друг дру́га",
+     "topic": "O'zining, o'zini, bir-birini",
      "uz": "O'zining, o'zini, bir-birini",
      "rule": "свой, себя́, сам",
      "can": "Ahvolingizni aytasiz, kim kimniki ekanini chalkashtirmaysiz",
@@ -415,6 +459,7 @@
     {
      "id": 43,
      "title": "Ничего́ не зна́ю",
+     "topic": "Ikki inkor: hech narsa, hech kim",
      "uz": "Hech narsa bilmayman",
      "rule": "Ikki inkor: ничего́ не",
      "can": "\"Hech kim, hech narsa, hech qayer\"li gap tuzasiz",
@@ -423,6 +468,7 @@
     {
      "id": 44,
      "title": "Кто́-то, что́-нибудь",
+     "topic": "Noaniqlik: kimdir, biror narsa, -mikan",
      "uz": "Kimdir, biror narsa",
      "rule": "-то va -нибудь; ли",
      "can": "Noma'lum odam va narsa haqida gapirasiz, taxmin qilasiz",
@@ -431,6 +477,7 @@
     {
      "id": 45,
      "title": "Друг, с кото́рым я рабо́таю",
+     "topic": "“-gan” davomi: birga ishlaydigan do'stim",
      "uz": "Birga ishlaydigan do'stim",
      "rule": "кото́рый turli shaklda",
      "can": "Odam va narsani aniq tasvirlaysiz, ish suhbatidan o'tasiz",
@@ -439,6 +486,7 @@
     {
      "id": 46,
      "title": "Пока́, по́сле того́ как, хотя́",
+     "topic": "Gap ulash 2: -ganda, -gandan keyin",
      "uz": "-ayotganda, -gandan keyin, -sa ham",
      "rule": "Voqeani bog'lash",
      "can": "Voqeani boshidan oxirigacha aytib berasiz",
@@ -447,6 +495,7 @@
     {
      "id": 47,
      "title": "Согла́сен, дово́лен, гото́в",
+     "topic": "Qisqa sifat: bandman; fikr va dalil",
      "uz": "Roziman, mamnunman, tayyorman",
      "rule": "Qisqa sifatlar va dalil",
      "can": "Fikringizni himoya qilasiz, muammoni hal qilasiz",
@@ -455,6 +504,7 @@
     {
      "id": 48,
      "title": "Разгово́р обо всём",
+     "topic": "Takror (A2): yakuniy suhbat",
      "uz": "Hamma narsa haqida suhbat",
      "rule": "A2 yakuni",
      "can": "Ish, shifokor, xizmat va bayramda bemalol gaplashasiz",
