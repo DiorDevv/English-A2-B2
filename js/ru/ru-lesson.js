@@ -493,7 +493,8 @@ suhbat(d){
   const help=d.help||0,cur=d.cur,ok=!!cur?.ok,K=(x.keys||[]).length?x.keys:RuCheck.order(x.a).slice(0,3);
   const levels=[['Vazifa',mix(x.task)],["So'zlar",`<span lang="ru">${K.map(st).join(', ')}</span>`],['Javob',`<span lang="ru">${mk(x.a)}</span> ${sayBtn(x.a)}`]];
   /* Tushunarli, lekin to'liq emas: qabul qilinadi, eshitilmagan so'z yumshoq aytiladi */
-  const soft=()=>{const m=cur.missed||[];return{ok:false,near:true,diff:cur.res.diff,tip:m.length?`${m.map(w=>`«${w}»`).join(', ')} eshitilmadi.`:cur.res.tip}};
+  /* Avval xatoning sababi. Tushib qolgan so'z faqat ekrandagi to'g'ri gapda bo'lsa aytiladi (heard boshqa variantga ham qaraydi) */
+  const soft=()=>{const has=RuCheck.norm(x.a).split(' '),m=(cur.missed||[]).filter(w=>has.includes(RuCheck.norm(w)));return{ok:false,near:true,diff:cur.res.diff,tip:cur.res.tip||(m.length?`${m.map(w=>`«${w}»`).join(', ')} tushib qolgan.`:'')}};
   const more=()=>{d.cur=null;d.help=0;if(i===n-1)RuState.talk?.(L.id,pct(good.filter(Boolean).length,n));to(i+1)};
   return{at:at(many>1?`${here.t+1}-suhbat, jami ${many}`:'Suhbat',i,n,(i+ok)/n),html:split(`${h1('Ruscha javob bering',ok)}${first?'<div class="ru-q"></div>':`<p class="ru-scene">${mix(T.scene)} ${mix(T.you)}</p>`}
     <ol class="ru-dlg">${past}${bot(x,ok?'':'is-now')}${ok?me(cur.given):''}</ol>

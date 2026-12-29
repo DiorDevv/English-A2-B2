@@ -624,6 +624,16 @@ describe('zanjir, o\'zim haqimda, suhbat', () => {
     expect($(app, '.ru-in').value).toBe('В Самарканде.');
   });
 
+  it("suhbatda tushunarli, lekin xato javobga sabab aytiladi; ekrandagi gapda yo'q so'z tilga olinmaydi", async () => {
+    const app = await open('kirish');
+    app.window.__S = readFile(new URL('../data/ru/lesson-45.json', import.meta.url), 'utf8');
+    app.run("RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'suhbat'})");
+    type(app, 'Здравствуйте! Я живу на Ташкенте и работаю в компании.'); main(app);
+    expect(fb(app).className).toContain('is-near');
+    const tip = plain($(app, '.ru-tip').textContent);
+    expect(tip).toContain('Bu yerda «в» kerak');
+    expect(tip).not.toMatch(/«из»|Ташкента/);
+  });
   it("suhbatda tushunarli javob qabul, eshitilmagan so'z aytiladi; yordam bosqichma-bosqich", async () => {
     const app = await open('suhbat', { voice: true }), T = L.talk[0].turns;
     expect(app.run('said.at(-1)')).toBe(T[0].bot);
@@ -637,7 +647,7 @@ describe('zanjir, o\'zim haqimda, suhbat', () => {
     expect($(app, '.ru-in').value).toBe('я работаю банке');
     main(app);
     expect(fb(app).className).toContain('is-near');
-    expect($(app, '.ru-tip').textContent).toContain('«в» eshitilmadi');
+    expect($(app, '.ru-tip').textContent).toContain('«в» tushib qolgan');
     expect($(app, '.ru-fb .ru-say').dataset.text).toBe(T[1].a);
     main(app);
     type(app, 'нет'); main(app);
