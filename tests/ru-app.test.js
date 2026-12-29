@@ -566,7 +566,8 @@ describe('haqiqiy dars ekrani bilan', () => {
     await go(app, '#dars-6/sozlar');
     await next(app); await click(app, '[data-act=skip]'); keys.push('sozlar.2'); // mashq 3-so'zdan boshlanadi: dastlabki 2 tasi yozishga
     await go(app, '#dars-6/mashq');
-    for (const [g, d] of lesson6.drills.entries()) for (const i of d.items.keys()) {
+    const more = lesson6.drills.findIndex(x => x.type === 'translate'); // majburiysi: guruhdan 2 ta, tanlash va birinchi tarjimadan 3 ta
+    for (const [g, d] of lesson6.drills.entries()) for (const i of d.items.slice(0, d.type === 'choice' || g === more ? 3 : 2).keys()) {
       await click(app, '[data-act=skip]'); await next(app); keys.push(`mashq.${g}.${i}`);
     }
     await go(app, '#dars-6/zanjir');

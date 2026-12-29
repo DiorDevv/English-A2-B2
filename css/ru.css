@@ -25,28 +25,21 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-lesson{flex:1;display:flex;flex-direction:column;min-width:0;min-height:100vh;min-height:100dvh}
 .ru-head,.ru-stage{width:100%;max-width:var(--w-page);margin-inline:auto;padding-inline:var(--gutter)}
 .ru-head{padding-top:calc(10px + var(--sat))}
-.ru-bar{display:flex;align-items:center;gap:4px;min-height:52px;margin-inline:-10px}
-.ru-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.ru-name>span:first-child{color:var(--c-text-2);font-weight:450}
-.ru-line{display:block;width:100%;min-height:48px;padding:6px 0 0;border:0;background:none;text-align:left}
-/* 5 bo'lak: o'tilgani to'la, hozirgisi ichidagi ulushcha (--v) to'ladi */
-.ru-line-b{display:flex;align-items:center;gap:6px;height:6px}
-.ru-line-b i{flex:1;height:4px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
-.ru-line-b i::after{content:"";display:block;width:var(--v,0%);height:100%;border-radius:inherit;background:var(--c-line-strong);transition:width var(--d-base) var(--ease)}
-.ru-line-b .is-done::after{width:100%}
-.ru-line-b .is-now{height:6px}
-.ru-line-b .is-now::after{min-width:12px;background:var(--c-accent-text)}
-.ru-line-t{display:flex;justify-content:space-between;gap:12px;margin-top:7px;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.4}
-.ru-line-t b{color:var(--c-accent-text);font-weight:650}
-.ru-track{padding:8px 0 12px;border-bottom:1px solid var(--c-line)}
-.ru-track ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
-.ru-track button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:var(--c-text);line-height:1.25;text-align:left}
-.ru-track button:hover span:last-child{text-decoration:underline;text-underline-offset:.3em}
-.ru-track button:focus-visible{outline-offset:-2px}
-.ru-track button:disabled{color:var(--c-text-3);cursor:not-allowed}
-.ru-track-n{flex:none;display:flex;justify-content:center;width:1.5em;color:var(--c-text-2);font-variant-numeric:tabular-nums}
-.ru-track .is-done .ru-track-n{color:var(--c-ok)}
-.ru-track .is-now button,.ru-track .is-now .ru-track-n{color:var(--c-accent-text);font-weight:650}
+.ru-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 4px;min-height:52px;margin-inline:-10px}
+.ru-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ru-name b{font-weight:600}
+.ru-name b>span:first-child{color:var(--c-text-2);font-weight:450}
+.ru-name small{margin-left:8px;color:var(--c-text-2);font-size:var(--fs-s);font-weight:450}
+/* 5 bo'lim nomi doim ko'rinadi. Chiziq: o'tilgani to'la, hozirgisi ichidagi ulushcha (--v) to'ladi */
+.ru-line ol{display:flex;gap:6px;padding-top:6px}
+.ru-line li{flex:1 1 auto}
+.ru-line li button{display:flex;flex-direction:column;gap:8px;width:100%;min-height:var(--tap);padding:0 6px 0 0;border:0;background:none;color:var(--c-text-2);font-size:var(--fs-s);font-weight:500;line-height:1.3;text-align:left;white-space:nowrap}
+.ru-line li button::before{content:"";height:4px;margin-right:-6px;border-radius:var(--r-full);background:linear-gradient(var(--ru-fill,var(--c-line-strong)) 0 0) 0/var(--v,0%) 100% no-repeat var(--c-line)}
+.ru-line .is-done{--v:100%!important}
+.ru-line .is-now{--ru-fill:var(--c-accent-text)}
+.ru-line .is-now button{color:var(--c-accent-text);font-weight:650}
+.ru-line li button:hover{color:var(--c-text);text-decoration:underline;text-underline-offset:.3em}
+.ru-line-t{padding:0 10px 0 12px;white-space:nowrap;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.4;text-align:right}
 
 .ru-stage{flex:1;display:flex;flex-direction:column}
 .ru-split{flex:1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:56px;align-items:start;padding-block:40px 72px}
@@ -73,6 +66,7 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-text{max-width:62ch;margin-top:26px;font-size:19px}
 .ru-goals li,.ru-can li{padding:11px 0;border-bottom:1px solid var(--c-line);line-height:1.45}
 .ru-goals li:last-child{border:0}
+.ru-aim{margin-top:28px}
 
 /* Savol va variantlar */
 .ru-q{margin:20px 0 26px;font-size:clamp(23px,2.4vw,32px);font-weight:500;line-height:1.45;text-wrap:pretty}
@@ -142,7 +136,8 @@ span.ru-w .ru-st{color:inherit}
 /* ── Suhbat (Kirish va rolli suhbat) ── */
 .ru-scene{max-width:46ch;margin-bottom:26px;color:var(--c-text-2);font-size:19px;line-height:1.5}
 .ru-h+.ru-scene{margin-top:12px}
-.ru-dlg{display:grid;gap:18px}
+.ru-dlg-h{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.ru-dlg{display:grid;gap:14px}
 .ru-ln{display:grid;grid-template-columns:minmax(0,auto) var(--tap);justify-content:start;align-items:center;gap:4px 6px;max-width:88%}
 .ru-who{grid-column:1/-1;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.3}
 .ru-bub{min-width:0;padding:13px 18px 14px;border-radius:4px var(--r-l) var(--r-l) var(--r-l);background:var(--c-surface-2)}
@@ -155,12 +150,6 @@ span.ru-w .ru-st{color:inherit}
 .ru-ln.is-b:not(:has(.ru-say)){grid-template-columns:0 minmax(0,auto)}
 .ru-ln.is-now .ru-who{color:var(--c-accent-text);font-weight:600}
 .ru-ln.is-now .ru-bub{box-shadow:inset 0 0 0 1.5px var(--c-accent-text)}
-.ru-dlg.is-small{gap:10px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--c-line)}
-.is-small .ru-ln,.is-small .ru-ln.is-b{justify-self:stretch;grid-template-columns:5.2em minmax(0,1fr) var(--tap);justify-content:stretch;max-width:none}
-.is-small .ru-ln .ru-who{grid-column:1;text-align:left}
-.is-small .ru-ln .ru-bub,.is-small .ru-ln.is-b .ru-bub{grid-column:2;grid-row:1;padding:0;background:none;box-shadow:none}
-.is-small .ru-ln .ru-say,.is-small .ru-ln.is-b .ru-say{grid-column:3;grid-row:1}
-.is-small .ru-bub .ru-t{font-size:19px}
 .ru-help{display:grid;gap:12px}
 .ru-help-i{line-height:1.5}
 .ru-help-i b{display:block;color:var(--c-text-2);font-size:var(--fs-s);font-weight:550}
@@ -175,7 +164,6 @@ span.ru-w .ru-st{color:inherit}
 .ru-vs-t :is(.ru-end,.ru-prep){padding:.02em .07em .06em;border-bottom:.075em solid var(--c-accent-text);background:var(--c-accent-soft);text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ru-vs-t .ru-end{margin-left:.03em}
 .ru-vs-t .ru-prep{border-bottom-style:dotted}
-.ru-vs-x{display:none}
 .ru-vs-n{padding:14px 0 16px;border-top:1px solid var(--c-line);color:var(--c-text-2);line-height:1.5}
 .ru-main .table-wrap{margin-top:28px}
 .ru-tb td{font-size:19px;font-weight:500}
@@ -212,6 +200,12 @@ span.ru-w .ru-st{color:inherit}
 .ru-rule .ru-lets{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-top:12px}
 .ru-rule .ru-tb td{padding-block:10px}
 .ru-rule .ru-ex li:last-child{border:0}
+.ru-rule .ru-bub{padding:9px 16px 10px}
+.ru-rule .ru-bub .ru-t{font-size:19px}
+
+/* Savollar tushuntirishning ostida, shu sahifada */
+.ru-rule+h2{margin-top:52px}
+.ru-main h2+.ru-checks{margin-top:0}
 
 /* Tekshiruv: bitta faol savol. Chapda savol va izohi, o'ngda javob */
 .ru-checks{margin-top:22px;border-top:1px solid var(--c-line)}
@@ -234,7 +228,10 @@ span.ru-w .ru-st{color:inherit}
 .ru-check-r .ru-t+.ru-say{margin-left:-12px}
 .ru-check.is-now .ru-check-n{border-color:var(--c-accent-line);background:var(--c-accent);color:var(--c-on-accent)}
 .ru-check.is-ok .ru-check-n{border-color:var(--c-ok);color:var(--c-ok)}
-.ru-check.is-ok .ru-check-q{color:var(--c-text-2)}
+.ru-check.is-bad .ru-check-n{border-color:var(--c-bad);color:var(--c-bad)}
+.ru-ask{font-size:1.2em;font-weight:600}
+.ru-check-q .ru-say{display:inline-grid;margin:-10px 0 -10px 4px;vertical-align:middle}
+.ru-check:is(.is-ok,.is-bad) .ru-check-q{color:var(--c-text-2)}
 .ru-check.is-off :is(.ru-check-q,.option){color:var(--c-text-3)}
 .ru-check.is-off .ru-check-q{font-weight:400}
 .ru-check.is-off .ru-check-n{border-style:dashed}
@@ -275,16 +272,14 @@ li.ru-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;al
 .ru-w-k[aria-pressed=true]{background:var(--c-warn-soft);color:var(--c-warn);font-weight:650}
 .ru-w-k[aria-pressed=true]::before{background:currentColor}
 
-/* ── So'z mashqi: savoldagi so'z ── */
-.ru-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-top:20px;padding:22px 0;border-block:1px solid var(--c-line-strong)}
-.ru-card-w{min-width:0;font-size:clamp(42px,6.2vw,84px);font-weight:600;letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
-.ru-card>.ru-say{width:56px;height:56px;border:1px solid var(--c-line-strong);border-radius:50%;font-size:22px}
-
 /* ── Gap zanjiri: har qadamda chiziq gap bilan birga uzayadi ── */
 .ru-chain{display:grid;gap:22px;margin-top:28px}
 .ru-chain>li{min-width:0}
 .ru-chain .ru-t,.ru-have{display:inline-block;max-width:100%;padding-bottom:7px;border-bottom:3px solid var(--c-line-strong);font-size:clamp(21px,2.1vw,28px);font-weight:500;line-height:1.35}
 .ru-chain .ru-uz{margin-top:6px}
+.ru-chain .is-done:has(>.ru-say){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 8px}
+.ru-chain .is-done>.ru-say{grid-area:1/2;margin:-6px 0}
+.ru-chain .is-done>.ru-uz{grid-column:1/-1}
 .ru-chain .is-done:not(:nth-last-child(2),:last-child) .ru-t{color:var(--c-text-2)}
 .ru-chain .is-now{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
 .ru-have{order:1;border-color:var(--c-accent-text)}
@@ -440,7 +435,8 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-side{display:contents}
   .ru-rule{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .ru-rule>div{display:contents}
-  .ru-rule .note{order:9} /* tartib: matn, jadval, misol, oxirida tipik xato */
+  .ru-rule :is(.note,.ru-aim){order:9} /* tartib: matn, jadval, misol, oxirida tipik xato; kirishda suhbat, keyin maqsad */
+  .ru-rule+h2{margin-top:40px}
   .ru-rule-b>:first-child{margin-top:24px}
   .ru-words{grid-template-columns:minmax(0,1fr)}
   .ru-side>:not(.ru-act){margin-bottom:24px}
@@ -482,8 +478,14 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-w-uz{grid-area:2/1/3/-1;padding-top:0}
   .ru-w-f{grid-area:3/1/4/-1}
   .ru-w-x{grid-area:4/1/5/-1;margin-top:4px}
+  /* 1-qator: mavzu, 2-qator: ruscha nomi va o'ngda joy */
+  .ru-bar>.icon-btn{grid-row:1/3}
+  .ru-name{display:contents}
+  .ru-name :is(b,small){min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ru-name b{grid-area:1/2/2/4;align-self:end;padding-right:10px;line-height:1.3}
+  .ru-name small{grid-area:2/2;align-self:start;line-height:1.4}
+  .ru-line-t{grid-area:2/3;align-self:start}
   .ru-sub,.ru-text,.ru-scene{font-size:18px}
-  .ru-track ol{grid-template-columns:1fr 1fr;gap:0 16px}
   .ru-lets{gap:8px}
   .ru-let{min-height:66px;padding:6px 8px;align-items:center;text-align:center}
   .ru-let-l{font-size:24px}
@@ -498,12 +500,6 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-ln{max-width:96%}
   .ru-bub{padding:11px 15px 12px}.ru-bub .ru-t{font-size:19px}
   .ru-vs-c{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0 18px}
-  .ru-card>.ru-say{grid-column:2;grid-row:1;width:48px;height:48px}
-  .ru-card{margin-top:14px;padding:14px 0}
-  .ru-card>.ru-say{width:48px;height:48px}
-  .ru-card-w{font-size:clamp(34px,11vw,56px)}
-  .ru-card-w.is-long{font-size:clamp(30px,9vw,46px)}
-  .is-small .ru-ln,.is-small .ru-ln.is-b{grid-template-columns:3.8em minmax(0,1fr) var(--tap)}
   .ru-diff{font-size:19px}
   /* Klaviatura ekran chetigacha: 11-12 tugmali qatorda har piksel kerak */
   .ru-kb{margin-inline:calc(-1*var(--gutter));padding:8px 4px;gap:5px;border-radius:0}
