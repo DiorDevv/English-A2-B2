@@ -1,0 +1,1662 @@
+{
+ "id": 65,
+ "level": "B1",
+ "title": "Дочита́л, переде́лал, заговори́л",
+ "uz": "Oxirigacha o'qidim, qaytadan qildim",
+ "minutes": 45,
+ "goals": [
+  "Ishni oxirigacha yoki qaytadan qilganingizni aytasiz",
+  "Birdan boshlangan va biroz davom etgan ishni aytasiz",
+  "Kitob yoki film haqida fikringizni aytib, suhbatlashasiz"
+ ],
+ "intro": {
+  "scene": "Yanvar oqshomi. Ali kechqurun telefonni ko'tarmadi, Anna unga yana qo'ng'iroq qildi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Али́, почему́ ты не отвеча́л весь ве́чер?",
+    "uz": "Ali, nega kechqurun javob bermading?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Извини́! Я {до}чита́л рома́н, кото́рый ты мне дала́.",
+    "uz": "Uzr! Sen bergan romanni o'qib bitirdim."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Уже́ {до}чита́л? Там же так мно́го страни́ц!",
+    "uz": "Bitirdingmi? Unda shuncha ko'p sahifa bor-ku!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Он о́чень увлека́тельный. В конце́ я да́же {за}пла́кал.",
+    "uz": "U juda maroqli. Oxirida hatto yig'lab yubordim."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Я то́же! А отчёт ты {до}де́лал?",
+    "uz": "Men ham! Hisobotni-chi, qilib bitirdingmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет, И́горь Петро́вич хо́чет, что́бы я его́ {пере}де́лал.",
+    "uz": "Yo'q, Igor Petrovich uni qaytadan qilishimni xohlayapti."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Мы хоте́ли {по}говори́ть пять мину́т, а прошёл уже́ час!",
+    "uz": "Besh daqiqa gaplashmoqchi edik, bir soat o'tib ketibdi!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Дочита́л” va “переде́лал” da fe'l boshi nimani aytyapti?",
+    "opts": [
+     "до-: qaytadan, пере-: oxirigacha",
+     "до-: oxirigacha, пере-: qaytadan"
+    ],
+    "a": 1,
+    "why": "Kitobni oxirigacha o'qidi: дочита́л. Hisobotni qaytadan qilishi kerak: переде́лал."
+   },
+   {
+    "q": "“Запла́кал”: Ali uzoq yig'ladimi?",
+    "opts": [
+     "Birdan yig'lab yubordi",
+     "Butun kun yig'ladi"
+    ],
+    "a": 0,
+    "why": "за- ishning birdan boshlanganini bildiradi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Oxirigacha: дочита́л",
+   "uzbek": {
+    "uz": "o'qib {bitirdim}",
+    "ru": "{до}чита́л",
+    "note": "Qayergacha ekanini ham aytsa bo'ladi: дочита́л до пя́той главы́ = beshinchi bobgacha o'qidim."
+   },
+   "text": "34-darsda дойти́ yetib bormoq edi. Boshqa fe'llarda ham до- shu ma'noda: ishning oxiriga yetdim. Прочита́л kitobni o'qiganingizni aytadi, дочита́л esa boshlangan kitobning qolganini tugatganingizni.",
+   "table": {
+    "head": [
+     "Jarayon",
+     "Oxirigacha"
+    ],
+    "rows": [
+     [
+      "чита́л",
+      "{до}чита́л"
+     ],
+     [
+      "де́лал",
+      "{до}де́лал"
+     ],
+     [
+      "смотре́л",
+      "{до}смотре́л"
+     ],
+     [
+      "слу́шал",
+      "{до}слу́шал"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я уже́ {до}чита́л рома́н.",
+     "uz": "Romanni o'qib bitirdim."
+    },
+    {
+     "ru": "Мы не {до}смотре́ли фильм.",
+     "uz": "Filmni oxirigacha ko'rmadik."
+    },
+    {
+     "ru": "Я {до}де́лаю отчёт за́втра.",
+     "uz": "Hisobotni ertaga bitiraman."
+    }
+   ],
+   "warn": "“Я дочита́л полови́ну кни́ги” demang: siz hali oxiriga yetmagansiz. Yarmini o'qigan bo'lsangiz: прочита́л полови́ну.",
+   "checks": [
+    {
+     "q": "Оста́лась одна́ глава́. Ве́чером я ___ э́ту кни́гу.",
+     "opts": [
+      "дочита́ю",
+      "посижу́",
+      "запла́чу"
+     ],
+     "a": 0,
+     "why": "Bitta bob qoldi, oxiriga yetasiz: дочита́ю."
+    },
+    {
+     "q": "Фильм был плохо́й, мы ушли́ и не ___ его́.",
+     "opts": [
+      "засмея́лись",
+      "поговори́ли",
+      "досмотре́ли"
+     ],
+     "a": 2,
+     "why": "Oxirigacha ko'rmadik: не досмотре́ли."
+    }
+   ],
+   "say": {
+    "uz": "Nihoyat men bu uzun romanni oxirigacha o'qidim.",
+    "a": "Наконе́ц я дочита́л э́тот дли́нный рома́н до конца́.",
+    "alt": [
+     "Наконе́ц я дочита́ла э́тот дли́нный рома́н до конца́.",
+     "Я наконе́ц дочита́л э́тот дли́нный рома́н до конца́.",
+     "Я наконе́ц дочита́ла э́тот дли́нный рома́н до конца́.",
+     "Наконе́ц я дочита́л э́тот дли́нный рома́н.",
+     "Наконе́ц я дочита́ла э́тот дли́нный рома́н.",
+     "Я наконе́ц дочита́л э́тот дли́нный рома́н.",
+     "Я наконе́ц дочита́ла э́тот дли́нный рома́н.",
+     "Наконе́ц-то я дочита́л э́тот дли́нный рома́н.",
+     "Наконе́ц-то я дочита́ла э́тот дли́нный рома́н."
+    ],
+    "why": "Oxirigacha: дочита́л. До конца́ qo'shimcha kuch beradi, usiz ham to'g'ri. Ayol aytsa: дочита́ла."
+   }
+  },
+  {
+   "title": "Qaytadan: переде́лал",
+   "uzbek": {
+    "uz": "{qaytadan} qildim",
+    "ru": "{пере}де́лал",
+    "note": "44-darsdagi перезвони́ть = qayta qo'ng'iroq qilmoq ham shundan. Yo'l fe'lida esa ma'no boshqa: перейти́ у́лицу."
+   },
+   "text": "Ish bir marta qilingan, lekin natija yoqmadi yoki yana xohladingiz: пере- qo'shiladi. Переде́лать, переписа́ть ko'pincha xatoni tuzatish uchun, перечита́ть esa zavq uchun ham bo'ladi. Сде́лал ещё раз desangiz ham to'g'ri.",
+   "table": {
+    "head": [
+     "Bir marta",
+     "Qaytadan"
+    ],
+    "rows": [
+     [
+      "сде́лал",
+      "{пере}де́лал"
+     ],
+     [
+      "написа́л",
+      "{пере}писа́л"
+     ],
+     [
+      "прочита́л",
+      "{пере}чита́л"
+     ],
+     [
+      "посчита́л",
+      "{пере}счита́л"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {пере}писа́л письмо́.",
+     "uz": "Xatni qaytadan yozdim."
+    },
+    {
+     "ru": "{Пере}счита́йте, пожа́луйста, де́ньги.",
+     "uz": "Pulni qayta sanang, iltimos."
+    },
+    {
+     "ru": "Она́ {пере}чита́ла все его́ расска́зы.",
+     "uz": "U uning hamma hikoyalarini qayta o'qidi."
+    }
+   ],
+   "warn": "“Пересде́лал”, “перенаписа́л” demang: пере- fe'lning asosiga qo'shiladi, с- va на- tushadi.",
+   "checks": [
+    {
+     "q": "Мне о́чень нра́вится э́тот рома́н, я ___ его́ три ра́за.",
+     "opts": [
+      "заговори́л",
+      "доде́лал",
+      "перечита́л"
+     ],
+     "a": 2,
+     "why": "Bir necha marta qayta o'qigan: перечита́л."
+    },
+    {
+     "q": "Табли́ца гото́ва, но в ней мно́го оши́бок. На́до её ___.",
+     "opts": [
+      "помолча́ть",
+      "переде́лать",
+      "досмотре́ть"
+     ],
+     "a": 1,
+     "why": "Tayyor, lekin xatosi ko'p: qaytadan qilish kerak."
+    }
+   ],
+   "say": {
+    "uz": "Bitta xato tufayli butun hisobotni qaytadan yozishimga to'g'ri keldi.",
+    "a": "Мне пришло́сь переписа́ть весь отчёт из-за одно́й оши́бки.",
+    "alt": [
+     "Из-за одно́й оши́бки мне пришло́сь переписа́ть весь отчёт.",
+     "Мне из-за одно́й оши́бки пришло́сь переписа́ть весь отчёт.",
+     "Мне пришло́сь из-за одно́й оши́бки переписа́ть весь отчёт.",
+     "Мне пришло́сь переде́лать весь отчёт из-за одно́й оши́бки.",
+     "Из-за одно́й оши́бки мне пришло́сь переде́лать весь отчёт.",
+     "Мне пришло́сь за́ново написа́ть весь отчёт из-за одно́й оши́бки.",
+     "Из-за одно́й оши́бки мне пришло́сь за́ново написа́ть весь отчёт."
+    ],
+    "why": "Qaytadan yozmoq: переписа́ть. 50-dars: мне пришло́сь + -ть."
+   }
+  },
+  {
+   "title": "Birdan boshlandi: засмея́лся",
+   "uzbek": {
+    "uz": "kulib {yubordi}",
+    "ru": "{за}смея́лся",
+    "note": "Заболе́л (11-dars) ham shundan: kasal bo'lib qoldi. Yo'l fe'lida ma'no boshqa: зашёл = kirib o'tdi."
+   },
+   "text": "Ovoz va his fe'llarida за- ishning birdan boshlanganini bildiradi: jim edi, keyin kulib yubordi. O'zbekchada bu “-ib yubordi”. Shuning uchun yonida ko'pincha вдруг turadi. На́чал смея́ться desangiz ham bo'ladi, lekin за- qisqaroq va jonliroq.",
+   "table": {
+    "head": [
+     "Davom etdi",
+     "Birdan boshlandi"
+    ],
+    "rows": [
+     [
+      "смея́лся",
+      "{за}смея́лся"
+     ],
+     [
+      "пла́кал",
+      "{за}пла́кал"
+     ],
+     [
+      "говори́л",
+      "{за}говори́л"
+     ],
+     [
+      "пел",
+      "{за}пе́л"
+     ],
+     [
+      "крича́л",
+      "{за}крича́л"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ребёнок {за}пла́кал.",
+     "uz": "Bola yig'lab yubordi."
+    },
+    {
+     "ru": "Все {за}смея́лись.",
+     "uz": "Hamma kulib yubordi."
+    },
+    {
+     "ru": "Вдруг она́ {за}говори́ла по-узбе́кски.",
+     "uz": "Birdan u o'zbekcha gapira boshladi."
+    }
+   ],
+   "warn": "Har fe'lga bu за- qo'shilmaydi. “Birdan o'qiy boshladi” = вдруг на́чал чита́ть, “зачита́л” emas.",
+   "checks": [
+    {
+     "q": "Он рассказа́л весёлую исто́рию, и мы все ___.",
+     "opts": [
+      "засмея́лись",
+      "дочита́ли",
+      "помолча́ли"
+     ],
+     "a": 0,
+     "why": "Kulgili voqeadan keyin kulib yuborishdi: засмея́лись."
+    },
+    {
+     "q": "Ребёнок до́лго молча́л и вдруг ___.",
+     "opts": [
+      "перечита́л",
+      "заговори́л",
+      "посиде́л"
+     ],
+     "a": 1,
+     "why": "Jim edi, birdan gapira boshladi: заговори́л."
+    }
+   ],
+   "say": {
+    "uz": "U o'g'lining xatini o'qidi va birdan yig'lab yubordi. (ayol)",
+    "a": "Она́ прочита́ла письмо́ от сы́на и вдруг запла́кала.",
+    "alt": [
+     "Она́ прочита́ла письмо́ сы́на и вдруг запла́кала.",
+     "Она́ прочита́ла письмо́ своего́ сы́на и вдруг запла́кала.",
+     "Она́ прочла́ письмо́ сы́на и вдруг запла́кала.",
+     "Она́ чита́ла письмо́ от сы́на и вдруг запла́кала.",
+     "Она́ чита́ла письмо́ сы́на и вдруг запла́кала."
+    ],
+    "why": "Birdan: запла́кала. Ayol haqida: -ла."
+   }
+  },
+  {
+   "title": "Biroz: поговори́ли, посиде́ли",
+   "uzbek": {
+    "uz": "{biroz} gaplashdik",
+    "ru": "{по}говори́ли",
+    "note": "Dam olishga chaqirganda juda qulay: Посиди́м? Погуля́ем? Поговори́м?"
+   },
+   "text": "По- ish uzoq davom etmaganini aytadi: biroz qildik va bo'ldi. 50-darsdagi погуля́ть va поболта́ть ham shunday. Muddat bilan ham keladi, за siz: посиде́ли час. Bu gapni yumshatadi, shuning uchun taklifda ko'p ishlatiladi.",
+   "table": {
+    "head": [
+     "Davom etdi",
+     "Biroz"
+    ],
+    "rows": [
+     [
+      "говори́ли",
+      "{по}говори́ли"
+     ],
+     [
+      "сиде́ли",
+      "{по}сиде́ли"
+     ],
+     [
+      "молча́л",
+      "{по}молча́л"
+     ],
+     [
+      "чита́л",
+      "{по}чита́л"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы немно́го {по}сиде́ли в па́рке.",
+     "uz": "Parkda biroz o'tirdik."
+    },
+    {
+     "ru": "Он {по}молча́л и отве́тил.",
+     "uz": "U biroz jim turdi va javob berdi."
+    },
+    {
+     "ru": "Мо́жно с ва́ми {по}говори́ть?",
+     "uz": "Siz bilan gaplashsam maylimi?"
+    }
+   ],
+   "warn": "По- hamma fe'lda “biroz” emas: пошёл = yo'lga tushdi, позвони́л, посмотре́л esa oddiy natija.",
+   "checks": [
+    {
+     "q": "Мы ___ на скаме́йке де́сять мину́т и уе́хали домо́й.",
+     "opts": [
+      "посиде́ли",
+      "засмея́лись",
+      "досмотре́ли"
+     ],
+     "a": 0,
+     "why": "O'n daqiqa, ya'ni biroz o'tirdik: посиде́ли."
+    },
+    {
+     "q": "У вас есть мину́та? Дава́йте ___.",
+     "opts": [
+      "перепи́шем",
+      "поговори́м",
+      "запла́чем"
+     ],
+     "a": 1,
+     "why": "Bir daqiqa, biroz gaplashamiz: поговори́м."
+    }
+   ],
+   "say": {
+    "uz": "Kecha biz do'stim bilan kafeda biroz o'tirdik va gaplashdik.",
+    "a": "Вчера́ мы с дру́гом немно́го посиде́ли в кафе́ и поговори́ли.",
+    "alt": [
+     "Вчера́ мы с дру́гом посиде́ли в кафе́ и поговори́ли.",
+     "Мы с дру́гом вчера́ немно́го посиде́ли в кафе́ и поговори́ли.",
+     "Мы вчера́ с дру́гом немно́го посиде́ли в кафе́ и поговори́ли.",
+     "Мы с дру́гом вчера́ посиде́ли в кафе́ и поговори́ли.",
+     "Вчера́ мы с подру́гой немно́го посиде́ли в кафе́ и поговори́ли.",
+     "Вчера́ мы с подру́гой посиде́ли в кафе́ и поговори́ли.",
+     "Вчера́ мы с мои́м дру́гом немно́го посиде́ли в кафе́ и поговори́ли.",
+     "Вчера́ я немно́го посиде́л с дру́гом в кафе́ и поговори́л."
+    ],
+    "why": "Biroz: посиде́ли, поговори́ли. Немно́го tushib qolsa ham ma'no saqlanadi."
+   }
+  },
+  {
+   "title": "Yangi so'zni taxmin qilamiz: допи́л, пересмотре́л",
+   "uzbek": {
+    "uz": "choyni ich{ib bo'ldi}",
+    "ru": "{до}пи́л чай",
+    "note": "Tushuna olmasangiz: Что зна́чит “пересмотре́ть”? = “Пересмотре́ть” nima degani?"
+   },
+   "text": "Endi lug'atsiz ham ko'p fe'lni tushunasiz. Boshini ajrating, qolgan fe'lni taning, ma'nolarni qo'shing. Tushunish uchun bu juda yaxshi. Gapirganda esa faqat eshitgan fe'llaringizni ishlating: hamma fe'lga hamma bo'lak qo'shilmaydi.",
+   "table": {
+    "head": [
+     "Yangi so'z",
+     "Bo'laklari",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "{до}пи́ть",
+      "oxirigacha + ichmoq",
+      "ichib bo'lmoq"
+     ],
+     [
+      "{пере}смотре́ть",
+      "qaytadan + ko'rmoq",
+      "qayta ko'rmoq"
+     ],
+     [
+      "{за}игра́ть",
+      "birdan + chalmoq",
+      "chalib yubormoq"
+     ],
+     [
+      "{по}мечта́ть",
+      "biroz + orzu qilmoq",
+      "xayol surmoq"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Подожди́, я {до}пью́ чай.",
+     "uz": "To'xta, choyni ichib bo'lay."
+    },
+    {
+     "ru": "Мы {пере}смотре́ли ста́рый фильм.",
+     "uz": "Biz eski filmni qayta ko'rdik."
+    }
+   ],
+   "warn": "Ba'zan ma'no kutilmagan bo'ladi: перее́л = ortiqcha yeb qo'ydi, “qaytadan yedi” emas. Shubha bo'lsa, so'rang.",
+   "checks": [
+    {
+     "q": "“Дослу́шай меня́, пожа́луйста!” Bu nimani bildiradi?",
+     "opts": [
+      "Meni oxirigacha tingla",
+      "Meni qayta tingla",
+      "Meni biroz tingla"
+     ],
+     "a": 0,
+     "why": "до- = oxirigacha, слу́шать = tinglamoq."
+    },
+    {
+     "q": "“Birdan musiqa chalindi” qaysi biri?",
+     "opts": [
+      "Му́зыка поигра́ла.",
+      "Му́зыка заигра́ла.",
+      "Му́зыка доигра́ла."
+     ],
+     "a": 1,
+     "why": "Birdan boshlandi: за- + игра́ла."
+    }
+   ],
+   "say": {
+    "uz": "Kel, qo'shiqni oxirigacha tinglaymiz, keyin bu filmni qayta ko'ramiz.",
+    "a": "Дава́й дослу́шаем пе́сню, а пото́м пересмо́трим э́тот фильм.",
+    "alt": [
+     "Дава́йте дослу́шаем пе́сню, а пото́м пересмо́трим э́тот фильм.",
+     "Дава́й дослу́шаем пе́сню, пото́м пересмо́трим э́тот фильм.",
+     "Дава́й дослу́шаем пе́сню и пото́м пересмо́трим э́тот фильм.",
+     "Дава́йте дослу́шаем пе́сню, пото́м пересмо́трим э́тот фильм.",
+     "Дава́й дослу́шаем э́ту пе́сню, а пото́м пересмо́трим э́тот фильм.",
+     "Дава́й дослу́шаем пе́сню до конца́, а пото́м пересмо́трим э́тот фильм.",
+     "Дава́й дослу́шаем пе́сню, а пото́м ещё раз посмо́трим э́тот фильм."
+    ],
+    "why": "Oxirigacha: до-. Qayta: пере-. Ikkalasi biz shaklida: дослу́шаем, пересмо́трим."
+   }
+  }
+ ],
+ "sets": [
+  "Oxirigacha, qaytadan",
+  "Birdan, biroz",
+  "Kitob",
+  "Qanday"
+ ],
+ "words": [
+  {
+   "ru": "доде́лать",
+   "uz": "qilib bitirmoq",
+   "g": "v",
+   "form": "я доде́лаю, он доде́лал",
+   "set": 1,
+   "ex": {
+    "ru": "Мне на́до {до}де́лать прое́кт.",
+    "uz": "Loyihani bitirishim kerak."
+   }
+  },
+  {
+   "ru": "дочита́ть",
+   "uz": "oxirigacha o'qimoq",
+   "g": "v",
+   "form": "я дочита́ю, он дочита́л",
+   "set": 1,
+   "ex": {
+    "ru": "Дай мне {до}чита́ть страни́цу.",
+    "uz": "Sahifani o'qib bo'lay."
+   }
+  },
+  {
+   "ru": "досмотре́ть",
+   "uz": "oxirigacha ko'rmoq",
+   "g": "v",
+   "form": "я досмотрю́, он досмо́трит",
+   "set": 1,
+   "ex": {
+    "ru": "Дава́й {до}смо́трим сериа́л сего́дня.",
+    "uz": "Kel, serialni bugun oxirigacha ko'ramiz."
+   }
+  },
+  {
+   "ru": "переде́лать",
+   "uz": "qaytadan qilmoq",
+   "g": "v",
+   "form": "я переде́лаю, он переде́лал",
+   "set": 1,
+   "ex": {
+    "ru": "Нача́льник попроси́л всё {пере}де́лать.",
+    "uz": "Boshliq hammasini qaytadan qilishni so'radi."
+   }
+  },
+  {
+   "ru": "переписа́ть",
+   "uz": "qaytadan yozmoq",
+   "g": "v",
+   "form": "я перепишу́, он перепи́шет",
+   "set": 1,
+   "ex": {
+    "ru": "{Пере}пиши́ э́то предложе́ние.",
+    "uz": "Bu gapni qaytadan yoz."
+   }
+  },
+  {
+   "ru": "перечита́ть",
+   "uz": "qayta o'qimoq",
+   "g": "v",
+   "form": "я перечита́ю, он перечита́л",
+   "set": 1,
+   "ex": {
+    "ru": "{Пере}чита́йте догово́р внима́тельно.",
+    "uz": "Shartnomani diqqat bilan qayta o'qing."
+   }
+  },
+  {
+   "ru": "пересчита́ть",
+   "uz": "qayta sanamoq",
+   "g": "v",
+   "form": "я пересчита́ю, он пересчита́л",
+   "set": 1,
+   "ex": {
+    "ru": "Я два ра́за {пере}счита́л де́ньги.",
+    "uz": "Pulni ikki marta qayta sanadim."
+   }
+  },
+  {
+   "ru": "заговори́ть",
+   "uz": "gapira boshlamoq",
+   "g": "v",
+   "form": "я заговорю́, он заговори́л",
+   "set": 2,
+   "ex": {
+    "ru": "Он пе́рвый {за}говори́л со мной.",
+    "uz": "U men bilan birinchi bo'lib gap boshladi."
+   }
+  },
+  {
+   "ru": "засмея́ться",
+   "uz": "kulib yubormoq",
+   "g": "v",
+   "form": "он засмея́лся, она́ засмея́лась",
+   "set": 2,
+   "ex": {
+    "ru": "Почему́ ты {за}смея́лся?",
+    "uz": "Nega kulib yubording?"
+   }
+  },
+  {
+   "ru": "запла́кать",
+   "uz": "yig'lab yubormoq",
+   "g": "v",
+   "form": "я запла́чу, он запла́кал",
+   "set": 2,
+   "ex": {
+    "ru": "Де́вушка упа́ла и {за}пла́кала.",
+    "uz": "Qiz yiqildi va yig'lab yubordi."
+   }
+  },
+  {
+   "ru": "запе́ть",
+   "uz": "kuylab yubormoq",
+   "g": "v",
+   "form": "я запою́, он запе́л",
+   "set": 2,
+   "ex": {
+    "ru": "На сва́дьбе все {за}пе́ли.",
+    "uz": "To'yda hamma kuylab yubordi."
+   }
+  },
+  {
+   "ru": "поговори́ть",
+   "uz": "biroz gaplashmoq",
+   "g": "v",
+   "form": "я поговорю́, он поговори́л",
+   "set": 2,
+   "ex": {
+    "ru": "Нам на́до серьёзно {по}говори́ть.",
+    "uz": "Biz jiddiy gaplashishimiz kerak."
+   }
+  },
+  {
+   "ru": "посиде́ть",
+   "uz": "biroz o'tirmoq",
+   "g": "v",
+   "form": "я посижу́, он посиде́л",
+   "set": 2,
+   "ex": {
+    "ru": "{По}сиди́те с на́ми!",
+    "uz": "Biz bilan biroz o'tiring!"
+   }
+  },
+  {
+   "ru": "помолча́ть",
+   "uz": "biroz jim turmoq",
+   "g": "v",
+   "form": "я помолчу́, он помолча́л",
+   "set": 2,
+   "ex": {
+    "ru": "Дава́й мину́ту {по}молчи́м.",
+    "uz": "Kel, bir daqiqa jim turamiz."
+   }
+  },
+  {
+   "ru": "рома́н",
+   "uz": "roman",
+   "g": "m",
+   "form": "в рома́не",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то рома́н о жи́зни в дере́вне.",
+    "uz": "Bu qishloq hayoti haqidagi roman."
+   }
+  },
+  {
+   "ru": "расска́з",
+   "uz": "hikoya",
+   "g": "m",
+   "form": "расска́зы (ko'p)",
+   "set": 3,
+   "ex": {
+    "ru": "Расска́з коро́ткий, но интере́сный.",
+    "uz": "Hikoya qisqa, lekin qiziq."
+   }
+  },
+  {
+   "ru": "геро́й",
+   "uz": "qahramon",
+   "g": "m",
+   "form": "геро́и (ko'p); герои́ня (ayol)",
+   "set": 3,
+   "ex": {
+    "ru": "Гла́вный геро́й живёт в Москве́.",
+    "uz": "Bosh qahramon Moskvada yashaydi."
+   }
+  },
+  {
+   "ru": "а́втор",
+   "uz": "muallif",
+   "g": "m",
+   "form": "а́вторы (ko'p)",
+   "set": 3,
+   "ex": {
+    "ru": "Как зову́т а́втора?",
+    "uz": "Muallifning ismi nima?"
+   }
+  },
+  {
+   "ru": "глава́",
+   "uz": "bob",
+   "g": "f",
+   "form": "гла́вы (ko'p); до пя́той главы́",
+   "set": 3,
+   "ex": {
+    "ru": "Пе́рвая глава́ са́мая интере́сная.",
+    "uz": "Birinchi bob eng qiziq."
+   }
+  },
+  {
+   "ru": "страни́ца",
+   "uz": "sahifa",
+   "g": "f",
+   "form": "на страни́це; мно́го страни́ц",
+   "set": 3,
+   "ex": {
+    "ru": "Откро́йте пе́рвую страни́цу.",
+    "uz": "Birinchi sahifani oching."
+   }
+  },
+  {
+   "ru": "сюже́т",
+   "uz": "syujet",
+   "g": "m",
+   "form": "без сюже́та",
+   "set": 3,
+   "ex": {
+    "ru": "Мне понра́вился сюже́т фи́льма.",
+    "uz": "Filmning syujeti menga yoqdi."
+   }
+  },
+  {
+   "ru": "за́ново",
+   "uz": "qaytadan, boshidan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Нам на́до нача́ть всё за́ново.",
+    "uz": "Hammasini qaytadan boshlashimiz kerak."
+   }
+  },
+  {
+   "ru": "незаме́тно",
+   "uz": "sezilmay, bilinmay",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Вре́мя прошло́ незаме́тно.",
+    "uz": "Vaqt bilinmay o'tdi."
+   }
+  },
+  {
+   "ru": "подря́д",
+   "uz": "ketma-ket",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Я рабо́тал пять дней подря́д.",
+    "uz": "Besh kun ketma-ket ishladim."
+   }
+  },
+  {
+   "ru": "внача́ле",
+   "uz": "boshida, avvaliga",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Внача́ле мне бы́ло тру́дно.",
+    "uz": "Avvaliga menga qiyin bo'ldi."
+   }
+  },
+  {
+   "ru": "увлека́тельный",
+   "uz": "maroqli",
+   "g": "-",
+   "form": "увлека́тельн{ая}, увлека́тельн{ые}",
+   "set": 4,
+   "ex": {
+    "ru": "Кака́я увлека́тельная исто́рия!",
+    "uz": "Qanday maroqli voqea!"
+   }
+  },
+  {
+   "ru": "ску́чный",
+   "uz": "zerikarli",
+   "g": "-",
+   "form": "ску́чн{ая}, ску́чн{ые}",
+   "set": 4,
+   "ex": {
+    "ru": "Ле́кция была́ о́чень ску́чная.",
+    "uz": "Ma'ruza juda zerikarli bo'ldi."
+   }
+  },
+  {
+   "ru": "увле́чься",
+   "uz": "berilib ketmoq",
+   "g": "v",
+   "form": "он увлёкся, она́ увлекла́сь; + -ом",
+   "set": 4,
+   "ex": {
+    "ru": "Я увлёкся и забы́л о вре́мени.",
+    "uz": "Berilib ketib, vaqtni unutibman."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Fe'l boshini tanlang",
+   "desc": "Gapning davomi qaysi ma'noni so'rayapti: oxirigacha, qaytadan, birdan yoki biroz?",
+   "items": [
+    {
+     "q": "Оста́лось две страни́цы. Подожди́, я ___.",
+     "opts": [
+      "дочита́ю",
+      "запою́",
+      "заговорю́"
+     ],
+     "a": 0,
+     "why": "Ikki sahifa qoldi, oxiriga yetasiz: дочита́ю."
+    },
+    {
+     "q": "В письме́ мно́го оши́бок, на́до его́ ___.",
+     "opts": [
+      "дослу́шать",
+      "помолча́ть",
+      "переписа́ть"
+     ],
+     "a": 2,
+     "why": "Xato ko'p, qaytadan yozish kerak: переписа́ть."
+    },
+    {
+     "q": "Ма́льчик уви́дел большу́ю соба́ку и ___.",
+     "opts": [
+      "посиде́л",
+      "запла́кал",
+      "досмотре́л"
+     ],
+     "a": 1,
+     "why": "Birdan yig'lab yubordi: запла́кал."
+    },
+    {
+     "q": "Дава́й ___ в па́рке полчаса́, я уста́л.",
+     "opts": [
+      "посиди́м",
+      "засмеёмся",
+      "переде́лаем"
+     ],
+     "a": 0,
+     "why": "Yarim soat, biroz o'tiramiz: посиди́м."
+    },
+    {
+     "q": "Я не по́мню, ско́лько здесь де́нег. Сейча́с ___.",
+     "opts": [
+      "запою́",
+      "пересчита́ю",
+      "досмотрю́"
+     ],
+     "a": 1,
+     "why": "Yana bir marta sanash: пересчита́ю."
+    },
+    {
+     "q": "Сериа́л мне не понра́вился, поэ́тому я его́ не ___.",
+     "opts": [
+      "досмотре́л",
+      "заговори́л",
+      "помолча́л"
+     ],
+     "a": 0,
+     "why": "Oxirigacha ko'rmadim: не досмотре́л."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "А́нна прочита́ла письмо́ и гро́мко засмея́___.",
+     "a": "лась",
+     "full": "А́нна прочита́ла письмо́ и гро́мко засмея́лась.",
+     "why": "Ayol, -ся li fe'l: -лась."
+    },
+    {
+     "q": "Мне на́до переписа́ть вс___ страни́цу.",
+     "a": "ю",
+     "full": "Мне на́до переписа́ть всю страни́цу.",
+     "why": "59-dars: butun, ayol rodi, -ni: всю."
+    },
+    {
+     "q": "Я дочита́л рома́н до пе́рв___ главы́.",
+     "a": "ой",
+     "full": "Я дочита́л рома́н до пе́рвой главы́.",
+     "why": "до + “-ning” shakli: пе́рвой главы́."
+    },
+    {
+     "q": "За́втра я перепиш___ э́то письмо́.",
+     "a": "у́",
+     "full": "За́втра я перепишу́ э́то письмо́.",
+     "why": "переписа́ть → я перепишу́, с o'rniga ш."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Bitta fe'l bilan ayting",
+   "desc": "Ma'noni saqlab, gapni yangi boshlanish bilan to'liq yozing.",
+   "items": [
+    {
+     "q": "Я чита́ю рома́н, оста́лась одна́ глава́. → За́втра я его́ ...",
+     "uz": "Ertaga uni o'qib bitiraman.",
+     "a": "За́втра я его́ дочита́ю.",
+     "alt": [
+      "За́втра я дочита́ю его́.",
+      "За́втра я его́ дочита́ю до конца́."
+     ],
+     "why": "Qolganini tugatish: дочита́ю."
+    },
+    {
+     "q": "Он написа́л э́то письмо́ ещё раз. → Он переписа́л ...",
+     "uz": "U bu xatni qaytadan yozdi.",
+     "a": "Он переписа́л э́то письмо́.",
+     "alt": [
+      "Он переписа́л э́то письмо́ за́ново."
+     ],
+     "why": "Yana bir marta yozdi = переписа́л."
+    },
+    {
+     "q": "Де́ти вдруг на́чали смея́ться. → Де́ти вдруг ...",
+     "uz": "Bolalar birdan kulib yuborishdi.",
+     "a": "Де́ти вдруг засмея́лись.",
+     "alt": [
+      "Вдруг де́ти засмея́лись."
+     ],
+     "why": "Birdan boshladi = за-: засмея́лись."
+    },
+    {
+     "q": "Мы говори́ли недо́лго. → Мы немно́го ...",
+     "uz": "Biz biroz gaplashdik.",
+     "a": "Мы немно́го поговори́ли.",
+     "alt": [
+      "Мы поговори́ли немно́го."
+     ],
+     "why": "Biroz = по-: поговори́ли."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men bu filmni oxirigacha ko'rmadim, chunki u zerikarli.",
+     "a": "Я не досмотре́л э́тот фильм, потому́ что он ску́чный.",
+     "alt": [
+      "Я э́тот фильм не досмотре́л, потому́ что он ску́чный."
+     ],
+     "extra": [
+      "посиде́л"
+     ],
+     "why": "Oxirigacha ko'rmadim: не досмотре́л."
+    },
+    {
+     "uz": "Igor Petrovich butun jadvalni qaytadan qilishni so'radi.",
+     "a": "И́горь Петро́вич попроси́л переде́лать всю табли́цу.",
+     "alt": [
+      "И́горь Петро́вич попроси́л всю табли́цу переде́лать."
+     ],
+     "extra": [
+      "весь"
+     ],
+     "why": "Qaytadan qilmoq: переде́лать. Табли́ца ayol rodida: всю."
+    },
+    {
+     "uz": "Hamma jim turdi va birdan u kuylab yubordi. (ayol)",
+     "a": "Все молча́ли, и вдруг она́ запе́ла.",
+     "alt": [
+      "Все молча́ли, и она́ вдруг запе́ла."
+     ],
+     "extra": [
+      "запе́ть"
+     ],
+     "why": "Birdan: запе́ла."
+    },
+    {
+     "uz": "Keling, hamma pulni yana bir marta sanab chiqamiz.",
+     "a": "Дава́йте ещё раз пересчита́ем все де́ньги.",
+     "alt": [
+      "Дава́йте пересчита́ем все де́ньги ещё раз.",
+      "Дава́йте пересчита́ем ещё раз все де́ньги.",
+      "Дава́йте все де́ньги пересчита́ем ещё раз."
+     ],
+     "extra": [
+      "всех"
+     ],
+     "why": "Де́ньги ko'plik: все де́ньги."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Fe'lning boshiga quloq soling.",
+   "items": [
+    {
+     "a": "Она́ посмотре́ла на фо́то и засмея́лась.",
+     "uz": "U rasmga qaradi va kulib yubordi.",
+     "alt": []
+    },
+    {
+     "a": "Мне пришло́сь всё переде́лать.",
+     "uz": "Hammasini qaytadan qilishimga to'g'ri keldi.",
+     "alt": []
+    },
+    {
+     "a": "Я дочита́л рома́н то́лько но́чью.",
+     "uz": "Romanni faqat kechasi o'qib bitirdim.",
+     "alt": []
+    },
+    {
+     "a": "Дава́й немно́го посиди́м и поговори́м.",
+     "uz": "Kel, biroz o'tirib gaplashamiz.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ma'noni toping: oxirigacha, qaytadan, birdan yoki biroz. Keyin yozing.",
+   "items": [
+    {
+     "uz": "Men bu kitobni hali oxirigacha o'qimadim.",
+     "a": "Я ещё не дочита́л э́ту кни́гу.",
+     "alt": [
+      "Я ещё не дочита́ла э́ту кни́гу.",
+      "Я ещё не дочита́л э́ту кни́гу до конца́.",
+      "Я ещё не дочита́ла э́ту кни́гу до конца́.",
+      "Я э́ту кни́гу ещё не дочита́л.",
+      "Я э́ту кни́гу ещё не дочита́ла.",
+      "Э́ту кни́гу я ещё не дочита́л.",
+      "Э́ту кни́гу я ещё не дочита́ла.",
+      "Я пока́ не дочита́л э́ту кни́гу.",
+      "Я пока́ не дочита́ла э́ту кни́гу.",
+      "Я ещё не прочита́л э́ту кни́гу до конца́.",
+      "Я ещё не прочита́ла э́ту кни́гу до конца́."
+     ],
+     "why": "Oxirigacha: дочита́л. Ayol aytsa: дочита́ла."
+    },
+    {
+     "uz": "Bu xatni qaytadan yozish kerak.",
+     "a": "Э́то письмо́ на́до переписа́ть.",
+     "alt": [
+      "На́до переписа́ть э́то письмо́.",
+      "Ну́жно переписа́ть э́то письмо́.",
+      "Э́то письмо́ ну́жно переписа́ть.",
+      "Э́то письмо́ на́до написа́ть за́ново.",
+      "На́до написа́ть э́то письмо́ за́ново.",
+      "Э́то письмо́ на́до за́ново написа́ть.",
+      "Э́то письмо́ ну́жно написа́ть за́ново."
+     ],
+     "why": "Qaytadan yozmoq: переписа́ть."
+    },
+    {
+     "uz": "U rasmni ko'rdi va birdan kulib yubordi. (erkak)",
+     "a": "Он уви́дел фо́то и вдруг засмея́лся.",
+     "alt": [
+      "Он уви́дел фо́то и засмея́лся.",
+      "Он посмотре́л на фо́то и вдруг засмея́лся.",
+      "Он уви́дел карти́ну и вдруг засмея́лся.",
+      "Он уви́дел фотогра́фию и вдруг засмея́лся.",
+      "Он посмотре́л на карти́ну и вдруг засмея́лся.",
+      "Он посмотре́л на фотогра́фию и вдруг засмея́лся."
+     ],
+     "why": "Birdan: засмея́лся."
+    },
+    {
+     "uz": "Siz bilan biroz gaplashsam bo'ladimi?",
+     "a": "Мо́жно с ва́ми немно́го поговори́ть?",
+     "alt": [
+      "Мо́жно с ва́ми поговори́ть?",
+      "Мо́жно немно́го поговори́ть с ва́ми?",
+      "Мо́жно поговори́ть с ва́ми?",
+      "Мо́жно мне с ва́ми поговори́ть?",
+      "Могу́ я с ва́ми поговори́ть?",
+      "Мо́жно мне немно́го поговори́ть с ва́ми?",
+      "Мо́жно с тобо́й немно́го поговори́ть?",
+      "Мо́жно с тобо́й поговори́ть?"
+     ],
+     "why": "Biroz: поговори́ть. Немно́го siz ham tabiiy."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-64-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Men butun romanni ikki kunda o'qib chiqdim.",
+     "a": "Я прочита́л весь рома́н за два дня.",
+     "alt": [
+      "Я прочита́ла весь рома́н за два дня.",
+      "Я за два дня прочита́л весь рома́н.",
+      "Я за два дня прочита́ла весь рома́н.",
+      "Весь рома́н я прочита́л за два дня.",
+      "Весь рома́н я прочита́ла за два дня.",
+      "За два дня я прочита́л весь рома́н.",
+      "За два дня я прочита́ла весь рома́н."
+     ],
+     "why": "54-dars: ikki kunda = за два дня. 59-dars: весь рома́н."
+    },
+    {
+     "uz": "Qahramon xuddi hammasini bilgandek gapiradi.",
+     "a": "Геро́й говори́т, как бу́дто всё зна́ет.",
+     "alt": [
+      "Геро́й говори́т так, как бу́дто всё зна́ет.",
+      "Геро́й говори́т, как бу́дто он всё зна́ет.",
+      "Геро́й говори́т так, как бу́дто он всё зна́ет.",
+      "Геро́й говори́т, бу́дто всё зна́ет.",
+      "Геро́й говори́т так, бу́дто всё зна́ет.",
+      "Геро́й говори́т, как бу́дто зна́ет всё."
+     ],
+     "why": "58-dars: xuddi …-dek = как бу́дто."
+    },
+    {
+     "uz": "Men bu hikoyada hech narsa tushunmadim.",
+     "a": "Я ничего́ не по́нял в э́том расска́зе.",
+     "alt": [
+      "Я ничего́ не поняла́ в э́том расска́зе.",
+      "В э́том расска́зе я ничего́ не по́нял.",
+      "В э́том расска́зе я ничего́ не поняла́.",
+      "Я в э́том расска́зе ничего́ не по́нял.",
+      "Я в э́том расска́зе ничего́ не поняла́."
+     ],
+     "why": "43-dars: ничего́ не. 25-dars: в э́том расска́зе. Ayol aytsa: поняла́."
+    },
+    {
+     "uz": "Bu romanning muallifi kim?",
+     "a": "Кто а́втор э́того рома́на?",
+     "alt": [
+      "Кто написа́л э́тот рома́н?",
+      "Кто а́втор рома́на?"
+     ],
+     "why": "15- va 27-dars: romanning = э́того рома́на."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я {до}чита́л рома́н.",
+     "uz": "Men romanni o'qib bitirdim.",
+     "add": "nima qilib bitirdingiz?",
+     "alt": [
+      "Я дочита́ла рома́н."
+     ]
+    },
+    {
+     "ru": "Я наконе́ц {до}чита́л рома́н.",
+     "uz": "Men nihoyat romanni o'qib bitirdim.",
+     "add": "boshiga “nihoyat” ni qo'shing",
+     "alt": [
+      "Я наконе́ц дочита́ла рома́н.",
+      "Наконе́ц я дочита́л рома́н.",
+      "Наконе́ц я дочита́ла рома́н."
+     ]
+    },
+    {
+     "ru": "Я наконе́ц {до}чита́л рома́н, кото́рый ты мне дала́.",
+     "uz": "Men nihoyat sen bergan romanni o'qib bitirdim.",
+     "add": "qaysi roman? (sen bergan)",
+     "alt": [
+      "Я наконе́ц дочита́ла рома́н, кото́рый ты мне дала́.",
+      "Я наконе́ц дочита́л рома́н, кото́рый ты мне дал.",
+      "Я наконе́ц дочита́ла рома́н, кото́рый ты мне дал.",
+      "Наконе́ц я дочита́л рома́н, кото́рый ты мне дала́.",
+      "Наконе́ц я дочита́ла рома́н, кото́рый ты мне дала́.",
+      "Я наконе́ц дочита́л рома́н, кото́рый ты дала́ мне."
+     ]
+    },
+    {
+     "ru": "Я наконе́ц {до}чита́л рома́н, кото́рый ты мне дала́, и хочу́ {по}говори́ть о нём.",
+     "uz": "Men nihoyat sen bergan romanni o'qib bitirdim va u haqda gaplashmoqchiman.",
+     "add": "endi nima qilmoqchisiz? (u haqda gaplashmoqchi)",
+     "alt": [
+      "Я наконе́ц дочита́ла рома́н, кото́рый ты мне дала́, и хочу́ поговори́ть о нём.",
+      "Я наконе́ц дочита́л рома́н, кото́рый ты мне дал, и хочу́ поговори́ть о нём.",
+      "Я наконе́ц дочита́ла рома́н, кото́рый ты мне дал, и хочу́ поговори́ть о нём.",
+      "Наконе́ц я дочита́л рома́н, кото́рый ты мне дала́, и хочу́ поговори́ть о нём.",
+      "Наконе́ц я дочита́ла рома́н, кото́рый ты мне дала́, и хочу́ поговори́ть о нём.",
+      "Я наконе́ц дочита́л рома́н, кото́рый ты мне дала́, и хочу́ о нём поговори́ть.",
+      "Я наконе́ц дочита́ла рома́н, кото́рый ты мне дала́, и хочу́ о нём поговори́ть."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мне пришло́сь {пере}де́лать отчёт.",
+     "uz": "Hisobotni qaytadan qilishimga to'g'ri keldi.",
+     "add": "nimani qaytadan qildingiz?",
+     "alt": [
+      "Отчёт мне пришло́сь переде́лать."
+     ]
+    },
+    {
+     "ru": "Мне пришло́сь {пере}де́лать весь отчёт.",
+     "uz": "Butun hisobotni qaytadan qilishimga to'g'ri keldi.",
+     "add": "qancha qismini? (butun)",
+     "alt": [
+      "Весь отчёт мне пришло́сь переде́лать."
+     ]
+    },
+    {
+     "ru": "Вчера́ мне пришло́сь {пере}де́лать весь отчёт.",
+     "uz": "Kecha butun hisobotni qaytadan qilishimga to'g'ri keldi.",
+     "add": "qachon? (kecha)",
+     "alt": [
+      "Мне вчера́ пришло́сь переде́лать весь отчёт.",
+      "Мне пришло́сь вчера́ переде́лать весь отчёт."
+     ]
+    },
+    {
+     "ru": "Вчера́ мне пришло́сь {пере}де́лать весь отчёт, потому́ что там бы́ли оши́бки.",
+     "uz": "Kecha butun hisobotni qaytadan qilishimga to'g'ri keldi, chunki unda xatolar bor edi.",
+     "add": "nega? (xatolar bor edi)",
+     "alt": [
+      "Мне вчера́ пришло́сь переде́лать весь отчёт, потому́ что там бы́ли оши́бки.",
+      "Вчера́ мне пришло́сь переде́лать весь отчёт, потому́ что в нём бы́ли оши́бки.",
+      "Мне вчера́ пришло́сь переде́лать весь отчёт, потому́ что в нём бы́ли оши́бки.",
+      "Вчера́ мне пришло́сь переде́лать весь отчёт из-за оши́бок."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы {по}сиде́ли в кафе́.",
+     "uz": "Biz kafeda biroz o'tirdik.",
+     "add": "qayerda o'tirdingiz?",
+     "alt": [
+      "Мы немно́го посиде́ли в кафе́."
+     ]
+    },
+    {
+     "ru": "Мы с дру́гом {по}сиде́ли в кафе́.",
+     "uz": "Biz do'stim bilan kafeda biroz o'tirdik.",
+     "add": "kim bilan? (do'stingiz)",
+     "alt": [
+      "Мы с дру́гом немно́го посиде́ли в кафе́.",
+      "Мы с подру́гой посиде́ли в кафе́."
+     ]
+    },
+    {
+     "ru": "По́сле рабо́ты мы с дру́гом {по}сиде́ли в кафе́.",
+     "uz": "Ishdan keyin do'stim bilan kafeda biroz o'tirdik.",
+     "add": "qachon? (ishdan keyin)",
+     "alt": [
+      "Мы с дру́гом посиде́ли в кафе́ по́сле рабо́ты.",
+      "По́сле рабо́ты мы с дру́гом немно́го посиде́ли в кафе́.",
+      "Мы с дру́гом по́сле рабо́ты посиде́ли в кафе́."
+     ]
+    },
+    {
+     "ru": "По́сле рабо́ты мы с дру́гом {по}сиде́ли в кафе́ и {по}говори́ли о жи́зни.",
+     "uz": "Ishdan keyin do'stim bilan kafeda biroz o'tirdik va hayot haqida gaplashdik.",
+     "add": "yana nima qildingiz? (hayot haqida gaplashdingiz)",
+     "alt": [
+      "Мы с дру́гом посиде́ли в кафе́ по́сле рабо́ты и поговори́ли о жи́зни.",
+      "По́сле рабо́ты мы с дру́гом немно́го посиде́ли в кафе́ и поговори́ли о жи́зни.",
+      "Мы с дру́гом по́сле рабо́ты посиде́ли в кафе́ и поговори́ли о жи́зни."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Каку́ю кни́гу и́ли како́й фильм вы не зако́нчили и почему́?",
+   "uz": "Qaysi kitob yoki filmni oxiriga yetkazmagansiz va nega?",
+   "frame": "Я ___.",
+   "hints": [
+    "не дочита́л оди́н рома́н, потому́ что он ску́чный",
+    "не дочита́ла оди́н рома́н, потому́ что он ску́чный",
+    "не досмотре́л сериа́л, потому́ что сюже́т мне не понра́вился"
+   ],
+   "must": [
+    "не"
+   ]
+  },
+  {
+   "ask": "Что вы с удово́льствием прочита́ете и́ли посмо́трите ещё раз?",
+   "uz": "Nimani zavq bilan qayta o'qiysiz yoki qayta ko'rasiz?",
+   "frame": "Я с удово́льствием ___.",
+   "hints": [
+    "перечита́ю расска́зы, кото́рые чита́ла мне ба́бушка",
+    "пересмотрю́ ста́рый фильм, кото́рый лю́бит вся семья́",
+    "перечита́ю кни́гу, кото́рую чита́л в шко́ле"
+   ],
+   "must": [
+    "удовольстви"
+   ]
+  },
+  {
+   "ask": "Что вам неда́вно пришло́сь переде́лать?",
+   "uz": "Yaqinda nimani qaytadan qilishingizga to'g'ri keldi?",
+   "frame": "Неда́вно мне пришло́сь ___.",
+   "hints": [
+    "переписа́ть письмо́, потому́ что там бы́ли оши́бки",
+    "переде́лать отчёт из-за одно́й табли́цы",
+    "ещё раз пригото́вить у́жин, потому́ что пе́рвый был сли́шком солёный"
+   ],
+   "must": [
+    "пришлось"
+   ]
+  },
+  {
+   "ask": "Когда́ вы неда́вно гро́мко засмея́лись?",
+   "uz": "Yaqinda qachon qattiq kulib yubordingiz?",
+   "frame": "Я гро́мко ___.",
+   "hints": [
+    "засмея́лся, когда́ друг рассказа́л весёлую исто́рию",
+    "засмея́лась, когда́ сын пел пе́сню",
+    "засмея́лся, когда́ уви́дел своё ста́рое фо́то"
+   ],
+   "must": [
+    "засмея"
+   ]
+  },
+  {
+   "ask": "Како́е де́ло вы хоти́те доде́лать на э́той неде́ле?",
+   "uz": "Shu hafta qaysi ishni bitirmoqchisiz?",
+   "frame": "На э́той неде́ле я хочу́ доде́лать ___.",
+   "hints": [
+    "ремо́нт на ку́хне, потому́ что ско́ро прие́дут го́сти",
+    "прое́кт, кото́рый на́чал в декабре́",
+    "прое́кт, кото́рый начала́ в декабре́"
+   ],
+   "must": [
+    "доделать"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Anna sizga bir kitob bergan edi. Bugun kafeda shu kitob haqida gaplashyapsiz.",
+  "you": "Siz: Annaning do'stisiz, “sen”lashasiz. Kitob yoqdimi yoki yo'qmi, o'zingiz hal qiling.",
+  "bot": "А́нна",
+  "turns": [
+   {
+    "bot": "Приве́т! Как тебе́ моя́ кни́га?",
+    "botUz": "Salom! Kitobim qalay, yoqdimi?",
+    "task": "Kitobni oxirigacha o'qidingizmi yoki tashladingizmi, o'zingiz tanlang. Sababini ayting.",
+    "a": "Я дочита́л её за два дня, она́ о́чень увлека́тельная.",
+    "alt": [
+     "Я её ещё не дочита́л, у меня́ бы́ло мно́го рабо́ты.",
+     "Я её ещё не дочита́ла, у меня́ бы́ло мно́го рабо́ты.",
+     "Я не дочита́л её, потому́ что она́ ску́чная.",
+     "Я не дочита́ла её, потому́ что она́ ску́чная.",
+     "О́чень интере́сная, я дочита́ла её вчера́.",
+     "О́чень понра́вилась!",
+     "Она́ мне не понра́вилась, сли́шком ску́чно.",
+     "Интере́сная кни́га, спаси́бо!",
+     "Хорошо́.",
+     "Хоро́шая!",
+     "Норма́льно.",
+     "Я ещё чита́ю.",
+     "Я не дочита́л, она́ ску́чная.",
+     "Я не дочита́ла, она́ ску́чная.",
+     "Я прочита́л полови́ну."
+    ],
+    "keys": [
+     "дочита|прочита|понрав|хорош|нормальн|интересн|скучн|увлек|читаю"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А что ты ду́маешь о гла́вном геро́е?",
+    "botUz": "Tushunarli. Bosh qahramon haqida nima deb o'ylaysan?",
+    "task": "Bosh qahramon sizga yoqdimi? Fikringizni ayting va sababini qo'shing.",
+    "a": "По-мо́ему, он че́стный и до́брый челове́к, но де́лает оши́бки.",
+    "alt": [
+     "Он мне не понра́вился, потому́ что он гру́бый.",
+     "По-мо́ему, он о́чень до́брый челове́к.",
+     "Мне он понра́вился, он интере́сный челове́к.",
+     "Он хоро́ший, но де́лает мно́го оши́бок.",
+     "Мне бы́ло его́ жаль.",
+     "Он стра́нный, я его́ не по́нял.",
+     "Он стра́нный, я его́ не поняла́.",
+     "По-мо́ему, он сла́бый челове́к.",
+     "Он у́мный, но о́чень одино́кий.",
+     "Он мне не нра́вится, он всех обма́нывает.",
+     "Я ду́маю, он прав.",
+     "Он похо́ж на меня́!",
+     "Он мне не понра́вился.",
+     "Не зна́ю.",
+     "Хоро́ший."
+    ],
+    "keys": [
+     "понрав|нрав|не знаю|по-моему|думаю|человек|хорош|добр|честн|умн|груб|жаль|стран|похож|интересн|скучн"
+    ]
+   },
+   {
+    "bot": "А я в конце́ да́же запла́кала. А ты?",
+    "botUz": "Men esa oxirida hatto yig'lab yubordim. Sen-chi?",
+    "task": "Kitob oxirida siz nima his qildingiz yoki nima qildingiz? Rostini ayting.",
+    "a": "Я не пла́кал, но пото́м до́лго молча́л и ду́мал.",
+    "alt": [
+     "Я не пла́кала, но пото́м до́лго молча́ла и ду́мала.",
+     "Я то́же.",
+     "Нет.",
+     "Я нет.",
+     "Не зна́ю.",
+     "Я то́же запла́кал.",
+     "Я то́же запла́кала.",
+     "А я засмея́лся!",
+     "А я засмея́лась!",
+     "Мне то́же бы́ло гру́стно.",
+     "Нет, мне бы́ло ску́чно.",
+     "Нет, я никогда́ не пла́чу.",
+     "Я не зна́ю, что бы́ло в конце́, я не дочита́л.",
+     "Я не зна́ю, что бы́ло в конце́, я не дочита́ла.",
+     "Мне бы́ло жаль геро́я."
+    ],
+    "keys": [
+     "нет|не знаю|плака|плачу|засмея|смея|грустн|скучн|молча|не дочита|весело|жаль|дума|тоже"
+    ]
+   },
+   {
+    "bot": "Есть фильм по э́той кни́ге. Посмо́трим его́ вме́сте?",
+    "botUz": "Bu kitob asosida film bor. Birga ko'ramizmi?",
+    "task": "Rozi bo'lib vaqt taklif qiling yoki rad etib, boshqa narsa taklif qiling.",
+    "a": "Дава́й! Я свобо́ден в суббо́ту ве́чером, приходи́ ко мне.",
+    "alt": [
+     "Дава́й! Я свобо́дна в суббо́ту ве́чером, приходи́ ко мне.",
+     "С удово́льствием! Приходи́ ко мне в воскресе́нье.",
+     "Дава́й!",
+     "Коне́чно!",
+     "Не могу́.",
+     "Нет, дава́й лу́чше пойдём в теа́тр.",
+     "Хорошо́.",
+     "Дава́й в воскресе́нье.",
+     "Хорошо́, приходи́ ко мне.",
+     "Дава́й, но снача́ла я дочита́ю кни́гу.",
+     "Нет, дава́й лу́чше посмо́трим коме́дию.",
+     "Нет, спаси́бо, дава́й лу́чше погуля́ем.",
+     "Извини́, на э́той неде́ле я за́нят.",
+     "Я уже́ ви́дел э́тот фильм, дава́й друго́й.",
+     "Я уже́ ви́дела э́тот фильм, дава́й друго́й."
+    ],
+    "keys": [
+     "давай|конечно|не могу|не хочу|удовольств|хорошо|лучше|извини|свобод|приход|завтра|суббот|воскрес|другой"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А ты лю́бишь чита́ть одну́ кни́гу два ра́за?",
+    "botUz": "Tushunarli. Bitta kitobni ikki marta o'qishni yaxshi ko'rasanmi?",
+    "task": "Qayta o'qiysizmi yoki yo'qmi? Qisqa sabab yoki misol ayting.",
+    "a": "Да, ле́том я перечита́л одну́ кни́гу и лу́чше её по́нял.",
+    "alt": [
+     "Да, ле́том я перечита́ла одну́ кни́гу и лу́чше её поняла́.",
+     "Коне́чно!",
+     "Да, о́чень люблю́.",
+     "Да.",
+     "Нет.",
+     "Нет, не люблю́.",
+     "Нет, э́то ску́чно.",
+     "Нет, я уже́ всё по́мню.",
+     "Нет, лу́чше прочита́ть но́вую кни́гу.",
+     "У меня́ ма́ло вре́мени.",
+     "Иногда́.",
+     "Да, е́сли кни́га хоро́шая.",
+     "Нет, одного́ ра́за хва́тит.",
+     "Я ре́дко перечи́тываю кни́ги."
+    ],
+    "keys": [
+     "перечит|помню|времени|хватит|конечно|иногда|редко|люблю|скучно|новую|да|нет"
+    ]
+   },
+   {
+    "bot": "Поня́тно. У меня́ до́ма мно́го книг. Что тебе́ дать?",
+    "botUz": "Tushunarli. Uyimda kitob ko'p. Senga nima beray?",
+    "task": "Roman yoki hikoyalar so'rang va nega ekanini ayting.",
+    "a": "Дай мне расска́зы, потому́ что их мо́жно чита́ть в метро́.",
+    "alt": [
+     "Лу́чше расска́зы, они́ коро́ткие.",
+     "Дай мне рома́н, я люблю́ дли́нные исто́рии.",
+     "Рома́н, пожа́луйста, я люблю́ больши́е кни́ги.",
+     "Рома́н, я люблю́ рома́ны.",
+     "Расска́зы.",
+     "Рома́н.",
+     "Мо́жно и рома́н, и расска́зы?",
+     "Я бы взял рома́н.",
+     "Я бы взяла́ рома́н.",
+     "Я бы взял расска́зы.",
+     "Я бы взяла́ расска́зы.",
+     "Дай рома́н, но не о́чень дли́нный.",
+     "Спаси́бо, но пока́ ничего́ не на́до."
+    ],
+    "keys": [
+     "рассказ|роман|короткие|длинн|не надо"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Bitta kitob, film yoki ish haqida aytib bering: boshladingiz, bitirdingizmi, qaytadan qildingizmi. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qanday kitob, film yoki ish edi",
+   "Oxirigacha yetdingizmi: дочита́л, досмотре́л, доде́лал",
+   "Nima qaytadan qilindi: переде́лал, переписа́л",
+   "Nima his qildingiz: засмея́лся, запла́кал",
+   "Kim bilan gaplashdingiz: поговори́ли"
+  ],
+  "model": "В январе́ у меня́ бы́ло мно́го рабо́ты. Я сде́лал большо́й отчёт, но И́горь Петро́вич нашёл в нём оши́бки. Мне пришло́сь {пере}де́лать две табли́цы и {пере}писа́ть нача́ло. К ве́черу я всё {до}де́лал. В суббо́ту я наконе́ц отдыха́л. А́нна дала́ мне увлека́тельный рома́н, и я {до}чита́л его́ за два дня. В одно́й главе́ я гро́мко {за}смея́лся, а в конце́ да́же {за}пла́кал. Пото́м я позвони́л А́нне, что́бы {по}говори́ть о кни́ге. Мы хоте́ли {по}говори́ть пять мину́т, а говори́ли час! Вре́мя прошло́ незаме́тно. Ле́том я обяза́тельно {пере}чита́ю э́тот рома́н. А каку́ю кни́гу неда́вно {до}чита́ли вы?",
+  "modelUz": "Yanvarda ishim ko'p edi. Katta hisobot qildim, lekin Igor Petrovich unda xatolar topdi. Ikkita jadvalni qaytadan qilishimga va boshini qaytadan yozishimga to'g'ri keldi. Kechgacha hammasini bitirdim. Shanba kuni nihoyat dam oldim. Anna menga maroqli roman berdi va uni ikki kunda o'qib bitirdim. Bir bobida qattiq kulib yubordim, oxirida esa hatto yig'lab yubordim. Keyin kitob haqida gaplashish uchun Annaga qo'ng'iroq qildim. Besh daqiqa gaplashmoqchi edik, bir soat gaplashibmiz! Vaqt bilinmay o'tdi. Yozda bu romanni albatta qayta o'qiyman. Siz yaqinda qaysi kitobni o'qib bitirdingiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Oxirigacha до-, qaytadan пере-: adashtirmadingizmi?",
+   "Birdan bo'lgan his: засмея́лся, запла́кал.",
+   "Biroz qilingan ish: поговори́ли, посиде́ли."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Я на́чал э́тот рома́н ле́том и то́лько вчера́ ___ его́.",
+   "opts": [
+    "заговори́л",
+    "дочита́л",
+    "помолча́л"
+   ],
+   "a": 1,
+   "why": "Oxiriga yetdi: дочита́л.",
+   "rule": 1
+  },
+  {
+   "q": "Рабо́та почти́ гото́ва, оста́лось чуть-чу́ть. Сего́дня я её ___.",
+   "opts": [
+    "доде́лаю",
+    "запла́чу",
+    "посижу́"
+   ],
+   "a": 0,
+   "why": "Ozgina qoldi: доде́лаю.",
+   "rule": 1
+  },
+  {
+   "q": "В письме́ мно́го оши́бок. ___ его́, пожа́луйста!",
+   "opts": [
+    "Дослу́шай",
+    "Помолчи́",
+    "Перепиши́"
+   ],
+   "a": 2,
+   "why": "Qaytadan yozish kerak: перепиши́.",
+   "rule": 2
+  },
+  {
+   "q": "“Qaytadan qildi” qaysi biri?",
+   "opts": [
+    "доде́лал",
+    "переде́лал",
+    "сде́лал"
+   ],
+   "a": 1,
+   "why": "пере- = qaytadan.",
+   "rule": 2
+  },
+  {
+   "q": "Она́ прочита́ла плоху́ю но́вость и ___.",
+   "opts": [
+    "запла́кала",
+    "пересчита́ла",
+    "досмотре́ла"
+   ],
+   "a": 0,
+   "why": "Birdan yig'lab yubordi: запла́кала.",
+   "rule": 3
+  },
+  {
+   "q": "Все молча́ли. Пе́рвым ___ дире́ктор.",
+   "opts": [
+    "перечита́л",
+    "досмотре́л",
+    "заговори́л"
+   ],
+   "a": 2,
+   "why": "Jimlikdan keyin gap boshladi: заговори́л.",
+   "rule": 3
+  },
+  {
+   "q": "Мы ___ в кафе́ полчаса́ и уе́хали домо́й.",
+   "opts": [
+    "посиде́ли",
+    "запла́кали",
+    "переде́лали"
+   ],
+   "a": 0,
+   "why": "Biroz, yarim soat: посиде́ли.",
+   "rule": 4
+  },
+  {
+   "q": "“Biroz jim turdi va javob berdi” qanday bo'ladi?",
+   "opts": [
+    "Он замолча́л и ушёл.",
+    "Он помолча́л и отве́тил.",
+    "Он молчи́т и отвеча́ет."
+   ],
+   "a": 1,
+   "why": "Biroz: помолча́л.",
+   "rule": 4
+  },
+  {
+   "q": "“Допе́ть пе́сню” nimani bildiradi?",
+   "opts": [
+    "qo'shiqni qayta kuylamoq",
+    "birdan kuylab yubormoq",
+    "qo'shiqni oxirigacha kuylamoq"
+   ],
+   "a": 2,
+   "why": "до- = oxirigacha, петь = kuylamoq.",
+   "rule": 5
+  },
+  {
+   "q": "“Пересмотре́ть фильм” nimani bildiradi?",
+   "opts": [
+    "filmni qayta ko'rmoq",
+    "filmni oxirigacha ko'rmoq",
+    "filmni biroz ko'rmoq"
+   ],
+   "a": 0,
+   "why": "пере- = qaytadan.",
+   "rule": 5
+  }
+ ]
+}

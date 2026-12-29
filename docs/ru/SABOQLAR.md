@@ -52,3 +52,5 @@
 45. **B1 faktlari (63-64):** dekabr. 63: Alining firmasi Moskvada ofis ochgani saytda chiqdi, ochilishga Toshkentdagi direktor kelgan, mijozlar ikki baravar ko'paygan, firmada 40 kishi (maqolada xato 100). 64: "Anna ketyapti" mish-mishini qo'shni ayol tarqatgan; Anna ota-onasinikiga ikki haftaga ketadi, yanvarda qaytadi, shartnomasi uzaytirilgan.
 
 46. **B1 muharriridan (61-62):** (a) bir navbatning namuna javobida boshqa navbatning qisqa javobi (за́втра, хорошо́) turmasin; (b) `alt` da bitta son bo'lsa, boshqa hamma son rad etiladi: soat/muddat erkin bo'lsa ko'p ishlatiladiganlarini yozing yoki vazifada aniq bering; (c) kalitda "отчёт" va "отве́т" kabi bir harf farqli so'zlar aralashadi.
+
+47. **B1 faktlari (65-66):** 65: yanvar; Anna Aliga roman bergan, u ikki kunda o'qib bitirib yig'lagan; Igor Petrovich hisobotda xato topgan, Ali qayta qilgan. 66: fevral; Igor Petrovich Aliga Moskvaga butunlay ko'chishni taklif qilgan, Olga "rozi bo'l" deydi, Farrux qarshi, Ali hali qaror qilmagan.
