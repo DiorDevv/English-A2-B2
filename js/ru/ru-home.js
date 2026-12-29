@@ -31,10 +31,11 @@ const RuHome=(function(){
     if(count)return{kind:'review',count};
     return{kind:'wait',lesson:lessonsOf(course).filter(l=>l.ready).pop()};
   }
-  /* Shu darsdan keyingi tayyor dars: avval undan keyin turgani, bo'lmasa oldin tashlab ketilgani. Yo'q bo'lsa null */
+  /* Natija ekrani uchun: shu darsdan KEYIN turgan, tugallanmagan birinchi tayyor dars. Oldin tashlab ketilgani taklif
+     qilinmaydi (uni bosh sahifa ko'rsatadi). Yo'q bo'lsa null */
   function after(course,sum,id){
-    const all=lessonsOf(course),at=all.findIndex(l=>same(l.id,id)),open=unfinished(course,sum).filter(l=>!same(l.id,id)&&!skipped(l.id));
-    return open.find(l=>all.indexOf(l)>at)||open[0]||null;
+    const all=lessonsOf(course),at=all.findIndex(l=>same(l.id,id)),open=unfinished(course,sum);
+    return at<0?null:open.find(l=>all.indexOf(l)>at&&!skipped(l.id))||null;
   }
 
   function hero(a){

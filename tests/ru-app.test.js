@@ -1,11 +1,25 @@
 // @vitest-environment node
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import fs from 'node:fs';
 import { loadApp, fakeServer, session, closeAll } from './helpers/load-app.js';
 
 /* Kurs tanlash (js/course.js), rus kursi manzillari, bosh sahifa va takrorlash (ru-app.js, ru-home.js).
    Dars ekranining o'zi bu yerda soxta: faqat mount/unmount chaqiruvlari yoziladi. */
 const lesson6 = JSON.parse(fs.readFileSync(new URL('../data/ru/lesson-6.json', import.meta.url)));
+/* Test kursi: tuzilishi haqiqiy course.json niki, tayyor darslarni test o'zi belgilaydi (odatda faqat 6). Shunda
+   saytda yangi dars ochilsa bu testlar o'zgarmaydi. ready=null: haqiqiy fayl o'z holicha */
+let ready;
+const readFile = fs.readFileSync.bind(fs);
+const realCourse = () => JSON.parse(readFile(new URL('../data/ru/course.json', import.meta.url), 'utf8'));
+beforeEach(() => {
+  ready = ['6'];
+  vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
+    if (!ready || !String(file).endsWith('data/ru/course.json')) return readFile(file, ...rest);
+    const course = realCourse();
+    course.stages[0].lessons.forEach(l => { l.ready = ready.includes(String(l.id)); });
+    return JSON.stringify(course);
+  });
+});
 const ruServer = accounts => {
   const s = fakeServer(accounts);
   s.ru = { data: {}, rev: 0 };
@@ -32,7 +46,7 @@ const hash = app => app.window.location.hash;
 const mounts = app => JSON.parse(app.run('JSON.stringify(mounts)'));
 const asked = app => !!$(app, '#courseModal');
 
-afterEach(closeAll);
+afterEach(() => { closeAll(); vi.restoreAllMocks(); });
 
 describe('kurs tanlash: ingliz sahifasi', () => {
   it('yangi o\'quvchidan bir marta so\'raladi, ingliz tanlansa oyna yopiladi va qayta chiqmaydi', async () => {
@@ -226,6 +240,14 @@ describe('ko\'p darsli kurs', () => {
     app.run('__o.onExit("next")'); await app.advance(300);
     expect(hash(app)).toBe('#bosh');
   });
+  it('oxirgi tayyor dars tugasa, oldin tashlab ketilgani "keyingi dars" bo\'lmaydi; bosh sahifa uni ko\'rsatadi', async () => {
+    const app = await many(['0a', '1', '6']);
+    await go(app, '#dars-6');
+    app.run('RuState.finish(6,90)');
+    expect(app.run('__o.next()')).toBeNull();
+    app.run('__o.onExit("next")'); await app.advance(300);
+    expect([hash(app), main(app)]).toEqual(['#bosh', '#dars-0a']);
+  });
   it('takror: 0a savoli, qoidadagi gap (qoida.0.s) va belgisiz zanjir; yuklanmagan dars xalaqit bermaydi', async () => {
     const app = await many(['0a', '6'], 'RuState.due=()=>[{id:"0a",key:"qoida.0.s"},{id:"0a",key:"zanjir.0.0"},{id:7,key:"test.0"}];RuState.review=()=>{};gone=["7"];');
     await go(app, '#takror');
@@ -243,6 +265,33 @@ describe('ko\'p darsli kurs', () => {
     const app = await many(['0a'], 'RuState.due=()=>[{id:7,key:"test.0"}];gone=["7"];');
     await go(app, '#takror');
     expect(text(app, 'h1')).toBe('Yuklab bo\'lmadi');
+  });
+});
+
+describe('haqiqiy course.json', () => {
+  it('yangi o\'quvchiga 0a, o\'tkazib yuborgach 1-dars; har tayyor dars ochiladi va savollari takrorlashda topiladi', async () => {
+    ready = null;
+    const app = await loadApp({ page: 'ru.html', server: ruServer(), storage: session(1) });
+    await app.advance(3000);
+    const main = () => $(app, '.ruh-go .btn').getAttribute('href');
+    expect(main()).toBe('#dars-0a');
+    await click(app, '[data-ru-act=skip]');
+    expect(main()).toBe('#dars-1');
+    const open = realCourse().stages[0].lessons.filter(l => l.ready);
+    expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(open.map(l => `#dars-${l.id}`));
+    for (const { id } of open) {
+      await go(app, `#dars-${id}`);
+      expect([hash(app), !!$(app, '.ru-lesson[data-step=kirish] .ru-next')], `${id}-dars`).toEqual([`#dars-${id}/kirish`, true]);
+      const L = app.window.__l = JSON.parse(readFile(new URL(`../data/ru/lesson-${id}.json`, import.meta.url), 'utf8'));
+      const keys = [...(L.drills || []).flatMap((d, g) => d.items.map((_, i) => `mashq.${g}.${i}`)), ...L.quiz.map((_, i) => `test.${i}`), ...L.words.map((_, i) => `sozlar.${i}`),
+        ...L.rules.flatMap((x, k) => [...(x.checks || []).map((_, i) => `qoida.${k}.${i}`), ...(x.say ? [`qoida.${k}.s`] : [])]), ...(L.chain || []).flatMap((c, z) => c.steps.map((_, i) => `zanjir.${z}.${i}`))];
+      const bad = keys.filter(k => {
+        const x = app.run(`RuApp.findItem(__l,${JSON.stringify(k)})`);
+        return !x || !(x.text || x.uz) || /[{}[\]]/.test([x.text, x.answer, x.uz, x.why, ...(x.opts || [])].join(' '));
+      });
+      expect(bad, `${id}-dars`).toEqual([]);
+    }
+    expect(app.errors).toEqual([]);
   });
 });
 
