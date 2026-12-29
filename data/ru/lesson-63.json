@@ -10,7 +10,7 @@
   "Yangilikni o'z so'zlaringiz bilan aytib berib, fikr bildirasiz"
  ],
  "intro": {
-  "scene": "Dekabr. Alining firmasi haqida yangilik chiqdi. Anna uni saytdan o'qib beryapti.",
+  "scene": "Dekabr. Alining firmasi haqida yangilik chiqdi. Anna uni saytdan o'qib beryapti. Maqoladagi uzun so'zlarni o'zingiz gapirishingiz shart emas: tanib, tushunsangiz yetadi.",
   "lines": [
    {
     "who": "A",
@@ -96,9 +96,9 @@
    "uzbek": {
     "uz": "ishla{yotgan} odam",
     "ru": "челове́к, рабо́та{ющий} здесь",
-    "note": "O'zbekcha “-ayotgan”ga juda o'xshaydi. Faqat taniymiz, o'zimiz кото́рый bilan aytamiz."
+    "note": "O'zbekcha “-ayotgan”ga juda o'xshaydi. O'zimiz esa кото́рый bilan aytamiz."
    },
-   "text": "Yangilikda кото́рый o'rniga bitta uzun so'z turadi. -щ- ni ko'rsangiz, bu hozirgi ish: рабо́тающий = кото́рый рабо́тает. Oxiri sifatdagidek o'zgaradi: -щий, -щая, -щие. Gapda buni ishlatish shart emas: ruslar ham suhbatda кото́рый deydi.",
+   "text": "Bu shakllarni gapirish shart emas, tanib tushunsangiz yetadi: ruslar ham suhbatda кото́рый deydi. Yangilikda esa uning o'rniga bitta uzun so'z turadi. -щ- ni ko'rsangiz, bu hozirgi ish: рабо́тающий = кото́рый рабо́тает. Oxiri sifatdagidek o'zgaradi: -щий, -щая, -щие.",
    "table": {
     "head": [
      "Yangilikda",

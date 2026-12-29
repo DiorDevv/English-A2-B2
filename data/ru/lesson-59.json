@@ -90,7 +90,7 @@
     "ru": "[у] дв{ух} друзе́й",
     "note": "O'zbekchada son o'zgarmaydi: “ikki do'stda”. Ruschada son ham, ot ham o'zgaradi."
    },
-   "text": "у, от, до, о́коло, для dan keyin ot bilan birga son ham “-ning” shaklini oladi: два → двух, три → трёх. 5 dan 20 gacha va 30 da -ь o'rniga -и: пять → пяти́, во́семь → восьми́. Urg'u oxiriga o'tadi, faqat 11-19 da joyida qoladi: оди́ннадцати. “-da” ma'nosida ham son shu shaklda: в двух за́лах.",
+   "text": "у, от, до, о́коло, для dan keyin son ham “-ning” shaklini oladi: два → двух, три → трёх. -ь li sonlarda -и chiqadi: пять → пяти́, во́семь → восьми́. Urg'u oxirida, faqat 11-19 da joyida: оди́ннадцати. “-da” ma'nosida ham shu shakl: в двух за́лах.",
    "table": {
     "head": [
      "Nechta?",
@@ -102,16 +102,8 @@
       "[у] дв{ух} друзе́й"
      ],
      [
-      "две сестры́",
-      "[у] дв{ух} сестёр"
-     ],
-     [
       "три ме́сяца",
       "[о́коло] тр{ёх} ме́сяцев"
-     ],
-     [
-      "четы́ре го́да",
-      "[о́коло] четыр{ёх} лет"
      ],
      [
       "пять мину́т",
@@ -184,7 +176,7 @@
     "ru": "[с] дв{умя́} друзья́ми",
     "note": "Son ham, ot ham bitta savolga javob beradi: kim bilan?"
    },
-   "text": "“Kimga?” desangiz, sonning oxiri otga qofiyadosh: двум друзья́м, трём сёстрам. “Kim bilan?” desangiz, oxiri -мя: двумя́, тремя́. -ь li sonlar “-ga” da 1-kartadagidek qoladi (пяти́), “bilan” da esa -ью oladi: пятью́. Jadvalning har qatori bitta son.",
+   "text": "“Kimga?” desangiz, son oxiri -м: двум, трём. “Kim bilan?” desangiz, -мя: двумя́, тремя́. -ь li sonlar “-ga” da ham пяти́ bo'ladi, “bilan” da esa пятью́. Jadvalning har qatori bitta son.",
    "table": {
     "head": [
      "-ning, -da",
@@ -275,7 +267,7 @@
     "ru": "[с] девят{и́} [до] пят{и́}",
     "note": "16-darsda yodlagan “с девяти́ до шести́” mana shu qoida."
    },
-   "text": "“-dan ... -gacha” da ikkala son ham 1-kartadagi shaklda, часо́в ko'pincha aytilmaydi. “Soat uchga” desangiz, 54-darsdagi к va “-ga” shakli: к трём часа́м yoki к трём. Taxminan bo'lsa: о́коло двух. Soat birda son o'rniga час turadi: с ча́су, до ча́су. до ча́са ham to'g'ri.",
+   "text": "“-dan -gacha” da ikkala son ham 1-kartadagi shaklda. “Soat uchga” desangiz, 54-darsdagi к bilan: к трём часа́м yoki к трём. Taxminan bo'lsa: о́коло двух. Soat birda son o'rniga час turadi: с ча́су до двух.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -285,10 +277,6 @@
      [
       "to'qqizdan beshgacha",
       "[с] девят{и́} [до] пят{и́}"
-     ],
-     [
-      "o'ndan yettigacha",
-      "[с] десят{и́} [до] сем{и́}"
      ],
      [
       "birdan ikkigacha",
@@ -363,7 +351,7 @@
     "ru": "мы ходи́ли втро{ём}",
     "note": "O'zbekchada ham odam uchun alohida son bor: ikkovlon, uchovlon."
    },
-   "text": "Bolalar odatda shunday sanaladi: дво́е дете́й, тро́е дете́й. Erkaklar haqida ikki xil aytish mumkin: три дру́га, тро́е друзе́й. Ayollar haqida faqat две, три: три сестры́. “Birga” desangiz: вдвоём, втроём. “Ikkalasi ham” = о́ба, ayol rodida о́бе, keyin ot два, две dan keyingidek: о́ба бра́та.",
+   "text": "Bolalar odatda shunday sanaladi: дво́е, тро́е дете́й. Erkaklarda ikki xil: три дру́га, тро́е друзе́й. Ayollarda faqat три сестры́. “Birga” desangiz: вдвоём, втроём. “Ikkalasi ham” = о́ба бра́та, ayol rodida о́бе сестры́.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -377,10 +365,6 @@
      [
       "uchta do'st",
       "тро́{е} друзе́й"
-     ],
-     [
-      "biz uch kishimiz",
-      "нас тро́{е}"
      ],
      [
       "ikkovlon, uchovlon",
@@ -457,7 +441,7 @@
     "ru": "{всю} неде́лю",
     "note": "11-darsda yodlagan весь день ham shu so'z."
    },
-   "text": "“Butun” otning rodiga moslashadi: весь го́род, вся страна́, всё село́. “Qancha vaqt?” desangiz, “-ni” shakli keladi: весь день, всю ночь, всё ле́то. “-da” uchun oldidan во: во всём го́роде. Ayol rodida “-ning, -da, -ga, bilan” uchun shakl bitta: для всей семьи́, со всей семьёй.",
+   "text": "“Butun” otga moslashadi: весь го́род, вся страна́, всё село́. “Qancha vaqt?” desangiz, “-ni” shakli: весь день, всю ночь. “-da” uchun oldidan во: во всём го́роде. Ayol rodida boshqa hamma shakl bitta: для всей семьи́, со всей семьёй.",
    "table": {
     "head": [
      "Kim? Nima?",
@@ -541,7 +525,7 @@
     "ru": "спаси́бо вс{ем}",
     "note": "O'zbekchada hamma biladi (birlik), ruschada ko'plik: все зна́ют."
    },
-   "text": "Odamlar haqida все deymiz, fe'l ko'plikda: все пришли́. U они́ kabi o'zgaradi: у них → у всех, им → всем, с ни́ми → со все́ми. Narsalar haqida всё, fe'l birlikda: всё гото́во. “Hammasi haqida” = обо всём. Har birini alohida aytsangiz, ка́ждый va birlik: ка́ждый гость.",
+   "text": "Odamlar haqida все, fe'l ko'plikda: все пришли́. U они́ kabi o'zgaradi: у них → у всех, им → всем, с ни́ми → со все́ми. Narsalar haqida всё, fe'l birlikda: всё гото́во.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -557,28 +541,16 @@
       "[у] вс{ех} есть"
      ],
      [
-      "hammaga",
-      "вс{ем}"
-     ],
-     [
       "hamma bilan",
       "[со] вс{е́ми}"
      ],
      [
       "hammasi tayyor",
       "{всё} гото́во"
-     ],
-     [
-      "hammasi haqida",
-      "[обо] вс{ём}"
      ]
     ]
    },
    "examples": [
-    {
-     "ru": "{Все} лю́бят пра́здники.",
-     "uz": "Hamma bayramlarni yaxshi ko'radi."
-    },
     {
      "ru": "[У] вс{ех} есть телефо́н.",
      "uz": "Hammada telefon bor."
@@ -588,7 +560,7 @@
      "uz": "Biz hamma narsa haqida gaplashdik."
     }
    ],
-   "warn": "“Все зна́ет” xato: hamma = ko'p odam, все зна́ют. Он всё зна́ет esa boshqa gap: u hamma narsani biladi.",
+   "warn": "“Все зна́ет” xato: hamma = ko'p odam, все зна́ют.",
    "checks": [
     {
      "q": "___ уже́ пришли́, мо́жно начина́ть.",
