@@ -434,15 +434,15 @@
      "uz": "Birga ishlaydigan do'stim",
      "rule": "кото́рый turli shaklda",
      "can": "Odam va narsani aniq tasvirlaysiz, ish suhbatidan o'tasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 46,
      "title": "Пока́, по́сле того́ как, хотя́",
-     "uz": "Ekan, -gandan keyin, -sa ham",
+     "uz": "-ayotganda, -gandan keyin, -sa ham",
      "rule": "Voqeani bog'lash",
      "can": "Voqeani boshidan oxirigacha aytib berasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 47,
@@ -450,7 +450,7 @@
      "uz": "Roziman, mamnunman, tayyorman",
      "rule": "Qisqa sifatlar va dalil",
      "can": "Fikringizni himoya qilasiz, muammoni hal qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 48,
@@ -458,7 +458,7 @@
      "uz": "Hamma narsa haqida suhbat",
      "rule": "A2 yakuni",
      "can": "Ish, shifokor, xizmat va bayramda bemalol gaplashasiz",
-     "ready": false
+     "ready": true
     }
    ],
    "blocks": [
