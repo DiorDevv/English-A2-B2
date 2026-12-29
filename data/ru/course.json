@@ -370,7 +370,7 @@
      "uz": "Do'konlarda, do'stlar bilan",
      "rule": "Ko'plikda \"-da\", \"-ga\", \"bilan\"",
      "can": "Odatlar, an'analar va joylar haqida gapirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 38,
@@ -378,7 +378,7 @@
      "uz": "Boshladim, unutdim",
      "rule": "Ikkinchi fe'lni tanlash",
      "can": "Nimani boshlaganingiz, ulgurmaganingiz va qilishingiz kerakligini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 39,
