@@ -576,11 +576,12 @@ natija(){
   const t=load('test'),Q=listOf('quiz'),rec=RuState.lesson(L.id);
   if(t.score==null&&!rec.done)return{at:{name:'',num:'',part:0},html:split(h1('Natija testdan keyin chiqadi')+hint(`Avval ${Q.length} savollik testni topshiring.`),'',btn("Testga o'tish",'test')),on:{test(){go('test')}}};
   const nx=opt.next?.(),score=t.score??rec.score,ok=score>=PASS,bad=Q.filter((q,i)=>t.a&&t.a[i]!=null&&t.a[i]!==q.a),weak=Object.values(rec.ans||{}).filter(v=>v==='2').length;
-  return{at:{name:'Natija',num:'',part:1},html:split(`<div class="ru-res ${ok?'is-ok':'is-bad'}"><p class="ru-score"><b class="num">${score}</b><span>%</span></p>${h1(ok?'Dars tugadi':`O'tish uchun ${PASS}% kerak`)}</div>
+  const up=nx?.level; // keyingi dars boshqa darajada: bu daraja tugadi
+  return{at:{name:'Natija',num:'',part:1},html:split(`<div class="ru-res ${ok?'is-ok':'is-bad'}"><p class="ru-score"><b class="num">${score}</b><span>%</span></p>${h1(ok?(up?`${esc(L.level)} darajasining oxirgi darsi tugadi`:'Dars tugadi'):`O'tish uchun ${PASS}% kerak`)}</div>
     ${ok?`<div class="ru-q"></div><h2>Endi ayta olasiz</h2><ul class="ru-can">${listOf('goals').map(g=>`<li>${icon('check')}<span>${mix(g)}</span></li>`).join('')}</ul>`:''}
     ${bad.length?`<div class="ru-q"></div><h2>Testdagi xatolar</h2><ol class="ru-miss">${bad.map(q=>`<li><p class="ru-q">${mix(q.q,q.opts[q.a])}</p><p class="ru-t">${mix(q.opts[q.a])}</p><p class="ru-why">${mix(q.why)}</p>${L.rules[ruleAt(q)]?text(`${ruleAt(q)+1}-qoidani ochish`,'rule',`data-i="${ruleAt(q)}"`):''}</li>`).join('')}</ol>`:''}`,
     `<h2>Keyingi qadam</h2>${hint(ok?(weak?`${weak} ta savol ertaga takrorlashda chiqadi. Keyin hikoyangizni yana bir marta ayting.`:'Ertaga hikoyangizni qaramay yana bir marta ayting.'):"Xato ketgan qoidalarni o'qing, keyin testni qayta topshiring.")}`,
-    ok?(nx?btn(`<span>Keyingi dars: <span lang="ru">${st(nx.title)}</span></span>`,'nextlesson')+second('Bosh sahifaga','exit'):btn('Bosh sahifaga','exit'))+text('Testni qayta topshirish','retry'):btn('Testni qayta topshirish','retry')),
+    ok?(nx?btn(`<span>${up?`Endi ${esc(up)}`:'Keyingi dars'}: <span lang="ru">${st(nx.title)}</span></span>`,'nextlesson')+second('Bosh sahifaga','exit'):btn('Bosh sahifaga','exit'))+text('Testni qayta topshirish','retry'):btn('Testni qayta topshirish','retry')),
     on:{retry,nextlesson(){shellActs.exit('next')},rule(el){openRule(+el.dataset.i)}}};
 }
 };

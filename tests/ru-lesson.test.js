@@ -547,6 +547,13 @@ describe('sabab va keyingi dars', () => {
     show(90, nx); act(app, 'exit'); expect(app.run('JSON.stringify(__out)')).toBe('[null]');
     show(90, 'null'); expect($(app, '.ru-next').textContent).toBe('Bosh sahifaga');
     show(50, nx); expect($(app, '.ru-next').textContent).toBe('Testni qayta topshirish');
+    show(90, nx); expect(h1(app)).toBe('Dars tugadi');
+    // Keyingi dars boshqa darajada: nomlar data'dan
+    const up = "{id:25,label:'25-dars',title:'Но́вый го́род',level:'B7'}";
+    show(90, up);
+    expect([h1(app), $(app, '.ru-next').textContent]).toEqual(['A1 darajasining oxirgi darsi tugadi', 'Endi B7: Но́вый го́род']);
+    main(app); expect(app.run('__out.join()')).toBe('next');
+    show(50, up); expect([h1(app), $(app, '.ru-next').textContent]).toEqual(["O'tish uchun 80% kerak", 'Testni qayta topshirish']);
   });
 });
 
