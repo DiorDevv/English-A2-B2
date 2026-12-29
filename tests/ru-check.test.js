@@ -72,6 +72,27 @@ describe('check: to\'g\'ri javob rad etilmaydi', () => {
     expect(check('Один книга', 'Одна́ кни́га.').tip).toMatch(/ayol jinsida.*Одна́/);
     expect(check('5 рубль', 'Пять рубле́й.')).toMatchObject({ tip: expect.stringMatching(/5 va undan katta.*Пять рубле́й/), diff: { given: [{ t: '5', off: false }, { t: 'рубль', off: true }] } });
   });
+  describe('suhbatda o\'z ismi', () => {
+    const turn = { a: 'Здра́вствуйте! Меня́ зову́т Али́.', alt: ['Меня́ зову́т Али́.', 'Я Али́.', 'Здра́вствуйте! Я Али́.', 'Али́.'], keys: ['али'], bot: 'Здра́вствуйте! Я И́горь. А как вас зову́т?' };
+    const both = x => [json(R.check(x, turn)).ok, json(R.heard(x, turn)).ok];
+    it.each(['Здравствуйте! Меня зовут Дильшод', 'меня зовут малика', 'Здравствуйте! Я Мурат', 'Я Малика Каримова', 'Меня зовут Дильшод Каримов', 'меня зовут али каримов', 'Дильшод', 'Меня зовут Али', 'Меня зовут Игорь'])('%s', x => {
+      expect(both(x)).toEqual([true, true]);
+    });
+    it('salomlashish boshqacha bo\'lsa ham tushunarli', () => { for (const x of ['Привет, я Малика', 'Здравствуйте! Нигора']) expect(R.heard(x, turn).ok).toBe(true); });
+    it('faqat "Меня́ зову́т ..." kutilganda ham "Я Мали́ка" tushunarli, takror esa yo\'q', () => {
+      const called = { a: 'Меня́ зову́т Али́.', alt: [], keys: ['меня', 'зовут'], bot: 'Здра́вствуйте! Я Ви́ктор. А как вас зову́т?' };
+      for (const x of ['Я Малика', 'Привет, я Дильшод', 'Мурат', 'я али']) expect([x, R.heard(x, called).ok]).toEqual([x, true]);
+      for (const x of ['Я Виктор', 'Здравствуйте! Я Виктор', 'А как вас зовут', 'я врач']) expect([x, R.heard(x, called).ok]).toEqual([x, false]);
+      expect(R.check('Я Малика', called).ok).toBe(false); // yozma to'liq moslik emas, ekranda "Tushunarli" bo'lib chiqadi
+    });
+    it.each(['Здравствуйте! Я Игорь', 'Здравствуйте', 'А как вас зовут', 'Здравствуйте! Я Игорь. А как вас зовут?', 'я студент', 'я работаю', 'меня зовут', 'я здесь', 'Он Дильшод', 'я родился в Самарканде', 'я каждый день учу слова', 'Извините'])('rad: %s', x => {
+      expect(json(R.heard(x, turn)).ok).toBe(false);
+    });
+    it('suhbatdan tashqarida va boshqa joyda ism erkin emas', () => {
+      expect(check('Меня зовут Дильшод', 'Меня́ зову́т Али́.').ok).toBe(false);
+      expect(heard('нет я врач', 'Нет, я продаве́ц.', { keys: ['нет', 'продавец'], bot: 'О́чень прия́тно, Али́! Вы студе́нт?' }).ok).toBe(false);
+    });
+  });
   it('"не был" va "не́ был" teng', () => {
     for (const [given, a] of [['Я не был дома', 'Я не́ был до́ма.'], ['Я не́ был до́ма', 'Я не был до́ма.'], ['Его не было', 'Его́ не́ было.'], ['Мы не́ были дома', 'Мы не́ были до́ма.']]) {
       expect(check(given, a).ok).toBe(true);
@@ -105,7 +126,7 @@ describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
     ['Я работаю в школу', WORK, /-da ma'nosi kerak: в шко́ле/],
     ['Я живу в Ташкент', LIVE, /-da ma'nosi kerak: в Ташке́нте/],
     ['Я живу в Россие', 'Я живу́ в Росси́и.', /-ии oladi: в Росси́и/],
-    ['Я иду в школе', 'Я иду́ в шко́лу.', /-ga ma'nosi kerak.*в шко́лу/],
+    ['Я иду в школе', 'Я иду́ в шко́лу.', /Qayerga\? savoliga.*в шко́лу/],
     ['Я живу на Ташкенте', LIVE, /«в» kerak, «на» emas: в Ташке́нте/],
     ['Я в работе', 'Я на рабо́те.', /«на» kerak, «в» emas: на рабо́те/],
     ['Я живу Ташкенте', LIVE, /«в» tushib qolgan: в Ташке́нте/],
@@ -166,6 +187,32 @@ describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
     expect(r.ok).toBe(false);
     expect(r.tip).toMatch(tip);
   });
+  it.each([
+    ['Мы идём в Самарканд', 'Мы е́дем в Самарка́нд.', /«е́дем».*Piyoda: идти́, ulovda: е́хать/],
+    ['Он едет домой', 'Он идёт домо́й.', /«идёт».*Piyoda/],
+    ['Я еду в школу', 'Я иду́ в шко́лу.', /«иду́».*Piyoda/],
+    ['Я иду в школу каждый день', 'Я хожу́ в шко́лу ка́ждый день.', /«хожу́».*Hozir bir tomonga.*Doim/],
+    ['Я езжу сейчас домой', 'Я е́ду сейча́с домо́й.', /«е́ду».*Hozir bir tomonga/],
+    ['Я иду на рынке', 'Я иду́ на ры́нок.', /Qayerga\? savoliga.*на ры́нок/],
+    ['Мы едем в России', 'Мы е́дем в Росси́ю.', /Qayerga\? savoliga.*в Росси́ю/],
+    ['Я иду дома', 'Я иду́ домо́й.', /Qayerga\? savoliga: «домо́й».*До́ма = uyda/],
+    ['Я иду в дом', 'Я иду́ домо́й.', /Qayerga\? savoliga: «домо́й»/],
+    ['Я сейчас домой', 'Я сейча́с до́ма.', /Qayerda\? savoliga: «до́ма»/],
+    ['Где ты идёшь?', 'Куда́ ты идёшь?', /куда́ = qayerga/],
+    ['Это брата книга', 'Э́то кни́га бра́та.', /teskari.*кни́га бра́та/],
+    ['Это директора кабинет', 'Э́то кабине́т дире́ктора.', /teskari.*кабине́т дире́ктора/],
+    ['Я из Ташкент', 'Я из Ташке́нта.', /«из» dan keyin.*из Ташке́нта/],
+    ['Завтра я буду работаю', 'За́втра я бу́ду рабо́тать.', /«бу́ду» dan keyin.*рабо́тать/],
+    ['Я буду сделать это', 'Я бу́ду де́лать э́то.', /jarayon fe'li.*де́лать/],
+  ])('yo\'l, egalik, kelasi zamon: %s', (given, a, tip) => {
+    const r = check(given, a);
+    expect(r).toMatchObject({ ok: false, near: false });
+    expect(r.tip).toMatch(tip);
+  });
+  it('tartib boshqa bo\'lsa, egalik deb aytilmaydi', () => {
+    for (const [given, a] of [['Это книга новая', 'Э́то но́вая кни́га.'], ['Анна вчера работала', 'А́нна рабо́тала вчера́.'], ['Я в Ташкенте живу', LIVE]]) expect(check(given, a).tip).toMatch(/tartibi boshqacha/);
+    expect(check('Он идет дамой', 'Он идёт домо́й.')).toMatchObject({ near: true });
+  });
   it('sabab aniq bo\'lmasa, jim turadi', () => {
     for (const [given, a] of [['Я звоню брата', 'Я звоню́ бра́ту.'], ['Это стола', 'Э́то стол.'], ['Это школи', 'Э́то шко́ла.'], ['Я работаю в понедельнике', 'Я рабо́таю в понеде́льник.'],
       ['Книга мама', 'Кни́га ма́мы.'], ['В новый доме', 'В но́вом до́ме.'], ['Он хочу', 'Мы хоти́м.']]) {
@@ -216,6 +263,11 @@ describe('order', () => {
   it('bosh harf birinchi so\'zni aytib qo\'ymaydi, atoqli ot o\'z holida', () => {
     expect(json(R.order(LIVE))).toEqual(expect.arrayContaining(['я', 'Ташке́нте']));
     expect(json(R.order('Али́ рабо́тает здесь.'))).toContain('Али́');
+  });
+  it('alt berilsa, boshlang\'ich tartib unga ham teng emas', () => {
+    const a = 'За́втра я позвоню́ ему́', alt = ['Я позвоню́ ему́ за́втра', 'Я ему́ за́втра позвоню́', 'За́втра я ему́ позвоню́', 'Я за́втра позвоню́ ему́', 'Я ему́ позвоню́ за́втра', 'Я за́втра ему́ позвоню́'];
+    const words = json(R.order(a, ['его́'], alt)).filter(w => R.norm(w) !== 'его').join(' ');
+    expect([a, ...alt].map(R.norm)).not.toContain(R.norm(words));
   });
   it('bitta so\'z ham yiqitmaydi', () => { expect(json(R.order('Да.'))).toEqual(['да']); });
 });

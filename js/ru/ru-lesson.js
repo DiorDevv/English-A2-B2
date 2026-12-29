@@ -338,7 +338,7 @@ mashq(d){
       const w=RuCheck.norm(v),end=stem&&w.startsWith(stem)?w.slice(stem.length):v.replace(/^-/,''),full=a+end+b,res=RuCheck.check(v,it);
       answer({...res,near:false,diff:RuCheck.check(full,{a:it.full}).diff},full,{end})};
   }else if(type==='order'){
-    const bank=RuCheck.order(it.a,it.extra||[]),pick=d.pick=d.pick||[],word=(i,act)=>`<button type="button" class="ru-word" lang="ru" data-act="${act}" data-i="${i}"${act==='put'&&pick.includes(i)?' disabled':''}>${st(bank[i])}</button>`;
+    const bank=RuCheck.order(it.a,it.extra||[],it.alt),pick=d.pick=d.pick||[],word=(i,act)=>`<button type="button" class="ru-word" lang="ru" data-act="${act}" data-i="${i}"${act==='put'&&pick.includes(i)?' disabled':''}>${st(bank[i])}</button>`;
     body=`<p class="ru-q" tabindex="-1" ${cur?'':'data-focus'}>${esc(it.uz)}</p>${cur?'':`<div class="ru-ord" role="group" aria-label="Siz tuzgan gap. So'zni bossangiz qaytadi">${pick.map(i=>word(i,'take')).join('')}</div><div class="ru-bank" role="group" aria-label="So'zlar">${bank.map((_,i)=>word(i,'put')).join('')}</div>`}`;
     const move=(i,act)=>{act==='put'?pick.push(i):pick.splice(pick.indexOf(i),1);save();draw(true);
       (act==='put'?$(`.ru-bank [data-i="${i}"]~:not(:disabled)`)||$('.ru-bank :not(:disabled)')||$('.ru-next'):$(`.ru-bank [data-i="${i}"]`))?.focus({preventScroll:true});

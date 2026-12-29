@@ -30,6 +30,7 @@ function stressErrors(raw) {
     const w = m[0], before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
     if (before === '_' || after === '_' || (/[-–]/.test(before || '') && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index - 2] || ''))) continue;
     if (after === '-' && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index + w.length + 1] || '')) continue;
+    if (/^обо$/i.test(w)) continue; // "обо мне": predlog urg'usiz
     const vowels = (w.match(VOWEL) || []).length, marks = (w.match(/\u0301/g) || []).length;
     if (/(^|[^аеёиоуыэюя])\u0301/i.test(w)) out.push(`${w}: urg'u unlida emas`);
     else if (vowels > 1 && marks !== 1 && !(marks === 0 && /ё/i.test(w))) out.push(`${w}: urg'u ${marks} ta`);
@@ -206,7 +207,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
 
     it('gap tuzish: so\'zlar boshida to\'g\'ri tartibda emas, ortiqcha so\'z javobda yo\'q', () => {
       expect(bad(drill('order'), q => {
-        const words = R.order(q.a, q.extra || []), n = R.norm(q.a).split(' ').length;
+        const words = R.order(q.a, q.extra || [], q.alt), n = R.norm(q.a).split(' ').length;
         return words.length > 1 && !ok(words.join(' '), q) && !ok(words.slice(0, words.length - (q.extra || []).length).join(' '), q)
           && R.norm(words.join(' ')).split(' ').length === n + R.norm((q.extra || []).join(' ')).split(' ').filter(Boolean).length;
       })).toEqual([]);
@@ -217,8 +218,8 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
       expect(bad(drill('listen'), q => R.heard(R.plain(q.a), q).ok && !R.heard('', q).ok)).toEqual([]);
       expect(bad(turns, t => Array.isArray(t.keys) && t.keys.every(text))).toEqual([]);
       expect(bad(turns, t => [t.a, ...(t.alt || [])].every(x => R.heard(R.plain(x).toLowerCase(), t).ok))).toEqual([]);
-      /* Suhbatdosh gapini (butun yoki bo'lagini) takrorlash javob emas; bot berilmasa ham */
-      expect(turns.flatMap(t => [t.bot, ...t.bot.split(/[.!?]+/)].filter(x => R.norm(x) && (R.heard(R.plain(x), t).ok || R.heard(R.plain(x), { a: t.a, alt: t.alt, keys: t.keys }).ok)).map(x => `${t.id}: ${x}`))).toEqual([]);
+      /* Suhbatdosh gapini (butun yoki bo'lagini) takrorlash javob emas (ekran navbat obyektini bot bilan to'liq beradi) */
+      expect(turns.flatMap(t => [t.bot, ...t.bot.split(/[.!?]+/)].filter(x => R.norm(x) && R.heard(R.plain(x), t).ok).map(x => `${t.id}: ${x}`))).toEqual([]);
       expect(turns.flatMap(t => turns.filter(o => o !== t && o.talk === t.talk && R.norm(o.a) !== R.norm(t.a) && R.heard(R.plain(o.a), t).ok).map(o => `${t.id}: ${o.a}`))).toEqual([]);
     });
 
