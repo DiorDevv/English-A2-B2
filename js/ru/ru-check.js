@@ -513,6 +513,7 @@ function endingTip(g,r,i,j){
     const lack=words.includes('у')||r.list.slice(j+1,j+4).some(x=>/[аяыи]$/.test(x.w)&&!WORDS_ALONE.has(x.w)&&!/ли$/.test(x.w));
     if(lack)return`Yo'q narsa haqida doim ${b==='было'?'«не́ было»':'«не бу́дет»'}, narsaning rodi va soniga qaramaydi.`;
   }
+  if(a==='всё'&&b==='все')return`«Все» — hammasi, ko'plik: все друзья́. «Всё» — hamma narsa. Bu yerda «${right}».`;
   if(Object.hasOwn(OBLIQUE,b)&&!(at>=0&&/^(из|от|до|без|для|у|с|со|около|после)$/.test(words[at])&&/и$/.test(b)))return'';
   /* "сде́лала — сде́лана", "закры́л — закры́т": ega va ish almashadi, imlo emas */
   if((/(а|я|е)н[аоы]?$/.test(b)||/(кры|мы|би|ня|зя|де)т[аоы]?$/.test(b))&&/л[аои]?$/.test(a)&&samePrefix(a,b)>=Math.max(3,b.replace(/[аоы]$/,'').length-1))return'';
@@ -814,7 +815,7 @@ function check(given,{a,alt=[],q,full,bot}={}){
     if(possess(norm(String(a??'')))&&joined({list:ownSwap(mine.list,r)})===joined(r))return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(a).shown.map(t=>({t,off:false}))},tip:''};
   }
   const accepted=[...answers,...wholeForms(q,full,String(a??''))];
-  const hit=key&&accepted.find(x=>{const r=tokens(x);if(joined(r)===key)return true;const mine=joined(adapt(g,r));return mine===joined(r)||(r.list.some(y=>y.w==='бы')&&wouldForms(r).includes(mine))});
+  const hit=key&&accepted.find(x=>{const r=tokens(x);if(joined(r)===key&&!allClash(g,r).length)return true;const mine=joined(adapt(g,r));return mine===joined(r)||(r.list.some(y=>y.w==='бы')&&wouldForms(r).includes(mine))});
   if(hit)return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(hit).shown.map(t=>({t,off:false}))},tip:''};
   if(!key||!answers.length)return{ok:false,near:false,diff:{given:[],right:tokens(answers[0]).shown.map(t=>({t,off:true}))},tip:'Javob hali yozilmagan.'};
 
@@ -831,6 +832,7 @@ function check(given,{a,alt=[],q,full,bot}={}){
     const g2=tokens(q.replace(BLANK,bare(text))),r2=tokens(full||q.replace(BLANK,bare(a)));
     return{ok:false,near:false,diff,tip:explain(g2,r2,align(g2.list,r2.list).ops).tip};
   }
+  if(mine.tip)return{ok:false,near:false,diff,tip:mine.tip};
   const {tip,grammar}=explain(mine,r,al.ops);
   return{ok:false,near:!grammar&&far===1&&joined(r).length>2,diff,tip};
 }
@@ -988,6 +990,7 @@ const nobody=t=>{const k=t.findIndex((x,n)=>/^н[еи]$/.test(x.w)&&PREPS.has(t[
 const OWNERS={'я':'мо','ты':'тво','мы':'наш','вы':'ваш'},TO_OWNER={'мне':'я','тебе':'ты','нам':'мы','вам':'вы'};
 const possess=w=>{const m=w.match(/^(мо|тво|сво)(й|я|е|и|его|ей|ему|им|ем|ю|их|ими)$/)||w.match(/^(наш|ваш)(|а|е|и|его|ей|ему|им|ем|у|их|ими)$/);return m&&{who:m[1],end:{'':'й','а':'я','у':'ю'}[m[2]]??m[2]}};
 const possessive=(who,end)=>who+(/ш$/.test(who)?{'й':'','я':'а','ю':'у'}[end]??end:end);
+const stressed=(who,end)=>/ш$/.test(who)?who[0]+'а\u0301'+possessive(who,end).slice(2):possessive(who,end).replace(end==='ими'?/и/:/[еиюя](?=[^аеиоуюя]*$)|у$|о$/,'$&\u0301');
 /* Shu so'z turgan gap bo'lagining egasi: aniq bo'lmasa '' */
 function ownerAt(r,j){
   const stop=k=>/[,.!?;:—–]$/.test(r.shown[r.list[k].src])&&r.list[k+1]?.src!==r.list[k].src;
@@ -1009,7 +1012,7 @@ function ownerAt(r,j){
   if(!aspectOf(v)&&!moveOf(v)&&!/([аяе]ю|ешь|ишь|[аяе]ем)$/.test(v))return'';
   return/(ешь|ишь)$/.test(v)?'ты':/(ем|им)$/.test(v)?'мы':/[ую]$/.test(v)?'я':/[йи]$/.test(v)?'ты':'';
 }
-function ownSwap(list,r){
+function ownSwap(list,r,loose){
   if(!list.some(x=>possess(x.w)))return list;
   const out=[...list],near=(x,y)=>x&&y&&(x.w===y.w||(x.w.length>3&&samePrefix(x.w,y.w)>=3));
   r.list.forEach((y,j)=>{
@@ -1020,11 +1023,21 @@ function ownSwap(list,r){
     const have=possess(out[i].w),owner=ownerAt(r,j);
     if(owner&&OWNERS[owner]===(want.who==='сво'?have.who:want.who)){
       out[i]={...out[i],w:possessive(want.who,have.end)};
-      const p=out[i-1]?.w,q=r.list[j-1]?.w; // "со свое́й" = "с мое́й"
-      if((p==='со'&&q==='с'&&have.who==='сво')||(p==='с'&&q==='со'&&want.who==='сво'))out[i-1]={...out[i-1],w:q};
+      /* "со свое́й" = "с мое́й", lekin "с свое́й" va "со мое́й" xato (ovozda kechiriladi) */
+      const p=out[i-1]?.w,q=r.list[j-1]?.w,need=have.who==='сво'?'со':'с';
+      if(/^со?$/.test(p||'')&&/^со?$/.test(q||'')){
+        const fine=loose||p===need;
+        out[i-1]={...out[i-1],w:fine?q:q==='с'?'со':'с'};
+        if(!fine)out.tip=`Talaffuz qulay bo'lishi uchun bu yerda «${need}»: ${need} ${stressed(have.who,have.end)}.`;
+      }
     }
   });
   return out;
+}
+/* "всё" deb aniq yozilgan, kutilgani esa "все" (ko'plik). Aksi kechiriladi: ё o'rniga е yozish odatiy */
+function allClash(g,r){
+  const all=t=>t.list.filter(x=>x.w==='все'),raw=(t,x)=>plain(bare(t.shown[x.src])).toLowerCase(),G=all(g),W=all(r);
+  return G.length===W.length?G.filter((x,k)=>raw(g,x)==='всё'&&raw(r,W[k])==='все'):[];
 }
 function adapt(g,r,loose){
   const half=r.list.find(x=>/^пол/.test(x.w)&&Object.hasOwn(ORDINAL,x.w.slice(3)))?.w,n=half&&ORDINAL[half.slice(3)];
@@ -1040,12 +1053,14 @@ function adapt(g,r,loose){
     const i=hour?list.findIndex((x,q)=>x.w!==''&&/^\d{1,2}$/.test(x.w)&&list[q+1]?.w==='30'&&list[q+1].src===x.src&&Number(x.w)<25&&Number(x.w)%12===hour-1):-1;
     if(i>=0)list=[...list.slice(0,i),...(k>=0?[{...list[i],w:r.list[k].w},{...list[i],w:r.list[k+1].w}]:[{...list[i],w:half}]),...list.slice(i+2)];
   }
-  if(!g.asked)list=ownSwap(list,r);
+  if(!g.asked)list=ownSwap(list,r,loose);
+  const tip=list.tip;
+  if(!loose){const x=allClash({...g,list},r);if(x.length)list=list.map(y=>x.includes(y)?{...y,w:'всё'}:y)}
   if(list.some(x=>DIGIT.test(x.w)))list=obliqueDigits(list,r,loose);
   if(r.list.some(x=>x.w==='бы'))list=list.map(x=>x.w==='б'?{...x,w:'бы'}:x);
   if(loose)list=splitNot(list,r.list);
   const m=matchNumbers({...g,list},r,loose),oral=new Set(r.list.map(x=>x.w).filter((w,i,all)=>/ее$/.test(w)&&isCompare(w)&&!PREPS.has(all[i-1])));
-  return{...m,list:m.list.map(x=>/ей$/.test(x.w)&&oral.has(x.w.slice(0,-1)+'е')?{...x,w:x.w.slice(0,-1)+'е'}:x)};
+  return{...m,tip,list:m.list.map(x=>/ей$/.test(x.w)&&oral.has(x.w.slice(0,-1)+'е')?{...x,w:x.w.slice(0,-1)+'е'}:x)};
 }
 const FILLERS=/^(ну+|э+|а{2,}|э+м+|м+|хм+|вот|значит|типа|короче)$/;
 const sayTokens=text=>tokens(String(text??'').replace(/(\d)[ \u00A0](?=000(?!\d))/g,'$1'));
