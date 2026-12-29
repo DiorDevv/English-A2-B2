@@ -138,6 +138,8 @@ const RuApp=(function(){
         const at=RuHome.stageAt(course,n.id);
         return{id:n.id,label:RuHome.label(n.id),title:n.title,...(at!==RuHome.stageAt(course,r.id)?{level:course.stages[at].id}:{})};
       },
+      /* Darajaning oxirgi darsi: keyingi daraja hali ochilmagan bo'lsa ham natijada aytiladi */
+      last:(course.stages[RuHome.stageAt(course,r.id)]?.lessons||[]).at(-1)?.id===info.id,
       onExit(to){const n=to==='next'&&RuHome.after(course,RuState.summary(),r.id);go(n?lessonHash(n.id):'#bosh')}
     });
     first=false;

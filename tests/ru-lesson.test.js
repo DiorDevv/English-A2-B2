@@ -538,7 +538,7 @@ describe('sabab va keyingi dars', () => {
   it("o'tilgan darsda asosiy tugma keyingi darsga, u bo'lmasa bosh sahifaga", async () => {
     const app = await open('kirish');
     app.window.__S = JSON.stringify(L);
-    const show = (score, nx) => app.run(`RuLesson.unmount();RuState.draft(6,'test',{pos:0,v:{},score:${score}});window.__out=[];RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'natija',next:()=>(${nx}),onExit:x=>__out.push(x)})`);
+    const show = (score, nx, more = '') => app.run(`RuLesson.unmount();RuState.draft(6,'test',{pos:0,v:{},score:${score}});window.__out=[];RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'natija',next:()=>(${nx}),onExit:x=>__out.push(x)${more}})`);
     const nx = "{id:7,label:'7-dars',title:'Куда́?'}";
     show(90, nx);
     expect($(app, '.ru-next').textContent).toBe('Keyingi dars: Куда́?');
@@ -553,6 +553,9 @@ describe('sabab va keyingi dars', () => {
     show(90, up);
     expect([h1(app), $(app, '.ru-next').textContent]).toEqual(['A1 darajasining oxirgi darsi tugadi', 'Endi B7: Но́вый го́род']);
     main(app); expect(app.run('__out.join()')).toBe('next');
+    // Keyingi daraja hali yo'q: daraja tugagani baribir aytiladi
+    show(90, 'null', ',last:true');
+    expect([h1(app), $(app, '.ru-next').textContent]).toEqual(['A1 darajasining oxirgi darsi tugadi', 'Bosh sahifaga']);
     show(50, up); expect([h1(app), $(app, '.ru-next').textContent]).toEqual(["O'tish uchun 80% kerak", 'Testni qayta topshirish']);
   });
 });

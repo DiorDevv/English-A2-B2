@@ -244,6 +244,11 @@ describe('ko\'p darsli kurs', () => {
     app.run('__o.onExit("next")'); await app.advance(300);
     expect(hash(app)).toBe('#bosh');
   });
+  it('darajaning oxirgi darsi natija ekraniga aytiladi', async () => {
+    const app = await many(['23', '24']);
+    await go(app, '#dars-23'); expect(app.run('__o.last')).toBe(false);
+    await go(app, '#dars-24'); expect(app.run('__o.last')).toBe(true);
+  });
   it('oxirgi tayyor dars tugasa, oldin tashlab ketilgani "keyingi dars" bo\'lmaydi; bosh sahifa uni ko\'rsatadi', async () => {
     const app = await many(['0a', '1', '6']);
     await go(app, '#dars-6');
