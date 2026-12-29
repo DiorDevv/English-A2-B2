@@ -28,10 +28,11 @@ function stressErrors(raw) {
   const out = [];
   /* Chiziqchali so'z bitta so'z: кто́-то, како́й-нибудь, чуть-чу́ть */
   for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+(?:-[\u0400-\u04FF\u0301]+)*/g)) {
-    const w = m[0], parts = w.split('-').length, before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
+    const w = m[0], bits = w.split('-'), parts = bits.length, before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
     if (before === '_' || after === '_' || (/[-–]/.test(before || '') && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index - 2] || ''))) continue;
     if (after === '-' && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index + w.length + 1] || '')) continue;
     if (/^обо$/i.test(w)) continue; // "обо мне": predlog urg'usiz
+    if (parts > 1 && !/\u0301/.test(w) && bits.every(b => (b.match(VOWEL) || []).length < 2) && !/^[кч]то-/i.test(w)) continue; // А-Т-О-М, чуть-чуть: belgi ixtiyoriy
     const vowels = (w.match(VOWEL) || []).length, marks = (w.match(/\u0301/g) || []).length;
     if (/(^|[^аеёиоуыэюя])\u0301/i.test(w)) out.push(`${w}: urg'u unlida emas`);
     else if (vowels > 1 && (marks < 1 || marks > parts) && !(marks === 0 && /ё/i.test(w))) out.push(`${w}: urg'u ${marks} ta`);
