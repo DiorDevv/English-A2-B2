@@ -427,7 +427,7 @@ describe('haqiqiy dars ekrani bilan', () => {
     return app;
   };
   const next = app => click(app, '.ru-next');
-  const place = app => text(app, '.ru-meta .num');
+  const place = app => text(app, '.ru-line .num');
   const wrong = async (app, right) => click(app, `.option[data-i="${right ? 0 : 1}"]`);
 
   it('bosqich manzili, orqaga tugmasi, sahifa yangilanganda joyi, chiqish', async () => {
@@ -468,7 +468,7 @@ describe('haqiqiy dars ekrani bilan', () => {
     while (!$(app, '.option')) await next(app);
     await wrong(app, lesson6.rules[0].checks[0].a); keys.push('qoida.0.0');
     await go(app, '#dars-6/sozlar');
-    await click(app, '[data-act=show]'); await click(app, '[data-act=repeat]'); keys.push('sozlar.0');
+    await next(app); await click(app, '[data-act=skip]'); keys.push('sozlar.2'); // mashq 3-so'zdan boshlanadi: dastlabki 2 tasi yozishga
     await go(app, '#dars-6/mashq');
     for (const [g, d] of lesson6.drills.entries()) for (const i of d.items.keys()) {
       await click(app, '[data-act=skip]'); await next(app); keys.push(`mashq.${g}.${i}`);

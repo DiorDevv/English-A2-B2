@@ -76,6 +76,10 @@ const type = (app, v) => { const f = $(app, '.ru-in'); f.value = v; f.dispatchEv
 const press = (app, key, init = {}) => app.document.activeElement.dispatchEvent(Object.assign(new app.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init })));
 const state = app => JSON.parse(app.run('JSON.stringify(RuState.lesson(6))'));
 const fb = app => $(app, '.ru-fb');
+const num = app => $(app, '.ru-line .num').textContent;
+/* Qoidaning tekshiruv ekrani: k-savol, uning varianti va izohi */
+const item = (app, k) => $$(app, '.ru-check')[k];
+const tick = (app, k, i) => item(app, k).querySelector(`.option[data-i="${i}"]`).click();
 
 /* Mashqdagi ochiq savolga javob */
 function solve(app, { type: t, it }, ok = true) {
@@ -99,44 +103,50 @@ afterEach(async () => { await settle(); closeAll(); vi.restoreAllMocks(); });
 async function walk(app, L, fail) {
   const drills = drillsOf(L), talks = [].concat(L.talk || []), seq = [], see = () => { if (seq.at(-1) !== step(app)) seq.push(step(app)); };
   const ok = where => expect([where, fb(app)?.className]).toEqual([where, 'ru-fb is-ok']);
-  const leave = () => { see(); expect($(app, '[data-act="over"]')).toBeTruthy(); main(app); see(); };
+  /* Yakun faqat bo'lim oxirida: bo'lim ichida keyingi bosqich darrov ochiladi */
+  const leave = name => { see(); expect([name, !!$(app, '.ru-rest'), $(app, '.ru-line-t b').textContent]).toEqual([name, true, name]); expect($(app, '.ru-next').textContent).toMatch(/^Davom etish: /); main(app); see(); };
+  const inside = () => { see(); expect($(app, '.ru-rest')).toBeNull(); };
   see();
-  expect($(app, '.ru-info').textContent).toContain('qism');
+  expect($(app, '.ru-info').textContent).toContain("bo'lim");
   L.intro.lines.forEach(() => main(app));
   (L.intro.find || []).forEach(f => { pick(app, f.a); main(app); });
   see();
   L.rules.forEach((r, i) => {
-    if (r.uzbek || r.text) main(app);
-    if (r.letters) { r.letters.forEach((l, k) => { $(app, `.ru-let[data-i="${k}"]`).click(); expect(plain($(app, '.ru-let-b').textContent)).toContain(plain(l.ex.ru).slice(0, 1)); }); main(app); }
-    if (r.table?.rows?.length) main(app);
-    if (r.examples?.length || r.warn) main(app);
-    r.checks.forEach(c => { pick(app, c.a); ok(`qoida ${i}`); main(app); });
-    if (r.say) { type(app, plain(r.say.a)); main(app); ok(`qoida ${i} ayting`); main(app); }
+    expect([!!$(app, '.ru-vs'), $$(app, '.ru-tb tbody tr').length, $$(app, '.ru-ex li').length, !!$(app, '.note.is-warn')]).toEqual([!!r.uzbek, r.table?.rows?.length || 0, r.examples?.length || 0, !!r.warn]);
+    (r.letters || []).forEach((l, k) => { $(app, `.ru-let[data-i="${k}"]`).click(); expect(plain($(app, '.ru-let-b').textContent)).toContain(plain(l.ex.ru).slice(0, 1)); });
+    main(app);
+    expect($$(app, '.ru-check')).toHaveLength(r.checks.length + !!r.say);
+    r.checks.forEach((c, k) => { expect($(app, '.ru-next')).toBeNull(); tick(app, k, c.a); expect([i, k, item(app, k).className, item(app, k).querySelector('.ru-fb').className]).toEqual([i, k, 'ru-check is-ok', 'ru-fb is-ok']); });
+    if (r.say) { type(app, plain(r.say.a)); act(app, 'check'); expect([i, item(app, r.checks.length).className]).toEqual([i, 'ru-check is-ok is-say']); }
+    main(app);
   });
-  see();
-  for (let left = L.words.length * 3, first = true; !$(app, '[data-act="over"]'); left--) {
+  leave('Qoida');
+  const words = () => app.run(`Object.keys(RuState.lesson(${JSON.stringify(L.id)}).ans).filter(k=>/^sozlar/.test(k)).length`);
+  let asked = 0;
+  for (let left = L.words.length * 3, first = true; !$(app, '.ru-rest'); left--) {
     if (!left) throw new Error("so'zlar tugamadi");
-    if ($(app, '[data-act="show"]')) { act(app, 'show'); act(app, first ? 'repeat' : 'know'); first = false; continue; }
+    if ($(app, '.ru-words')) { if (first) $$(app, '.ru-w-k')[1].click(); first = false; main(app); continue; }
     const w = L.words.find(x => $(app, '.ru-card-w') ? plain(x.ru) === plain($(app, '.ru-card-w').textContent) : x.uz === $(app, '.ru-q').textContent);
     if ($(app, '.ru-in')) { type(app, plain(w.ru)); main(app); } else $$(app, '.option').find(o => o.textContent === w.uz).click();
-    ok(w.ru); main(app);
+    ok(w.ru); expect(words()).toBe(++asked); main(app); // har savol yangi so'z
   }
-  leave();
+  expect(asked).toBe(L.words.length);
+  leave("So'zlar");
   for (const x of drills) { solve(app, x); ok(x.key); main(app); }
-  leave();
+  if (L.chain?.length) inside();
   if (L.chain?.length) {
     for (const c of L.chain) c.steps.forEach((s, i) => {
       if (i) expect($(app, '.ru-in').value).toBe(plain(c.steps[i - 1].ru).replace(/[.!?]$/, '') + ' ');
       type(app, plain(s.ru)); main(app); ok('zanjir ' + s.ru); main(app);
     });
-    leave();
   }
-  if (L.own?.length) { for (const o of L.own) { if ($(app, '.ru-hints button')) $(app, '.ru-hints button').click(); else type(app, 'Да, я.'); expect($(app, '.ru-in').value).not.toMatch(/_|(^| )в в /); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); } leave(); }
-  if (talks.length) { for (const t of talks.flatMap(t => t.turns)) { type(app, plain(t.a)); main(app); ok('suhbat ' + t.a); main(app); } leave(); }
+  leave('Mashq');
+  if (L.own?.length) { for (const o of L.own) { if ($(app, '.ru-hints button')) $(app, '.ru-hints button').click(); else type(app, 'Да, я.'); expect($(app, '.ru-in').value).not.toMatch(/_|(^| )в в /); main(app); expect($$(app, '.ru-cmp > div')).toHaveLength(2); main(app); } inside(); }
+  if (talks.length) { for (const t of talks.flatMap(t => t.turns)) { type(app, plain(t.a)); main(app); ok('suhbat ' + t.a); main(app); } if (L.speech) inside(); }
   if (L.speech) {
     for (const s of L.speech.rounds) { main(app); await app.advance(s * 1000 + 500); expect($$(app, '.ru-tick')).toHaveLength(L.speech.watch.length); main(app); }
-    leave();
   }
+  if (L.own?.length || talks.length || L.speech) leave('Gapirish');
   L.quiz.forEach((q, i) => { pick(app, fail && !i ? (q.a + 1) % q.opts.length : q.a); main(app); });
   see();
   return seq;
@@ -146,14 +156,14 @@ const ALL = ['kirish', 'qoida', 'sozlar', 'mashq', 'zanjir', 'ozim', 'suhbat', '
 describe('butun dars', () => {
   it('ovoz va mikrofonsiz boshidan natijagacha yozma o\'tiladi', async () => {
     const app = await open('kirish');
-    expect($(app, '.ru-info').textContent).toBe('≈35 daqiqa, 3 qism');
+    expect($(app, '.ru-info').textContent).toBe("≈35 daqiqa, 5 bo'lim");
     expect($(app, '.ru-side .note').textContent).toContain('ovoz');
     expect(await walk(app, L, true)).toEqual(ALL);
     expect($(app, '.ru-score').textContent).toBe('90%');
     expect($$(app, '.ru-can li')).toHaveLength(L.goals.length);
     expect($$(app, '.ru-miss li')).toHaveLength(1);
     expect(state(app)).toMatchObject({ step: 'natija', done: true, score: 90, talk: 100 });
-    expect(state(app).ans).toMatchObject({ 'sozlar.0': '3', 'qoida.0.s': '1', 'suhbat.2': '1' });
+    expect(state(app).ans).toMatchObject({ 'sozlar.0': '1', 'qoida.0.s': '1', 'suhbat.2': '1' });
     main(app); await app.advance(300);
     expect(app.window.location.hash).toBe('#bosh');
     expect(app.errors).toEqual([]);
@@ -166,8 +176,8 @@ describe('butun dars', () => {
     expect([step(app), app.run('__step')]).toEqual(['test', 'test']);
     expect($(app, '.ru-name').textContent).toContain('Tayyorgarlik');
     $(app, '[data-act="step"][data-step="kirish"]').click();
-    expect($$(app, '.ru-track button')).toHaveLength(6);
-    expect($$(app, '.ru-track-g')).toHaveLength(3);
+    expect($$(app, '.ru-track button').map(b => b.lastChild.textContent)).toEqual(['Qoida', "So'zlar", 'Mashq', 'Test']);
+    expect($$(app, '.ru-line-b i')).toHaveLength(4);
     expect(await walk(app, small)).toEqual(['kirish', 'qoida', 'sozlar', 'mashq', 'test', 'natija']);
     expect(JSON.parse(app.run("JSON.stringify(RuState.lesson('0a'))"))).toMatchObject({ done: true, score: 100 });
     expect(app.errors).toEqual([]);
@@ -187,11 +197,11 @@ describe('butun dars', () => {
     const app = await open('test');
     pick(app, (L.quiz[0].a + 1) % L.quiz[0].opts.length);
     await go(app, 'zanjir'); act(app, 'show');
-    await go(app, 'sozlar'); act(app, 'show'); act(app, 'repeat');
+    await go(app, 'sozlar'); main(app); act(app, 'skip');
     await go(app, 'mashq'); act(app, 'skip');
     await go(app, 'kirish');
     const keys = Object.entries(state(app).ans).filter(([, v]) => v !== '1').map(([k]) => k);
-    expect(keys.sort()).toEqual(['mashq.0.0', 'sozlar.0', 'test.0', 'zanjir.0.0']);
+    expect(keys.sort()).toEqual(['mashq.0.0', 'sozlar.2', 'test.0', 'zanjir.0.0']);
     await app.advance(864e5);
     app.run("location.hash='#takror'"); await app.advance(500);
     expect($(app, '.rut-count').textContent).toContain('4');
@@ -216,7 +226,8 @@ describe('mashq', () => {
     expect(h1(app)).toBe('Yana bir marta');
     solve(app, drills[1]);
     expect(state(app).ans[drills[1].key]).toBe('3');
-    main(app);
+    main(app); expect(step(app)).toBe('zanjir'); // bo'lim ichida yakunsiz
+    await go(app, 'mashq');
     expect(h1(app)).toBe('Mashq tugadi');
     expect($(app, '.ru-main').textContent).toContain('1 / 1');
   });
@@ -246,39 +257,75 @@ describe('mashq', () => {
   });
 });
 
-describe('mayda bo\'laklar', () => {
-  it('qoida kartasi bittadan ochiladi, oxirida o\'zi aytadi: xatoda sabab, keyin qayta urinish', async () => {
-    const app = await open('qoida', { voice: true }), now = () => $(app, '.ru-parts .is-now b').textContent;
-    const seen = [now()];
-    for (let i = 0; i < 2; i++) { main(app); seen.push(now()); }
-    main(app); seen.push(now()); pick(app, 0);
+describe("qoida va so'zlar ekranlari", () => {
+  it("qoida: tushuntirish bitta ekranda, tekshiruv ikkinchisida; bitta savol faol, izoh o'z ostida", async () => {
+    const app = await open('qoida', { voice: true }), states = () => $$(app, '.ru-check').map(x => x.className.match(/is-(ok|now|off)/)[1]).join();
+    expect($$(app, '.ru-rule-a > .ru-vs, .ru-rule-a > .ru-text, .ru-rule-a > .note, .ru-rule-b > .table-wrap, .ru-rule-b > .ru-ex')).toHaveLength(5);
+    expect(num(app)).toBe('1 / 2');
+    main(app);
+    expect(states()).toBe('now,off,off');
+    expect(item(app, 1).querySelector('.option').disabled).toBe(true);
+    expect(item(app, 2).querySelector('.ru-in')).toBeNull();
+    tick(app, 0, 0);
+    expect(states()).toBe('now,off,off');
+    expect(item(app, 0).querySelector('.ru-check-r .ru-fb').className).toContain('is-bad');
+    tick(app, 0, 1);
+    expect(states()).toBe('ok,now,off');
+    expect(app.document.activeElement).toBe(item(app, 1).querySelector('.ru-check-q'));
+    // Qoidaga qarab qaytilsa javoblar joyida
+    act(app, 'prev'); expect($(app, '.ru-vs')).toBeTruthy(); main(app);
+    expect(states()).toBe('ok,now,off');
+    tick(app, 1, 0);
+    expect(app.document.activeElement).toBe($(app, '.ru-in'));
     expect($(app, '.ru-next')).toBeNull();
-    pick(app, 1); main(app); pick(app, 0); main(app); seen.push(now());
-    expect(seen).toEqual(['Tushuntirish', 'Misol', 'Misol', 'Tekshiruv', 'Ayting']);
-    type(app, 'Я работаю банке'); main(app);
-    expect(fb(app).className).toContain('is-bad');
-    expect($(app, '.ru-tip').textContent).toContain('в');
+    type(app, 'Я работаю банке'); act(app, 'check');
+    expect($(app, '.is-say .ru-fb').className).toContain('is-bad');
+    expect($(app, '.is-say .ru-tip').textContent).toContain('в');
     // Ovoz bilan ham tushib qolgan в kechirilmaydi: shu qoidaning o'zi
-    act(app, 'mic'); app.run("heardCb.onresult('я работаю банке',true);heardCb.onend('я работаю банке',{reason:'silence'})"); main(app);
-    expect(fb(app).className).toContain('is-bad');
-    type(app, 'Я работаю в банке'); main(app);
-    expect(fb(app).className).toContain('is-ok');
+    act(app, 'mic'); app.run("heardCb.onresult('я работаю банке',true);heardCb.onend('я работаю банке',{reason:'silence'})"); act(app, 'check');
+    expect($(app, '.is-say .ru-fb').className).toContain('is-bad');
+    type(app, 'Я работаю в банке'); press(app, 'Enter'); // Enter "Tekshirish"ni bosadi
+    expect(states()).toBe('ok,ok,ok');
+    expect(app.document.activeElement).toBe($(app, '.ru-next'));
     expect(state(app).ans).toMatchObject({ 'qoida.0.0': '3', 'qoida.0.1': '1', 'qoida.0.s': '3' });
-    main(app); main(app);
+    main(app);
+    expect(num(app)).toBe('2 / 2');
     $(app, '.ru-let').click();
     expect(app.run('said.at(-1)')).toBe('журна́л'); // harf nomi emas, misol so'z
     expect($(app, '.ru-let-b .ru-end').textContent).toBe('ж');
     expect($(app, '.ru-let-b').textContent).toContain('til orqada');
   });
 
-  it("so'zlar to'plam bo'yicha: kartalar, shu to'plamdan mashq, keyin keyingisi", async () => {
-    const app = await open('sozlar'), asked = [];
-    for (let i = 0; i < 4; i++) { act(app, 'show'); act(app, 'know'); }
-    expect($(app, '.ru-parts .is-now').textContent).toContain('Joylar');
-    while (!$(app, '[data-act="show"]')) { act(app, 'skip'); asked.push(+Object.keys(state(app).ans).length); main(app); }
-    expect(asked).toHaveLength(6);
+  it('tekshiruvda 1-6 va Enter faqat joriy savolga ishlaydi', async () => {
+    const app = await open('qoida');
+    main(app); press(app, 'Enter');
+    expect($(app, '.ru-checks')).toBeTruthy();
+    press(app, '2'); press(app, '1');
+    expect(state(app).ans).toEqual({ 'qoida.0.0': '1', 'qoida.0.1': '1' });
+    app.document.activeElement.blur(); press(app, '1');
+    expect(Object.keys(state(app).ans)).toHaveLength(2);
+    act(app, 'show');
+    expect(state(app).ans['qoida.0.s']).toBe('2');
+    expect(plain(item(app, 2).textContent)).toContain('Я работаю в банке.');
+    expect(app.document.activeElement).toBe($(app, '.ru-next'));
+    app.document.activeElement.blur(); press(app, 'Enter');
+    expect($(app, '.ru-lets')).toBeTruthy();
+  });
+
+  it("so'zlar: ro'yxat hamma ma'lumot bilan, keyin har so'zdan bitta savol; javob faqat mashqdan, \"Qiyin\" yoziladi", async () => {
+    const app = await open('sozlar', { voice: true }), asked = [];
+    expect($$(app, '.ru-words > li')).toHaveLength(4);
+    expect($(app, '.ru-stage h1').textContent).toBe('Joylar');
+    expect(plain($(app, '.ru-words > li').textContent)).toMatch(/банк.*bank.*в банке.*Я в банке\..*Men bankdaman\..*Qiyin/s);
+    $$(app, '.ru-w-k')[2].click();
+    expect([$$(app, '.ru-w-k')[2].getAttribute('aria-pressed'), $$(app, '.ru-w')[2].className]).toEqual(['true', 'ru-w is-hard']);
+    expect(state(app).ans).toEqual({});
+    main(app);
+    while (!$(app, '.ru-words')) { asked.push([num(app), $(app, '.ru-in') ? $(app, '.ru-q').textContent : plain($(app, '.ru-card-w').textContent)]); act(app, 'skip'); main(app); }
+    expect(asked).toEqual([['1 / 4', 'город'], ['2 / 4', 'рынок'], ['3 / 4', 'maktab'], ['4 / 4', 'bank']]);
     expect(Object.keys(state(app).ans).sort()).toEqual(['sozlar.0', 'sozlar.1', 'sozlar.2', 'sozlar.3']);
-    expect($(app, '.ru-parts .is-now').textContent).toContain('Odamlar');
+    expect($(app, '.ru-stage h1').textContent).toBe('Odamlar');
+    expect($$(app, '.is-hard')).toHaveLength(0);
     expect(state(app).at).toBe(100);
   });
 
@@ -292,16 +339,34 @@ describe('mayda bo\'laklar', () => {
     for (const s of ALL.slice(0, 9)) { await go(app, s); expect([s, $(app, '.ru-lesson').outerHTML.match(/[{}]|\[[а-я]/i)]).toEqual([s, null]); }
   });
 
-  it('qism oxirida dam olish: "Bugunga yetadi" bosh sahifaga, keyingi bosqichdan davom etadi', async () => {
+  it('bo\'lim oxirida dam olish: "Bugunga yetadi" bosh sahifaga, keyingi bosqichdan davom etadi', async () => {
     const app = await open('kirish');
     app.run("RuState.draft(6,'sozlar',{pos:200,v:{}})"); await go(app, 'sozlar');
-    expect($(app, '.ru-rest').textContent).toContain('1-qism tugadi');
+    expect($(app, '.ru-rest').textContent).toContain("2-bo'lim tugadi");
     expect($(app, '.ru-rest').textContent).toContain("8 ta yangi so'z");
     act(app, 'stopday'); await app.advance(300);
     expect(app.window.location.hash).toBe('#bosh');
     expect(state(app).step).toBe('mashq');
     app.run("location.hash='#dars-6'"); await app.advance(500);
     expect(step(app)).toBe('mashq');
+  });
+
+  it("bo'limni boshidan: birinchi bosqichga qaytadi, o'zi haqida yozgani qoladi; o'quvchiga \"bosqich\" deyilmaydi", async () => {
+    const app = await open('nutq');
+    app.run("RuState.draft(6,'ozim',{pos:2,v:{o0:'Я живу́ в Бухаре́.'}});RuState.draft(6,'nutq',{pos:3,v:{}})"); await go(app, 'test'); await go(app, 'nutq');
+    expect($(app, '.ru-rest').textContent).toContain("4-bo'lim tugadi");
+    expect($(app, '.ru-line-b .is-now').getAttribute('style')).toBe('--v:100%');
+    act(app, 'over'); await app.advance(300);
+    expect([step(app), $(app, '.ru-in').value]).toEqual(['ozim', 'Я живу́ в Бухаре́.']);
+    for (const s of ALL) { await go(app, s); expect([s, /bosqich|\bqism\b/i.test($(app, '.ru-lesson').outerHTML)]).toEqual([s, false]); }
+  });
+
+  it("tugagan bosqichga menyudan qaytilsa yakuni ko'rinadi, davomi keyingi bosqich", async () => {
+    const app = await open('mashq');
+    app.run(`RuState.draft(6,'_yol',{seen:['mashq','zanjir']});RuState.draft(6,'mashq',{pos:${drills.length},v:{}})`); await go(app, 'test');
+    $$(app, '.ru-track button')[2].click(); await app.advance(300);
+    expect([step(app), h1(app), $(app, '.ru-rest')]).toEqual(['mashq', 'Mashq tugadi', null]);
+    main(app); expect(step(app)).toBe('zanjir');
   });
 });
 
@@ -313,7 +378,8 @@ describe('buzilgan yoki eski qoralama', () => {
     const some = [0, 1, 2, 7, 11, 25, 99, 100, 105, 206, 301, 999, -3, 1.5, 'x', '', null, true, [], {}, [99, 0], [[99, 0], [98, 1]], [[0, 0], [1, 1], [2, 0]], [0, 500, -1, null, 'a'], [null, { t: null }], { res: null }, { res: {} },
       { res: { ok: false, diff: { given: [null], right: 5 } }, given: 'а' }, { res: { ok: false, tip: 7 }, given: 3 }, { shown: 1 }, { 0: 99, 1: 1, 77: 0 }, { '0.0': 99, '9.9': 0, x: 1 }, { o0: 5, w7: null, n0: {} }];
     const any = () => some[Math.floor(r() * some.length)], d = {};
-    for (const k of ['pos', 'v', 'cur', 'miss', 'pick', 'rep', 'quiz', 'set', 'open', 'c', 'let', 'ret', 'tries', 'said', 'good', 'help', 'uz', 'show', 'tick', 'over', 'write', 'a', 'n', 'score', 'f0', 'f1', 'seen']) if (r() < .7) d[k] = any();
+    if (r() < .5) d.z = 2;
+    for (const k of ['pos', 'hard', 's', 'v', 'cur', 'miss', 'pick', 'rep', 'quiz', 'set', 'open', 'c', 'let', 'ret', 'tries', 'said', 'good', 'help', 'uz', 'show', 'tick', 'over', 'write', 'a', 'n', 'score', 'f0', 'f1', 'seen']) if (r() < .7) d[k] = any();
     if (r() < .6) d.pos = Math.floor(r() * 60) + (r() < .3 ? 100 * Math.floor(r() * 5) : 0);
     return r() < .05 ? any() : d;
   };
@@ -335,20 +401,93 @@ describe('buzilgan yoki eski qoralama', () => {
     expect(app.errors).toEqual([]);
   }, 60000);
 
+  /* v34 (10 bosqichli) ekran shu L darsida yozgan haqiqiy qoralamalar: [joy, server at, javoblar, qoralama, yangi joy] */
+  const ANS = { 'qoida.0.0': '3', 'qoida.0.1': '1', 'qoida.0.s': '2', 'qoida.1.0': '1' }, first = (o, n) => Object.fromEntries(Object.entries(o).slice(0, n));
+  const bad = { res: { ok: false, near: false, diff: { given: [{ t: 'Я', off: false }, { t: 'банке', off: true }], right: [{ t: 'в', off: true }, { t: 'ба́нке.', off: false }] }, tip: '«в» tushib qolgan.' }, given: 'Я работаю банке' };
+  const Q = (pos, c, cur = null, v = {}) => ({ pos, v, tries: cur ? 1 : 0, c, let: {}, cur });
+  const QUIZ = [[1, 0], [0, 0], [2, 0], [3, 0], [1, 1], [0, 1]], K = (pos, rep, quiz = null, cur = null, more = {}) => ({ pos, v: {}, tries: 0, set: 0, rep, quiz, cur, open: false, ...more });
+  const place = app => ({ num: num(app), at: state(app).at, list: $$(app, '.ru-words > li').length, checks: $$(app, '.ru-check').map(x => x.className.match(/is-(ok|now|off)/)[1]).join() });
+  const old = async (app, s, ans, draft, at = draft?.pos || 0) => {
+    app.run(`for(const[k,v]of Object.entries(${JSON.stringify(ans)}))RuState.answer(6,k,v)`);
+    await go(app, 'test');
+    app.run(`RuState.draft(6,'${s}',${JSON.stringify(draft)});RuState.setStep(6,'${s}',${at})`); await go(app, s);
+  };
+  for (const [name, s, ans, draft, want] of [
+    ['jadval', 'qoida', {}, Q(1, {}), { num: '1 / 2', at: 0, checks: '' }],
+    ["1-savolda xato qilgan", 'qoida', { 'qoida.0.0': '2' }, Q(3, { '0.0': 0 }), { num: '1 / 2', at: 1, checks: 'now,off,off' }],
+    ["o'zi aytishda", 'qoida', first(ANS, 2), Q(5, { '0.0': 1, '0.1': 0 }), { num: '1 / 2', at: 1, checks: 'ok,ok,now' }],
+    ["o'zi aytishda xato", 'qoida', first(ANS, 3), Q(5, { '0.0': 1, '0.1': 0 }, bad, { '0.s': 'Я работаю банке' }), { num: '1 / 2', at: 1, checks: 'ok,ok,now' }],
+    ['javobni ochgan', 'qoida', first(ANS, 3), Q(5, { '0.0': 1, '0.1': 0 }, { shown: 1 }), { num: '1 / 2', at: 1, checks: 'ok,ok,ok' }],
+    ['2-karta boshida', 'qoida', first(ANS, 3), Q(6, { '0.0': 1, '0.1': 0 }), { num: '2 / 2', at: 2, checks: '' }],
+    ['hammasini tugatgan', 'qoida', ANS, Q(8, { '0.0': 1, '0.1': 0, '1.0': 1 }), { num: '2 / 2', at: 3, checks: 'ok' }],
+    ["ochiq so'z", 'sozlar', {}, K(0, [], null, null, { open: true }), { num: '1 / 2', at: 0, list: 4 }],
+    ["kartalar o'rtasi", 'sozlar', { 'sozlar.0': '1', 'sozlar.1': '2' }, K(2, [1]), { num: '1 / 2', at: 0, list: 4 }],
+    ['mashqning 2-savoli', 'sozlar', { 'sozlar.1': '2' }, K(6, [1], QUIZ), { num: '1 / 4', at: 1, list: 0 }],
+    ['mashqda ochiq javob', 'sozlar', { 'sozlar.0': '2' }, K(6, [1], QUIZ, { given: '', res: { ok: false } }), { num: '1 / 4', at: 1, list: 0 }],
+    ["2-to'plam boshi", 'sozlar', { 'sozlar.0': '2' }, K(100, [1], QUIZ), { num: '2 / 2', at: 100, list: 4 }],
+  ]) it(`eski qoralama: ${s}, ${name}`, async () => {
+    const app = await open('test');
+    await old(app, s, ans, draft);
+    expect(place(app)).toMatchObject(want);
+    expect(state(app).ans).toEqual(ans); // javoblar yo'qolmaydi
+    if (name === "o'zi aytishda xato") expect([$(app, '.ru-in').value, !!$(app, '.is-say .ru-fb.is-bad')]).toEqual(['Я работаю банке', true]);
+    if (name === 'mashqda ochiq javob') expect(fb(app)).toBeNull(); // mashq qaytadan tuzildi
+    if (name === "kartalar o'rtasi") expect($(app, '.is-hard').textContent).toContain('shahar');
+    // Ikkinchi ochilishda joy siljimaydi
+    await go(app, 'test'); await go(app, s);
+    expect(place(app)).toMatchObject(want);
+    expect(app.errors).toEqual([]);
+  });
+
+  it("eski 6 savollik mashq: 6 so'zli to'plamda o'z joyida qoladi, 8 so'zlida qaytadan tuziladi", async () => {
+    const app = await open('test'), quiz = [[3, 0], [0, 0], [1, 0], [2, 0], [4, 1], [5, 1]];
+    const show = n => {
+      app.window.__S = JSON.stringify({ ...L, sets: [], words: L.words.slice(0, n).map(w => ({ ...w, set: 1 })) });
+      app.run(`RuLesson.unmount();RuState.draft(6,'sozlar',${JSON.stringify(K(n + 2, [3], quiz, { given: '', res: { ok: false } }))});RuState.setStep(6,'sozlar',${n + 2});RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'sozlar'})`);
+      return [num(app), !!fb(app)];
+    };
+    expect(show(6)).toEqual(['2 / 6', true]);
+    expect(show(8)).toEqual(['1 / 8', false]);
+    const now = JSON.parse(app.run("JSON.stringify(RuState.draft(6,'sozlar').quiz)")), write = now.filter(q => q[1]).map(q => q[0]);
+    expect([now.map(q => q[0]).sort(), write.length, write.includes(3)]).toEqual([[0, 1, 2, 3, 4, 5, 6, 7], 2, true]);
+  });
+
+  it("boshqa qurilmaning eski yoki yangi joyi: birinchi javobsiz kartadan, to'plam boshidan nariga o'tmaydi", async () => {
+    let app = await open('test');
+    await old(app, 'qoida', { ...first(ANS, 2), 'qoida.0.s': '1' }, '', 7);
+    expect(place(app)).toMatchObject({ num: '2 / 2', checks: '' });
+    app = await open('test'); await old(app, 'qoida', {}, '', 7);
+    expect(place(app)).toMatchObject({ num: '1 / 2', checks: '' });
+    app = await open('test'); await old(app, 'sozlar', { 'sozlar.0': '1' }, '', 107);
+    expect(place(app)).toMatchObject({ num: '2 / 2', list: 4 });
+    app = await open('test'); await old(app, 'sozlar', {}, '', 5);
+    expect(place(app)).toMatchObject({ num: '1 / 2', list: 4 });
+    expect(app.errors).toEqual([]);
+  });
+
+  it("tugagan dars qayta ochilsa boshidan; qayta o'qish o'rtasidagi eski qoralama oxiriga sakramaydi", async () => {
+    const app = await open('test');
+    app.run('RuState.finish(6,90)');
+    await old(app, 'qoida', ANS, '', 8);
+    expect(place(app)).toMatchObject({ num: '1 / 2', checks: '' });
+    await old(app, 'qoida', ANS, Q(4, { '0.0': 1 }));
+    expect(place(app)).toMatchObject({ num: '1 / 2', at: 1, checks: 'ok,now,off' });
+  });
+
   it("savollar kamaysa joyi va yaroqli javoblari qoladi, yo'q savollar tashlanadi", async () => {
-    const app = await open('kirish'), draft = (s, d) => app.run(`RuState.draft(6,'${s}',${JSON.stringify(d)})`), num = () => $(app, '.ru-meta .num').textContent;
+    const app = await open('kirish'), draft = (s, d) => app.run(`RuState.draft(6,'${s}',${JSON.stringify(d)})`), at = () => num(app);
     draft('mashq', { pos: 8, miss: [1, 99], v: {} }); await go(app, 'mashq');
-    expect(num()).toBe(`${drills.length + 1} / ${drills.length + 1}`);
+    expect(at()).toBe(`${drills.length + 1} / ${drills.length + 1}`);
     draft('sozlar', { pos: 5, set: 0, rep: [1, 50], quiz: [[99, 0], [98, 0]], v: {} }); await go(app, 'sozlar');
     expect($(app, '.ru-stage h1').textContent).toBe("Ma'nosini tanlang");
     draft('test', { pos: 15, a: { 0: 1, 1: 1, 30: 0, 2: 9 }, v: {} }); await go(app, 'test');
-    expect(num()).toBe('3 / 10');
+    expect(at()).toBe('3 / 10');
     expect(state(app).done).toBeFalsy();
   });
 
   it("bir xil xabar ekran o'quvchiga qayta aytiladi: avval bo'shaydi", async () => {
     const app = await open('qoida'), said = [];
-    app.run("RuState.draft(6,'qoida',{pos:3,v:{}})"); await go(app, 'kirish'); await go(app, 'qoida');
+    app.run("RuState.draft(6,'qoida',{z:2,pos:1,v:{}})"); await go(app, 'kirish'); await go(app, 'qoida');
     for (let i = 0; i < 2; i++) { pick(app, 0); said.push($(app, '#ruLive').textContent); await app.advance(100); said.push($(app, '#ruLive').textContent); }
     expect(said).toEqual(['', "Xato, yana urinib ko'ring", '', "Xato, yana urinib ko'ring"]);
   });
@@ -367,7 +506,7 @@ describe('sabab va keyingi dars', () => {
   it("bir nechta suhbat: oxirgi javobdan keyin keyingi suhbat, o'z sahnasi bilan", async () => {
     const app = await open('suhbat');
     for (const t of L.talk[0].turns) { type(app, plain(t.a)); main(app); if (t === L.talk[0].turns[1]) expect($(app, '.ru-next').textContent).toBe('Keyingi suhbat'); main(app); }
-    expect($(app, '.ru-meta').textContent).toContain('2-suhbat, jami 2');
+    expect($(app, '.ru-line-t').textContent).toContain('2-suhbat, jami 2');
     expect($(app, '.ru-scene').textContent).toContain('Bozor.');
     expect($$(app, '.ru-dlg li')).toHaveLength(1);
   });
@@ -382,8 +521,8 @@ describe('sabab va keyingi dars', () => {
   it("tip bo'sh bo'lsa ham xato izohsiz qolmaydi", async () => {
     const app = await open('qoida'), tip = () => ($(app, '.ru-tip') || $(app, '.ru-why')).textContent;
     app.run("RuCheck.check=(o=>(...a)=>({...o(...a),tip:''}))(RuCheck.check)");
-    app.run("RuState.draft(6,'qoida',{pos:5,v:{}})"); await go(app, 'zanjir'); await go(app, 'qoida');
-    type(app, 'Я работаю банк'); main(app);
+    app.run("RuState.draft(6,'qoida',{z:2,pos:1,c:{'0.0':1,'0.1':0},v:{}})"); await go(app, 'zanjir'); await go(app, 'qoida');
+    type(app, 'Я работаю банк'); act(app, 'check');
     expect(tip()).toBe('в va -е.');
     await go(app, 'zanjir'); type(app, 'Я работаю.'); main(app);
     expect(tip()).toContain("so'z");
@@ -512,7 +651,7 @@ describe('joy va tozalash', () => {
     app = await app.reopen({ hash: '#bosh' }); sample(app); await go(app, 'mashq'); await app.advance(3000);
     expect(fb(app).className).toContain('is-bad');
     main(app);
-    expect($(app, '.ru-meta .num').textContent).toBe(`2 / ${drills.length + 1}`);
+    expect(num(app)).toBe(`2 / ${drills.length + 1}`);
   });
 
   it('nutq: yozib olinadi, qayta eshitiladi; darsdan chiqilsa taymer va yozuv to\'xtaydi', async () => {
@@ -551,7 +690,7 @@ describe('test va natija', () => {
     pick(app, (L.quiz[0].a + 1) % L.quiz[0].opts.length);
     act(app, 'rule'); await app.advance(300);
     expect(step(app)).toBe('qoida');
-    expect($(app, '.ru-meta .num').textContent).toBe(`${L.quiz[0].rule} / ${L.rules.length}`);
+    expect(num(app)).toBe(`${L.quiz[0].rule} / ${L.rules.length}`);
     expect($(app, '.ru-vs')).toBeTruthy();
     act(app, 'ret'); await app.advance(300);
     expect(fb(app).className).toContain('is-bad');
