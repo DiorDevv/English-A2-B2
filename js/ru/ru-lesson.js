@@ -25,7 +25,9 @@ const bare=s=>String(s??'').replace(/[{}[\]]/g,'');
 const plain=s=>RuCheck.plain(bare(s));
 const vh=t=>`<span class="vh">${t}</span>`;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
-const live=t=>{const el=$('#ruLive');if(el)el.textContent=plain(t)};
+/* Avval bo'shatiladi: aks holda ketma-ket bir xil matnni ekran o'quvchi qayta aytmaydi */
+let liveT=0;
+const live=t=>{const el=$('#ruLive');if(!el)return;clearTimeout(liveT);el.textContent='';liveT=setTimeout(()=>{el.textContent=plain(t)},60)};
 const listOf=k=>Array.isArray(L[k])?L[k]:[];
 /* Suhbat bitta yoki bir nechta: navbatlar ketma-ket sanaladi */
 const talks=()=>[].concat(L.talk||[]).filter(t=>t.turns&&t.turns.length);
@@ -39,9 +41,70 @@ const onlyRu=s=>cyr(s)&&!/[a-z]/i.test(s);
 
 /* ── Saqlash ── */
 function load(slug){
-  const v=RuState.draft(L.id,slug);
-  return{pos:0,...(v&&typeof v==='object'?v:{}),v:{...(v&&v.v)}};
+  return sound(slug,RuState.draft(L.id,slug));
 }
+/* Qoralama eski mazmundan qolgan yoki buzilgan bo'lishi mumkin: darsda yo'q savolga ko'rsatgan raqamlar tashlanadi, qolgani saqlanadi */
+const int=(x,n=1e6)=>Number.isInteger(x)&&x>=0&&x<n;
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const isStr=x=>x==null||typeof x==='string';
+const ints=(a,n)=>Array.isArray(a)?[...new Set(a.filter(x=>int(x,n)))]:[];
+const goodCur=c=>{
+  if(!isObj(c)||!isStr(c.given)||!isStr(c.end)||c.missed!=null&&!(Array.isArray(c.missed)&&c.missed.every(x=>typeof x==='string')))return false;
+  const r=c.res,D=r?.diff,part=a=>a==null||Array.isArray(a)&&a.every(w=>isObj(w)&&typeof w.t==='string');
+  return r==null?!!c.shown:isObj(r)&&isStr(r.tip)&&(D==null||isObj(D)&&part(D.given)&&part(D.right));
+};
+function sound(slug,raw){
+  const d={...(isObj(raw)?raw:{})},cap=n=>{d.pos=Math.min(d.pos,Math.max(0,n))};
+  d.pos=int(d.pos)?d.pos:0;
+  d.v=Object.fromEntries(Object.entries(isObj(d.v)?d.v:{}).filter(([,x])=>typeof x==='string'));
+  if(d.cur!=null&&!goodCur(d.cur))d.cur=null;
+  if(!int(d.tries))d.tries=0;
+  if(slug==='_yol')d.seen=Array.isArray(d.seen)?d.seen.filter(x=>STEPS.includes(x)):[];
+  if(slug==='kirish'){
+    const F=L.intro?.find||[];
+    for(const k of Object.keys(d))if(/^f\d+$/.test(k)&&!int(d[k],F[k.slice(1)]?.opts.length||0))delete d[k];
+    cap((L.intro?.lines||[]).length+Math.max(0,F.length-1));
+  }
+  if(slug==='qoida'){
+    d.c=Object.fromEntries(Object.entries(isObj(d.c)?d.c:{}).filter(([k,x])=>{const[i,q]=k.split('.');return int(x,L.rules?.[i]?.checks?.[q]?.opts.length||0)}));
+    if(!isObj(d.let))d.let={};
+    if(L.rules)cap(ruleScreens().length-1);
+  }
+  if(slug==='sozlar'){
+    const sets=wordSets(),si=Math.min(Math.floor(d.pos/100),sets.length),ids=sets[si]?.ids||[],n=ids.length;
+    if(d.set!==si){d.set=si;d.rep=[];d.quiz=null;d.cur=null;d.open=false}
+    d.rep=ints(d.rep).filter(i=>ids.includes(i));
+    const size=Math.min(4,n)+Math.min(2,n);
+    if(!(Array.isArray(d.quiz)&&d.quiz.length===size&&d.quiz.every(q=>Array.isArray(q)&&ids.includes(q[0])&&int(q[1],2)))){d.quiz=null;d.cur=null}
+    /* Mashq qaytadan tuzilsa, u boshidan */
+    d.pos=si*100+(n?Math.min(d.pos-si*100,n+d.rep.length+(d.quiz?size-1:0)):0);
+  }
+  if(slug==='mashq'){
+    const all=listOf('drills').flatMap(g=>g.items.map(it=>({it,type:g.type}))),n=all.length;
+    d.miss=ints(d.miss,n);cap(n+d.miss.length);
+    const x=all[d.pos<n?d.pos:d.miss[d.pos-n]],size=x?.type==='order'?RuCheck.order(x.it.a,x.it.extra||[],x.it.alt).length:0;
+    d.pick=ints(d.pick,size);
+  }
+  if(slug==='zanjir')cap(listOf('chain').reduce((n,c)=>n+c.steps.length,0));
+  if(slug==='ozim')cap(listOf('own').length);
+  if(slug==='suhbat'){
+    const n=talks().reduce((n,t)=>n+t.turns.length,0);
+    cap(n);d.said=(Array.isArray(d.said)?d.said:[]).slice(0,n).map(x=>typeof x==='string'?x:'');d.good=(Array.isArray(d.good)?d.good:[]).slice(0,n);d.help=int(d.help,3)?d.help:0;
+  }
+  if(slug==='nutq'){cap((L.speech?.rounds||[60,45,30]).length);if(!Array.isArray(d.tick))d.tick=[]}
+  if(slug==='test'){
+    const Q=listOf('quiz'),n=Q.length;
+    d.a=Object.fromEntries(Object.entries(isObj(d.a)?d.a:{}).filter(([k,x])=>int(x,Q[k]?.opts.length||0)));
+    if(!int(d.n))d.n=0;
+    if(!int(d.score,101))delete d.score;
+    cap(n);
+    /* Topshirilmagan testda javobsiz savol o'tkazib yuborilmaydi */
+    if(d.score==null){const open=turnOf(n,d.n).findIndex(i=>d.a[i]==null);d.pos=Math.max(0,Math.min(d.pos,open<0?n-1:open,n-1))}
+  }
+  return d;
+}
+/* Testning har urinishida savollar boshqa joydan boshlanadi */
+const turnOf=(n,k)=>Array.from({length:n},(_,i)=>(i+k*3)%n);
 const store=(slug,v)=>RuState.draft(L.id,slug,v);
 const save=()=>store(step,d);
 const mark=(key,val)=>RuState.answer(L.id,step+'.'+key,val);
@@ -470,7 +533,7 @@ nutq(d){
 },
 
 test(d){
-  const Q=listOf('quiz'),n=Q.length,A=d.a=d.a||{},turn=[...Q.keys()].map(i=>(i+(d.n||0)*3)%n),i=turn[d.pos],q=Q[i],c=A[i]??-1;
+  const Q=listOf('quiz'),n=Q.length,A=d.a=d.a||{},turn=turnOf(n,d.n||0),i=turn[d.pos],q=Q[i],c=A[i]??-1;
   if(!q){finishTest();return{html:split(meta('Test',n-1,n,n)+h1('Test topshirilgan')+hint(`Ball: ${d.score}%.`),'',btn("Natijani ko'rish")+text('Testni qayta topshirish','retry')),on:{next(){next()},retry}}}
   const ok=c===q.a;
   return{html:split(`${meta('Test',d.pos,n,Object.keys(A).length)}${h1(mix(q.q,c>=0&&q.opts[q.a]))}<div class="ru-q"></div>${opts(q.opts,{chosen:c,right:q.a})}`,
@@ -524,7 +587,7 @@ function draw(keep){
   $('.ru-head').innerHTML=header();
   const stage=$('.ru-stage');
   stage.className='ru-stage is-'+step;stage.innerHTML=scr.html;
-  if(!keep){$('#ruLive').textContent='';window.scrollTo({top:0,behavior:'instant'})}
+  if(!keep){clearTimeout(liveT);$('#ruLive').textContent='';window.scrollTo({top:0,behavior:'instant'})}
   if(!keep||mine){
     const same=mine&&$$(a.tagName).find(x=>!x.disabled&&SAME.every(k=>x.dataset[k]===a.dataset[k])),f=same||$('[data-focus]')||$('.ru-h');
     f?.focus({preventScroll:true});
@@ -548,10 +611,12 @@ function open(slug){
   step=slug;u={};d=load(slug);
   /* Boshqa qurilmada oldinga ketgan bo'lsa shu joydan; o'sha yerdagi xatolar javoblardan tiklanadi */
   const l=RuState.lesson(L.id),at=l.step===slug?Number(l.at)||0:0;
-  if(at>d.pos&&slug!=='test'&&slug!=='natija'){
+  const was=RuState.draft(L.id,slug)?.pos; // kesilmagan joy: mazmun qisqargan bo'lsa bu boshqa qurilma emas
+  if(at>d.pos&&!(was>=at)&&slug!=='test'&&slug!=='natija'){
     const wrong=(keys,k)=>{d[k]=keys.flatMap((x,i)=>valOf(slug+'.'+x)==='2'?[i]:[]);d.pos=Math.min(at,keys.length)};
     d={pos:at,v:{}};
     if(slug==='mashq')wrong(listOf('drills').flatMap((g,a)=>g.items.map((_,b)=>a+'.'+b)),'miss');
+    d=sound(slug,d);
   }
   draw();
 }

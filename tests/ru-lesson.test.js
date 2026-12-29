@@ -305,6 +305,55 @@ describe('mayda bo\'laklar', () => {
   });
 });
 
+describe('buzilgan yoki eski qoralama', () => {
+  const files = fs.readdirSync(new URL('../data/ru/', import.meta.url)).filter(f => /^lesson-.+\.json$/.test(f));
+  /* Takrorlanadigan "tasodif": yiqilsa o'sha urug' bilan qayta chiqadi */
+  const dice = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const junk = r => {
+    const some = [0, 1, 2, 7, 11, 25, 99, 100, 105, 206, 301, 999, -3, 1.5, 'x', '', null, true, [], {}, [99, 0], [[99, 0], [98, 1]], [[0, 0], [1, 1], [2, 0]], [0, 500, -1, null, 'a'], [null, { t: null }], { res: null }, { res: {} },
+      { res: { ok: false, diff: { given: [null], right: 5 } }, given: 'а' }, { res: { ok: false, tip: 7 }, given: 3 }, { shown: 1 }, { 0: 99, 1: 1, 77: 0 }, { '0.0': 99, '9.9': 0, x: 1 }, { o0: 5, w7: null, n0: {} }];
+    const any = () => some[Math.floor(r() * some.length)], d = {};
+    for (const k of ['pos', 'v', 'cur', 'miss', 'pick', 'rep', 'quiz', 'set', 'open', 'c', 'let', 'ret', 'tries', 'said', 'good', 'help', 'uz', 'show', 'tick', 'over', 'write', 'a', 'n', 'score', 'f0', 'f1', 'seen']) if (r() < .7) d[k] = any();
+    if (r() < .6) d.pos = Math.floor(r() * 60) + (r() < .3 ? 100 * Math.floor(r() * 5) : 0);
+    return r() < .05 ? any() : d;
+  };
+
+  it('hamma darsning har bosqichi ochiladi va bosiladi', async () => {
+    const app = await open('kirish'), bad = [];
+    app.run("RuLesson.unmount();window.__try=(l,s,d,at)=>{const id=l.id;RuState.setStep(id,s,at);RuState.draft(id,s,d);RuState.draft(id,'_yol',d);if(s==='natija')RuState.draft(id,'test',d);RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),l,{step:s,onExit(){}});const el=document.querySelector('.ru-stage'),t=el.textContent;if(!t.trim()||/undefined|NaN|\\[object/.test(t))throw new Error('matn: '+t.slice(0,80));(el.querySelector('.ru-next')||el.querySelector('.option')||el.querySelector('[data-act]')).click()}");
+    files.forEach((f, fi) => {
+      app.window.__S = readFile(new URL('../data/ru/' + f, import.meta.url), 'utf8'); app.run('window.__l=JSON.parse(__S)');
+      ALL.forEach((s, si) => { for (let k = 1; k <= 2; k++) {
+        const r = dice(1 + fi * 1000 + si * 50 + k), d = junk(r);
+        app.window.__D = JSON.stringify(d === '' ? 0 : d);
+        try { app.run(`__try(__l,'${s}',JSON.parse(__D),${Math.floor(r() * 400)})`); } catch (e) { bad.push(`${f} ${s} ${k}: ${e.message} ${app.window.__D.slice(0, 200)}`); }
+      } });
+    });
+    await app.advance(500);
+    expect(files.length).toBeGreaterThan(5);
+    expect(bad).toEqual([]);
+    expect(app.errors).toEqual([]);
+  }, 60000);
+
+  it("savollar kamaysa joyi va yaroqli javoblari qoladi, yo'q savollar tashlanadi", async () => {
+    const app = await open('kirish'), draft = (s, d) => app.run(`RuState.draft(6,'${s}',${JSON.stringify(d)})`), num = () => $(app, '.ru-meta .num').textContent;
+    draft('mashq', { pos: 8, miss: [1, 99], v: {} }); await go(app, 'mashq');
+    expect(num()).toBe(`${drills.length + 1} / ${drills.length + 1}`);
+    draft('sozlar', { pos: 5, set: 0, rep: [1, 50], quiz: [[99, 0], [98, 0]], v: {} }); await go(app, 'sozlar');
+    expect($(app, '.ru-stage h1').textContent).toBe("Ma'nosini tanlang");
+    draft('test', { pos: 15, a: { 0: 1, 1: 1, 30: 0, 2: 9 }, v: {} }); await go(app, 'test');
+    expect(num()).toBe('3 / 10');
+    expect(state(app).done).toBeFalsy();
+  });
+
+  it("bir xil xabar ekran o'quvchiga qayta aytiladi: avval bo'shaydi", async () => {
+    const app = await open('qoida'), said = [];
+    app.run("RuState.draft(6,'qoida',{pos:3,v:{}})"); await go(app, 'kirish'); await go(app, 'qoida');
+    for (let i = 0; i < 2; i++) { pick(app, 0); said.push($(app, '#ruLive').textContent); await app.advance(100); said.push($(app, '#ruLive').textContent); }
+    expect(said).toEqual(['', "Xato, yana urinib ko'ring", '', "Xato, yana urinib ko'ring"]);
+  });
+});
+
 describe('sabab va keyingi dars', () => {
   it("keyingi dars tayyor bo'lsa natijadan o'shanga o'tadi", async () => {
     ready = ['6', '7'];
