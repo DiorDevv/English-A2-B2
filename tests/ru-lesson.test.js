@@ -431,6 +431,21 @@ describe("qo'shimcha mashq", () => {
     expect($(app, '[data-act=more]').textContent).toBe("Qo'shimcha mashq: 16 savol");
   });
 
+  it("yakun va natijada panelda ko'pi bilan 2 tugma, qolgani alohida blokda", async () => {
+    const acts = (app, s) => $$(app, s + ' button').map(b => b.dataset.act).join();
+    const app = await big('mashq', "RuState.draft(6,'zanjir',{z:3,pos:3,v:{}});RuState.draft(6,'nutq',{pos:3,v:{}})"), show = (slug, more = '') => { app.run(`RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'${slug}'${more}})`); return [acts(app, '.ru-act'), acts(app, '.ru-more')]; };
+    expect(show('zanjir')).toEqual(['next,stopday', 'more,over']);
+    expect($(app, '.ru-more').textContent).toContain('ixtiyoriy');
+    expect(show('nutq')).toEqual(['next,stopday', 'over']);
+    const result = n => app.run(`RuState.draft(6,'test',{pos:0,v:{},score:${n}})`);
+    result(90);
+    expect(show('natija', ",next:()=>({id:7,label:'7-dars',title:'Куда́?',topic:'<i>Qayerga?</i>'})")).toEqual(['nextlesson,exit', 'more,retry']);
+    expect([$(app, '.ru-next').textContent, $(app, '.ru-nx-t').textContent]).toEqual(['Keyingi dars: <i>Qayerga?</i>', '<i>Qayerga?</i>']);
+    expect(show('natija')).toEqual(['exit', 'more,retry']);
+    result(50);
+    expect(show('natija')).toEqual(['retry', 'more']);
+  });
+
   it("qolgan savollar o'z kaliti bilan yoziladi, darsdagi joy o'zgarmaydi, sahifa yangilansa davom etadi", async () => {
     const app = await big('mashq', answers(DRILLED) + ";RuState.draft(6,'mashq',{z:3,pos:14,v:{},miss:[]});RuState.draft(6,'zanjir',{z:3,pos:3,v:{}});RuState.setStep(6,'zanjir',3)");
     remount(app, 'zanjir'); act(app, 'more'); await app.advance(300);
@@ -446,7 +461,7 @@ describe("qo'shimcha mashq", () => {
     expect(Object.keys(state(app).ans).filter(k => /^(mashq|zanjir)/.test(k))).toHaveLength(24 + 6);
     expect(state(app).step).toBe('ozim');
     main(app); expect(step(app)).toBe('ozim');
-    remount(app, 'zanjir'); expect($(app, '[data-act=more]')).toBeNull(); // hammasi javoblangan
+    remount(app, 'zanjir'); expect([$(app, '[data-act=more]'), $(app, '.ru-more').textContent]).toEqual([null, "Bo'limni boshidan"]); // hammasi javoblangan
     expect(app.errors).toEqual([]);
   });
 

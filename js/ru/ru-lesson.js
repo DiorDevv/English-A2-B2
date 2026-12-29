@@ -155,7 +155,7 @@ function spare(){
   const none=k=>valOf(k)==null,chains=listOf('chain').flatMap((c,ci)=>ci&&c.steps.some((_,si)=>none(`zanjir.${ci}.${si}`))?[ci]:[]),list=drills().flatMap((x,k)=>!x.core&&none('mashq.'+x.key)?[k]:[]);
   return{drills:list,chains,n:list.length+chains.reduce((n,c)=>n+L.chain[c].steps.length,0)};
 }
-const spareBtn=()=>{const n=spare().n;return n?second(`Qo'shimcha mashq: ${n} savol`,'more'):''};
+const spareBtn=()=>{const n=spare().n;return n?hint("Qo'shimcha mashq ixtiyoriy: shu dars qoidalarini mustahkamlash uchun.")+second(`Qo'shimcha mashq: ${n} savol`,'more'):''};
 function startMore(){
   const from=after(flow.includes('zanjir')?'zanjir':'mashq');
   if(step!=='natija'){seen(step);RuState.setStep(L.id,from,load(from).pos)} // tugagach yoki tashlab ketilsa, dars shu yerdan davom etadi
@@ -196,7 +196,8 @@ const ru=(s,cls='')=>`<p class="ru-t ${cls}" lang="ru">${mk(s)}</p>`;
 const uz=s=>s?`<p class="ru-uz">${mix(s)}</p>`:'';
 const hint=t=>`<p class="ru-sub">${t}</p>`;
 const h1=(t,focus=true)=>`<h1 class="ru-h" tabindex="-1" ${focus?'data-focus':''}>${t}</h1>`;
-const split=(main,side,acts)=>`<div class="ru-split"><div class="ru-main">${main}</div><aside class="ru-side">${side||''}<div class="ru-act">${acts||''}</div></aside></div>`;
+/* more: ikkinchi darajali amallar. Kompyuterda panelda tugmalar ostida, telefonda yopishqoq panelda emas, sahifa oxirida turadi */
+const split=(main,side,acts,more)=>`<div class="ru-split"><div class="ru-main">${main}</div><aside class="ru-side">${side||''}<div class="ru-act${more?' is-end':''}">${acts||''}</div>${more?`<div class="ru-more">${more}</div>`:''}</aside></div>`;
 /* Tepadagi joy: qism nomi (bo'lsa), i-savol, jami n; part: bosqichning o'tilgan ulushi 0..1 */
 const at=(name,i,n,part=i/n)=>({name,num:`${Math.min(i+1,n)} / ${n}`,part});
 const mineRow=(l,html)=>`<p class="ru-diff"><span class="ru-diff-l">${l}</span><span lang="ru">${html}</span></p>`;
@@ -304,7 +305,7 @@ function done(title,body,extra='',on={}){
   const n=after(),U=units(),p=unitAt(step),rest=unitAt(n)!==p;
   return{end:true,rest,at:{name:'',num:'',part:1},
     html:split((rest?`<div class="ru-rest"><p class="badge is-ok">${icon('check')}${p+1}-bo'lim tugadi</p>${h1(title)}<p class="ru-text">${learned()}</p></div>`:h1(title))+body,
-      rest?hint("Shu yerda dam olsangiz ham bo'ladi: joyingiz saqlanadi."):'',btn('Davom etish'+(rest?': '+U[p+1].name:''))+(rest?second('Bugunga yetadi','stopday'):'')+(rest&&isDrill(step)?spareBtn():'')+extra+text("Bo'limni boshidan",'over')),
+      rest?hint("Shu yerda dam olsangiz ham bo'ladi: joyingiz saqlanadi."):'',btn('Davom etish'+(rest?': '+U[p+1].name:''))+(rest?second('Bugunga yetadi','stopday'):''),(rest&&isDrill(step)?spareBtn():'')+extra+text("Bo'limni boshidan",'over')),
     on:{next(){next()},
       /* O'zi haqida yozganlari o'chmaydi: qayta o'tganda tayyor turadi */
       over(){const list=U[p].list;list.forEach(s=>store(s,s==='ozim'?{pos:0,v:load(s).v}:''));RuState.setStep(L.id,list[0],0);if(list[0]===step)open(step);else go(list[0])},...on}};
@@ -635,7 +636,8 @@ natija(){
     ${ok?`<div class="ru-q"></div><h2>Endi ayta olasiz</h2><ul class="ru-can">${listOf('goals').map(g=>`<li>${icon('check')}<span>${mix(g)}</span></li>`).join('')}</ul>`:''}
     ${bad.length?`<div class="ru-q"></div><h2>Testdagi xatolar</h2><ol class="ru-miss">${bad.map(q=>`<li><p class="ru-q">${mix(q.q,q.opts[q.a])}</p><p class="ru-t">${mix(q.opts[q.a])}</p><p class="ru-why">${mix(q.why)}</p>${L.rules[ruleAt(q)]?text(`${ruleAt(q)+1}-qoidani ochish`,'rule',`data-i="${ruleAt(q)}"`):''}</li>`).join('')}</ol>`:''}`,
     `<h2>Keyingi qadam</h2>${hint(ok?(weak?`${weak} ta savol ertaga takrorlashda chiqadi. Keyin hikoyangizni yana bir marta ayting.`:'Ertaga hikoyangizni qaramay yana bir marta ayting.'):"Xato ketgan qoidalarni o'qing, keyin testni qayta topshiring.")}`,
-    ok?(nx?btn(`<span>${up?`Endi ${esc(up)}`:'Keyingi dars'}: ${nx.topic?esc(nx.topic):`<span lang="ru">${st(nx.title)}</span>`}</span>`,'nextlesson')+spareBtn()+second('Bosh sahifaga','exit'):btn('Bosh sahifaga','exit')+spareBtn())+text('Testni qayta topshirish','retry'):btn('Testni qayta topshirish','retry')+spareBtn()),
+    ok?(nx?btn(`<span class="ru-nx">${up?`Endi ${esc(up)}`:'Keyingi dars'}<span class="ru-nx-c">:</span> <span class="ru-nx-t"${nx.topic?'':' lang="ru"'}>${nx.topic?esc(nx.topic):st(nx.title)}</span></span>`,'nextlesson')+second('Bosh sahifaga','exit'):btn('Bosh sahifaga','exit')):btn('Testni qayta topshirish','retry'),
+    spareBtn()+(ok?text('Testni qayta topshirish','retry'):'')),
     on:{retry,nextlesson(){shellActs.exit('next')},rule(el){openRule(+el.dataset.i)}}};
 }
 };

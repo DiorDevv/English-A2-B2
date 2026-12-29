@@ -50,6 +50,9 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-side>:first-child:not(.ru-act){margin-top:0}
 .ru-side>:not(.ru-act):not([hidden])~.ru-act{margin-top:24px}
 .ru-act .btn-text{justify-self:start}
+.ru-more{display:grid;gap:10px;margin-top:10px}
+.ru-more .ru-sub{margin:14px 0 0;font-size:var(--fs-s);line-height:1.45}
+.ru-more .btn-text{justify-self:start}
 .ru-side :is(h2,h3){font-size:var(--fs-l)}
 .ru-side h2+.ru-fb{margin-top:16px}
 
@@ -440,20 +443,26 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-rule-b>:first-child{margin-top:24px}
   .ru-words{grid-template-columns:minmax(0,1fr)}
   .ru-side>:not(.ru-act){margin-bottom:24px}
-  .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *){position:sticky;top:auto;bottom:0;z-index:5;margin-inline:calc(-1*var(--gutter));padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line);border-radius:0;background:var(--c-bg)}
+  .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end)){position:sticky;top:auto;bottom:0;z-index:5;margin-inline:calc(-1*var(--gutter));padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line);border-radius:0;background:var(--c-bg)}
   .ru-side>:not(.ru-act):not([hidden])~.ru-act{margin-top:auto}
   /* Fokus yopishqoq panel ostida qolmasin */
   html:has(>[data-ru-view=dars]){scroll-padding-bottom:240px}
-  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *){display:block;max-height:64vh;max-height:64dvh;overflow-y:auto;overscroll-behavior:contain;padding-block:18px 0;background:var(--c-surface)}
-  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *) .ru-act{background:var(--c-surface);border:0}
-  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *)>:not(.ru-act){margin-bottom:8px}
+  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end)){display:block;max-height:64vh;max-height:64dvh;overflow-y:auto;overscroll-behavior:contain;padding-block:18px 0;background:var(--c-surface)}
+  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end)) .ru-act{background:var(--c-surface);border:0}
+  .ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end))>:not(.ru-act){margin-bottom:8px}
   .ru-act:has(>.btn-2:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
   .ru-act>*{min-width:0;padding-inline:14px}
   .ru-act:has(>.btn-text:last-child:nth-child(n+2)){grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center}
   .ru-act:has(>.btn-2+.btn-text:last-child){grid-template-columns:1fr 1fr}
   .ru-act>.btn-text{max-width:9.5em;padding-inline:4px;font-size:var(--fs-s)}
-  .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *){margin-top:auto}
+  .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end)){margin-top:auto}
   .ru-side>:is(h2,h3):not(.ru-act){margin-bottom:8px}
+  /* Yakun va natija: panelda asosiy tugma va bittagina ikkinchisi, qolgan amallar mazmun oxirida */
+  .ru-act.is-end{order:1;grid-template-columns:minmax(0,1fr)!important;gap:8px}
+  .ru-more{margin-top:0;padding-top:4px;border-top:1px solid var(--c-line)}
+  .ru-nx{display:grid;min-width:0;line-height:1.3}
+  .ru-nx-c{display:none}
+  .ru-nx-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(max-width:760px){
   .ru-split:has(.ru-rule,.ru-checks,.ru-words){padding-top:20px}
