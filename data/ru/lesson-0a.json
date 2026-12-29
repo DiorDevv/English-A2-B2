@@ -1,0 +1,1458 @@
+{
+ "id": "0a",
+ "level": "A1",
+ "title": "Алфави́т",
+ "uz": "Harflar va tovushlar",
+ "minutes": 35,
+ "goals": [
+  "33 ta ruscha harfni taniysiz va har birining tovushini aytasiz",
+  "Ko'chadagi oddiy yozuvlarni o'qiysiz: метро́, банк, кафе́",
+  "O'zbekchada yo'q tovushlarni to'g'ri aytasiz: ц, щ, ы"
+ ],
+ "intro": {
+  "scene": "Ali rus tilini boshladi. Opasi Madina unga ko'chadagi yozuvlarni ko'rsatyapti. Tinglang: bu so'zlarning ko'pini siz allaqachon bilasiz.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Метро́.",
+    "uz": "Metro."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Метро́. Такси́.",
+    "uz": "Metro. Taksi."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Банк. Парк.",
+    "uz": "Bank. Park."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Рестора́н.",
+    "uz": "Restoran."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Кафе́.",
+    "uz": "Kafe."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Суп. Чай. Лимо́н.",
+    "uz": "Sho'rva. Choy. Limon."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Телефо́н.",
+    "uz": "Telefon."
+   }
+  ],
+  "find": [
+   {
+    "q": "Рестора́н so'zi Р harfi bilan boshlanadi. U lotincha P ga o'xshaydi. Aslida qaysi tovush eshitildi?",
+    "opts": [
+     "“p”",
+     "“r”"
+    ],
+    "a": 1,
+    "why": "So'z boshida “r” eshitiladi. Demak, Р harfi “r” tovushi."
+   },
+   {
+    "q": "Банк so'zi “bank” deb o'qiladi. “n” tovushini qaysi harf beryapti?",
+    "opts": [
+     "Б",
+     "Н",
+     "К"
+    ],
+    "a": 1,
+    "why": "Н lotincha H ga o'xshaydi, lekin “n” deb o'qiladi. Rus harfini ko'rinishiga qarab emas, tovushi bilan eslab qoling."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Ko'rinishi ham, tovushi ham tanish: А О К М Т",
+   "uzbek": {
+    "uz": "atom",
+    "ru": "а́том",
+    "note": "Bu beshta harf lotinchadagiga o'xshaydi va deyarli shunday o'qiladi."
+   },
+   "text": "Eng oson harflardan boshlaymiz. Ikki harfni qo'shsangiz, bo'g'in chiqadi: м va а “ma” bo'ladi. ма + ма = ма́ма. Unli ustidagi chiziqcha urg'u belgisi: shu unli kuchliroq va cho'ziqroq aytiladi. U faqat darslikda qo'yiladi, ko'chadagi yozuvda bo'lmaydi.",
+   "letters": [
+    {
+     "l": "А а",
+     "uz": "a",
+     "tip": "O'zbekcha “a” va “o” orasidagi tovush. Og'iz keng ochiladi.",
+     "ex": {
+      "ru": "ма́ма",
+      "uz": "ona, oyi"
+     }
+    },
+    {
+     "l": "О о",
+     "uz": "o'",
+     "tip": "Urg'u tushsa, “o'zbek” dagi “o'” ga yaqin, lablar dumaloq: ток. Urg'u tushmasa, “a” ga yaqin eshitiladi: а́том oxirida. Buni keyingi darsda mashq qilamiz.",
+     "ex": {
+      "ru": "ток",
+      "uz": "tok (elektr)"
+     }
+    },
+    {
+     "l": "К к",
+     "uz": "k",
+     "tip": "“Kitob” so'zidagi “k”. “q” emas.",
+     "ex": {
+      "ru": "ток",
+      "uz": "tok (elektr)"
+     }
+    },
+    {
+     "l": "М м",
+     "uz": "m",
+     "tip": "“Men” so'zidagi “m”. Lablar yopiladi.",
+     "ex": {
+      "ru": "ма́ма",
+      "uz": "ona, oyi"
+     }
+    },
+    {
+     "l": "Т т",
+     "uz": "t",
+     "tip": "“Tosh” so'zidagi “t”. Kichik harfi ham katta T ning kichrayganiga o'xshaydi.",
+     "ex": {
+      "ru": "а́том",
+      "uz": "atom"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "ма́ма",
+     "uz": "ona, oyi"
+    },
+    {
+     "ru": "ток",
+     "uz": "tok (elektr)"
+    },
+    {
+     "ru": "а́том",
+     "uz": "atom"
+    }
+   ],
+   "warn": "Ko'pchilik О ni o'zbekcha “ona” dagi keng “o” kabi aytadi. Ruscha urg'uli О torroq: lablarni dumaloq qiling, “o'” ga yaqin bo'ladi.",
+   "checks": [
+    {
+     "q": "“Atom” so'zini toping.",
+     "opts": [
+      "ток",
+      "а́том",
+      "ма́ма"
+     ],
+     "a": 1,
+     "why": "А-Т-О-М: а́том."
+    },
+    {
+     "q": "ма́ма so'zida nega birinchi а ustida chiziqcha bor?",
+     "opts": [
+      "Urg'u shu unliga tushadi",
+      "Bu boshqa harf",
+      "U o'qilmaydi"
+     ],
+     "a": 0,
+     "why": "Chiziqcha urg'uni ko'rsatadi: birinchi “a” kuchliroq va cho'ziqroq."
+    }
+   ],
+   "say": {
+    "uz": "Atom, tok.",
+    "a": "А́том, ток.",
+    "alt": [],
+    "why": "Beshta harf bilan ikkita so'z o'qidingiz."
+   }
+  },
+  {
+   "title": "Aldaydigan harflar: В Н Р С У Х Е",
+   "uzbek": {
+    "uz": "nomer",
+    "ru": "но́мер",
+    "note": "Н lotincha H ga, Р esa lotincha P ga o'xshaydi. Lekin Н = “n”, Р = “r”."
+   },
+   "text": "Bu harflarning shakli lotinchadan tanish. Lekin В, Н, Р, С, У boshqa tovush beradi. Ko'z lotincha o'qishga tortadi, shuning uchun shoshilmang. Х va Е osonroq: ular o'zbekcha “x” va “e” ga yaqin.",
+   "letters": [
+    {
+     "l": "В в",
+     "uz": "v",
+     "tip": "B ga o'xshaydi, lekin “v”. Yuqori tishlar pastki labga yengil tegadi.",
+     "ex": {
+      "ru": "е́вро",
+      "uz": "yevro"
+     }
+    },
+    {
+     "l": "Н н",
+     "uz": "n",
+     "tip": "H ga o'xshaydi, lekin “non” dagi “n”.",
+     "ex": {
+      "ru": "но́мер",
+      "uz": "raqam, nomer"
+     }
+    },
+    {
+     "l": "Р р",
+     "uz": "r",
+     "tip": "P ga o'xshaydi, lekin “rahmat” dagi “r”. Til uchi titraydi.",
+     "ex": {
+      "ru": "рестора́н",
+      "uz": "restoran"
+     }
+    },
+    {
+     "l": "С с",
+     "uz": "s",
+     "tip": "C ga o'xshaydi, lekin “salom” dagi “s”.",
+     "ex": {
+      "ru": "са́хар",
+      "uz": "shakar"
+     }
+    },
+    {
+     "l": "У у",
+     "uz": "u",
+     "tip": "Y ga o'xshaydi, lekin “uka” dagi “u”. Lablar oldinga ko'proq cho'ziladi.",
+     "ex": {
+      "ru": "курс",
+      "uz": "kurs"
+     }
+    },
+    {
+     "l": "Х х",
+     "uz": "x",
+     "tip": "“Xona” dagi “x”, faqat yumshoqroq, tomoqni qirmang. “Hamma” dagi “h” emas: ruschada bunday tovush yo'q.",
+     "ex": {
+      "ru": "са́хар",
+      "uz": "shakar"
+     }
+    },
+    {
+     "l": "Е е",
+     "uz": "ye, e",
+     "tip": "So'z boshida va unlidan keyin “ye”: е́вро. Undoshdan keyin “y” aytilmaydi, “e” ga yaqin: метро́.",
+     "ex": {
+      "ru": "метро́",
+      "uz": "metro"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "метро́",
+     "uz": "metro"
+    },
+    {
+     "ru": "рестора́н",
+     "uz": "restoran"
+    },
+    {
+     "ru": "са́хар",
+     "uz": "shakar"
+    },
+    {
+     "ru": "курс",
+     "uz": "kurs"
+    }
+   ],
+   "warn": "Lotincha o'qib yuborish eng ko'p uchraydigan xato. но́мер “homep” emas, “no'mer”. курс “kypc” emas, “kurs”.",
+   "checks": [
+    {
+     "q": "са́хар qanday o'qiladi?",
+     "opts": [
+      "“caxap”",
+      "“saxar”",
+      "“kaxar”"
+     ],
+     "a": 1,
+     "why": "С = “s”, Р = “r”: “saxar”, ya'ni shakar."
+    },
+    {
+     "q": "“v” tovushini qaysi harf beradi?",
+     "opts": [
+      "В",
+      "Н",
+      "У"
+     ],
+     "a": 0,
+     "why": "В harfi “v” deb o'qiladi: е́вро."
+    }
+   ],
+   "say": {
+    "uz": "Metro, restoran.",
+    "a": "Метро́, рестора́н.",
+    "alt": [],
+    "why": "Р ikkala so'zda ham “r”, Н esa “n”."
+   }
+  },
+  {
+   "title": "Shakli yangi, tovushi tanish: Б П Л Д З И",
+   "uzbek": {
+    "uz": "limon",
+    "ru": "лимо́н",
+    "note": "Л = “l”, И = “i”. Tovushi tanish, faqat shaklini eslab qolish kerak."
+   },
+   "text": "Bu oltita harfning shakli yangi, tovushi esa o'zbekchada ham bor. Har birini bitta tanish so'z bilan eslab qoling. И yolg'iz kelsa, u alohida so'z: “va” degani. банк и парк, ya'ni bank va park.",
+   "letters": [
+    {
+     "l": "Б б",
+     "uz": "b",
+     "tip": "“Bola” dagi “b”. В bilan adashtirmang: В = “v”.",
+     "ex": {
+      "ru": "банк",
+      "uz": "bank"
+     }
+    },
+    {
+     "l": "П п",
+     "uz": "p",
+     "tip": "“Paxta” dagi “p”. Р bilan adashtirmang: Р = “r”.",
+     "ex": {
+      "ru": "парк",
+      "uz": "park"
+     }
+    },
+    {
+     "l": "Л л",
+     "uz": "l",
+     "tip": "“Lola” dagi “l”.",
+     "ex": {
+      "ru": "лимо́н",
+      "uz": "limon"
+     }
+    },
+    {
+     "l": "Д д",
+     "uz": "d",
+     "tip": "“Daftar” dagi “d”.",
+     "ex": {
+      "ru": "до́ктор",
+      "uz": "shifokor, doktor"
+     }
+    },
+    {
+     "l": "З з",
+     "uz": "z",
+     "tip": "3 raqamiga o'xshaydi. “Zar” dagi “z”.",
+     "ex": {
+      "ru": "ва́за",
+      "uz": "vaza, guldon"
+     }
+    },
+    {
+     "l": "И и",
+     "uz": "i",
+     "tip": "“i”, lekin aniqroq va cho'ziqroq. Lablar jilmaygandek yoyiladi.",
+     "ex": {
+      "ru": "такси́",
+      "uz": "taksi"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "банк и парк",
+     "uz": "bank va park"
+    },
+    {
+     "ru": "суп и лимо́н",
+     "uz": "sho'rva va limon"
+    },
+    {
+     "ru": "такси́",
+     "uz": "taksi"
+    },
+    {
+     "ru": "до́ктор",
+     "uz": "shifokor, doktor"
+    },
+    {
+     "ru": "ва́за",
+     "uz": "vaza, guldon"
+    }
+   ],
+   "warn": "Ikki juftlik ko'p adashtiriladi. Б = “b”, В = “v”. П = “p”, Р = “r”.",
+   "checks": [
+    {
+     "q": "“Park” so'zi qaysi harf bilan boshlanadi?",
+     "opts": [
+      "Р",
+      "П",
+      "Б"
+     ],
+     "a": 1,
+     "why": "“p” tovushi П harfi: парк. Р esa “r” deb o'qiladi."
+    },
+    {
+     "q": "банк и парк. Bu yerda и nima degani?",
+     "opts": [
+      "“va”",
+      "“bu”",
+      "“yo'q”"
+     ],
+     "a": 0,
+     "why": "Yolg'iz и “va” degani: bank va park."
+    }
+   ],
+   "say": {
+    "uz": "Taksi va park.",
+    "a": "Такси́ и парк.",
+    "alt": [
+     "Парк и такси́."
+    ],
+    "why": "и = “va”. П = “p”, Р = “r”."
+   }
+  },
+  {
+   "title": "Yana oltita tanish tovush: Г Й Ф Ч Ш Э",
+   "uzbek": {
+    "uz": "telefon",
+    "ru": "телефо́н",
+    "note": "Ф = “f”. Qolgan harflarni endi o'zingiz o'qiy olasiz."
+   },
+   "text": "Bu harflarning ham tovushi o'zbekchada bor. Ч va Ш bittadan harf, o'zbekchada esa “ch” va “sh” ikki harf bilan yoziladi. Й doim qisqa “y”: чай oxirida xuddi “choy” dagidek.",
+   "letters": [
+    {
+     "l": "Г г",
+     "uz": "g",
+     "tip": "“Gul” dagi “g”. “g'” emas.",
+     "ex": {
+      "ru": "гита́ра",
+      "uz": "gitara"
+     }
+    },
+    {
+     "l": "Й й",
+     "uz": "y",
+     "tip": "Qisqa “y”: “choy” ning oxiridagi tovush.",
+     "ex": {
+      "ru": "чай",
+      "uz": "choy"
+     }
+    },
+    {
+     "l": "Ф ф",
+     "uz": "f",
+     "tip": "“Fikr” dagi “f”. Yuqori tishlar pastki labga tegadi, “p” bo'lib ketmasin.",
+     "ex": {
+      "ru": "кафе́",
+      "uz": "kafe"
+     }
+    },
+    {
+     "l": "Ч ч",
+     "uz": "ch",
+     "tip": "“Choy” dagi “ch”.",
+     "ex": {
+      "ru": "чай",
+      "uz": "choy"
+     }
+    },
+    {
+     "l": "Ш ш",
+     "uz": "sh",
+     "tip": "“Shahar” dagi “sh”, sal qattiqroq.",
+     "ex": {
+      "ru": "маши́на",
+      "uz": "mashina"
+     }
+    },
+    {
+     "l": "Э э",
+     "uz": "e",
+     "tip": "“Ekran” dagi “e”. Oldiga “y” qo'shilmaydi.",
+     "ex": {
+      "ru": "экра́н",
+      "uz": "ekran"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "чай и лимо́н",
+     "uz": "choy va limon"
+    },
+    {
+     "ru": "такси́ и маши́на",
+     "uz": "taksi va mashina"
+    },
+    {
+     "ru": "кафе́",
+     "uz": "kafe"
+    },
+    {
+     "ru": "гита́ра",
+     "uz": "gitara"
+    },
+    {
+     "ru": "экра́н",
+     "uz": "ekran"
+    }
+   ],
+   "warn": "O'xshash harflarga qarang. И = to'liq “i”, Й = qisqa “y”. З = “z”, uning orqasi o'ngda. Э = “e”, uning o'rtasida chiziqcha bor.",
+   "checks": [
+    {
+     "q": "экра́н qanday o'qiladi?",
+     "opts": [
+      "“zkran”",
+      "“ekran”",
+      "“yekran”"
+     ],
+     "a": 1,
+     "why": "Э = “e”, oldida “y” yo'q. З esa “z” bo'lar edi."
+    },
+    {
+     "q": "чай so'zining oxiridagi Й qanday o'qiladi?",
+     "opts": [
+      "“n”",
+      "“u”",
+      "qisqa “y”"
+     ],
+     "a": 2,
+     "why": "Й qisqa “y”: чай, xuddi o'zbekcha “choy” oxiridagidek."
+    }
+   ],
+   "say": {
+    "uz": "Choy va shakar.",
+    "a": "Чай и са́хар.",
+    "alt": [
+     "Са́хар и чай."
+    ],
+    "why": "Ч = “ch”, Й = qisqa “y”, Х = “x”."
+   }
+  },
+  {
+   "title": "Alohida mashq qilinadigan tovushlar: Ж Ц Щ Ы",
+   "uzbek": {
+    "uz": "jurnal",
+    "ru": "журна́л",
+    "note": "Ж xuddi “jurnal” dagi “j”. “Joy” va “juma” dagi “j” esa boshqa tovush."
+   },
+   "text": "Bu to'rtta tovushni og'iz holati bilan o'rganamiz. Avval tovushni alohida, sekin ayting, keyin so'z ichida. Shoshilmang, bir necha kunda og'iz o'rganadi. Ж, Ш, Ц dan keyin И ham Ы kabi eshitiladi: маши́на, цирк.",
+   "letters": [
+    {
+     "l": "Ж ж",
+     "uz": "j (jurnal)",
+     "tip": "“Sh” deb turing va ovoz qo'shing: “jjj” chiqadi. Oldida “d” eshitilmasin.",
+     "ex": {
+      "ru": "журна́л",
+      "uz": "jurnal"
+     }
+    },
+    {
+     "l": "Ц ц",
+     "uz": "ts",
+     "tip": "“t” va “s” ni qo'shib, bitta tovush qilib tez ayting. Faqat “s” emas.",
+     "ex": {
+      "ru": "цирк",
+      "uz": "sirk"
+     }
+    },
+    {
+     "l": "Щ щ",
+     "uz": "yumshoq shsh",
+     "tip": "Ш ga o'xshaydi, lekin pastda dumchasi bor. Jilmaying va “sh” ni yumshoq, cho'zib ayting: “shsh”. Oxirida “ch” qo'shilmaydi.",
+     "ex": {
+      "ru": "борщ",
+      "uz": "borsh (lavlagili sho'rva)"
+     }
+    },
+    {
+     "l": "Ы ы",
+     "uz": "i (qiz)",
+     "tip": "“Qiz” va “qish” dagi “i” ga yaqin. “i” deng va tilni orqaga torting. Lablar dumaloq bo'lmaydi.",
+     "ex": {
+      "ru": "му́зыка",
+      "uz": "musiqa"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "журна́л",
+     "uz": "jurnal"
+    },
+    {
+     "ru": "цирк",
+     "uz": "sirk"
+    },
+    {
+     "ru": "борщ",
+     "uz": "borsh (lavlagili sho'rva)"
+    },
+    {
+     "ru": "му́зыка",
+     "uz": "musiqa"
+    }
+   ],
+   "warn": "Ж ni “joy” dagidek “dj” qilib, Ц ni oddiy “s” qilib aytishadi. журна́л “djurnal” emas, цирк “sirk” emas: boshida qisqa “t” ham eshitiladi.",
+   "checks": [
+    {
+     "q": "Ж harfi qaysi so'zdagi “j” ga o'xshaydi?",
+     "opts": [
+      "“joy”",
+      "“jurnal”",
+      "“juma”"
+     ],
+     "a": 1,
+     "why": "“Jurnal” da “j” sirg'alib chiqadi, oldida “d” yo'q. Ж ham shunday."
+    },
+    {
+     "q": "Ц harfini qanday aytamiz?",
+     "opts": [
+      "“s”",
+      "“ch”",
+      "“ts”"
+     ],
+     "a": 2,
+     "why": "“t” va “s” birga, bitta tovush: цирк."
+    }
+   ],
+   "say": {
+    "uz": "Jurnal va musiqa.",
+    "a": "Журна́л и му́зыка.",
+    "alt": [
+     "Му́зыка и журна́л."
+    ],
+    "why": "Ж da “d” eshitilmasin, ы da til orqaroqda."
+   }
+  },
+  {
+   "title": "“y” yashiringan harflar Я Ю Ё Е va ovozsiz Ь Ъ",
+   "uzbek": {
+    "uz": "menyu",
+    "ru": "меню́",
+    "note": "O'zbekchada “yu” ikki harf. Ruschada bitta harf: Ю."
+   },
+   "text": "Я, Ю, Ё, Е so'z boshida va unlidan keyin ikki tovush beradi: avval “y”, keyin unli. Undoshdan keyin “y” alohida ajratilmaydi: меню́. Buni keyingi darsda mashq qilamiz. Ь va Ъ esa o'zi o'qilmaydi.",
+   "table": {
+    "head": [
+     "Harf",
+     "Ichida nima bor",
+     "O'qilishi"
+    ],
+    "rows": [
+     [
+      "Я",
+      "й + а",
+      "“ya”"
+     ],
+     [
+      "Ю",
+      "й + у",
+      "“yu”"
+     ],
+     [
+      "Ё",
+      "й + о",
+      "“yo'”"
+     ],
+     [
+      "Е",
+      "й + э",
+      "“ye”"
+     ]
+    ]
+   },
+   "letters": [
+    {
+     "l": "Я я",
+     "uz": "ya",
+     "tip": "“Yaxshi” dagi “ya”.",
+     "ex": {
+      "ru": "А́зия",
+      "uz": "Osiyo"
+     }
+    },
+    {
+     "l": "Ю ю",
+     "uz": "yu",
+     "tip": "“Yurak” dagi “yu”.",
+     "ex": {
+      "ru": "Ю́лия",
+      "uz": "Yuliya (ism)"
+     }
+    },
+    {
+     "l": "Ё ё",
+     "uz": "yo'",
+     "tip": "“Yo'l” dagi “yo'”. Urg'u doim shu harfda. Ko'pincha nuqtalarsiz, Е qilib yoziladi.",
+     "ex": {
+      "ru": "ёлка",
+      "uz": "archa"
+     }
+    },
+    {
+     "l": "Ь ь",
+     "uz": "ovozi yo'q",
+     "tip": "Yumshatish belgisi. Oldidagi undoshni aytayotganda tilning o'rtasi tanglayga ko'tariladi, xuddi “i” demoqchidek.",
+     "ex": {
+      "ru": "фильм",
+      "uz": "film"
+     }
+    },
+    {
+     "l": "Ъ ъ",
+     "uz": "ovozi yo'q",
+     "tip": "Ajratish belgisi. д ni ayting, keyin “ye” ni alohida boshlang: “d-ye”. Kam uchraydi.",
+     "ex": {
+      "ru": "подъе́зд",
+      "uz": "podyezd, kirish yo'lagi"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "ru": "ёлка",
+     "uz": "archa"
+    },
+    {
+     "ru": "меню́",
+     "uz": "menyu"
+    },
+    {
+     "ru": "фильм и му́зыка",
+     "uz": "film va musiqa"
+    },
+    {
+     "ru": "подъе́зд",
+     "uz": "podyezd, kirish yo'lagi"
+    }
+   ],
+   "warn": "Ь lotincha b ga o'xshaydi, lekin “b” emas. “b” tovushi Б harfi. фильм so'zida Ь uchun alohida tovush aytilmaydi.",
+   "checks": [
+    {
+     "q": "ёлка qaysi tovush bilan boshlanadi?",
+     "opts": [
+      "“ye”",
+      "“yo'”",
+      "“yu”"
+     ],
+     "a": 1,
+     "why": "Ё = “yo'”, “yo'l” dagidek."
+    },
+    {
+     "q": "фильм so'zidagi Ь nima qiladi?",
+     "opts": [
+      "л ni yumshatadi",
+      "“b” deb o'qiladi",
+      "“i” deb o'qiladi"
+     ],
+     "a": 0,
+     "why": "Ь ning o'z tovushi yo'q. U oldidagi л ni yumshatadi."
+    }
+   ],
+   "say": {
+    "uz": "Menyu va film.",
+    "a": "Меню́ и фильм.",
+    "alt": [
+     "Фильм и меню́."
+    ],
+    "why": "33 harfning hammasini ko'rib chiqdingiz."
+   }
+  }
+ ],
+ "sets": [
+  "Shaharda",
+  "Kafeda",
+  "Buyumlar",
+  "Yana tanish so'zlar"
+ ],
+ "words": [
+  {
+   "ru": "метро́",
+   "uz": "metro",
+   "g": "n",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Метро́ и такси́.",
+    "uz": "Metro va taksi."
+   }
+  },
+  {
+   "ru": "такси́",
+   "uz": "taksi",
+   "g": "n",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Такси́ и маши́на.",
+    "uz": "Taksi va mashina."
+   }
+  },
+  {
+   "ru": "банк",
+   "uz": "bank",
+   "g": "m",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Банк «Ташке́нт».",
+    "uz": "“Toshkent” banki."
+   }
+  },
+  {
+   "ru": "парк",
+   "uz": "park",
+   "g": "m",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Парк и метро́.",
+    "uz": "Park va metro."
+   }
+  },
+  {
+   "ru": "цирк",
+   "uz": "sirk",
+   "g": "m",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Цирк и парк.",
+    "uz": "Sirk va park."
+   }
+  },
+  {
+   "ru": "подъе́зд",
+   "uz": "podyezd, kirish yo'lagi",
+   "g": "m",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Подъе́зд но́мер 2.",
+    "uz": "2-podyezd."
+   }
+  },
+  {
+   "ru": "кафе́",
+   "uz": "kafe",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Кафе́ «Самарка́нд».",
+    "uz": "“Samarqand” kafesi."
+   }
+  },
+  {
+   "ru": "рестора́н",
+   "uz": "restoran",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Рестора́н «Бухара́».",
+    "uz": "“Buxoro” restorani."
+   }
+  },
+  {
+   "ru": "меню́",
+   "uz": "menyu",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Меню́ и чай.",
+    "uz": "Menyu va choy."
+   }
+  },
+  {
+   "ru": "суп",
+   "uz": "sho'rva",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Суп и чай.",
+    "uz": "Sho'rva va choy."
+   }
+  },
+  {
+   "ru": "борщ",
+   "uz": "borsh (lavlagili sho'rva)",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Борщ и чай.",
+    "uz": "Borsh va choy."
+   }
+  },
+  {
+   "ru": "чай",
+   "uz": "choy",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Чай и са́хар.",
+    "uz": "Choy va shakar."
+   }
+  },
+  {
+   "ru": "лимо́н",
+   "uz": "limon",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Чай и лимо́н.",
+    "uz": "Choy va limon."
+   }
+  },
+  {
+   "ru": "са́хар",
+   "uz": "shakar",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Са́хар и лимо́н.",
+    "uz": "Shakar va limon."
+   }
+  },
+  {
+   "ru": "телефо́н",
+   "uz": "telefon",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Телефо́н и журна́л.",
+    "uz": "Telefon va jurnal."
+   }
+  },
+  {
+   "ru": "ва́за",
+   "uz": "vaza, guldon",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ва́за и ёлка.",
+    "uz": "Guldon va archa."
+   }
+  },
+  {
+   "ru": "маши́на",
+   "uz": "mashina",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Маши́на «Ко́бальт».",
+    "uz": "“Kobalt” mashinasi."
+   }
+  },
+  {
+   "ru": "журна́л",
+   "uz": "jurnal",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Журна́л и му́зыка.",
+    "uz": "Jurnal va musiqa."
+   }
+  },
+  {
+   "ru": "гита́ра",
+   "uz": "gitara",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Гита́ра и му́зыка.",
+    "uz": "Gitara va musiqa."
+   }
+  },
+  {
+   "ru": "экра́н",
+   "uz": "ekran",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Экра́н и телефо́н.",
+    "uz": "Ekran va telefon."
+   }
+  },
+  {
+   "ru": "ёлка",
+   "uz": "archa",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ёлка и му́зыка.",
+    "uz": "Archa va musiqa."
+   }
+  },
+  {
+   "ru": "ток",
+   "uz": "tok (elektr)",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ток и телефо́н.",
+    "uz": "Tok va telefon."
+   }
+  },
+  {
+   "ru": "ма́ма",
+   "uz": "ona, oyi",
+   "g": "f",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Ма́ма и А́нна.",
+    "uz": "Oyim va Anna."
+   }
+  },
+  {
+   "ru": "до́ктор",
+   "uz": "shifokor, doktor",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "До́ктор Кари́мов.",
+    "uz": "Doktor Karimov."
+   }
+  },
+  {
+   "ru": "но́мер",
+   "uz": "raqam, nomer",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Но́мер 5.",
+    "uz": "5-raqam."
+   }
+  },
+  {
+   "ru": "курс",
+   "uz": "kurs",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Курс е́вро.",
+    "uz": "Yevro kursi."
+   }
+  },
+  {
+   "ru": "е́вро",
+   "uz": "yevro",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "5 е́вро.",
+    "uz": "5 yevro."
+   }
+  },
+  {
+   "ru": "му́зыка",
+   "uz": "musiqa",
+   "g": "f",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Му́зыка и фильм.",
+    "uz": "Musiqa va film."
+   }
+  },
+  {
+   "ru": "фильм",
+   "uz": "film",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Фильм «А́зия».",
+    "uz": "“Osiyo” filmi."
+   }
+  },
+  {
+   "ru": "а́том",
+   "uz": "atom",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "А́том и ток.",
+    "uz": "Atom va tok."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Harfni toping",
+   "desc": "So'zni ichingizda ayting va kerakli tovushning harfini tanlang.",
+   "items": [
+    {
+     "q": "“Restoran” so'zining birinchi tovushi “r”. Uning harfi: ___.",
+     "opts": [
+      "П",
+      "Р",
+      "Г"
+     ],
+     "a": 1,
+     "why": "“r” tovushi Р harfi: рестора́н."
+    },
+    {
+     "q": "“Nomer” so'zining birinchi tovushi “n”. Uning harfi: ___.",
+     "opts": [
+      "Н",
+      "И",
+      "П"
+     ],
+     "a": 0,
+     "why": "“n” tovushi Н harfi: но́мер."
+    },
+    {
+     "q": "“Kurs” so'zining oxirgi tovushi “s”. Uning harfi: ___.",
+     "opts": [
+      "З",
+      "Ц",
+      "С"
+     ],
+     "a": 2,
+     "why": "“s” tovushi С harfi: курс."
+    },
+    {
+     "q": "“Vaza” so'zining birinchi tovushi “v”. Uning harfi: ___.",
+     "opts": [
+      "Б",
+      "В",
+      "Ф"
+     ],
+     "a": 1,
+     "why": "“v” tovushi В harfi: ва́за. Б esa “b”."
+    },
+    {
+     "q": "“Limon” so'zining birinchi tovushi “l”. Uning harfi: ___.",
+     "opts": [
+      "Л",
+      "Д",
+      "П"
+     ],
+     "a": 0,
+     "why": "“l” tovushi Л harfi: лимо́н."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "Qaysi tovush?",
+   "desc": "Tasvirni o'qing, tovushni ovoz bilan ayting va harfini tanlang.",
+   "items": [
+    {
+     "q": "“Jurnal” dagi “j”, oldida “d” yo'q: ___.",
+     "opts": [
+      "З",
+      "Ш",
+      "Ж"
+     ],
+     "a": 2,
+     "why": "Bu Ж: журна́л."
+    },
+    {
+     "q": "“t” va “s” bitta tovush bo'lib aytiladi: ___.",
+     "opts": [
+      "Ц",
+      "С",
+      "Ч"
+     ],
+     "a": 0,
+     "why": "Bu Ц: цирк."
+    },
+    {
+     "q": "Jilmayib aytiladigan yumshoq va cho'ziq “shsh”: ___.",
+     "opts": [
+      "Ш",
+      "Щ",
+      "Ж"
+     ],
+     "a": 1,
+     "why": "Bu Щ: борщ. Ш esa qattiqroq va qisqaroq."
+    },
+    {
+     "q": "“Qiz” dagi “i” ga yaqin tovush, til orqaroqda: ___.",
+     "opts": [
+      "И",
+      "Й",
+      "Ы"
+     ],
+     "a": 2,
+     "why": "Bu Ы: му́зыка."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "O'qing va tushuning",
+   "desc": "So'zni harflab o'qing, keyin javobni tanlang.",
+   "items": [
+    {
+     "q": "гита́ра “___” deb o'qiladi.",
+     "opts": [
+      "ritara",
+      "gitara",
+      "pitara"
+     ],
+     "a": 1,
+     "why": "Г = “g”. П esa “p”, Р esa “r”."
+    },
+    {
+     "q": "са́хар o'zbekcha: ___.",
+     "opts": [
+      "shakar",
+      "guldon",
+      "sirk"
+     ],
+     "a": 0,
+     "why": "“Saxar” deb o'qiladi, ma'nosi shakar."
+    },
+    {
+     "q": "ёлка o'zbekcha: ___.",
+     "opts": [
+      "raqam",
+      "sho'rva",
+      "archa"
+     ],
+     "a": 2,
+     "why": "Ё = “yo'”. ёлка archa degani."
+    },
+    {
+     "q": "ва́за “___” deb o'qiladi.",
+     "opts": [
+      "baza",
+      "vaza",
+      "basa"
+     ],
+     "a": 1,
+     "why": "В = “v”, З = “z”."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Oxirgi harfni yozing",
+   "desc": "So'zning o'zbekchasiga qarang va yetishmagan bitta harfni yozing.",
+   "items": [
+    {
+     "q": "лимо́___",
+     "uz": "limon",
+     "a": "н",
+     "full": "лимо́н",
+     "why": "“n” tovushi Н harfi."
+    },
+    {
+     "q": "су___",
+     "uz": "sho'rva",
+     "a": "п",
+     "full": "суп",
+     "why": "“p” tovushi П harfi. Р esa “r” bo'lar edi."
+    },
+    {
+     "q": "ча___",
+     "uz": "choy",
+     "a": "й",
+     "full": "чай",
+     "why": "Qisqa “y” tovushi Й harfi."
+    },
+    {
+     "q": "до́кто___",
+     "uz": "shifokor",
+     "a": "р",
+     "full": "до́ктор",
+     "why": "“r” tovushi Р harfi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "So'zni tinglang va eshitganingizni ruscha harflar bilan yozing.",
+   "items": [
+    {
+     "a": "ма́ма",
+     "uz": "ona, oyi",
+     "alt": []
+    },
+    {
+     "a": "банк",
+     "uz": "bank",
+     "alt": []
+    },
+    {
+     "a": "курс",
+     "uz": "kurs",
+     "alt": []
+    },
+    {
+     "a": "парк",
+     "uz": "park",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha yozing",
+   "desc": "So'zni ichingizda ayting va har tovushga harf toping.",
+   "items": [
+    {
+     "uz": "taksi",
+     "a": "такси́",
+     "alt": [],
+     "why": "Т-А-К-С-И. Urg'u oxirida."
+    },
+    {
+     "uz": "mashina",
+     "a": "маши́на",
+     "alt": [],
+     "why": "“sh” bitta harf: Ш. Undan keyin “ы” ga yaqin eshitiladi, lekin и yoziladi."
+    },
+    {
+     "uz": "jurnal",
+     "a": "журна́л",
+     "alt": [],
+     "why": "“Jurnal” dagi “j” bu Ж."
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaysi so'z “ona” degani?",
+   "opts": [
+    "ток",
+    "а́том",
+    "ма́ма"
+   ],
+   "a": 2,
+   "why": "ма́ма ona, oyi degani.",
+   "rule": 1
+  },
+  {
+   "q": "но́мер qanday o'qiladi?",
+   "opts": [
+    "“homep”",
+    "“no'mer”",
+    "“ro'men”"
+   ],
+   "a": 1,
+   "why": "Н = “n”, Р = “r”: “no'mer”.",
+   "rule": 2
+  },
+  {
+   "q": "Р harfi qaysi tovush?",
+   "opts": [
+    "“r”",
+    "“p”",
+    "“b”"
+   ],
+   "a": 0,
+   "why": "Р lotincha P ga o'xshaydi, lekin “r” deb o'qiladi.",
+   "rule": 2
+  },
+  {
+   "q": "“Yevro” so'zini toping.",
+   "opts": [
+    "метро́",
+    "курс",
+    "е́вро"
+   ],
+   "a": 2,
+   "why": "So'z boshidagi Е “ye” deb o'qiladi: е́вро.",
+   "rule": 2
+  },
+  {
+   "q": "“Mashina” so'zidagi “sh” qaysi harf?",
+   "opts": [
+    "Ч",
+    "Ш",
+    "Ж"
+   ],
+   "a": 1,
+   "why": "“sh” tovushi Ш harfi: маши́на.",
+   "rule": 4
+  },
+  {
+   "q": "чай и лимо́н nima degani?",
+   "opts": [
+    "choy va limon",
+    "choy va shakar",
+    "sho'rva va limon"
+   ],
+   "a": 0,
+   "why": "чай choy, и “va”, лимо́н limon.",
+   "rule": 3
+  },
+  {
+   "q": "Ж harfi qanday aytiladi?",
+   "opts": [
+    "“joy” dagi “j”",
+    "“zar” dagi “z”",
+    "“jurnal” dagi “j”"
+   ],
+   "a": 2,
+   "why": "Ж da oldida “d” eshitilmaydi: журна́л.",
+   "rule": 5
+  },
+  {
+   "q": "“ts” tovushini qaysi harf beradi?",
+   "opts": [
+    "С",
+    "Ц",
+    "Щ"
+   ],
+   "a": 1,
+   "why": "Ц “t” va “s” ning birga aytilishi: цирк.",
+   "rule": 5
+  },
+  {
+   "q": "“Yo'l” dagi “yo'” tovushini qaysi harf beradi?",
+   "opts": [
+    "Ё",
+    "Ю",
+    "Я"
+   ],
+   "a": 0,
+   "why": "Ё = “yo'”: ёлка.",
+   "rule": 6
+  },
+  {
+   "q": "Qaysi harfning o'z tovushi yo'q?",
+   "opts": [
+    "Б",
+    "Э",
+    "Ь"
+   ],
+   "a": 2,
+   "why": "Ь faqat oldidagi undoshni yumshatadi: фильм. Б esa “b” deb o'qiladi.",
+   "rule": 6
+  }
+ ]
+}

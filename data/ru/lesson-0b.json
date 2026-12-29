@@ -1,0 +1,1529 @@
+{
+ "id": "0b",
+ "level": "A1",
+ "title": "Чита́ем слова́",
+ "uz": "So'zlarni o'qish va salomlashish",
+ "minutes": 35,
+ "goals": [
+  "Ruscha so'zni yozilganidek emas, aytilganidek o'qiysiz: молоко́ → “malako'”",
+  "Salomlashasiz, ismingizni aytasiz va suhbatdoshning ismini so'raysiz",
+  "Rahmat aytasiz, uzr so'raysiz va xayrlashasiz"
+ ],
+ "intro": {
+  "scene": "Ali yangi uyga ko'chib keldi. Eshik oldida keksa qo'shnisi Nina xolani uchratdi. Ular birinchi marta gaplashyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Ни́на",
+    "ru": "Здра́вствуйте!",
+    "uz": "Assalomu alaykum!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Здра́вствуйте! Меня́ зову́т Али́.",
+    "uz": "Assalomu alaykum! Mening ismim Ali."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Как вас зову́т?",
+    "uz": "Ismingiz nima?"
+   },
+   {
+    "who": "A",
+    "name": "Ни́на",
+    "ru": "Меня́ зову́т Ни́на. Как дела́, Али́?",
+    "uz": "Mening ismim Nina. Ishlar qalay, Ali?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Хорошо́, спаси́бо!",
+    "uz": "Yaxshi, rahmat!"
+   },
+   {
+    "who": "A",
+    "name": "Ни́на",
+    "ru": "До свида́ния, Али́!",
+    "uz": "Xayr, Ali!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "До свида́ния, Ни́на!",
+    "uz": "Xayr, Nina!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Хорошо́ so'zida uchta о bor. Yana bir marta tinglang: qaysi biri aniq “o'” bo'lib eshitiladi?",
+    "opts": [
+     "birinchisi",
+     "ikkinchisi",
+     "oxirgisi"
+    ],
+    "a": 2,
+    "why": "Urg'u oxirgi о da, shuning uchun faqat u “o'” bo'ladi. Qolgan ikkitasi “a” ga o'xshaydi: “xarasho'”."
+   },
+   {
+    "q": "Ali va Nina ismini qaysi so'zlar bilan aytdi?",
+    "opts": [
+     "Как дела́",
+     "Меня́ зову́т",
+     "До свида́ния"
+    ],
+    "a": 1,
+    "why": "Меня́ зову́т Али́. Меня́ зову́т Ни́на. Bu “mening ismim ...” degani."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Urg'usiz о “a” bo'lib o'qiladi",
+   "uzbek": {
+    "uz": "sut",
+    "ru": "м{о}л{о}ко́",
+    "note": "“malako'” deb o'qiladi. Uchta о dan faqat oxirgisi, urg'ulisi “o'” bo'ladi."
+   },
+   "text": "O'zbekchada urg'u ko'pincha so'z oxirida. Ruschada u istalgan joyda bo'lishi mumkin, shuning uchun har so'zni urg'usi bilan birga eslab qolasiz. Urg'u tushgan о aniq “o'” bo'ladi. Urg'u tushmagan о esa “a” ga o'xshab, qisqa aytiladi. Yozuvda u baribir о bo'lib qoladi.",
+   "table": {
+    "head": [
+     "Yoziladi",
+     "O'qiladi",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "в{о}да́",
+      "“vada”",
+      "suv"
+     ],
+     [
+      "м{о}л{о}ко́",
+      "“malako'”",
+      "sut"
+     ],
+     [
+      "х{о}р{о}шо́",
+      "“xarasho'”",
+      "yaxshi"
+     ],
+     [
+      "спаси́б{о}",
+      "“spasiba”",
+      "rahmat"
+     ],
+     [
+      "стол",
+      "“sto'l”",
+      "stol"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "М{о}л{о}ко́ и в{о}да́.",
+     "uz": "Sut va suv."
+    },
+    {
+     "ru": "Х{о}р{о}шо́, спаси́б{о}!",
+     "uz": "Yaxshi, rahmat!"
+    },
+    {
+     "ru": "Спаси́б{о}, до́кт{о}р!",
+     "uz": "Rahmat, doktor!"
+    }
+   ],
+   "warn": "Ikki xato ko'p uchraydi. Birinchisi: har bir о ni “o'” deyish. Ikkinchisi: urg'uni oxiriga surish. спаси́бо da urg'u o'rtada: “spasiba”, “spasibo'” emas.",
+   "checks": [
+    {
+     "q": "вода́ qanday o'qiladi?",
+     "opts": [
+      "“vo'da”",
+      "“vada”",
+      "“vado'”"
+     ],
+     "a": 1,
+     "why": "Urg'u oxirgi а da. Urg'usiz о esa “a” bo'ladi: “vada”."
+    },
+    {
+     "q": "стол so'zida nega о “o'” bo'lib qoladi?",
+     "opts": [
+      "Bu yagona unli, urg'u o'zida",
+      "Har qanday о “o'” deb o'qiladi",
+      "Oldida т turgani uchun"
+     ],
+     "a": 0,
+     "why": "Bir bo'g'inli so'zda urg'u shu bitta unlida bo'ladi, shuning uchun belgi ham qo'yilmaydi."
+    }
+   ],
+   "say": {
+    "uz": "Choy va sut.",
+    "a": "Чай и молоко́.",
+    "alt": [
+     "Молоко́ и чай."
+    ],
+    "why": "молоко́ “malako'” deb o'qiladi: faqat oxirgi о urg'uli."
+   }
+  },
+  {
+   "title": "So'z oxirida б “p”, д “t”, г “k” bo'lib eshitiladi",
+   "uzbek": {
+    "uz": "kitob",
+    "ru": "хле{б}",
+    "note": "Oxirgi harf ikkala tilda ham “p” bo'lib eshitiladi: “kitop”, “xlep”."
+   },
+   "text": "Bu sizga tanish: “kitob” deb yozamiz, “kitop” deymiz. Ruschada so'z oxirida б → “p”, в → “f”, г → “k”, д → “t”, ж → “sh”, з → “s” bo'ladi. So'z ichida к, т, с kabi tovush oldida ham shunday: ло́жка “lo'shka”. Yozganda asl harf qoladi.",
+   "table": {
+    "head": [
+     "Yoziladi",
+     "O'qiladi",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "хле{б}",
+      "“xlep”",
+      "non"
+     ],
+     [
+      "дру{г}",
+      "“druk”",
+      "do'st"
+     ],
+     [
+      "са{д}",
+      "“sat”",
+      "bog'"
+     ],
+     [
+      "но{ж}",
+      "“no'sh”",
+      "pichoq"
+     ],
+     [
+      "Кари́мо{в}",
+      "“karimaf”",
+      "Karimov"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Дру{г} и брат.",
+     "uz": "Do'st va aka."
+    },
+    {
+     "ru": "Хле{б} и сыр.",
+     "uz": "Non va pishloq."
+    },
+    {
+     "ru": "Но{ж} и ло́{ж}ка.",
+     "uz": "Pichoq va qoshiq."
+    }
+   ],
+   "warn": "Eshitganini yozib qo'yish xato: “druk” eshitasiz, lekin друг yozasiz. Shubha bo'lsa, so'zning yozilishini kartadan qarang.",
+   "checks": [
+    {
+     "q": "друг qanday o'qiladi?",
+     "opts": [
+      "“drug”",
+      "“druk”",
+      "“drux”"
+     ],
+     "a": 1,
+     "why": "So'z oxiridagi г “k” bo'lib eshitiladi: “druk”."
+    },
+    {
+     "q": "“sat” deb eshitdingiz, ma'nosi “bog'”. Qanday yoziladi?",
+     "opts": [
+      "сат",
+      "сад"
+     ],
+     "a": 1,
+     "why": "Oxirida “t” eshitiladi, lekin д yoziladi: сад."
+    }
+   ],
+   "say": {
+    "uz": "Pichoq va non.",
+    "a": "Нож и хлеб.",
+    "alt": [
+     "Хлеб и нож."
+    ],
+    "why": "“no'sh i xlep” deb o'qiladi. Yozuvda ж va б qoladi."
+   }
+  },
+  {
+   "title": "Yumshoq va qattiq undosh: брат va брать",
+   "uzbek": {
+    "uz": "tuz",
+    "ru": "сол{ь}",
+    "note": "Oxiridagi л yumshoq. O'zbekchada bunday belgi yo'q, shuning uchun uni tashlab ketish oson."
+   },
+   "text": "Ruschada undosh qattiq yoki yumshoq bo'ladi va bu ma'noni o'zgartiradi: брат aka yoki uka, брать esa olmoq. Ь oldidagi undoshni yumshatadi. Buning uchun undoshni ayting va tilning o'rtasini tanglayga ko'taring, xuddi “i” demoqchi bo'lgandek. Lekin “i” ning o'zi eshitilmaydi.",
+   "table": {
+    "head": [
+     "So'z",
+     "Oxirgi undosh",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "брат",
+      "qattiq т",
+      "aka, uka"
+     ],
+     [
+      "брат{ь}",
+      "yumshoq т",
+      "olmoq"
+     ],
+     [
+      "стол",
+      "qattiq л",
+      "stol"
+     ],
+     [
+      "сол{ь}",
+      "yumshoq л",
+      "tuz"
+     ],
+     [
+      "двер{ь}",
+      "yumshoq р",
+      "eshik"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Сол{ь} и са́хар.",
+     "uz": "Tuz va shakar."
+    },
+    {
+     "ru": "Двер{ь} и стол.",
+     "uz": "Eshik va stol."
+    },
+    {
+     "ru": "Брат{ь} хлеб.",
+     "uz": "Non olmoq."
+    }
+   ],
+   "warn": "Ь ni tashlab ketish ham, uni “i” qilib aytish ham xato. соль “so'l” ham, “so'li” ham emas: oxirgi л yumshoq va qisqa.",
+   "checks": [
+    {
+     "q": "Qaysi so'z “olmoq” degani?",
+     "opts": [
+      "брать",
+      "брат",
+      "друг"
+     ],
+     "a": 0,
+     "why": "Oxirida Ь bor, т yumshoq: брать. брат esa aka yoki uka."
+    },
+    {
+     "q": "Qaysi so'zning oxirgi undoshi yumshoq?",
+     "opts": [
+      "стол",
+      "дверь",
+      "хлеб"
+     ],
+     "a": 1,
+     "why": "дверь so'zida Ь bor, shuning uchun р yumshoq."
+    }
+   ],
+   "say": {
+    "uz": "Tuz va non.",
+    "a": "Соль и хлеб.",
+    "alt": [
+     "Хлеб и соль."
+    ],
+    "why": "соль oxiridagi л yumshoq, хлеб oxirida “p” eshitiladi."
+   }
+  },
+  {
+   "title": "Undoshdan keyingi е, ё, ю, я",
+   "uzbek": {
+    "uz": "go'sht",
+    "ru": "м{я́}со",
+    "note": "м yumshoq aytiladi, keyin darrov “a”. “mi-ya-so” deb bo'linmaydi."
+   },
+   "text": "So'z boshida я, ю, ё, е “y” bilan boshlanadi: я́блоко “yablaka”. Undoshdan keyin alohida “y” yo'q: oldidagi undosh yumshaydi, keyin unlining o'zi eshitiladi. Yana bir narsa: urg'udan oldingi е va я “i” ga yaqin bo'ladi, метро́ “mitro'” kabi.",
+   "table": {
+    "head": [
+     "Harf",
+     "So'z boshida “y” bor",
+     "Undoshdan keyin “y” yo'q"
+    ],
+    "rows": [
+     [
+      "я",
+      "{я́}блоко",
+      "м{я́}со"
+     ],
+     [
+      "ё",
+      "{ё}лка",
+      "ков{ё}р"
+     ],
+     [
+      "ю",
+      "{Ю́}лия",
+      "кл{ю}ч"
+     ],
+     [
+      "е",
+      "{е́}вро",
+      "хл{е}б"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "М{я́}со и {я́}блоко.",
+     "uz": "Go'sht va olma."
+    },
+    {
+     "ru": "Т{ё}тя А́нна и д{я́}дя Али́.",
+     "uz": "Anna xola va Ali amaki."
+    },
+    {
+     "ru": "Кл{ю}ч и ков{ё}р.",
+     "uz": "Kalit va gilam."
+    }
+   ],
+   "warn": "Ko'pchilik мя́со ni “mi-ya-so” deb uch bo'lakka ajratadi. мя bitta bo'g'in: yumshoq м va “a” birga.",
+   "checks": [
+    {
+     "q": "Qaysi so'zda я aniq “ya” bo'lib, “y” bilan o'qiladi?",
+     "opts": [
+      "мя́со",
+      "я́блоко",
+      "дя́дя"
+     ],
+     "a": 1,
+     "why": "я́блоко da я so'z boshida turibdi. Qolganlarida я undoshdan keyin."
+    },
+    {
+     "q": "мя́со so'zida nechta bo'g'in bor?",
+     "opts": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 0,
+     "why": "Ikki unli bor, demak ikki bo'g'in: мя va со. “y” alohida bo'g'in bo'lmaydi."
+    }
+   ],
+   "say": {
+    "uz": "Go'sht va tuz.",
+    "a": "Мя́со и соль.",
+    "alt": [
+     "Соль и мя́со."
+    ],
+    "why": "мя́со da “y” ajralmaydi, соль da oxirgi л yumshoq."
+   }
+  },
+  {
+   "title": "Salomlashish va xayrlashish",
+   "uzbek": {
+    "uz": "Mening ismim Ali.",
+    "ru": "Меня́ зову́т Али́.",
+    "note": "So'zma-so'z: “meni Ali deb chaqirishadi”. Hozircha butun ibora sifatida eslab qoling."
+   },
+   "text": "Tez-tez aytiladigan iboralar qisqarib ketadi: здра́вствуйте da birinchi в aytilmaydi. Notanish yoki katta odamga Здра́вствуйте deymiz, do'stga Приве́т. Har iborani butunligicha, bir nafasda ayting.",
+   "table": {
+    "head": [
+     "Yoziladi",
+     "O'qiladi",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "Здра́вствуйте!",
+      "“zdrastvuyte”",
+      "Assalomu alaykum!"
+     ],
+     [
+      "Приве́т!",
+      "“privet”",
+      "Salom!"
+     ],
+     [
+      "Как вас зову́т?",
+      "“kak vas zavut”",
+      "Ismingiz nima?"
+     ],
+     [
+      "Меня́ зову́т Али́.",
+      "“minya zavut ali”",
+      "Mening ismim Ali."
+     ],
+     [
+      "Как дела́?",
+      "“kak dila”",
+      "Ishlar qalay?"
+     ],
+     [
+      "До свида́ния!",
+      "“dasvidaniya”",
+      "Xayr!"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Здра́вствуйте! Как вас зову́т?",
+     "uz": "Assalomu alaykum! Ismingiz nima?"
+    },
+    {
+     "ru": "Приве́т, А́нна! Как дела́?",
+     "uz": "Salom, Anna! Ishlar qalay?"
+    },
+    {
+     "ru": "До свида́ния, Ни́на!",
+     "uz": "Xayr, Nina!"
+    }
+   ],
+   "warn": "здра́вствуйте ni harfma-harf o'qish qiyin: birinchi в ni aytmang. Katta yoki notanish odamga Приве́т demang, bu “sen” deb gapirgandek bo'ladi.",
+   "checks": [
+    {
+     "q": "“Ishlar qalay?” ruscha qanday bo'ladi?",
+     "opts": [
+      "Как дела́?",
+      "Как вас зову́т?",
+      "До свида́ния!"
+     ],
+     "a": 0,
+     "why": "Как дела́? “kak dila” deb o'qiladi. Как вас зову́т? esa ismni so'raydi."
+    },
+    {
+     "q": "Do'konda sizdan katta sotuvchi turibdi. Qanday salomlashasiz?",
+     "opts": [
+      "Приве́т!",
+      "До свида́ния!",
+      "Здра́вствуйте!"
+     ],
+     "a": 2,
+     "why": "Katta va notanish odamga Здра́вствуйте deyiladi."
+    }
+   ],
+   "say": {
+    "uz": "Assalomu alaykum! Mening ismim Ali.",
+    "a": "Здра́вствуйте! Меня́ зову́т Али́.",
+    "alt": [
+     "Здра́вствуйте! Меня́ Али́ зову́т."
+    ],
+    "why": "“zdrastvuyte, minya zavut ali”. Keyin o'z ismingiz bilan ham ayting."
+   }
+  },
+  {
+   "title": "Iltimos, rahmat, uzr",
+   "uzbek": {
+    "uz": "Choy bering, iltimos.",
+    "ru": "Чай, пожа́луйста.",
+    "note": "“Bering” deyish shart emas: narsaning nomi va пожа́луйста yetadi."
+   },
+   "text": "Пожа́луйста uch joyda kerak. So'raganda “iltimos”, berganda “marhamat”, rahmatga javoban “arzimaydi” degani. U qisqarib “pajalsta” bo'ladi, “j” xuddi “jurnal” dagidek.",
+   "table": {
+    "head": [
+     "Yoziladi",
+     "O'qiladi",
+     "Ma'nosi"
+    ],
+    "rows": [
+     [
+      "Спаси́бо!",
+      "“spasiba”",
+      "Rahmat!"
+     ],
+     [
+      "Пожа́луйста!",
+      "“pajalsta”",
+      "Iltimos! Marhamat! Arzimaydi!"
+     ],
+     [
+      "Извини́те!",
+      "“izvinite”",
+      "Kechirasiz!"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Хлеб, пожа́луйста.",
+     "uz": "Non bering, iltimos."
+    },
+    {
+     "ru": "Спаси́бо, Ни́на!",
+     "uz": "Rahmat, Nina!"
+    },
+    {
+     "ru": "Извини́те, пожа́луйста!",
+     "uz": "Iltimos, kechirasiz!"
+    }
+   ],
+   "warn": "пожа́луйста ni harfma-harf cho'zib o'qish g'alati eshitiladi. Rahmatga javoban indamay qolmang: Пожа́луйста deng.",
+   "checks": [
+    {
+     "q": "пожа́луйста qanday o'qiladi?",
+     "opts": [
+      "“pajalsta”",
+      "“po'jaluysta”",
+      "“pajaluy”"
+     ],
+     "a": 0,
+     "why": "Tez nutqda “uy” deyarli eshitilmaydi: “pajalsta”."
+    },
+    {
+     "q": "Mehmonga choy uzatib, “marhamat” demoqchisiz. Nima deysiz?",
+     "opts": [
+      "Спаси́бо!",
+      "Извини́те!",
+      "Пожа́луйста!"
+     ],
+     "a": 2,
+     "why": "Biror narsa berganda ham Пожа́луйста deymiz."
+    }
+   ],
+   "say": {
+    "uz": "Choy bering, iltimos. Rahmat!",
+    "a": "Чай, пожа́луйста. Спаси́бо!",
+    "alt": [
+     "Пожа́луйста, чай. Спаси́бо!"
+    ],
+    "why": "“chay, pajalsta. spasiba” deb o'qiladi."
+   }
+  }
+ ],
+ "sets": [
+  "Salomlashish",
+  "Ovqat",
+  "Uyda",
+  "Odamlar va “olmoq”"
+ ],
+ "words": [
+  {
+   "ru": "здра́вствуйте",
+   "uz": "assalomu alaykum (hurmat bilan)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Здра́вствуйте, Ни́на!",
+    "uz": "Assalomu alaykum, Nina!"
+   }
+  },
+  {
+   "ru": "приве́т",
+   "uz": "salom (do'stga)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Приве́т, А́нна!",
+    "uz": "Salom, Anna!"
+   }
+  },
+  {
+   "ru": "спаси́бо",
+   "uz": "rahmat",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Спаси́бо, Ни́на!",
+    "uz": "Rahmat, Nina!"
+   }
+  },
+  {
+   "ru": "пожа́луйста",
+   "uz": "iltimos; marhamat; arzimaydi",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Чай, пожа́луйста.",
+    "uz": "Choy bering, iltimos."
+   }
+  },
+  {
+   "ru": "извини́те",
+   "uz": "kechirasiz",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, пожа́луйста!",
+    "uz": "Iltimos, kechirasiz!"
+   }
+  },
+  {
+   "ru": "до свида́ния",
+   "uz": "xayr, ko'rishguncha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "До свида́ния, Ни́на!",
+    "uz": "Xayr, Nina!"
+   }
+  },
+  {
+   "ru": "хорошо́",
+   "uz": "yaxshi",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Хорошо́, спаси́бо!",
+    "uz": "Yaxshi, rahmat!"
+   }
+  },
+  {
+   "ru": "молоко́",
+   "uz": "sut",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Молоко́, пожа́луйста.",
+    "uz": "Sut bering, iltimos."
+   }
+  },
+  {
+   "ru": "вода́",
+   "uz": "suv",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вода́ и лимо́н.",
+    "uz": "Suv va limon."
+   }
+  },
+  {
+   "ru": "хлеб",
+   "uz": "non",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Хлеб, пожа́луйста.",
+    "uz": "Non bering, iltimos."
+   }
+  },
+  {
+   "ru": "мя́со",
+   "uz": "go'sht",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мя́со и хлеб.",
+    "uz": "Go'sht va non."
+   }
+  },
+  {
+   "ru": "сыр",
+   "uz": "pishloq",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Хлеб и сыр.",
+    "uz": "Non va pishloq."
+   }
+  },
+  {
+   "ru": "ма́сло",
+   "uz": "sariyog', yog'",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Хлеб и ма́сло.",
+    "uz": "Non va sariyog'."
+   }
+  },
+  {
+   "ru": "соль",
+   "uz": "tuz",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Соль, пожа́луйста.",
+    "uz": "Tuzni uzating, iltimos."
+   }
+  },
+  {
+   "ru": "я́блоко",
+   "uz": "olma",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я́блоко и лимо́н.",
+    "uz": "Olma va limon."
+   }
+  },
+  {
+   "ru": "стол",
+   "uz": "stol",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Стол и дверь.",
+    "uz": "Stol va eshik."
+   }
+  },
+  {
+   "ru": "дверь",
+   "uz": "eshik",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Дверь и подъе́зд.",
+    "uz": "Eshik va podyezd."
+   }
+  },
+  {
+   "ru": "ковёр",
+   "uz": "gilam",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ковёр и стол.",
+    "uz": "Gilam va stol."
+   }
+  },
+  {
+   "ru": "ключ",
+   "uz": "kalit",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ключ, пожа́луйста.",
+    "uz": "Kalitni bering, iltimos."
+   }
+  },
+  {
+   "ru": "нож",
+   "uz": "pichoq",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Нож, пожа́луйста.",
+    "uz": "Pichoqni bering, iltimos."
+   }
+  },
+  {
+   "ru": "ло́жка",
+   "uz": "qoshiq",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Нож и ло́жка.",
+    "uz": "Pichoq va qoshiq."
+   }
+  },
+  {
+   "ru": "сад",
+   "uz": "bog'",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Сад и парк.",
+    "uz": "Bog' va park."
+   }
+  },
+  {
+   "ru": "друг",
+   "uz": "do'st",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Приве́т, друг!",
+    "uz": "Salom, do'stim!"
+   }
+  },
+  {
+   "ru": "брат",
+   "uz": "aka, uka",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Брат и друг.",
+    "uz": "Aka va do'st."
+   }
+  },
+  {
+   "ru": "тётя",
+   "uz": "xola, amma",
+   "g": "f",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Здра́вствуйте, тётя А́нна!",
+    "uz": "Assalomu alaykum, Anna xola!"
+   }
+  },
+  {
+   "ru": "дя́дя",
+   "uz": "amaki, tog'a",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Дя́дя Али́ и тётя А́нна.",
+    "uz": "Ali amaki va Anna xola."
+   }
+  },
+  {
+   "ru": "муж",
+   "uz": "er (turmush o'rtoq)",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Муж и брат.",
+    "uz": "Er va aka."
+   }
+  },
+  {
+   "ru": "брать",
+   "uz": "olmoq",
+   "g": "v",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Брать хлеб.",
+    "uz": "Non olmoq."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qanday o'qiladi?",
+   "desc": "So'zni ovoz bilan o'qing, keyin javobni tanlang.",
+   "items": [
+    {
+     "q": "молоко́ “___” deb o'qiladi.",
+     "opts": [
+      "mo'lo'ko'",
+      "malako'",
+      "malaka"
+     ],
+     "a": 1,
+     "why": "Faqat oxirgi о urg'uli: “malako'”."
+    },
+    {
+     "q": "спаси́бо “___” deb o'qiladi.",
+     "opts": [
+      "spasiba",
+      "spasibo'",
+      "spo'siba"
+     ],
+     "a": 0,
+     "why": "Urg'u и da. Oxirgi о urg'usiz, “a” bo'ladi."
+    },
+    {
+     "q": "стол “___” deb o'qiladi.",
+     "opts": [
+      "stal",
+      "stul",
+      "sto'l"
+     ],
+     "a": 2,
+     "why": "Bitta unli bor, urg'u o'zida: о aniq “o'” bo'ladi."
+    },
+    {
+     "q": "хлеб “___” deb o'qiladi.",
+     "opts": [
+      "xleb",
+      "xlep",
+      "xlev"
+     ],
+     "a": 1,
+     "why": "So'z oxiridagi б “p” bo'lib eshitiladi."
+    },
+    {
+     "q": "нож “___” deb o'qiladi.",
+     "opts": [
+      "no'sh",
+      "no'j",
+      "nash"
+     ],
+     "a": 0,
+     "why": "Oxirgi ж “sh” bo'ladi, urg'uli о esa “o'”."
+    },
+    {
+     "q": "ло́жка “___” deb o'qiladi.",
+     "opts": [
+      "lajka",
+      "lo'jka",
+      "lo'shka"
+     ],
+     "a": 2,
+     "why": "к oldida ж “sh” bo'lib eshitiladi. Yozuvda ж qoladi."
+    },
+    {
+     "q": "“druk” deb eshitdingiz, ma'nosi “do'st”. Yozilishi: ___.",
+     "opts": [
+      "друк",
+      "друг"
+     ],
+     "a": 1,
+     "why": "Oxirida “k” eshitiladi, lekin г yoziladi."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "Qaysi ibora mos?",
+   "desc": "Vaziyatni o'qing va aytiladigan iborani tanlang.",
+   "items": [
+    {
+     "q": "Notanish, yoshi katta odam bilan ko'rishdingiz: ___!",
+     "opts": [
+      "Приве́т",
+      "Здра́вствуйте",
+      "Извини́те"
+     ],
+     "a": 1,
+     "why": "Katta va notanish odamga Здра́вствуйте. Приве́т faqat yaqinlarga."
+    },
+    {
+     "q": "Avtobusda birovning oyog'ini bosib oldingiz: ___!",
+     "opts": [
+      "Извини́те",
+      "Хорошо́",
+      "Приве́т"
+     ],
+     "a": 0,
+     "why": "Uzr so'raganda Извини́те deymiz."
+    },
+    {
+     "q": "Qo'shningiz sizga choy quyib berdi: ___!",
+     "opts": [
+      "Извини́те",
+      "До свида́ния",
+      "Спаси́бо"
+     ],
+     "a": 2,
+     "why": "Rahmat = Спаси́бо."
+    },
+    {
+     "q": "Sizga Спаси́бо deyishdi. Siz: ___!",
+     "opts": [
+      "Пожа́луйста",
+      "Здра́вствуйте",
+      "Извини́те"
+     ],
+     "a": 0,
+     "why": "Rahmatga javob: Пожа́луйста, ya'ni arzimaydi."
+    },
+    {
+     "q": "Как дела́? ___, спаси́бо!",
+     "opts": [
+      "До свида́ния",
+      "Хорошо́",
+      "Приве́т"
+     ],
+     "a": 1,
+     "why": "“Ishlar qalay?” degan savolga: Хорошо́, спаси́бо!"
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Oxirgi harfni yozing",
+   "desc": "Eshitilishini emas, to'g'ri yozilishini eslang. Bitta harf yozing.",
+   "items": [
+    {
+     "q": "дру___",
+     "uz": "do'st",
+     "a": "г",
+     "full": "друг",
+     "why": "“druk” eshitiladi, lekin г yoziladi."
+    },
+    {
+     "q": "хле___",
+     "uz": "non",
+     "a": "б",
+     "full": "хлеб",
+     "why": "“xlep” eshitiladi, lekin б yoziladi."
+    },
+    {
+     "q": "сол___",
+     "uz": "tuz",
+     "a": "ь",
+     "full": "соль",
+     "why": "Oxirgi л yumshoq, buni Ь ko'rsatadi."
+    },
+    {
+     "q": "са___",
+     "uz": "bog'",
+     "a": "д",
+     "full": "сад",
+     "why": "“sat” eshitiladi, lekin д yoziladi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Iborani tinglang va ruscha yozing. Urg'usiz о ni unutmang.",
+   "items": [
+    {
+     "a": "Спаси́бо!",
+     "uz": "Rahmat!",
+     "alt": []
+    },
+    {
+     "a": "Приве́т, А́нна!",
+     "uz": "Salom, Anna!",
+     "alt": []
+    },
+    {
+     "a": "Как дела́?",
+     "uz": "Ishlar qalay?",
+     "alt": []
+    },
+    {
+     "a": "Как вас зову́т?",
+     "uz": "Ismingiz nima?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Iborani tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bittasi ortiqcha.",
+   "items": [
+    {
+     "uz": "Mening ismim Madina.",
+     "a": "Меня́ зову́т Мади́на.",
+     "alt": [
+      "Меня́ Мади́на зову́т.",
+      "Мади́на меня́ зову́т.",
+      "Зову́т меня́ Мади́на."
+     ],
+     "extra": [
+      "вас"
+     ],
+     "why": "O'zimiz haqimizda меня́, suhbatdosh haqida вас."
+    },
+    {
+     "uz": "Ismingiz nima?",
+     "a": "Как вас зову́т?",
+     "alt": [
+      "Вас как зову́т?",
+      "Как зову́т вас?"
+     ],
+     "extra": [
+      "меня́"
+     ],
+     "why": "Suhbatdoshning ismini so'raymiz: вас."
+    },
+    {
+     "uz": "Ishlar qalay, Anna?",
+     "a": "Как дела́, А́нна?",
+     "alt": [
+      "А́нна, как дела́?"
+     ],
+     "extra": [
+      "зову́т"
+     ],
+     "why": "Как дела́? tayyor ibora. зову́т faqat ism haqida."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Birinchi darsdagi so'zlar va yangi so'zlar birga. Ruscha yozing.",
+   "items": [
+    {
+     "uz": "Non va choy.",
+     "a": "Хлеб и чай.",
+     "alt": [
+      "Чай и хлеб."
+     ],
+     "why": "и = “va”. хлеб oxirida б yoziladi."
+    },
+    {
+     "uz": "Suv va limon.",
+     "a": "Вода́ и лимо́н.",
+     "alt": [
+      "Лимо́н и вода́."
+     ],
+     "why": "“vada” eshitiladi, lekin о yoziladi: вода́."
+    },
+    {
+     "uz": "Stol va telefon.",
+     "a": "Стол и телефо́н.",
+     "alt": [
+      "Телефо́н и стол."
+     ],
+     "why": "Ikkala so'zda ham urg'uli о aniq eshitiladi."
+    },
+    {
+     "uz": "Go'sht va sho'rva.",
+     "a": "Мя́со и суп.",
+     "alt": [
+      "Суп и мя́со."
+     ],
+     "why": "мя́со da м dan keyin я yoziladi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Здра́вствуйте!",
+     "uz": "Assalomu alaykum!",
+     "add": "Hurmat bilan salomlashing."
+    },
+    {
+     "ru": "Здра́вствуйте! Меня́ зову́т Али́.",
+     "uz": "Assalomu alaykum! Mening ismim Ali.",
+     "add": "Ismingiz Ali ekanini ayting."
+    },
+    {
+     "ru": "Здра́вствуйте! Меня́ зову́т Али́. Как вас зову́т?",
+     "uz": "Assalomu alaykum! Mening ismim Ali. Ismingiz nima?",
+     "add": "Suhbatdoshning ismini so'rang."
+    },
+    {
+     "ru": "Здра́вствуйте! Меня́ зову́т Али́. Как вас зову́т? Как дела́?",
+     "uz": "Assalomu alaykum! Mening ismim Ali. Ismingiz nima? Ishlar qalay?",
+     "add": "Ishlari qalayligini so'rang."
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Извини́те!",
+     "uz": "Kechirasiz!",
+     "add": "Notanish odamni to'xtatib, uzr so'rang."
+    },
+    {
+     "ru": "Извини́те, пожа́луйста!",
+     "uz": "Iltimos, kechirasiz!",
+     "add": "“Iltimos” so'zini qo'shing."
+    },
+    {
+     "ru": "Извини́те, пожа́луйста! Как вас зову́т?",
+     "uz": "Iltimos, kechirasiz! Ismingiz nima?",
+     "add": "Ismini so'rang."
+    },
+    {
+     "ru": "Извини́те, пожа́луйста! Как вас зову́т? Меня́ зову́т А́нна.",
+     "uz": "Iltimos, kechirasiz! Ismingiz nima? Mening ismim Anna.",
+     "add": "Ismingiz Anna ekanini ayting."
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Хорошо́!",
+     "uz": "Yaxshi!",
+     "add": "“Yaxshi” deng."
+    },
+    {
+     "ru": "Хорошо́, спаси́бо!",
+     "uz": "Yaxshi, rahmat!",
+     "add": "Rahmat ayting."
+    },
+    {
+     "ru": "Хорошо́, спаси́бо, Ни́на!",
+     "uz": "Yaxshi, rahmat, Nina!",
+     "add": "Ninaga ismi bilan murojaat qiling."
+    },
+    {
+     "ru": "Хорошо́, спаси́бо, Ни́на! До свида́ния!",
+     "uz": "Yaxshi, rahmat, Nina! Xayr!",
+     "add": "Xayrlashing."
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как вас зову́т?",
+   "uz": "Ismingiz nima?",
+   "frame": "Меня́ зову́т ___.",
+   "hints": [
+    "Али́",
+    "Мади́на",
+    "Руста́м"
+   ],
+   "must": [
+    "зовут"
+   ]
+  },
+  {
+   "ask": "Как дела́?",
+   "uz": "Ishlar qalay?",
+   "frame": "___, спаси́бо!",
+   "hints": [
+    "Хорошо́"
+   ],
+   "must": [
+    "хорошо"
+   ]
+  },
+  {
+   "ask": "Здра́вствуйте! Как вас зову́т?",
+   "uz": "Assalomu alaykum! Ismingiz nima? (Siz ham salomlashing.)",
+   "frame": "Здра́вствуйте! Меня́ зову́т ___.",
+   "hints": [
+    "Али́",
+    "Мади́на",
+    "Руста́м"
+   ],
+   "must": [
+    "здравствуйте",
+    "зовут"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz yangi uyga ko'chib keldingiz. Qo'shningiz Nina sizni choyga chaqirdi.",
+  "you": "Siz: Ali. Nina bilan birinchi marta gaplashyapsiz.",
+  "bot": "Ни́на, keksa qo'shningiz",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Как дела́?",
+    "botUz": "Assalomu alaykum! Ishlar qalay?",
+    "task": "Salomlashing va ishlaringiz yaxshiligini ayting.",
+    "a": "Здра́вствуйте! Хорошо́!",
+    "alt": [
+     "Здра́вствуйте! Хорошо́, спаси́бо!",
+     "Хорошо́, спаси́бо!",
+     "Хорошо́!",
+     "Здра́вствуйте! Спаси́бо, хорошо́!",
+     "Спаси́бо, хорошо́!"
+    ],
+    "keys": [
+     "хорошо"
+    ]
+   },
+   {
+    "bot": "Как вас зову́т?",
+    "botUz": "Ismingiz nima?",
+    "task": "Ismingizni ayting.",
+    "a": "Меня́ зову́т Али́.",
+    "alt": [
+     "Меня́ Али́ зову́т."
+    ],
+    "keys": [
+     "зовут"
+    ]
+   },
+   {
+    "bot": "Меня́ зову́т Ни́на. Пожа́луйста, чай!",
+    "botUz": "Mening ismim Nina. Marhamat, choy!",
+    "task": "Rahmat ayting.",
+    "a": "Спаси́бо!",
+    "alt": [
+     "Спаси́бо, Ни́на!",
+     "Большо́е спаси́бо!"
+    ],
+    "keys": [
+     "спасибо"
+    ]
+   },
+   {
+    "bot": "Молоко́? Са́хар?",
+    "botUz": "Sut? Shakar?",
+    "task": "Shakar so'rang, “iltimos” so'zini ham qo'shing.",
+    "a": "Са́хар, пожа́луйста.",
+    "alt": [
+     "Пожа́луйста, са́хар."
+    ],
+    "keys": [
+     "сахар",
+     "пожалуйста"
+    ]
+   },
+   {
+    "bot": "Пожа́луйста, са́хар и ло́жка.",
+    "botUz": "Marhamat, shakar va qoshiq.",
+    "task": "Qoshiq qo'lingizdan tushib ketdi. Uzr so'rang.",
+    "a": "Извини́те!",
+    "alt": [
+     "Извини́те, пожа́луйста!",
+     "Извини́те, Ни́на!"
+    ],
+    "keys": [
+     "извините"
+    ]
+   },
+   {
+    "bot": "Хорошо́, хорошо́, Али́!",
+    "botUz": "Mayli, mayli, Ali!",
+    "task": "Ketish vaqti keldi. Nina bilan xayrlashing.",
+    "a": "До свида́ния, Ни́на!",
+    "alt": [
+     "До свида́ния!"
+    ],
+    "keys": [
+     "свидания"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Yangi qo'shningiz bilan tanishing, keyin do'konda non va sut so'rang. Uch marta gapirasiz, har safar vaqt qisqaradi. Erta tugatsangiz, yana boshidan ayting.",
+  "plan": [
+   "Salomlashing",
+   "Ismingizni ayting va qo'shningizning ismini so'rang",
+   "Ishlari qalayligini so'rang",
+   "Non va sut so'rang: Хлеб и молоко́, пожа́луйста",
+   "Rahmat ayting va xayrlashing"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Али́. Как вас зову́т? Как дела́? Хлеб и молоко́, пожа́луйста. Спаси́бо! До свида́ния!",
+  "modelUz": "Assalomu alaykum! Mening ismim Ali. Ismingiz nima? Ishlar qalay? Non va sut bering, iltimos. Rahmat! Xayr!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Urg'usiz о “a” bo'ldimi? молоко́ “malako'”, спаси́бо “spasiba”.",
+   "Iboralar qisqa aytildimi? здра́вствуйте “zdrastvuyte”, пожа́луйста “pajalsta”.",
+   "So'z oxiri to'g'ri eshitildimi? хлеб “xlep”."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "хорошо́ qanday o'qiladi?",
+   "opts": [
+    "“xo'ro'sho'”",
+    "“xarasho'”",
+    "“xarasha”"
+   ],
+   "a": 1,
+   "why": "Faqat oxirgi о urg'uli: “xarasho'”.",
+   "rule": 1
+  },
+  {
+   "q": "Qaysi so'zda о aniq “o'” bo'lib eshitiladi?",
+   "opts": [
+    "вода́",
+    "спаси́бо",
+    "соль"
+   ],
+   "a": 2,
+   "why": "соль da о yagona unli, urg'u o'zida. Qolganlarida о urg'usiz.",
+   "rule": 1
+  },
+  {
+   "q": "сад qanday o'qiladi?",
+   "opts": [
+    "“sat”",
+    "“sad”",
+    "“zat”"
+   ],
+   "a": 0,
+   "why": "So'z oxiridagi д “t” bo'lib eshitiladi.",
+   "rule": 2
+  },
+  {
+   "q": "“xlep” deb eshitdingiz, ma'nosi “non”. Qanday yoziladi?",
+   "opts": [
+    "хлеп",
+    "хлеб",
+    "клеб"
+   ],
+   "a": 1,
+   "why": "Oxirida “p” eshitiladi, lekin б yoziladi: хлеб.",
+   "rule": 2
+  },
+  {
+   "q": "брать nima degani?",
+   "opts": [
+    "aka, uka",
+    "do'st",
+    "olmoq"
+   ],
+   "a": 2,
+   "why": "Ь bor, т yumshoq: брать olmoq degani. брат esa aka yoki uka.",
+   "rule": 3
+  },
+  {
+   "q": "дверь so'zidagi Ь nima qiladi?",
+   "opts": [
+    "р ni yumshatadi",
+    "“i” deb o'qiladi",
+    "urg'uni ko'rsatadi"
+   ],
+   "a": 0,
+   "why": "Ь ning o'z tovushi yo'q, u oldidagi р ni yumshatadi.",
+   "rule": 3
+  },
+  {
+   "q": "Qaysi so'z “y” tovushi bilan boshlanadi?",
+   "opts": [
+    "мя́со",
+    "ключ",
+    "я́блоко"
+   ],
+   "a": 2,
+   "why": "я so'z boshida “ya” deb o'qiladi: “yablaka”.",
+   "rule": 4
+  },
+  {
+   "q": "здра́вствуйте so'zida qaysi harf aytilmaydi?",
+   "opts": [
+    "birinchi в",
+    "р",
+    "у"
+   ],
+   "a": 0,
+   "why": "“zdrastvuyte” deb o'qiladi: birinchi в tushib qoladi.",
+   "rule": 5
+  },
+  {
+   "q": "Sizdan Как вас зову́т? deb so'rashdi. Nima deysiz?",
+   "opts": [
+    "Хорошо́, спаси́бо!",
+    "До свида́ния!",
+    "Меня́ зову́т Али́."
+   ],
+   "a": 2,
+   "why": "Bu ism haqidagi savol. Javob: Меня́ зову́т va ismingiz.",
+   "rule": 5
+  },
+  {
+   "q": "Пожа́луйста qaysi ma'noda ishlatilmaydi?",
+   "opts": [
+    "iltimos",
+    "xayr",
+    "arzimaydi"
+   ],
+   "a": 1,
+   "why": "Xayr = До свида́ния. Пожа́луйста: iltimos, marhamat, arzimaydi.",
+   "rule": 6
+  }
+ ]
+}

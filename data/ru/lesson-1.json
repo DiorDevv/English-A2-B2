@@ -1,0 +1,1660 @@
+{
+ "id": 1,
+ "level": "A1",
+ "title": "Э́то Али́",
+ "uz": "Bu Ali. Men talabaman",
+ "minutes": 45,
+ "goals": [
+  "O'zingizni tanishtirasiz: ismingiz va kasbingizni aytasiz",
+  "Yoningizdagi odam yoki narsani ko'rsatib, “Bu kim?”, “Bu nima?” deb so'raysiz va javob berasiz",
+  "“Siz shifokormisiz?” deb so'raysiz, “ha” yoki “yo'q, men shifokor emasman” deb javob berasiz"
+ ],
+ "intro": {
+  "scene": "Ali va opasi Madina hovlida turibdi. Yangi qo'shni Olga ular bilan tanishmoqda.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Здра́вствуйте! Я О́льга. А вы?",
+    "uz": "Assalomu alaykum! Men Olgaman. Siz-chi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Здра́вствуйте! Я Али́. О́чень прия́тно.",
+    "uz": "Assalomu alaykum! Men Aliman. Tanishganimdan xursandman."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "О́чень прия́тно! А кто э́то?",
+    "uz": "Men ham xursandman! Bu kim?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Э́то Мади́на. Она́ учи́тельница.",
+    "uz": "Bu Madina. U o'qituvchi."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А вы то́же учи́тель?",
+    "uz": "Siz ham o'qituvchimisiz?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет, я [не] учи́тель. Я продаве́ц. А вы?",
+    "uz": "Yo'q, men o'qituvchi emasman. Men sotuvchiman. Siz-chi?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А я врач.",
+    "uz": "Men esa shifokorman."
+   }
+  ],
+  "find": [
+   {
+    "q": "Solishtiring: “Men Olgaman” = Я О́льга. “Men sotuvchiman” = Я продаве́ц. O'zbekcha “-man” ruschada qanday aytilgan?",
+    "opts": [
+     "Alohida so'z bilan",
+     "Hech qanday: kim + kim, tamom",
+     "So'z oxiriga harf qo'shib"
+    ],
+    "a": 1,
+    "why": "Ruschada “-man” yo'q. “Men” (я) va kasb yoki ism yonma-yon turadi: Я продаве́ц."
+   },
+   {
+    "q": "Olga “Вы то́же учи́тель?” deb so'radi, Ali “Я не учи́тель” deb javob berdi. “Emas” ma'nosini qaysi so'z beryapti?",
+    "opts": [
+     "то́же",
+     "нет",
+     "не"
+    ],
+    "a": 2,
+    "why": "“Emas” = не. U kasbdan oldin turadi: не учи́тель. Нет esa gap boshidagi “yo'q”."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "“Men talabaman” = “Men talaba”",
+   "uzbek": {
+    "uz": "Men talaba{man}.",
+    "ru": "Я студе́нт.",
+    "note": "O'zbekchada -man, -san, -siz qo'shimchasi bor. Ruschada bu qo'shimcha yo'q: faqat “men” va “talaba”."
+   },
+   "text": "Kimligingizni aytish uchun ikki so'z yetadi: я (men) va ism yoki kasb. “-man” o'rniga hech narsa qo'yilmaydi, chunki gap kim haqida ekanini я ning o'zi aytib turibdi. Shuning uchun я tushib qolmaydi: “shifokorman” ham, “men shifokorman” ham bir xil: Я врач.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Men Ali{man}.",
+      "Я Али́."
+     ],
+     [
+      "Men shifokor{man}.",
+      "Я врач."
+     ],
+     [
+      "Siz haydovchi{siz}.",
+      "Вы води́тель."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я Мади́на.",
+     "uz": "Men Madinaman."
+    },
+    {
+     "ru": "Я инжене́р.",
+     "uz": "Men muhandisman."
+    },
+    {
+     "ru": "Я студе́нтка.",
+     "uz": "Men talabaman (qiz gapiryapti)."
+    }
+   ],
+   "warn": "“Я есть студе́нт” deyilmaydi. “-man” ni tarjima qilishga urinmang: Я студе́нт. Yozuvda ikki ism yoki ot orasiga tire qo'yiladi: А́нна — врач. Я, вы, он dan keyin tire kerak emas.",
+   "checks": [
+    {
+     "q": "“Men haydovchiman” qanday bo'ladi?",
+     "opts": [
+      "Я есть води́тель.",
+      "Я води́тель."
+     ],
+     "a": 1,
+     "why": "“-man” uchun alohida so'z kerak emas: Я води́тель."
+    },
+    {
+     "q": "Я продаве́ц. Bu gap nimani bildiradi?",
+     "opts": [
+      "Men sotuvchiman.",
+      "Menga sotuvchi kerak.",
+      "Bu sotuvchi."
+     ],
+     "a": 0,
+     "why": "Я = men, продаве́ц = sotuvchi. Birga: “Men sotuvchiman”."
+    }
+   ],
+   "say": {
+    "uz": "Men shifokorman.",
+    "a": "Я врач.",
+    "alt": [
+     "Я до́ктор."
+    ],
+    "why": "Ikki so'z yetadi: я + врач."
+   }
+  },
+  {
+   "title": "Men, sen, siz, u",
+   "uzbek": {
+    "uz": "U shifokor.",
+    "ru": "Он врач. / Она́ врач.",
+    "note": "O'zbekchada “u” bitta. Ruschada erkak haqida он, ayol haqida она́."
+   },
+   "text": "Gap kim haqida ekanini shu so'zlar aytadi: я, ты, вы, он, она́. Ты (sen) yaqin odamga va bolaga aytiladi. Вы (siz) notanish, katta yoshli odamga va bir necha kishiga aytiladi. “U” deyishdan oldin o'ylang: erkakmi yoki ayolmi?",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "men",
+      "я",
+      "Я врач."
+     ],
+     [
+      "sen",
+      "ты",
+      "Ты студе́нт."
+     ],
+     [
+      "siz",
+      "вы",
+      "Вы инжене́р."
+     ],
+     [
+      "u (erkak)",
+      "он",
+      "Он води́тель."
+     ],
+     [
+      "u (ayol)",
+      "она́",
+      "Она́ врач."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он продаве́ц.",
+     "uz": "U sotuvchi (erkak)."
+    },
+    {
+     "ru": "Она́ учи́тельница.",
+     "uz": "U o'qituvchi (ayol)."
+    },
+    {
+     "ru": "Вы инжене́р, а ты студе́нт.",
+     "uz": "Siz muhandissiz, sen esa talabasan."
+    }
+   ],
+   "warn": "Ayol haqida он deyish eng ko'p uchraydigan xato. Мади́на = она́, Али́ = он. Bu darsdagi ikki kasbda ayol uchun alohida so'z bor: студе́нтка, учи́тельница. Врач, инжене́р, води́тель, продаве́ц ikkalasiga ham aytiladi.",
+   "checks": [
+    {
+     "q": "О́льга haqida gapiryapmiz. “U shifokor” qanday bo'ladi?",
+     "opts": [
+      "Он врач.",
+      "Она́ врач."
+     ],
+     "a": 1,
+     "why": "О́льга ayol, shuning uchun она́. Врач so'zi o'zgarmaydi."
+    },
+    {
+     "q": "Ko'chada notanish odamga nima deysiz?",
+     "opts": [
+      "вы",
+      "ты"
+     ],
+     "a": 0,
+     "why": "Notanish odamga doim вы. Ты faqat yaqin odamga va bolaga."
+    }
+   ],
+   "say": {
+    "uz": "U o'qituvchi (Madina haqida).",
+    "a": "Она́ учи́тельница.",
+    "alt": [
+     "Она́ учи́тель."
+    ],
+    "why": "Madina ayol: она́. O'qituvchi ayol: учи́тельница."
+   }
+  },
+  {
+   "title": "Bu kim? Bu nima?",
+   "uzbek": {
+    "uz": "Bu kim? Bu Anna.",
+    "ru": "Кто э́то? Э́то А́нна.",
+    "note": "“Bu” = э́то. O'zbekchada “bu” oldin, “kim” keyin turadi. Ruschada savol so'zi oldinda: Кто э́то?"
+   },
+   "text": "Odam yoki narsani ko'rsatib tanishtirganda э́то deymiz: Э́то Али́. Э́то па́спорт. Э́то hamma uchun bir xil, erkak-ayol farqi yo'q. Odamni so'rasangiz кто (kim), narsani so'rasangiz что (nima). Ko'rsatib bo'lgach, u haqida он yoki она́ bilan davom etamiz: Э́то А́нна. Она́ врач.",
+   "table": {
+    "head": [
+     "Savol",
+     "Javob"
+    ],
+    "rows": [
+     [
+      "Кто э́то?",
+      "Э́то А́нна."
+     ],
+     [
+      "Кто э́то?",
+      "Э́то сосе́д."
+     ],
+     [
+      "Что э́то?",
+      "Э́то па́спорт."
+     ],
+     [
+      "Что э́то?",
+      "Э́то ключ."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Кто э́то? Э́то О́льга.",
+     "uz": "Bu kim? Bu Olga."
+    },
+    {
+     "ru": "Что э́то? Э́то биле́т.",
+     "uz": "Bu nima? Bu chipta."
+    },
+    {
+     "ru": "Э́то И́горь. Он инжене́р.",
+     "uz": "Bu Igor. U muhandis."
+    }
+   ],
+   "warn": "Кто va что ni almashtirmang: odamga кто, narsaga что. Hayvon haqida ham кто deb so'raladi. Что so'zida ч harfi “sh” bo'lib o'qiladi: “shto”.",
+   "checks": [
+    {
+     "q": "Stolda kalit turibdi. Qanday so'raysiz?",
+     "opts": [
+      "Кто э́то?",
+      "Что э́то?"
+     ],
+     "a": 1,
+     "why": "Kalit narsa, shuning uchun что: Что э́то? Э́то ключ."
+    },
+    {
+     "q": "Suratdagi odamni so'ramoqchisiz. Qaysi savol to'g'ri?",
+     "opts": [
+      "Кто э́то?",
+      "Что э́то?"
+     ],
+     "a": 0,
+     "why": "Odam haqida doim кто: Кто э́то?"
+    }
+   ],
+   "say": {
+    "uz": "Bu kim? Bu Anna.",
+    "a": "Кто э́то? Э́то А́нна.",
+    "alt": [
+     "Э́то кто? Э́то А́нна.",
+     "А э́то кто? Э́то А́нна.",
+     "А кто э́то? Э́то А́нна.",
+     "Кто э́то? А́нна.",
+     "Э́то кто? А́нна."
+    ],
+    "why": "Odam haqida кто. Savolda ham, javobda ham э́то."
+   }
+  },
+  {
+   "title": "Savol: faqat ovozni ko'tarasiz",
+   "uzbek": {
+    "uz": "Siz shifokor{mi}siz?",
+    "ru": "Вы врач?",
+    "note": "O'zbekchada -mi qo'shiladi. Ruschada so'zlar o'sha-o'sha, faqat ovoz ko'tariladi."
+   },
+   "text": "“-mi” ruschada yo'q. “Вы врач.” va “Вы врач?” bir xil so'zlardan iborat. Savolda asosiy so'zda (врач) ovozni keskin ko'taring, yozuvda esa ? qo'ying. Javob да (ha) yoki нет (yo'q) bilan boshlanadi. “Siz-chi?” deb qaytarib so'rash uchun: А вы?",
+   "table": {
+    "head": [
+     "Xabar",
+     "Savol"
+    ],
+    "rows": [
+     [
+      "Вы врач.",
+      "Вы врач?"
+     ],
+     [
+      "Он студе́нт.",
+      "Он студе́нт?"
+     ],
+     [
+      "Э́то А́нна.",
+      "Э́то А́нна?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вы води́тель? Да, я води́тель.",
+     "uz": "Siz haydovchimisiz? Ha, men haydovchiman."
+    },
+    {
+     "ru": "Э́то Мади́на? Нет, э́то О́льга.",
+     "uz": "Bu Madinami? Yo'q, bu Olga."
+    },
+    {
+     "ru": "Я инжене́р. А вы?",
+     "uz": "Men muhandisman. Siz-chi?"
+    }
+   ],
+   "warn": "Ovozni ko'tarmasangiz, suhbatdosh savolni xabar deb tushunadi va javob bermaydi. Да dan keyin gapni to'liq ayting, shunda tez o'rganasiz: Да, я врач.",
+   "checks": [
+    {
+     "q": "“Bu Anna” gapini “Bu Annami?” ga qanday aylantirasiz?",
+     "opts": [
+      "Э́то А́нна ми?",
+      "Кто А́нна?",
+      "Э́то А́нна?"
+     ],
+     "a": 2,
+     "why": "So'zlar o'zgarmaydi, ovoz ko'tariladi: Э́то А́нна?"
+    },
+    {
+     "q": "Вы студе́нт? Siz talabasiz. Nima deysiz?",
+     "opts": [
+      "Да, я студе́нт.",
+      "Нет, я студе́нт.",
+      "Да, вы студе́нт."
+     ],
+     "a": 0,
+     "why": "Ha = да. O'zingiz haqingizda я bilan: Да, я студе́нт."
+    }
+   ],
+   "say": {
+    "uz": "Siz haydovchimisiz?",
+    "a": "Вы води́тель?",
+    "alt": [
+     "А вы води́тель?"
+    ],
+    "why": "“-mi” ga alohida so'z yo'q. Oxirgi so'zda ovozni ko'taring."
+   }
+  },
+  {
+   "title": "“Emas” = не",
+   "uzbek": {
+    "uz": "Men shifokor emas{man}.",
+    "ru": "Я [не] врач.",
+    "note": "O'zbekchada “emas” so'zdan keyin, ruschada не so'zdan oldin turadi."
+   },
+   "text": "Rad etmoqchi bo'lgan so'zingiz oldiga не qo'ying: не врач, не студе́нт. Savolga javobda oldin нет (yo'q), keyin не bilan gap keladi: Нет, я не врач. So'ng to'g'risini ayting: Я води́тель. “Bu ... emas” ham shunday: Э́то не биле́т.",
+   "table": {
+    "head": [
+     "Ha",
+     "Yo'q"
+    ],
+    "rows": [
+     [
+      "Я врач.",
+      "Я [не] врач."
+     ],
+     [
+      "Она́ студе́нтка.",
+      "Она́ [не] студе́нтка."
+     ],
+     [
+      "Э́то биле́т.",
+      "Э́то [не] биле́т."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я [не] студе́нт.",
+     "uz": "Men talaba emasman."
+    },
+    {
+     "ru": "Нет, он [не] продаве́ц.",
+     "uz": "Yo'q, u sotuvchi emas."
+    },
+    {
+     "ru": "Э́то [не] ключ, э́то ру́чка.",
+     "uz": "Bu kalit emas, bu ruchka."
+    }
+   ],
+   "warn": "“Я нет врач” deyilmaydi. Нет = “yo'q”, gap boshida alohida turadi. Не = “emas”, so'z oldida turadi. Не ga urg'u bermang, keyingi so'zga qo'shib ayting.",
+   "checks": [
+    {
+     "q": "“U talaba emas” (yigit haqida) qanday bo'ladi?",
+     "opts": [
+      "Он нет студе́нт.",
+      "Он не студе́нт.",
+      "Он студе́нт не."
+     ],
+     "a": 1,
+     "why": "“Emas” = не, u студе́нт so'zidan oldin turadi."
+    },
+    {
+     "q": "— Э́то па́спорт? — ___, э́то не па́спорт.",
+     "opts": [
+      "Нет",
+      "Не"
+     ],
+     "a": 0,
+     "why": "Javob boshida “yo'q” kerak: нет. Не gap ichida turibdi."
+    }
+   ],
+   "say": {
+    "uz": "Men shifokor emasman, men haydovchiman.",
+    "a": "Я не врач, я води́тель.",
+    "alt": [
+     "Я не врач, а води́тель.",
+     "Я не врач, води́тель.",
+     "Нет, я не врач, я води́тель.",
+     "Нет, я не врач, а води́тель.",
+     "Нет, я не врач, води́тель.",
+     "Я води́тель, а не врач.",
+     "Я не до́ктор, я води́тель.",
+     "Я не до́ктор, а води́тель.",
+     "Я води́тель, не врач."
+    ],
+    "why": "Avval не bilan rad etamiz, keyin to'g'risini aytamiz."
+   }
+  },
+  {
+   "title": "Gapni ulash: и, а, то́же",
+   "uzbek": {
+    "uz": "Men sotuvchiman, Olga esa shifokor.",
+    "ru": "Я продаве́ц, а О́льга — врач.",
+    "note": "“Va” = и, “esa” = а, “ham” = то́же."
+   },
+   "text": "Uch kichik so'z gaplarni bir-biriga ulaydi. И (va) qo'shadi: А́нна и О́льга. А (esa) farqni ko'rsatadi: я продаве́ц, а он врач. То́же (ham) “men ham shunday” degani va odatda kimdan keyin turadi: Я то́же врач.",
+   "table": {
+    "head": [
+     "So'z",
+     "Ma'nosi",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "и",
+      "va",
+      "Э́то Али́ и Мади́на."
+     ],
+     [
+      "а",
+      "esa",
+      "Э́то Али́, а э́то Мади́на."
+     ],
+     [
+      "то́же",
+      "ham",
+      "Она́ то́же врач."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я студе́нт, а вы учи́тель.",
+     "uz": "Men talabaman, siz esa o'qituvchisiz."
+    },
+    {
+     "ru": "Он води́тель. Я то́же води́тель.",
+     "uz": "U haydovchi. Men ham haydovchiman."
+    },
+    {
+     "ru": "Э́то па́спорт и биле́т.",
+     "uz": "Bu pasport va chipta."
+    }
+   ],
+   "warn": "Ikki kishi har xil bo'lsa, и emas, а aytiladi: Я продаве́ц, а он врач. А gap boshida ham keladi va suhbatni davom ettiradi: А вы? А кто э́то?",
+   "checks": [
+    {
+     "q": "“Men muhandisman, u esa talaba.” Qaysi so'z kerak? Я инжене́р, ___ он студе́нт.",
+     "opts": [
+      "то́же",
+      "а"
+     ],
+     "a": 1,
+     "why": "“Esa” ma'nosi, ikki odam har xil: а."
+    },
+    {
+     "q": "Suhbatdosh: “Я врач”. Siz ham shifokorsiz. Nima deysiz?",
+     "opts": [
+      "Я то́же врач.",
+      "Я не врач."
+     ],
+     "a": 0,
+     "why": "“Ham” = то́же: Я то́же врач."
+    }
+   ],
+   "say": {
+    "uz": "Men ham talabaman.",
+    "a": "Я то́же студе́нт.",
+    "alt": [
+     "Я то́же студе́нтка.",
+     "А я то́же студе́нт.",
+     "А я то́же студе́нтка.",
+     "И я студе́нт.",
+     "И я студе́нтка."
+    ],
+    "why": "То́же “men” dan keyin turadi. Erkak: студе́нт, ayol: студе́нтка."
+   }
+  }
+ ],
+ "sets": [
+  "Kim va bu",
+  "Gapni ulash",
+  "Kasblar",
+  "Odamlar va narsalar"
+ ],
+ "words": [
+  {
+   "ru": "я",
+   "uz": "men",
+   "g": "-",
+   "set": 1,
+   "form": "я врач",
+   "ex": {
+    "ru": "Я Али́.",
+    "uz": "Men Aliman."
+   }
+  },
+  {
+   "ru": "ты",
+   "uz": "sen",
+   "g": "-",
+   "set": 1,
+   "form": "ты студе́нт",
+   "ex": {
+    "ru": "Ты то́же студе́нт?",
+    "uz": "Sen ham talabamisan?"
+   }
+  },
+  {
+   "ru": "вы",
+   "uz": "siz",
+   "g": "-",
+   "set": 1,
+   "form": "вы врач",
+   "ex": {
+    "ru": "Извини́те, вы врач?",
+    "uz": "Kechirasiz, siz shifokormisiz?"
+   }
+  },
+  {
+   "ru": "он",
+   "uz": "u (erkak)",
+   "g": "-",
+   "set": 1,
+   "form": "он врач",
+   "ex": {
+    "ru": "Э́то И́горь. Он инжене́р.",
+    "uz": "Bu Igor. U muhandis."
+   }
+  },
+  {
+   "ru": "она́",
+   "uz": "u (ayol)",
+   "g": "-",
+   "set": 1,
+   "form": "она́ врач",
+   "ex": {
+    "ru": "Э́то А́нна. Она́ врач.",
+    "uz": "Bu Anna. U shifokor."
+   }
+  },
+  {
+   "ru": "э́то",
+   "uz": "bu",
+   "g": "-",
+   "set": 1,
+   "form": "э́то Али́",
+   "ex": {
+    "ru": "Э́то Ташке́нт.",
+    "uz": "Bu Toshkent."
+   }
+  },
+  {
+   "ru": "кто",
+   "uz": "kim",
+   "g": "-",
+   "set": 1,
+   "form": "кто э́то?",
+   "ex": {
+    "ru": "Кто вы?",
+    "uz": "Siz kimsiz?"
+   }
+  },
+  {
+   "ru": "что",
+   "uz": "nima",
+   "g": "-",
+   "set": 1,
+   "form": "что э́то?",
+   "ex": {
+    "ru": "Извини́те, а что э́то?",
+    "uz": "Kechirasiz, bu nima?"
+   }
+  },
+  {
+   "ru": "да",
+   "uz": "ha",
+   "g": "-",
+   "set": 2,
+   "form": "да, э́то я",
+   "ex": {
+    "ru": "Да, э́то па́спорт.",
+    "uz": "Ha, bu pasport."
+   }
+  },
+  {
+   "ru": "нет",
+   "uz": "yo'q",
+   "g": "-",
+   "set": 2,
+   "form": "нет, э́то [не] я",
+   "ex": {
+    "ru": "Нет, э́то [не] А́нна.",
+    "uz": "Yo'q, bu Anna emas."
+   }
+  },
+  {
+   "ru": "не",
+   "uz": "emas (so'zdan oldin turadi)",
+   "g": "-",
+   "set": 2,
+   "form": "[не] врач",
+   "ex": {
+    "ru": "Я [не] продаве́ц.",
+    "uz": "Men sotuvchi emasman."
+   }
+  },
+  {
+   "ru": "и",
+   "uz": "va",
+   "g": "-",
+   "set": 2,
+   "form": "А́нна и Али́",
+   "ex": {
+    "ru": "Э́то па́спорт и ключ.",
+    "uz": "Bu pasport va kalit."
+   }
+  },
+  {
+   "ru": "а",
+   "uz": "esa; -chi?",
+   "g": "-",
+   "set": 2,
+   "form": "а вы?",
+   "ex": {
+    "ru": "Я О́льга, а э́то Мади́на.",
+    "uz": "Men Olgaman, bu esa Madina."
+   }
+  },
+  {
+   "ru": "то́же",
+   "uz": "ham",
+   "g": "-",
+   "set": 2,
+   "form": "я то́же",
+   "ex": {
+    "ru": "А́нна то́же врач.",
+    "uz": "Anna ham shifokor."
+   }
+  },
+  {
+   "ru": "о́чень прия́тно",
+   "uz": "tanishganimdan xursandman",
+   "g": "-",
+   "set": 2,
+   "form": "о́чень прия́тно",
+   "ex": {
+    "ru": "Я И́горь. О́чень прия́тно!",
+    "uz": "Men Igorman. Tanishganimdan xursandman!"
+   }
+  },
+  {
+   "ru": "врач",
+   "uz": "shifokor",
+   "g": "m",
+   "set": 3,
+   "form": "он врач, она́ врач",
+   "ex": {
+    "ru": "Извини́те, она́ врач?",
+    "uz": "Kechirasiz, u shifokormi?"
+   }
+  },
+  {
+   "ru": "учи́тель",
+   "uz": "o'qituvchi (erkak)",
+   "g": "m",
+   "set": 3,
+   "form": "он учи́тель",
+   "ex": {
+    "ru": "Я учи́тель, а вы?",
+    "uz": "Men o'qituvchiman, siz-chi?"
+   }
+  },
+  {
+   "ru": "учи́тельница",
+   "uz": "o'qituvchi (ayol)",
+   "g": "f",
+   "set": 3,
+   "form": "она́ учи́тельница",
+   "ex": {
+    "ru": "Мади́на — учи́тельница.",
+    "uz": "Madina o'qituvchi."
+   }
+  },
+  {
+   "ru": "студе́нт",
+   "uz": "talaba (yigit)",
+   "g": "m",
+   "set": 3,
+   "form": "он студе́нт",
+   "ex": {
+    "ru": "Ты студе́нт?",
+    "uz": "Sen talabamisan?"
+   }
+  },
+  {
+   "ru": "студе́нтка",
+   "uz": "talaba (qiz)",
+   "g": "f",
+   "set": 3,
+   "form": "она́ студе́нтка",
+   "ex": {
+    "ru": "Она́ [не] студе́нтка, она́ врач.",
+    "uz": "U talaba emas, u shifokor."
+   }
+  },
+  {
+   "ru": "инжене́р",
+   "uz": "muhandis",
+   "g": "m",
+   "set": 3,
+   "form": "он инжене́р",
+   "ex": {
+    "ru": "И́горь то́же инжене́р.",
+    "uz": "Igor ham muhandis."
+   }
+  },
+  {
+   "ru": "води́тель",
+   "uz": "haydovchi",
+   "g": "m",
+   "set": 3,
+   "form": "он води́тель",
+   "ex": {
+    "ru": "Здра́вствуйте, вы води́тель?",
+    "uz": "Assalomu alaykum, siz haydovchimisiz?"
+   }
+  },
+  {
+   "ru": "продаве́ц",
+   "uz": "sotuvchi",
+   "g": "m",
+   "set": 3,
+   "form": "он продаве́ц",
+   "ex": {
+    "ru": "Извини́те, кто продаве́ц?",
+    "uz": "Kechirasiz, sotuvchi kim?"
+   }
+  },
+  {
+   "ru": "сосе́д",
+   "uz": "qo'shni (erkak)",
+   "g": "m",
+   "set": 4,
+   "form": "он сосе́д",
+   "ex": {
+    "ru": "Кто э́то? Э́то И́горь, сосе́д.",
+    "uz": "Bu kim? Bu Igor, qo'shni."
+   }
+  },
+  {
+   "ru": "сосе́дка",
+   "uz": "qo'shni (ayol)",
+   "g": "f",
+   "set": 4,
+   "form": "она́ сосе́дка",
+   "ex": {
+    "ru": "Э́то О́льга, сосе́дка.",
+    "uz": "Bu Olga, qo'shni."
+   }
+  },
+  {
+   "ru": "колле́га",
+   "uz": "hamkasb",
+   "g": "m",
+   "set": 4,
+   "form": "он колле́га, она́ колле́га",
+   "ex": {
+    "ru": "Э́то А́нна, колле́га.",
+    "uz": "Bu Anna, hamkasb."
+   }
+  },
+  {
+   "ru": "па́спорт",
+   "uz": "pasport",
+   "g": "m",
+   "set": 4,
+   "form": "э́то па́спорт",
+   "ex": {
+    "ru": "Извини́те, э́то [не] па́спорт.",
+    "uz": "Kechirasiz, bu pasport emas."
+   }
+  },
+  {
+   "ru": "биле́т",
+   "uz": "chipta",
+   "g": "m",
+   "set": 4,
+   "form": "э́то биле́т",
+   "ex": {
+    "ru": "Э́то биле́т? Да, биле́т.",
+    "uz": "Bu chiptami? Ha, chipta."
+   }
+  },
+  {
+   "ru": "докуме́нт",
+   "uz": "hujjat",
+   "g": "m",
+   "set": 4,
+   "form": "э́то докуме́нт",
+   "ex": {
+    "ru": "Извини́те, что э́то? Докуме́нт?",
+    "uz": "Kechirasiz, bu nima? Hujjatmi?"
+   }
+  },
+  {
+   "ru": "ру́чка",
+   "uz": "ruchka",
+   "g": "f",
+   "set": 4,
+   "form": "э́то ру́чка",
+   "ex": {
+    "ru": "Э́то ру́чка, а э́то ключ.",
+    "uz": "Bu ruchka, bu esa kalit."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Кто, что, нет, не",
+   "desc": "Bo'sh joyga mos so'zni tanlang.",
+   "items": [
+    {
+     "q": "— ___ э́то? — Э́то А́нна.",
+     "opts": [
+      "Кто",
+      "Что"
+     ],
+     "a": 0,
+     "why": "Anna odam: кто."
+    },
+    {
+     "q": "— ___ э́то? — Э́то па́спорт.",
+     "opts": [
+      "Кто",
+      "Что"
+     ],
+     "a": 1,
+     "why": "Pasport narsa: что."
+    },
+    {
+     "q": "Я ___ студе́нт, я води́тель.",
+     "opts": [
+      "нет",
+      "не"
+     ],
+     "a": 1,
+     "why": "“Emas” so'z oldida turadi: не студе́нт."
+    },
+    {
+     "q": "— Вы врач? — ___, я инжене́р.",
+     "opts": [
+      "Нет",
+      "Не"
+     ],
+     "a": 0,
+     "why": "Javob boshidagi “yo'q” = нет."
+    },
+    {
+     "q": "Я продаве́ц, ___ он врач.",
+     "opts": [
+      "то́же",
+      "а"
+     ],
+     "a": 1,
+     "why": "“Esa”, ikki kishining kasbi har xil: а."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "Kim haqida gap?",
+   "desc": "Он, она́, ты yoki вы ni tanlang.",
+   "items": [
+    {
+     "q": "Э́то Мади́на. ___ учи́тельница.",
+     "opts": [
+      "Он",
+      "Она́"
+     ],
+     "a": 1,
+     "why": "Madina ayol: она́."
+    },
+    {
+     "q": "Э́то И́горь. ___ инжене́р.",
+     "opts": [
+      "Он",
+      "Она́"
+     ],
+     "a": 0,
+     "why": "Igor erkak: он."
+    },
+    {
+     "q": "Notanish odamga: Извини́те, ___ врач?",
+     "opts": [
+      "ты",
+      "вы"
+     ],
+     "a": 1,
+     "why": "Notanish odamga вы. Извини́те ham “siz” ga aytiladi."
+    },
+    {
+     "q": "Bolaga: Приве́т! А ___ кто?",
+     "opts": [
+      "ты",
+      "вы"
+     ],
+     "a": 0,
+     "why": "Bolaga va yaqin odamga ты."
+    },
+    {
+     "q": "А́нна — врач. О́льга то́же врач. ___ не студе́нтка.",
+     "opts": [
+      "Он",
+      "Она́"
+     ],
+     "a": 1,
+     "why": "Olga ayol: она́."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "O'zbekchasiga qarab, gapni to'liq qayta ayting.",
+   "items": [
+    {
+     "q": "Я врач. → emas",
+     "uz": "Men shifokor emasman.",
+     "a": "Я не врач.",
+     "alt": [
+      "Нет, я не врач."
+     ],
+     "why": "Не rad etilayotgan so'z oldida: не врач."
+    },
+    {
+     "q": "Вы продаве́ц. → savol",
+     "uz": "Siz sotuvchimisiz?",
+     "a": "Вы продаве́ц?",
+     "alt": [
+      "А вы продаве́ц?"
+     ],
+     "why": "So'zlar o'zgarmaydi, ovoz ko'tariladi va ? qo'yiladi."
+    },
+    {
+     "q": "Он студе́нт. → qiz haqida",
+     "uz": "U talaba (qiz).",
+     "a": "Она́ студе́нтка.",
+     "alt": [],
+     "why": "Qiz: она́, talaba qiz: студе́нтка."
+    },
+    {
+     "q": "Э́то ключ. → emas",
+     "uz": "Bu kalit emas.",
+     "a": "Э́то не ключ.",
+     "alt": [
+      "Нет, э́то не ключ."
+     ],
+     "why": "Э́то dan keyin не, keyin narsa: не ключ."
+    },
+    {
+     "q": "Я води́тель. → u (erkak) ham",
+     "uz": "U ham haydovchi.",
+     "a": "Он то́же води́тель.",
+     "alt": [
+      "И он води́тель.",
+      "А он то́же води́тель."
+     ],
+     "why": "“Ham” = то́же, u “kim” dan keyin turadi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu Olga, u shifokor.",
+     "a": "Э́то О́льга, она́ врач.",
+     "alt": [],
+     "why": "Avval ko'rsatamiz (э́то), keyin она́ bilan davom etamiz.",
+     "extra": [
+      "он"
+     ]
+    },
+    {
+     "uz": "Men talaba emasman.",
+     "a": "Я не студе́нт.",
+     "alt": [],
+     "why": "Kim + не + kasb.",
+     "extra": [
+      "нет"
+     ]
+    },
+    {
+     "uz": "Kechirasiz, siz haydovchimisiz?",
+     "a": "Извини́те, вы води́тель?",
+     "alt": [],
+     "why": "Murojaat oldinda, “-mi” ga so'z yo'q.",
+     "extra": [
+      "кто"
+     ]
+    },
+    {
+     "uz": "Men sotuvchiman, u esa muhandis (erkak).",
+     "a": "Я продаве́ц, а он инжене́р.",
+     "alt": [
+      "Он инжене́р, а я продаве́ц."
+     ],
+     "why": "“Esa” = а, u ikki gap orasida turadi.",
+     "extra": [
+      "она́"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Кто э́то?",
+     "uz": "Bu kim?",
+     "alt": []
+    },
+    {
+     "a": "Она́ не врач.",
+     "uz": "U shifokor emas (ayol haqida).",
+     "alt": []
+    },
+    {
+     "a": "Э́то биле́т и па́спорт.",
+     "uz": "Bu chipta va pasport.",
+     "alt": []
+    },
+    {
+     "a": "Вы то́же инжене́р?",
+     "uz": "Siz ham muhandismisiz?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin ayting yoki yozing.",
+   "items": [
+    {
+     "uz": "Bu nima?",
+     "a": "Что э́то?",
+     "alt": [
+      "А что э́то?",
+      "Э́то что?",
+      "А э́то что?",
+      "Что э́то тако́е?",
+      "А что э́то тако́е?"
+     ],
+     "why": "Narsa haqida что, u oldinda turadi."
+    },
+    {
+     "uz": "Men muhandisman.",
+     "a": "Я инжене́р.",
+     "alt": [],
+     "why": "“-man” tarjima qilinmaydi."
+    },
+    {
+     "uz": "U sotuvchi emas (erkak haqida).",
+     "a": "Он не продаве́ц.",
+     "alt": [
+      "Нет, он не продаве́ц."
+     ],
+     "why": "Erkak: он. “Emas” so'zdan oldin: не продаве́ц."
+    },
+    {
+     "uz": "Men Aliman, bu esa Madina.",
+     "a": "Я Али́, а э́то Мади́на.",
+     "alt": [
+      "Меня́ зову́т Али́, а э́то Мади́на.",
+      "Э́то Мади́на, а я Али́."
+     ],
+     "why": "“Esa” = а. Tanishtirganda э́то."
+    },
+    {
+     "uz": "Siz shifokormisiz? — Yo'q, men o'qituvchiman.",
+     "a": "Вы врач? — Нет, я учи́тель.",
+     "alt": [
+      "Вы врач? Нет, я учи́тельница.",
+      "Вы врач? Нет, учи́тель.",
+      "Вы врач? Нет, учи́тельница.",
+      "А вы врач? Нет, я учи́тель.",
+      "А вы врач? Нет, я учи́тельница.",
+      "Вы врач? Нет, я не врач, я учи́тель.",
+      "Вы врач? Нет, я не врач, я учи́тельница.",
+      "Вы до́ктор? Нет, я учи́тель.",
+      "Вы до́ктор? Нет, я учи́тельница."
+     ],
+     "why": "Savolda faqat ovoz ko'tariladi, javob нет bilan boshlanadi. Erkak: учи́тель, ayol: учи́тельница."
+    },
+    {
+     "uz": "Bu Igor. U ham haydovchi.",
+     "a": "Э́то И́горь. Он то́же води́тель.",
+     "alt": [
+      "Э́то И́горь, и он то́же води́тель.",
+      "Э́то И́горь, то́же води́тель."
+     ],
+     "why": "Avval э́то bilan tanishtiramiz, keyin он bilan davom etamiz."
+    },
+    {
+     "uz": "Bu pasport emas, bu chipta.",
+     "a": "Э́то не па́спорт, э́то биле́т.",
+     "alt": [
+      "Э́то не па́спорт, а биле́т.",
+      "Э́то не па́спорт, биле́т.",
+      "Нет, э́то не па́спорт, э́то биле́т.",
+      "Нет, э́то не па́спорт, а биле́т.",
+      "Нет, э́то не па́спорт, биле́т.",
+      "Э́то биле́т, а не па́спорт.",
+      "Э́то биле́т, не па́спорт."
+     ],
+     "why": "Avval не bilan rad etamiz, keyin to'g'risi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то А́нна.",
+     "uz": "Bu Anna.",
+     "add": "bu kim?",
+     "alt": []
+    },
+    {
+     "ru": "Э́то А́нна, она́ врач.",
+     "uz": "Bu Anna, u shifokor.",
+     "add": "u kim bo'lib ishlaydi?",
+     "alt": [
+      "Э́то А́нна, врач."
+     ]
+    },
+    {
+     "ru": "Э́то А́нна, она́ врач, а я студе́нт.",
+     "uz": "Bu Anna, u shifokor, men esa talabaman.",
+     "add": "siz-chi? (esa = а)",
+     "alt": [
+      "Э́то А́нна, она́ врач, а я студе́нтка.",
+      "Э́то А́нна, врач, а я студе́нт.",
+      "Э́то А́нна, врач, а я студе́нтка."
+     ]
+    },
+    {
+     "ru": "Э́то А́нна, она́ врач, а я [не] врач, я студе́нт.",
+     "uz": "Bu Anna, u shifokor, men esa shifokor emasman, men talabaman.",
+     "add": "kim emassiz? (emas = не)",
+     "alt": [
+      "Э́то А́нна, она́ врач, а я не врач, я студе́нтка.",
+      "Э́то А́нна, она́ врач, а я не врач, а студе́нт.",
+      "Э́то А́нна, она́ врач, а я не врач, а студе́нтка.",
+      "Э́то А́нна, врач, а я не врач, я студе́нт.",
+      "Э́то А́нна, врач, а я не врач, я студе́нтка.",
+      "Э́то А́нна, она́ врач, а я студе́нт, а не врач.",
+      "Э́то А́нна, она́ врач, а я студе́нтка, а не врач."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Здра́вствуйте!",
+     "uz": "Assalomu alaykum!",
+     "add": "salomlashing",
+     "alt": []
+    },
+    {
+     "ru": "Здра́вствуйте! Я Али́.",
+     "uz": "Assalomu alaykum! Men Aliman.",
+     "add": "ismingiz? (Ali nomidan)",
+     "alt": [
+      "Здра́вствуйте! Меня́ зову́т Али́."
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! Я Али́, я продаве́ц.",
+     "uz": "Assalomu alaykum! Men Aliman, men sotuvchiman.",
+     "add": "kasbingiz?",
+     "alt": [
+      "Здра́вствуйте! Я Али́, продаве́ц.",
+      "Здра́вствуйте! Меня́ зову́т Али́, я продаве́ц.",
+      "Здра́вствуйте! Меня́ зову́т Али́, продаве́ц."
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! Я Али́, я продаве́ц. А вы?",
+     "uz": "Assalomu alaykum! Men Aliman, men sotuvchiman. Siz-chi?",
+     "add": "suhbatdoshga qaytaring (siz-chi?)",
+     "alt": [
+      "Здра́вствуйте! Я Али́, я продаве́ц. А вы кто?",
+      "Здра́вствуйте! Я Али́, я продаве́ц. А кто вы?",
+      "Здра́вствуйте! Я Али́, продаве́ц. А вы?",
+      "Здра́вствуйте! Я Али́, продаве́ц. А вы кто?",
+      "Здра́вствуйте! Я Али́, продаве́ц. А кто вы?",
+      "Здра́вствуйте! Меня́ зову́т Али́, я продаве́ц. А вы?",
+      "Здра́вствуйте! Меня́ зову́т Али́, я продаве́ц. А вы кто?",
+      "Здра́вствуйте! Меня́ зову́т Али́, я продаве́ц. А кто вы?",
+      "Здра́вствуйте! Меня́ зову́т Али́, продаве́ц. А вы?",
+      "Здра́вствуйте! Меня́ зову́т Али́, продаве́ц. А вы кто?",
+      "Здра́вствуйте! Меня́ зову́т Али́, продаве́ц. А кто вы?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то [не] биле́т.",
+     "uz": "Bu chipta emas.",
+     "add": "bu nima emas?",
+     "alt": []
+    },
+    {
+     "ru": "Нет, э́то [не] биле́т.",
+     "uz": "Yo'q, bu chipta emas.",
+     "add": "boshiga “yo'q” qo'shing",
+     "alt": []
+    },
+    {
+     "ru": "Нет, э́то [не] биле́т, э́то па́спорт.",
+     "uz": "Yo'q, bu chipta emas, bu pasport.",
+     "add": "aslida nima?",
+     "alt": [
+      "Нет, э́то не биле́т, а па́спорт.",
+      "Нет, э́то не биле́т, па́спорт."
+     ]
+    },
+    {
+     "ru": "Нет, э́то [не] биле́т, э́то па́спорт и ключ.",
+     "uz": "Yo'q, bu chipta emas, bu pasport va kalit.",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Нет, э́то не биле́т, э́то ключ и па́спорт.",
+      "Нет, э́то не биле́т, а па́спорт и ключ.",
+      "Нет, э́то не биле́т, а ключ и па́спорт."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как вас зову́т?",
+   "uz": "Ismingiz nima?",
+   "frame": "Меня́ зову́т ___.",
+   "hints": [
+    "Али́",
+    "Мади́на",
+    "А́нна"
+   ],
+   "must": [
+    "зовут"
+   ]
+  },
+  {
+   "ask": "Кто вы?",
+   "uz": "Kimsiz? (kasbingiz)",
+   "frame": "Я ___.",
+   "hints": [
+    "студе́нт",
+    "студе́нтка",
+    "инжене́р",
+    "води́тель"
+   ],
+   "must": [
+    "я"
+   ]
+  },
+  {
+   "ask": "Вы врач?",
+   "uz": "Siz shifokormisiz?",
+   "frame": "Нет, я не врач. Я ___.",
+   "hints": [
+    "продаве́ц",
+    "учи́тель",
+    "учи́тельница",
+    "Да, я врач."
+   ],
+   "must": [
+    "я"
+   ]
+  },
+  {
+   "ask": "Кто э́то?",
+   "uz": "Yoningizdagi yoki telefoningizdagi suratdagi odam kim?",
+   "frame": "Э́то ___.",
+   "hints": [
+    "сосе́д",
+    "сосе́дка",
+    "колле́га",
+    "А́нна"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "Что э́то?",
+   "uz": "Hozir qo'lingizda yoki stolingizda nima bor? Ko'rsatib ayting.",
+   "frame": "Э́то ___.",
+   "hints": [
+    "телефо́н",
+    "ключ",
+    "ру́чка",
+    "докуме́нт"
+   ],
+   "must": [
+    "это"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz opangiz Madina bilan poyezdda ketyapsiz. Ro'parangizdagi yo'lovchi Igor siz bilan tanishmoqchi.",
+  "you": "Siz: Ali, sotuvchi. Yoningizda Madina, u o'qituvchi.",
+  "bot": "И́горь, yo'lovchi",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Я И́горь. А вы?",
+    "botUz": "Assalomu alaykum! Men Igorman. Siz-chi?",
+    "task": "Salomlashing va ismingizni ayting: Ali.",
+    "a": "Здра́вствуйте! Я Али́.",
+    "alt": [
+     "Я Али́.",
+     "А я Али́.",
+     "Али́.",
+     "Меня́ зову́т Али́.",
+     "Здра́вствуйте! А я Али́.",
+     "Здра́вствуйте! Меня́ зову́т Али́.",
+     "О́чень прия́тно! Я Али́.",
+     "О́чень прия́тно! А я Али́.",
+     "О́чень прия́тно! Меня́ зову́т Али́.",
+     "Здра́вствуйте! О́чень прия́тно, я Али́.",
+     "Здра́вствуйте! О́чень прия́тно, меня́ зову́т Али́.",
+     "Здра́вствуйте! Я Али́. О́чень прия́тно.",
+     "Здра́вствуйте! Меня́ зову́т Али́. О́чень прия́тно.",
+     "Здра́вствуйте, И́горь! Я Али́.",
+     "Здра́вствуйте, И́горь! Меня́ зову́т Али́."
+    ],
+    "keys": [
+     "али"
+    ]
+   },
+   {
+    "bot": "О́чень прия́тно, Али́! Вы студе́нт?",
+    "botUz": "Tanishganimdan xursandman, Ali! Siz talabamisiz?",
+    "task": "“Yo'q” deng va kasbingizni ayting: sotuvchi.",
+    "a": "Нет, я продаве́ц.",
+    "alt": [
+     "Нет, продаве́ц.",
+     "Нет, я не студе́нт, я продаве́ц.",
+     "Нет, я не студе́нт, а продаве́ц.",
+     "Нет, не студе́нт, я продаве́ц.",
+     "Нет, не студе́нт, а продаве́ц."
+    ],
+    "keys": [
+     "нет",
+     "продавец"
+    ]
+   },
+   {
+    "bot": "А кто э́то?",
+    "botUz": "Bu kim?",
+    "task": "Opangizni tanishtiring: bu Madina, u o'qituvchi.",
+    "a": "Э́то Мади́на. Она́ учи́тельница.",
+    "alt": [
+     "Э́то Мади́на, она́ учи́тель.",
+     "Э́то Мади́на, учи́тельница.",
+     "Э́то Мади́на, учи́тель.",
+     "Мади́на. Она́ учи́тельница.",
+     "Мади́на. Она́ учи́тель.",
+     "Мади́на, учи́тельница.",
+     "Мади́на, учи́тель.",
+     "Её зову́т Мади́на. Она́ учи́тельница.",
+     "Её зову́т Мади́на. Она́ учи́тель.",
+     "Э́то моя́ сестра́ Мади́на. Она́ учи́тельница."
+    ],
+    "keys": [
+     "мадина",
+     "учител"
+    ]
+   },
+   {
+    "bot": "О́чень прия́тно! Я инжене́р. А э́то О́льга, сосе́дка.",
+    "botUz": "Juda xursandman! Men muhandisman. Bu esa Olga, qo'shni (suratni ko'rsatyapti).",
+    "task": "Olga ham muhandismi, so'rang.",
+    "a": "Она́ то́же инжене́р?",
+    "alt": [
+     "О́льга то́же инжене́р?",
+     "А О́льга то́же инжене́р?",
+     "А она́ то́же инжене́р?",
+     "О́чень прия́тно! О́льга то́же инжене́р?",
+     "О́чень прия́тно! Она́ то́же инжене́р?",
+     "О́чень прия́тно! А О́льга то́же инжене́р?",
+     "О́чень прия́тно! А она́ то́же инжене́р?"
+    ],
+    "keys": [
+     "тоже",
+     "инженер"
+    ]
+   },
+   {
+    "bot": "Нет, она́ врач. А что э́то? Биле́т?",
+    "botUz": "Yo'q, u shifokor. Bu nima? Chiptami?",
+    "task": "“Yo'q” deng: bu chipta emas, bu pasport.",
+    "a": "Нет, э́то не биле́т. Э́то па́спорт.",
+    "alt": [
+     "Нет, э́то не биле́т, а па́спорт.",
+     "Нет, э́то не биле́т, па́спорт.",
+     "Нет, не биле́т, э́то па́спорт.",
+     "Нет, не биле́т, а па́спорт.",
+     "Нет, не биле́т, па́спорт.",
+     "Нет, э́то па́спорт.",
+     "Нет, па́спорт."
+    ],
+    "keys": [
+     "нет",
+     "паспорт"
+    ]
+   },
+   {
+    "bot": "Хорошо́, спаси́бо! Извини́те, а э́то Самарка́нд?",
+    "botUz": "Yaxshi, rahmat! Kechirasiz, bu Samarqandmi?",
+    "task": "“Ha” deng va bu Samarqand ekanini ayting.",
+    "a": "Да, э́то Самарка́нд.",
+    "alt": [
+     "Да, Самарка́нд.",
+     "Да, э́то Самарка́нд. До свида́ния!",
+     "Да, э́то Самарка́нд. Пожа́луйста!"
+    ],
+    "keys": [
+     "да",
+     "самарканд"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "O'zingizni va yoningizdagi odamlarni tanishtiring. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va ismingizni ayting",
+   "Kim ekaningizni ayting, kim emasligingizni ham",
+   "Yoningizdagi odamni ko'rsating: bu kim, u nima ish qiladi?",
+   "Yana bir odam yoki narsani ko'rsating",
+   "Suhbatdoshga savol bering: siz-chi?"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Али́. Я [не] студе́нт, я продаве́ц. Э́то Мади́на. Она́ учи́тельница. А э́то И́горь, колле́га. Он то́же продаве́ц. Э́то О́льга, сосе́дка. Она́ врач. А вы? Вы то́же врач? О́чень прия́тно!",
+  "modelUz": "Assalomu alaykum! Ismim Ali. Men talaba emasman, men sotuvchiman. Bu Madina. U o'qituvchi. Bu esa Igor, hamkasb. U ham sotuvchi. Bu Olga, qo'shni. U shifokor. Siz-chi? Siz ham shifokormisiz? Tanishganimdan xursandman!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ortiqcha so'z yo'qmi? “Я есть врач” emas, Я врач.",
+   "Erkakka он, ayolga она́ dedingizmi? Мади́на = она́, И́горь = он.",
+   "“Emas” o'rnida не turibdimi? “Я нет студе́нт” emas, Я не студе́нт."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men haydovchiman” qanday bo'ladi?",
+   "opts": [
+    "Я есть води́тель.",
+    "Я води́тель.",
+    "Э́то води́тель."
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "“-man” ruschada aytilmaydi: я + kasb."
+  },
+  {
+   "q": "Э́то О́льга. ___ врач.",
+   "opts": [
+    "Она́",
+    "Он",
+    "Я"
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "Olga ayol: она́."
+  },
+  {
+   "q": "Ko'chada notanish odamdan “Siz muhandismisiz?” deb so'rang.",
+   "opts": [
+    "Ты инжене́р?",
+    "Он инжене́р?",
+    "Вы инжене́р?"
+   ],
+   "a": 2,
+   "rule": 2,
+   "why": "Notanish odamga вы."
+  },
+  {
+   "q": "“Bu nima?” qanday bo'ladi?",
+   "opts": [
+    "Кто э́то?",
+    "Что э́то?",
+    "Кто вы?"
+   ],
+   "a": 1,
+   "rule": 3,
+   "why": "Narsa haqida что."
+  },
+  {
+   "q": "— ___ э́то? — Э́то Мади́на.",
+   "opts": [
+    "Кто",
+    "Что",
+    "Да"
+   ],
+   "a": 0,
+   "rule": 3,
+   "why": "Javobda odam bor, savol кто bilan."
+  },
+  {
+   "q": "“Siz sotuvchimisiz?” qanday bo'ladi?",
+   "opts": [
+    "Вы продаве́ц?",
+    "Кто продаве́ц?",
+    "Я продаве́ц?"
+   ],
+   "a": 0,
+   "rule": 4,
+   "why": "“-mi” yo'q: Вы продаве́ц? va ovoz ko'tariladi."
+  },
+  {
+   "q": "— Он студе́нт? — ___, он студе́нт.",
+   "opts": [
+    "Нет",
+    "Не",
+    "Да"
+   ],
+   "a": 2,
+   "rule": 4,
+   "why": "Gap tasdiqlanyapti: да."
+  },
+  {
+   "q": "“Men talaba emasman” qanday bo'ladi?",
+   "opts": [
+    "Я нет студе́нт.",
+    "Я не студе́нт.",
+    "Нет, я студе́нт."
+   ],
+   "a": 1,
+   "rule": 5,
+   "why": "“Emas” = не, so'z oldida."
+  },
+  {
+   "q": "— Э́то па́спорт? — Нет, ___",
+   "opts": [
+    "э́то па́спорт.",
+    "э́то нет па́спорт.",
+    "э́то не па́спорт."
+   ],
+   "a": 2,
+   "rule": 5,
+   "why": "Нет dan keyin rad etuvchi gap: э́то не па́спорт."
+  },
+  {
+   "q": "“Men ham shifokorman” qanday bo'ladi?",
+   "opts": [
+    "А я врач.",
+    "Я не врач.",
+    "Я то́же врач."
+   ],
+   "a": 2,
+   "rule": 6,
+   "why": "“Ham” = то́же, u я dan keyin turadi."
+  }
+ ]
+}

@@ -7,19 +7,49 @@
    "blocks": [
     {
      "title": "O'qish va tanishuv",
-     "ids": ["0a", "0b", 1, 2, 3, 4, 5]
+     "ids": [
+      "0a",
+      "0b",
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
     },
     {
      "title": "Kundalik gap",
-     "ids": [6, 7, 8, 9, 10, 11, 12]
+     "ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
     },
     {
      "title": "Yo'l, reja, natija",
-     "ids": [13, 14, 15, 16, 17, 18]
+     "ids": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
     },
     {
      "title": "Odamlar bilan",
-     "ids": [19, 20, 21, 22, 23, 24]
+     "ids": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ]
     }
    ],
    "lessons": [
@@ -29,7 +59,7 @@
      "uz": "Harflar va tovushlar",
      "rule": "33 harf, o'zbekchada yo'q tovushlar",
      "can": "Rus harflarini taniysiz va oddiy so'zlarni o'qiysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": "0b",
@@ -37,7 +67,7 @@
      "uz": "So'zlarni o'qish va salomlashish",
      "rule": "Urg'u, urg'usiz о, yumshoq undosh",
      "can": "So'zni to'g'ri o'qiysiz va ruscha salomlashasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 1,
@@ -45,7 +75,7 @@
      "uz": "Bu Ali. Men talabaman",
      "rule": "“Bo'lmoq” fe'lisiz gap",
      "can": "O'zingizni va boshqa odamni tanishtirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 2,
@@ -53,7 +83,7 @@
      "uz": "Mening kitobim",
      "rule": "Rod: мой, моя́, моё",
      "can": "Narsani ko'rsatib, kimniki ekanini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 3,
@@ -61,7 +91,7 @@
      "uz": "Yangi uylar",
      "rule": "Sifat va ko'plik",
      "can": "Odam va narsa qanday ekanini tasvirlaysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 4,
@@ -69,7 +99,7 @@
      "uz": "Men ishlayman",
      "rule": "Hozirgi zamon: -аю, -аешь",
      "can": "Hozir va odatda nima qilishingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 5,
@@ -77,7 +107,7 @@
      "uz": "Men ruscha gapiraman",
      "rule": "Hozirgi zamon: -ю, -ишь",
      "can": "Qaysi tilda gapirishingizni va nimani yaxshi ko'rishingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 6,

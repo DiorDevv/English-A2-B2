@@ -1,0 +1,1660 @@
+{
+ "id": 2,
+ "level": "A1",
+ "title": "Моя́ кни́га",
+ "uz": "Mening kitobim",
+ "minutes": 45,
+ "goals": [
+  "Narsangizni ko'rsatib, “bu mening sumkam”, “bu sizning joyingiz” deb aytasiz",
+  "Oila suratini ko'rsatib, kim kimligini tanishtirasiz",
+  "“Kalitim qayerda?” deb so'raysiz va “Mana u” deb javob berasiz"
+ ],
+ "intro": {
+  "scene": "Ali va yangi qo'shni Olga kafeda o'tiribdi. Ali telefonidagi suratlarni ko'rsatyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Али́, э́то ва́ш{е} фо́то?",
+    "uz": "Ali, bu sizning suratingizmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, мо{ё}. Вот мо{й} па́па, а э́то мо{я́} ма́ма.",
+    "uz": "Ha, meniki. Mana dadam, bu esa onam."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А э́то ва́ш{а} сестра́?",
+    "uz": "Bu opangizmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, э́то мо{я́} сестра́ Мади́на. Она́ учи́тельница.",
+    "uz": "Ha, bu opam Madina. U o'qituvchi."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "О́чень хорошо́! А где ваш дом?",
+    "uz": "Juda yaxshi! Uyingiz qayerda?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Вот он. А э́то мо{ё} окно́.",
+    "uz": "Mana u. Bu esa mening derazam."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Спаси́бо, Али́! Извини́те, а где мо{я́} су́мка?",
+    "uz": "Rahmat, Ali! Kechirasiz, sumkam qayerda?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Вот она́. И ваш телефо́н то́же тут.",
+    "uz": "Mana u. Telefoningiz ham shu yerda."
+   }
+  ],
+  "find": [
+   {
+    "q": "“Mening” suhbatda uch xil aytildi: мой па́па, моя́ ма́ма, моё окно́. Bu nimaga bog'liq?",
+    "opts": [
+     "Kim gapirayotganiga",
+     "Yonidagi so'zga: па́па, ма́ма, окно́",
+     "Savol yoki javob ekaniga"
+    ],
+    "a": 1,
+    "why": "Hammasini Ali aytdi, lekin shakl har xil. Demak, “mening” yonidagi so'zga moslashadi."
+   },
+   {
+    "q": "Uy haqida “Вот он”, sumka haqida “Вот она́” deyildi. Nega?",
+    "opts": [
+     "Ruschada narsa ham он yoki она́ bo'ladi",
+     "Uy uzoqda, sumka yaqinda"
+    ],
+    "a": 0,
+    "why": "Дом undosh bilan tugaydi: он. Су́мка -а bilan tugaydi: она́."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Har narsaning rodi bor: он, она́, оно́",
+   "uzbek": {
+    "uz": "uy, sumka, deraza: hammasi “u”",
+    "ru": "дом: он, су́мк{а}: она́, окн{о́}: оно́",
+    "note": "O'zbekchada narsaning jinsi yo'q. Ruschada har bir ot uch guruhdan biriga kiradi. Buni rod deymiz."
+   },
+   "text": "Rodni bilish uchun so'zning oxirgi harfiga qarang: undosh bo'lsa он, -а yoki -я bo'lsa она́, -о yoki -е bo'lsa оно́. Ma'nosini o'ylash shart emas, oxirgi harf yetadi. Ikkita istisno bor, ular keyingi kartada.",
+   "table": {
+    "head": [
+     "Oxirgi harf",
+     "So'z",
+     "“U”"
+    ],
+    "rows": [
+     [
+      "undosh (й ham)",
+      "дом, телефо́н, ключ",
+      "он"
+     ],
+     [
+      "-а, -я",
+      "су́мк{а}, кни́г{а}, маши́н{а}",
+      "она́"
+     ],
+     [
+      "-о, -е",
+      "окн{о́}, ме́ст{о}, фо́т{о}",
+      "оно́"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Дом тут. Он тут.",
+     "uz": "Uy shu yerda. U shu yerda."
+    },
+    {
+     "ru": "Су́мка там. Она́ там.",
+     "uz": "Sumka anavi yerda. U anavi yerda."
+    },
+    {
+     "ru": "Окно́ тут. Оно́ тут.",
+     "uz": "Deraza shu yerda. U shu yerda."
+    }
+   ],
+   "warn": "Hamma narsaga он deyish xato. Су́мка haqida “он тут” desangiz, suhbatdosh boshqa narsa haqida o'ylaydi. So'zni yodlaganda rodi bilan yodlang: су́мка, она́.",
+   "checks": [
+    {
+     "q": "кни́га qaysi guruhda?",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 1,
+     "why": "Oxiri -а: она́."
+    },
+    {
+     "q": "ме́сто (joy) haqida “u” qanday bo'ladi?",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 2,
+     "why": "Oxiri -о: оно́."
+    }
+   ],
+   "say": {
+    "uz": "U shu yerda (sumka haqida).",
+    "a": "Она́ тут.",
+    "alt": [
+     "Она́ здесь.",
+     "Тут она́.",
+     "Здесь она́.",
+     "Вот она́."
+    ],
+    "why": "Су́мка -а bilan tugaydi: она́."
+   }
+  },
+  {
+   "title": "Ikki istisno: -ь va па́па",
+   "uzbek": {
+    "uz": "qizim, eshik; dadam",
+    "ru": "дочь: она́, дверь: она́; па́па: он",
+    "note": "Bu so'zlarda oxirgi harf yetarli emas."
+   },
+   "text": "Yumshatish belgisi (-ь) bilan tugagan so'z он ham, она́ ham bo'lishi mumkin, shuning uchun rodi bilan yodlanadi: дверь (она́), дочь (она́). -тель bilan tugagan so'zlar esa он guruhida: учи́тель, води́тель. Odamda ma'no kuchliroq: па́па, де́душка va дя́дя -а yoki -я bilan tugasa ham erkak kishi, demak он.",
+   "table": {
+    "head": [
+     "So'z",
+     "“U”",
+     "Nega?"
+    ],
+    "rows": [
+     [
+      "дверь",
+      "она́",
+      "yodlanadi"
+     ],
+     [
+      "дочь",
+      "она́",
+      "ayol"
+     ],
+     [
+      "води́тель",
+      "он",
+      "-тель bilan tugaydi"
+     ],
+     [
+      "па́па, де́душка, дя́дя",
+      "он",
+      "erkak"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Где дверь? Она́ там.",
+     "uz": "Eshik qayerda? U anavi yerda."
+    },
+    {
+     "ru": "Па́па тут. Он тут.",
+     "uz": "Dada shu yerda. U shu yerda."
+    },
+    {
+     "ru": "Где води́тель? Он там.",
+     "uz": "Haydovchi qayerda? U anavi yerda."
+    }
+   ],
+   "warn": "Па́па ni -а ga qarab она́ deyish xato. Колле́га so'zi ham -а bilan tugaydi, lekin erkak hamkasb он, ayol hamkasb она́.",
+   "checks": [
+    {
+     "q": "па́па haqida “u” qanday bo'ladi?",
+     "opts": [
+      "он",
+      "она́"
+     ],
+     "a": 0,
+     "why": "Па́па erkak kishi, ma'no harfdan kuchli: он."
+    },
+    {
+     "q": "дверь (eshik) haqida “u” qanday bo'ladi?",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 1,
+     "why": "Дверь -ь bilan tugaydi, rodi yodlanadi: она́."
+    }
+   ],
+   "say": {
+    "uz": "U anavi yerda (eshik haqida).",
+    "a": "Она́ там.",
+    "alt": [
+     "Там она́.",
+     "Вон она́.",
+     "Она́ вон там."
+    ],
+    "why": "Дверь yodlanadigan so'z: она́."
+   }
+  },
+  {
+   "title": "“Mening” = мой, моя́, моё",
+   "uzbek": {
+    "uz": "kitob{im}, telefon{im}, joy{im}",
+    "ru": "мо{я́} кни́га, мо{й} телефо́н, мо{ё} ме́сто",
+    "note": "O'zbekchada -im so'z oxiriga qo'shiladi. Ruschada oldiga alohida so'z qo'yiladi va u rodga moslashadi."
+   },
+   "text": "“Mening” so'zi yonidagi so'zning rodiga qarab o'zgaradi: он bo'lsa мой, она́ bo'lsa моя́, оно́ bo'lsa моё. Otning o'zi o'zgarmaydi: кни́га, моя́ кни́га. “Mening kitobim” va “kitobim” ruschada bir xil: моя́ кни́га.",
+   "table": {
+    "head": [
+     "Rod",
+     "“Mening”",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "он",
+      "мо{й}",
+      "мо{й} телефо́н, мо{й} па́па"
+     ],
+     [
+      "она́",
+      "мо{я́}",
+      "мо{я́} су́мка, мо{я́} дочь"
+     ],
+     [
+      "оно́",
+      "мо{ё}",
+      "мо{ё} ме́сто, мо{ё} фо́то"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то мо{я́} жена́ и мо{й} сын.",
+     "uz": "Bu xotinim va o'g'lim."
+    },
+    {
+     "ru": "Э́то мо{ё} ме́сто.",
+     "uz": "Bu mening joyim."
+    },
+    {
+     "ru": "Мо{й} брат — инжене́р.",
+     "uz": "Akam muhandis."
+    }
+   ],
+   "warn": "Мой yoki моя́ gapirayotgan odamga bog'liq EMAS. Ali ham, Madina ham моя́ су́мка va мой телефо́н deydi. “Мой кни́га” xato: кни́га она́, demak моя́ кни́га.",
+   "checks": [
+    {
+     "q": "Ali o'z kartasini ko'rsatyapti. Nima deydi?",
+     "opts": [
+      "Э́то мой ка́рта.",
+      "Э́то моя́ ка́рта."
+     ],
+     "a": 1,
+     "why": "Ali erkak bo'lsa ham, ка́рта она́: моя́ ка́рта."
+    },
+    {
+     "q": "Э́то ___ окно́.",
+     "opts": [
+      "мой",
+      "моя́",
+      "моё"
+     ],
+     "a": 2,
+     "why": "Окно́ -о bilan tugaydi: моё."
+    }
+   ],
+   "say": {
+    "uz": "Bu mening sumkam.",
+    "a": "Э́то моя́ су́мка.",
+    "alt": [
+     "Вот моя́ су́мка."
+    ],
+    "why": "Су́мка она́, shuning uchun моя́."
+   }
+  },
+  {
+   "title": "Sening, sizning, bizning",
+   "uzbek": {
+    "uz": "joy{ing}, joy{ingiz}, joy{imiz}",
+    "ru": "тво{ё} ме́сто, ва́ш{е} ме́сто, на́ш{е} ме́сто",
+    "note": "Qoida o'sha-o'sha: so'z narsaning rodiga moslashadi."
+   },
+   "text": "Твой (sening) xuddi мой kabi o'zgaradi. Ваш (sizning) va наш (bizning) она́ bilan -а, оно́ bilan -е oladi: ва́ша су́мка, ва́ше ме́сто. Ты degan odamga твой, вы degan odamga ваш deymiz. “Meniki, sizniki” ham shu so'zlarning o'zi: Э́то ва́ша су́мка? Да, моя́.",
+   "table": {
+    "head": [
+     "Kimniki?",
+     "он",
+     "она́",
+     "оно́"
+    ],
+    "rows": [
+     [
+      "mening",
+      "мо{й}",
+      "мо{я́}",
+      "мо{ё}"
+     ],
+     [
+      "sening",
+      "тво{й}",
+      "тво{я́}",
+      "тво{ё}"
+     ],
+     [
+      "sizning",
+      "ваш",
+      "ва́ш{а}",
+      "ва́ш{е}"
+     ],
+     [
+      "bizning",
+      "наш",
+      "на́ш{а}",
+      "на́ш{е}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Извини́те, э́то ва́ш{е} ме́сто?",
+     "uz": "Kechirasiz, bu sizning joyingizmi?"
+    },
+    {
+     "ru": "Э́то тво{я́} ру́чка? Да, мо{я́}.",
+     "uz": "Bu sening ruchkangmi? Ha, meniki."
+    },
+    {
+     "ru": "Э́то наш дом, а э́то на́ш{а} маши́на.",
+     "uz": "Bu uyimiz, bu esa mashinamiz."
+    }
+   ],
+   "warn": "Вы bilan gaplashib turib “твой” deyish qo'pol eshitiladi. Notanish odamga: Э́то ваш телефо́н? Do'stga va bolaga: Э́то твой телефо́н?",
+   "checks": [
+    {
+     "q": "Notanish ayoldan sumkasi haqida so'raysiz.",
+     "opts": [
+      "Э́то твоя́ су́мка?",
+      "Э́то ваш су́мка?",
+      "Э́то ва́ша су́мка?"
+     ],
+     "a": 2,
+     "why": "Notanish odam: “sizning”. Су́мка она́: ва́ша."
+    },
+    {
+     "q": "Э́то ___ ме́сто. (bizning)",
+     "opts": [
+      "наш",
+      "на́ша",
+      "на́ше"
+     ],
+     "a": 2,
+     "why": "Ме́сто -о bilan tugaydi: на́ше."
+    }
+   ],
+   "say": {
+    "uz": "Bu sizning joyingizmi?",
+    "a": "Э́то ва́ше ме́сто?",
+    "alt": [
+     "Э́то ме́сто ва́ше?",
+     "А э́то ва́ше ме́сто?",
+     "А э́то ме́сто ва́ше?"
+    ],
+    "why": "Ме́сто оно́, shuning uchun ва́ше."
+   }
+  },
+  {
+   "title": "Qayerda? Mana u",
+   "uzbek": {
+    "uz": "Telefonim qayerda? Mana u.",
+    "ru": "Где мой телефо́н? Вот он.",
+    "note": "Ruschada savol so'zi oldinda. Javobda narsa ham он, она́ yoki оно́ bo'ladi."
+   },
+   "text": "“Qayerda?” = где, u gap boshida turadi. Narsani ko'rsatib berayotganda вот (mana) deymiz. Тут = shu yerda, там = anavi yerda. Narsa nomini takrorlamaslik uchun uning rodini ayting: телефо́н: он, ка́рта: она́, фо́то: оно́.",
+   "table": {
+    "head": [
+     "Savol",
+     "Mana",
+     "Joyi"
+    ],
+    "rows": [
+     [
+      "Где телефо́н?",
+      "Вот он.",
+      "Он тут."
+     ],
+     [
+      "Где ка́рта?",
+      "Вот она́.",
+      "Она́ там."
+     ],
+     [
+      "Где фо́то?",
+      "Вот оно́.",
+      "Оно́ тут."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Где мо{я́} кни́га? Вот она́.",
+     "uz": "Kitobim qayerda? Mana u."
+    },
+    {
+     "ru": "Извини́те, где ва́ш{а} маши́на? Она́ там.",
+     "uz": "Kechirasiz, mashinangiz qayerda? U anavi yerda."
+    },
+    {
+     "ru": "Вот мо{й} па́спорт.",
+     "uz": "Mana pasportim."
+    }
+   ],
+   "warn": "“Где су́мка? Вот он” xato: су́мка она́. Bundan tashqari, “bor”, “turibdi” ni tarjima qilmang: “Sumka shu yerda turibdi” = Су́мка тут.",
+   "checks": [
+    {
+     "q": "— Где мой кошелёк? — Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 0,
+     "why": "Кошелёк undosh bilan tugaydi: он."
+    },
+    {
+     "q": "— Где твоя́ ка́рта? — Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 1,
+     "why": "Ка́рта -а bilan tugaydi: она́."
+    }
+   ],
+   "say": {
+    "uz": "Telefonim qayerda? Mana u.",
+    "a": "Где мой телефо́н? Вот он.",
+    "alt": [
+     "А где мой телефо́н? Вот он.",
+     "Мой телефо́н где? Вот он.",
+     "Где телефо́н? Вот он.",
+     "А где телефо́н? Вот он."
+    ],
+    "why": "Телефо́н undosh bilan tugaydi: мой va он."
+   }
+  }
+ ],
+ "sets": [
+  "Kimniki va kim",
+  "Qayerda? Uyda",
+  "Oila",
+  "Sumkada va yo'lda"
+ ],
+ "words": [
+  {
+   "ru": "мой",
+   "uz": "mening",
+   "g": "-",
+   "set": 1,
+   "form": "мо{й} дом, мо{я́} су́мка, мо{ё} ме́сто",
+   "ex": {
+    "ru": "Э́то мо{й} па́спорт.",
+    "uz": "Bu mening pasportim."
+   }
+  },
+  {
+   "ru": "твой",
+   "uz": "sening",
+   "g": "-",
+   "set": 1,
+   "form": "тво{й} дом, тво{я́} су́мка, тво{ё} ме́сто",
+   "ex": {
+    "ru": "Э́то тво{я́} ру́чка?",
+    "uz": "Bu sening ruchkangmi?"
+   }
+  },
+  {
+   "ru": "наш",
+   "uz": "bizning",
+   "g": "-",
+   "set": 1,
+   "form": "наш дом, на́ш{а} маши́на, на́ш{е} окно́",
+   "ex": {
+    "ru": "Э́то наш сосе́д.",
+    "uz": "Bu qo'shnimiz."
+   }
+  },
+  {
+   "ru": "ваш",
+   "uz": "sizning",
+   "g": "-",
+   "set": 1,
+   "form": "ваш дом, ва́ш{а} су́мка, ва́ш{е} ме́сто",
+   "ex": {
+    "ru": "Извини́те, э́то ваш биле́т?",
+    "uz": "Kechirasiz, bu sizning chiptangizmi?"
+   }
+  },
+  {
+   "ru": "оно́",
+   "uz": "u (окно́, ме́сто kabi so'zlar haqida)",
+   "g": "-",
+   "set": 1,
+   "form": "вот оно́",
+   "ex": {
+    "ru": "Где тво{ё} фо́то? Вот оно́.",
+    "uz": "Surating qayerda? Mana u."
+   }
+  },
+  {
+   "ru": "подру́га",
+   "uz": "dugona",
+   "g": "f",
+   "set": 1,
+   "form": "мо{я́} подру́га",
+   "ex": {
+    "ru": "А́нна — мо{я́} подру́га.",
+    "uz": "Anna mening dugonam."
+   }
+  },
+  {
+   "ru": "где",
+   "uz": "qayerda",
+   "g": "-",
+   "set": 2,
+   "form": "где он?",
+   "ex": {
+    "ru": "Извини́те, где метро́?",
+    "uz": "Kechirasiz, metro qayerda?"
+   }
+  },
+  {
+   "ru": "вот",
+   "uz": "mana",
+   "g": "-",
+   "set": 2,
+   "form": "вот он",
+   "ex": {
+    "ru": "Вот мо{й} биле́т.",
+    "uz": "Mana chiptam."
+   }
+  },
+  {
+   "ru": "тут",
+   "uz": "shu yerda",
+   "g": "-",
+   "set": 2,
+   "form": "я тут",
+   "ex": {
+    "ru": "Мо{й} ключ тут.",
+    "uz": "Kalitim shu yerda."
+   }
+  },
+  {
+   "ru": "там",
+   "uz": "anavi yerda, u yerda",
+   "g": "-",
+   "set": 2,
+   "form": "он там",
+   "ex": {
+    "ru": "Банк там.",
+    "uz": "Bank anavi yerda."
+   }
+  },
+  {
+   "ru": "дом",
+   "uz": "uy",
+   "g": "m",
+   "set": 2,
+   "form": "мо{й} дом",
+   "ex": {
+    "ru": "Где ваш дом?",
+    "uz": "Uyingiz qayerda?"
+   }
+  },
+  {
+   "ru": "кварти́ра",
+   "uz": "kvartira",
+   "g": "f",
+   "set": 2,
+   "form": "мо{я́} кварти́ра",
+   "ex": {
+    "ru": "Э́то на́ш{а} кварти́ра.",
+    "uz": "Bu bizning kvartiramiz."
+   }
+  },
+  {
+   "ru": "окно́",
+   "uz": "deraza",
+   "g": "n",
+   "set": 2,
+   "form": "мо{ё} окно́",
+   "ex": {
+    "ru": "Вот на́ш{е} окно́.",
+    "uz": "Mana derazamiz."
+   }
+  },
+  {
+   "ru": "семья́",
+   "uz": "oila",
+   "g": "f",
+   "set": 3,
+   "form": "мо{я́} семья́",
+   "ex": {
+    "ru": "Э́то мо{я́} семья́.",
+    "uz": "Bu mening oilam."
+   }
+  },
+  {
+   "ru": "па́па",
+   "uz": "dada",
+   "g": "m",
+   "set": 3,
+   "form": "мо{й} па́па",
+   "ex": {
+    "ru": "Мо{й} па́па — води́тель.",
+    "uz": "Dadam haydovchi."
+   }
+  },
+  {
+   "ru": "де́душка",
+   "uz": "buva, bobo",
+   "g": "m",
+   "set": 3,
+   "form": "мо{й} де́душка",
+   "ex": {
+    "ru": "Мо{й} де́душка — учи́тель.",
+    "uz": "Buvam o'qituvchi."
+   }
+  },
+  {
+   "ru": "ба́бушка",
+   "uz": "buvi",
+   "g": "f",
+   "set": 3,
+   "form": "мо{я́} ба́бушка",
+   "ex": {
+    "ru": "Где ва́ш{а} ба́бушка? Она́ там.",
+    "uz": "Buvingiz qayerda? U anavi yerda."
+   }
+  },
+  {
+   "ru": "сестра́",
+   "uz": "opa yoki singil",
+   "g": "f",
+   "set": 3,
+   "form": "мо{я́} сестра́",
+   "ex": {
+    "ru": "Мо{я́} сестра́ — студе́нтка.",
+    "uz": "Singlim talaba."
+   }
+  },
+  {
+   "ru": "жена́",
+   "uz": "xotin (turmush o'rtog'i)",
+   "g": "f",
+   "set": 3,
+   "form": "мо{я́} жена́",
+   "ex": {
+    "ru": "Мо{я́} жена́ тут.",
+    "uz": "Xotinim shu yerda."
+   }
+  },
+  {
+   "ru": "сын",
+   "uz": "o'g'il",
+   "g": "m",
+   "set": 3,
+   "form": "мо{й} сын",
+   "ex": {
+    "ru": "Вот мо{й} сын.",
+    "uz": "Mana o'g'lim."
+   }
+  },
+  {
+   "ru": "дочь",
+   "uz": "qiz (farzand)",
+   "g": "f",
+   "set": 3,
+   "form": "мо{я́} дочь",
+   "ex": {
+    "ru": "Ва́ш{а} дочь — студе́нтка?",
+    "uz": "Qizingiz talabami?"
+   }
+  },
+  {
+   "ru": "су́мка",
+   "uz": "sumka",
+   "g": "f",
+   "set": 4,
+   "form": "мо{я́} су́мка",
+   "ex": {
+    "ru": "Э́то не мо{я́} су́мка.",
+    "uz": "Bu mening sumkam emas."
+   }
+  },
+  {
+   "ru": "кни́га",
+   "uz": "kitob",
+   "g": "f",
+   "set": 4,
+   "form": "мо{я́} кни́га",
+   "ex": {
+    "ru": "Вот тво{я́} кни́га.",
+    "uz": "Mana kitobing."
+   }
+  },
+  {
+   "ru": "кошелёк",
+   "uz": "hamyon",
+   "g": "m",
+   "set": 4,
+   "form": "мо{й} кошелёк",
+   "ex": {
+    "ru": "Где мо{й} кошелёк?",
+    "uz": "Hamyonim qayerda?"
+   }
+  },
+  {
+   "ru": "ка́рта",
+   "uz": "bank kartasi; xarita",
+   "g": "f",
+   "set": 4,
+   "form": "мо{я́} ка́рта",
+   "ex": {
+    "ru": "Извини́те, э́то ва́ш{а} ка́рта?",
+    "uz": "Kechirasiz, bu sizning kartangizmi?"
+   }
+  },
+  {
+   "ru": "заря́дка",
+   "uz": "zaryadlovchi",
+   "g": "f",
+   "set": 4,
+   "form": "мо{я́} заря́дка",
+   "ex": {
+    "ru": "Извини́те, э́то ва́ш{а} заря́дка?",
+    "uz": "Kechirasiz, bu sizning zaryadlovchingizmi?"
+   }
+  },
+  {
+   "ru": "зонт",
+   "uz": "soyabon",
+   "g": "m",
+   "set": 4,
+   "form": "мо{й} зонт",
+   "ex": {
+    "ru": "Э́то тво{й} зонт?",
+    "uz": "Bu sening soyaboningmi?"
+   }
+  },
+  {
+   "ru": "фо́то",
+   "uz": "surat, rasm",
+   "g": "n",
+   "set": 4,
+   "form": "мо{ё} фо́то",
+   "ex": {
+    "ru": "Э́то мо{ё} фо́то.",
+    "uz": "Bu mening suratim."
+   }
+  },
+  {
+   "ru": "ме́сто",
+   "uz": "joy, o'rin",
+   "g": "n",
+   "set": 4,
+   "form": "мо{ё} ме́сто",
+   "ex": {
+    "ru": "Э́то ва́ш{е} ме́сто.",
+    "uz": "Bu sizning joyingiz."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Он, она́ yoki оно́?",
+   "desc": "So'zning oxirgi harfiga qarang va mos so'zni tanlang.",
+   "items": [
+    {
+     "q": "— Где твой зонт? — Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 0,
+     "why": "Зонт undosh bilan tugaydi: он."
+    },
+    {
+     "q": "— Где су́мка? — Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 1,
+     "why": "Су́мка -а bilan tugaydi: она́."
+    },
+    {
+     "q": "— Где моё фо́то? — Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 2,
+     "why": "Фо́то -о bilan tugaydi: оно́."
+    },
+    {
+     "q": "— Где твой де́душка? — ___ тут.",
+     "opts": [
+      "Он",
+      "Она́",
+      "Оно́"
+     ],
+     "a": 0,
+     "why": "Де́душка erkak kishi: он."
+    },
+    {
+     "q": "— Где дверь? — ___ там.",
+     "opts": [
+      "Он",
+      "Она́",
+      "Оно́"
+     ],
+     "a": 1,
+     "why": "Дверь yodlanadi: она́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harfni yozing.",
+   "items": [
+    {
+     "q": "Э́то мо___ су́мка.",
+     "uz": "Bu mening sumkam.",
+     "a": "я",
+     "full": "Э́то моя́ су́мка.",
+     "why": "Су́мка она́: моя́."
+    },
+    {
+     "q": "Где мо___ кошелёк?",
+     "uz": "Hamyonim qayerda?",
+     "a": "й",
+     "full": "Где мой кошелёк?",
+     "why": "Кошелёк он: мой."
+    },
+    {
+     "q": "Э́то ваш___ дочь?",
+     "uz": "Bu sizning qizingizmi?",
+     "a": "а",
+     "full": "Э́то ва́ша дочь?",
+     "why": "Дочь она́: ва́ша."
+    },
+    {
+     "q": "Вот ваш___ ме́сто.",
+     "uz": "Mana joyingiz.",
+     "a": "е",
+     "full": "Вот ва́ше ме́сто.",
+     "why": "Ме́сто оно́: ва́ше."
+    },
+    {
+     "q": "Э́то тво___ кварти́ра?",
+     "uz": "Bu sening kvartirangmi?",
+     "a": "я",
+     "full": "Э́то твоя́ кварти́ра?",
+     "why": "Кварти́ра она́: твоя́."
+    },
+    {
+     "q": "Наш___ маши́на там.",
+     "uz": "Mashinamiz anavi yerda.",
+     "a": "а",
+     "full": "На́ша маши́на там.",
+     "why": "Маши́на она́: на́ша."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "So'zdan gap tuzing",
+   "desc": "Berilgan so'z bilan to'liq gap ayting. O'zbekchasiga qarang.",
+   "items": [
+    {
+     "q": "кни́га → Э́то ...",
+     "uz": "Bu mening kitobim.",
+     "a": "Э́то моя́ кни́га.",
+     "alt": [],
+     "why": "Кни́га она́: моя́."
+    },
+    {
+     "q": "телефо́н → Где ...?",
+     "uz": "Telefoning qayerda?",
+     "a": "Где твой телефо́н?",
+     "alt": [
+      "Твой телефо́н где?",
+      "А где твой телефо́н?",
+      "А твой телефо́н где?"
+     ],
+     "why": "Телефо́н он: твой. Где gap boshida."
+    },
+    {
+     "q": "ме́сто → Э́то ...?",
+     "uz": "Bu sizning joyingizmi?",
+     "a": "Э́то ва́ше ме́сто?",
+     "alt": [
+      "Э́то ме́сто ва́ше?",
+      "А э́то ва́ше ме́сто?",
+      "А э́то ме́сто ва́ше?"
+     ],
+     "why": "Ме́сто оно́: ва́ше."
+    },
+    {
+     "q": "дочь → Вот ...",
+     "uz": "Mana qizim.",
+     "a": "Вот моя́ дочь.",
+     "alt": [
+      "А вот моя́ дочь."
+     ],
+     "why": "Дочь она́: моя́."
+    },
+    {
+     "q": "па́па → Э́то ...",
+     "uz": "Bu bizning dadamiz.",
+     "a": "Э́то наш па́па.",
+     "alt": [],
+     "why": "Па́па erkak kishi, он: наш."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Где моя́ заря́дка?",
+     "uz": "Zaryadlovchim qayerda?",
+     "alt": []
+    },
+    {
+     "a": "Э́то ваш биле́т?",
+     "uz": "Bu sizning chiptangizmi?",
+     "alt": []
+    },
+    {
+     "a": "Вот наш дом.",
+     "uz": "Mana uyimiz.",
+     "alt": []
+    },
+    {
+     "a": "Моя́ жена́ и мой сын там.",
+     "uz": "Xotinim va o'g'lim anavi yerda.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval narsaning rodini o'ylang, keyin gapni ayting yoki yozing.",
+   "items": [
+    {
+     "uz": "Kitobim shu yerda.",
+     "a": "Моя́ кни́га тут.",
+     "alt": [
+      "Моя́ кни́га здесь.",
+      "Тут моя́ кни́га.",
+      "Здесь моя́ кни́га."
+     ],
+     "why": "Кни́га она́: моя́."
+    },
+    {
+     "uz": "Onam shifokor, dadam esa muhandis.",
+     "a": "Моя́ ма́ма — врач, а мой па́па — инжене́р.",
+     "alt": [
+      "Моя́ ма́ма — врач, а па́па — инжене́р.",
+      "Ма́ма — врач, а мой па́па — инжене́р.",
+      "Ма́ма — врач, а па́па — инжене́р.",
+      "Моя́ ма́ма — до́ктор, а мой па́па — инжене́р.",
+      "Моя́ ма́ма — до́ктор, а па́па — инжене́р.",
+      "Ма́ма — до́ктор, а па́па — инжене́р."
+     ],
+     "why": "Ма́ма: моя́, па́па: мой. “Esa” = а."
+    },
+    {
+     "uz": "Kartangiz qayerda? — Mana u.",
+     "a": "Где ва́ша ка́рта? — Вот она́.",
+     "alt": [
+      "Ва́ша ка́рта где? Вот она́.",
+      "А где ва́ша ка́рта? Вот она́.",
+      "А ва́ша ка́рта где? Вот она́."
+     ],
+     "why": "Ка́рта она́: ва́ша va javobda она́."
+    },
+    {
+     "uz": "Bu sizning mashinangizmi? — Ha, meniki.",
+     "a": "Э́то ва́ша маши́на? — Да, моя́.",
+     "alt": [
+      "Э́то ва́ша маши́на? Да, э́то моя́.",
+      "Э́то ва́ша маши́на? Да, э́то моя́ маши́на.",
+      "Э́то ва́ша маши́на? Да, моя́ маши́на.",
+      "А э́то ва́ша маши́на? Да, э́то моя́.",
+      "А э́то ва́ша маши́на? Да, э́то моя́ маши́на.",
+      "А э́то ва́ша маши́на? Да, моя́.",
+      "А э́то ва́ша маши́на? Да, моя́ маши́на."
+     ],
+     "why": "“Meniki” ham моя́, chunki маши́на она́."
+    },
+    {
+     "uz": "Bu mening derazam emas.",
+     "a": "Э́то не моё окно́.",
+     "alt": [
+      "Э́то окно́ не моё.",
+      "Нет, э́то не моё окно́.",
+      "Нет, э́то окно́ не моё."
+     ],
+     "why": "Не “mening” dan oldin turadi. Окно́ оно́: моё."
+    },
+    {
+     "uz": "Do'stim (erkak) shu yerda, dugonam esa anavi yerda.",
+     "a": "Мой друг тут, а моя́ подру́га там.",
+     "alt": [
+      "Мой друг тут, а подру́га там.",
+      "Мой друг здесь, а моя́ подру́га там.",
+      "Мой друг здесь, а подру́га там.",
+      "Друг тут, а подру́га там.",
+      "Друг здесь, а подру́га там.",
+      "Мой друг тут, а там моя́ подру́га.",
+      "Тут мой друг, а там моя́ подру́га.",
+      "Здесь мой друг, а там моя́ подру́га."
+     ],
+     "why": "Друг он: мой. Подру́га она́: моя́."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-dars qoidasi, yangi so'zlar bilan. Ruscha ayting yoki yozing.",
+   "items": [
+    {
+     "uz": "Bu nima? — Bu hamyon.",
+     "a": "Что э́то? — Э́то кошелёк.",
+     "alt": [
+      "Что э́то? Кошелёк.",
+      "Э́то что? Э́то кошелёк.",
+      "Э́то что? Кошелёк.",
+      "Что э́то тако́е? Э́то кошелёк.",
+      "Что э́то тако́е? Кошелёк.",
+      "А что э́то? Э́то кошелёк.",
+      "А что э́то? Кошелёк.",
+      "А э́то что? Э́то кошелёк.",
+      "А э́то что? Кошелёк.",
+      "А что э́то тако́е? Э́то кошелёк.",
+      "А что э́то тако́е? Кошелёк."
+     ],
+     "why": "Narsa haqida что."
+    },
+    {
+     "uz": "Bu eshik emas, bu deraza.",
+     "a": "Э́то не дверь, э́то окно́.",
+     "alt": [
+      "Э́то не дверь, а окно́.",
+      "Э́то не дверь, окно́.",
+      "Нет, э́то не дверь, э́то окно́.",
+      "Нет, э́то не дверь, а окно́.",
+      "Нет, э́то не дверь, окно́.",
+      "Э́то окно́, а не дверь."
+     ],
+     "why": "“Emas” = не, so'zdan oldin."
+    },
+    {
+     "uz": "U mening akam emas, u qo'shni.",
+     "a": "Он не мой брат, он сосе́д.",
+     "alt": [
+      "Он не мой брат, а сосе́д.",
+      "Он не мой брат, сосе́д.",
+      "Э́то не мой брат, он сосе́д.",
+      "Э́то не мой брат, а сосе́д.",
+      "Э́то не мой брат, сосе́д.",
+      "Нет, он не мой брат, он сосе́д.",
+      "Нет, он не мой брат, а сосе́д.",
+      "Нет, он не мой брат, сосе́д.",
+      "Нет, э́то не мой брат, он сосе́д.",
+      "Нет, э́то не мой брат, а сосе́д.",
+      "Нет, э́то не мой брат, сосе́д.",
+      "Он сосе́д, а не мой брат.",
+      "Э́то не мой брат, э́то сосе́д.",
+      "Он не мой брат, он мой сосе́д.",
+      "Он мне не брат, он сосе́д."
+     ],
+     "why": "Erkak: он. Не butun “mening akam” oldida turadi."
+    },
+    {
+     "uz": "Eringiz ham haydovchimi?",
+     "a": "Ваш муж то́же води́тель?",
+     "alt": [
+      "А ваш муж то́же води́тель?",
+      "Муж то́же води́тель?",
+      "А муж то́же води́тель?"
+     ],
+     "why": "“-mi” ga alohida so'z yo'q, то́же “kim” dan keyin."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то мо{й} брат.",
+     "uz": "Bu ukam.",
+     "add": "bu kim?",
+     "alt": []
+    },
+    {
+     "ru": "Э́то мо{й} брат Али́.",
+     "uz": "Bu ukam Ali.",
+     "add": "ismi nima?",
+     "alt": [
+      "Э́то Али́, мой брат."
+     ]
+    },
+    {
+     "ru": "Э́то мо{й} брат Али́, он продаве́ц.",
+     "uz": "Bu ukam Ali, u sotuvchi.",
+     "add": "u kim bo'lib ishlaydi?",
+     "alt": [
+      "Э́то Али́, мой брат, он продаве́ц.",
+      "Э́то мой брат Али́, продаве́ц."
+     ]
+    },
+    {
+     "ru": "Э́то мо{й} брат Али́, он продаве́ц, а э́то мо{я́} сестра́.",
+     "uz": "Bu ukam Ali, u sotuvchi, bu esa singlim.",
+     "add": "yana kim? (esa = а)",
+     "alt": [
+      "Э́то мой брат Али́, он продаве́ц, а э́то сестра́.",
+      "Э́то мой брат Али́, он продаве́ц, а вот моя́ сестра́.",
+      "Э́то мой брат Али́, он продаве́ц, а вот сестра́.",
+      "Э́то Али́, мой брат, он продаве́ц, а э́то моя́ сестра́.",
+      "Э́то Али́, мой брат, он продаве́ц, а э́то сестра́.",
+      "Э́то Али́, мой брат, он продаве́ц, а вот моя́ сестра́.",
+      "Э́то Али́, мой брат, он продаве́ц, а вот сестра́.",
+      "Э́то мой брат Али́, продаве́ц, а э́то моя́ сестра́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Вот мо{й} дом.",
+     "uz": "Mana uyim.",
+     "add": "mana nima?",
+     "alt": []
+    },
+    {
+     "ru": "Вот мо{й} дом и мо{я́} маши́на.",
+     "uz": "Mana uyim va mashinam.",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Вот мой дом и маши́на.",
+      "Вот мой дом, а вот моя́ маши́на.",
+      "Вот мой дом, вот моя́ маши́на."
+     ]
+    },
+    {
+     "ru": "Вот мо{й} дом и мо{я́} маши́на, а там наш сосе́д.",
+     "uz": "Mana uyim va mashinam, anavi yerda esa qo'shnimiz.",
+     "add": "anavi yerda kim?",
+     "alt": [
+      "Вот мой дом и моя́ маши́на, а наш сосе́д там.",
+      "Вот мой дом и маши́на, а там наш сосе́д.",
+      "Вот мой дом и маши́на, а наш сосе́д там."
+     ]
+    },
+    {
+     "ru": "Вот мо{й} дом и мо{я́} маши́на, а там наш сосе́д И́горь.",
+     "uz": "Mana uyim va mashinam, anavi yerda esa qo'shnimiz Igor.",
+     "add": "qo'shningizning ismi?",
+     "alt": [
+      "Вот мой дом и моя́ маши́на, а наш сосе́д И́горь там.",
+      "Вот мой дом и моя́ маши́на, а там И́горь, наш сосе́д.",
+      "Вот мой дом и маши́на, а там наш сосе́д И́горь.",
+      "Вот мой дом и маши́на, а наш сосе́д И́горь там.",
+      "Вот мой дом и маши́на, а там И́горь, наш сосе́д."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Где мо{я́} су́мка?",
+     "uz": "Sumkam qayerda?",
+     "add": "nima qayerda?",
+     "alt": [
+      "Моя́ су́мка где?",
+      "А где моя́ су́мка?",
+      "А моя́ су́мка где?"
+     ]
+    },
+    {
+     "ru": "Где мо{я́} су́мка и мо{й} телефо́н?",
+     "uz": "Sumkam va telefonim qayerda?",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Где моя́ су́мка и телефо́н?",
+      "А где моя́ су́мка и мой телефо́н?",
+      "А где моя́ су́мка и телефо́н?",
+      "Где мой телефо́н и моя́ су́мка?",
+      "Где мой телефо́н и су́мка?",
+      "А где мой телефо́н и моя́ су́мка?",
+      "А где мой телефо́н и су́мка?",
+      "Моя́ су́мка и мой телефо́н где?",
+      "Моя́ су́мка и телефо́н где?"
+     ]
+    },
+    {
+     "ru": "Извини́те, где мо{я́} су́мка и мо{й} телефо́н?",
+     "uz": "Kechirasiz, sumkam va telefonim qayerda?",
+     "add": "boshiga “kechirasiz” qo'shing",
+     "alt": [
+      "Извини́те, где моя́ су́мка и телефо́н?",
+      "Извини́те, а где моя́ су́мка и мой телефо́н?",
+      "Извини́те, а где моя́ су́мка и телефо́н?",
+      "Извини́те, где мой телефо́н и моя́ су́мка?",
+      "Извини́те, где мой телефо́н и су́мка?",
+      "Извини́те, а где мой телефо́н и моя́ су́мка?",
+      "Извини́те, а где мой телефо́н и су́мка?"
+     ]
+    },
+    {
+     "ru": "Извини́те, где мо{я́} су́мка, мо{й} телефо́н и мо{я́} ка́рта?",
+     "uz": "Kechirasiz, sumkam, telefonim va kartam qayerda?",
+     "add": "uchinchi narsa?",
+     "alt": [
+      "Извини́те, где моя́ су́мка, мой телефо́н и ка́рта?",
+      "Извини́те, где моя́ су́мка, телефо́н и моя́ ка́рта?",
+      "Извини́те, где моя́ су́мка, телефо́н и ка́рта?",
+      "Извини́те, а где моя́ су́мка, мой телефо́н и моя́ ка́рта?",
+      "Извини́те, а где моя́ су́мка, мой телефо́н и ка́рта?",
+      "Извини́те, а где моя́ су́мка, телефо́н и моя́ ка́рта?",
+      "Извини́те, а где моя́ су́мка, телефо́н и ка́рта?",
+      "Извини́те, где мой телефо́н, моя́ су́мка и моя́ ка́рта?",
+      "Извини́те, где мой телефо́н, моя́ су́мка и ка́рта?",
+      "Извини́те, где мой телефо́н, су́мка и моя́ ка́рта?",
+      "Извини́те, где мой телефо́н, су́мка и ка́рта?",
+      "Извини́те, а где мой телефо́н, моя́ су́мка и моя́ ка́рта?",
+      "Извини́те, а где мой телефо́н, моя́ су́мка и ка́рта?",
+      "Извини́те, а где мой телефо́н, су́мка и моя́ ка́рта?",
+      "Извини́те, а где мой телефо́н, су́мка и ка́рта?",
+      "Извини́те, где моя́ су́мка, моя́ ка́рта и мой телефо́н?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Где ваш телефо́н?",
+   "uz": "Telefoningiz qayerda? Ko'rsatib ayting.",
+   "frame": "Мой телефо́н ___.",
+   "hints": [
+    "тут",
+    "там"
+   ],
+   "must": [
+    "телефон"
+   ]
+  },
+  {
+   "ask": "Э́то ва́ша су́мка?",
+   "uz": "Yoningizdagi sumka siznikimi?",
+   "frame": "Да, э́то ___.",
+   "hints": [
+    "моя́ су́мка",
+    "Нет, э́то не моя́ су́мка."
+   ],
+   "must": [
+    "моя"
+   ]
+  },
+  {
+   "ask": "Кто э́то?",
+   "uz": "Telefoningizdagi oilaviy suratni oching. Bu kim?",
+   "frame": "Э́то ___.",
+   "hints": [
+    "моя́ семья́",
+    "моя́ ба́бушка",
+    "мой брат",
+    "моя́ дочь"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "Кто ваш друг?",
+   "uz": "Do'stingizning kasbi nima?",
+   "frame": "Мой друг — ___.",
+   "hints": [
+    "води́тель",
+    "инжене́р",
+    "студе́нт",
+    "продаве́ц"
+   ],
+   "must": [
+    "друг"
+   ]
+  },
+  {
+   "ask": "Где ваш дом?",
+   "uz": "Xaritada yoki suratda uyingizni ko'rsating.",
+   "frame": "Вот ___.",
+   "hints": [
+    "мой дом",
+    "моя́ кварти́ра",
+    "на́ша кварти́ра"
+   ],
+   "must": [
+    "вот"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz poyezdga chiqdingiz va joyingizni topdingiz. Yo'lovchi Vera yoningizga keldi.",
+  "you": "Siz: Ali, joyingiz shu yerda. Telefoningizda opangiz Madinaning surati bor.",
+  "bot": "Ве́ра, yo'lovchi",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Извини́те, э́то ва́ше ме́сто?",
+    "botUz": "Assalomu alaykum! Kechirasiz, bu sizning joyingizmi?",
+    "task": "“Ha” deng va bu sizning joyingiz ekanini ayting.",
+    "a": "Да, э́то моё ме́сто.",
+    "alt": [
+     "Да, э́то моё.",
+     "Да, моё.",
+     "Да, моё ме́сто.",
+     "Здра́вствуйте! Да, э́то моё.",
+     "Здра́вствуйте! Да, э́то моё ме́сто.",
+     "Здра́вствуйте! Да, моё.",
+     "Здра́вствуйте! Да, моё ме́сто.",
+     "Да, э́то ме́сто моё.",
+     "Да, ме́сто моё."
+    ],
+    "keys": [
+     "да",
+     "мое"
+    ]
+   },
+   {
+    "bot": "Хорошо́. А э́то ва́ша су́мка?",
+    "botUz": "Yaxshi. Bu sizning sumkangizmi?",
+    "task": "“Yo'q” deng: bu sizniki emas, sizning sumkangiz anavi yerda.",
+    "a": "Нет, э́то не моя́ су́мка. Моя́ су́мка там.",
+    "alt": [
+     "Нет, э́то не моя́. Моя́ там.",
+     "Нет, э́то не моя́. А моя́ там.",
+     "Нет, э́то не моя́. Моя́ су́мка там.",
+     "Нет, э́то не моя́. А моя́ су́мка там.",
+     "Нет, э́то не моя́ су́мка. Моя́ там.",
+     "Нет, э́то не моя́ су́мка. А моя́ там.",
+     "Нет, э́то не моя́ су́мка. А моя́ су́мка там.",
+     "Нет, э́то не моя́ су́мка. Там моя́ су́мка.",
+     "Нет, не моя́. Моя́ там.",
+     "Нет, не моя́. А моя́ там.",
+     "Нет, не моя́. Моя́ су́мка там.",
+     "Нет, не моя́. А моя́ су́мка там.",
+     "Нет, моя́ там.",
+     "Нет, моя́ су́мка там."
+    ],
+    "keys": [
+     "нет",
+     "там"
+    ]
+   },
+   {
+    "bot": "Спаси́бо. А где мой биле́т?",
+    "botUz": "Rahmat. Chiptam qayerda?",
+    "task": "Chipta stolda yotibdi. Ko'rsatib, “Mana u” deng.",
+    "a": "Вот он.",
+    "alt": [
+     "А вот он.",
+     "Вот он, ваш биле́т.",
+     "А вот он, ваш биле́т.",
+     "Вот ваш биле́т.",
+     "А вот ваш биле́т.",
+     "Вот биле́т.",
+     "Пожа́луйста, вот он.",
+     "Вот он, пожа́луйста."
+    ],
+    "keys": [
+     "вот"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! А кто э́то? Ва́ша жена́?",
+    "botUz": "Rahmat! Bu kim? Xotiningizmi?",
+    "task": "Vera telefoningizdagi suratni ko'rdi. “Yo'q” deng va opangiz Madina ekanini ayting.",
+    "a": "Нет, э́то моя́ сестра́ Мади́на.",
+    "alt": [
+     "Нет, э́то моя́ сестра́.",
+     "Нет, э́то сестра́.",
+     "Нет, э́то сестра́ Мади́на.",
+     "Нет, моя́ сестра́.",
+     "Нет, моя́ сестра́ Мади́на.",
+     "Нет, сестра́.",
+     "Нет, э́то не жена́, э́то моя́ сестра́.",
+     "Нет, э́то не жена́, э́то моя́ сестра́ Мади́на.",
+     "Нет, э́то не жена́, а сестра́.",
+     "Нет, э́то не жена́, а моя́ сестра́ Мади́на.",
+     "Нет, не жена́, а сестра́.",
+     "Нет, э́то не моя́ жена́, э́то моя́ сестра́.",
+     "Нет, э́то не моя́ жена́, э́то моя́ сестра́ Мади́на.",
+     "Нет, э́то Мади́на, моя́ сестра́.",
+     "Нет, э́то Мади́на. Она́ моя́ сестра́."
+    ],
+    "keys": [
+     "нет",
+     "сестра"
+    ]
+   },
+   {
+    "bot": "О́чень прия́тно! А э́то мой муж и мой сын.",
+    "botUz": "Juda xursandman! Bu esa erim va o'g'lim.",
+    "task": "Vera ham suratini ko'rsatdi. O'g'li talabami, so'rang.",
+    "a": "Ваш сын — студе́нт?",
+    "alt": [
+     "Сын — студе́нт?",
+     "Он студе́нт?",
+     "А ваш сын — студе́нт?",
+     "А сын — студе́нт?",
+     "А он студе́нт?",
+     "О́чень прия́тно! Ваш сын — студе́нт?",
+     "О́чень прия́тно! Сын — студе́нт?",
+     "О́чень прия́тно! Он студе́нт?",
+     "О́чень прия́тно! А ваш сын — студе́нт?",
+     "О́чень прия́тно! А сын — студе́нт?",
+     "О́чень прия́тно! А он студе́нт?"
+    ],
+    "keys": [
+     "студент"
+    ]
+   },
+   {
+    "bot": "Да, студе́нт. Извини́те, а где моя́ кни́га?",
+    "botUz": "Ha, talaba. Kechirasiz, kitobim qayerda?",
+    "task": "Kitobi shu yerda ekanini ayting.",
+    "a": "Ва́ша кни́га тут.",
+    "alt": [
+     "Ва́ша кни́га здесь.",
+     "Кни́га тут.",
+     "Кни́га здесь.",
+     "Она́ тут.",
+     "Она́ здесь.",
+     "Тут ва́ша кни́га.",
+     "Здесь ва́ша кни́га.",
+     "Вот ва́ша кни́га.",
+     "Вот она́.",
+     "Вот она́, ва́ша кни́га.",
+     "Вот она́. Ва́ша кни́га тут."
+    ],
+    "keys": []
+   }
+  ]
+ },
+ "speech": {
+  "task": "Telefoningizdagi oilaviy suratni ko'rsatib gapiring: bu kim, u nima ish qiladi, narsalaringiz qayerda. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va ismingizni ayting",
+   "Suratingizni ko'rsating: mana mening suratim",
+   "Oilangizdan ikki yoki uch kishini tanishtiring",
+   "Uyingiz yoki mashinangizni ko'rsating",
+   "Suhbatdoshdan so'rang: sizning suratingiz qayerda?"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Али́. Вот мо{ё} фо́то. Э́то мо{я́} семья́. Вот мо{й} па́па, он води́тель. Э́то мо{я́} ма́ма. А э́то мо{я́} сестра́ Мади́на, она́ учи́тельница. Вот наш дом, а э́то мо{ё} окно́. Мо{я́} маши́на там. А где ва́ш{е} фо́то?",
+  "modelUz": "Assalomu alaykum! Ismim Ali. Mana mening suratim. Bu mening oilam. Mana dadam, u haydovchi. Bu onam. Bu esa opam Madina, u o'qituvchi. Mana uyimiz, bu esa mening derazam. Mashinam anavi yerda. Sizning suratingiz qayerda?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ayol va -а li so'zlarga моя́ dedingizmi? “Мой ма́ма” emas, моя́ ма́ма.",
+   "Па́па bilan мой bo'ldimi? “Моя́ па́па” emas, мой па́па.",
+   "-о bilan tugagan so'zga моё, ва́ше dedingizmi? моё фо́то, ва́ше ме́сто."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Qaysi so'z haqida она́ deymiz?",
+   "opts": [
+    "дом",
+    "ме́сто",
+    "маши́на"
+   ],
+   "a": 2,
+   "rule": 1,
+   "why": "Маши́на -а bilan tugaydi: она́."
+  },
+  {
+   "q": "— Где окно́? — Вот ___.",
+   "opts": [
+    "оно́",
+    "она́",
+    "он"
+   ],
+   "a": 0,
+   "rule": 1,
+   "why": "Окно́ -о bilan tugaydi: оно́."
+  },
+  {
+   "q": "“Dadam” qanday bo'ladi?",
+   "opts": [
+    "моя́ па́па",
+    "мой па́па",
+    "моё па́па"
+   ],
+   "a": 1,
+   "rule": 2,
+   "why": "Па́па erkak kishi, он: мой."
+  },
+  {
+   "q": "— Где твоя́ дочь? — ___ там.",
+   "opts": [
+    "Он",
+    "Она́",
+    "Оно́"
+   ],
+   "a": 1,
+   "rule": 2,
+   "why": "Дочь -ь bilan tugaydi va она́."
+  },
+  {
+   "q": "Ali “bu mening kitobim” demoqchi.",
+   "opts": [
+    "Э́то мой кни́га.",
+    "Э́то моё кни́га.",
+    "Э́то моя́ кни́га."
+   ],
+   "a": 2,
+   "rule": 3,
+   "why": "Gapiruvchi emas, кни́га muhim: она́, demak моя́."
+  },
+  {
+   "q": "Где ___ кошелёк?",
+   "opts": [
+    "мой",
+    "моя́",
+    "моё"
+   ],
+   "a": 0,
+   "rule": 3,
+   "why": "Кошелёк undosh bilan tugaydi: мой."
+  },
+  {
+   "q": "Notanish odamdan “Bu sizning joyingizmi?” deb so'rang.",
+   "opts": [
+    "Э́то ва́ша ме́сто?",
+    "Э́то ва́ше ме́сто?",
+    "Э́то твоё ме́сто?"
+   ],
+   "a": 1,
+   "rule": 4,
+   "why": "Notanish odam: “sizning”. Ме́сто оно́: ва́ше."
+  },
+  {
+   "q": "— Э́то ва́ша ру́чка? — Да, ___.",
+   "opts": [
+    "моя́",
+    "мой",
+    "ва́ша"
+   ],
+   "a": 0,
+   "rule": 4,
+   "why": "Ру́чка она́. “Meniki” = моя́."
+  },
+  {
+   "q": "“Kartam qayerda? Mana u.” Qaysi biri to'g'ri?",
+   "opts": [
+    "Где мой ка́рта? Вот он.",
+    "Где моя́ ка́рта? Вот он.",
+    "Где моя́ ка́рта? Вот она́."
+   ],
+   "a": 2,
+   "rule": 5,
+   "why": "Ка́рта она́: моя́ va javobda ham она́."
+  },
+  {
+   "q": "“Telefoningiz shu yerda” qanday bo'ladi?",
+   "opts": [
+    "Ваш телефо́н там.",
+    "Ваш телефо́н тут.",
+    "Где ваш телефо́н?"
+   ],
+   "a": 1,
+   "rule": 5,
+   "why": "Shu yerda = тут, anavi yerda = там."
+  }
+ ]
+}
