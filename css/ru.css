@@ -52,6 +52,7 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-side>:not(.ru-act):not([hidden])~.ru-act{margin-top:24px}
 .ru-act .btn-text{justify-self:start}
 .ru-side :is(h2,h3){font-size:var(--fs-l)}
+.ru-side h2+.ru-fb{margin-top:16px}
 
 .ru-meta{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px;color:var(--c-text-2);font-size:var(--fs-s)}
 .ru-main>.progress{margin-bottom:30px}
@@ -206,7 +207,7 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-hints .chip{display:inline-block;font-size:18px}
 .ru-cmp{display:grid;gap:14px;margin-top:24px}
 .ru-cmp>div{display:grid;gap:2px;padding-bottom:14px;border-bottom:1px solid var(--c-line)}
-.ru-cmp span:first-child{color:var(--c-text-2);font-size:var(--fs-s)}
+.ru-cmp .ru-diff-l{color:var(--c-text-2);font-size:var(--fs-s)}
 .ru-cmp p{font-size:20px;font-weight:500;line-height:1.45}
 
 /* ── 3 marta gapirish: har raund qisqaradi (chiziq uzunligi = vaqt) ── */
@@ -232,7 +233,10 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-tick:last-child{border:0}
 .ru-tick input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--c-accent-line)}
 .ru-model{margin-top:24px;border-block:1px solid var(--c-line)}
-.ru-model summary{display:flex;align-items:center;min-height:56px;font-weight:600}
+.ru-model summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600}
+.ru-model summary .ic{color:var(--c-text-2);transition:transform var(--d-base) var(--ease)}
+.ru-model summary:hover{color:var(--c-accent-text)}
+.ru-model[open] summary .ic{transform:rotate(180deg)}
 .ru-model>:last-child:not(summary){padding-bottom:18px}
 .ru-model .ru-t{margin-bottom:10px;font-size:20px;line-height:1.55}
 

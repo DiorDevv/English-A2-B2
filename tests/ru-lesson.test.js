@@ -140,6 +140,7 @@ describe('mashq', () => {
         expect($(app, '.ru-w.is-ok').textContent).toBe(x.it.opts[x.it.a]);
         expect($(app, '.ru-why').textContent).not.toBe('');
         expect($(app, '.ru-again')).toBeTruthy();
+        expect($(app, '.ru-gap.is-ok').textContent).toBe(x.it.opts[x.it.a]);
       }
       main(app);
     });
@@ -232,6 +233,10 @@ describe('zanjir, o\'zim haqimda, suhbat', () => {
 
   it("o'zi haqida qisqa javobga xato deyilmaydi, faqat maslahat", async () => {
     const app = await open('ozim');
+    expect(plain($(app, '.ru-frame').textContent)).toBe(plain(L.own[0].frame));
+    type(app, plain(L.own[0].ask)); main(app);
+    expect($(app, '.ru-cmp')).toBeNull();
+    expect($(app, '.ru-lat').textContent).toContain("savolning o'zi");
     type(app, 'В Самарканде.'); main(app);
     expect(fb(app)).toBeNull();
     expect($(app, '.ru-side').textContent).toContain("Qisqa javob ham to'g'ri");

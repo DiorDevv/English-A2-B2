@@ -59,8 +59,8 @@ const meta=(name,i,n,done=i)=>`<div class="ru-meta"><span>${mix(name)}</span><sp
 const goNext=()=>'Davom etish: '+NAMES[STEPS[STEPS.indexOf(step)+1]];
 const mineRow=(l,html)=>`<p class="ru-diff"><span class="ru-diff-l">${l}</span><span lang="ru">${html}</span></p>`;
 
-/* Aralash matn: ruscha bo'laklar lang="ru" va urg'u bilan, ___ bo'sh joy bo'lib chiqadi */
-const mix=s=>String(s??'').split(/([А-Яа-яЁё\u0301][А-Яа-яЁё\u0301\s,.!?:;«»-]*[А-Яа-яЁё\u0301.!?]|[А-Яа-яЁё])/).map((p,i)=>i%2?`<span lang="ru">${st(p)}</span>`:esc(p)).join('').replace(/_{2,}/g,`<span class="ru-gap">?${vh(" (bo'sh joy)")}</span>`);
+/* Aralash matn: ruscha bo'laklar lang="ru" va urg'u bilan, ___ bo'sh joy bo'lib chiqadi; word berilsa (javobdan keyin) o'rniga to'g'ri so'z turadi */
+const mix=(s,word)=>String(s??'').split(/([А-Яа-яЁё\u0301][А-Яа-яЁё\u0301\s,.!?:;«»-]*[А-Яа-яЁё\u0301.!?]|[А-Яа-яЁё])/).map((p,i)=>i%2?`<span lang="ru">${st(p)}</span>`:esc(p)).join('').replace(/_{2,}/g,()=>word?`<span class="ru-gap is-ok" lang="ru">${st(word)}</span>`:`<span class="ru-gap">?${vh(" (bo'sh joy)")}</span>`);
 /* в/на va undan keyingi so'zning -е/-и qo'shimchasi ajratiladi */
 function mk(s){
   let after=0;
@@ -209,7 +209,7 @@ qoida(d){
     <ul class="ru-ex">${(r.examples||[]).map(x=>`<li>${sayBtn(x.ru)}<div>${ru(x.ru)}${uz(x.uz)}</div></li>`).join('')}</ul>
     ${r.warn?`<div class="note is-warn">${icon('warn')}<div><p><strong>Tipik xato.</strong> ${mix(r.warn)}</p></div></div>`:''}
     ${(r.checks||[]).length?`<section class="ru-checks"><h2>Tekshirib ko'ring</h2>${r.checks.map((q,k)=>{const v=c[i+'.'+k]??-1,ok=v===q.a;
-      return `<div class="ru-check" role="group" aria-labelledby="ruC${k}"><p class="ru-check-q" id="ruC${k}">${mix(q.q)}</p>${opts(q.opts,{act:'check',chosen:v,right:q.a,final:ok,attrs:`data-k="${k}"`})}${v<0?'':`<p class="ru-why ${ok?'is-ok':'is-bad'}" tabindex="-1" data-why="${k}"><b>${ok?"To'g'ri.":"Xato, yana urinib ko'ring."}</b> ${ok?mix(q.why):''}</p>`}</div>`}).join('')}</section>`:''}`;
+      return `<div class="ru-check" role="group" aria-labelledby="ruC${k}"><p class="ru-check-q" id="ruC${k}">${mix(q.q,ok&&q.opts[q.a])}</p>${opts(q.opts,{act:'check',chosen:v,right:q.a,final:ok,attrs:`data-k="${k}"`})}${v<0?'':`<p class="ru-why ${ok?'is-ok':'is-bad'}" tabindex="-1" data-why="${k}"><b>${ok?"To'g'ri.":"Xato, yana urinib ko'ring."}</b> ${ok?mix(q.why):''}</p>`}</div>`}).join('')}</section>`:''}`;
   return{html:split(main,hint(back?"Qoidani o'qib, testga qayting. Javoblaringiz joyida.":"Avval ikki tilni taqqoslang, keyin misollarni ovoz bilan ayting."),
     (back?btn('Testga qaytish','ret'):btn(i<n-1?'Keyingi qoida':goNext()))+(i?text('Oldingi qoida','prev'):'')),
     on:{ret(){delete d.ret;save();go('test')},prev(){to(i-1)},next(){i<n-1?to(i+1):next()},
@@ -263,12 +263,12 @@ mashq(d){
     check(){const v=typed();if(need(v))answer(RuCheck.check(v,it),v)}};
   let body,acts=btn('Tekshirish','check')+text('Bilmayman','skip'),task=g.desc;
   if(type==='choice'){
-    body=`<p class="ru-q is-big" tabindex="-1" ${cur?'':'data-focus'}>${mix(it.q)}</p>${uz(it.uz)}${opts(it.opts,{chosen:cur?cur.i??-1:-1,right:it.a,final:!!cur})}`;
+    body=`<p class="ru-q is-big" tabindex="-1" ${cur?'':'data-focus'}>${mix(it.q,cur&&it.opts[it.a])}</p>${uz(it.uz)}${opts(it.opts,{chosen:cur?cur.i??-1:-1,right:it.a,final:!!cur})}`;
     acts=text('Bilmayman','skip');
     on.pick=el=>{const i=+el.dataset.i,ok=i===it.a,mine=fill(it.q,it.opts[i]);answer(ok?{ok}:{...(onlyRu(right)?RuCheck.check(mine,{a:right}):{}),ok:false,near:false},mine,{i})};
   }else if(type==='ending'){
     const[a,b='']=it.q.split(/_{2,}/),stem=RuCheck.norm(a.match(/[^\s]*$/)[0]);
-    const slot=cur?`<span class="ru-gap ${cur.res.ok?'is-ok':'is-bad'}">${esc(cur.end||'—')}</span>`:`<input class="input-gap ru-in" size="4" maxlength="24" data-focus ${inAttrs(key,"Qo'shimcha: "+RuCheck.plain(it.q.replace(/_{2,}/,'…')))} value="${esc(d.v[key]||'')}">`;
+    const slot=cur?`<span class="ru-gap ${cur.res.ok||!cur.end?'is-ok':'is-bad'}">${esc(cur.end||RuCheck.plain(it.a))}</span>`:`<input class="input-gap ru-in" size="4" maxlength="24" data-focus ${inAttrs(key,"Qo'shimcha: "+RuCheck.plain(it.q.replace(/_{2,}/,'…')))} value="${esc(d.v[key]||'')}">`;
     body=`<div class="ru-field"><p class="ru-q is-big" lang="ru">${st(a)}${slot}${st(b)}</p>${uz(it.uz)}${cur?'':tools(false)}</div>`;
     on.check=()=>{const v=typed();if(!need(v))return;
       /* Butun so'z yozilsa ham qabul (RuCheck). Izohda to'liq gap solishtiriladi */
@@ -320,11 +320,13 @@ ozim(d){
   const model=frame(x.frame,(x.hints||[])[0]||'…'),show=!!d.show,lost=(x.must||[]).find(m=>!hasRoot(mine,m));
   return{html:split(`${meta("O'zim haqimda",i,n,i+show)}${h1(`<span lang="ru">${st(x.ask)}</span>`,show)}${uz(x.uz)}${RuSpeech.canSpeak()?`<div class="ru-hear"><button type="button" class="btn-2" data-act="hear" data-text="${esc(x.ask)}">${icon('sound')}Savolni tinglash</button></div>`:''}
     ${show?`<div class="ru-cmp"><div><span class="ru-diff-l">Sizniki</span><p lang="ru">${esc(mine)}</p></div><div><span class="ru-diff-l">Namuna</span><p lang="ru">${mk(model)}</p>${sayBtn(model)}</div></div>`
-      :`<p class="ru-frame" lang="ru">${st(x.frame).replace(/_{2,}/g,'…')}</p>${(x.hints||[]).length?`<div class="ru-hints" role="group" aria-label="Yordamchi so'zlar">${x.hints.map(h=>`<button type="button" class="chip" lang="ru" data-act="hint" data-c="${esc(RuCheck.plain(h))}">${st(h)}</button>`).join('')}</div>`:''}${field(q,{label:'Javobingiz: '+RuCheck.plain(x.ask),ph:"O'zingiz haqingizda yozing"})}`}`,
+      :`<p class="ru-frame" lang="ru">${st(x.frame)}</p>${(x.hints||[]).length?`<div class="ru-hints" role="group" aria-label="Yordamchi so'zlar">${x.hints.map(h=>`<button type="button" class="chip" lang="ru" data-act="hint" data-c="${esc(RuCheck.plain(h))}">${st(h)}</button>`).join('')}</div>`:''}${field(q,{label:'Javobingiz: '+RuCheck.plain(x.ask),ph:"O'zingiz haqingizda yozing"})}`}`,
     show?`<h2>O'xshashmi?</h2>${hint("Joy nomi boshqa bo'lishi mumkin. Gap tuzilishi va so'z oxirini solishtiring.")}${lost?`<p class="ru-why">Maslahat: to'liq gapda «<span lang="ru">${esc(lost)}${lost.length<3?'':'…'}</span>» ham bo'ladi. Qisqa javob ham to'g'ri.</p>`:''}`:hint("To'g'ri javob bitta emas: o'zingiz haqingizda rostini yozing."),
     show?btn("O'xshash, davom etish",'same')+second('Farqi bor, tuzataman','fix'):btn('Solishtirish','check')+text("O'tkazib yuborish",'skip')),
     on:{hear(el){say(el.dataset.text)},hint(el){setTyped(frame(RuCheck.plain(x.frame),el.dataset.c));$('.ru-in').focus()},
-      check(){const v=typed();if(!need(v))return;d.v[q]=v;d.show=true;save();draw();live('Namuna: '+model)},
+      check(){const v=typed();if(!need(v))return;
+        if(RuCheck.norm(v)===RuCheck.norm(x.ask)){warn("Bu savolning o'zi, javob yozing.",true);return}
+        d.v[q]=v;d.show=true;save();draw();live('Namuna: '+model)},
       same(){mark(i,'1');d.show=false;to(i+1)},fix(){d.show=false;save();draw()},skip(){delete d.v[q];to(i+1)}}};
 },
 
@@ -359,7 +361,7 @@ suhbat(d){
 nutq(d){
   const S=L.speech,R=S.rounds||[60,45,30],r=d.pos,sec=R[r],tick=d.tick=d.tick||[],q='n'+r,recs=u.recs=u.recs||[];
   const rounds=`<ol class="ru-rounds" aria-label="Raundlar">${R.map((s,i)=>`<li class="${i<r?'is-done':i===r?'is-now':''}"${i===r?' aria-current="step"':''}><b>${i+1}</b><span>${s} soniya</span></li>`).join('')}</ol>`;
-  const model=open=>`<details class="ru-model"${open?' open':''}><summary>Namuna</summary>${ru(S.model)}${uz(S.modelUz)}${sayBtn(S.model)}</details>`;
+  const model=open=>`<details class="ru-model"${open?' open':''}><summary>${open?'Namuna':"Namunani ko'rish"}${icon('down')}</summary>${ru(S.model)}${uz(S.modelUz)}${sayBtn(S.model)}</details>`;
   const plays=()=>recs.map((h,i)=>h&&h.url?`<p class="ru-uz">${i+1}-raund</p><audio class="ru-audio" controls src="${esc(h.url)}" aria-label="${i+1}-raund yozuvi"></audio>`:'').join('');
   if(sec==null)return done(meta('3 marta gapirish',R.length-1,R.length,R.length)+rounds+h1('3 marta gapirdingiz')+hint('Vaqt qisqardi, gap esa ravonlashdi. Ertaga shu hikoyani yana bir marta ayting.')+plays()+model(false));
   if(d.over)return{html:split(`${rounds}${h1(r?`${r+1}-raund tugadi`:'Endi tekshiring')}${plays()}
@@ -392,7 +394,7 @@ nutq(d){
           const h=await RuSpeech.record({maxMs:sec*1000+1000}).catch(()=>null);
           if(!alive){h?.stop?.();return}
           if(h&&!h.error)rec=h;
-          note.textContent=rec?'Yozilmoqda. Yozuv serverga yuborilmaydi.':`${h?.error?.text||"Mikrofon yo'q."} Ovoz chiqarib gapiring, vaqt ketmoqda.`;
+          note.textContent=rec?'Yozilmoqda. Yozuv serverga yuborilmaydi.':'Mikrofon yopiq, ovozingiz yozib olinmaydi. Ovoz chiqarib gapiravering, vaqt ketyapti.';
         }
         b.disabled=false;b.dataset.act='stop';b.textContent='Tugatdim';$('[data-act=write]')?.remove();
         const c=$('.ru-clock'),num=c.querySelector('.num');let low=false;
@@ -408,7 +410,7 @@ test(d){
   const Q=listOf('quiz'),n=Q.length,A=d.a=d.a||{},turn=[...Q.keys()].map(i=>(i+(d.n||0)*3)%n),i=turn[d.pos],q=Q[i],c=A[i]??-1;
   if(!q){finishTest();return{html:split(meta('Test',n-1,n,n)+h1('Test topshirilgan')+hint(`Ball: ${d.score}%.`),'',btn("Natijani ko'rish")+text('Testni qayta topshirish','retry')),on:{next(){next()},retry}}}
   const ok=c===q.a;
-  return{html:split(`${meta('Test',d.pos,n,Object.keys(A).length)}${h1(mix(q.q))}<div class="ru-q"></div>${opts(q.opts,{chosen:c,right:q.a})}`,
+  return{html:split(`${meta('Test',d.pos,n,Object.keys(A).length)}${h1(mix(q.q,c>=0&&q.opts[q.a]))}<div class="ru-q"></div>${opts(q.opts,{chosen:c,right:q.a})}`,
     c<0?hint(`O'tish uchun ${PASS}% kerak.`):verdict(ok?'is-ok':'is-bad',ok?"To'g'ri":'Xato',`${ok?'':mineRow("To'g'ri",mix(q.opts[q.a]))}<p class="ru-why">${mix(q.why)}</p>`),
     (c<0?'':btn(d.pos<n-1?'Keyingi savol':"Natijani ko'rish"))+(c<0||ok||!L.rules[ruleAt(q)]?'':text(`${ruleAt(q)+1}-qoidani ochish`,'rule'))),
     on:{pick(el){const v=+el.dataset.i;A[i]=v;mark(i,v===q.a?'1':'2');save();draw(true);live(v===q.a?"To'g'ri. "+q.why:`Xato. To'g'ri javob: ${q.opts[q.a]}. ${q.why}`);focusNext()},
@@ -422,7 +424,7 @@ natija(){
   const score=t.score??rec.score,ok=score>=PASS,bad=Q.filter((q,i)=>t.a&&t.a[i]!=null&&t.a[i]!==q.a),weak=Object.values(rec.ans||{}).filter(v=>v==='2').length;
   return{html:split(`<div class="ru-res ${ok?'is-ok':'is-bad'}"><p class="ru-score"><b class="num">${score}</b><span>%</span></p>${h1(ok?'Dars tugadi':`O'tish uchun ${PASS}% kerak`)}</div>
     ${ok?`<div class="ru-q"></div><h2>Endi ayta olasiz</h2><ul class="ru-can">${listOf('goals').map(g=>`<li>${icon('check')}<span>${mix(g)}</span></li>`).join('')}</ul>`:''}
-    ${bad.length?`<div class="ru-q"></div><h2>Testdagi xatolar</h2><ol class="ru-miss">${bad.map(q=>`<li><p class="ru-q">${mix(q.q)}</p><p class="ru-t">${mix(q.opts[q.a])}</p><p class="ru-why">${mix(q.why)}</p>${L.rules[ruleAt(q)]?text(`${ruleAt(q)+1}-qoidani ochish`,'rule',`data-i="${ruleAt(q)}"`):''}</li>`).join('')}</ol>`:''}`,
+    ${bad.length?`<div class="ru-q"></div><h2>Testdagi xatolar</h2><ol class="ru-miss">${bad.map(q=>`<li><p class="ru-q">${mix(q.q,q.opts[q.a])}</p><p class="ru-t">${mix(q.opts[q.a])}</p><p class="ru-why">${mix(q.why)}</p>${L.rules[ruleAt(q)]?text(`${ruleAt(q)+1}-qoidani ochish`,'rule',`data-i="${ruleAt(q)}"`):''}</li>`).join('')}</ol>`:''}`,
     `<h2>Keyingi qadam</h2>${hint(ok?(weak?`${weak} ta savol ertaga takrorlashda chiqadi. Keyin hikoyangizni yana bir marta ayting.`:'Ertaga hikoyangizni qaramay yana bir marta ayting.'):"Xato ketgan qoidalarni o'qing, keyin testni qayta topshiring.")}`,
     ok?btn('Bosh sahifaga','exit')+text('Testni qayta topshirish','retry'):btn('Testni qayta topshirish','retry')),
     on:{retry,rule(el){openRule(+el.dataset.i)}}};

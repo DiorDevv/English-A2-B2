@@ -1256,7 +1256,7 @@
  ],
  "talk": {
   "scene": "Siz Toshkentda, bekatda turibsiz. Yangi qo'shningiz Olga siz bilan gaplashmoqchi.",
-  "you": "Siz: markazda yashaysiz, bankda ishlaysiz",
+  "you": "Siz: markazda yashaysiz, bankda ishlaysiz.",
   "bot": "О́льга, qo'shningiz",
   "turns": [
    {

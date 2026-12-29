@@ -17,13 +17,13 @@ body{display:flex;flex-direction:column}
 :root[data-mode=light] .mt-sun,:root:not([data-mode=light]) .mt-moon{display:none}
 
 /* Kurs almashtirgichi: Ingliz tili | Rus tili (index.html va ru.html) */
-.course-sw{display:flex;flex:none;padding:3px;border:1px solid var(--c-line);border-radius:var(--r-m);background:var(--c-surface)}
-.course-sw a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:9px;color:var(--c-text-2);font-size:var(--fs-s);font-weight:550;line-height:1;text-decoration:none;white-space:pre;position:relative}
-.course-sw a::after{content:"";position:absolute;inset:-4px 0} /* bosish joyi 44px dan kam emas */
+/* 3px shaffof chet havolaning ichida: bosish joyi 44px, ko'rinishi o'sha */
+.course-sw{display:flex;flex:none;border:1px solid var(--c-line);border-radius:var(--r-m);background:var(--c-surface)}
+.course-sw a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px;border:3px solid transparent;border-radius:12px;background-clip:padding-box;color:var(--c-text-2);font-size:var(--fs-s);font-weight:550;line-height:1;text-decoration:none;white-space:pre;position:relative}
 .course-sw a:hover{color:var(--c-text)}
-.course-sw a[aria-current]{background:var(--c-surface-3);color:var(--c-text);font-weight:650}
+.course-sw a[aria-current]{background-color:var(--c-surface-3);color:var(--c-text);font-weight:650}
 .course-sw.is-menu{margin:14px 24px 4px}
-.course-sw.is-menu a{flex:1;min-height:42px}
+.course-sw.is-menu a{flex:1;min-height:48px}
 
 /* Birinchi kirish: qaysi til (js/course.js) */
 .course-pick#courseModal{position:fixed;inset:0;z-index:var(--z-modal);display:block;padding:0;overflow-y:auto;overscroll-behavior:contain;background:var(--c-bg);animation:ui-fade var(--d-base) var(--ease)}
@@ -90,7 +90,7 @@ body{display:flex;flex-direction:column}
   .top-nav{display:none}
   .brand{font-size:17px;font-stretch:110%}
   .top-in{gap:6px}
-  .course-sw a{padding:0 11px;font-size:15px}
+  .course-sw a{padding:0 8px;font-size:15px}
   .course-sw:not(.is-menu) a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .menu-btn{display:none}
   .top-ai:not([hidden]){display:grid}
