@@ -70,7 +70,7 @@ function solve(app, { type: t, it }, ok = true) {
   if (t === 'order') {
     const free = () => $$(app, '.ru-bank button:not(:disabled)');
     if (!ok) free()[0].click();
-    else for (const w of plain(it.a).replace(/[.!?]$/, '').split(' ')) {
+    else for (const w of plain(it.a).replace(/[.!?]$/, '').split(' ').filter(w => w !== '—')) {
       const n = s => plain(s).toLowerCase().replace(/[.,!?]/g, '');
       free().find(b => n(b.textContent) === n(w)).click();
     }
@@ -288,6 +288,39 @@ describe('mayda bo\'laklar', () => {
     expect(state(app).step).toBe('mashq');
     app.run("location.hash='#dars-6'"); await app.advance(500);
     expect(step(app)).toBe('mashq');
+  });
+});
+
+describe('sabab va keyingi dars', () => {
+  it("tip bo'sh bo'lsa ham xato izohsiz qolmaydi", async () => {
+    const app = await open('qoida'), tip = () => ($(app, '.ru-tip') || $(app, '.ru-why')).textContent;
+    app.run("RuCheck.check=(o=>(...a)=>({...o(...a),tip:''}))(RuCheck.check)");
+    app.run("RuState.draft(6,'qoida',{pos:5,v:{}})"); await go(app, 'zanjir'); await go(app, 'qoida');
+    type(app, 'Я работаю банк'); main(app);
+    expect(tip()).toBe('в va -е.');
+    await go(app, 'zanjir'); type(app, 'Я работаю.'); main(app);
+    expect(tip()).toContain("so'z");
+    await go(app, 'suhbat'); type(app, 'кот'); main(app);
+    expect(tip()).toContain('yordamni oching');
+    for (const x of drills) {
+      app.run(`RuState.draft(6,'mashq',{pos:${drills.indexOf(x)},v:{}})`); await go(app, 'zanjir'); await go(app, 'mashq');
+      solve(app, x, false); expect([x.key, /[а-яa-z]/i.test(tip())]).toEqual([x.key, true]);
+    }
+    expect(app.errors).toEqual([]);
+  });
+
+  it("o'tilgan darsda asosiy tugma keyingi darsga, u bo'lmasa bosh sahifaga", async () => {
+    const app = await open('kirish');
+    app.window.__S = JSON.stringify(L);
+    const show = (score, nx) => app.run(`RuLesson.unmount();RuState.draft(6,'test',{pos:0,v:{},score:${score}});window.__out=[];RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'natija',next:()=>(${nx}),onExit:x=>__out.push(x)})`);
+    const nx = "{id:7,label:'7-dars',title:'Куда́?'}";
+    show(90, nx);
+    expect($(app, '.ru-next').textContent).toBe('Keyingi dars: Куда́?');
+    expect($(app, '.btn-2').textContent).toBe('Bosh sahifaga');
+    main(app); expect(app.run('__out.join()')).toBe('next');
+    show(90, nx); act(app, 'exit'); expect(app.run('JSON.stringify(__out)')).toBe('[null]');
+    show(90, 'null'); expect($(app, '.ru-next').textContent).toBe('Bosh sahifaga');
+    show(50, nx); expect($(app, '.ru-next').textContent).toBe('Testni qayta topshirish');
   });
 });
 

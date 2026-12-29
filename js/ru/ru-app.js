@@ -250,7 +250,7 @@ const RuApp=(function(){
       answered=true;if(ok)right++;
       const q=list[at],last=at===list.length-1;
       RuState.review(q.id,q.key,ok);
-      feedback(ok?'ok':'bad',ok?'To\'g\'ri':'Noto\'g\'ri',answer,tip||item.why);
+      feedback(ok?'ok':'bad',ok?'To\'g\'ri':'Noto\'g\'ri',answer,tip||item.why||(ok?'':"Javobingizni to'g'risi bilan so'zma-so'z solishtiring."));
       const acts=root().querySelector('.rut-acts');
       acts.innerHTML=`<button type="button" class="btn" data-rut="next">${last?'Yakunlash':'Keyingisi'}</button>`;
       acts.firstChild.addEventListener('click',()=>{if(last)end();else{at++;show()}});

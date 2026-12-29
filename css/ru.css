@@ -10,7 +10,8 @@
 /* Qo'shimcha: to'liq chiziq. Predlog (в, на): uzuq chiziq. Ikkalasi bitta rangda: -da = в … -е */
 .ru-end,.ru-prep{background:none;color:var(--c-accent-text);font-weight:inherit;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .ru-prep{text-decoration-style:dotted}
-:is(.ru-end,.ru-prep) .ru-st{color:inherit}
+:is(.ru-end,.ru-prep,.btn) .ru-st{color:inherit}
+.ru-next [lang=ru]{display:inline-block}
 
 .ru-t{line-height:1.45;font-weight:500}
 .ru-t.is-big{font-size:clamp(26px,3.2vw,44px);line-height:1.35}
@@ -300,13 +301,18 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ruh-path>h2,.ruh-stages>h2{font-size:30px}
 .ruh-path>.muted{margin-top:8px}
 .ruh-list{margin-top:24px;border-top:1px solid var(--c-line-strong)}
+.ruh-block{margin-top:44px}
+.ruh-block h3{font-size:var(--fs-l)}
+.ruh-block .ruh-list{margin-top:14px}
 .ruh-row{display:grid;grid-template-columns:34px minmax(0,1fr) 172px 20px;align-items:center;gap:0 18px;min-height:62px;padding:10px 0;border-bottom:1px solid var(--c-line);line-height:var(--lh-snug);text-decoration:none}
 .ruh-n{color:var(--c-text-2);font-variant-numeric:tabular-nums}
 .ruh-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:2px 24px}
 .ruh-t b{font-size:19px;font-weight:600}
 .ruh-rule,.ruh-state{color:var(--c-text-2);font-size:var(--fs-s)}
 .ruh-row>.ic{width:19px;height:19px;color:var(--c-text-2)}
-.is-soon .ruh-t b{color:var(--c-text-2);font-weight:500}
+.ruh-item.is-soon .ruh-row{min-height:46px;padding:7px 0}
+.is-soon .ruh-t b{font-size:var(--fs-m);font-weight:500}
+.is-soon :is(.ruh-n,.ruh-t b,.ruh-rule,.ruh-state){color:var(--c-text-3)}
 .is-done :is(.ruh-state,.ruh-row>.ic){color:var(--c-ok)}
 .ruh-item.is-now .ruh-row{margin:0 -18px;padding:16px 18px;border-color:transparent;border-radius:var(--r-m);background:var(--c-surface-2)}
 .ruh-item.is-now :is(.ruh-n,.ruh-t b,.ruh-state,.ic){color:var(--c-accent-text)}
@@ -401,6 +407,7 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
   .ruh-v{font-size:27px}
   .ruh-path{padding-top:44px}
   .ruh-path>h2,.ruh-stages>h2{font-size:25px}
+  .ruh-block{margin-top:34px}
   .ruh-row{grid-template-columns:26px minmax(0,1fr) 20px;gap:0 12px;padding:13px 0}
   .ruh-t{grid-template-columns:minmax(0,1fr)}
   .ruh-state{grid-column:2;grid-row:2}

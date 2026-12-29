@@ -338,7 +338,7 @@ describe('haqiqiy dars ekrani bilan', () => {
   };
   const next = app => click(app, '.ru-next');
   const place = app => text(app, '.ru-meta .num');
-  const wrong = async (app, right, scope = '') => click(app, `${scope} .option[data-i="${right ? 0 : 1}"]`);
+  const wrong = async (app, right) => click(app, `.option[data-i="${right ? 0 : 1}"]`);
 
   it('bosqich manzili, orqaga tugmasi, sahifa yangilanganda joyi, chiqish', async () => {
     let app = await real();
@@ -362,7 +362,8 @@ describe('haqiqiy dars ekrani bilan', () => {
     for (let i = 0; i < lesson6.intro.lines.length; i++) await next(app);
     await wrong(app, lesson6.intro.find[0].a); keys.push('kirish.0');
     await go(app, '#dars-6/qoida');
-    await wrong(app, lesson6.rules[0].checks[0].a, '.ru-check'); keys.push('qoida.0.0');
+    while (!$(app, '.option')) await next(app);
+    await wrong(app, lesson6.rules[0].checks[0].a); keys.push('qoida.0.0');
     await go(app, '#dars-6/sozlar');
     await click(app, '[data-act=show]'); await click(app, '[data-act=repeat]'); keys.push('sozlar.0');
     await go(app, '#dars-6/mashq');
