@@ -10,7 +10,7 @@
   "“Qilishim kerak edi” deb uzr so'raysiz va va'da berasiz"
  ],
  "intro": {
-  "scene": "Dekabr. Ofisda shoshilinch loyiha, muddat bugun. Timur Alining ishini so'rayapti.",
+  "scene": "Ofisda shoshilinch loyiha, muddat bugun. Timur Alining ishini so'rayapti.",
   "lines": [
    {
     "who": "A",
@@ -69,13 +69,13 @@
      "Natija: сде́лать"
     ],
     "a": 0,
-    "why": "Boshlanganda natija hali yo'q, shuning uchun jarayon fe'li: де́лать."
+    "why": "Boshlanganda natija hali yo'q, shuning uchun jarayon so'zi: де́лать."
    },
    {
     "q": "“Забы́л отпра́вить”, “успе́ем сде́лать”. Bu yerda-chi?",
     "opts": [
-     "Jarayon fe'li",
-     "Natija fe'li"
+     "Jarayon so'zi",
+     "Natija so'zi"
     ],
     "a": 1,
     "why": "Bitta tayyor natija haqida gap: отпра́вить, сде́лать."
@@ -90,7 +90,7 @@
     "ru": "[на́чал] {писа́ть}",
     "note": "Ish emas, narsa aytilsa: я на́чал рабо́ту. Egasi aytilmasa, -ся: рабо́та начала́сь (30-dars)."
    },
-   "text": "17-darsdagi juftlikni eslang: писа́ть jarayon, написа́ть natija. Boshlash, davom etish, tugatish, tashlash jarayonning bir nuqtasi, shuning uchun ulardan keyin doim jarayon fe'li keladi. Bu qoidaning istisnosi yo'q. Ayol начала́ deydi, urg'u oxirida.",
+   "text": "17-darsdagi juftlikni eslang: писа́ть jarayon, написа́ть natija. Boshlash, davom etish, tugatish, tashlash jarayonning bir nuqtasi, shuning uchun ulardan keyin doim jarayon so'zi keladi. Bu qoidaning istisnosi yo'q. Ayol начала́ deydi, urg'u oxirida.",
    "table": {
     "head": [
      "Birinchi fe'l",
@@ -172,7 +172,7 @@
     "ru": "[уме́ю] {пла́вать}",
     "note": "O'zbekcha “-a olaman” ruschada ikki xil: уме́ю va могу́."
    },
-   "text": "Уме́ю o'rganilgan mahorat: suzishni bilaman. Могу́ esa hozirgi imkon: vaqtim bor, kela olaman. Mahorat, odat, yoqtirish va charchash bitta natija emas, shuning uchun jarayon fe'li keladi. Могу́ dan keyin esa ikkalasi ham bo'laveradi.",
+   "text": "Уме́ю o'rganilgan mahorat: suzishni bilaman. Могу́ esa hozirgi imkon: vaqtim bor, kela olaman. Mahorat, odat, yoqtirish va charchash bitta natija emas, shuning uchun jarayon so'zi keladi. Могу́ dan keyin esa ikkalasi ham bo'laveradi.",
    "table": {
     "head": [
      "Ma'nosi",
@@ -256,7 +256,7 @@
     "ru": "[успе́л] {купи́ть}",
     "note": "Kelasida ham shunday: успе́ю купи́ть, смогу́ прийти́."
    },
-   "text": "Забы́л, успе́л, смог bitta aniq ish bo'ldimi yoki yo'qmi, shuni aytadi. Shuning uchun natija fe'li keladi: забы́л взять зонт, смог откры́ть. Istisno: har safargi odatda jarayon ham bo'ladi: я не успева́ю за́втракать. Lekin забыва́ю bilan odatda natija qoladi: ча́сто забыва́ю взять зонт.",
+   "text": "Забы́л, успе́л, смог bitta aniq ish bo'ldimi yoki yo'qmi, shuni aytadi. Shuning uchun natija so'zi keladi: забы́л взять зонт, смог откры́ть. Istisno: har safargi odatda jarayon ham bo'ladi: я не успева́ю за́втракать. Lekin забыва́ю bilan odatda natija qoladi: ча́сто забыва́ю взять зонт.",
    "table": {
     "head": [
      "Birinchi fe'l",
@@ -334,7 +334,7 @@
    "uzbek": {
     "uz": "olmoq{chiman}",
     "ru": "[хочу́] {купи́ть}",
-    "note": "8-darsdagi хочу́ купи́ть shu sababdan natija fe'li bilan edi."
+    "note": "8-darsdagi хочу́ купи́ть shu sababdan natija so'zi bilan edi."
    },
    "text": "Хочу́, на́до, реши́л, собира́юсь dan keyin ikkala fe'l ham keladi, ma'noga qarang. Bitta ish: natija. Har kungi yoki uzoq ish: jarayon. Lekin “kerak emas” va “qilmaslikka qaror qildim” deganda odatda jarayon: не на́до ждать, реши́л не е́хать.",
    "table": {
@@ -502,7 +502,7 @@
     "ru": "[нельзя́] {откры́ть}",
     "note": "O'zbekcha “bo'lmaydi” ham ikki ma'noli: ruxsat yo'q yoki iloji yo'q."
    },
-   "text": "8-darsdagi нельзя́ кури́ть taqiq edi. Taqiq bo'lsa, jarayon fe'li: нельзя́ открыва́ть (ochma, ruxsat yo'q). Natija fe'li bilan esa odatda “iloji yo'q”: нельзя́ откры́ть (urindim, ochilmayapti). O'zbekchada farqni vaziyatdan bilasiz, ruschada uni ikkinchi fe'l ko'rsatadi.",
+   "text": "8-darsdagi нельзя́ кури́ть taqiq edi. Taqiq bo'lsa, jarayon so'zi: нельзя́ открыва́ть (ochma, ruxsat yo'q). Natija so'zi bilan esa odatda “iloji yo'q”: нельзя́ откры́ть (urindim, ochilmayapti). O'zbekchada farqni vaziyatdan bilasiz, ruschada uni ikkinchi fe'l ko'rsatadi.",
    "table": {
     "head": [
      "Ruxsat yo'q",
@@ -529,7 +529,7 @@
      "uz": "Buni tez qilib bo'lmaydi."
     }
    ],
-   "warn": "Taqiqda natija fe'lini ishlatmang: “bu faylni ochmang, ruxsat yo'q” = нельзя́ открыва́ть э́тот файл.",
+   "warn": "Taqiqda natija so'zini ishlatmang: “bu faylni ochmang, ruxsat yo'q” = нельзя́ открыва́ть э́тот файл.",
    "checks": [
     {
      "q": "Ребёнок спит. Нельзя́ ___!",
@@ -1070,7 +1070,7 @@
      "extra": [
       "открыва́ть"
      ],
-     "why": "Iloji yo'q: natija fe'li, откры́ть."
+     "why": "Iloji yo'q: natija so'zi, откры́ть."
     },
     {
      "uz": "Akam chekishni tashlashga qaror qildi.",
@@ -1456,7 +1456,7 @@
   }
  ],
  "talk": {
-  "scene": "Dekabr, ofis. Loyiha muddati bugun. Boshlig'ingiz ish qanday ketayotganini so'rayapti.",
+  "scene": "Ofis. Loyiha muddati bugun. Boshlig'ingiz ish qanday ketayotganini so'rayapti.",
   "you": "Siz: ofis xodimisiz, taqdimot sizning vazifangiz.",
   "bot": "Нача́льник, boshlig'ingiz",
   "turns": [
@@ -1721,7 +1721,7 @@
     "откро́йте"
    ],
    "a": 0,
-   "why": "Iloji yo'q: natija fe'li, откры́ть.",
+   "why": "Iloji yo'q: natija so'zi, откры́ть.",
    "rule": 6
   }
  ]

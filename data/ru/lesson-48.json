@@ -234,7 +234,7 @@
      "uz": "Derazani yopmang, bu yer issiq."
     }
    ],
-   "warn": "“Я бу́ду написа́ть” xato: бу́ду faqat jarayon fe'li bilan. Natija kelasi zamonda o'zi turadi: я напишу́.",
+   "warn": "“Я бу́ду написа́ть” xato: бу́ду faqat jarayon so'zi bilan. Natija kelasi zamonda o'zi turadi: я напишу́.",
    "checks": [
     {
      "q": "Вчера́ я три часа́ ___ презента́цию.",
@@ -917,7 +917,7 @@
      "alt": [
       "Меня́ зову́т Руста́м. Я из Узбекиста́на."
      ],
-     "why": "1-kurs: Меня́ зову́т …, я из + -а."
+     "why": "0b- va 15-dars: Меня́ зову́т …, я из + -а."
     },
     {
      "uz": "Madinaning tug'ilgan kuni birinchi mayda.",

@@ -183,13 +183,13 @@
    }
   },
   {
-   "title": "Ikkinchi xarita: old qo'shimcha yo'lni ko'rsatadi",
+   "title": "Ikkinchi xarita: fe'l boshi yo'lni ko'rsatadi",
    "uzbek": {
     "uz": "xonadan {chiqdi}",
     "ru": "{вы́}шел [из] ко́мнаты",
     "note": "32, 34 va 35-darslar bitta jadvalda."
    },
-   "text": "Fe'l bitta, old qo'shimcha yo'nalishni aytadi: keldi, ketdi, kirdi, chiqdi. Undan keyingi kichik so'z ham ko'pincha juft keladi: в va из, к va от. Oxirigacha yetsa: до. Ulovda ham shu: прие́хал, уе́хал. Olib yurishda ham: принёс, отнёс.",
+   "text": "Fe'l bitta, boshidagi bo'lak yo'nalishni aytadi: keldi, ketdi, kirdi, chiqdi. Undan keyingi kichik so'z ham ko'pincha juft keladi: в va из, к va от. Oxirigacha yetsa: до. Ulovda ham shu: прие́хал, уе́хал. Olib yurishda ham: принёс, отнёс.",
    "table": {
     "head": [
      "Ma'nosi",
@@ -278,7 +278,7 @@
    "uzbek": {
     "uz": "beshta yangi {kitob}",
     "ru": "пять но́в{ых} книг",
-    "note": "28 va 31-darslar, 1-kursdagi два дня ham shu yerda."
+    "note": "28 va 31-darslar, 10-darsdagi два дня ham shu yerda."
    },
    "text": "Sondan keyin ikki xil shakl bor: два дня, lekin пять дней. Ko'p, bir necha va besh, o'n kabi sonlardan keyin sifat -ых oladi: пять но́вых книг. Sana bilan “qachon?” desangiz, oxiri -ого: пе́рвого ма́я. Oyning o'zi в bilan: в ма́е.",
    "table": {
@@ -927,7 +927,7 @@
       "Не рабо́тает душ.",
       "У меня́ не рабо́тает душ."
      ],
-     "why": "1-kurs: он рабо́тает, inkorda не."
+     "why": "4-dars: он рабо́тает, inkorda не."
     },
     {
      "uz": "Konditsioner karavotning tepasida osilib turibdi.",

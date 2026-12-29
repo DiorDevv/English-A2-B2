@@ -58,7 +58,7 @@
     "who": "B",
     "name": "Тиму́р",
     "ru": "Они́ о́чень до́брые. [С] н{и́ми} всегда́ ве́село!",
-    "uz": "Ular juda mehribon. Ular bilan doim qiziq!"
+    "uz": "Ular juda mehribon. Ular bilan doim maroqli!"
    }
   ],
   "find": [
@@ -1537,7 +1537,7 @@
    {
     "bot": "С удово́льствием! А за́втра мы идём на сва́дьбу. Хоти́те пойти́ с на́ми?",
     "botUz": "Jon deb! Ertaga biz to'yga boramiz. Biz bilan borishni xohlaysizmi?",
-    "task": "Xursandlik bilan rozi bo'ling va “Siz bilan doim qiziq” deng.",
+    "task": "Xursandlik bilan rozi bo'ling va “Siz bilan doim maroqli” deng.",
     "a": "С удово́льствием! С ва́ми всегда́ ве́село.",
     "alt": [
      "С удово́льствием! С ва́ми о́чень ве́село.",
@@ -1563,7 +1563,7 @@
    "U yerda odatda nima qilishadi (по выходны́м)"
   ],
   "model": "На про́шлой неде́ле мы с друзь{я́ми} е́здили в Самарка́нд. Э́то стари́нный и о́чень краси́вый го́род. Мы бы́ли [в] интере́сн{ых} музе́{ях} и на большо́м ры́нке. А́нна мно́го разгова́ривала [с] ме́стн{ыми} жи́тел{ями}. [С] н{и́ми} о́чень интере́сно! [В] магази́н{ах} мы купи́ли сувени́ры роди́тел{ям} и колле́г{ам}. Ве́чером мы бы́ли в гостя́х у ро́дственников Тиму́ра. Они́ расска́зывали нам [о] ста́р{ых} тради́ци{ях}. {По} воскресе́нь{ям} они́ всегда́ вме́сте гото́вят плов. Там бы́ло о́чень ве́село! А как вы прово́дите вре́мя {по} выходн{ы́м}?",
-  "modelUz": "O'tgan haftada do'stlarim bilan Samarqandga bordik. Bu qadimiy va juda chiroyli shahar. Qiziqarli muzeylarda va katta bozorda bo'ldik. Anna mahalliy aholi bilan ko'p gaplashdi. Ular bilan juda qiziq! Do'konlarda ota-onamiz va hamkasblarimizga esdalik sovg'a oldik. Kechqurun Timurning qarindoshlarinikida mehmonda bo'ldik. Ular bizga eski an'analar haqida aytib berishdi. Yakshanba kunlari ular doim birga palov pishirishadi. U yer juda qiziq bo'ldi! Siz-chi, dam olish kunlari vaqtingizni qanday o'tkazasiz?",
+  "modelUz": "O'tgan haftada do'stlarim bilan Samarqandga bordik. Bu qadimiy va juda chiroyli shahar. Qiziqarli muzeylarda va katta bozorda bo'ldik. Anna mahalliy aholi bilan ko'p gaplashdi. Ular bilan juda qiziq! Do'konlarda ota-onamiz va hamkasblarimizga esdalik sovg'a oldik. Kechqurun Timurning qarindoshlarinikida mehmonda bo'ldik. Ular bizga eski an'analar haqida aytib berishdi. Yakshanba kunlari ular doim birga palov pishirishadi. U yer juda maroqli bo'ldi! Siz-chi, dam olish kunlari vaqtingizni qanday o'tkazasiz?",
   "rounds": [
    60,
    45,

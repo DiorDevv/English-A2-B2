@@ -89,9 +89,9 @@
    "uzbek": {
     "uz": "uyga ketayot{ganimda} ... uchratdim",
     "ru": "[когда́] я {шёл} домо́й, ... {встре́тил}",
-    "note": "-ayotganda = jarayon fe'li, bir marta bo'lgan ish = natija fe'li."
+    "note": "-ayotganda = jarayon so'zi, bir marta bo'lgan ish = natija so'zi."
    },
-   "text": "Hikoyada ikki xil fe'l bor. Fon: uzoq davom etgan ish, jarayon fe'li. Voqea: shu payt birdan bo'lgan ish, natija fe'li. Ikkalasi ham natija bo'lsa, ma'no o'zgaradi, ishlar ketma-ket bo'ladi: когда́ я пришёл, я позвони́л.",
+   "text": "Hikoyada ikki xil fe'l bor. Fon: uzoq davom etgan ish, jarayon so'zi. Voqea: shu payt birdan bo'lgan ish, natija so'zi. Ikkalasi ham natija bo'lsa, ma'no o'zgaradi, ishlar ketma-ket bo'ladi: когда́ я пришёл, я позвони́л.",
    "table": {
     "head": [
      "Fon (jarayon)",
@@ -173,7 +173,7 @@
     "ru": "жди, [пока́] я [не] {приду́}",
     "note": "O'zbekchada “-maguncha” ham bor: “men kelmagunimcha”. Не shundan."
    },
-   "text": "Пока́ + jarayon fe'li: ikki ish bir vaqtda davom etadi, -ayotganda. Пока́ не + natija fe'li: ish shu natijagacha davom etadi, -guncha. Bu yerda не “yo'q” degani emas. Yolg'iz пока́ esa “hozircha” yoki “xayr”: Я пока́ до́ма. Пока́!",
+   "text": "Пока́ + jarayon so'zi: ikki ish bir vaqtda davom etadi, -ayotganda. Пока́ не + natija so'zi: ish shu natijagacha davom etadi, -guncha. Bu yerda не “yo'q” degani emas. Yolg'iz пока́ esa “hozircha” yoki “xayr”: Я пока́ до́ма. Пока́!",
    "table": {
     "head": [
      "Ma'nosi",
@@ -259,7 +259,7 @@
     "ru": "[по́сле того́ как] он {пришёл}",
     "note": "Ot bo'lsa 16-darsdagi yolg'iz по́сле: по́сле рабо́ты. Fe'l bo'lsa: по́сле того́ как."
    },
-   "text": "Birinchi ish tugadi, keyin ikkinchisi bo'ldi. Oddiy ketma-ketlik: по́сле того́ как. Orada vaqt o'tmasa, -ishi bilan: как то́лько. Bir martalik ishda natija fe'li keladi, har safargi odatda jarayon ham mumkin: как то́лько он прихо́дит, мы обе́даем.",
+   "text": "Birinchi ish tugadi, keyin ikkinchisi bo'ldi. Oddiy ketma-ketlik: по́сле того́ как. Orada vaqt o'tmasa, -ishi bilan: как то́лько. Bir martalik ishda natija so'zi keladi, har safargi odatda jarayon ham mumkin: как то́лько он прихо́дит, мы обе́даем.",
    "table": {
     "head": [
      "Birinchi ish",
@@ -1462,7 +1462,7 @@
  ],
  "talk": {
   "scene": "Kecha hamkasbingiz Natashaning kechasiga bora olmadingiz: yo'lda adashib qoldingiz. Natasha nima bo'lganini so'rayapti.",
-  "you": "Siz: Natashaning hamkasbi va do'sti.",
+  "you": "Siz: Natashaning hamkasbi va do'sti. Endi u bilan “sen”lashasiz.",
   "bot": "Ната́ша, hamkasbingiz",
   "turns": [
    {
@@ -1612,7 +1612,7 @@
    30
   ],
   "watch": [
-   "Fon jarayon fe'li bilanmi? Когда́ я е́хал, авто́бус застря́л.",
+   "Fon jarayon so'zi bilanmi? Когда́ я е́хал, авто́бус застря́л.",
    "хотя́ va но ni birga aytmadingizmi? Bittasi yetadi.",
    "По́сле того́ как ni to'liq aytdingizmi, yolg'iz по́сле emasmi?"
   ]

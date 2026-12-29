@@ -634,13 +634,13 @@
   },
   {
    "ru": "вну́чка",
-   "uz": "nabira (qiz)",
+   "uz": "nevara (qiz)",
    "g": "f",
    "form": "[у] вну́чк{и}",
    "set": 1,
    "ex": {
     "ru": "Моя́ вну́чка о́чень лю́бит петь.",
-    "uz": "Nabiram qo'shiq aytishni juda yaxshi ko'radi."
+    "uz": "Nevaram qo'shiq aytishni juda yaxshi ko'radi."
    }
   },
   {
@@ -1139,7 +1139,7 @@
     },
     {
      "a": "Мою́ вну́чку зову́т Ло́ла.",
-     "uz": "Nabiramning ismi Lola.",
+     "uz": "Nevaramning ismi Lola.",
      "alt": []
     },
     {
@@ -1212,7 +1212,7 @@
    "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
    "items": [
     {
-     "uz": "Nabiram yangi kvartirada yashaydi.",
+     "uz": "Nevaram yangi kvartirada yashaydi.",
      "a": "Моя́ вну́чка живёт в но́вой кварти́ре.",
      "alt": [
       "Мой внук живёт в но́вой кварти́ре.",
@@ -1220,7 +1220,7 @@
       "В но́вой кварти́ре живёт моя́ вну́чка.",
       "Моя́ вну́чка в но́вой кварти́ре живёт."
      ],
-     "why": "25-dars: в но́вой кварти́ре. Nabira o'g'il bo'lsa: внук."
+     "why": "25-dars: в но́вой кварти́ре. Nevara o'g'il bo'lsa: внук."
     },
     {
      "uz": "Bu eng chiroyli surat.",

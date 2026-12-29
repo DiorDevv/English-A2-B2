@@ -75,4 +75,4 @@ A1 dagi faktlar o'zgarmaydi: Ali ofisda, 25 yosh, ota-onasi qishloqda; Madina op
 ## Davlat standarti (А2, ТБУ) bilan farqi
 - **Standartda bor, B1 ga qoldirildi yoki faqat izohda:** плыть / пла́вать, бежа́ть / бе́гать jufti qoida sifatida (бежа́ть 46-darsda so'z); въе́хать, отъе́хать, подъе́хать (34-darsda bir gap izoh); отку́да bilan aniqlovchi gap (45 da faqat где, куда́); so'z yasalishi alohida karta emas, `words` izohida (учи́тель → учи́тельница, -ист, -ость).
 - **Standart ro'yxatida yo'q, lekin suhbat uchun qo'shildi:** -то / -нибудь (44), друг дру́га (42), пусть (40), я хоте́л бы (41), пока́, хотя́, по́сле того́ как (46).
-- **A2 da ishlatilmaydi:** е́сли бы; пока́ не ("-guncha"); sifatdosh va ravishdosh; sonlarning to'liq kelishigi (двух, трём).
+- **A2 da ishlatilmaydi:** е́сли бы; sifatdosh va ravishdosh; sonlarning to'liq kelishigi (двух, трём).

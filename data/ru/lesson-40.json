@@ -63,7 +63,7 @@
      "“qilmang” deganda"
     ],
     "a": 1,
-    "why": "Qiling: natija fe'li (вы́ключите). Qilmang: jarayon fe'li (не включа́йте)."
+    "why": "Qiling: natija so'zi (вы́ключите). Qilmang: jarayon so'zi (не включа́йте)."
    },
    {
     "q": "“Не упади́те!” Anna nimani aytyapti?",
@@ -82,9 +82,9 @@
    "uzbek": {
     "uz": "yop{ing}, yop{mang}",
     "ru": "{закро́йте}, [не] {закрыва́йте}",
-    "note": "Har doim qilinadigan ish so'ralsa, “qiling” ham jarayon fe'li bilan: Звони́те мне ка́ждый день."
+    "note": "Har doim qilinadigan ish so'ralsa, “qiling” ham jarayon so'zi bilan: Звони́те мне ка́ждый день."
    },
-   "text": "19-darsda откро́йте va не открыва́йте ni ko'rgansiz, endi butun qoida. Bir marta “qiling” desangiz, sizga natija kerak: natija fe'li. “Qilmang” desangiz, ishning o'zi boshlanmasin: не + jarayon fe'li. Shuning uchun fe'lni jufti bilan yodlang.",
+   "text": "19-darsda откро́йте va не открыва́йте ni ko'rgansiz, endi butun qoida. Bir marta “qiling” desangiz, sizga natija kerak: natija so'zi. “Qilmang” desangiz, ishning o'zi boshlanmasin: не + jarayon so'zi. Shuning uchun fe'lni jufti bilan yodlang.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -153,7 +153,7 @@
       "ввести́"
      ],
      "a": 0,
-     "why": "Не + jarayon fe'li: не вводи́те."
+     "why": "Не + jarayon so'zi: не вводи́те."
     }
    ],
    "say": {
@@ -177,7 +177,7 @@
     "ru": "[не] {забу́дьте}, [не] {упади́те}",
     "note": "Do'stga: не забу́дь, не упади́, не потеря́й, не опозда́й, не слома́й."
    },
-   "text": "Oldingi qoidaning bitta istisnosi bor. Odam ataylab qilmaydigan, bexosdan bo'ladigan ish haqida ogohlantirsangiz, не dan keyin ham natija fe'li qoladi. O'zbekchada bunda ko'pincha “-ib qo'ymang” deymiz. Kundalik gapga jadvaldagi beshtasi yetadi.",
+   "text": "Oldingi qoidaning bitta istisnosi bor. Odam ataylab qilmaydigan, bexosdan bo'ladigan ish haqida ogohlantirsangiz, не dan keyin ham natija so'zi qoladi. O'zbekchada bunda ko'pincha “-ib qo'ymang” deymiz. Kundalik gapga jadvaldagi beshtasi yetadi.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -263,7 +263,7 @@
     "ru": "{Сади́тесь}, пожа́луйста!",
     "note": "Hammasini bitta gap bilan ham aytish mumkin: Бу́дьте как до́ма! = O'z uyingizdagidek bo'ling!"
    },
-   "text": "Mehmonga aytganda natija talab qilmaymiz, “bemalol, boshlayvering” deymiz. Shuning uchun taklifda jarayon fe'li keladi. 19-darsda yodlagan бери́те mana shu qoida. Shifokor yoki idora xodimi esa aniq ish so'raydi: Да́йте па́спорт, покажи́те го́рло.",
+   "text": "Mehmonga aytganda natija talab qilmaymiz, “bemalol, boshlayvering” deymiz. Shuning uchun taklifda jarayon so'zi keladi. 19-darsda не бери́те (olmang) degansiz, не siz esa u mehmonga taklif: бери́те. Shifokor yoki idora xodimi esa aniq ish so'raydi: Да́йте па́спорт, покажи́те го́рло.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -312,7 +312,7 @@
       "Проходи́те, пожа́луйста!"
      ],
      "a": 2,
-     "why": "Muloyim taklif, jarayon fe'li: проходи́те."
+     "why": "Muloyim taklif, jarayon so'zi: проходи́те."
     },
     {
      "q": "___ фру́кты, пожа́луйста, э́то из на́шего са́да!",
@@ -335,7 +335,7 @@
      "Здра́вствуйте! Заходи́те, сади́тесь на дива́н и бери́те фру́кты!",
      "Проходи́те, сади́тесь на дива́н, бери́те фру́кты!"
     ],
-    "why": "Uchala taklif jarayon fe'li bilan: проходи́те, сади́тесь, бери́те."
+    "why": "Uchala taklif jarayon so'zi bilan: проходи́те, сади́тесь, бери́те."
    }
   },
   {
@@ -514,7 +514,7 @@
     "ru": "[дава́йте не бу́дем] + -ть; [дава́йте я] {помогу́}",
     "note": "Do'stga дава́й: Дава́й не бу́дем спо́рить. Дава́й я куплю́ хлеб."
    },
-   "text": "19-darsda “keling, qilaylik” ni o'rgandingiz: дава́йте ку́пим. “Qilmaylik” deganda esa не бу́дем va jarayon fe'lining -ть shakli keladi. Yordam taklif qilsangiz, дава́йте я deng va fe'lni “men” shaklida, bir martalik qilib ayting.",
+   "text": "19-darsda “keling, qilaylik” ni o'rgandingiz: дава́йте ку́пим. “Qilmaylik” deganda esa не бу́дем va jarayon so'zining -ть shakli keladi. Yordam taklif qilsangiz, дава́йте я deng va fe'lni “men” shaklida, bir martalik qilib ayting.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -934,7 +934,7 @@
       "закрыва́йте"
      ],
      "a": 2,
-     "why": "Не + jarayon fe'li: не закрыва́йте."
+     "why": "Не + jarayon so'zi: не закрыва́йте."
     },
     {
      "q": "Го́сти пришли́! ___, пожа́луйста, вот ва́ше ме́сто.",
@@ -974,7 +974,7 @@
       "покупа́ть"
      ],
      "a": 2,
-     "why": "Не бу́дем dan keyin jarayon fe'li: покупа́ть."
+     "why": "Не бу́дем dan keyin jarayon so'zi: покупа́ть."
     }
    ]
   },
@@ -1021,7 +1021,7 @@
      "alt": [
       "Э́ту ссы́лку не открыва́йте."
      ],
-     "why": "Ochmang: не + jarayon fe'li, открыва́йте."
+     "why": "Ochmang: не + jarayon so'zi, открыва́йте."
     },
     {
      "q": "Не выключа́йте компью́тер. → Пожа́луйста, ...",
@@ -1049,7 +1049,7 @@
      "alt": [
       "Дава́йте не бу́дем э́ти ве́щи выбра́сывать."
      ],
-     "why": "Не бу́дем + jarayon fe'li: выбра́сывать."
+     "why": "Не бу́дем + jarayon so'zi: выбра́сывать."
     }
    ]
   },
@@ -1218,7 +1218,7 @@
       "Анке́ту я забы́л запо́лнить.",
       "Анке́ту я забы́ла запо́лнить."
      ],
-     "why": "38-dars: забы́л dan keyin natija fe'li. Ayol aytsa: забы́ла."
+     "why": "38-dars: забы́л dan keyin natija so'zi. Ayol aytsa: забы́ла."
     },
     {
      "uz": "Biz do'stlarga havola yubordik.",
@@ -1576,7 +1576,7 @@
   ],
   "watch": [
    "Qiling: вы́ключите, закро́йте. Qilmang: не шуми́те, не открыва́йте.",
-   "Ogohlantirishda natija fe'li: не забу́дьте, не потеря́йте.",
+   "Ogohlantirishda natija so'zi: не забу́дьте, не потеря́йте.",
    "Mehmonga ся́дьте emas, сади́тесь dedingizmi?"
   ]
  },
@@ -1589,7 +1589,7 @@
     "нажа́ть"
    ],
    "a": 1,
-   "why": "Oddiy “qilmang”: не + jarayon fe'li, не нажима́йте.",
+   "why": "Oddiy “qilmang”: не + jarayon so'zi, не нажима́йте.",
    "rule": 1
   },
   {
