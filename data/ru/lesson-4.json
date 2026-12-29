@@ -1,0 +1,1680 @@
+{
+ "id": 4,
+ "level": "A1",
+ "title": "Я рабо́таю",
+ "uz": "Men ishlayman",
+ "minutes": 45,
+ "goals": [
+  "Hozir nima qilayotganingizni va har kuni nima qilishingizni aytasiz",
+  "“Nima qilyapsan?”, “Qachon ishlaysiz?” deb so'raysiz va javobni tushunasiz",
+  "Boshqalar haqida ham aytasiz: akam ishlaydi, ota-onam dam oladi"
+ ],
+ "intro": {
+  "scene": "Madina ishda. U tanaffusda ukasi Aliga qo'ng'iroq qilib, uydagilar nima qilayotganini so'rayapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Приве́т, Али́! Что ты де́ла{ешь}?",
+    "uz": "Salom, Ali! Nima qilyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т, Мади́на! Я отдыха́{ю}. А ты?",
+    "uz": "Salom, Madina! Dam olyapman. Sen-chi?"
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "А я рабо́та{ю}. Ты сего́дня не рабо́та{ешь}?",
+    "uz": "Men esa ishlayapman. Sen bugun ishlamaysanmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет, сего́дня я до́ма. Я чита́{ю}.",
+    "uz": "Yo'q, bugun men uydaman. Kitob o'qiyapman."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "А что де́ла{ют} ма́ма и па́па?",
+    "uz": "Oyim bilan dadam nima qilyapti?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Па́па гуля́{ет}, а ма́ма отдыха́{ет}.",
+    "uz": "Dadam sayr qilyapti, oyim esa dam olyapti."
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Вы сего́дня обе́да{ете} до́ма?",
+    "uz": "Bugun uyda tushlik qilasizlarmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, мы всегда́ обе́да{ем} до́ма.",
+    "uz": "Ha, biz doim uyda tushlik qilamiz."
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali va Madina o'zi haqida gapiradi: я отдыха́ю, я рабо́таю, я чита́ю. “Я” bilan fe'l oxirida qaysi harf turibdi?",
+    "opts": [
+     "-т",
+     "-ю",
+     "-м"
+    ],
+    "a": 1,
+    "why": "“Men” haqida gapirganda fe'l oxiri -ю: я отдыха́ю, я рабо́таю, я чита́ю."
+   },
+   {
+    "q": "Madina Alidan so'raydi: Что ты де́лаешь? Ты не рабо́таешь? “Ты” bilan fe'l qanday tugaydi?",
+    "opts": [
+     "-ешь",
+     "-ет",
+     "-ю"
+    ],
+    "a": 0,
+    "why": "“Sen” haqida gapirganda oxiri -ешь: ты де́лаешь, ты рабо́таешь."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Men, sen, u: -ю, -ешь, -ет",
+   "uzbek": {
+    "uz": "ishlay{man}",
+    "ru": "я рабо́та{ю}",
+    "note": "O'zbekchada -man, -san, -di qo'shiladi. Ruschada ham qo'shimcha bor: -ю, -ешь, -ет."
+   },
+   "text": "Lug'atda fe'l -ть bilan turadi: рабо́тать (ishlamoq). Gapirganda -ть tushadi va o'rniga kim qilayotganiga mos qo'shimcha keladi. Men: -ю, sen: -ешь, u: -ет. Ism ham “u” o'rnida turadi: Али́ рабо́тает. O'zbekchada “ishlayman” bitta so'z, ruschada esa ikkita: я ham, -ю ham aytiladi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ishlay{man}",
+      "я рабо́та{ю}"
+     ],
+     [
+      "ishlay{san}",
+      "ты рабо́та{ешь}"
+     ],
+     [
+      "ishlay{di}",
+      "он, она́ рабо́та{ет}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я отдыха́{ю}.",
+     "uz": "Men dam olyapman."
+    },
+    {
+     "ru": "Ты мно́го рабо́та{ешь}.",
+     "uz": "Sen ko'p ishlaysan."
+    },
+    {
+     "ru": "Мой брат гуля́{ет}.",
+     "uz": "Akam sayr qilyapti."
+    }
+   ],
+   "warn": "Ikki xato ko'p uchraydi. Birinchisi: hamma uchun bitta shakl, “я рабо́тает”. To'g'risi: я рабо́таю. Ikkinchisi: “-man” bor deb я ni tashlab ketish. Gapni Я рабо́таю deb to'liq ayting.",
+   "checks": [
+    {
+     "q": "Я ___.",
+     "opts": [
+      "рабо́тает",
+      "рабо́таешь",
+      "рабо́таю"
+     ],
+     "a": 2,
+     "why": "я bilan -ю: я рабо́таю. Bu o'zbekcha “-man” ga teng."
+    },
+    {
+     "q": "“Madina dam olyapti” qaysi gap?",
+     "opts": [
+      "Мади́на отдыха́ет.",
+      "Мади́на отдыха́ю.",
+      "Мади́на отдыха́ть."
+     ],
+     "a": 0,
+     "why": "Madina = она́, shuning uchun -ет: Мади́на отдыха́ет."
+    }
+   ],
+   "say": {
+    "uz": "Sen dam olyapsan. (отдыха́ть)",
+    "a": "Ты отдыха́ешь.",
+    "alt": [],
+    "why": "“-san” = ты va -ешь: ты отдыха́ешь. ты ni tashlamang: Ты отдыха́ешь."
+   }
+  },
+  {
+   "title": "Biz, siz, ular: -ем, -ете, -ют",
+   "uzbek": {
+    "uz": "ishlay{miz}",
+    "ru": "мы рабо́та{ем}",
+    "note": "-miz = -ем, -siz = -ете, -(lar)di = -ют."
+   },
+   "text": "Ko'pchilik haqida ham xuddi shunday: -ть tushadi, qo'shimcha keladi. Biz: -ем, siz: -ете, ular: -ют. Bitta odamga hurmat bilan “siz” desangiz ham -ете bo'ladi: Вы рабо́таете?",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ishlay{miz}",
+      "мы рабо́та{ем}"
+     ],
+     [
+      "ishlay{siz}",
+      "вы рабо́та{ете}"
+     ],
+     [
+      "ishlay{di} (ular)",
+      "они́ рабо́та{ют}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы обе́да{ем} до́ма.",
+     "uz": "Biz uyda tushlik qilamiz."
+    },
+    {
+     "ru": "Вы хорошо́ рабо́та{ете}.",
+     "uz": "Siz yaxshi ishlaysiz."
+    },
+    {
+     "ru": "Ма́ма и па́па отдыха́{ют}.",
+     "uz": "Oyim bilan dadam dam olyapti."
+    }
+   ],
+   "warn": "O'zbekchada “ota-onam ishlaydi” deymiz, ya'ni bir kishi haqida gapirgandek. Ruschada ikki kishi bo'lsa, albatta -ют: Ма́ма и па́па рабо́тают, “рабо́тает” emas.",
+   "checks": [
+    {
+     "q": "Вы сего́дня ___?",
+     "opts": [
+      "рабо́таем",
+      "рабо́таете",
+      "рабо́тают"
+     ],
+     "a": 1,
+     "why": "вы bilan -ете: вы рабо́таете."
+    },
+    {
+     "q": "Ali va Madina sayr qilyapti. Qaysi gap to'g'ri?",
+     "opts": [
+      "Али́ и Мади́на гуля́ет.",
+      "Али́ и Мади́на гуля́ем.",
+      "Али́ и Мади́на гуля́ют."
+     ],
+     "a": 2,
+     "why": "Ikki kishi = они́, shuning uchun -ют: гуля́ют."
+    }
+   ],
+   "say": {
+    "uz": "Biz sayr qilyapmiz. (гуля́ть)",
+    "a": "Мы гуля́ем.",
+    "alt": [],
+    "why": "“-miz” = мы va -ем: мы гуля́ем. мы ni tashlamang."
+   }
+  },
+  {
+   "title": "Ishlayman va ishlayapman: bitta shakl",
+   "uzbek": {
+    "uz": "ishlay{man}, ishlayap{man}",
+    "ru": "я рабо́та{ю}",
+    "note": "O'zbekchada ikki xil shakl, ruschada bitta."
+   },
+   "text": "O'zbekchada “ishlayman” (umuman) va “ishlayapman” (hozir) boshqa-boshqa. Ruschada ikkalasi ham я рабо́таю. Qaysi biri ekanini vaqt so'zi ko'rsatadi: сейча́с (hozir) yoki ка́ждый день (har kuni).",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Men hozir ishlayap{man}.",
+      "Я сейча́с рабо́та{ю}."
+     ],
+     [
+      "Men har kuni ishlay{man}.",
+      "Я рабо́та{ю} ка́ждый день."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Сейча́с мы у́жина{ем}.",
+     "uz": "Hozir biz kechki ovqat qilyapmiz."
+    },
+    {
+     "ru": "Она́ гуля́{ет} ка́ждый день.",
+     "uz": "U har kuni sayr qiladi."
+    },
+    {
+     "ru": "Что ты сейча́с де́ла{ешь}?",
+     "uz": "Hozir nima qilyapsan?"
+    }
+   ],
+   "warn": "“-yap-” uchun alohida so'z qidirmang: “я есть рабо́таю” deyilmaydi. Faqat я рабо́таю.",
+   "checks": [
+    {
+     "q": "“Men hozir dam olyapman” ruscha qanday?",
+     "opts": [
+      "Я есть сейча́с отдыха́ю.",
+      "Я сейча́с отдыха́ю."
+     ],
+     "a": 1,
+     "why": "“-yap-” uchun so'z qo'shilmaydi. сейча́с “hozir” ekanini ko'rsatadi."
+    },
+    {
+     "q": "Он рабо́тает ка́ждый день. Bu nima degani?",
+     "opts": [
+      "U hozir ishlayapti.",
+      "U har kuni ishlaydi.",
+      "U bugun ishlamaydi."
+     ],
+     "a": 1,
+     "why": "ка́ждый день = har kuni, demak gap doimiy ish haqida."
+    }
+   ],
+   "say": {
+    "uz": "Men hozir ishlayapman. (сейча́с)",
+    "a": "Я сейча́с рабо́таю.",
+    "alt": [
+     "Я рабо́таю сейча́с.",
+     "Сейча́с я рабо́таю."
+    ],
+    "why": "“Ishlayapman” ham рабо́таю. “Hozir” = сейча́с. Olmoshni tashlamang: Я сейча́с рабо́таю."
+   }
+  },
+  {
+   "title": "Yo'q deyish: не",
+   "uzbek": {
+    "uz": "ishla{may}man",
+    "ru": "я не рабо́та{ю}",
+    "note": "O'zbekchada -ma- so'z ichida. Ruschada не alohida so'z va fe'ldan oldin turadi."
+   },
+   "text": "“Ishlamayman” deyish uchun fe'l oldiga не qo'ying. Fe'lning o'zi o'zgarmaydi: я рабо́таю, я не рабо́таю. Savolga qisqa javobda avval нет keladi, keyin не: Нет, я не рабо́таю.",
+   "table": {
+    "head": [
+     "Ha",
+     "Yo'q"
+    ],
+    "rows": [
+     [
+      "Я рабо́та{ю}.",
+      "Я не рабо́та{ю}."
+     ],
+     [
+      "Он зна́{ет}.",
+      "Он не зна́{ет}."
+     ],
+     [
+      "Мы гуля́{ем}.",
+      "Мы не гуля́{ем}."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я не зна́{ю}.",
+     "uz": "Men bilmayman."
+    },
+    {
+     "ru": "Сего́дня мы не рабо́та{ем}.",
+     "uz": "Bugun biz ishlamaymiz."
+    },
+    {
+     "ru": "Нет, она́ не отдыха́{ет}.",
+     "uz": "Yo'q, u dam olmayapti."
+    }
+   ],
+   "warn": "нет va не almashib ketadi: “я нет рабо́таю” emas, я не рабо́таю. нет savolga “yo'q” deb javob beradi, fe'l oldida esa не turadi.",
+   "checks": [
+    {
+     "q": "Я ___ понима́ю.",
+     "opts": [
+      "нет",
+      "не"
+     ],
+     "a": 1,
+     "why": "Fe'l oldida не turadi: я не понима́ю (tushunmayapman)."
+    },
+    {
+     "q": "— Вы сего́дня рабо́таете? Qaysi javob to'g'ri?",
+     "opts": [
+      "Нет, я не рабо́таю.",
+      "Не, я нет рабо́таю.",
+      "Нет, я рабо́таю не."
+     ],
+     "a": 0,
+     "why": "Avval javob: нет. Keyin fe'l oldida не."
+    }
+   ],
+   "say": {
+    "uz": "Men bilmayman. (знать)",
+    "a": "Я не зна́ю.",
+    "alt": [
+     "Не зна́ю."
+    ],
+    "why": "не fe'l oldida turadi: я не зна́ю. Jonli suhbatda qisqa “Не зна́ю” ham deyiladi, boshqa gaplarda я ni tashlamang."
+   }
+  },
+  {
+   "title": "Savol: Что ты де́лаешь? Когда́?",
+   "uzbek": {
+    "uz": "Nima qilyap{san}?",
+    "ru": "Что ты де́ла{ешь}?",
+    "note": "Savol so'zi ruschada gap boshida turadi."
+   },
+   "text": "“-mi?” uchun ruschada so'z yo'q: gapni savol ohangi bilan aytasiz. Ты рабо́таешь. → Ты рабо́таешь? “Nima?”, “qachon?”, “kim?” deb so'rasangiz, shu so'z gap boshida turadi: Что? Когда́? Кто? “Kim?” bilan fe'l “u” dagidek bo'ladi: Кто рабо́тает?",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Sen ishlay{san}mi?",
+      "Ты рабо́та{ешь}?"
+     ],
+     [
+      "Siz nima qilyap{siz}?",
+      "Что вы де́ла{ете}?"
+     ],
+     [
+      "Siz qachon dam ola{siz}?",
+      "Когда́ вы отдыха́{ете}?"
+     ],
+     [
+      "Kim ishlayap{ti}?",
+      "Кто рабо́та{ет}?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Что вы де́ла{ете} ве́чером?",
+     "uz": "Kechqurun nima qilasiz?"
+    },
+    {
+     "ru": "Когда́ ты за́втрака{ешь}?",
+     "uz": "Sen qachon nonushta qilasan?"
+    },
+    {
+     "ru": "Ты сего́дня рабо́та{ешь}?",
+     "uz": "Sen bugun ishlaysanmi?"
+    }
+   ],
+   "warn": "Savolda ham fe'l qo'shimchasi kerak: “Что ты де́лать?” emas, Что ты де́лаешь?",
+   "checks": [
+    {
+     "q": "Anna nima qilayotganini so'rang.",
+     "opts": [
+      "Что де́лает А́нна?",
+      "Что де́лаешь А́нна?",
+      "Кто де́лает А́нна?"
+     ],
+     "a": 0,
+     "why": "Nima? = Что? Anna = она́, shuning uchun де́лает."
+    },
+    {
+     "q": "___ вы обе́даете? — Днём.",
+     "opts": [
+      "Что",
+      "Кто",
+      "Когда́"
+     ],
+     "a": 2,
+     "why": "Javob “kunduzi”, demak savol “qachon?”: Когда́?"
+    }
+   ],
+   "say": {
+    "uz": "Siz nima qilyapsiz? (де́лать)",
+    "a": "Что вы де́лаете?",
+    "alt": [
+     "Вы что де́лаете?",
+     "А что вы де́лаете?",
+     "Что вы сейча́с де́лаете?",
+     "Что вы де́лаете сейча́с?",
+     "Что де́лаете?"
+    ],
+    "why": "Что? gap boshida, вы bilan -ете: Что вы де́лаете?"
+   }
+  },
+  {
+   "title": "Qanday? Qachon? so'zlarining o'rni",
+   "uzbek": {
+    "uz": "Men ko'pincha sayr qila{man}.",
+    "ru": "Я ча́сто гуля́{ю}.",
+    "note": "Bu so'zlar o'zgarmaydi: men ham, ular ham ча́сто."
+   },
+   "text": "“Qanchalik tez-tez?”, “qanday?” va “qancha?” degan savolga javob so'zlar odatda fe'ldan oldin turadi, xuddi o'zbekchadagidek: ча́сто гуля́ю, хорошо́ рабо́таю. Kun vaqti (у́тром, ве́чером) gap boshida ham, oxirida ham bo'laveradi. Bu so'zlarga hech qanday qo'shimcha qo'shilmaydi.",
+   "table": {
+    "head": [
+     "Savol",
+     "So'zlar"
+    ],
+    "rows": [
+     [
+      "Qanchalik tez-tez?",
+      "всегда́, обы́чно, ча́сто, иногда́"
+     ],
+     [
+      "Qanday? Qancha?",
+      "хорошо́, пло́хо, бы́стро, мно́го"
+     ],
+     [
+      "Qachon?",
+      "у́тром, днём, ве́чером, сего́дня"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он бы́стро чита́{ет}.",
+     "uz": "U tez o'qiydi."
+    },
+    {
+     "ru": "Ве́чером мы обы́чно до́ма.",
+     "uz": "Kechqurun biz odatda uydamiz."
+    },
+    {
+     "ru": "Я иногда́ опа́здыва{ю}.",
+     "uz": "Men ba'zan kechikaman."
+    }
+   ],
+   "warn": "“Yaxshi ishlaydi” = хорошо́ рабо́тает. Bu yerda хоро́ший kerak emas: хоро́ший врач (qanday shifokor?), lekin врач хорошо́ рабо́тает (qanday ishlaydi?).",
+   "checks": [
+    {
+     "q": "“Akam yaxshi ishlaydi” qaysi gap?",
+     "opts": [
+      "Мой брат хоро́ший рабо́тает.",
+      "Мой брат хорошо́ рабо́тает."
+     ],
+     "a": 1,
+     "why": "Qanday ishlaydi? хорошо́. хоро́ший esa odam yoki narsani tasvirlaydi."
+    },
+    {
+     "q": "Они́ ___ опа́здывают. (ko'pincha)",
+     "opts": [
+      "ча́сто",
+      "бы́стро",
+      "сего́дня"
+     ],
+     "a": 0,
+     "why": "Ko'pincha = ча́сто. бы́стро = tez, сего́дня = bugun."
+    }
+   ],
+   "say": {
+    "uz": "Men ko'p ishlayman. (мно́го)",
+    "a": "Я мно́го рабо́таю.",
+    "alt": [
+     "Я рабо́таю мно́го.",
+     "Я о́чень мно́го рабо́таю."
+    ],
+    "why": "мно́го odatda fe'ldan oldin: я мно́го рабо́таю. Olmoshni tashlamang: Я ..."
+   }
+  }
+ ],
+ "sets": [
+  "Kun tartibi",
+  "Kundalik ishlar",
+  "Qachon?",
+  "Qanday? Qanchalik tez-tez?"
+ ],
+ "words": [
+  {
+   "ru": "рабо́тать",
+   "uz": "ishlamoq",
+   "g": "v",
+   "form": "я рабо́та{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Я рабо́та{ю} ка́ждый день.",
+    "uz": "Men har kuni ishlayman."
+   }
+  },
+  {
+   "ru": "отдыха́ть",
+   "uz": "dam olmoq",
+   "g": "v",
+   "form": "я отдыха́{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Ве́чером мы отдыха́{ем}.",
+    "uz": "Kechqurun biz dam olamiz."
+   }
+  },
+  {
+   "ru": "гуля́ть",
+   "uz": "sayr qilmoq",
+   "g": "v",
+   "form": "я гуля́{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Они́ ча́сто гуля́{ют}.",
+    "uz": "Ular ko'pincha sayr qiladi."
+   }
+  },
+  {
+   "ru": "за́втракать",
+   "uz": "nonushta qilmoq",
+   "g": "v",
+   "form": "я за́втрака{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "У́тром я за́втрака{ю} до́ма.",
+    "uz": "Ertalab men uyda nonushta qilaman."
+   }
+  },
+  {
+   "ru": "обе́дать",
+   "uz": "tushlik qilmoq",
+   "g": "v",
+   "form": "я обе́да{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Когда́ вы обе́да{ете}?",
+    "uz": "Siz qachon tushlik qilasiz?"
+   }
+  },
+  {
+   "ru": "у́жинать",
+   "uz": "kechki ovqat qilmoq",
+   "g": "v",
+   "form": "я у́жина{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Мы у́жина{ем} до́ма.",
+    "uz": "Biz uyda kechki ovqat qilamiz."
+   }
+  },
+  {
+   "ru": "опа́здывать",
+   "uz": "kechikmoq, kech qolmoq",
+   "g": "v",
+   "form": "я опа́здыва{ю}",
+   "set": 1,
+   "ex": {
+    "ru": "Он всегда́ опа́здыва{ет}.",
+    "uz": "U doim kechikadi."
+   }
+  },
+  {
+   "ru": "де́лать",
+   "uz": "qilmoq",
+   "g": "v",
+   "form": "я де́ла{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Что ты де́ла{ешь}?",
+    "uz": "Nima qilyapsan?"
+   }
+  },
+  {
+   "ru": "чита́ть",
+   "uz": "o'qimoq (kitob, xabar)",
+   "g": "v",
+   "form": "я чита́{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Моя́ сестра́ мно́го чита́{ет}.",
+    "uz": "Opam ko'p o'qiydi."
+   }
+  },
+  {
+   "ru": "слу́шать",
+   "uz": "tinglamoq",
+   "g": "v",
+   "form": "я слу́ша{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Она́ чита́{ет}, а мы слу́ша{ем}.",
+    "uz": "U o'qiyapti, biz esa tinglayapmiz."
+   }
+  },
+  {
+   "ru": "игра́ть",
+   "uz": "o'ynamoq",
+   "g": "v",
+   "form": "я игра́{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Де́ти игра́{ют}.",
+    "uz": "Bolalar o'ynayapti."
+   }
+  },
+  {
+   "ru": "знать",
+   "uz": "bilmoq",
+   "g": "v",
+   "form": "я зна́{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Я не зна́{ю}.",
+    "uz": "Men bilmayman."
+   }
+  },
+  {
+   "ru": "понима́ть",
+   "uz": "tushunmoq",
+   "g": "v",
+   "form": "я понима́{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Вы понима́{ете}?",
+    "uz": "Tushunyapsizmi?"
+   }
+  },
+  {
+   "ru": "ду́мать",
+   "uz": "o'ylamoq",
+   "g": "v",
+   "form": "я ду́ма{ю}",
+   "set": 2,
+   "ex": {
+    "ru": "Ты мно́го ду́ма{ешь}.",
+    "uz": "Sen ko'p o'ylaysan."
+   }
+  },
+  {
+   "ru": "когда́",
+   "uz": "qachon",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Когда́ ты отдыха́{ешь}?",
+    "uz": "Sen qachon dam olasan?"
+   }
+  },
+  {
+   "ru": "сейча́с",
+   "uz": "hozir",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Сейча́с я рабо́та{ю}.",
+    "uz": "Hozir men ishlayapman."
+   }
+  },
+  {
+   "ru": "сего́дня",
+   "uz": "bugun",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Сего́дня мы не рабо́та{ем}.",
+    "uz": "Bugun biz ishlamaymiz."
+   }
+  },
+  {
+   "ru": "ка́ждый день",
+   "uz": "har kuni",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Она́ гуля́{ет} ка́ждый день.",
+    "uz": "U har kuni sayr qiladi."
+   }
+  },
+  {
+   "ru": "у́тром",
+   "uz": "ertalab",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "У́тром он чита́{ет}.",
+    "uz": "Ertalab u kitob o'qiydi."
+   }
+  },
+  {
+   "ru": "днём",
+   "uz": "kunduzi",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Днём я рабо́та{ю}.",
+    "uz": "Kunduzi men ishlayman."
+   }
+  },
+  {
+   "ru": "ве́чером",
+   "uz": "kechqurun",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Что вы де́ла{ете} ве́чером?",
+    "uz": "Kechqurun nima qilasiz?"
+   }
+  },
+  {
+   "ru": "всегда́",
+   "uz": "doim, har doim",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Мы всегда́ у́жина{ем} до́ма.",
+    "uz": "Biz doim uyda kechki ovqat qilamiz."
+   }
+  },
+  {
+   "ru": "обы́чно",
+   "uz": "odatda",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Обы́чно я отдыха́{ю} ве́чером.",
+    "uz": "Odatda men kechqurun dam olaman."
+   }
+  },
+  {
+   "ru": "ча́сто",
+   "uz": "ko'pincha, tez-tez",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Ты ча́сто опа́здыва{ешь}.",
+    "uz": "Sen tez-tez kechikasan."
+   }
+  },
+  {
+   "ru": "иногда́",
+   "uz": "ba'zan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Иногда́ мы гуля́{ем}.",
+    "uz": "Ba'zan biz sayr qilamiz."
+   }
+  },
+  {
+   "ru": "мно́го",
+   "uz": "ko'p",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Врач мно́го рабо́та{ет}.",
+    "uz": "Shifokor ko'p ishlaydi."
+   }
+  },
+  {
+   "ru": "бы́стро",
+   "uz": "tez",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Они́ бы́стро рабо́та{ют}.",
+    "uz": "Ular tez ishlaydi."
+   }
+  },
+  {
+   "ru": "пло́хо",
+   "uz": "yomon",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Телефо́н пло́хо рабо́та{ет}.",
+    "uz": "Telefon yomon ishlayapti."
+   }
+  },
+  {
+   "ru": "до́ма",
+   "uz": "uyda",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Сего́дня я до́ма.",
+    "uz": "Bugun men uydaman."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Kim qilyapti?",
+   "desc": "Fe'lning mos shaklini tanlang.",
+   "items": [
+    {
+     "q": "Я ___ ка́ждый день.",
+     "opts": [
+      "рабо́таю",
+      "рабо́тает",
+      "рабо́таем"
+     ],
+     "a": 0,
+     "why": "я bilan -ю: я рабо́таю."
+    },
+    {
+     "q": "Ты сего́дня ___?",
+     "opts": [
+      "отдыха́ет",
+      "отдыха́ю",
+      "отдыха́ешь"
+     ],
+     "a": 2,
+     "why": "ты bilan -ешь: ты отдыха́ешь."
+    },
+    {
+     "q": "Мой брат мно́го ___.",
+     "opts": [
+      "чита́ешь",
+      "чита́ет",
+      "чита́ют"
+     ],
+     "a": 1,
+     "why": "Мой брат = он, shuning uchun -ет: чита́ет."
+    },
+    {
+     "q": "Ма́ма и па́па сейча́с ___.",
+     "opts": [
+      "гуля́ют",
+      "гуля́ет",
+      "гуля́ем"
+     ],
+     "a": 0,
+     "why": "Ikki kishi = они́: гуля́ют."
+    },
+    {
+     "q": "Она́ сего́дня ___ рабо́тает.",
+     "opts": [
+      "нет",
+      "не",
+      "есть"
+     ],
+     "a": 1,
+     "why": "Fe'l oldida не: она́ не рабо́тает."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Fe'l oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Я сейча́с отдыха́___.",
+     "a": "ю",
+     "full": "Я сейча́с отдыха́ю.",
+     "why": "“-man” = я ... -ю."
+    },
+    {
+     "q": "Ты бы́стро чита́___.",
+     "a": "ешь",
+     "full": "Ты бы́стро чита́ешь.",
+     "why": "“-san” = ты ... -ешь. Oxirida ь bor."
+    },
+    {
+     "q": "Мади́на не рабо́та___.",
+     "a": "ет",
+     "full": "Мади́на не рабо́тает.",
+     "why": "Мади́на = она́: -ет. не fe'lni o'zgartirmaydi."
+    },
+    {
+     "q": "Мы всегда́ у́жина___ до́ма.",
+     "a": "ем",
+     "full": "Мы всегда́ у́жинаем до́ма.",
+     "why": "“-miz” = мы ... -ем."
+    },
+    {
+     "q": "Вы понима́___?",
+     "a": "ете",
+     "full": "Вы понима́ете?",
+     "why": "“-siz” = вы ... -ете."
+    },
+    {
+     "q": "Де́ти игра́___.",
+     "a": "ют",
+     "full": "Де́ти игра́ют.",
+     "why": "Де́ти (bolalar) = они́: -ют."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Berilgan gapni yangi odamga yoki savolga moslab, to'liq yozing.",
+   "items": [
+    {
+     "q": "Я отдыха́ю. → Мы ...",
+     "uz": "Biz dam olyapmiz.",
+     "a": "Мы отдыха́ем.",
+     "alt": [],
+     "why": "мы bilan -ем: отдыха́ем."
+    },
+    {
+     "q": "Он сего́дня рабо́тает. → Они́ ...",
+     "uz": "Ular bugun ishlayapti.",
+     "a": "Они́ сего́дня рабо́тают.",
+     "alt": [
+      "Они́ рабо́тают сего́дня.",
+      "Сего́дня они́ рабо́тают."
+     ],
+     "why": "они́ bilan -ют: рабо́тают."
+    },
+    {
+     "q": "Ты гуля́ешь. → Ты не ...",
+     "uz": "Sen sayr qilmayapsan.",
+     "a": "Ты не гуля́ешь.",
+     "alt": [],
+     "why": "не fe'l oldiga qo'yiladi, fe'l o'zgarmaydi."
+    },
+    {
+     "q": "Я обе́даю до́ма. → Вы ...?",
+     "uz": "Siz uyda tushlik qilasizmi?",
+     "a": "Вы обе́даете до́ма?",
+     "alt": [
+      "Вы до́ма обе́даете?",
+      "А вы обе́даете до́ма?",
+      "А вы до́ма обе́даете?"
+     ],
+     "why": "вы bilan -ете. “-mi” o'rnida faqat savol ohangi."
+    },
+    {
+     "q": "Мади́на чита́ет. → Что ...?",
+     "uz": "Madina nima qilyapti?",
+     "a": "Что де́лает Мади́на?",
+     "alt": [
+      "Что Мади́на де́лает?",
+      "А что де́лает Мади́на?",
+      "А что Мади́на де́лает?",
+      "Что сейча́с де́лает Мади́на?",
+      "Что Мади́на сейча́с де́лает?",
+      "Что де́лает Мади́на сейча́с?"
+     ],
+     "why": "Nima qilyapti? = Что де́лает? Madina = она́, shuning uchun -ет."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Men har kuni ishlayman.",
+     "a": "Я рабо́таю ка́ждый день.",
+     "alt": [
+      "Я ка́ждый день рабо́таю.",
+      "Ка́ждый день я рабо́таю."
+     ],
+     "extra": [
+      "рабо́тает"
+     ],
+     "why": "я bilan рабо́таю. ка́ждый день doim birga turadi."
+    },
+    {
+     "uz": "Siz kechqurun nima qilasiz?",
+     "a": "Что вы де́лаете ве́чером?",
+     "alt": [
+      "Что вы ве́чером де́лаете?",
+      "Ве́чером вы что де́лаете?",
+      "Ве́чером что вы де́лаете?",
+      "Вы что де́лаете ве́чером?",
+      "Вы ве́чером что де́лаете?",
+      "Вы что ве́чером де́лаете?"
+     ],
+     "extra": [
+      "де́лаешь"
+     ],
+     "why": "Savol so'zi boshida: Что? вы bilan де́лаете."
+    },
+    {
+     "uz": "Akam yaxshi ishlaydi.",
+     "a": "Мой брат хорошо́ рабо́тает.",
+     "alt": [
+      "Мой брат рабо́тает хорошо́."
+     ],
+     "extra": [
+      "хоро́ший"
+     ],
+     "why": "Qanday ishlaydi? хорошо́. хоро́ший bu yerda ortiqcha."
+    },
+    {
+     "uz": "Men dam olyapman, opam esa ishlayapti.",
+     "a": "Я отдыха́ю, а моя́ сестра́ рабо́тает.",
+     "alt": [
+      "Моя́ сестра́ рабо́тает, а я отдыха́ю."
+     ],
+     "extra": [],
+     "why": "“Esa” = а, ikki gap orasida. я отдыха́ю, она́ рабо́тает."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Что ты де́лаешь?",
+     "uz": "Nima qilyapsan?",
+     "alt": []
+    },
+    {
+     "a": "Я не понима́ю.",
+     "uz": "Men tushunmayapman.",
+     "alt": []
+    },
+    {
+     "a": "Мы сего́дня отдыха́ем.",
+     "uz": "Biz bugun dam olamiz.",
+     "alt": []
+    },
+    {
+     "a": "Они́ ча́сто опа́здывают.",
+     "uz": "Ular tez-tez kechikadi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men bugun ishlamayman.",
+     "a": "Я сего́дня не рабо́таю.",
+     "alt": [
+      "Я не рабо́таю сего́дня.",
+      "Сего́дня я не рабо́таю."
+     ],
+     "why": "“-may-” = не, fe'l oldida: не рабо́таю. Olmoshni tashlamang: Я ..."
+    },
+    {
+     "uz": "Siz qachon dam olasiz?",
+     "a": "Когда́ вы отдыха́ете?",
+     "alt": [
+      "Вы когда́ отдыха́ете?",
+      "А когда́ вы отдыха́ете?",
+      "А вы когда́ отдыха́ете?"
+     ],
+     "why": "Qachon? = Когда́? вы bilan отдыха́ете."
+    },
+    {
+     "uz": "U tez-tez kechikadi.",
+     "a": "Он ча́сто опа́здывает.",
+     "alt": [
+      "Он опа́здывает ча́сто.",
+      "Ча́сто он опа́здывает.",
+      "Она́ ча́сто опа́здывает.",
+      "Она́ опа́здывает ча́сто.",
+      "Ча́сто она́ опа́здывает."
+     ],
+     "why": "“U” он ham, она́ ham bo'ladi, fe'l bir xil: опа́здывает."
+    },
+    {
+     "uz": "Biz odatda uyda nonushta qilamiz.",
+     "a": "Мы обы́чно за́втракаем до́ма.",
+     "alt": [
+      "Мы обы́чно до́ма за́втракаем.",
+      "Мы за́втракаем обы́чно до́ма.",
+      "Мы за́втракаем до́ма обы́чно.",
+      "Мы до́ма обы́чно за́втракаем.",
+      "Обы́чно мы за́втракаем до́ма.",
+      "Обы́чно мы до́ма за́втракаем.",
+      "До́ма мы обы́чно за́втракаем."
+     ],
+     "why": "мы bilan -ем: за́втракаем. “Uyda” = до́ма. Olmoshni tashlamang: Мы ..."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar va bugungi fe'llar birga.",
+   "items": [
+    {
+     "uz": "Bu mening opam. U dam olyapti.",
+     "a": "Э́то моя́ сестра́. Она́ отдыха́ет.",
+     "alt": [
+      "Э́то моя́ сестра́. Она́ сейча́с отдыха́ет.",
+      "Э́то моя́ сестра́. Сейча́с она́ отдыха́ет.",
+      "Э́то моя́ ста́ршая сестра́. Она́ отдыха́ет.",
+      "Она́ моя́ сестра́. Она́ отдыха́ет."
+     ],
+     "why": "сестра́ ayol rodida: моя́. Keyin она́ отдыха́ет."
+    },
+    {
+     "uz": "Akam shifokor. U ko'p ishlaydi.",
+     "a": "Мой брат врач. Он мно́го рабо́тает.",
+     "alt": [
+      "Мой брат врач. Он рабо́тает мно́го.",
+      "Брат врач. Он мно́го рабо́тает.",
+      "Брат врач. Он рабо́тает мно́го.",
+      "Мой ста́рший брат врач. Он мно́го рабо́тает.",
+      "Мой ста́рший брат врач. Он рабо́тает мно́го.",
+      "Мой брат до́ктор. Он мно́го рабо́тает.",
+      "Мой брат до́ктор. Он рабо́тает мно́го."
+     ],
+     "why": "“Shifokor” yonida fe'l yo'q: мой брат врач. Keyin он мно́го рабо́тает."
+    },
+    {
+     "uz": "Yangi shifokor yaxshi ishlaydi.",
+     "a": "Но́вый врач хорошо́ рабо́тает.",
+     "alt": [
+      "Но́вый врач рабо́тает хорошо́.",
+      "Но́вый до́ктор хорошо́ рабо́тает.",
+      "Но́вый до́ктор рабо́тает хорошо́."
+     ],
+     "why": "врач erkak rodida: но́вый врач. Qanday ishlaydi? хорошо́."
+    },
+    {
+     "uz": "Men talaba emasman, men ishlayman.",
+     "a": "Я не студе́нт, я рабо́таю.",
+     "alt": [
+      "Я не студе́нтка, я рабо́таю.",
+      "Я не студе́нт, а рабо́таю.",
+      "Я не студе́нтка, а рабо́таю.",
+      "Я рабо́таю, я не студе́нт.",
+      "Я рабо́таю, я не студе́нтка."
+     ],
+     "why": "“Emasman” = не: я не студе́нт. “Ishlayman” = я рабо́таю."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я рабо́та{ю}.",
+     "uz": "Men ishlayman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я рабо́та{ю} ка́ждый день.",
+     "uz": "Men har kuni ishlayman.",
+     "add": "qachon?",
+     "alt": [
+      "Я ка́ждый день рабо́таю.",
+      "Ка́ждый день я рабо́таю."
+     ]
+    },
+    {
+     "ru": "Я рабо́та{ю} ка́ждый день, а ве́чером отдыха́{ю}.",
+     "uz": "Men har kuni ishlayman, kechqurun esa dam olaman.",
+     "add": "kechqurun-chi? (esa = а)",
+     "alt": [
+      "Я рабо́таю ка́ждый день, а ве́чером я отдыха́ю.",
+      "Я рабо́таю ка́ждый день, а я ве́чером отдыха́ю.",
+      "Я ка́ждый день рабо́таю, а ве́чером отдыха́ю.",
+      "Я ка́ждый день рабо́таю, а ве́чером я отдыха́ю.",
+      "Я ка́ждый день рабо́таю, а я ве́чером отдыха́ю.",
+      "Ка́ждый день я рабо́таю, а ве́чером отдыха́ю.",
+      "Ка́ждый день я рабо́таю, а ве́чером я отдыха́ю.",
+      "Ка́ждый день я рабо́таю, а я ве́чером отдыха́ю."
+     ]
+    },
+    {
+     "ru": "Я рабо́та{ю} ка́ждый день, а ве́чером отдыха́{ю} до́ма.",
+     "uz": "Men har kuni ishlayman, kechqurun esa uyda dam olaman.",
+     "add": "qayerda?",
+     "alt": [
+      "Я рабо́таю ка́ждый день, а ве́чером я отдыха́ю до́ма.",
+      "Я рабо́таю ка́ждый день, а ве́чером до́ма отдыха́ю.",
+      "Я рабо́таю ка́ждый день, а ве́чером я до́ма отдыха́ю.",
+      "Я ка́ждый день рабо́таю, а ве́чером отдыха́ю до́ма.",
+      "Я ка́ждый день рабо́таю, а ве́чером я отдыха́ю до́ма.",
+      "Я ка́ждый день рабо́таю, а ве́чером до́ма отдыха́ю.",
+      "Я ка́ждый день рабо́таю, а ве́чером я до́ма отдыха́ю.",
+      "Ка́ждый день я рабо́таю, а ве́чером отдыха́ю до́ма.",
+      "Ка́ждый день я рабо́таю, а ве́чером я отдыха́ю до́ма.",
+      "Ка́ждый день я рабо́таю, а ве́чером до́ма отдыха́ю.",
+      "Ка́ждый день я рабо́таю, а ве́чером я до́ма отдыха́ю."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы гуля́{ем}.",
+     "uz": "Biz sayr qilamiz.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Мы ча́сто гуля́{ем}.",
+     "uz": "Biz ko'pincha sayr qilamiz.",
+     "add": "qanchalik tez-tez?",
+     "alt": [
+      "Мы гуля́ем ча́сто.",
+      "Ча́сто мы гуля́ем."
+     ]
+    },
+    {
+     "ru": "Ве́чером мы ча́сто гуля́{ем}.",
+     "uz": "Kechqurun biz ko'pincha sayr qilamiz.",
+     "add": "qachon?",
+     "alt": [
+      "Мы ча́сто гуля́ем ве́чером.",
+      "Мы ве́чером ча́сто гуля́ем.",
+      "Ве́чером мы гуля́ем ча́сто.",
+      "Ча́сто ве́чером мы гуля́ем."
+     ]
+    },
+    {
+     "ru": "Ве́чером мы ча́сто гуля́{ем}, а сего́дня отдыха́{ем} до́ма.",
+     "uz": "Kechqurun biz ko'pincha sayr qilamiz, bugun esa uyda dam olyapmiz.",
+     "add": "bugun-chi? (esa = а)",
+     "alt": [
+      "Ве́чером мы ча́сто гуля́ем, а сего́дня мы отдыха́ем до́ма.",
+      "Ве́чером мы ча́сто гуля́ем, а сего́дня до́ма отдыха́ем.",
+      "Ве́чером мы ча́сто гуля́ем, а сего́дня мы до́ма отдыха́ем.",
+      "Мы ча́сто гуля́ем ве́чером, а сего́дня отдыха́ем до́ма.",
+      "Мы ча́сто гуля́ем ве́чером, а сего́дня мы отдыха́ем до́ма.",
+      "Мы ча́сто гуля́ем ве́чером, а сего́дня до́ма отдыха́ем.",
+      "Мы ча́сто гуля́ем ве́чером, а сего́дня мы до́ма отдыха́ем.",
+      "Мы ве́чером ча́сто гуля́ем, а сего́дня отдыха́ем до́ма.",
+      "Мы ве́чером ча́сто гуля́ем, а сего́дня мы отдыха́ем до́ма.",
+      "Мы ве́чером ча́сто гуля́ем, а сего́дня до́ма отдыха́ем.",
+      "Мы ве́чером ча́сто гуля́ем, а сего́дня мы до́ма отдыха́ем."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Моя́ сестра́ не рабо́та{ет}.",
+     "uz": "Opam ishlamayapti.",
+     "add": "kim? nima qilmayapti?",
+     "alt": []
+    },
+    {
+     "ru": "Сего́дня моя́ сестра́ не рабо́та{ет}.",
+     "uz": "Bugun opam ishlamayapti.",
+     "add": "qachon?",
+     "alt": [
+      "Моя́ сестра́ сего́дня не рабо́тает.",
+      "Моя́ сестра́ не рабо́тает сего́дня."
+     ]
+    },
+    {
+     "ru": "Сего́дня моя́ сестра́ не рабо́та{ет}, она́ отдыха́{ет}.",
+     "uz": "Bugun opam ishlamayapti, u dam olyapti.",
+     "add": "nima qilyapti?",
+     "alt": [
+      "Моя́ сестра́ сего́дня не рабо́тает, она́ отдыха́ет.",
+      "Моя́ сестра́ не рабо́тает сего́дня, она́ отдыха́ет."
+     ]
+    },
+    {
+     "ru": "Сего́дня моя́ сестра́ не рабо́та{ет}, она́ отдыха́{ет} до́ма.",
+     "uz": "Bugun opam ishlamayapti, u uyda dam olyapti.",
+     "add": "qayerda?",
+     "alt": [
+      "Сего́дня моя́ сестра́ не рабо́тает, она́ до́ма отдыха́ет.",
+      "Моя́ сестра́ сего́дня не рабо́тает, она́ отдыха́ет до́ма.",
+      "Моя́ сестра́ сего́дня не рабо́тает, она́ до́ма отдыха́ет.",
+      "Моя́ сестра́ не рабо́тает сего́дня, она́ отдыха́ет до́ма.",
+      "Моя́ сестра́ не рабо́тает сего́дня, она́ до́ма отдыха́ет."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы де́лаете сейча́с?",
+   "uz": "Hozir nima qilyapsiz?",
+   "frame": "Сейча́с я ___.",
+   "hints": [
+    "отдыха́ю",
+    "чита́ю",
+    "рабо́таю"
+   ],
+   "must": [
+    "я"
+   ]
+  },
+  {
+   "ask": "Когда́ вы рабо́таете?",
+   "uz": "Siz qachon ishlaysiz?",
+   "frame": "Я рабо́таю ___.",
+   "hints": [
+    "ка́ждый день",
+    "днём",
+    "у́тром",
+    "Я не рабо́таю."
+   ],
+   "must": [
+    "работа"
+   ]
+  },
+  {
+   "ask": "Вы за́втракаете до́ма?",
+   "uz": "Siz uyda nonushta qilasizmi?",
+   "frame": "Я ___ за́втракаю до́ма.",
+   "hints": [
+    "всегда́",
+    "обы́чно",
+    "иногда́",
+    "не"
+   ],
+   "must": [
+    "завтрака"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете ве́чером?",
+   "uz": "Kechqurun nima qilasiz?",
+   "frame": "Ве́чером я ча́сто ___.",
+   "hints": [
+    "гуля́ю",
+    "чита́ю",
+    "отдыха́ю до́ма"
+   ],
+   "must": [
+    "вечером"
+   ]
+  },
+  {
+   "ask": "Ваш друг мно́го рабо́тает?",
+   "uz": "Do'stingiz ko'p ishlaydimi?",
+   "frame": "Мой друг ___ рабо́тает.",
+   "hints": [
+    "мно́го",
+    "хорошо́",
+    "не"
+   ],
+   "must": [
+    "работает"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Bugun dam olish kuningiz. Uy oldida qo'shningiz Olga bilan uchrashib qoldingiz.",
+  "you": "Siz: bugun dam olasiz, odatda kunduzi ishlaysiz, kechqurun sayr qilasiz.",
+  "bot": "О́льга, qo'shningiz",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Вы сего́дня рабо́таете?",
+    "botUz": "Assalomu alaykum! Siz bugun ishlaysizmi?",
+    "task": "“Yo'q” deng va bugun dam olishingizni ayting.",
+    "a": "Нет, сего́дня я отдыха́ю.",
+    "alt": [
+     "Нет, я сего́дня отдыха́ю.",
+     "Нет, я отдыха́ю.",
+     "Нет, отдыха́ю.",
+     "Нет, сего́дня отдыха́ю.",
+     "Нет, я отдыха́ю сего́дня.",
+     "Здра́вствуйте! Нет, сего́дня я отдыха́ю.",
+     "Здра́вствуйте! Нет, я сего́дня отдыха́ю.",
+     "Нет, сего́дня я не рабо́таю, я отдыха́ю.",
+     "Нет, я сего́дня не рабо́таю, я отдыха́ю.",
+     "Нет, я не рабо́таю, я отдыха́ю."
+    ],
+    "keys": [
+     "нет",
+     "отдыха"
+    ]
+   },
+   {
+    "bot": "О́чень хорошо́! А когда́ вы обы́чно рабо́таете?",
+    "botUz": "Juda yaxshi! Odatda qachon ishlaysiz?",
+    "task": "Kunduzi ishlashingizni ayting.",
+    "a": "Я рабо́таю днём.",
+    "alt": [
+     "Обы́чно я рабо́таю днём.",
+     "Я обы́чно рабо́таю днём.",
+     "Обы́чно днём.",
+     "Днём.",
+     "Рабо́таю днём.",
+     "Днём я рабо́таю.",
+     "Я днём рабо́таю.",
+     "Я обы́чно днём рабо́таю."
+    ],
+    "keys": [
+     "днём"
+    ]
+   },
+   {
+    "bot": "А что вы де́лаете ве́чером?",
+    "botUz": "Kechqurun-chi, nima qilasiz?",
+    "task": "Kechqurun ko'pincha sayr qilishingizni ayting.",
+    "a": "Ве́чером я ча́сто гуля́ю.",
+    "alt": [
+     "Я ча́сто гуля́ю ве́чером.",
+     "Ве́чером ча́сто гуля́ю.",
+     "Ча́сто гуля́ю.",
+     "Я ча́сто гуля́ю.",
+     "Я ве́чером ча́сто гуля́ю.",
+     "Ве́чером я гуля́ю ча́сто.",
+     "Ве́чером я гуля́ю.",
+     "Я гуля́ю ве́чером.",
+     "Гуля́ю."
+    ],
+    "keys": [
+     "гуля"
+    ]
+   },
+   {
+    "bot": "Я то́же! А ваш брат сего́дня до́ма?",
+    "botUz": "Men ham! Akangiz bugun uydami?",
+    "task": "“Yo'q” deng va akangiz ishlayotganini ayting.",
+    "a": "Нет, он рабо́тает.",
+    "alt": [
+     "Нет, мой брат рабо́тает.",
+     "Нет, брат рабо́тает.",
+     "Нет, он сейча́с рабо́тает.",
+     "Нет, сейча́с он рабо́тает.",
+     "Нет, он сего́дня рабо́тает.",
+     "Нет, сего́дня он рабо́тает.",
+     "Нет, рабо́тает.",
+     "Нет, мой брат сего́дня рабо́тает.",
+     "Нет, мой брат сейча́с рабо́тает."
+    ],
+    "keys": [
+     "нет",
+     "работает"
+    ]
+   },
+   {
+    "bot": "Он мно́го рабо́тает! Я то́же мно́го рабо́таю.",
+    "botUz": "U ko'p ishlar ekan! Men ham ko'p ishlayman.",
+    "task": "Olgadan so'rang: u qachon dam oladi?",
+    "a": "А когда́ вы отдыха́ете?",
+    "alt": [
+     "Когда́ вы отдыха́ете?",
+     "А вы когда́ отдыха́ете?",
+     "Вы когда́ отдыха́ете?",
+     "Когда́ отдыха́ете?",
+     "А когда́ ты отдыха́ешь?",
+     "Когда́ ты отдыха́ешь?",
+     "А ты когда́ отдыха́ешь?",
+     "Когда́ вы обы́чно отдыха́ете?",
+     "А когда́ вы обы́чно отдыха́ете?"
+    ],
+    "keys": [
+     "когда",
+     "отдыха"
+    ]
+   },
+   {
+    "bot": "Обы́чно ве́чером. А вы у́жинаете до́ма?",
+    "botUz": "Odatda kechqurun. Siz uyda kechki ovqat qilasizmi?",
+    "task": "“Ha” deng va doim uyda kechki ovqat qilishingizni ayting.",
+    "a": "Да, я всегда́ у́жинаю до́ма.",
+    "alt": [
+     "Да, всегда́ у́жинаю до́ма.",
+     "Да, всегда́ до́ма.",
+     "Да, всегда́.",
+     "Да, мы всегда́ у́жинаем до́ма.",
+     "Да, я всегда́ до́ма у́жинаю.",
+     "Да, я у́жинаю всегда́ до́ма.",
+     "Да, я у́жинаю до́ма всегда́.",
+     "Да, до́ма я всегда́ у́жинаю."
+    ],
+    "keys": [
+     "да",
+     "всегда"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Bir kuningizni aytib bering: ertalab, kunduzi va kechqurun nima qilasiz? Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingizni va kimligingizni ayting",
+   "Ertalab nima qilasiz?",
+   "Kunduzi nima qilasiz?",
+   "Kechqurun nima qilasiz?",
+   "Bugun yoki hozir nima qilyapsiz?"
+  ],
+  "model": "Здра́вствуйте! Я Али́. Я рабо́та{ю} ка́ждый день. У́тром я за́втрака{ю} до́ма. Днём я мно́го рабо́та{ю}. Ве́чером мы у́жина{ем} и отдыха́{ем}. Па́па и ма́ма ча́сто гуля́{ют}, а я чита́{ю}. Сего́дня я не рабо́та{ю}, я до́ма. А что вы де́ла{ете} ве́чером?",
+  "modelUz": "Assalomu alaykum! Men Aliman. Men har kuni ishlayman. Ertalab uyda nonushta qilaman. Kunduzi ko'p ishlayman. Kechqurun biz kechki ovqat qilamiz va dam olamiz. Dadam bilan oyim ko'pincha sayr qiladi, men esa kitob o'qiyman. Bugun men ishlamayman, uydaman. Siz kechqurun nima qilasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Fe'l odamga mosmi? я рабо́таю, он рабо́тает, они́ рабо́тают.",
+   "я, мы, он tushib qolmadimi? “Рабо́таю” emas, Я рабо́таю.",
+   "Yo'q deganda не fe'ldan oldinmi? Я не рабо́таю."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men dam olyapman” qanday bo'ladi?",
+   "opts": [
+    "Я отдыха́ет.",
+    "Я отдыха́ю.",
+    "Я отдыха́ть."
+   ],
+   "a": 1,
+   "why": "я bilan -ю: я отдыха́ю.",
+   "rule": 1
+  },
+  {
+   "q": "Ты мно́го ___.",
+   "opts": [
+    "рабо́таешь",
+    "рабо́таете",
+    "рабо́тает"
+   ],
+   "a": 0,
+   "why": "ты bilan -ешь: рабо́таешь.",
+   "rule": 1
+  },
+  {
+   "q": "Мы ___ до́ма.",
+   "opts": [
+    "обе́дают",
+    "обе́даю",
+    "обе́даем"
+   ],
+   "a": 2,
+   "why": "мы bilan -ем: обе́даем.",
+   "rule": 2
+  },
+  {
+   "q": "“Ota-onam sayr qilyapti” qaysi gap?",
+   "opts": [
+    "Ма́ма и па́па гуля́ют.",
+    "Ма́ма и па́па гуля́ет.",
+    "Ма́ма и па́па гуля́ете."
+   ],
+   "a": 0,
+   "why": "Ikki kishi = они́: гуля́ют.",
+   "rule": 2
+  },
+  {
+   "q": "“Men hozir o'qiyapman” ruscha qanday?",
+   "opts": [
+    "Я сейча́с есть чита́ю.",
+    "Я сейча́с чита́ть.",
+    "Я сейча́с чита́ю."
+   ],
+   "a": 2,
+   "why": "“-yap-” uchun alohida so'z yo'q: я сейча́с чита́ю.",
+   "rule": 3
+  },
+  {
+   "q": "Он сего́дня ___.",
+   "opts": [
+    "нет рабо́тает",
+    "не рабо́тает",
+    "рабо́тает нет"
+   ],
+   "a": 1,
+   "why": "Fe'l oldida не turadi: не рабо́тает.",
+   "rule": 4
+  },
+  {
+   "q": "“Nima qilyapsan?” qanday bo'ladi?",
+   "opts": [
+    "Что ты де́лаешь?",
+    "Кто ты де́лаешь?",
+    "Что ты де́лать?"
+   ],
+   "a": 0,
+   "why": "Nima? = Что? Fe'l esa ты ga mos: де́лаешь.",
+   "rule": 5
+  },
+  {
+   "q": "Кто сего́дня ___?",
+   "opts": [
+    "рабо́таю",
+    "рабо́таешь",
+    "рабо́тает"
+   ],
+   "a": 2,
+   "why": "Кто? bilan fe'l “u” dagidek, -ет: Кто рабо́тает?",
+   "rule": 5
+  },
+  {
+   "q": "Мади́на ___ рабо́тает.",
+   "opts": [
+    "хоро́шая",
+    "хорошо́",
+    "хоро́ший"
+   ],
+   "a": 1,
+   "why": "Qanday ishlaydi? хорошо́. Bu so'z o'zgarmaydi.",
+   "rule": 6
+  },
+  {
+   "q": "“Biz ko'pincha uyda tushlik qilamiz” qaysi gap?",
+   "opts": [
+    "Мы ча́сто обе́даем до́ма.",
+    "Мы иногда́ у́жинаем до́ма.",
+    "Мы всегда́ за́втракаем до́ма."
+   ],
+   "a": 0,
+   "why": "Ko'pincha = ча́сто, tushlik qilmoq = обе́дать.",
+   "rule": 6
+  }
+ ]
+}
