@@ -56,13 +56,13 @@ A1 ro'yxati: 1 Это Али́ (bo'lmoqsiz gap) 2 Моя́ кни́га (rod) 3 
 Haqiqiy fayl egasi emas agentlarning API'si tayyor bo'lmasa, testda soxta (stub) qo'y, shu kelishuvga tayan. git commit/push/checkout/stash QILMA. Foydalanuvchi Chrome'iga tegma. Serverni o'zing ochsang o'zing yop (port har kimga alohida). Boshqa agent chaqirma. Skriptlar ~1 daqiqada tugasin. Internetdan fayl yuklama. Hisobot o'zbekcha, qisqa: fayllar, test natijasi, sinalmagan narsa, kelishuvdan chetlanish.
 
 # 2-NASHR (A1 ning qolgan darslari uchun; yuqoridagidan ustun)
-Dars dasturi: scratchpad/rus/A1-DASTUR.md. Tayyor namuna: data/ru/lesson-6.json (uslub va sifat shunday yoki yaxshiroq).
+Dars dasturi: docs/ru/A1-DASTUR.md. Tayyor namuna: data/ru/lesson-6.json (uslub va sifat shunday yoki yaxshiroq).
 Data o'zgarishlari:
-- `rules` 4-6 karta. Har kartada `"say":{"uz":"Men bankda ishlayman.","a":"Я рабо́таю в ба́нке.","alt":[],"why":""}`: qoidani o'qigan zahoti o'quvchi bitta gapni o'zi aytadi/yozadi. Kalit: `qoida.<karta>.s`.
+- `rules` 4-7 karta. Har kartada `"say":{"uz":"Men bankda ishlayman.","a":"Я рабо́таю в ба́нке.","alt":[],"why":""}`: qoidani o'qigan zahoti o'quvchi bitta gapni o'zi aytadi/yozadi. Kalit: `qoida.<karta>.s`.
 - Harf kartasi (faqat 0a, 0b): `table` o'rniga yoki u bilan `"letters":[{"l":"Ж ж","uz":"j","tip":"tovush qanday chiqadi","ex":{"ru":"журна́л","uz":"jurnal"}}]`.
 - `words[].set`: 1..4 (mayda to'plam, 6-8 tadan), `"sets":["Kasblar","Odamlar",...]` nomlari.
 - Belgilash: `intro.lines[].ru`, `rules[].uzbek.uz/.ru`, `rules[].table.rows`, `rules[].examples[].ru`, `words[].form`, `words[].ex.ru`, `chain[].steps[].ru`, `speech.model` ichida o'zgaradigan qo'shimcha `{...}`, bog'lovchi so'z (в, на, у, с...) `[...]` ichida: "Я живу́ [в] Ташке́нт{е}", o'zbekchada "Toshkent{da}". Boshqa maydonlarda (a, alt, q, opts, talk) belgi YO'Q. Har darsda faqat SHU DARS qoidasi belgilanadi.
 - `talk` bitta obyekt yoki massiv (12- va 24-darslarda 3-4 suhbat, har biri 5-6 navbat). Kalitlar o'zgarmaydi (navbatlar ketma-ket sanaladi).
 - Ixtiyoriy bo'limlar: `chain`, `own`, `talk`, `speech` bo'lmasa, bosqich o'tkazib yuboriladi (0a). 0b da own/talk qisqa bo'lishi mumkin.
 - Jami mashq 26-32 (jumladan "Oldingi darslardan" 4 ta), zanjir 3x4, own 5, talk 6, quiz 10 (0a: mashq 20-24, quiz 10).
-Dars 3 qismga bo'linadi (ekranda dam olish joyi bilan, har biri ~12 daqiqa): 1 Tushunish (kirish, qoida, sozlar), 2 Mashq (mashq, zanjir, ozim), 3 Gapirish (suhbat, nutq, test, natija).
+Ekran 5 bo'limga bo'linadi: 5-BOLIM.md (eski 3 qism bekor).

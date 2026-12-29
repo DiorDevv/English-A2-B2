@@ -14,3 +14,6 @@
 13. Faktlar (9-darsdan): Али́ 25 yosh, oilada 4 kishi, dushanba dam oladi, mashinasi eski; Мади́на mashinasi yo'q, velosipedi bor; О́льга shanba-yakshanba dam oladi.
 14. RuCheck.check raqam va so'zni teng ko'radi ("25" = "два́дцать пять", "9:00"): raqamli variantlarni alt'ga yozma.
 15. 15-16-darslardan: Али́ endi ofisda; hamkasbi Тиму́р (Samarqanddan, akasi firma direktori); А́нна yozda Toshkentga ta'tilga keladi. "пода́рок", "чей" 15 da o'rgatiladi; "вку́сный" 7 da.
+16. A1 oxiridagi faktlar: ota-ona qishloqda (в селе́); Али́ ning mashinasi bor (eski); Ви́ктор va Мари́на, Тиму́р hamkasblar, hammasi bilan "вы"; Али́-О́льга-Мади́на-А́нна "ты"; suhbatdagi "Siz" (o'quvchi roli) erkin, namuna ismi Руста́м; nutq modeli Ali nomidan.
+17. Atama: "rod" (jins emas), "jarayon so'zi / natija so'zi" (fe'l turi), "bo'lim" (bosqich emas). Yangi atama kerak bo'lsa bir marta, qavsda.
+18. Rad etiladigan to'g'ri javob ko'p chiqqan joylar: до́лжен/ну́жно, у ... есть / есть у ..., vaqt so'zining o'rni, звони́ть/позвони́ть. alt'ni shu joylarda tekshir.

@@ -6,3 +6,8 @@ Sen rus tili (ona tili darajasida) va o'zbek tilini mukammal biladigan muharrir 
 4. Maqsad gapirish: say, zanjir, own, suhbat hayotda aytiladigan gaplarmi; suhbat voqeasi mantiqan mosmi; personaj faktlari SABOQLAR bilan birmi.
 5. O'tilmagan grammatika yo'q; hamma belgi `{}`/`[]` to'g'ri joyda; `node scripts/ru-lint.mjs <id>` signallarini hal qil (oldingi darslar words'idagi takror so'zni olib tashla).
 6. Tugagach: `npx vitest run tests/ru-data.test.js -t lesson-<id>.json`. Boshqa fayl va git'ga tegma, agent chaqirma. ~5 daqiqa. Hisobot o'zbekcha, qisqa: jiddiy tuzatishlar (eski → yangi, sababi), ochiq savollar.
+
+# A2 (25-48) uchun qo'shimcha
+7. YOZUVCHI.md dagi 10-15-bandlar bajarilganmi. Karta sahifasi (matn + jadval + misol + tipik xato) og'ir bo'lsa qisqartir, ma'noni yo'qotma.
+8. A1 qoidalariga zid gap yo'qmi: data/ru/lesson-*.json dan shu mavzuga yaqin A1 kartalarining text/warn ini skript bilan chiqarib solishtir.
+9. A2-DASTUR.md dagi voqea chizig'i va oldingi darslar bilan mosmi. Yangi personaj fakti bo'lsa, hisobotda yoz (SABOQLAR ga men qo'shaman).
