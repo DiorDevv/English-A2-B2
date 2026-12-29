@@ -358,6 +358,11 @@ function moveOn(){
   const li=$('.ru-check.is-now');showRow();
   if(li)(li.querySelector('.ru-in')||li.querySelector('.ru-check-q')).focus({preventScroll:true});else focusNext();
 }
+/* Xato javobdan keyin fokus shu savolda qoladi: raqam tugmasi bilan javob berilganda ham */
+function stayOn(){
+  const li=$('.ru-check.is-now');showRow();
+  if(li&&!li.contains(document.activeElement))li.querySelector('.ru-check-q').focus({preventScroll:true});
+}
 /* Yarim qolgan sahifa joriy savolda ochiladi */
 const resume=(id,now)=>()=>{if(now>0&&u.card!==id)showRow();u.card=id};
 /* Bosqich oxiri: bo'lim tugasa keyingi bo'lim nomi va "Bugunga yetadi" */
@@ -376,7 +381,7 @@ kirish(d){
     ready:resume('kirish',now),
     on:{next(){next()},uz(){d.uz=!d.uz;save();draw(true)},
       all(){let i=0;const go=ok=>{if(ok&&i<n&&step==='kirish')say(lines[i++].ru,{onend:go})};go(true)},
-      pick(el){const q=+el.dataset.k,i=+el.dataset.i,f=find[q],good=i===f.a;mark(q,good?(v(q)<0?'1':'3'):'2');d['f'+q]=i;save();draw(true);live(good?"To'g'ri. "+f.why:'Xato, suhbatga yana qarang');good?moveOn():showRow()}}};
+      pick(el){const q=+el.dataset.k,i=+el.dataset.i,f=find[q],good=i===f.a;mark(q,good?(v(q)<0?'1':'3'):'2');d['f'+q]=i;save();draw(true);live(good?"To'g'ri. "+f.why:'Xato, suhbatga yana qarang');good?moveOn():stayOn()}}};
 },
 
 /* Bitta qoida bitta sahifa: tushuntirish, jadval, misollar, ostida savollari va oxirida o'zi aytadigan gap. pos = qoida raqami.
@@ -405,14 +410,14 @@ qoida(d){
     on:{next(){if(end){leave();next()}else to(i+1)},prev(){if(i)to(i-1);else go('kirish')},stopday(){leave();shellActs.stopday()},ret(){delete d.ret;save();go('test')},
       letter(el){const j=+el.dataset.i,l=r.letters[j];S[i+'.'+j]=1;u.let=j;save();draw(true);if(l.ex)say(l.ex.ru);live(`${l.l}: ${l.uz}. ${l.ex?`${l.ex.ru}, ${l.ex.uz}. `:''}${l.tip||''}`)},
       pick(el){const k=+el.dataset.k,w=+el.dataset.i,c=C[k],key=i+'.'+k,good=w===c.a;
-        mark(key,good?(d.c[key]==null?'1':'3'):'2');d.c[key]=w;save();draw(true);live(good?"To'g'ri. "+c.why:"Xato, yana urinib ko'ring");good?moveOn():showRow()},
+        mark(key,good?(d.c[key]==null?'1':'3'):'2');d.c[key]=w;save();draw(true);live(good?"To'g'ri. "+c.why:"Xato, yana urinib ko'ring");good?moveOn():stayOn()},
       show(){mark(id,'2');d.s[i]={shown:1};save();draw(true);say(q.a);live(q.a);moveOn()},
       check(){const v=typed();if(!need(v))return;
         let res=RuCheck.check(v,q);
         /* Ovoz bilan aytilgan bo'lsa tanish xatosi kechiriladi, tushib qolgan so'z kechirilmaydi */
         if(!res.ok&&u.spoken===v){const h=RuCheck.heard(v,q);if(h.ok&&!h.missed.length)res={ok:true}}
         mark(id,res.ok?(mine?'3':'1'):'2');d.s[i]={res,given:v};save();draw(true);
-        if(res.ok){say(q.a);live("To'g'ri. "+q.a);moveOn()}else{live(`Hali to'g'ri emas. ${reason(res,q.why)}`);showRow()}}}};
+        if(res.ok){say(q.a);live("To'g'ri. "+q.a);moveOn()}else{live(`Hali to'g'ri emas. ${reason(res,q.why)}`);stayOn()}}}};
 },
 
 /* To'plam 2 sahifa: ro'yxat va 4 savol. pos = to'plam*100 + (0: ro'yxat, 1: savollar), d.quiz = [so'z, yozishmi], d.r = javoblari. Javob faqat savoldan yoziladi */
@@ -669,7 +674,7 @@ function draw(keep){
   stage.className='ru-stage is-'+step;stage.innerHTML=scr.html;
   if(!keep){clearTimeout(liveT);$('#ruLive').textContent='';window.scrollTo({top:0,behavior:'instant'})}
   if(!keep||mine){
-    const same=mine&&$$(a.tagName).find(x=>!x.disabled&&SAME.every(k=>x.dataset[k]===a.dataset[k])),f=same||$('[data-focus]')||$('.ru-h');
+    const same=mine&&(mine.matches('.ru-check-q')?$('.ru-check.is-now .ru-check-q'):$$(a.tagName).find(x=>!x.disabled&&SAME.every(k=>x.dataset[k]===a.dataset[k]))),f=same||$('[data-focus]')||$('.ru-h');
     f?.focus({preventScroll:true});
     if(f?.matches('.ru-in'))f.setSelectionRange(...(same&&sel||[f.value.length,f.value.length]));
   }
@@ -799,13 +804,15 @@ function mount(el,lesson,o={}){
     const keys=Object.keys(l.ans||{}),was=flow.slice(0,Math.max(0,flow.indexOf(l.step))).filter(x=>keys.some(k=>k.startsWith(x+'.'))||keys.length&&['kirish','ozim','nutq'].includes(x));
     if(was.length)store('_yol',{seen:was});
   }
-  more=isDrill(slug)&&!!load('_yol').more;
+  /* Qo'shimcha mashq faqat sahifa yangilanganda davom etadi (unmount bo'lmaydi). Boshqa bosqich ochilsa, qolgan bayroq o'chadi */
+  if(load('_yol').more){if(isDrill(slug))more=true;else endMore()}
   if(l.step!==slug)place(slug,load(slug).pos);
   open(slug);
   if(o.step&&slug!==o.step)opt.onStep?.(slug); // bu darsda yo'q bosqich so'ralgan
 }
 function unmount(){
   if(!root)return;
+  if(more)endMore(); // Orqaga tugmasi yoki boshqa manzil: qo'shimcha mashq tashlab ketildi
   leaveStep();RuSpeech.free?.();
   if(typeof offSpeech==='function')offSpeech();
   root.removeEventListener('click',onClick);root.removeEventListener('input',onInput);root.removeEventListener('mousedown',onDown);

@@ -329,6 +329,23 @@ describe("qoida va so'zlar ekranlari", () => {
     expect($(app, '.ru-lets')).toBeTruthy();
   });
 
+  it("raqam bilan xato javob berilsa fokus joriy savolda qoladi, to'g'risida keyingisiga o'tadi", async () => {
+    for (const s of ['kirish', 'qoida']) {
+      const app = await open(s), q = k => item(app, k).querySelector('.ru-check-q'), right = s === 'kirish' ? L.intro.find[0].a : L.rules[0].checks[0].a, on = () => app.document.activeElement;
+      for (const from of [() => on().blur(), () => $(app, '.ru-stage h1').focus(), () => q(0).focus()]) {
+        from(); press(app, String((right ? 0 : 1) + 1));
+        expect([s, item(app, 0).className, on() === q(0)]).toEqual([s, 'ru-check is-now', true]);
+      }
+      pick(app, right ? 0 : 1); expect(on() === app.document.body).toBe(false);
+      press(app, String(right + 1)); expect([s, on() === q(1)]).toEqual([s, true]);
+    }
+    const app = await open('sozlar'); main(app);
+    app.document.activeElement.blur();
+    const w = L.words.find(x => plain(x.ru) === plain($(app, '.is-now .ru-ask').textContent)), k = $$(app, '.ru-check.is-now .option').findIndex(o => o.textContent !== w.uz);
+    press(app, String(k + 1)); // bu yerda bitta urinish: fokus keyingi savolga
+    expect([item(app, 0).className, app.document.activeElement === item(app, 1).querySelector('.ru-check-q')]).toEqual(['ru-check is-bad', true]);
+  });
+
   it("so'zlar: ro'yxat hamma ma'lumot bilan, keyin bitta sahifada 4 savol; javob faqat savoldan yoziladi", async () => {
     const app = await open('sozlar', { voice: true }), asked = [];
     expect($$(app, '.ru-words > li')).toHaveLength(4);
@@ -414,6 +431,12 @@ async function big(slug, set = '') {
   return app;
 }
 const remount = (app, slug) => app.run(`RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'${slug}',onExit(){window.__left=1}})`);
+/* Sahifa yangilandi: RuLesson.unmount bo'lmaydi, faqat localStorage qoladi */
+async function refresh(app, slug) {
+  app = await app.reopen({ hash: '#bosh' }); await app.advance(3000);
+  app.window.__S = JSON.stringify(BIG); remount(app, slug);
+  return app;
+}
 const DRILLED = Object.fromEntries(CORE.map(k => [bigAll[k].key, '1']));
 const answers = o => Object.entries(o).map(([k, v]) => `RuState.answer(6,'${k}','${v}')`).join(';');
 
@@ -447,13 +470,13 @@ describe("qo'shimcha mashq", () => {
   });
 
   it("qolgan savollar o'z kaliti bilan yoziladi, darsdagi joy o'zgarmaydi, sahifa yangilansa davom etadi", async () => {
-    const app = await big('mashq', answers(DRILLED) + ";RuState.draft(6,'mashq',{z:3,pos:14,v:{},miss:[]});RuState.draft(6,'zanjir',{z:3,pos:3,v:{}});RuState.setStep(6,'zanjir',3)");
+    let app = await big('mashq', answers(DRILLED) + ";RuState.draft(6,'mashq',{z:3,pos:14,v:{},miss:[]});RuState.draft(6,'zanjir',{z:3,pos:3,v:{}});RuState.setStep(6,'zanjir',3)");
     remount(app, 'zanjir'); act(app, 'more'); await app.advance(300);
     expect([step(app), num(app), state(app).step]).toEqual(['mashq', '1 / 10', 'ozim']);
     const rest = bigAll.filter((_, k) => !CORE.includes(k));
     solve(app, rest[0], false); main(app);
     expect(state(app).ans[rest[0].key]).toBe('2');
-    remount(app, 'mashq'); expect(num(app)).toBe('2 / 11'); // xatosi oxirida qaytadi
+    app = await refresh(app, 'mashq'); expect(num(app)).toBe('2 / 11'); // xatosi oxirida qaytadi
     for (const x of [...rest.slice(1), rest[0]]) { solve(app, x); main(app); }
     expect(step(app)).toBe('zanjir');
     chainSteps(app, BIG.chain[1]); chainSteps(app, BIG.chain[2]);
@@ -472,6 +495,21 @@ describe("qo'shimcha mashq", () => {
     $$(app, '.ru-line li button')[4].click(); await app.advance(300);
     expect([nowOn(app), state(app).done]).toEqual(['Test', true]);
     remount(app, 'mashq'); expect(num(app)).toBe('1 / 14'); // oddiy mashq, qo'shimcha emas
+  });
+
+  it("Orqaga yoki boshqa manzil bilan tashlab ketilsa, keyin oddiy mashq yangilanganda ham oddiyligicha", async () => {
+    const seen = app => JSON.parse(app.run("JSON.stringify(RuState.draft(6,'_yol'))"));
+    let app = await big('natija', answers(DRILLED) + ";RuState.draft(6,'test',{pos:0,v:{},score:90});RuState.finish(6,90)");
+    act(app, 'more'); await app.advance(300);
+    expect(seen(app).more).toBe(1);
+    app.run('RuLesson.unmount()'); expect(seen(app).more).toBeUndefined(); // Orqaga: router darsni yopadi
+    remount(app, 'mashq'); expect(num(app)).toBe('1 / 14');
+    app = await refresh(app, 'mashq'); expect(num(app)).toBe('1 / 14');
+    // Sahifa qo'shimcha mashq o'rtasida yopilgan, keyin boshqa bosqich ochilgan
+    remount(app, 'natija'); act(app, 'more'); await app.advance(300);
+    app = await refresh(app, 'natija'); expect(seen(app).more).toBeUndefined();
+    app = await refresh(app, 'mashq'); expect(num(app)).toBe('1 / 14');
+    expect(app.errors).toEqual([]);
   });
 });
 

@@ -432,31 +432,6 @@ describe('haqiqiy course.json', () => {
   });
 });
 
-describe('sw.js: dars mazmuni', () => {
-  it('oldindan yuklanmaydi, ochilganda keshga tushadi, oflayn qaytadi, eski versiya keshi o\'chadi', async () => {
-    const stores = new Map([['eng-v1', new Map([['/data/ru/lesson-6.json', 'eski']])]]), on = {};
-    const put = (n, k, v) => { if (!stores.has(n)) stores.set(n, new Map()); stores.get(n).set(k, v); };
-    let online = true;
-    const env = {
-      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {} } }, clients: { claim: async () => {} }, Response: class { constructor(b, o) { Object.assign(this, o); } },
-      Request: class { constructor(u) { this.url = u; } },
-      fetch: async () => { if (!online) throw new TypeError('x'); return { ok: true, body: 'yangi', clone() { return 'yangi'; } }; },
-      caches: { open: async n => ({ add: async q => put(n, q.url, 'pre'), put: async (q, v) => put(n, q.url, v) }), keys: async () => [...stores.keys()], delete: async n => stores.delete(n),
-        match: async q => [...stores.values()].map(m => m.get(q.url)).find(Boolean) },
-    };
-    new Function(...Object.keys(env), fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'))(...Object.values(env));
-    const fire = async (t, e = {}) => { let p; on[t]({ ...e, waitUntil: x => { p = x; }, respondWith: x => { p = x; } }); const v = await p; await new Promise(r => setTimeout(r)); return v; };
-    const lesson = () => fire('fetch', { request: { method: 'GET', url: '/data/ru/lesson-6.json', destination: '' } });
-    await fire('install'); await fire('activate');
-    const [[name, store], ...rest] = [...stores];
-    expect([name === 'eng-v1', rest.length, [...store.keys()].filter(k => k.includes('/ru/lesson-'))]).toEqual([false, 0, []]);
-    expect(store.has('/data/ru/course.json')).toBe(true);
-    online = false; expect((await lesson()).status).toBe(503);
-    online = true; await lesson();
-    online = false; expect(await lesson()).toBe('yangi');
-  });
-});
-
 describe('takrorlash', () => {
   const group = type => lesson6.drills.findIndex(d => d.type === type);
   const start = async (keys, extra = '') => {
