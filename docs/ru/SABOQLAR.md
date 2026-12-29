@@ -39,3 +39,6 @@
 37. **B1 voqea faktlari:** to'liq chiziq B1-DASTUR.md da. Yangi odam bitta: Фарру́х, muhandis (инжене́р), Toshkentdan. Madina (Alining opasi) u bilan 54 da dengizda tanishadi, 59 da to'yga qaror, to'y 68 da (may). Moskvadagi rahbar И́горь Петро́вич ("вы"). 66 da Aliga Moskvaga ko'chish taklif qilinadi, 68 da u Toshkentda qoladi (bo'lim boshlig'i).
 38. **Muqobil javoblar (tekshirgichdan):** alt ga qo'shing: "Что́бы ..." (Для того́ что́бы o'rnida), "бу́дто" (как бу́дто), "я" tushgan "Чем бо́льше чита́ю ...", "подожда́ть" (пришло́сь ждать).
 39. **Majburiy qism:** ekranda har guruhdan birinchi 2 savol (choice va "Ruscha ayting" dan 3) va 1-zanjir majburiy, qolgani ixtiyoriy. Eng muhim va bir-biridan farqli savollar guruh boshida tursin.
+
+40. **B1 faktlari (49-58):** 49: Ali yozda dengizga bormoqchi; 50: may oxiri, Sergey kasal, Ali uning o'rniga ishlaydi; 51: Turkiya, plyajgacha piyoda 20 daqiqa; 52: Igor Petrovich bilan uchrashuv jumadan seshanbaga, soat 10 ga ko'chdi (juma kuni ta'til boshlanadi); 53: reys bo'ron tufayli 5 soat kechikdi; 54: dengizda bir hafta, Farrux 5 yildan beri muhandis; 57: sentabr, Farrux daryoni suzib o'tdi, Ali yomon suzadi; 58: Ali va Sergey "вы", ro'yxat juma kuniga.
+41. **Erkin javob:** `keys` yetmaydi, `heard` biror `alt` ga 50% o'xshashlikni ham so'raydi: `alt` ga qisqa javoblar ham kirsin ("Не бо́йся, поезжа́й!").
