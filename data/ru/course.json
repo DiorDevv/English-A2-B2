@@ -322,7 +322,7 @@
      "uz": "Do'stlar ko'p",
      "rule": "Ko'plikda \"-ning\" va son bilan: -ов, -ей",
      "can": "Miqdorni aytasiz, bozorda bemalol gaplashasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 32,
@@ -330,7 +330,7 @@
      "uz": "Keldi va ketdi",
      "rule": "Yo'l fe'llari: при-, у-",
      "can": "Kim keldi, kim ketdi, aytasiz va kutib olasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 33,

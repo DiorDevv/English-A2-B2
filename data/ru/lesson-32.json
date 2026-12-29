@@ -1,0 +1,1736 @@
+{
+ "id": 32,
+ "level": "A2",
+ "title": "Пришёл и ушёл",
+ "uz": "Keldi va ketdi",
+ "minutes": 45,
+ "goals": [
+  "Kim keldi, kim ketdi, kim uchib keldi, aniq aytasiz",
+  "“Keldi va shu yerda” bilan “kelib ketdi” ni farqlaysiz",
+  "Aeroportda mehmon kutib olasiz: reys, bagaj, kechikish"
+ ],
+ "intro": {
+  "scene": "Oktabr oxiri. Annaning onasi Moskvadan uchib kelyapti. Ali va Anna aeroportda kutishyapti.",
+  "lines": [
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А́нна, твоя́ ма́ма уже́ {при}лете́ла?",
+    "uz": "Anna, onang uchib keldimi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Нет ещё. Рейс [из] Москвы́ заде́рживается.",
+    "uz": "Hali yo'q. Moskvadan reys kechikyapti."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Как жаль! А когда́ она́ {при}лети́т?",
+    "uz": "Attang! Qachon uchib keladi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "В семь часо́в. А где Тиму́р? Он {при}езжа́л?",
+    "uz": "Soat yettida. Timur qani? U keldimi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, {при}езжа́л, но уже́ {у}е́хал. У него́ мно́го рабо́ты.",
+    "uz": "Ha, kelgan edi, lekin ketib bo'ldi. Uning ishi ko'p."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Поня́тно. Ма́ма {при}лети́т ненадо́лго, на ме́сяц.",
+    "uz": "Tushunarli. Onam qisqa muddatga, bir oyga keladi."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Смотри́, самолёт уже́ {при}лете́л! Вот пассажи́ры.",
+    "uz": "Qara, samolyot uchib keldi! Ana yo'lovchilar."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Вот она́! Ма́ма, мы здесь!",
+    "uz": "Ana u! Oyi, biz shu yerdamiz!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Прилете́ла”, “прилете́л”, “приезжа́л”. Boshidagi при- nimani bildiradi?",
+    "opts": [
+     "ketdi",
+     "yetib keldi",
+     "uchdi"
+    ],
+    "a": 1,
+    "why": "при- = yetib keldi, qanday kelganidan qat'i nazar."
+   },
+   {
+    "q": "“Тиму́р приезжа́л, но уже́ уе́хал”. Timur hozir aeroportdami?",
+    "opts": [
+     "Yo'q",
+     "Ha"
+    ],
+    "a": 0,
+    "why": "уе́хал = ketdi. Boshidagi у- shuni bildiradi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Keldi: пришёл, прие́хал, прилете́л",
+   "uzbek": {
+    "uz": "Anna {kel}di.",
+    "ru": "А́нна {при}шла́.",
+    "note": "O'zbekchada bitta “keldi”. Ruschada qanday kelgani ham ko'rinadi."
+   },
+   "text": "Идти́, е́хать, лете́ть (uchmoq) oldiga при- qo'shilsa, “yetib keldi” bo'ladi. 18-darsda so'z qilib yodlagan прийти́ va прие́хать mana shu qoida. Piyoda kelsa пришёл, ulovda прие́хал, uchib прилете́л. Идти́ o'tgan zamonda boshqacha: шёл, шла, шли.",
+   "table": {
+    "head": [
+     "Qanday?",
+     "Erkak",
+     "Ayol / ko'plik"
+    ],
+    "rows": [
+     [
+      "piyoda",
+      "{при}шёл",
+      "{при}шла́ / {при}шли́"
+     ],
+     [
+      "ulovda",
+      "{при}е́хал",
+      "{при}е́хала / {при}е́хали"
+     ],
+     [
+      "uchib",
+      "{при}лете́л",
+      "{при}лете́ла / {при}лете́ли"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Го́сти уже́ {при}шли́.",
+     "uz": "Mehmonlar allaqachon keldi."
+    },
+    {
+     "ru": "Самолёт {при}лете́л в пять часо́в.",
+     "uz": "Samolyot soat beshda uchib keldi."
+    }
+   ],
+   "warn": "“Я пришёл из Москвы́” desangiz, Moskvadan piyoda kelgan bo'lasiz. Boshqa shahardan: прие́хал yoki прилете́л. Shahar ichida ulov muhim bo'lmasa, пришёл deyaverasiz.",
+   "checks": [
+    {
+     "q": "Мой брат ___ из Самарка́нда на по́езде.",
+     "opts": [
+      "пришёл",
+      "прилете́л",
+      "прие́хал"
+     ],
+     "a": 2,
+     "why": "Poyezd ulov: прие́хал."
+    },
+    {
+     "q": "О́льга на́ша сосе́дка. Она́ ___ к нам пешко́м.",
+     "opts": [
+      "пришла́",
+      "прие́хала",
+      "пришёл"
+     ],
+     "a": 0,
+     "why": "Piyoda (пешко́м) va ayol: пришла́."
+    }
+   ],
+   "say": {
+    "uz": "Do'stlarim Buxorodan keldi.",
+    "a": "Мои́ друзья́ прие́хали из Бухары́.",
+    "alt": [
+     "Мои́ друзья́ прилете́ли из Бухары́.",
+     "Друзья́ прие́хали из Бухары́.",
+     "Друзья́ прилете́ли из Бухары́.",
+     "Из Бухары́ прие́хали мои́ друзья́.",
+     "Из Бухары́ прилете́ли мои́ друзья́.",
+     "Ко мне прие́хали друзья́ из Бухары́.",
+     "Мои́ друзья́ из Бухары́ прие́хали."
+    ],
+    "why": "Boshqa shahardan, demak ulovda: прие́хали. Samolyotda bo'lsa прилете́ли."
+   }
+  },
+  {
+   "title": "Ketdi, endi yo'q: ушёл, уе́хал",
+   "uzbek": {
+    "uz": "U {ket}di.",
+    "ru": "Он {у}шёл.",
+    "note": "у- va при- bir-biriga teskari: пришёл keldi, ушёл ketdi."
+   },
+   "text": "у- odam ketganini va endi bu yerda yo'qligini bildiradi. Пошёл boshqacha: yo'lga chiqdi, muhimi qayergaligi. Borib qaytgan bo'lsa, 14-darsdagi ходи́л, е́здил. O'zbekchada “ketdi”, “bordi” deganda shu uchtasini ajratib oling.",
+   "table": {
+    "head": [
+     "Vaziyat",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ketdi, endi yo'q",
+      "он {у}шёл"
+     ],
+     [
+      "ulovda ketdi, endi yo'q",
+      "он {у}е́хал"
+     ],
+     [
+      "uchib ketdi",
+      "он {у}лете́л"
+     ],
+     [
+      "do'konga yo'l oldi",
+      "он пошёл в магази́н"
+     ],
+     [
+      "do'konga borib keldi",
+      "он ходи́л в магази́н"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Тиму́ра нет, он уже́ {у}шёл.",
+     "uz": "Timur yo'q, u allaqachon ketdi."
+    },
+    {
+     "ru": "Сосе́ди {у}е́хали в дере́вню.",
+     "uz": "Qo'shnilar qishloqqa ketishgan."
+    }
+   ],
+   "warn": "“Kecha kinoga bordim” ni “вчера́ я ушёл в кино́” demang: siz borib qaytgansiz, demak ходи́л в кино́.",
+   "checks": [
+    {
+     "q": "А́нны нет до́ма, она́ ___ на рабо́ту.",
+     "opts": [
+      "пришёл",
+      "ушла́",
+      "ушёл"
+     ],
+     "a": 1,
+     "why": "Anna uyda yo'q, ketgan: ушла́."
+    },
+    {
+     "q": "Он ___ в Росси́ю и сейча́с живёт там.",
+     "opts": [
+      "уе́хал",
+      "е́здил",
+      "уе́дет"
+     ],
+     "a": 0,
+     "why": "Qaytmagan, hozir ham o'sha yerda: уе́хал."
+    }
+   ],
+   "say": {
+    "uz": "Mehmonlar allaqachon ketdi.",
+    "a": "Го́сти уже́ ушли́.",
+    "alt": [
+     "Го́сти уже́ уе́хали.",
+     "Го́сти уже́ улете́ли.",
+     "Го́сти ушли́ уже́.",
+     "Го́сти уе́хали уже́.",
+     "Уже́ ушли́ го́сти.",
+     "Уже́ уе́хали го́сти."
+    ],
+    "why": "Ketishdi va endi yo'q: ушли́. Mashinada bo'lsa уе́хали."
+   }
+  },
+  {
+   "title": "Bir marta va har doim: прийти́, приходи́ть",
+   "uzbek": {
+    "uz": "har kuni {kela}di",
+    "ru": "ка́ждый день {прихо́дит}",
+    "note": "O'zbekchada “keldi” va “keladi” bitta so'zdan. Ruschada ular ikki xil fe'l."
+   },
+   "text": "17-darsdagi mantiq: bir martalik natija va takror ikki xil fe'l. Takror, odat yoki jadval bo'lsa, ikkinchi ustundan oling. Hozirgi zamon ham faqat undan yasaladi: я прихожу́, он прихо́дит, она́ приезжа́ет, самолёт прилета́ет.",
+   "table": {
+    "head": [
+     "Bir marta",
+     "Har doim, odatda"
+    ],
+    "rows": [
+     [
+      "прийти́",
+      "приход{и́ть}"
+     ],
+     [
+      "уйти́",
+      "уход{и́ть}"
+     ],
+     [
+      "прие́хать",
+      "приезж{а́ть}"
+     ],
+     [
+      "уе́хать",
+      "уезж{а́ть}"
+     ],
+     [
+      "прилете́ть",
+      "прилет{а́ть}"
+     ],
+     [
+      "улете́ть",
+      "улет{а́ть}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "А́нна всегда́ {прихо́дит} во́время.",
+     "uz": "Anna doim o'z vaqtida keladi."
+    },
+    {
+     "ru": "Роди́тели ча́сто {приезжа́ют} в Ташке́нт.",
+     "uz": "Ota-onam Toshkentga tez-tez keladi."
+    }
+   ],
+   "warn": "“Он ка́ждый день пришёл” xato: прихо́дит (o'tganda приходи́л). “Kelyapman, yo'ldaman” esa я иду́ yoki я е́ду, прихожу́ emas.",
+   "checks": [
+    {
+     "q": "Я всегда́ ___ на рабо́ту в во́семь часо́в.",
+     "opts": [
+      "прихожу́",
+      "приду́",
+      "пришёл"
+     ],
+     "a": 0,
+     "why": "всегда́ = odat: прихожу́."
+    },
+    {
+     "q": "Вчера́ самолёт ___ по́здно.",
+     "opts": [
+      "прилета́ет",
+      "прилети́т",
+      "прилете́л"
+     ],
+     "a": 2,
+     "why": "Kecha, bir marta: прилете́л."
+    }
+   ],
+   "say": {
+    "uz": "Timur har kuni soat oltida ketadi.",
+    "a": "Тиму́р ка́ждый день ухо́дит в шесть часо́в.",
+    "alt": [
+     "Тиму́р ка́ждый день уезжа́ет в шесть часо́в.",
+     "Ка́ждый день Тиму́р ухо́дит в шесть часо́в.",
+     "Ка́ждый день Тиму́р уезжа́ет в шесть часо́в.",
+     "Тиму́р ухо́дит ка́ждый день в шесть часо́в.",
+     "Тиму́р уезжа́ет ка́ждый день в шесть часо́в.",
+     "Тиму́р ухо́дит в шесть часо́в ка́ждый день.",
+     "Тиму́р уезжа́ет в шесть часо́в ка́ждый день.",
+     "Тиму́р ка́ждый день ухо́дит в шесть.",
+     "Тиму́р ка́ждый день уезжа́ет в шесть."
+    ],
+    "why": "Har kuni: ухо́дит. Mashinada bo'lsa уезжа́ет."
+   }
+  },
+  {
+   "title": "Keldi yoki kelib ketdi: пришёл, приходи́л",
+   "uzbek": {
+    "uz": "Timur {kelib ketdi}.",
+    "ru": "Тиму́р {приходи́л}.",
+    "note": "O'zbekchada “keldi” ikkalasiga ham to'g'ri keladi, ruschada bittasini tanlash shart."
+   },
+   "text": "O'zingizga bitta savol bering: u hozir shu yerdami? Ha bo'lsa, пришёл: keldi va shu yerda. Yo'q bo'lsa, приходи́л: keldi, lekin qaytib ketdi. Bu 14-darsdagi е́здил (borib keldim) kabi. Прие́хал va приезжа́л ham xuddi shunday.",
+   "table": {
+    "head": [
+     "Vaziyat",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Eshik ochildi, Timur xonada.",
+      "Тиму́р {пришёл}."
+     ],
+     [
+      "Timur keldi, sizni topmay ketdi.",
+      "Тиму́р {приходи́л}."
+     ],
+     [
+      "Onam keldi, hozir biznikida.",
+      "Ма́ма {прие́хала}."
+     ],
+     [
+      "Onam yozda keldi va qaytdi.",
+      "Ма́ма {приезжа́ла} ле́том."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ма́стер {пришёл}, он на ку́хне.",
+     "uz": "Usta keldi, u oshxonada."
+    },
+    {
+     "ru": "У́тром {приходи́л} твой друг, он спра́шивал о тебе́.",
+     "uz": "Ertalab do'sting kelib ketdi, seni so'radi."
+    }
+   ],
+   "warn": "Mehmon uyda o'tirgan bo'lsa, “он приходи́л” demang: u ketgan deb tushuniladi. Voqealarni ketma-ket aytganda esa ketgan odamga ham пришёл: он пришёл, поу́жинал и ушёл.",
+   "checks": [
+    {
+     "q": "Врач ___, он сейча́с в ко́мнате.",
+     "opts": [
+      "приходи́л",
+      "пришёл"
+     ],
+     "a": 1,
+     "why": "Hozir shu yerda: пришёл."
+    },
+    {
+     "q": "Siz uyda yo'q edingiz, qo'shni ayol kelib ketdi:",
+     "opts": [
+      "Сосе́дка приходи́ла.",
+      "Сосе́дка пришла́."
+     ],
+     "a": 0,
+     "why": "Keldi va ketdi: приходи́ла."
+    }
+   ],
+   "say": {
+    "uz": "Kecha mening amakivachcham kelib ketdi.",
+    "a": "Вчера́ приходи́л мой двою́родный брат.",
+    "alt": [
+     "Вчера́ приезжа́л мой двою́родный брат.",
+     "Вчера́ мой двою́родный брат приходи́л.",
+     "Вчера́ мой двою́родный брат приезжа́л.",
+     "Мой двою́родный брат приходи́л вчера́.",
+     "Мой двою́родный брат приезжа́л вчера́.",
+     "Мой двою́родный брат вчера́ приходи́л.",
+     "Мой двою́родный брат вчера́ приезжа́л.",
+     "Вчера́ ко мне приходи́л мой двою́родный брат.",
+     "Вчера́ ко мне приезжа́л мой двою́родный брат.",
+     "Вчера́ приходи́л двою́родный брат.",
+     "Вчера́ приходи́ла моя́ двою́родная сестра́.",
+     "Вчера́ приезжа́ла моя́ двою́родная сестра́.",
+     "Вчера́ моя́ двою́родная сестра́ приходи́ла."
+    ],
+    "why": "Hozir u yo'q: приходи́л. Boshqa shahardan bo'lsa приезжа́л."
+   }
+  },
+  {
+   "title": "Kelaman, ketaman: приду́, уйду́, прилечу́",
+   "uzbek": {
+    "uz": "Ertaga {kela}man.",
+    "ru": "За́втра {приду́}.",
+    "note": "Ruschada kelasi zamon bitta so'z: бу́ду kerak emas."
+   },
+   "text": "приду́ va прие́ду 18-darsdan tanish, yonidagilar ham xuddi shunday tuslanadi. прийти́ da й tushadi (приду́), уйти́ da qoladi (уйду́). Uchish -ишь guruhidan, faqat “я” da т → ч: прилечу́, прилети́шь.",
+   "table": {
+    "head": [
+     "Fe'l",
+     "я",
+     "он, она́"
+    ],
+    "rows": [
+     [
+      "прийти́",
+      "{прид}у́",
+      "{прид}ёт"
+     ],
+     [
+      "уйти́",
+      "{уйд}у́",
+      "{уйд}ёт"
+     ],
+     [
+      "прие́хать",
+      "{прие́д}у",
+      "{прие́д}ет"
+     ],
+     [
+      "уе́хать",
+      "{уе́д}у",
+      "{уе́д}ет"
+     ],
+     [
+      "прилете́ть",
+      "{прилеч}у́",
+      "{прилет}и́т"
+     ],
+     [
+      "улете́ть",
+      "{улеч}у́",
+      "{улет}и́т"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {уйду́} по́сле обе́да.",
+     "uz": "Men tushlikdan keyin ketaman."
+    },
+    {
+     "ru": "Когда́ ты {прилети́шь}?",
+     "uz": "Qachon uchib kelasan?"
+    }
+   ],
+   "warn": "“Я бу́ду прийти́” xato: я приду́. “прийду́” ham yozilmaydi.",
+   "checks": [
+    {
+     "q": "За́втра тури́сты ___ домо́й.",
+     "opts": [
+      "уе́дут",
+      "уе́дет",
+      "уе́хали"
+     ],
+     "a": 0,
+     "why": "Ertaga, ular: уе́дут."
+    },
+    {
+     "q": "Ма́ма ___ за́втра на самолёте.",
+     "opts": [
+      "прилете́ла",
+      "прилечу́",
+      "прилети́т"
+     ],
+     "a": 2,
+     "why": "Ertaga, u: прилети́т."
+    }
+   ],
+   "say": {
+    "uz": "Men dushanba kuni ketaman.",
+    "a": "Я уе́ду в понеде́льник.",
+    "alt": [
+     "Я улечу́ в понеде́льник.",
+     "Я уйду́ в понеде́льник.",
+     "Я уезжа́ю в понеде́льник.",
+     "В понеде́льник я уе́ду.",
+     "В понеде́льник я улечу́.",
+     "В понеде́льник я уйду́.",
+     "В понеде́льник я уезжа́ю.",
+     "Я в понеде́льник уе́ду.",
+     "Я в понеде́льник улечу́.",
+     "Я в понеде́льник уезжа́ю.",
+     "Уе́ду в понеде́льник.",
+     "Улечу́ в понеде́льник.",
+     "Я улета́ю в понеде́льник.",
+     "В понеде́льник я улета́ю."
+    ],
+    "why": "уе́хать → я уе́ду. Aniq reja bo'lsa, уезжа́ю ham deyishadi."
+   }
+  },
+  {
+   "title": "Qayerdan, qayerga, kimga?",
+   "uzbek": {
+    "uz": "Onam{ning oldiga} keldim.",
+    "ru": "Я прие́хал [к] мо{е́й} ма́м{е}.",
+    "note": "Joyga в yoki на, odamga esa к (29-dars)."
+   },
+   "text": "“Keldi” va “ketdi” yonida deyarli doim qayerdan yoki qayerga bo'ladi. Uchta juftni eslang: в bo'lsa из, на bo'lsa с, к bo'lsa от. Birinchisi qayerga, ikkinchisi qayerdan. Joy o'z juftini ikkala tomonda ham saqlaydi.",
+   "table": {
+    "head": [
+     "Qayerga? Kimga?",
+     "Qayerdan? Kimdan?"
+    ],
+    "rows": [
+     [
+      "[в] Москв{у́}",
+      "[из] Москв{ы́}"
+     ],
+     [
+      "[на] рабо́т{у}",
+      "[с] рабо́т{ы}"
+     ],
+     [
+      "[к] врач{у́}",
+      "[от] врач{а́}"
+     ],
+     [
+      "[к] мо{е́й} ма́м{е}",
+      "[от] мо{е́й} ма́м{ы}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Она́ пришла́ [с] рабо́т{ы} по́здно.",
+     "uz": "U ishdan kech keldi."
+    },
+    {
+     "ru": "Мы прие́хали [к] на́ш{ей} ба́бушк{е}.",
+     "uz": "Biz buvimiznikiga keldik."
+    }
+   ],
+   "warn": "“пришёл из рабо́ты” xato: на рабо́ту, demak с рабо́ты. “прие́хал в ма́му” ham xato: odamga к.",
+   "checks": [
+    {
+     "q": "Сестра́ пришла́ ___ ры́нка.",
+     "opts": [
+      "из",
+      "с",
+      "от"
+     ],
+     "a": 1,
+     "why": "на ры́нок, demak с ры́нка."
+    },
+    {
+     "q": "Го́сти прие́хали ___.",
+     "opts": [
+      "к моему́ бра́ту",
+      "в моего́ бра́та",
+      "на моего́ бра́та"
+     ],
+     "a": 0,
+     "why": "Odamga: к моему́ бра́ту."
+    }
+   ],
+   "say": {
+    "uz": "Men shifokordan keldim.",
+    "a": "Я пришёл от врача́.",
+    "alt": [
+     "Я пришла́ от врача́.",
+     "Я прие́хал от врача́.",
+     "Я прие́хала от врача́.",
+     "Пришёл от врача́.",
+     "Пришла́ от врача́.",
+     "Я от врача́ пришёл.",
+     "Я от врача́ пришла́.",
+     "Я от врача́."
+    ],
+    "why": "Odamdan: от врача́. Ayol aytsa пришла́."
+   }
+  }
+ ],
+ "sets": [
+  "Keldi, ketdi",
+  "Aeroportda",
+  "Kutib olish",
+  "Safar"
+ ],
+ "words": [
+  {
+   "ru": "приходи́ть",
+   "uz": "kelmoq (piyoda, har safar)",
+   "g": "v",
+   "form": "я прихожу́, он {прихо́дит}",
+   "set": 1,
+   "ex": {
+    "ru": "Он всегда́ {прихо́дит} по́здно.",
+    "uz": "U doim kech keladi."
+   }
+  },
+  {
+   "ru": "приезжа́ть",
+   "uz": "kelmoq (ulovda, har safar)",
+   "g": "v",
+   "form": "я приезжа́ю, он {приезжа́ет}",
+   "set": 1,
+   "ex": {
+    "ru": "Ба́бушка {приезжа́ет} ка́ждое ле́то.",
+    "uz": "Buvim har yozda keladi."
+   }
+  },
+  {
+   "ru": "уйти́",
+   "uz": "ketmoq (piyoda, bir marta)",
+   "g": "v",
+   "form": "он {у}шёл, я {уйду́}; har safar: уходи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Дире́ктор уже́ {у}шёл.",
+    "uz": "Direktor allaqachon ketdi."
+   }
+  },
+  {
+   "ru": "уе́хать",
+   "uz": "ketmoq (ulovda, bir marta)",
+   "g": "v",
+   "form": "он {у}е́хал, я {уе́ду}; har safar: уезжа́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Они́ {у}е́хали в Казахста́н.",
+    "uz": "Ular Qozog'istonga ketishdi."
+   }
+  },
+  {
+   "ru": "прилете́ть",
+   "uz": "uchib kelmoq (bir marta)",
+   "g": "v",
+   "form": "он {при}лете́л, я {прилечу́}; har safar: прилета́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Мы {при}лете́ли но́чью.",
+    "uz": "Biz tunda uchib keldik."
+   }
+  },
+  {
+   "ru": "улете́ть",
+   "uz": "uchib ketmoq (bir marta)",
+   "g": "v",
+   "form": "он {у}лете́л, я {улечу́}; har safar: улета́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Самолёт уже́ {у}лете́л!",
+    "uz": "Samolyot uchib ketdi!"
+   }
+  },
+  {
+   "ru": "лете́ть",
+   "uz": "uchmoq (hozir, bir tomonga)",
+   "g": "v",
+   "form": "я лечу́, он лети́т; doim: лета́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Сейча́с мы лети́м в Москву́.",
+    "uz": "Hozir biz Moskvaga uchyapmiz."
+   }
+  },
+  {
+   "ru": "рейс",
+   "uz": "reys",
+   "g": "m",
+   "form": "мно́го ре́йсов",
+   "set": 2,
+   "ex": {
+    "ru": "Наш рейс в де́вять часо́в.",
+    "uz": "Reysimiz soat to'qqizda."
+   }
+  },
+  {
+   "ru": "бага́ж",
+   "uz": "bagaj",
+   "g": "m",
+   "form": "нет багажа́",
+   "set": 2,
+   "ex": {
+    "ru": "Где мо́жно взять бага́ж?",
+    "uz": "Bagajni qayerdan olsa bo'ladi?"
+   }
+  },
+  {
+   "ru": "чемода́н",
+   "uz": "chamadon",
+   "g": "m",
+   "form": "мно́го чемода́нов",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то не мой чемода́н.",
+    "uz": "Bu mening chamadonim emas."
+   }
+  },
+  {
+   "ru": "рюкза́к",
+   "uz": "ryukzak",
+   "g": "m",
+   "form": "с рюкзако́м",
+   "set": 2,
+   "ex": {
+    "ru": "Мой па́спорт в рюкзаке́.",
+    "uz": "Pasportim ryukzakda."
+   }
+  },
+  {
+   "ru": "поса́дка",
+   "uz": "samolyotga chiqish; qo'nish",
+   "g": "f",
+   "form": "поса́дка на рейс",
+   "set": 2,
+   "ex": {
+    "ru": "Поса́дка начина́ется в шесть часо́в.",
+    "uz": "Samolyotga chiqish soat oltida boshlanadi."
+   }
+  },
+  {
+   "ru": "тамо́жня",
+   "uz": "bojxona",
+   "g": "f",
+   "form": "на тамо́жне",
+   "set": 2,
+   "ex": {
+    "ru": "На тамо́жне больша́я о́чередь.",
+    "uz": "Bojxonada navbat katta."
+   }
+  },
+  {
+   "ru": "ви́за",
+   "uz": "viza",
+   "g": "f",
+   "form": "нет ви́зы",
+   "set": 2,
+   "ex": {
+    "ru": "Вам нужна́ ви́за?",
+    "uz": "Sizga viza kerakmi?"
+   }
+  },
+  {
+   "ru": "пассажи́р",
+   "uz": "yo'lovchi",
+   "g": "m",
+   "form": "мно́го пассажи́ров",
+   "set": 2,
+   "ex": {
+    "ru": "В самолёте сто пассажи́ров.",
+    "uz": "Samolyotda yuzta yo'lovchi bor."
+   }
+  },
+  {
+   "ru": "встреча́ть",
+   "uz": "kutib olmoq",
+   "g": "v",
+   "form": "я встреча́ю; bir marta: встре́тить, я встре́чу",
+   "set": 3,
+   "ex": {
+    "ru": "Кто вас встреча́ет?",
+    "uz": "Sizni kim kutib oladi?"
+   }
+  },
+  {
+   "ru": "провожа́ть",
+   "uz": "kuzatib qo'ymoq",
+   "g": "v",
+   "form": "я провожа́ю; bir marta: проводи́ть, я провожу́",
+   "set": 3,
+   "ex": {
+    "ru": "Сын провожа́ет меня́ на вокза́л.",
+    "uz": "O'g'lim meni vokzalga kuzatib qo'yadi."
+   }
+  },
+  {
+   "ru": "опозда́ть",
+   "uz": "kechikmoq (bir marta)",
+   "g": "v",
+   "form": "я опозда́ю, он опозда́л; jufti опа́здывать",
+   "set": 3,
+   "ex": {
+    "ru": "Я опозда́л на по́езд!",
+    "uz": "Men poyezdga kechikdim!"
+   }
+  },
+  {
+   "ru": "заде́рживаться",
+   "uz": "kechikmoq, ushlanib qolmoq",
+   "g": "v",
+   "form": "он заде́рживается; bir marta: задержа́ться",
+   "set": 3,
+   "ex": {
+    "ru": "Наш рейс заде́рживается.",
+    "uz": "Reysimiz kechikyapti."
+   }
+  },
+  {
+   "ru": "во́время",
+   "uz": "o'z vaqtida",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "По́езд прие́хал во́время.",
+    "uz": "Poyezd o'z vaqtida keldi."
+   }
+  },
+  {
+   "ru": "прибы́тие",
+   "uz": "yetib kelish (jadvalda)",
+   "g": "n",
+   "form": "вре́мя прибы́тия",
+   "set": 3,
+   "ex": {
+    "ru": "Прибы́тие по́езда в пять часо́в.",
+    "uz": "Poyezdning kelishi soat beshda."
+   }
+  },
+  {
+   "ru": "отправле́ние",
+   "uz": "jo'nash (jadvalda)",
+   "g": "n",
+   "form": "вре́мя отправле́ния",
+   "set": 3,
+   "ex": {
+    "ru": "Отправле́ние че́рез де́сять мину́т.",
+    "uz": "Jo'nashga o'n daqiqa qoldi."
+   }
+  },
+  {
+   "ru": "пое́здка",
+   "uz": "safar",
+   "g": "f",
+   "form": "по́сле пое́здки",
+   "set": 4,
+   "ex": {
+    "ru": "Как была́ пое́здка?",
+    "uz": "Safar qanday o'tdi?"
+   }
+  },
+  {
+   "ru": "командиро́вка",
+   "uz": "xizmat safari",
+   "g": "f",
+   "form": "в командиро́вке",
+   "set": 4,
+   "ex": {
+    "ru": "Нача́льник сейча́с в командиро́вке.",
+    "uz": "Boshliq hozir xizmat safarida."
+   }
+  },
+  {
+   "ru": "ро́дина",
+   "uz": "vatan",
+   "g": "f",
+   "form": "на ро́дине",
+   "set": 4,
+   "ex": {
+    "ru": "Моя́ ро́дина — Узбекиста́н.",
+    "uz": "Mening vatanim O'zbekiston."
+   }
+  },
+  {
+   "ru": "грани́ца",
+   "uz": "chegara",
+   "g": "f",
+   "form": "на грани́це",
+   "set": 4,
+   "ex": {
+    "ru": "Мы уже́ на грани́це.",
+    "uz": "Biz allaqachon chegaradamiz."
+   }
+  },
+  {
+   "ru": "за грани́цей",
+   "uz": "chet elda",
+   "g": "-",
+   "form": "qayerga? за грани́цу",
+   "set": 4,
+   "ex": {
+    "ru": "Мой друг живёт за грани́цей.",
+    "uz": "Do'stim chet elda yashaydi."
+   }
+  },
+  {
+   "ru": "навсегда́",
+   "uz": "butunlay",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Они́ уе́хали навсегда́.",
+    "uz": "Ular butunlay ketishdi."
+   }
+  },
+  {
+   "ru": "ненадо́лго",
+   "uz": "qisqa vaqtga",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Я пришёл ненадо́лго.",
+    "uz": "Men qisqa vaqtga keldim."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "O'ylang: keldimi yoki ketdimi? Bir martami yoki doimmi? Hozir shu yerdami?",
+   "items": [
+    {
+     "q": "Дире́ктора нет, он уже́ ___.",
+     "opts": [
+      "пришёл",
+      "ушёл",
+      "прихо́дит"
+     ],
+     "a": 1,
+     "why": "Direktor yo'q, demak ketgan: ушёл."
+    },
+    {
+     "q": "Тури́сты ___ из Аме́рики на самолёте.",
+     "opts": [
+      "прилете́ли",
+      "пришли́",
+      "уйду́т"
+     ],
+     "a": 0,
+     "why": "Samolyotda: прилете́ли."
+    },
+    {
+     "q": "Он ча́сто ___ к нам в го́сти.",
+     "opts": [
+      "придёт",
+      "пришёл",
+      "прихо́дит"
+     ],
+     "a": 2,
+     "why": "ча́сто = takror: прихо́дит."
+    },
+    {
+     "q": "Ма́стера здесь нет. Он ___ вчера́ у́тром.",
+     "opts": [
+      "пришёл",
+      "приходи́л",
+      "придёт"
+     ],
+     "a": 1,
+     "why": "Hozir yo'q, demak keldi va ketdi: приходи́л."
+    },
+    {
+     "q": "Ма́ма пришла́ ___ врача́.",
+     "opts": [
+      "из",
+      "с",
+      "от"
+     ],
+     "a": 2,
+     "why": "Odamdan: от врача́."
+    },
+    {
+     "q": "Е́сли бу́дет вре́мя, я ___ в шесть часо́в.",
+     "opts": [
+      "приду́",
+      "прихожу́",
+      "пришла́"
+     ],
+     "a": 0,
+     "why": "Bir marta, oldinda: приду́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "А́нна уже́ приш___.",
+     "a": "ла",
+     "full": "А́нна уже́ пришла́.",
+     "why": "Ayol: пришла́. Erkak пришёл, ko'plik пришли́."
+    },
+    {
+     "q": "Моя́ сестра́ за́втра уйд___ в шесть часо́в.",
+     "a": "ёт",
+     "full": "Моя́ сестра́ за́втра уйдёт в шесть часо́в.",
+     "why": "она́ → уйдёт, urg'u oxirida."
+    },
+    {
+     "q": "Мы прие́хали к на́ш___ ба́бушке.",
+     "a": "ей",
+     "full": "Мы прие́хали к на́шей ба́бушке.",
+     "why": "29-dars: ayol rodida -ей, к на́шей ба́бушке."
+    },
+    {
+     "q": "Сейча́с самолёты прилета́___ ка́ждый час.",
+     "a": "ют",
+     "full": "Сейча́с самолёты прилета́ют ка́ждый час.",
+     "why": "Ular, hozirgi zamon, takror: прилета́ют."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Qavsdagi so'zga qarab, fe'lni almashtiring va gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Он пришёл в во́семь часо́в. (ка́ждый день)",
+     "uz": "U har kuni soat sakkizda keladi.",
+     "a": "Он ка́ждый день прихо́дит в во́семь часо́в.",
+     "alt": [
+      "Ка́ждый день он прихо́дит в во́семь часо́в.",
+      "Он прихо́дит ка́ждый день в во́семь часо́в.",
+      "Он прихо́дит в во́семь часо́в ка́ждый день."
+     ],
+     "why": "Takror: пришёл → прихо́дит."
+    },
+    {
+     "q": "Го́сти прие́хали. (за́втра)",
+     "uz": "Mehmonlar ertaga keladi.",
+     "a": "Го́сти прие́дут за́втра.",
+     "alt": [
+      "За́втра го́сти прие́дут.",
+      "Го́сти за́втра прие́дут.",
+      "За́втра прие́дут го́сти.",
+      "Го́сти приезжа́ют за́втра.",
+      "За́втра го́сти приезжа́ют."
+     ],
+     "why": "Oldinda, bir marta: прие́дут."
+    },
+    {
+     "q": "Мой брат пришёл. (сестра́)",
+     "uz": "Mening opam keldi.",
+     "a": "Моя́ сестра́ пришла́.",
+     "alt": [
+      "Пришла́ моя́ сестра́."
+     ],
+     "why": "сестра́ = она́: моя́, пришла́."
+    },
+    {
+     "q": "Мы прие́хали в Самарка́нд. (teskarisi)",
+     "uz": "Biz Samarqanddan ketdik.",
+     "a": "Мы уе́хали из Самарка́нда.",
+     "alt": [
+      "Из Самарка́нда мы уе́хали."
+     ],
+     "why": "при- → у-, в → из: уе́хали из Самарка́нда."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bugun men ishdan kech keldim. (erkak)",
+     "a": "Сего́дня я пришёл с рабо́ты по́здно.",
+     "alt": [
+      "Сего́дня я по́здно пришёл с рабо́ты.",
+      "Я сего́дня пришёл с рабо́ты по́здно.",
+      "Я сего́дня по́здно пришёл с рабо́ты.",
+      "Я пришёл сего́дня с рабо́ты по́здно."
+     ],
+     "extra": [
+      "из"
+     ],
+     "why": "на рабо́ту, demak с рабо́ты. Ayol aytsa пришла́."
+    },
+    {
+     "uz": "Reysimiz qachon uchib ketadi?",
+     "a": "Когда́ улети́т наш рейс?",
+     "alt": [
+      "Когда́ наш рейс улети́т?"
+     ],
+     "extra": [
+      "улете́л"
+     ],
+     "why": "Oldinda: улети́т."
+    },
+    {
+     "uz": "Opam xizmat safariga ketdi.",
+     "a": "Моя́ сестра́ уе́хала в командиро́вку.",
+     "alt": [
+      "Уе́хала моя́ сестра́ в командиро́вку.",
+      "Моя́ сестра́ в командиро́вку уе́хала."
+     ],
+     "extra": [
+      "уе́хал"
+     ],
+     "why": "сестра́ = она́: уе́хала. Qayerga? в командиро́вку."
+    },
+    {
+     "uz": "Shifokorga ertaga soat to'qqizda kelaman.",
+     "a": "Я приду́ к врачу́ за́втра в де́вять часо́в.",
+     "alt": [
+      "За́втра в де́вять часо́в я приду́ к врачу́.",
+      "За́втра я приду́ к врачу́ в де́вять часо́в.",
+      "Я за́втра приду́ к врачу́ в де́вять часо́в.",
+      "Я приду́ за́втра в де́вять часо́в к врачу́.",
+      "Я за́втра в де́вять часо́в приду́ к врачу́.",
+      "К врачу́ я приду́ за́втра в де́вять часо́в."
+     ],
+     "extra": [
+      "врача́"
+     ],
+     "why": "Odamga к: к врачу́. Oldinda: приду́."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. Boshida при- keldimi yoki у-?",
+   "items": [
+    {
+     "a": "Ма́ма А́нны улете́ла.",
+     "uz": "Annaning onasi uchib ketdi.",
+     "alt": []
+    },
+    {
+     "a": "Пассажи́ры ждут бага́ж.",
+     "uz": "Yo'lovchilar bagajni kutishyapti.",
+     "alt": []
+    },
+    {
+     "a": "Он приходи́л в три часа́.",
+     "uz": "U soat uchda kelib ketdi.",
+     "alt": []
+    },
+    {
+     "a": "Мы прие́дем к вам в суббо́ту.",
+     "uz": "Biz sizga shanba kuni kelamiz.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Samolyot o'z vaqtida uchib keldi.",
+     "a": "Самолёт прилете́л во́время.",
+     "alt": [
+      "Самолёт во́время прилете́л."
+     ],
+     "why": "самолёт = он: прилете́л."
+    },
+    {
+     "uz": "Men uydan soat yettida ketaman. (har kuni)",
+     "a": "Я ухожу́ из до́ма в семь часо́в.",
+     "alt": [
+      "Я ухожу́ из до́ма ка́ждый день в семь часо́в.",
+      "Я ка́ждый день ухожу́ из до́ма в семь часо́в.",
+      "Ка́ждый день я ухожу́ из до́ма в семь часо́в.",
+      "Я в семь часо́в ухожу́ из до́ма.",
+      "Я уезжа́ю из до́ма в семь часо́в.",
+      "Я ухожу́ из до́ма в семь.",
+      "Я выхожу́ из до́ма в семь часо́в."
+     ],
+     "why": "Har kuni: ухожу́. Uydan = из до́ма."
+    },
+    {
+     "uz": "Biz poyezdga kechikdik.",
+     "a": "Мы опозда́ли на по́езд.",
+     "alt": [
+      "Мы на по́езд опозда́ли."
+     ],
+     "why": "Transportga kechikmoq: опозда́ть на + по́езд."
+    },
+    {
+     "uz": "Qachon ketasiz? (Siz, ulovda)",
+     "a": "Когда́ вы уе́дете?",
+     "alt": [
+      "Когда́ вы уезжа́ете?",
+      "Вы когда́ уе́дете?",
+      "Вы когда́ уезжа́ете?"
+     ],
+     "why": "уе́хать → вы уе́дете. Aniq reja uchun уезжа́ете ham bo'ladi."
+    },
+    {
+     "uz": "Ukam do'stinikiga ketdi.",
+     "a": "Мой мла́дший брат ушёл к дру́гу.",
+     "alt": [
+      "Мой мла́дший брат уе́хал к дру́гу.",
+      "Мой мла́дший брат пошёл к дру́гу.",
+      "Мой мла́дший брат пое́хал к дру́гу.",
+      "Мой брат ушёл к дру́гу.",
+      "Мой брат уе́хал к дру́гу.",
+      "Мой брат пошёл к дру́гу.",
+      "Мой брат пое́хал к дру́гу.",
+      "Мла́дший брат ушёл к дру́гу.",
+      "Мла́дший брат уе́хал к дру́гу.",
+      "Мой мла́дший брат ушёл к своему́ дру́гу.",
+      "Мла́дший брат пошёл к дру́гу.",
+      "Мла́дший брат пое́хал к дру́гу.",
+      "Брат ушёл к дру́гу."
+     ],
+     "why": "Odamga к: к дру́гу. Ketdi va yo'q: ушёл."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Samolyotda yo'lovchilar ko'p.",
+     "a": "В самолёте мно́го пассажи́ров.",
+     "alt": [
+      "Пассажи́ров в самолёте мно́го.",
+      "В самолёте пассажи́ров мно́го."
+     ],
+     "why": "31-dars: мно́го пассажи́ров."
+    },
+    {
+     "uz": "Mening chamadonim senikidan og'irroq.",
+     "a": "Мой чемода́н тяжеле́е, чем твой.",
+     "alt": [
+      "Мой чемода́н тяжеле́е твоего́.",
+      "Мой чемода́н тяжеле́е, чем у тебя́."
+     ],
+     "why": "26-dars: тяжёлый → тяжеле́е, чем твой."
+    },
+    {
+     "uz": "Bizga viza kerak emas.",
+     "a": "Нам не нужна́ ви́за.",
+     "alt": [
+      "Ви́за нам не нужна́.",
+      "Нам ви́за не нужна́."
+     ],
+     "why": "20-dars: ви́за = она́, shuning uchun нужна́."
+    },
+    {
+     "uz": "Safardan keyin men uzoq uxladim.",
+     "a": "По́сле пое́здки я до́лго спал.",
+     "alt": [
+      "По́сле пое́здки я до́лго спала́.",
+      "Я до́лго спал по́сле пое́здки.",
+      "Я до́лго спала́ по́сле пое́здки.",
+      "По́сле пое́здки до́лго спал.",
+      "По́сле пое́здки до́лго спала́.",
+      "Я по́сле пое́здки до́лго спал.",
+      "Я по́сле пое́здки до́лго спала́."
+     ],
+     "why": "16-dars: по́сле + -и. Jarayon: спал, ayol спала́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Ма́ма {при}е́хала.",
+     "uz": "Onam keldi.",
+     "add": "kim? nima qildi? (ulovda)",
+     "alt": [
+      "Моя́ ма́ма прие́хала.",
+      "Прие́хала ма́ма."
+     ]
+    },
+    {
+     "ru": "Ма́ма {при}е́хала [из] Москв{ы́}.",
+     "uz": "Onam Moskvadan keldi.",
+     "add": "qayerdan?",
+     "alt": [
+      "Моя́ ма́ма прие́хала из Москвы́.",
+      "Из Москвы́ прие́хала ма́ма."
+     ]
+    },
+    {
+     "ru": "Вчера́ ма́ма {при}е́хала [из] Москв{ы́}.",
+     "uz": "Kecha onam Moskvadan keldi.",
+     "add": "qachon?",
+     "alt": [
+      "Ма́ма вчера́ прие́хала из Москвы́.",
+      "Вчера́ моя́ ма́ма прие́хала из Москвы́.",
+      "Ма́ма прие́хала из Москвы́ вчера́.",
+      "Вчера́ из Москвы́ прие́хала ма́ма."
+     ]
+    },
+    {
+     "ru": "Вчера́ ма́ма {при}е́хала [из] Москв{ы́}, и мы встреча́ли её на вокза́ле.",
+     "uz": "Kecha onam Moskvadan keldi va biz uni vokzalda kutib oldik.",
+     "add": "siz nima qildingiz? (uni vokzalda kutib oldik)",
+     "alt": [
+      "Ма́ма вчера́ прие́хала из Москвы́, и мы встреча́ли её на вокза́ле.",
+      "Вчера́ моя́ ма́ма прие́хала из Москвы́, и мы встреча́ли её на вокза́ле.",
+      "Вчера́ ма́ма прие́хала из Москвы́, и мы встре́тили её на вокза́ле.",
+      "Вчера́ ма́ма прие́хала из Москвы́, и мы её встре́тили на вокза́ле.",
+      "Вчера́ ма́ма прие́хала из Москвы́, и мы её встреча́ли на вокза́ле."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Тиму́р {у}шёл.",
+     "uz": "Timur ketdi.",
+     "add": "kim? nima qildi?",
+     "alt": [
+      "Ушёл Тиму́р."
+     ]
+    },
+    {
+     "ru": "Тиму́р уже́ {у}шёл.",
+     "uz": "Timur allaqachon ketdi.",
+     "add": "allaqachon",
+     "alt": [
+      "Тиму́р ушёл уже́."
+     ]
+    },
+    {
+     "ru": "Тиму́р уже́ {у}шёл [с] рабо́т{ы}.",
+     "uz": "Timur ishdan allaqachon ketdi.",
+     "add": "qayerdan? (ishdan)",
+     "alt": [
+      "Тиму́р ушёл с рабо́ты уже́.",
+      "Тиму́р с рабо́ты уже́ ушёл."
+     ]
+    },
+    {
+     "ru": "Тиму́р уже́ {у}шёл [с] рабо́т{ы}, но за́втра {придёт} ра́но.",
+     "uz": "Timur ishdan allaqachon ketdi, lekin ertaga erta keladi.",
+     "add": "ertaga-chi? (erta keladi, lekin = но)",
+     "alt": [
+      "Тиму́р уже́ ушёл с рабо́ты, но за́втра он придёт ра́но.",
+      "Тиму́р уже́ ушёл с рабо́ты, но он придёт за́втра ра́но.",
+      "Тиму́р уже́ ушёл с рабо́ты, но за́втра ра́но придёт.",
+      "Тиму́р уже́ ушёл с рабо́ты, но придёт за́втра ра́но."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Ко мне {прихо́дят} друзья́.",
+     "uz": "Oldimga do'stlarim keladi.",
+     "add": "kimga? kim keladi? (har doim)",
+     "alt": [
+      "Друзья́ прихо́дят ко мне.",
+      "Ко мне друзья́ прихо́дят."
+     ]
+    },
+    {
+     "ru": "Ко мне ча́сто {прихо́дят} друзья́.",
+     "uz": "Oldimga do'stlarim tez-tez keladi.",
+     "add": "qanchalik tez-tez?",
+     "alt": [
+      "Друзья́ ча́сто прихо́дят ко мне.",
+      "Ча́сто ко мне прихо́дят друзья́.",
+      "Ко мне друзья́ ча́сто прихо́дят."
+     ]
+    },
+    {
+     "ru": "Ве́чером ко мне ча́сто {прихо́дят} друзья́.",
+     "uz": "Kechqurun oldimga do'stlarim tez-tez keladi.",
+     "add": "qachon? (kechqurun)",
+     "alt": [
+      "Ко мне ве́чером ча́сто прихо́дят друзья́.",
+      "Ве́чером друзья́ ча́сто прихо́дят ко мне.",
+      "Ко мне ча́сто ве́чером прихо́дят друзья́."
+     ]
+    },
+    {
+     "ru": "Ве́чером ко мне ча́сто {прихо́дят} друзья́, потому́ что я живу́ бли́зко.",
+     "uz": "Kechqurun oldimga do'stlarim tez-tez keladi, chunki men yaqin yashayman.",
+     "add": "nega? (men yaqin yashayman)",
+     "alt": [
+      "Ко мне ве́чером ча́сто прихо́дят друзья́, потому́ что я живу́ бли́зко.",
+      "Ве́чером друзья́ ча́сто прихо́дят ко мне, потому́ что я живу́ бли́зко.",
+      "Ве́чером ко мне ча́сто прихо́дят друзья́, потому́ что я бли́зко живу́."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Когда́ вы обы́чно прихо́дите с рабо́ты?",
+   "uz": "Odatda ishdan qachon kelasiz?",
+   "frame": "Я обы́чно прихожу́ с рабо́ты ___.",
+   "hints": [
+    "в шесть часо́в, но иногда́ по́зже",
+    "по́здно, потому́ что у меня́ мно́го рабо́ты"
+   ],
+   "must": [
+    "прихожу"
+   ]
+  },
+  {
+   "ask": "Кто ча́сто прихо́дит к вам в го́сти?",
+   "uz": "Siznikiga tez-tez kim mehmonga keladi?",
+   "frame": "Ко мне ча́сто прихо́дят ___.",
+   "hints": [
+    "мои́ друзья́, потому́ что они́ живу́т бли́зко",
+    "ро́дственники, когда́ у нас пра́здник"
+   ],
+   "must": [
+    "приход"
+   ]
+  },
+  {
+   "ask": "Куда́ вы е́здили в про́шлом году́?",
+   "uz": "O'tgan yili qayerga bordingiz?",
+   "frame": "В про́шлом году́ я ___.",
+   "hints": [
+    "е́здил в Самарка́нд к моему́ дру́гу",
+    "е́здила к мое́й сестре́, когда́ была́ в о́тпуске"
+   ],
+   "must": [
+    "год"
+   ]
+  },
+  {
+   "ask": "Вы ча́сто опа́здываете?",
+   "uz": "Siz tez-tez kechikasizmi?",
+   "frame": "Обы́чно я ___.",
+   "hints": [
+    "прихожу́ во́время, потому́ что встаю́ ра́но",
+    "опа́здываю, потому́ что на доро́ге про́бки"
+   ],
+   "must": [
+    "обычно"
+   ]
+  },
+  {
+   "ask": "Когда́ к вам прие́дут го́сти?",
+   "uz": "Sizga mehmonlar qachon keladi?",
+   "frame": "Го́сти прие́дут ко мне ___.",
+   "hints": [
+    "в суббо́ту, е́сли у них бу́дет вре́мя",
+    "на сле́дующей неде́ле, потому́ что у меня́ день рожде́ния"
+   ],
+   "must": [
+    "приед"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz aeroportdasiz: Annaning onasini kutib olyapsiz. Reys jadvalda ko'rinmayapti, ma'lumot xodimidan so'rayapsiz.",
+  "you": "Siz: Annaning do'stisiz, Anna hozir kafeda.",
+  "bot": "Сотру́дник, aeroport xodimi",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Я вас слу́шаю.",
+    "botUz": "Assalomu alaykum! Eshitaman.",
+    "task": "Salomlashing va so'rang: Moskvadan reys uchib keldimi?",
+    "a": "Здра́вствуйте! Рейс из Москвы́ уже́ прилете́л?",
+    "alt": [
+     "Здра́вствуйте! Самолёт из Москвы́ уже́ прилете́л?",
+     "Здра́вствуйте! Прилете́л рейс из Москвы́?",
+     "Здра́вствуйте! Рейс из Москвы́ прилете́л?",
+     "Здра́вствуйте! Самолёт из Москвы́ прилете́л?",
+     "Скажи́те, пожа́луйста, рейс из Москвы́ уже́ прилете́л?"
+    ],
+    "keys": [
+     "москвы",
+     "прилетел"
+    ]
+   },
+   {
+    "bot": "Нет ещё, он заде́рживается. Кого́ вы встреча́ете?",
+    "botUz": "Hali yo'q, u kechikyapti. Kimni kutib olyapsiz?",
+    "task": "Do'stingizning onasini kutib olayotganingizni ayting.",
+    "a": "Я встреча́ю ма́му мое́й подру́ги.",
+    "alt": [
+     "Я встреча́ю ма́му мое́й подру́ги А́нны.",
+     "Встреча́ю ма́му мое́й подру́ги.",
+     "Ма́му мое́й подру́ги.",
+     "Я встреча́ю ма́му подру́ги.",
+     "Я встреча́ю ма́му моего́ дру́га.",
+     "Мы встреча́ем ма́му мое́й подру́ги.",
+     "Я жду ма́му мое́й подру́ги.",
+     "Я встреча́ю ма́му А́нны."
+    ],
+    "keys": [
+     "маму",
+     "подруги|друга|анны"
+    ]
+   },
+   {
+    "bot": "Поня́тно. В Москве́ снег, но самолёт уже́ лети́т.",
+    "botUz": "Tushunarli. Moskvada qor yog'yapti, lekin samolyot uchib kelyapti.",
+    "task": "So'rang: u qachon uchib keladi?",
+    "a": "А когда́ он прилети́т?",
+    "alt": [
+     "Когда́ он прилети́т?",
+     "Хорошо́, а когда́ он прилети́т?",
+     "А когда́ самолёт прилети́т?",
+     "Когда́ прилети́т самолёт?",
+     "Спаси́бо! А когда́ он прилети́т?",
+     "Во ско́лько он прилети́т?",
+     "А во ско́лько он прилети́т?"
+    ],
+    "keys": [
+     "когда|сколько",
+     "прилетит"
+    ]
+   },
+   {
+    "bot": "В семь часо́в. А где ва́ша подру́га?",
+    "botUz": "Soat yettida. Do'stingiz qayerda?",
+    "task": "Do'stingiz kafega ketganini, lekin tez orada kelishini ayting.",
+    "a": "Она́ ушла́ в кафе́, но ско́ро придёт.",
+    "alt": [
+     "Она́ ушла́ в кафе́, но она́ ско́ро придёт.",
+     "Она́ пошла́ в кафе́, но ско́ро придёт.",
+     "Ушла́ в кафе́, но ско́ро придёт.",
+     "Она́ в кафе́, но ско́ро придёт.",
+     "Она́ ушла́ в кафе́, ско́ро придёт.",
+     "Она́ в кафе́, ско́ро придёт.",
+     "Она́ в кафе́, ско́ро бу́дет.",
+     "Она́ ушла́ в кафе́, но ско́ро бу́дет.",
+     "Она́ ушла́ в кафе́, но ско́ро вернётся."
+    ],
+    "keys": [
+     "кафе",
+     "придет|будет|вернется"
+    ]
+   },
+   {
+    "bot": "Хорошо́. А ма́ма ва́шей подру́ги ча́сто приезжа́ет в Ташке́нт?",
+    "botUz": "Yaxshi. Do'stingizning onasi Toshkentga tez-tez keladimi?",
+    "task": "“Yo'q” deng: bu birinchi marta, u bir oyga keladi. (birinchi marta = пе́рвый раз)",
+    "a": "Нет, э́то пе́рвый раз. Она́ прие́дет на ме́сяц.",
+    "alt": [
+     "Нет, она́ прие́дет пе́рвый раз, на ме́сяц.",
+     "Нет, она́ прилети́т пе́рвый раз, на ме́сяц.",
+     "Нет, э́то пе́рвый раз, на ме́сяц.",
+     "Нет, она́ лети́т пе́рвый раз, на ме́сяц.",
+     "Нет, пе́рвый раз, на ме́сяц.",
+     "Нет, она́ пе́рвый раз лети́т в Ташке́нт, на ме́сяц.",
+     "Нет, э́то пе́рвый раз. Она́ прилети́т на ме́сяц.",
+     "Нет, она́ прие́дет в пе́рвый раз, на ме́сяц.",
+     "Нет, она́ лети́т в пе́рвый раз, на ме́сяц."
+    ],
+    "keys": [
+     "первый",
+     "месяц"
+    ]
+   },
+   {
+    "bot": "Как хорошо́! Смотри́те, самолёт из Москвы́ уже́ прилете́л. Пассажи́ры ждут бага́ж.",
+    "botUz": "Qanday yaxshi! Qarang, Moskvadan samolyot uchib keldi. Yo'lovchilar bagajini kutyapti.",
+    "task": "Rahmat ayting va xayrlashing: siz do'stingizning oldiga ketasiz.",
+    "a": "Спаси́бо! Я пойду́ к подру́ге. До свида́ния!",
+    "alt": [
+     "Спаси́бо! Я пойду́ к мое́й подру́ге. До свида́ния!",
+     "Спаси́бо! Я иду́ к подру́ге. До свида́ния!",
+     "Спаси́бо, я пойду́ к подру́ге!",
+     "Спаси́бо! Я пойду́ к А́нне. До свида́ния!",
+     "Спаси́бо! Я иду́ к мое́й подру́ге. До свида́ния!",
+     "Спаси́бо, до свида́ния! Я пойду́ к подру́ге.",
+     "Спаси́бо, до свида́ния! Я иду́ к подру́ге."
+    ],
+    "keys": [
+     "спасибо",
+     "подруге|анне"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Kimnidir kutib olganingiz haqida aytib bering: kim keldi, qayerdan, reys yoki poyezd kechikdimi, keyin nima qildingiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Kim keldi va qayerdan (прие́хал, прилете́л из ...)",
+   "Kutish: vaqtida keldimi, kechikdimi",
+   "Kim kelib ketdi, kim hali bor (приезжа́л, прие́хал)",
+   "Keyin qayerga bordingiz",
+   "Mehmon qachon ketadi (уе́дет, улети́т)"
+  ],
+  "model": "Вчера́ [из] Москв{ы́} {при}лете́ла ма́ма А́нны. Мы с А́нной встреча́ли её вме́сте. Мы {при}е́хали в пять часо́в, но рейс задержа́лся. Снача́ла {приезжа́л} Тиму́р, но он {у}е́хал, потому́ что у него́ мно́го рабо́ты. Самолёт {при}лете́л то́лько в семь часо́в. У ма́мы был большо́й чемода́н и рюкза́к. Пото́м мы пое́хали [к] А́нн{е} и там у́жинали. Ма́ма {у}лети́т домо́й че́рез ме́сяц. Она́ сказа́ла, что бу́дет {приезжа́ть} ча́сто. А к вам ча́сто {приезжа́ют} го́сти?",
+  "modelUz": "Kecha Moskvadan Annaning onasi uchib keldi. Biz Anna bilan uni birga kutib oldik. Soat beshda keldik, lekin reys kechikdi. Avval Timur kelgan edi, lekin u ketdi, chunki ishi ko'p. Samolyot faqat soat yettida keldi. Onasining katta chamadoni va ryukzagi bor edi. Keyin Annanikiga bordik va o'sha yerda kechki ovqat qildik. Onasi bir oydan keyin uyiga uchib ketadi. U tez-tez kelaman dedi. Sizga-chi, mehmonlar tez-tez keladimi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Boshqa shahardan kelganda прие́хал yoki прилете́л dedingizmi? пришёл emas.",
+   "Kelib ketgan odam haqida приходи́л yoki приезжа́л, hozir shu yerda bo'lsa пришёл yoki прие́хал dedingizmi?",
+   "Odamga к: к А́нне, к мое́й ма́ме. Joydan из yoki с."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мой друг ___ из Казахста́на на маши́не.",
+   "opts": [
+    "пришёл",
+    "прие́хал",
+    "пришла́"
+   ],
+   "a": 1,
+   "why": "Mashinada: прие́хал.",
+   "rule": 1
+  },
+  {
+   "q": "Де́ти, ма́ма уже́ ___ с рабо́ты!",
+   "opts": [
+    "пришла́",
+    "пришёл",
+    "пришли́"
+   ],
+   "a": 0,
+   "why": "ма́ма = она́: пришла́.",
+   "rule": 1
+  },
+  {
+   "q": "До́ма ти́хо, го́сти уже́ ___.",
+   "opts": [
+    "пришли́",
+    "приду́т",
+    "ушли́"
+   ],
+   "a": 2,
+   "why": "Tinch, demak mehmonlar ketgan: ушли́.",
+   "rule": 2
+  },
+  {
+   "q": "Вчера́ мы ___ в теа́тр, спекта́кль был хоро́ший.",
+   "opts": [
+    "ушли́",
+    "ходи́ли",
+    "уйдём"
+   ],
+   "a": 1,
+   "why": "Borib keldik: ходи́ли. ушли́ bo'lsa, hali qaytmagan bo'lardingiz.",
+   "rule": 2
+  },
+  {
+   "q": "Ка́ждую суббо́ту к нам ___ ба́бушка.",
+   "opts": [
+    "прие́дет",
+    "прие́хала",
+    "приезжа́ет"
+   ],
+   "a": 2,
+   "why": "Har shanba = takror: приезжа́ет.",
+   "rule": 3
+  },
+  {
+   "q": "Ma'nosi qaysi: “Тиму́р приходи́л”?",
+   "opts": [
+    "Timur keldi, shu yerda.",
+    "Timur kelib ketdi.",
+    "Timur hozir kelyapti."
+   ],
+   "a": 1,
+   "why": "приходи́л = keldi va ketdi.",
+   "rule": 4
+  },
+  {
+   "q": "А́нна ___, она́ ждёт вас в кабине́те.",
+   "opts": [
+    "пришла́",
+    "приходи́ла",
+    "ушла́"
+   ],
+   "a": 0,
+   "why": "Anna hozir shu yerda: пришла́.",
+   "rule": 4
+  },
+  {
+   "q": "За́втра я ___ в Москву́ на самолёте.",
+   "opts": [
+    "улете́л",
+    "прилета́л",
+    "улечу́"
+   ],
+   "a": 2,
+   "why": "Ertaga, men: улечу́.",
+   "rule": 5
+  },
+  {
+   "q": "Он пришёл ___ рабо́ты в семь часо́в.",
+   "opts": [
+    "с",
+    "из",
+    "от"
+   ],
+   "a": 0,
+   "why": "на рабо́ту, demak с рабо́ты.",
+   "rule": 6
+  },
+  {
+   "q": "Ле́том я уе́ду ___.",
+   "opts": [
+    "в мою́ ба́бушку",
+    "к мое́й ба́бушке",
+    "на мое́й ба́бушке"
+   ],
+   "a": 1,
+   "why": "Odamga к: к мое́й ба́бушке.",
+   "rule": 6
+  }
+ ]
+}
