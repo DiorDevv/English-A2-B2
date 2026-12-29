@@ -675,7 +675,7 @@
   },
   {
    "ru": "помо́чь",
-   "uz": "yordam bermoq",
+   "uz": "yordam bermoq (bir marta)",
    "g": "v",
    "set": 1,
    "form": "мо́жете помо́{чь}",
@@ -917,7 +917,7 @@
   },
   {
    "ru": "холо́дный",
-   "uz": "sovuq",
+   "uz": "sovuq (ovqat, suv)",
    "g": "-",
    "set": 4,
    "form": "холо́дная вода́",

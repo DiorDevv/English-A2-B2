@@ -540,7 +540,7 @@
  "words": [
   {
    "ru": "спроси́ть",
-   "uz": "so'ramoq (savol bermoq)",
+   "uz": "so'ramoq (savol bermoq). Kimdan? = кого́: спроси́ть сестру́",
    "g": "v",
    "form": "он спроси́л, [где] я",
    "set": 1,
@@ -562,7 +562,7 @@
   },
   {
    "ru": "рассказа́ть",
-   "uz": "aytib bermoq, hikoya qilmoq",
+   "uz": "aytib bermoq (расска́зывать jufti)",
    "g": "v",
    "form": "он рассказа́л, [что] ...",
    "set": 1,
@@ -606,7 +606,7 @@
   },
   {
    "ru": "объясни́ть",
-   "uz": "tushuntirmoq",
+   "uz": "tushuntirib bermoq (объясня́ть jufti)",
    "g": "v",
    "form": "он объясни́л, [почему́] ...",
    "set": 1,

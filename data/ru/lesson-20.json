@@ -558,7 +558,7 @@
      "uz": "Ertaga maktabga qo'ng'iroq qilaman."
     }
    ],
-   "warn": "“Звоню́ в бра́та” ham, “иду́ ба́нку” ham xato. Odamga: звоню́ бра́ту. Joyga: иду́ в банк.",
+   "warn": "“Звоню́ в бра́та” ham, “иду́ ба́нку” ham xato. Odamga: звоню́ бра́ту. Joyga: иду́ в банк. Odamning oldiga borsangiz, к kerak: иду́ к врачу́, иду́ к ма́ме.",
    "checks": [
     {
      "q": "Я звоню́ ___.",
@@ -717,7 +717,7 @@
   },
   {
    "ru": "объясня́ть",
-   "uz": "tushuntirmoq",
+   "uz": "tushuntirmoq (jarayon so'zi)",
    "g": "v",
    "form": "объясня́ть сы́н{у}",
    "set": 1,
@@ -871,7 +871,7 @@
   },
   {
    "ru": "ну́жен",
-   "uz": "kerak (erkak jinsidagi narsa yoki odam)",
+   "uz": "kerak (erkak rodidagi narsa yoki odam)",
    "g": "-",
    "form": "ну́жен, нужн{а́}, ну́жн{о}, нужн{ы́}",
    "set": 3,
@@ -1571,7 +1571,7 @@
  "talk": {
   "scene": "Telefoningiz buzilib qoldi. Siz telefon tuzatadigan ustaxonaga keldingiz.",
   "you": "Siz: telefon bugun kerak, akangizga qo'ng'iroq qilishingiz lozim.",
-  "bot": "Ви́ктор, ustaxona xodimi",
+  "bot": "Ustaxona xodimi",
   "turns": [
    {
     "bot": "Здра́вствуйте! Вам нужна́ по́мощь?",
@@ -1699,8 +1699,8 @@
    "Bugun nima qilishingiz kerak, qayerga borasiz?",
    "Suhbatdoshdan ham so'rang"
   ],
-  "model": "До́брый день! Я Али́. [Мне] нра́вится мой го́род и о́чень нра́вится футбо́л. Ве́чером я ча́сто звоню́ сестр{е́} и помога́ю ма́м{е}. Сего́дня [мне] ну́жно мно́го сде́лать. У́тром [мне] ну́жно [в] банк, а пото́м [в] апте́к{у}. Па́п{е} нужн{ы́} лека́рства. Пото́м я куплю́ пода́рок дру́г{у}: [ему́] нра́вятся кни́ги. [Мне] немно́го тру́дно, но не ску́чно! А что [вам] нра́вится?",
-  "modelUz": "Xayrli kun! Men Aliman. Menga shahrim yoqadi, futbol esa juda yoqadi. Kechqurun ko'pincha opamga qo'ng'iroq qilaman va onamga yordam beraman. Bugun ko'p ish qilishim kerak. Ertalab bankka, keyin dorixonaga borishim kerak. Dadamga dorilar kerak. Keyin do'stimga sovg'a olaman: unga kitoblar yoqadi. Menga biroz qiyin, lekin zerikarli emas! Sizga nima yoqadi?",
+  "model": "До́брый день! Я Али́. [Мне] нра́вится мой го́род и о́чень нра́вится футбо́л. Ве́чером я ча́сто звоню́ ма́м{е} и помога́ю сестр{е́}. Сего́дня [мне] ну́жно мно́го сде́лать. У́тром [мне] ну́жно [в] банк, а пото́м [в] апте́к{у}. Па́п{е} нужн{ы́} лека́рства. Пото́м я куплю́ пода́рок дру́г{у}: [ему́] нра́вятся кни́ги. [Мне] немно́го тру́дно, но не ску́чно! А что [вам] нра́вится?",
+  "modelUz": "Xayrli kun! Men Aliman. Menga shahrim yoqadi, futbol esa juda yoqadi. Kechqurun ko'pincha onamga qo'ng'iroq qilaman va opamga yordam beraman. Bugun ko'p ish qilishim kerak. Ertalab bankka, keyin dorixonaga borishim kerak. Dadamga dorilar kerak. Keyin do'stimga sovg'a olaman: unga kitoblar yoqadi. Menga biroz qiyin, lekin zerikarli emas! Sizga nima yoqadi?",
   "rounds": [
    60,
    45,

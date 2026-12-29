@@ -92,7 +92,7 @@
     "ru": "[с] дру́г{ом}",
     "note": "O'zbekchada “bilan” so'zdan keyin turadi. Ruschada с so'zdan oldin turadi, so'z oxiri ham o'zgaradi."
    },
-   "text": "Erkak va o'rta jinsdagi so'z -ом oladi: брат → с бра́том, молоко́ → с молоко́м. So'z -ь yoki -й bilan tugasa, -ем bo'ladi: учи́тель → с учи́телем. ж, ш, ч, щ, ц dan keyin ham urg'usiz bo'lsa -ем: муж → с му́жем. Savol: С кем? (kim bilan?) yoki С чем? (nima bilan?).",
+   "text": "Erkak va o'rta roddagi so'z -ом oladi: брат → с бра́том, молоко́ → с молоко́м. So'z -ь yoki -й bilan tugasa, -ем bo'ladi: учи́тель → с учи́телем. ж, ш, ч, щ, ц dan keyin ham urg'usiz bo'lsa -ем: муж → с му́жем. Savol: С кем? (kim bilan?) yoki С чем? (nima bilan?).",
    "table": {
     "head": [
      "Lug'atda",
@@ -172,7 +172,7 @@
    }
   },
   {
-   "title": "Ayol jinsidagi so'zlar: с + -ой",
+   "title": "Ayol rodidagi so'zlar: с + -ой",
    "uzbek": {
     "uz": "opam {bilan}",
     "ru": "[с] сестр{о́й}",
@@ -221,7 +221,7 @@
      "uz": "U xotini bilan teatrda edi."
     }
    ],
-   "warn": "“с сестра́” yoki “с сестро́м” deyilmaydi: с сестро́й. -ь bilan tugagan ayol jinsidagi so'zlar esa -ью oladi: соль → с со́лью, дочь → с до́черью.",
+   "warn": "“с сестра́” yoki “с сестро́м” deyilmaydi: с сестро́й. -ь bilan tugagan ayol rodidagi so'zlar esa -ью oladi: соль → с со́лью, дочь → с до́черью.",
    "checks": [
     {
      "q": "А́нна обе́дает с ___.",
@@ -1326,7 +1326,7 @@
       "Я варе́нье люблю́.",
       "Я о́чень люблю́ варе́нье."
      ],
-     "why": "7-dars: варе́нье o'rta jinsda, “-ni” ma'nosida o'zgarmaydi."
+     "why": "7-dars: варе́нье o'rta rodda, “-ni” ma'nosida o'zgarmaydi."
     },
     {
      "uz": "Bizning murabbiy Samarqandda yashaydi.",

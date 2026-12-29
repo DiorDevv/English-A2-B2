@@ -750,7 +750,7 @@
   },
   {
    "ru": "отве́тить",
-   "uz": "javob bermoq",
+   "uz": "javob bermoq (bir marta)",
    "g": "v",
    "form": "я отве́ч{у}, ты отве́т{ишь}",
    "set": 1,
@@ -783,7 +783,7 @@
   },
   {
    "ru": "показа́ть",
-   "uz": "ko'rsatmoq",
+   "uz": "ko'rsatmoq (bir marta)",
    "g": "v",
    "form": "я покаж{у́}, ты пока́ж{ешь}",
    "set": 1,
@@ -827,7 +827,7 @@
   },
   {
    "ru": "обяза́тельно",
-   "uz": "albatta, aniq",
+   "uz": "albatta (va'da va maslahatda)",
    "g": "-",
    "set": 2,
    "ex": {

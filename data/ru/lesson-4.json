@@ -10,7 +10,7 @@
   "Boshqalar haqida ham aytasiz: akam ishlaydi, ota-onam dam oladi"
  ],
  "intro": {
-  "scene": "Madina ishda. U tanaffusda ukasi Aliga qo'ng'iroq qilib, uydagilar nima qilayotganini so'rayapti.",
+  "scene": "Ali bugun qishloqda, ota-onasining uyida. Madina esa ishda: tanaffusda ukasiga qo'ng'iroq qilib, uydagilar nima qilayotganini so'rayapti.",
   "lines": [
    {
     "who": "A",
@@ -835,7 +835,7 @@
   },
   {
    "ru": "пло́хо",
-   "uz": "yomon",
+   "uz": "yomon (qanday ishlaydi?)",
    "g": "-",
    "form": "-",
    "set": 4,

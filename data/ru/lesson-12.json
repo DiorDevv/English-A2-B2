@@ -165,7 +165,7 @@
     "ru": "Что? Кни́г{у}.",
     "note": "O'zbekchada -ni tushib qolishi mumkin (kitob o'qiyman), ruschada esa shakl baribir o'zgaradi."
    },
-   "text": "чита́ю, ви́жу, зна́ю, люблю́, хочу́ dan keyin “nimani?”, “kimni?” degan savol turadi. -а bilan tugagan so'z -у oladi, -я esa -ю: кни́гу, А́нну. Erkak kishi -а yoki -я oladi: бра́та. Erkak jinsidagi narsa o'zgarmaydi: фильм, чай.",
+   "text": "чита́ю, ви́жу, зна́ю, люблю́, хочу́ dan keyin “nimani?”, “kimni?” degan savol turadi. -а bilan tugagan so'z -у oladi, -я esa -ю: кни́гу, А́нну. Erkak kishi -а yoki -я oladi: бра́та. Erkak rodidagi narsa o'zgarmaydi: фильм, чай.",
    "table": {
     "head": [
      "Savol",
@@ -1203,11 +1203,11 @@
   {
    "scene": "Mehmondasiz. Yoningizda notanish odam o'tiribdi.",
    "you": "Siz: Samarqandda tug'ilgansiz, Toshkentda yashaysiz, do'konda ishlaysiz.",
-   "bot": "Ви́ктор, yangi tanishingiz",
+   "bot": "Серге́й, yangi tanishingiz",
    "turns": [
     {
-     "bot": "Здра́вствуйте! Я Ви́ктор. А как вас зову́т?",
-     "botUz": "Assalomu alaykum! Men Viktorman. Ismingiz nima?",
+     "bot": "Здра́вствуйте! Я Серге́й. А как вас зову́т?",
+     "botUz": "Assalomu alaykum! Men Sergeyman. Ismingiz nima?",
      "task": "Salomlashing va “Меня́ зову́т ...” deb ismingizni ayting.",
      "a": "Здра́вствуйте! Меня́ зову́т Али́.",
      "alt": [
@@ -1607,8 +1607,8 @@
    "Kechqurun nima qilishni yaxshi ko'rasiz",
    "Kecha: avval nima, keyin nima, qayerda edingiz, qanday bo'ldi"
   ],
-  "model": "Здра́вствуйте! Меня́ зову́т Али́. Я роди́лся и живу́ [в] Ташке́нт{е}. Я рабо́таю [на] ры́нк{е}. До́ма мы говори́м по-узбе́кски, а на рабо́те я говорю́ по-ру́сски. Я почти́ ка́ждый день учу́ но́вые слова́. У меня́ хоро́шая семья́. [У меня́ есть] ста́ршая сестра́, её зову́т Мади́на. Она́ рабо́тает [в] шко́л{е}. Мои́ роди́тели живу́т [в] сел{е́}. [У меня́ есть] велосипе́д, но, к сожале́нию, [нет] маши́н{ы}. Ве́чером я люблю́ слу́шать му́зык{у} и чита́ть кни́ги. Иногда́ я да́же гото́влю плов! Вчера́ я не рабо́та{л}. Снача́ла я бы{л} до́ма и убира́{л}, а пото́м бы{л} [на] стадио́н{е}. Там бы́ло о́чень интере́сно! Но́чью я хорошо́ спа{л}. А вы? Где вы живёте и что вы де́ла{ли} вчера́?",
-  "modelUz": "Assalomu alaykum! Ismim Ali. Men Toshkentda tug'ilganman va shu yerda yashayman. Bozorda ishlayman. Uyda o'zbekcha gaplashamiz, ishda esa ruscha gapiraman. Deyarli har kuni yangi so'zlar o'rganaman. Oilam yaxshi. Opam bor, uning ismi Madina. U maktabda ishlaydi. Ota-onam qishloqda yashaydi. Velosipedim bor, lekin, afsuski, mashinam yo'q. Kechqurun musiqa tinglashni va kitob o'qishni yaxshi ko'raman. Ba'zan hatto osh ham pishiraman! Kecha ishlamadim. Avval uyda bo'ldim va uyni yig'ishtirdim, keyin stadionda bo'ldim. U yer juda qiziq edi! Tunda yaxshi uxladim. Siz-chi? Qayerda yashaysiz va kecha nima qildingiz?",
+  "model": "Здра́вствуйте! Меня́ зову́т Али́. Я роди́лся и живу́ [в] Ташке́нт{е}. Я рабо́таю [на] ры́нк{е}. До́ма мы говори́м по-узбе́кски, а на рабо́те я говорю́ по-ру́сски. Я почти́ ка́ждый день учу́ но́вые слова́. У меня́ хоро́шая семья́. [У меня́ есть] ста́ршая сестра́, её зову́т Мади́на. Она́ рабо́тает [в] шко́л{е}. Мои́ роди́тели живу́т [в] сел{е́}. [У меня́ есть] маши́на, но, к сожале́нию, [нет] велосипе́д{а}. Ве́чером я люблю́ слу́шать му́зык{у} и чита́ть кни́ги. Иногда́ я да́же гото́влю плов! Вчера́ я не рабо́та{л}. Снача́ла я бы{л} до́ма и убира́{л}, а пото́м бы{л} [на] стадио́н{е}. Там бы́ло о́чень интере́сно! Но́чью я хорошо́ спа{л}. А вы? Где вы живёте и что вы де́ла{ли} вчера́?",
+  "modelUz": "Assalomu alaykum! Ismim Ali. Men Toshkentda tug'ilganman va shu yerda yashayman. Bozorda ishlayman. Uyda o'zbekcha gaplashamiz, ishda esa ruscha gapiraman. Deyarli har kuni yangi so'zlar o'rganaman. Oilam yaxshi. Opam bor, uning ismi Madina. U maktabda ishlaydi. Ota-onam qishloqda yashaydi. Mashinam bor, lekin, afsuski, velosipedim yo'q. Kechqurun musiqa tinglashni va kitob o'qishni yaxshi ko'raman. Ba'zan hatto osh ham pishiraman! Kecha ishlamadim. Avval uyda bo'ldim va uyni yig'ishtirdim, keyin stadionda bo'ldim. U yer juda qiziq edi! Tunda yaxshi uxladim. Siz-chi? Qayerda yashaysiz va kecha nima qildingiz?",
   "rounds": [
    90,
    75,
@@ -1616,7 +1616,7 @@
   ],
   "watch": [
    "Joy: в yoki на va -е bormi? в Ташке́нте, на ры́нке.",
-   "Nimani va yo'q: слу́шать му́зыку, нет маши́ны. So'z oxiri o'zgardimi?",
+   "Nimani va yo'q: слу́шать му́зыку, нет велосипе́да. So'z oxiri o'zgardimi?",
    "Kecha haqida gapirganda hamma fe'l o'tgan zamondami? Erkak: был, рабо́тал. Ayol: была́, рабо́тала."
   ]
  },

@@ -34,7 +34,7 @@
     "who": "B",
     "name": "Али́",
     "ru": "Э́то мой колле́га Тиму́р. Он [из] Самарка́нд{а}.",
-    "uz": "Bu hamkasbim Temur. U Samarqanddan."
+    "uz": "Bu hamkasbim Timur. U Samarqanddan."
    },
    {
     "who": "A",
@@ -89,7 +89,7 @@
    "uzbek": {
     "uz": "Men Toshkent{dan}man.",
     "ru": "Я [из] Ташке́нт{а}.",
-    "note": "O'zbekchada bitta qo'shimcha: -dan. Ruschada oldida из, oxirida -а."
+    "note": "O'zbekchada bitta qo'shimcha: -dan. Ruschada oldida из, oxirida -а. 14-darsdagi до ham shu shaklni oladi: до вокза́ла."
    },
    "text": "“Qayerdan?” = Отку́да? Javobda oldiga из qo'yiladi va so'z oxiri o'zgaradi (qaratqich kelishigi). Bu shakl sizga tanish: 9-darsda нет dan keyin ishlatgansiz (нет бра́та, нет маши́ны). Undosh bilan tugasa -а qo'shiladi: из Ташке́нта. -а bilan tugasa, o'rniga -ы keladi: из Москвы́. Qolganlari jadvalda: -я va ayol rodidagi -ь o'rniga -и, -й o'rniga -я.",
    "table": {
@@ -472,7 +472,7 @@
    "examples": [
     {
      "ru": "Э́то Тиму́р, а э́то {его́} жена́.",
-     "uz": "Bu Temur, bu esa uning xotini."
+     "uz": "Bu Timur, bu esa uning xotini."
     },
     {
      "ru": "{Её} ребёнок в шко́ле.",
@@ -569,7 +569,7 @@
      "uz": "Bugun vaqtimiz kam."
     }
    ],
-   "warn": "“Мно́го рабо́та”, “без са́хар” xato: so'z oxiri o'zgarishi shart. Sanaladigan narsalar ko'pligi (ko'p kitob, ko'p mashina) uchun boshqa shakl bor, unga hozir shoshilmaymiz.",
+   "warn": "“Мно́го рабо́та”, “без са́хар” xato: so'z oxiri o'zgarishi shart. Sanaladigan narsa ko'p bo'lsa, 10-darsdagi “5 dan keyingi” shakl keladi: мно́го уро́ков, мно́го маши́н.",
    "checks": [
     {
      "q": "“Pulim kam” gapini toping.",
@@ -1600,7 +1600,7 @@
    "Hozir qayerdan kelyapsiz?"
   ],
   "model": "Здра́вствуйте! Я Али́. Я [из] Узбекиста́н{а}, [из] Ташке́нт{а}. Мой колле́га Тиму́р [из] Самарка́нд{а}. {Его́} брат — дире́ктор фи́рм{ы}. {Их} о́фис в це́нтре го́род{а}. Мы мно́го рабо́таем. У меня́ [мно́го] рабо́т{ы} и [ма́ло] вре́м{ени}. У́тром я пью ко́фе [без] са́хар{а}. Сейча́с я иду́ домо́й [с] рабо́т{ы}. А вы отку́да?",
-  "modelUz": "Assalomu alaykum! Men Aliman. Men O'zbekistondan, Toshkentdanman. Hamkasbim Temur Samarqanddan. Uning akasi firma direktori. Ularning ofisi shahar markazida. Biz ko'p ishlaymiz. Ishim ko'p, vaqtim kam. Ertalab qahvani shakarsiz ichaman. Hozir ishdan uyga ketyapman. Siz qayerdansiz?",
+  "modelUz": "Assalomu alaykum! Men Aliman. Men O'zbekistondan, Toshkentdanman. Hamkasbim Timur Samarqanddan. Uning akasi firma direktori. Ularning ofisi shahar markazida. Biz ko'p ishlaymiz. Ishim ko'p, vaqtim kam. Ertalab qahvani shakarsiz ichaman. Hozir ishdan uyga ketyapman. Siz qayerdansiz?",
   "rounds": [
    60,
    45,

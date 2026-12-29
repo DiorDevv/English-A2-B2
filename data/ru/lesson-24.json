@@ -66,7 +66,7 @@
     "q": "Anna “в Ташке́нте” va “в гости́ницу” dedi. Nega oxiri har xil?",
     "opts": [
      "Biri qayerda? (где?), biri qayerga? (куда́?)",
-     "Biri erkak, biri ayol jinsida, boshqa farqi yo'q"
+     "Biri erkak, biri ayol rodida, boshqa farqi yo'q"
     ],
     "a": 0,
     "why": "в Ташке́нте = Toshkentda, в гости́ницу = mehmonxonaga. Shaklni savol tanlaydi."
@@ -91,7 +91,7 @@
     "ru": "бра́т{а}, бра́т{у}, бра́т{а}, [с] бра́т{ом}",
     "note": "O'zbekcha qo'shimchani toping, ruscha oxiri shundan chiqadi."
    },
-   "text": "Yangi qoida yo'q, bu xarita: bitta so'z, olti shakl (kelishik), hammasini bilasiz. Gapirayotganda o'zingizdan so'rang: o'zbekchada qaysi qo'shimcha? Ayol jinsidagi so'zda oxiri boshqacha: сестру́, сестре́, сестры́, с сестро́й, о сестре́. Joy haqidagi -da, -ga, -dan uchinchi kartada.",
+   "text": "Yangi qoida yo'q, bu xarita: bitta so'z, olti shakl (kelishik), hammasini bilasiz. Gapirayotganda o'zingizdan so'rang: o'zbekchada qaysi qo'shimcha? Ayol rodidagi so'zda oxiri boshqacha: сестру́, сестре́, сестры́, с сестро́й, о сестре́. Joy haqidagi -da, -ga, -dan uchinchi kartada.",
    "table": {
     "head": [
      "Savol",

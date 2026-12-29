@@ -1443,8 +1443,8 @@
   "bot": "Ви́ктор, hamkasbingiz",
   "turns": [
    {
-    "bot": "Приве́т! Я Ви́ктор. Ты говори́шь по-ру́сски?",
-    "botUz": "Salom! Men Viktorman. Sen ruscha gapirasanmi?",
+    "bot": "Здра́вствуйте! Я Ви́ктор. Вы говори́те по-ру́сски?",
+    "botUz": "Assalomu alaykum! Men Viktorman. Siz ruscha gapirasizmi?",
     "task": "“Ha” deng va ozgina ruscha gapirishingizni ayting.",
     "a": "Да, я немно́го говорю́ по-ру́сски.",
     "alt": [
@@ -1456,8 +1456,8 @@
      "Да, я говорю́ по-ру́сски немно́го.",
      "Да, я говорю́ немно́го по-ру́сски.",
      "Да, говорю́ немно́го.",
-     "Приве́т! Да, я немно́го говорю́ по-ру́сски.",
-     "Приве́т! Да, немно́го.",
+     "Здра́вствуйте! Да, я немно́го говорю́ по-ру́сски.",
+     "Здра́вствуйте! Да, немно́го.",
      "Да, чуть-чуть.",
      "Да, я чуть-чуть говорю́ по-ру́сски."
     ],
@@ -1467,8 +1467,8 @@
     ]
    },
    {
-    "bot": "Ты хорошо́ говори́шь! А по-англи́йски?",
-    "botUz": "Yaxshi gapirasan! Inglizcha-chi?",
+    "bot": "Вы хорошо́ говори́те! А по-англи́йски?",
+    "botUz": "Yaxshi gapirasiz! Inglizcha-chi?",
     "task": "“Yo'q” deng va inglizcha gapirmasligingizni ayting.",
     "a": "Нет, по-англи́йски я не говорю́.",
     "alt": [
@@ -1485,8 +1485,8 @@
     ]
    },
    {
-    "bot": "А что ты лю́бишь де́лать ве́чером?",
-    "botUz": "Kechqurun nima qilishni yaxshi ko'rasan?",
+    "bot": "А что вы лю́бите де́лать ве́чером?",
+    "botUz": "Kechqurun nima qilishni yaxshi ko'rasiz?",
     "task": "Futbol ko'rishni yaxshi ko'rishingizni ayting.",
     "a": "Я люблю́ смотре́ть футбо́л.",
     "alt": [
@@ -1507,16 +1507,15 @@
     "bot": "Я то́же! А моя́ сестра́ лю́бит гото́вить.",
     "botUz": "Men ham! Opam esa pishirishni yaxshi ko'radi.",
     "task": "Viktorning o'zi haqida so'rang: u yaxshi pishiradimi?",
-    "a": "А ты хорошо́ гото́вишь?",
+    "a": "А вы хорошо́ гото́вите?",
     "alt": [
-     "Ты хорошо́ гото́вишь?",
-     "А ты гото́вишь хорошо́?",
-     "А ты гото́вишь?",
-     "Ты гото́вишь?",
-     "А вы хорошо́ гото́вите?",
      "Вы хорошо́ гото́вите?",
-     "А ты то́же хорошо́ гото́вишь?",
-     "А ты сам хорошо́ гото́вишь?"
+     "А вы гото́вите хорошо́?",
+     "А вы гото́вите?",
+     "Вы гото́вите?",
+     "А вы хорошо́ гото́вите?",
+     "А вы то́же хорошо́ гото́вите?",
+     "А вы са́ми хорошо́ гото́вите?"
     ],
     "keys": [
      "ты|вы",
@@ -1524,8 +1523,8 @@
     ]
    },
    {
-    "bot": "Нет, я пло́хо гото́влю! А ты у́чишь но́вые слова́?",
-    "botUz": "Yo'q, men yomon pishiraman! Sen yangi so'zlar o'rganyapsanmi?",
+    "bot": "Нет, я пло́хо гото́влю! А вы у́чите но́вые слова́?",
+    "botUz": "Yo'q, men yomon pishiraman! Siz yangi so'zlar o'rganyapsizmi?",
     "task": "“Ha” deng va har kuni so'z o'rganishingizni ayting.",
     "a": "Да, я ка́ждый день учу́ слова́.",
     "alt": [

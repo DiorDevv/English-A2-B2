@@ -1265,7 +1265,7 @@
       "Я люблю́ о́стрые супы́",
       "Мне нра́вится о́стрый суп"
      ],
-     "why": "Nimani? суп jonsiz, erkak jinsida: о́стрый суп o'zgarmaydi."
+     "why": "Nimani? суп jonsiz, erkak rodida: о́стрый суп o'zgarmaydi."
     }
    ]
   }
@@ -1507,7 +1507,7 @@
     "bot": "Апте́ка на пло́щади, дом пять, там, где больша́я гости́ница.",
     "botUz": "Dorixona maydonda, beshinchi uy, katta mehmonxona turgan joyda.",
     "task": "U tez gapirdi. Sekin gapirishini iltimos qiling.",
-    "a": "Говори́те, пожа́луйста, ме́дленно",
+    "a": "Говори́те, пожа́луйста, ме́дленно.",
     "alt": [
      "Говори́те ме́дленно, пожа́луйста",
      "Извини́те, говори́те, пожа́луйста, ме́дленно",
@@ -1530,7 +1530,7 @@
     "bot": "Коне́чно! Апте́ка... на пло́щади. Вы понима́ете?",
     "botUz": "Albatta! Dorixona... maydonda. Tushunyapsizmi?",
     "task": "Xaritada ko'rsatishini iltimos qiling.",
-    "a": "Покажи́те, пожа́луйста, на ка́рте",
+    "a": "Покажи́те, пожа́луйста, на ка́рте.",
     "alt": [
      "Покажи́те на ка́рте, пожа́луйста",
      "Да, покажи́те, пожа́луйста, на ка́рте",

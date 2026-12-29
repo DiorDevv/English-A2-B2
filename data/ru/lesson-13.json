@@ -390,7 +390,7 @@
      "uz": "Biz kinoteatrga ketyapmiz."
     }
    ],
-   "warn": "“Я иду́ в рабо́ту”, “Я иду́ в конце́рт” xato. To'g'risi: на рабо́ту, на конце́рт. Odamning oldiga borish (masalan, “akamga”) boshqacha aytiladi, uni keyin o'rganasiz.",
+   "warn": "“Я иду́ в рабо́ту”, “Я иду́ в конце́рт” xato. To'g'risi: на рабо́ту, на конце́рт. Odamning oldiga borish (masalan, “akamga”) boshqacha aytiladi, uni 20-darsda o'rganasiz.",
    "checks": [
     {
      "q": "А́нна идёт ___ вы́ставку.",
