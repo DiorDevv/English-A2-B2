@@ -735,6 +735,11 @@ function mount(el,lesson,o={}){
   document.addEventListener('keydown',onKey);
   offSpeech=RuSpeech.on?.(onSpeech);
   const l=RuState.lesson(L.id),want=STEPS.includes(o.step)?o.step:l.step,slug=flow.includes(want)?want:flow.find(x=>STEPS.indexOf(x)>STEPS.indexOf(want))||flow[0];
+  /* Boshqa qurilmada davom ettirilsa yo'l qoralamasi bu yerda yo'q: javobi bor bosqichlar o'tilgan. Bu uchtasi doim ham javob qoldirmaydi */
+  if(!RuState.draft(L.id,'_yol')){
+    const keys=Object.keys(l.ans||{}),was=flow.slice(0,Math.max(0,flow.indexOf(l.step))).filter(x=>keys.some(k=>k.startsWith(x+'.'))||keys.length&&['kirish','ozim','nutq'].includes(x));
+    if(was.length)store('_yol',{seen:was});
+  }
   if(l.step!==slug)RuState.setStep(L.id,slug,load(slug).pos);
   open(slug);
   if(o.step&&slug!==o.step)opt.onStep?.(slug); // bu darsda yo'q bosqich so'ralgan

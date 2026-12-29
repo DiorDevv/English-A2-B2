@@ -361,6 +361,13 @@ describe("qoida va so'zlar ekranlari", () => {
     for (const s of ALL) { await go(app, s); expect([s, /bosqich|\bqism\b/i.test($(app, '.ru-lesson').outerHTML)]).toEqual([s, false]); }
   });
 
+  it("boshqa qurilmada davom ettirilsa o'tilgan bo'limlar bo'yaladi, sakrab o'tilgani bo'yalmaydi", async () => {
+    const bars = app => $$(app, '.ru-line-b i').map(i => i.className);
+    const app = await open('kirish');
+    app.run("RuState.answer(6,'qoida.0.0','1');RuState.answer(6,'sozlar.0','1');RuState.setStep(6,'suhbat',1);RuLesson.unmount();RuState.draft(6,'_yol','');RuLesson.mount(document.querySelector('#root'),JSON.parse(__L),{})");
+    expect([step(app), ...bars(app)]).toEqual(['suhbat', 'is-done', 'is-done', '', 'is-now', '']);
+  });
+
   it("tugagan bosqichga menyudan qaytilsa yakuni ko'rinadi, davomi keyingi bosqich", async () => {
     const app = await open('mashq');
     app.run(`RuState.draft(6,'_yol',{seen:['mashq','zanjir']});RuState.draft(6,'mashq',{pos:${drills.length},v:{}})`); await go(app, 'test');
