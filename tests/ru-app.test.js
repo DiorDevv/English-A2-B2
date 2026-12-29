@@ -179,7 +179,7 @@ describe('rus kursi: bosh sahifa', () => {
   it('yangi o\'quvchi: 6-dars, faqat u ochiq, kurs eslab qolinadi', async () => {
     const app = await openRu();
     expect(text(app, '.ruh-go .btn')).toBe('Boshlash');
-    expect(app.document.querySelectorAll('.ruh-item')).toHaveLength(26);
+    expect(app.document.querySelectorAll('.ruh-path .ruh-item')).toHaveLength(26);
     expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(['#dars-6']);
     expect(app.document.querySelectorAll('.ruh-stage')).toHaveLength(2);
     expect(app.get('eng_course')).toBe('ru');
@@ -209,7 +209,7 @@ describe('ko\'p darsli kurs', () => {
 
   it('to\'rt blok, har darsda o\'zbekcha natija; tayyor bo\'lmagani bosilmaydi', async () => {
     const app = await many(['0a', '0b', '1']);
-    expect([...app.document.querySelectorAll('.ruh-block')].map(b => [b.querySelector('h3').textContent, b.querySelectorAll('.ruh-item').length]))
+    expect([...app.document.querySelectorAll('.ruh-path .ruh-block')].map(b => [b.querySelector('h3').textContent, b.querySelectorAll('.ruh-item').length]))
       .toEqual([['O\'qish va tanishuv', 7], ['Kundalik gap', 7], ['Yo\'l, reja, natija', 6], ['Odamlar bilan', 6]]);
     expect([...app.document.querySelectorAll('.ruh-rule')].filter(x => !x.textContent || /[а-яё]/i.test(x.textContent))).toHaveLength(0);
     expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(['#dars-0a', '#dars-0b', '#dars-1']);

@@ -26,14 +26,15 @@ function stressErrors(raw) {
   /* Istisno: "не́ был, не́ было, не́ были" da urg'u не ga o'tadi ("не была́" da esa yo'q) */
   const s = R.clean(raw).normalize('NFC').replace(/(?<![\u0400-\u04FF\u0301])(н)е\u0301(\s+)бы(л[ои]?)(?![\u0400-\u04FF\u0301])/gi, '$1е$2б$3');
   const out = [];
-  for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+/g)) {
-    const w = m[0], before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
+  /* Chiziqchali so'z bitta so'z: кто́-то, како́й-нибудь, чуть-чу́ть */
+  for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+(?:-[\u0400-\u04FF\u0301]+)*/g)) {
+    const w = m[0], parts = w.split('-').length, before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
     if (before === '_' || after === '_' || (/[-–]/.test(before || '') && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index - 2] || ''))) continue;
     if (after === '-' && !/[\u0400-\u04FF]/.test(s.normalize('NFC')[m.index + w.length + 1] || '')) continue;
     if (/^обо$/i.test(w)) continue; // "обо мне": predlog urg'usiz
     const vowels = (w.match(VOWEL) || []).length, marks = (w.match(/\u0301/g) || []).length;
     if (/(^|[^аеёиоуыэюя])\u0301/i.test(w)) out.push(`${w}: urg'u unlida emas`);
-    else if (vowels > 1 && marks !== 1 && !(marks === 0 && /ё/i.test(w))) out.push(`${w}: urg'u ${marks} ta`);
+    else if (vowels > 1 && (marks < 1 || marks > parts) && !(marks === 0 && /ё/i.test(w))) out.push(`${w}: urg'u ${marks} ta`);
     else if (vowels < 2 && marks) out.push(`${w}: bir bo'g'inli so'zda urg'u`);
   }
   return out;
@@ -86,7 +87,8 @@ const parsed = files.map(name => { try { return [name, read(name)]; } catch (e) 
 describe('urg\'u tekshiruvi', () => {
   it('не́ faqat был/было/были oldidan', () => {
     expect(['Я не́ был до́ма.', 'Его́ не́ было.', 'Не́ были', 'Она́ не была́ до́ма.', 'Я не́ бы{ли}'].flatMap(stressErrors)).toEqual([]);
-    for (const s of ['Она́ не́ была́', 'Она́ не́ была', 'Я не́ врач', 'До́м', 'было', 'не было']) expect([s, stressErrors(s).length > 0]).toEqual([s, true]);
+    expect(['Кто́-то', 'како́й-нибудь', 'чуть-чу́ть', 'по-ру́сски', 'всё-таки'].flatMap(stressErrors)).toEqual([]);
+    for (const s of ['кто-то', 'какой-нибудь', 'Она́ не́ была́', 'Она́ не́ была', 'Я не́ врач', 'До́м', 'было', 'не было']) expect([s, stressErrors(s).length > 0]).toEqual([s, true]);
   });
 });
 

@@ -267,7 +267,246 @@
    "id": "A2",
    "title": "Kundalik hayot",
    "count": 24,
-   "lessons": []
+   "lessons": [
+    {
+     "id": 25,
+     "title": "В моём но́вом до́ме",
+     "uz": "Yangi uyimda",
+     "rule": "\"-da\" sifat bilan: в но́вом, в но́вой",
+     "can": "Uyingiz qanaqa va nima qayerda ekanini batafsil aytasiz",
+     "ready": false
+    },
+    {
+     "id": 26,
+     "title": "Лу́чше и деше́вле",
+     "uz": "Yaxshiroq va arzonroq",
+     "rule": "\"-roq\": -ее, чем, са́мый",
+     "can": "Ikki narsani solishtirib, tanlovingizni tushuntirasiz",
+     "ready": false
+    },
+    {
+     "id": 27,
+     "title": "У моего́ ста́ршего бра́та",
+     "uz": "Akamda, akamning",
+     "rule": "\"-ning\" sifat bilan: -ого, -ой",
+     "can": "Oilangiz va tanishingizni batafsil tasvirlaysiz",
+     "ready": false
+    },
+    {
+     "id": 28,
+     "title": "Пе́рвое ма́я",
+     "uz": "Birinchi may",
+     "rule": "\"-nchi\" va sana: пе́рвого ма́я",
+     "can": "Sana, tug'ilgan kun, qavat va \"yarim\"li vaqtni aytasiz",
+     "ready": false
+    },
+    {
+     "id": 29,
+     "title": "С мои́м дру́гом, моему́ дру́гу",
+     "uz": "Do'stim bilan, do'stimga",
+     "rule": "\"bilan\" va \"-ga\" sifat bilan: -ым, -ому",
+     "can": "Odamlarni tanishtirasiz, kim bilan va kimga ekanini aytasiz",
+     "ready": false
+    },
+    {
+     "id": 30,
+     "title": "Учу́сь, встреча́емся",
+     "uz": "O'qiyman, uchrashamiz",
+     "rule": "Fe'l + -ся: учу́сь, встреча́емся",
+     "can": "Kun tartibingiz, qiziqishingiz va his-tuyg'ungizni aytasiz",
+     "ready": false
+    },
+    {
+     "id": 31,
+     "title": "Мно́го друзе́й",
+     "uz": "Do'stlar ko'p",
+     "rule": "Ko'plikda \"-ning\" va son bilan: -ов, -ей",
+     "can": "Miqdorni aytasiz, bozorda bemalol gaplashasiz",
+     "ready": false
+    },
+    {
+     "id": 32,
+     "title": "Пришёл и ушёл",
+     "uz": "Keldi va ketdi",
+     "rule": "Yo'l fe'llari: при-, у-",
+     "can": "Kim keldi, kim ketdi, aytasiz va kutib olasiz",
+     "ready": false
+    },
+    {
+     "id": 33,
+     "title": "Стои́т под столо́м",
+     "uz": "Stol tagida turibdi",
+     "rule": "стои́т, лежи́т, виси́т; под, над, за",
+     "can": "Narsa va joy qayerda ekanini aniq aytasiz",
+     "ready": false
+    },
+    {
+     "id": 34,
+     "title": "Вошёл, вы́шел, перешёл",
+     "uz": "Kirdi, chiqdi, o'tdi",
+     "rule": "Yo'l fe'llari: в-, вы-, пере-, до-",
+     "can": "Yo'lni bosqichma-bosqich tushuntirasiz",
+     "ready": false
+    },
+    {
+     "id": 35,
+     "title": "Принёс и привёз",
+     "uz": "Olib keldi",
+     "rule": "нести́, везти́, вести́",
+     "can": "Olib kelish, eltib berish haqida gaplashasiz",
+     "ready": false
+    },
+    {
+     "id": 36,
+     "title": "Говори́м са́ми: пое́здка и кварти́ра",
+     "uz": "Gapirish sinovi: safar va kvartira",
+     "rule": "25-35-darslar takrori",
+     "can": "Vokzal, mehmonxona va uy ijarasida gaplashasiz",
+     "ready": false
+    },
+    {
+     "id": 37,
+     "title": "В магази́нах, с друзья́ми",
+     "uz": "Do'konlarda, do'stlar bilan",
+     "rule": "Ko'plikda \"-da\", \"-ga\", \"bilan\"",
+     "can": "Odatlar, an'analar va joylar haqida gapirasiz",
+     "ready": false
+    },
+    {
+     "id": 38,
+     "title": "На́чал де́лать, забы́л сде́лать",
+     "uz": "Boshladim, unutdim",
+     "rule": "Ikkinchi fe'lni tanlash",
+     "can": "Nimani boshlaganingiz, ulgurmaganingiz va qilishingiz kerakligini aytasiz",
+     "ready": false
+    },
+    {
+     "id": 39,
+     "title": "Положи́л на стол",
+     "uz": "Stolga qo'ydi",
+     "rule": "положи́ть, поста́вить, пове́сить",
+     "can": "Narsani qayerga qo'yishni aytasiz",
+     "ready": false
+    },
+    {
+     "id": 40,
+     "title": "Закро́йте, не закрыва́йте",
+     "uz": "Yoping, yopmang",
+     "rule": "Buyruqda fe'l tanlash",
+     "can": "Yo'riqnoma berasiz, ogohlantirasiz, mehmon taklif qilasiz",
+     "ready": false
+    },
+    {
+     "id": 41,
+     "title": "Я хочу́, что́бы ты…",
+     "uz": "Sen ...ishingni xohlayman",
+     "rule": "что́бы + -л",
+     "can": "Boshqadan nima istashingiz va maqsadingizni aytasiz",
+     "ready": false
+    },
+    {
+     "id": 42,
+     "title": "Свой, себя́, друг дру́га",
+     "uz": "O'zining, o'zini, bir-birini",
+     "rule": "свой, себя́, сам",
+     "can": "Ahvolingizni aytasiz, kim kimniki ekanini chalkashtirmaysiz",
+     "ready": false
+    },
+    {
+     "id": 43,
+     "title": "Ничего́ не зна́ю",
+     "uz": "Hech narsa bilmayman",
+     "rule": "Ikki inkor: ничего́ не",
+     "can": "\"Hech kim, hech narsa, hech qayer\"li gap tuzasiz",
+     "ready": false
+    },
+    {
+     "id": 44,
+     "title": "Кто́-то, что́-нибудь",
+     "uz": "Kimdir, biror narsa",
+     "rule": "-то va -нибудь; ли",
+     "can": "Noma'lum odam va narsa haqida gapirasiz, taxmin qilasiz",
+     "ready": false
+    },
+    {
+     "id": 45,
+     "title": "Друг, с кото́рым я рабо́таю",
+     "uz": "Birga ishlaydigan do'stim",
+     "rule": "кото́рый turli shaklda",
+     "can": "Odam va narsani aniq tasvirlaysiz, ish suhbatidan o'tasiz",
+     "ready": false
+    },
+    {
+     "id": 46,
+     "title": "Пока́, по́сле того́ как, хотя́",
+     "uz": "Ekan, -gandan keyin, -sa ham",
+     "rule": "Voqeani bog'lash",
+     "can": "Voqeani boshidan oxirigacha aytib berasiz",
+     "ready": false
+    },
+    {
+     "id": 47,
+     "title": "Согла́сен, дово́лен, гото́в",
+     "uz": "Roziman, mamnunman, tayyorman",
+     "rule": "Qisqa sifatlar va dalil",
+     "can": "Fikringizni himoya qilasiz, muammoni hal qilasiz",
+     "ready": false
+    },
+    {
+     "id": 48,
+     "title": "Разгово́р обо всём",
+     "uz": "Hamma narsa haqida suhbat",
+     "rule": "A2 yakuni",
+     "can": "Ish, shifokor, xizmat va bayramda bemalol gaplashasiz",
+     "ready": false
+    }
+   ],
+   "blocks": [
+    {
+     "title": "Batafsil aytish",
+     "ids": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "title": "Yo'l va joy",
+     "ids": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "title": "Ishni aniq aytish",
+     "ids": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "title": "Voqea va fikr",
+     "ids": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+     ]
+    }
+   ]
   },
   {
    "id": "B1",
