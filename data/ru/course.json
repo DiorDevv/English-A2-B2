@@ -4,12 +4,31 @@
    "id": "A1",
    "title": "Oddiy suhbat",
    "count": 24,
+   "blocks": [
+    {
+     "title": "O'qish va tanishuv",
+     "ids": ["0a", "0b", 1, 2, 3, 4, 5]
+    },
+    {
+     "title": "Kundalik gap",
+     "ids": [6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+     "title": "Yo'l, reja, natija",
+     "ids": [13, 14, 15, 16, 17, 18]
+    },
+    {
+     "title": "Odamlar bilan",
+     "ids": [19, 20, 21, 22, 23, 24]
+    }
+   ],
    "lessons": [
     {
      "id": "0a",
      "title": "Алфави́т",
      "uz": "Harflar va tovushlar",
      "rule": "33 harf, o'zbekchada yo'q tovushlar",
+     "can": "Rus harflarini taniysiz va oddiy so'zlarni o'qiysiz",
      "ready": false
     },
     {
@@ -17,6 +36,7 @@
      "title": "Чита́ем слова́",
      "uz": "Bo'g'in va urg'u",
      "rule": "Urg'u, urg'usiz о, yumshoq undosh",
+     "can": "So'zni to'g'ri o'qiysiz va ruscha salomlashasiz",
      "ready": false
     },
     {
@@ -24,6 +44,7 @@
      "title": "Э́то Али́",
      "uz": "Bu Ali. Men talabaman",
      "rule": "“Bo'lmoq” fe'lisiz gap",
+     "can": "O'zingizni va boshqa odamni tanishtirasiz",
      "ready": false
     },
     {
@@ -31,6 +52,7 @@
      "title": "Моя́ кни́га",
      "uz": "Mening kitobim",
      "rule": "Rod: мой, моя́, моё",
+     "can": "Narsani ko'rsatib, kimniki ekanini aytasiz",
      "ready": false
     },
     {
@@ -38,6 +60,7 @@
      "title": "Но́вые дома́",
      "uz": "Yangi uylar",
      "rule": "Sifat va ko'plik",
+     "can": "Odam va narsa qanday ekanini tasvirlaysiz",
      "ready": false
     },
     {
@@ -45,6 +68,7 @@
      "title": "Я рабо́таю",
      "uz": "Men ishlayman",
      "rule": "Hozirgi zamon: -аю, -аешь",
+     "can": "Hozir va odatda nima qilishingizni aytasiz",
      "ready": false
     },
     {
@@ -52,6 +76,7 @@
      "title": "Я говорю́ по-ру́сски",
      "uz": "Men ruscha gapiraman",
      "rule": "Hozirgi zamon: -ю, -ишь",
+     "can": "Qaysi tilda gapirishingizni va nimani yaxshi ko'rishingizni aytasiz",
      "ready": false
     },
     {
@@ -59,6 +84,7 @@
      "title": "Я живу́ в Ташке́нте",
      "uz": "Qayerda? -da qo'shimchasi",
      "rule": "в/на + -е, -и; жить",
+     "can": "Qayerda yashashingiz va ishlashingizni aytasiz",
      "ready": true
     },
     {
@@ -66,6 +92,7 @@
      "title": "Я чита́ю кни́гу",
      "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
      "rule": "Tushum kelishigi",
+     "can": "Nima o'qishingiz, yeyishingiz va kimni ko'rishingizni aytasiz",
      "ready": false
     },
     {
@@ -73,6 +100,7 @@
      "title": "Я хочу́ купи́ть",
      "uz": "Sotib olmoqchiman",
      "rule": "хочу́, могу́ + fe'l",
+     "can": "Xohishingizni aytasiz, ruxsat so'raysiz va buyurtma berasiz",
      "ready": false
     },
     {
@@ -80,6 +108,7 @@
      "title": "У меня́ есть",
      "uz": "Menda bor, menda yo'q",
      "rule": "у меня́ есть / нет",
+     "can": "Nimangiz bor va nimangiz yo'qligini aytasiz",
      "ready": false
     },
     {
@@ -87,6 +116,7 @@
      "title": "Два часа́, пять рубле́й",
      "uz": "Son, narx va vaqt",
      "rule": "Sondan keyingi shakl",
+     "can": "Narx, vaqt va yoshni aytasiz",
      "ready": false
     },
     {
@@ -94,6 +124,7 @@
      "title": "Вчера́ я рабо́тал",
      "uz": "Kecha ishladim",
      "rule": "O'tgan zamon: -л, -ла, -ли",
+     "can": "Kecha nima bo'lganini aytib berasiz",
      "ready": false
     },
     {
@@ -101,6 +132,7 @@
      "title": "Говори́м са́ми",
      "uz": "Gapirish sinovi",
      "rule": "1-11-darslar birga",
+     "can": "Uchta hayotiy suhbatni o'zingiz olib borasiz",
      "ready": false
     },
     {
@@ -108,6 +140,7 @@
      "title": "Я иду́ в банк",
      "uz": "Qayerga? -ga qo'shimchasi",
      "rule": "в/на + tushum; иду́",
+     "can": "Qayerga ketayotganingizni aytasiz",
      "ready": false
     },
     {
@@ -115,6 +148,7 @@
      "title": "Я е́зжу на авто́бусе",
      "uz": "Avtobusda qatnayman",
      "rule": "идти́, ходи́ть, е́хать, е́здить",
+     "can": "Yo'lni va nimada borishingizni aytasiz",
      "ready": false
     },
     {
@@ -122,6 +156,7 @@
      "title": "Из Ташке́нта, кни́га бра́та",
      "uz": "-dan va -ning qo'shimchalari",
      "rule": "Qaratqich kelishigi",
+     "can": "Qayerdanligingizni va narsa kimniki ekanini aytasiz",
      "ready": false
     },
     {
@@ -129,6 +164,7 @@
      "title": "За́втра я бу́ду рабо́тать",
      "uz": "Ertaga ishlayman",
      "rule": "Kelasi zamon: бу́ду + fe'l",
+     "can": "Ertangi rejangizni aytasiz",
      "ready": false
     },
     {
@@ -136,6 +172,7 @@
      "title": "Де́лал и сде́лал",
      "uz": "Qilardim va qilib bo'ldim",
      "rule": "Fe'lning ikki turi",
+     "can": "Ish tugadimi yoki shunchaki qilindimi, farqini aytasiz",
      "ready": false
     },
     {
@@ -143,6 +180,7 @@
      "title": "Я сде́лаю",
      "uz": "Qilib qo'yaman",
      "rule": "Tugallangan kelasi zamon",
+     "can": "Va'da berasiz va uchrashuvga kelishasiz",
      "ready": false
     },
     {
@@ -150,6 +188,7 @@
      "title": "Да́йте, скажи́те",
      "uz": "Bering, ayting",
      "rule": "Buyruq va iltimos",
+     "can": "Iltimos qilasiz va yo'l so'raysiz",
      "ready": false
     },
     {
@@ -157,6 +196,7 @@
      "title": "Мне ну́жно, звоню́ бра́ту",
      "uz": "Menga kerak, akamga qo'ng'iroq qilaman",
      "rule": "Jo'nalish kelishigi",
+     "can": "Nima kerakligi va nima yoqishini aytasiz",
      "ready": false
     },
     {
@@ -164,6 +204,7 @@
      "title": "С дру́гом, врачо́м",
      "uz": "Do'stim bilan, shifokor bo'lib",
      "rule": "Vosita kelishigi",
+     "can": "Kim bilan va kim bo'lib ishlashingizni aytasiz",
      "ready": false
     },
     {
@@ -171,6 +212,7 @@
      "title": "О рабо́те, потому́ что",
      "uz": "Ish haqida, chunki",
      "rule": "о + -е; sabab aytish",
+     "can": "Fikringizni va uning sababini aytasiz",
      "ready": false
     },
     {
@@ -178,6 +220,7 @@
      "title": "Что, кото́рый",
      "uz": "Uzun gap tuzish",
      "rule": "Ikki gapni bog'lash",
+     "can": "Eshitganingizni boshqaga yetkazasiz",
      "ready": false
     },
     {
@@ -185,6 +228,7 @@
      "title": "Разгово́р",
      "uz": "Yakuniy suhbat",
      "rule": "A1 ning hamma qoidalari",
+     "can": "To'rtta suhbatda qatnashasiz va o'zingiz haqingizda 2 daqiqa gapirasiz",
      "ready": false
     }
    ]

@@ -35,7 +35,7 @@ const Course=(function(){
     el.innerHTML=`<div class="cp-in"><p class="cp-brand">LinguaLevel</p>
       <h1>Qaysi tilni o'rganasiz?</h1><p class="cp-sub">Keyin yuqoridagi tugma bilan istalgan payt almashtirasiz. Har bir kurs natijasi alohida saqlanadi.</p>
       <div class="cp-cards">${card('en','/#dashboard','en','I work in a bank.','Ingliz tili','22 ta dars: A1 dan B2 gacha grammatika, mashq va gapirish.')}
-      ${card('ru','/ru.html','ru','Я рабо́таю в ба́нке.','Rus tili','Noldan: qoidani tushunib, gapni o\'zingiz tuzasiz va gapirasiz. Hozir namuna dars ochiq.')}</div></div>`;
+      ${card('ru','/ru.html','ru','Я рабо́таю в ба́нке.','Rus tili','Noldan, harflardan boshlab: qoidani tushunasiz, gapni o\'zingiz tuzasiz va gapirasiz.')}</div></div>`;
     el.addEventListener('click',e=>{
       const en=e.target.closest('[data-course="en"]');
       if(en&&!e.ctrlKey&&!e.metaKey){e.preventDefault();el.remove()}

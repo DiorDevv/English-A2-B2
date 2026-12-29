@@ -28,17 +28,20 @@ const RuApp=(function(){
   }
   const getCourse=()=>load('course'),getLesson=id=>load('lesson-'+id);
 
+  /* Data'dagi {qo'shimcha} va [bog'lovchi] belgilari faqat dars ekranidagi bo'yash uchun: bu yerda olib tashlanadi */
+  const strip=v=>typeof v==='string'?v.replace(/[{}[\]]/g,''):Array.isArray(v)?v.map(strip):v;
+  const bare=it=>Object.fromEntries(Object.entries(it).map(([k,v])=>[k,strip(v)]));
   /* Javob kaliti → dars data'sidagi savol. Kalitlar ru-lesson.js bilan bir xil (hammasi 0 dan):
-     mashq.<guruh>.<savol>, test.<n>, qoida.<karta>.<n>, kirish.<n>, sozlar.<n>, zanjir.<zanjir>.<qadam> */
+     mashq.<guruh>.<savol>, test.<n>, qoida.<karta>.<n>, qoida.<karta>.s (shu qoidaga gap aytish), kirish.<n>, sozlar.<n>, zanjir.<zanjir>.<qadam> */
   function lookup(l,key){
-    const m=/^(mashq|test|qoida|kirish|sozlar|zanjir)\.(\d+)(?:\.(\d+))?$/.exec(key);
+    const m=/^(mashq|test|qoida|kirish|sozlar|zanjir)\.(\d+)(?:\.(\d+|s))?$/.exec(key);
     if(!m||!l)return null;
     const[,part,a,b]=m,two=b!==undefined;
-    if(two!==['mashq','qoida','zanjir'].includes(part))return null;
+    if(two!==['mashq','qoida','zanjir'].includes(part)||(b==='s'&&part!=='qoida'))return null;
     const group=(l.drills||[])[a];
-    const it={mashq:()=>group&&group.items[b],qoida:()=>((l.rules||[])[a]||{}).checks?.[b],zanjir:()=>((l.chain||[])[a]||{}).steps?.[b],
+    const it={mashq:()=>group&&group.items[b],qoida:()=>{const c=(l.rules||[])[a]||{};return b==='s'?c.say:c.checks?.[b]},zanjir:()=>((l.chain||[])[a]||{}).steps?.[b],
       test:()=>(l.quiz||[])[a],kirish:()=>(l.intro&&l.intro.find||[])[a],sozlar:()=>(l.words||[])[a]}[part]();
-    return it?{it,type:part==='mashq'?group.type:part}:null;
+    return it?{it:bare(it),type:part==='mashq'?group.type:part}:null;
   }
   /* → {kind:'choice'|'write'|'ending'|'listen', text, right, opts, src, answer, uz, why}. src: RuCheck.check ga beriladigan
      asl savol (q va full bilan: sabab topiladi, butun gap yozilsa ham qabul). Topilmasa null */
@@ -129,7 +132,9 @@ const RuApp=(function(){
     RuLesson.mount(root(),lesson,{
       step:r.step,
       onStep(step){if(open&&STEPS.includes(step)&&step!==open.step){open.step=step;location.hash=lessonHash(open.id,step)}},
-      onExit(){go('#bosh')}
+      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title} yoki null; onExit('next') o'shanga, onExit() bosh sahifaga */
+      next(){const n=RuHome.after(course,RuState.summary(),r.id);return n?{id:n.id,label:RuHome.label(n.id),title:n.title}:null},
+      onExit(to){const n=to==='next'&&RuHome.after(course,RuState.summary(),r.id);go(n?lessonHash(n.id):'#bosh')}
     });
     first=false;
   }
@@ -138,6 +143,8 @@ const RuApp=(function(){
   let leaving=false;
   const ACTS={
     retry:route,
+    /* Bosh sahifani RuState.on qayta chizadi, fokus shundan keyin yangi sarlavhaga */
+    skip(){RuHome.skipPrep();getCourse().then(()=>root().querySelector('h1')?.focus({preventScroll:true}))},
     mode(){setMode(document.documentElement.getAttribute('data-mode')==='light'?'dark':'light')},
     /* handleLogout ingliz natijasini yuboradi; rusniki undan oldin (ko'pi bilan 3 s) */
     async logout(){
@@ -169,11 +176,14 @@ const RuApp=(function(){
       document.title='Takrorlash | LinguaLevel';
       const due=RuState.due();
       const lessons={};
-      for(const id of new Set(due.map(d=>String(d.id))))lessons[id]=await getLesson(id);
+      // Oflaynda faqat ochilgan darslar keshda bo'ladi: bori so'raladi, bittasi yo'qligi qolganiga xalaqit bermaydi
+      let lost=null;
+      await Promise.all([...new Set(due.map(d=>String(d.id)))].map(id=>getLesson(id).then(l=>{lessons[id]=l},e=>{lost=e})));
       if(!live())return;
       // Mazmun o'zgarib, topilmay qolgan savol o'tkazib yuboriladi
       list=due.map(d=>({...d,item:findItem(lessons[String(d.id)],d.key)})).filter(d=>d.item);
       at=0;right=0;
+      if(!list.length&&lost)throw lost;
       if(!list.length){message('check','Hozircha takrorlaydigan savol yo\'q','Darsda xato qilgan savollaringiz vaqti kelganda shu yerda paydo bo\'ladi.',homeLink);arrive('h1');return}
       leave();off=RuSpeech.on(voice);
       show();

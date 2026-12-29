@@ -174,6 +174,103 @@ describe('rus kursi: bosh sahifa', () => {
   });
 });
 
+describe('ko\'p darsli kurs', () => {
+  /* Berilgan darslar tayyor deb ochiladi; fayli hali yo'q darslar o'rniga 6-dars mazmuni, belgilari bilan */
+  const marked = { ...lesson6, id: '0a', chain: [{ steps: [{ ru: 'Я живу́ [в] Ташке́нт{е}.', uz: 'Men Toshkent{da} yashayman.', add: '' }] }],
+    rules: [{ ...lesson6.rules[0], say: { uz: 'Men bankda ishlayman.', a: 'Я рабо́таю в ба́нке.', alt: ['Рабо́таю в ба́нке.'], why: 'sabab' } }] };
+  const many = async (ready, before = '') => {
+    const app = await openRu({ before: `var _f=fetch,gone=[];fetch=(u,o)=>{const m=/lesson-(\\w+)\\.json/.exec(u);if(m&&gone.includes(m[1]))return Promise.reject(new TypeError('x'));return m&&m[1]!=='6'?Promise.resolve({ok:true,json:async()=>__m}):_f(u,o)};${before}` });
+    app.window.__m = marked;
+    app.run(`RuApp.getCourse().then(c=>c.stages[0].lessons.forEach(l=>{l.ready=${JSON.stringify(ready)}.includes(String(l.id))}))`);
+    await go(app, '#darslar'); await go(app, '#bosh');
+    return app;
+  };
+  const row = (app, id) => [...app.document.querySelectorAll('.ruh-item')].find(x => x.querySelector('.ruh-n').textContent === id);
+  const state = (app, id) => row(app, id).querySelector('.ruh-state').textContent;
+  const main = app => $(app, '.ruh-go .btn').getAttribute('href');
+
+  it('to\'rt blok, har darsda o\'zbekcha natija; tayyor bo\'lmagani bosilmaydi', async () => {
+    const app = await many(['0a', '0b', '1']);
+    expect([...app.document.querySelectorAll('.ruh-block')].map(b => [b.querySelector('h3').textContent, b.querySelectorAll('.ruh-item').length]))
+      .toEqual([['O\'qish va tanishuv', 7], ['Kundalik gap', 7], ['Yo\'l, reja, natija', 6], ['Odamlar bilan', 6]]);
+    expect([...app.document.querySelectorAll('.ruh-rule')].filter(x => !x.textContent || /[а-яё]/i.test(x.textContent))).toHaveLength(0);
+    expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(['#dars-0a', '#dars-0b', '#dars-1']);
+    expect([state(app, '0a'), state(app, '1'), state(app, '6')]).toEqual(['Keyingi dars', 'Tayyor', 'Tayyorlanmoqda']);
+  });
+  it('0a dan boshlanadi; bir marta o\'tkazib yuborilsa 1-dars, qayta ochilsa ham tanlov saqlanadi', async () => {
+    let app = await many(['0a', '0b', '1']);
+    expect(main(app)).toBe('#dars-0a');
+    await click(app, '[data-ru-act=skip]');
+    expect([main(app), !!$(app, '[data-ru-act=skip]'), state(app, '0a')]).toEqual(['#dars-1', false, 'O\'tkazib yuborilgan']);
+    expect(JSON.parse(app.run('JSON.stringify(RuState.summary())'))).toEqual({ done: [], scores: {}, days: {}, xp: 0 });
+    expect(app.document.activeElement).toBe($(app, 'h1'));
+    await go(app, '#dars-0a');
+    expect([hash(app), mounts(app).at(-1)]).toEqual(['#dars-0a/kirish', { id: '0a', step: 'kirish' }]);
+    app.run('RuState.setStep("0a","mashq",2)'); await go(app, '#bosh');
+    expect([main(app), state(app, '0a')]).toEqual(['#dars-1', 'Davom etmoqda']);
+    expect(app.run('RuState.due().length')).toBe(0);
+  });
+  it('tartib birinchi: 6-dars chala bo\'lsa ham 1-dars tavsiya qilinadi, chala dars havolasi yonida', async () => {
+    const app = await many(['1', '6'], 'RuState.setStep(6,"mashq",3);');
+    expect([main(app), $(app, '.ruh-go .btn-text').getAttribute('href')]).toEqual(['#dars-1', '#dars-6']);
+    expect(state(app, '6')).toBe('Davom etmoqda');
+  });
+  it('natijadan keyingi tayyor darsga', async () => {
+    const app = await many(['1', '2', '6']);
+    await go(app, '#dars-1');
+    expect(JSON.parse(app.run('JSON.stringify(__o.next())'))).toMatchObject({ id: 2, label: '2-dars' });
+    app.run('RuState.finish(1,90);RuState.finish(2,90);__o.onExit("next")'); await app.advance(300);
+    expect([hash(app), mounts(app).at(-1).step]).toEqual(['#dars-6/kirish', 'kirish']);
+    app.run('RuState.finish(6,90)');
+    expect(app.run('__o.next()')).toBeNull();
+    app.run('__o.onExit("next")'); await app.advance(300);
+    expect(hash(app)).toBe('#bosh');
+  });
+  it('takror: 0a savoli, qoidadagi gap (qoida.0.s) va belgisiz zanjir; yuklanmagan dars xalaqit bermaydi', async () => {
+    const app = await many(['0a', '6'], 'RuState.due=()=>[{id:"0a",key:"qoida.0.s"},{id:"0a",key:"zanjir.0.0"},{id:7,key:"test.0"}];RuState.review=()=>{};gone=["7"];');
+    await go(app, '#takror');
+    expect([text(app, '.rut-count'), text(app, '.rut-task'), text(app, '.rut-text')]).toEqual(['1 / 2', 'Ruscha yozing', 'Men bankda ishlayman.']);
+    const send = async v => { $(app, '.rut-form .input').value = v; $(app, '.rut-form').dispatchEvent(new app.window.Event('submit', { bubbles: true, cancelable: true })); await app.advance(50); };
+    await send('работаю в банке');
+    expect([...$(app, '.rut-fb').classList]).toContain('is-ok');
+    await click(app, '[data-rut=next]');
+    expect(text(app, '.rut-text')).toBe('Men Toshkentda yashayman.');
+    await send('Я живу в Ташкенте');
+    expect([[...$(app, '.rut-fb').classList].includes('is-ok'), text(app, '.rut-right')]).toEqual([true, 'Я живу в Ташкенте.']);
+    expect($(app, '#root').textContent).not.toMatch(/[{}[\]]/);
+  });
+  it('takror: hech bir dars yuklanmasa "Qayta urinish"', async () => {
+    const app = await many(['0a'], 'RuState.due=()=>[{id:7,key:"test.0"}];gone=["7"];');
+    await go(app, '#takror');
+    expect(text(app, 'h1')).toBe('Yuklab bo\'lmadi');
+  });
+});
+
+describe('sw.js: dars mazmuni', () => {
+  it('oldindan yuklanmaydi, ochilganda keshga tushadi, oflayn qaytadi, eski versiya keshi o\'chadi', async () => {
+    const stores = new Map([['eng-v1', new Map([['/data/ru/lesson-6.json', 'eski']])]]), on = {};
+    const put = (n, k, v) => { if (!stores.has(n)) stores.set(n, new Map()); stores.get(n).set(k, v); };
+    let online = true;
+    const env = {
+      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {} }, clients: {}, Response: class { constructor(b, o) { Object.assign(this, o); } },
+      Request: class { constructor(u) { this.url = u; } },
+      fetch: async () => { if (!online) throw new TypeError('x'); return { ok: true, body: 'yangi', clone() { return 'yangi'; } }; },
+      caches: { open: async n => ({ add: async q => put(n, q.url, 'pre'), put: async (q, v) => put(n, q.url, v) }), keys: async () => [...stores.keys()], delete: async n => stores.delete(n),
+        match: async q => [...stores.values()].map(m => m.get(q.url)).find(Boolean) },
+    };
+    new Function(...Object.keys(env), fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'))(...Object.values(env));
+    const fire = async (t, e = {}) => { let p; on[t]({ ...e, waitUntil: x => { p = x; }, respondWith: x => { p = x; } }); const v = await p; await new Promise(r => setTimeout(r)); return v; };
+    const lesson = () => fire('fetch', { request: { method: 'GET', url: '/data/ru/lesson-6.json', destination: '' } });
+    await fire('install'); await fire('activate');
+    const [[name, store], ...rest] = [...stores];
+    expect([name === 'eng-v1', rest.length, [...store.keys()].filter(k => k.includes('/ru/lesson-'))]).toEqual([false, 0, []]);
+    expect(store.has('/data/ru/course.json')).toBe(true);
+    online = false; expect((await lesson()).status).toBe(503);
+    online = true; await lesson();
+    online = false; expect(await lesson()).toBe('yangi');
+  });
+});
+
 describe('takrorlash', () => {
   const group = type => lesson6.drills.findIndex(d => d.type === type);
   const start = async (keys, extra = '') => {
@@ -194,7 +291,7 @@ describe('takrorlash', () => {
     lesson6.drills.forEach((d, g) => d.items.forEach((it, i) => {
       const f = find(`mashq.${g}.${i}`);
       expect(f.kind, d.type).toBe({ choice: 'choice', ending: 'ending', listen: 'listen' }[d.type] || 'write');
-      if (f.kind === 'choice') expect(f.opts).toBe(it.opts); else expect(f.src).toBe(it);
+      if (f.kind === 'choice') expect(f.opts).toEqual(it.opts); else expect(f.src).toEqual(it);
     }));
     lesson6.quiz.forEach((q, i) => expect(find(`test.${i}`)).toMatchObject({ kind: 'choice', text: q.q, right: q.a }));
     lesson6.rules.forEach((r, c) => r.checks.forEach((q, i) => expect(find(`qoida.${c}.${i}`)).toMatchObject({ text: q.q, right: q.a })));

@@ -5,29 +5,47 @@ const RuHome=(function(){
   const same=(a,b)=>String(a)===String(b);
   const isDone=(sum,id)=>((sum&&sum.done)||[]).some(x=>same(x,id));
   const lessonsOf=course=>((course&&course.stages)||[]).flatMap(s=>s.lessons||[]);
-  const label=id=>/^\d+$/.test(id)?`${id}-dars`:'Tayyorgarlik';
+  const label=id=>/^0[ab]$/.test(id)?'Tayyorgarlik darsi':`${id}-dars`;
+  /* "Ruscha o'qiy olaman": 0a va 0b tavsiya qilinmaydi, lekin ochiq qoladi. RuState.skip o'qish hisoblanmaydi:
+     XP va kun qo'shilmaydi, tanlov boshqa qurilmaga ham o'tadi */
+  const PREP=['0a','0b'];
+  const isPrep=id=>PREP.includes(String(id));
+  const skipped=id=>isPrep(id)&&!!RuState.lesson(id).skip;
+  function skipPrep(){PREP.forEach(id=>RuState.skip(id))}
   /* Dars ochilib, biror ish qilinganmi */
   function started(id){
     const p=RuState.lesson(id);
-    return !!p&&!p.done&&((p.step&&p.step!=='kirish')||Number(p.at)>0||Object.keys(p.ans||{}).length>0);
+    return !!p&&!p.done&&((p.step&&p.step!=='kirish')||Number(p.at)>0||Object.keys(p.ans||{}).some(k=>k!==SKIP));
   }
+  const unfinished=(course,sum)=>lessonsOf(course).filter(l=>l.ready&&!isDone(sum,l.id));
 
-  /* Hozir nima qilish kerak → {kind:'lesson',lesson,step,started} | {kind:'review',count} | {kind:'wait',lesson} */
+  /* Hozir nima qilish kerak: tartib bo'yicha tugallanmagan birinchi tayyor dars. half: chala qolgan boshqa dars
+     → {kind:'lesson',lesson,step,started,half} | {kind:'review',count} | {kind:'wait',lesson} */
   function next(course,sum){
-    const open=lessonsOf(course).filter(l=>l.ready&&!isDone(sum,l.id));
-    const half=open.find(l=>started(l.id)),lesson=half||open[0];
-    if(lesson)return{kind:'lesson',lesson,started:!!half,step:half?RuState.lesson(lesson.id).step||'kirish':''};
+    const open=unfinished(course,sum),lesson=open.find(l=>!skipped(l.id));
+    if(lesson){
+      const on=started(lesson.id);
+      return{kind:'lesson',lesson,started:on,step:on?RuState.lesson(lesson.id).step||'kirish':'',half:open.find(l=>l!==lesson&&started(l.id))};
+    }
     const count=RuState.due().length;
     if(count)return{kind:'review',count};
     return{kind:'wait',lesson:lessonsOf(course).filter(l=>l.ready).pop()};
+  }
+  /* Shu darsdan keyingi tayyor dars: avval undan keyin turgani, bo'lmasa oldin tashlab ketilgani. Yo'q bo'lsa null */
+  function after(course,sum,id){
+    const all=lessonsOf(course),at=all.findIndex(l=>same(l.id,id)),open=unfinished(course,sum).filter(l=>!same(l.id,id)&&!skipped(l.id));
+    return open.find(l=>all.indexOf(l)>at)||open[0]||null;
   }
 
   function hero(a){
     const l=a.lesson,ru=s=>RuCheck.stress(s||'');
     if(a.kind==='lesson'){
-      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Kirish'} bosqichida to'xtagansiz`:`${label(l.id)}, keyingi qadamingiz`;
-      return`<p class="ruh-where">${esc(where)}</p><h1 class="ruh-title" lang="ru" tabindex="-1">${ru(l.title)}</h1><p class="ruh-uz">${esc(l.uz||'')}</p>
-        <div class="ruh-go"><a class="btn" href="#dars-${esc(l.id)}${a.started?'/'+esc(a.step):''}">${a.started?'Davom ettirish':'Boshlash'}</a><span class="muted">${a.started?'Javoblaringiz saqlangan.':'Qoidani tushunasiz, keyin gapni o\'zingiz tuzasiz.'}</span></div>`;
+      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Kirish'} bosqichida to'xtagansiz`:`${label(l.id)}, keyingi qadamingiz`,h=a.half;
+      return`<p class="ruh-where">${esc(where)}</p><h1 class="ruh-title" lang="ru" tabindex="-1">${ru(l.title)}</h1><p class="ruh-uz">${esc(l.can||l.uz||'')}</p>
+        <div class="ruh-go"><a class="btn" href="#dars-${esc(l.id)}${a.started?'/'+esc(a.step):''}">${a.started?'Davom ettirish':'Boshlash'}</a>${
+          isPrep(l.id)?'<button type="button" class="btn-text" data-ru-act="skip">Ruscha o\'qiy olaman, o\'tkazib yuboraman</button>'
+          :h?'':`<span class="muted">${a.started?'Javoblaringiz saqlangan.':'Qoidani tushunasiz, keyin gapni o\'zingiz tuzasiz.'}</span>`}${
+          h?`<a class="btn-text" href="#dars-${esc(h.id)}">Chala qolgan ${esc(label(h.id).toLowerCase())}ni davom ettirish</a>`:''}</div>`;
     }
     if(a.kind==='review')return`<p class="ruh-where">Tayyor darslar tugadi</p><h1 class="ruh-title" tabindex="-1">Takrorlash vaqti</h1><p class="ruh-uz">Bugun ${a.count} ta savolni qaytarasiz: avval xato qilganlaringiz.</p>
       <div class="ruh-go"><a class="btn" href="#takror">Takrorlashni boshlash</a></div>`;
@@ -41,12 +59,22 @@ const RuHome=(function(){
     return{today,days:streakOf(days,today?dayKey():dayBefore(dayKey()))};
   }
 
+  /* Holat matni: tugagan (ball) | davom etmoqda | o'tkazib yuborilgan | tayyor | tayyorlanmoqda. Qulf yo'q */
   function row(l,a,sum){
     const done=isDone(sum,l.id),now=a.kind==='lesson'&&same(a.lesson.id,l.id),st=!l.ready?'soon':done?'done':now?'now':'open';
     const score=sum&&sum.scores?sum.scores[l.id]:undefined;
-    const text={soon:'Tayyorlanmoqda',done:'Tugagan'+(typeof score==='number'?`, ${Math.round(score)}%`:''),now:a.started?'Davom etmoqda':'Hozirgi dars',open:'Ochiq'}[st];
-    const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t"><b lang="ru">${RuCheck.stress(l.title||'')}</b><span class="ruh-rule">${esc(l.rule||l.uz||'')}</span></span><span class="ruh-state">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
+    const text=st==='soon'?'Tayyorlanmoqda':st==='done'?'Tugagan'+(typeof score==='number'?`, ${Math.round(score)}%`:''):started(l.id)?'Davom etmoqda':now?'Keyingi dars':skipped(l.id)?'O\'tkazib yuborilgan':'Tayyor';
+    const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t"><b lang="ru">${RuCheck.stress(l.title||'')}</b><span class="ruh-rule">${esc(l.can||l.uz||'')}</span></span><span class="ruh-state">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
     return`<li class="ruh-item is-${st}">${l.ready?`<a class="ruh-row" href="#dars-${esc(l.id)}"${now?' aria-current="step"':''}>${inner}</a>`:`<div class="ruh-row">${inner}</div>`}</li>`;
+  }
+  /* Bosqich darslari kichik bloklarda; blok yozilmagan bo'lsa bitta ro'yxat */
+  function blocks(stage,a,sum){
+    const all=stage.lessons||[],list=ls=>`<ol class="ruh-list">${ls.map(l=>row(l,a,sum)).join('')}</ol>`;
+    if(!(stage.blocks||[]).length)return list(all);
+    return stage.blocks.map(b=>{
+      const ls=all.filter(l=>b.ids.some(id=>same(id,l.id))),done=ls.filter(l=>isDone(sum,l.id)).length;
+      return`<section class="ruh-block"><h3>${esc(b.title)}</h3><p class="muted">${ls.some(l=>l.ready)?`${done} / ${ls.length} dars tugagan`:`${ls.length} ta dars, tayyorlanmoqda`}</p>${list(ls)}</section>`;
+    }).join('');
   }
 
   function html(course,sum){
@@ -60,8 +88,8 @@ const RuHome=(function(){
         <div class="ruh-stat"><h2>Ketma-ket</h2><p class="ruh-v">${st.days} <small>kun</small></p><p>${st.today?'Bugun ham o\'qidingiz.':st.days?'Bugun ham o\'qisangiz, qator uzilmaydi.':'Bugun boshlasangiz, 1 kun bo\'ladi.'}</p></div>
       </section>
       <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id||'A1')}: ${esc(now.title||'birinchi bosqich')}</h2>
-        <p class="muted">Har darsda bitta qoida. Namuna gapni dars oxirida o'zingiz tuza olasiz. Ajratib ko'rsatilgan dars ochiq, qolganlari tayyorlanmoqda.</p>
-        <ol class="ruh-list">${(now.lessons||[]).map(l=>row(l,a,sum)).join('')}</ol></section>
+        <p class="muted">Har darsdan keyin nima ayta olishingiz yozilgan. Tartib bilan o'tish tavsiya qilinadi, lekin istagan tayyor darsni ochishingiz mumkin.</p>
+        ${blocks(now,a,sum)}</section>
       ${later.length?`<section class="ruh-stages"><h2>Keyingi bosqichlar</h2>${later.map(s=>`<div class="ruh-stage"><b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${count(s)?count(s)+' dars, k':'K'}eyinroq ochiladi</span></div>`).join('')}</section>`:''}
     </div>`;
   }
@@ -72,5 +100,5 @@ const RuHome=(function(){
     if(el._ruHome===out&&el.querySelector('.ruh'))return;
     el.innerHTML=out;el._ruHome=out;
   }
-  return{render,next,streak,STEP_NAME,lessonsOf};
+  return{render,next,after,skipPrep,streak,label,STEP_NAME,lessonsOf};
 })();
