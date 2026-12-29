@@ -269,3 +269,18 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
     });
   });
 });
+
+/* Saytga chiqqan darslar: o'quvchining joyi, xatolari va javoblari raqam bo'yicha saqlanadi. Mashq, zanjir, savol soni o'zgarmaydi, so'z faqat oxiriga qo'shiladi.
+   Yangi daraja saytga chiqqach tests/ru-chiqqan.json ga qo'shiladi */
+describe('saytga chiqqan darslar joyi siljimaydi', () => {
+  const out = JSON.parse(readFileSync(new URL('./ru-chiqqan.json', import.meta.url), 'utf8'));
+  it.each(Object.keys(out))('%s', id => {
+    const l = read(`lesson-${id}.json`), { sozlar, ...was } = out[id];
+    expect({
+      mashq: (l.drills || []).map(g => g.items.length), zanjir: (l.chain || []).map(c => c.steps.length),
+      qoida: (l.rules || []).map(r => (r.checks || []).length), test: (l.quiz || []).length,
+      ozim: (l.own || []).length, suhbat: [].concat(l.talk || []).map(t => t.turns.length)
+    }).toEqual(was);
+    expect((l.words || []).length).toBeGreaterThanOrEqual(sozlar);
+  });
+});
