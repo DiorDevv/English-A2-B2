@@ -123,6 +123,7 @@ const RuApp=(function(){
     const lesson=await getLesson(r.id);
     if(!live())return;
     setView('dars');root().innerHTML='';
+    window.scrollTo(0,0); // mount'dan oldin: dars o'zi kerakli joyga (suhbatning hozirgi gapiga) suradi
     document.title=`${RuCheck.plain(info.title||'')} | LinguaLevel`;
     open={id:r.id,step:r.step};
     RuLesson.mount(root(),lesson,{
@@ -130,7 +131,7 @@ const RuApp=(function(){
       onStep(step){if(open&&STEPS.includes(step)&&step!==open.step){open.step=step;location.hash=lessonHash(open.id,step)}},
       onExit(){go('#bosh')}
     });
-    first=false;window.scrollTo(0,0);
+    first=false;
   }
 
   /* ── Tugmalar ── */
@@ -233,18 +234,23 @@ const RuApp=(function(){
     function feedback(st,title,answer,why){
       const fb=root().querySelector('.rut-fb');
       fb.className='rut-fb is-'+st;
-      fb.innerHTML=`<p class="rut-verdict">${icon({ok:'check',near:'info',bad:'x'}[st])}${title}</p>${answer?`<p class="rut-right" lang="ru">${RuCheck.stress(answer)}</p>`:''}${why?`<p class="rut-why">${RuCheck.stress(why)}</p>`:''}`;
+      fb.innerHTML=`<p class="rut-verdict">${icon({ok:'check',near:'info',bad:'x'}[st])}${title}</p>${answer?`${st==='bad'?'<p class="rut-why">To\'g\'ri javob:</p>':''}<p class="rut-right" lang="ru">${RuCheck.stress(answer)}</p>`:''}${why?`<p class="rut-why">${RuCheck.stress(why)}</p>`:''}`;
     }
     function finish(ok,answer,tip){
       answered=true;if(ok)right++;
       const q=list[at],last=at===list.length-1;
       RuState.review(q.id,q.key,ok);
-      feedback(ok?'ok':'bad',ok?'To\'g\'ri':'To\'g\'ri javob:',answer,tip||item.why);
+      feedback(ok?'ok':'bad',ok?'To\'g\'ri':'Noto\'g\'ri',answer,tip||item.why);
       const acts=root().querySelector('.rut-acts');
       acts.innerHTML=`<button type="button" class="btn" data-rut="next">${last?'Yakunlash':'Keyingisi'}</button>`;
       acts.firstChild.addEventListener('click',()=>{if(last)end();else{at++;show()}});
       acts.firstChild.focus({preventScroll:true});
-      acts.scrollIntoView?.({block:'nearest'});
+      reveal(acts);
+    }
+    /* Tugma pastki panel (telefonda) ostida qolmasin: panel balandligi o'lchanadi, yetmagan qismigagina suriladi */
+    function reveal(el){
+      const nav=document.querySelector('.bottom-nav'),over=el.getBoundingClientRect().bottom+16-(window.innerHeight-(nav?nav.getBoundingClientRect().height:0));
+      if(over>0)window.scrollBy({top:over,behavior:'instant'});
     }
     function end(){
       leave();

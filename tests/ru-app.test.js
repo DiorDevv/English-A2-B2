@@ -210,6 +210,7 @@ describe('takrorlash', () => {
     expect(text(app, '.rut-count')).toBe('1 / 2');
     app.document.dispatchEvent(new app.window.KeyboardEvent('keydown', { key: String((lesson6.quiz[0].a + 1) % 3 + 1), bubbles: true }));
     expect([...$(app, '.rut-fb').classList]).toContain('is-bad');
+    expect([text(app, '.rut-verdict'), text(app, '.rut-verdict + p')]).toEqual(['Noto\'g\'ri', 'To\'g\'ri javob:']);
     await click(app, app.document.querySelectorAll('.option')[lesson6.quiz[0].a]); // ikkinchi bosish hisobga olinmaydi
     await click(app, '[data-rut=next]');
     await send(app, lesson6.drills[g].items[0].full);
@@ -229,5 +230,68 @@ describe('takrorlash', () => {
     expect([$(app, '.rut-form .input') === input, input.value, app.document.activeElement === input]).toEqual([true, 'Где', true]);
     await go(app, '#bosh');
     expect(app.run('subs.size')).toBe(0);
+  });
+});
+
+describe('haqiqiy dars ekrani bilan', () => {
+  const real = async (hash = '#bosh', storage = session(1)) => {
+    const app = await loadApp({ page: 'ru.html', server: ruServer(), hash, storage });
+    await app.advance(3000);
+    return app;
+  };
+  const next = app => click(app, '.ru-next');
+  const place = app => text(app, '.ru-meta .num');
+  const wrong = async (app, right, scope = '') => click(app, `${scope} .option[data-i="${right ? 0 : 1}"]`);
+
+  it('bosqich manzili, orqaga tugmasi, sahifa yangilanganda joyi, chiqish', async () => {
+    let app = await real();
+    await go(app, '#dars-6/mashq');
+    await click(app, '[data-act=skip]'); await next(app); await click(app, '[data-act=skip]'); await next(app);
+    const at = place(app), shell = $(app, '.ru-lesson');
+    expect(at).toMatch(/^3 \//);
+    await click(app, '[data-act=step][data-step=test]');
+    expect([hash(app), $(app, '.ru-lesson') === shell]).toEqual(['#dars-6/test', true]);
+    await back(app);
+    expect([hash(app), $(app, '.ru-lesson').dataset.step, place(app)]).toEqual(['#dars-6/mashq', 'mashq', at]);
+    app = await app.reopen({ hash: '#dars-6/mashq' }); await app.advance(3000);
+    expect([$(app, '.ru-lesson').dataset.step, place(app)]).toEqual(['mashq', at]);
+    await click(app, '[data-act=exit]');
+    expect([hash(app), !!$(app, '.ru-lesson'), text(app, '.ruh-where')]).toEqual(['#bosh', false, '6-dars, Mashq bosqichida to\'xtagansiz']);
+    expect(app.errors).toEqual([]);
+  });
+
+  it('har bosqichda xato qilingan savol ertasi kuni #takror da chiqadi va oxirigacha o\'tiladi', async () => {
+    const app = await real('#dars-6/kirish'), keys = [];
+    for (let i = 0; i < lesson6.intro.lines.length; i++) await next(app);
+    await wrong(app, lesson6.intro.find[0].a); keys.push('kirish.0');
+    await go(app, '#dars-6/qoida');
+    await wrong(app, lesson6.rules[0].checks[0].a, '.ru-check'); keys.push('qoida.0.0');
+    await go(app, '#dars-6/sozlar');
+    await click(app, '[data-act=show]'); await click(app, '[data-act=repeat]'); keys.push('sozlar.0');
+    await go(app, '#dars-6/mashq');
+    for (const [g, d] of lesson6.drills.entries()) for (const i of d.items.keys()) {
+      await click(app, '[data-act=skip]'); await next(app); keys.push(`mashq.${g}.${i}`);
+    }
+    await go(app, '#dars-6/zanjir');
+    await click(app, '[data-act=show]'); keys.push('zanjir.0.0');
+    await go(app, '#dars-6/test');
+    await wrong(app, lesson6.quiz[0].a); keys.push('test.0');
+
+    app.run('var _t=__now;__now=()=>_t()+864e5');
+    expect(app.run('RuState.due().map(d=>d.key).join()').split(',').sort()).toEqual([...keys].sort());
+    await go(app, '#takror');
+    expect(text(app, '.rut-count')).toBe(`1 / ${keys.length}`);
+    app.window.__l = lesson6;
+    const order = app.run('RuState.due().map(d=>d.key).join()').split(',');
+    for (const key of order) {
+      const it = app.run(`RuApp.findItem(__l,${JSON.stringify(key)})`), input = $(app, '.rut-form .input');
+      if (it.kind === 'choice') await click(app, app.document.querySelectorAll('.option')[it.right]);
+      else { input.value = it.answer; $(app, '.rut-form').dispatchEvent(new app.window.Event('submit', { bubbles: true, cancelable: true })); await app.advance(20); }
+      expect([...$(app, '.rut-fb').classList], key).toContain('is-ok');
+      await click(app, '[data-rut=next]');
+    }
+    expect(text(app, 'h1')).toBe(`${keys.length} tadan ${keys.length} ta to'g'ri`);
+    expect(app.run('RuState.due().length')).toBe(0);
+    expect(app.errors).toEqual([]);
   });
 });
