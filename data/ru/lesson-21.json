@@ -874,8 +874,8 @@
    "form": "[с] лу́к{ом}",
    "set": 3,
    "ex": {
-    "ru": "Мо́жно шашлы́к [с] лу́к{ом}?",
-    "uz": "Piyozli kabob mumkinmi?"
+    "ru": "Де́душка ест лук [с] со́л{ью}.",
+    "uz": "Buvam piyozni tuz bilan yeydi."
    }
   },
   {
@@ -986,6 +986,17 @@
    "ex": {
     "ru": "Она́ бе́гает [с] тре́нер{ом}.",
     "uz": "U murabbiy bilan yuguradi."
+   }
+  },
+  {
+   "ru": "кем",
+   "uz": "kim bo'lib? (с кем = kim bilan?)",
+   "g": "-",
+   "form": "[с] кем?, кем вы рабо́таете?",
+   "set": 4,
+   "ex": {
+    "ru": "[С] кем ты живёшь?",
+    "uz": "Kim bilan yashaysan?"
    }
   }
  ],

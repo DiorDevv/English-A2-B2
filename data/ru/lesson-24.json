@@ -1162,7 +1162,7 @@
    "hints": [
     "Али́. Я из Ташке́нта. Я рабо́таю в о́фисе",
     "Мади́на. Я из Самарка́нда. Я рабо́таю учи́тельницей",
-    "Дилшо́д. Я из Бухары́. Я не рабо́таю, я студе́нт"
+    "Кари́м. Я из Бухары́. Я не рабо́таю, я студе́нт"
    ],
    "must": [
     "зовут",
@@ -1224,21 +1224,21 @@
  "talk": [
   {
    "scene": "1-suhbat: tanishuv va ish. Siz Toshkent–Moskva poyezdidasiz. Yoningizda notanish ayol o'tiribdi.",
-   "you": "Siz: toshkentlik haydovchisiz, Moskvaga, do'stingizning oldiga ketyapsiz.",
+   "you": "Siz: Rustam, toshkentlik haydovchi. Moskvaga, do'stingizning oldiga ketyapsiz.",
    "bot": "Ири́на, yo'lovchi",
    "turns": [
     {
      "bot": "Здра́вствуйте! Я Ири́на. А как вас зову́т?",
      "botUz": "Assalomu alaykum! Men Irinaman. Sizning ismingiz nima?",
      "task": "Ismingizni ayting va tanishganingizdan xursandligingizni bildiring.",
-     "a": "Меня́ зову́т Али́. О́чень прия́тно!",
+     "a": "Меня́ зову́т Руста́м. О́чень прия́тно!",
      "alt": [
-      "Здра́вствуйте! Меня́ зову́т Али́.",
+      "Здра́вствуйте! Меня́ зову́т Руста́м.",
       "Здра́вствуйте! Меня́ зову́т Мади́на.",
-      "Меня́ зову́т Али́.",
+      "Меня́ зову́т Руста́м.",
       "Меня́ зову́т Мади́на.",
-      "О́чень прия́тно! Меня́ зову́т Али́.",
-      "Здра́вствуйте! Меня́ зову́т Али́. О́чень прия́тно!"
+      "О́чень прия́тно! Меня́ зову́т Руста́м.",
+      "Здра́вствуйте! Меня́ зову́т Руста́м. О́чень прия́тно!"
      ],
      "keys": [
       "меня",

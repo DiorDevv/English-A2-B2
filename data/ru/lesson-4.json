@@ -92,7 +92,7 @@
     "ru": "я рабо́та{ю}",
     "note": "O'zbekchada -man, -san, -di qo'shiladi. Ruschada ham qo'shimcha bor: -ю, -ешь, -ет."
    },
-   "text": "Lug'atda fe'l -ть bilan turadi: рабо́тать (ishlamoq). Gapirganda -ть tushadi va o'rniga kim qilayotganiga mos qo'shimcha keladi. Men: -ю, sen: -ешь, u: -ет. Ism ham “u” o'rnida turadi: Али́ рабо́тает. O'zbekchada “ishlayman” bitta so'z, ruschada esa ikkita: я ham, -ю ham aytiladi.",
+   "text": "Lug'atda fe'l -ть bilan turadi: рабо́тать (ishlamoq). Gapirganda -ть tushadi va o'rniga kim qilayotganiga mos qo'shimcha keladi. Men: -ю, sen: -ешь, u: -ет. Ism ham “u” o'rnida turadi: Али́ рабо́тает. O'zbekchada “ishlayman” bitta so'z, ruschada esa ikkita: я ham, -ю ham aytiladi. Bitta fe'lni alohida yodlang: встава́ть (turmoq) → я встаю́, ты встаёшь, он встаёт.",
    "table": {
     "head": [
      "O'zbekcha",
@@ -614,6 +614,17 @@
    }
   },
   {
+   "ru": "встава́ть",
+   "uz": "turmoq (uyqudan, o'rindan)",
+   "g": "v",
+   "form": "я вста{ю́}, ты вста{ёшь}, он вста{ёт}",
+   "set": 1,
+   "ex": {
+    "ru": "У́тром я вста{ю́} и за́втрака{ю}.",
+    "uz": "Ertalab turaman va nonushta qilaman."
+   }
+  },
+  {
    "ru": "де́лать",
    "uz": "qilmoq",
    "g": "v",
@@ -1120,16 +1131,14 @@
      "why": "Qachon? = Когда́? вы bilan отдыха́ете."
     },
     {
-     "uz": "U tez-tez kechikadi.",
-     "a": "Он ча́сто опа́здывает.",
+     "uz": "Ertalab men turaman va nonushta qilaman.",
+     "a": "У́тром я встаю́ и за́втракаю.",
      "alt": [
-      "Он опа́здывает ча́сто.",
-      "Ча́сто он опа́здывает.",
-      "Она́ ча́сто опа́здывает.",
-      "Она́ опа́здывает ча́сто.",
-      "Ча́сто она́ опа́здывает."
+      "Я у́тром встаю́ и за́втракаю.",
+      "Я встаю́ у́тром и за́втракаю.",
+      "У́тром встаю́ и за́втракаю."
      ],
-     "why": "“U” он ham, она́ ham bo'ladi, fe'l bir xil: опа́здывает."
+     "why": "“Men” bilan ikkala fe'l ham -ю oladi: встаю́, за́втракаю."
     },
     {
      "uz": "Biz odatda uyda nonushta qilamiz.",
@@ -1552,8 +1561,8 @@
    "Kechqurun nima qilasiz?",
    "Bugun yoki hozir nima qilyapsiz?"
   ],
-  "model": "Здра́вствуйте! Я Али́. Я рабо́та{ю} ка́ждый день. У́тром я за́втрака{ю} до́ма. Днём я мно́го рабо́та{ю}. Ве́чером мы у́жина{ем} и отдыха́{ем}. Па́па и ма́ма ча́сто гуля́{ют}, а я чита́{ю}. Сего́дня я не рабо́та{ю}, я до́ма. А что вы де́ла{ете} ве́чером?",
-  "modelUz": "Assalomu alaykum! Men Aliman. Men har kuni ishlayman. Ertalab uyda nonushta qilaman. Kunduzi ko'p ishlayman. Kechqurun biz kechki ovqat qilamiz va dam olamiz. Dadam bilan oyim ko'pincha sayr qiladi, men esa kitob o'qiyman. Bugun men ishlamayman, uydaman. Siz kechqurun nima qilasiz?",
+  "model": "Здра́вствуйте! Я Али́. Я рабо́та{ю} ка́ждый день. У́тром я вста{ю́} и за́втрака{ю} до́ма. Днём я мно́го рабо́та{ю}. Ве́чером мы у́жина{ем} и отдыха́{ем}. Па́па и ма́ма ча́сто гуля́{ют}, а я чита́{ю}. Сего́дня я не рабо́та{ю}, я до́ма. А что вы де́ла{ете} ве́чером?",
+  "modelUz": "Assalomu alaykum! Men Aliman. Men har kuni ishlayman. Ertalab turaman va uyda nonushta qilaman. Kunduzi ko'p ishlayman. Kechqurun biz kechki ovqat qilamiz va dam olamiz. Dadam bilan oyim ko'pincha sayr qiladi, men esa kitob o'qiyman. Bugun men ishlamayman, uydaman. Siz kechqurun nima qilasiz?",
   "rounds": [
    60,
    45,

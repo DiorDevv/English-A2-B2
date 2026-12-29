@@ -326,7 +326,7 @@
     "ru": "Сейча́с рабо́та{ю}. Вчера́ рабо́та{л}.",
     "note": "Vaqt so'zini eshiting: fe'l oxirini shu so'z tanlaydi."
    },
-   "text": "сейча́с yoki ка́ждый день deyilsa, fe'l odamga qaraydi: я рабо́таю, вы рабо́таете. вчера́, ра́ньше, в де́тстве deyilsa, jinsga qaraydi: рабо́тал, рабо́тала, рабо́тали. “Edim” faqat o'tgan zamonda aytiladi: я до́ма, lekin вчера́ я был до́ма.",
+   "text": "сейча́с yoki ка́ждый день deyilsa, fe'l odamga qaraydi: я рабо́таю, вы рабо́таете. вчера́, ра́ньше, в де́тстве deyilsa, rodga qaraydi: рабо́тал, рабо́тала, рабо́тали. “Edim” faqat o'tgan zamonda aytiladi: я до́ма, lekin вчера́ я был до́ма.",
    "table": {
     "head": [
      "Savol",
@@ -1202,20 +1202,20 @@
  "talk": [
   {
    "scene": "Mehmondasiz. Yoningizda notanish odam o'tiribdi.",
-   "you": "Siz: Samarqandda tug'ilgansiz, Toshkentda yashaysiz, do'konda ishlaysiz.",
+   "you": "Siz: Rustam. Samarqandda tug'ilgansiz, Toshkentda yashaysiz, do'konda ishlaysiz.",
    "bot": "Серге́й, yangi tanishingiz",
    "turns": [
     {
      "bot": "Здра́вствуйте! Я Серге́й. А как вас зову́т?",
      "botUz": "Assalomu alaykum! Men Sergeyman. Ismingiz nima?",
      "task": "Salomlashing va “Меня́ зову́т ...” deb ismingizni ayting.",
-     "a": "Здра́вствуйте! Меня́ зову́т Али́.",
+     "a": "Здра́вствуйте! Меня́ зову́т Руста́м.",
      "alt": [
-      "Меня́ зову́т Али́.",
+      "Меня́ зову́т Руста́м.",
       "Меня́ зову́т Мади́на.",
       "Здра́вствуйте! Меня́ зову́т Мади́на.",
-      "О́чень прия́тно! Меня́ зову́т Али́.",
-      "Здра́вствуйте! Меня́ зову́т Али́. О́чень прия́тно!",
+      "О́чень прия́тно! Меня́ зову́т Руста́м.",
+      "Здра́вствуйте! Меня́ зову́т Руста́м. О́чень прия́тно!",
       "Здра́вствуйте! Меня́ зову́т ..."
      ],
      "keys": [

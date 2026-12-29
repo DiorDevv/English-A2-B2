@@ -619,36 +619,14 @@
  ],
  "words": [
   {
-   "ru": "ро́дственник",
-   "uz": "qarindosh",
-   "g": "m",
-   "form": "мои́ ро́дственники",
-   "set": 1,
-   "ex": {
-    "ru": "[У] {меня́} в Росси́и есть ро́дственники.",
-    "uz": "Rossiyada qarindoshlarim bor."
-   }
-  },
-  {
    "ru": "внук",
-   "uz": "nevara (o'g'il)",
+   "uz": "nevara (o'g'il). Qiz nevara: вну́чка",
    "g": "m",
    "form": "нет вну́к{а}",
    "set": 1,
    "ex": {
     "ru": "[У] ба́бушк{и} есть внук.",
     "uz": "Buvimning nevarasi bor."
-   }
-  },
-  {
-   "ru": "вну́чка",
-   "uz": "nevara (qiz)",
-   "g": "f",
-   "form": "нет вну́чк{и}",
-   "set": 1,
-   "ex": {
-    "ru": "[У] {них} нет вну́чк{и}.",
-    "uz": "Ularning nevarasi (qiz) yo'q."
    }
   },
   {
@@ -693,6 +671,39 @@
    "ex": {
     "ru": "Моя́ сестра́ за́мужем.",
     "uz": "Opam turmushga chiqqan."
+   }
+  },
+  {
+   "ru": "температу́ра",
+   "uz": "isitma, harorat",
+   "g": "f",
+   "form": "нет температу́р{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "[У] {меня́} температу́ра.",
+    "uz": "Isitmam bor."
+   }
+  },
+  {
+   "ru": "аллерги́я",
+   "uz": "allergiya",
+   "g": "f",
+   "form": "нет аллерги́{и}",
+   "set": 1,
+   "ex": {
+    "ru": "[У] {вас} есть аллерги́я?",
+    "uz": "Sizda allergiya bormi?"
+   }
+  },
+  {
+   "ru": "лека́рство",
+   "uz": "dori",
+   "g": "n",
+   "form": "нет лека́рств{а}",
+   "set": 1,
+   "ex": {
+    "ru": "[У] {вас} есть лека́рство?",
+    "uz": "Doringiz bormi?"
    }
   },
   {
@@ -751,36 +762,36 @@
    }
   },
   {
-   "ru": "температу́ра",
-   "uz": "isitma, harorat",
+   "ru": "рука́",
+   "uz": "qo'l",
    "g": "f",
-   "form": "нет температу́р{ы}",
+   "form": "боли́т рука́",
    "set": 2,
    "ex": {
-    "ru": "[У] {меня́} температу́ра.",
-    "uz": "Isitmam bor."
+    "ru": "[У] ма́м{ы} боли́т рука́.",
+    "uz": "Onamning qo'li og'riyapti."
    }
   },
   {
-   "ru": "аллерги́я",
-   "uz": "allergiya",
+   "ru": "нога́",
+   "uz": "oyoq",
    "g": "f",
-   "form": "нет аллерги́{и}",
+   "form": "боли́т нога́, боля́т но́ги",
    "set": 2,
    "ex": {
-    "ru": "[У] {вас} есть аллерги́я?",
-    "uz": "Sizda allergiya bormi?"
+    "ru": "[У] {меня́} боли́т нога́.",
+    "uz": "Oyog'im og'riyapti."
    }
   },
   {
-   "ru": "лека́рство",
-   "uz": "dori",
-   "g": "n",
-   "form": "нет лека́рств{а}",
+   "ru": "спина́",
+   "uz": "bel, orqa",
+   "g": "f",
+   "form": "боли́т спина́",
    "set": 2,
    "ex": {
-    "ru": "[У] {вас} есть лека́рство?",
-    "uz": "Doringiz bormi?"
+    "ru": "[У] де́душк{и} боли́т спина́.",
+    "uz": "Buvamning beli og'riyapti."
    }
   },
   {
@@ -939,8 +950,8 @@
   }
  ],
  "sets": [
-  "Oila",
-  "Sog'liq",
+  "Oila va salomatlik",
+  "Nima og'riydi?",
   "Vaqt va ish",
   "Narsalar va foydali so'zlar"
  ],
@@ -960,7 +971,7 @@
      "why": "“Bormi?” degan savol, есть kerak."
     },
     {
-     "q": "Shifokorga aytasiz: У меня́ ___ боли́т го́рло.",
+     "q": "Shifokorga aytasiz: У меня́ ___ боли́т нога́.",
      "opts": [
       "есть",
       "hech narsa"
@@ -1182,9 +1193,9 @@
    "desc": "Gapni tinglang va eshitganingizni yozing.",
    "items": [
     {
-     "a": "У меня́ боли́т живо́т.",
+     "a": "У меня́ боли́т спина́.",
      "alt": [],
-     "uz": "Qornim og'riyapti."
+     "uz": "Belim og'riyapti."
     },
     {
      "a": "У вас есть де́ти?",
@@ -1743,8 +1754,8 @@
    "Bugun nima ishingiz bor?",
    "Suhbatdoshdan bir savol so'rang"
   ],
-  "model": "До́брый день! Меня́ зову́т Али́. [У] {меня́} есть ста́ршая сестра́, Мади́на. [У] {меня́} есть маши́на. Она́ ста́рая, но хоро́шая. [У] сестр{ы́} нет маши́н{ы}, но есть велосипе́д. Сего́дня [у] {меня́} встре́ча, а ве́чером уро́к. К сожале́нию, [у] {меня́} нет вре́м{ени} и немно́го боли́т голова́. А [у] {вас} есть вре́мя?",
-  "modelUz": "Xayrli kun! Ismim Ali. Mening katta opam bor, Madina. Mashinam bor. U eski, lekin yaxshi. Opamning mashinasi yo'q, lekin velosipedi bor. Bugun uchrashuvim bor, kechqurun esa dars. Afsuski, vaqtim yo'q va boshim biroz og'riyapti. Sizning vaqtingiz bormi?",
+  "model": "До́брый день! Меня́ зову́т Али́. [У] {меня́} есть ста́ршая сестра́, Мади́на. [У] {меня́} есть маши́на. Она́ ста́рая, но хоро́шая. [У] сестр{ы́} нет маши́н{ы}, но есть велосипе́д. Сего́дня [у] {меня́} встре́ча, а ве́чером уро́к. К сожале́нию, [у] {меня́} нет вре́м{ени} и немно́го боли́т рука́. А [у] {вас} есть вре́мя?",
+  "modelUz": "Xayrli kun! Ismim Ali. Mening katta opam bor, Madina. Mashinam bor. U eski, lekin yaxshi. Opamning mashinasi yo'q, lekin velosipedi bor. Bugun uchrashuvim bor, kechqurun esa dars. Afsuski, vaqtim yo'q va qo'lim biroz og'riyapti. Sizning vaqtingiz bormi?",
   "rounds": [
    60,
    45,

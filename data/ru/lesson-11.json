@@ -178,7 +178,7 @@
     "ru": "Мади́на рабо́та{ла}. Они́ рабо́та{ли}.",
     "note": "O'zbekchada “ishladi” hammaga bir xil. Ruschada erkak, ayol va ko'pchilik ajratiladi."
    },
-   "text": "Hozirgi zamonda fe'l oxiri я, ты, он ga qarab o'zgarardi. O'tgan zamonda esa faqat kimligi muhim: erkak, ayol yoki ko'pchilik. Ayol haqida gapirsangiz, -л dan keyin -а qo'shiladi: рабо́тала. Bir necha kishi haqida -ли, bunda jinsning farqi yo'q: мы, вы, они́ рабо́тали. Ba'zi qisqa fe'llarda ayol shaklida urg'u oxiriga o'tadi: жила́, спала́.",
+   "text": "Hozirgi zamonda fe'l oxiri я, ты, он ga qarab o'zgarardi. O'tgan zamonda esa faqat kimligi muhim: erkak, ayol yoki ko'pchilik. Ayol haqida gapirsangiz, -л dan keyin -а qo'shiladi: рабо́тала. Bir necha kishi haqida -ли, bunda rodning farqi yo'q: мы, вы, они́ рабо́тали. Ba'zi qisqa fe'llarda ayol shaklida urg'u oxiriga o'tadi: жила́, спала́.",
    "table": {
     "head": [
      "Kim?",
@@ -348,7 +348,7 @@
     "ru": "Я бы{л} до́ма.",
     "note": "Hozir: Я до́ма, fe'l yo'q. O'tgan zamonda был albatta aytiladi."
    },
-   "text": "“Edim, edi, bo'ldim” = был. U ham jinsga qaraydi: он был, она́ была́, оно́ бы́ло, они́ бы́ли. “Samarqandda bo'ldim” ham shu so'z bilan: Я был в Самарка́нде. Umumiy taassurot uchun бы́ло yetadi, “kim?” kerak emas: Бы́ло ве́село.",
+   "text": "“Edim, edi, bo'ldim” = был. U ham rodga qaraydi: он был, она́ была́, оно́ бы́ло, они́ бы́ли. “Samarqandda bo'ldim” ham shu so'z bilan: Я был в Самарка́нде. Umumiy taassurot uchun бы́ло yetadi, “kim?” kerak emas: Бы́ло ве́село.",
    "table": {
     "head": [
      "Hozir",
@@ -679,6 +679,17 @@
    }
   },
   {
+   "ru": "про́шлый",
+   "uz": "o'tgan (в про́шлую суббо́ту = o'tgan shanba kuni)",
+   "g": "-",
+   "form": "в про́шлый вто́рник, в про́шлую суббо́ту",
+   "set": 1,
+   "ex": {
+    "ru": "В про́шлую суббо́ту мы бы́{ли} на мо́ре.",
+    "uz": "O'tgan shanba kuni biz dengizda edik."
+   }
+  },
+  {
    "ru": "снача́ла",
    "uz": "avval, boshida",
    "g": "-",
@@ -745,6 +756,17 @@
    }
   },
   {
+   "ru": "уста́л",
+   "uz": "charchadi, charchagan (erkak haqida)",
+   "g": "v",
+   "form": "она́ уста́{ла}",
+   "set": 2,
+   "ex": {
+    "ru": "Я до́лго рабо́та{л} и уста́{л}.",
+    "uz": "Men uzoq ishladim va charchadim."
+   }
+  },
+  {
    "ru": "быть",
    "uz": "bo'lmoq",
    "g": "v",
@@ -770,7 +792,7 @@
    "ru": "разгова́ривать",
    "uz": "suhbatlashmoq, gaplashib turmoq",
    "g": "v",
-   "form": "он разгова́рива{л}",
+   "form": "он разгова́рива{л}, сейча́с он разгова́ривает",
    "set": 3,
    "ex": {
     "ru": "Мы до́лго разгова́рива{ли}.",
@@ -814,11 +836,22 @@
    "ru": "рисова́ть",
    "uz": "rasm chizmoq",
    "g": "v",
-   "form": "он рисова́{л}",
+   "form": "он рисова́{л}, сейча́с они́ рису́ют",
    "set": 3,
    "ex": {
     "ru": "В де́тстве она́ рисова́{ла}.",
     "uz": "Bolalikda u rasm chizgan."
+   }
+  },
+  {
+   "ru": "заболе́л",
+   "uz": "kasal bo'lib qoldi (erkak haqida)",
+   "g": "v",
+   "form": "она́ заболе́{ла}",
+   "set": 3,
+   "ex": {
+    "ru": "Вчера́ А́нна заболе́{ла}.",
+    "uz": "Kecha Anna kasal bo'lib qoldi."
    }
   },
   {
@@ -830,17 +863,6 @@
    "ex": {
     "ru": "Мы отдыха́{ли} на мо́ре.",
     "uz": "Biz dengizda dam oldik."
-   }
-  },
-  {
-   "ru": "река́",
-   "uz": "daryo",
-   "g": "f",
-   "form": "на реке́",
-   "set": 4,
-   "ex": {
-    "ru": "Де́ти бы́{ли} на реке́.",
-    "uz": "Bolalar daryoda edi."
    }
   },
   {
@@ -989,9 +1011,9 @@
      "why": "Мади́на = она́: -ла."
     },
     {
-     "q": "Мои́ роди́тели отдыха́___ на мо́ре.",
+     "q": "В про́шлую суббо́ту мои́ роди́тели отдыха́___ на мо́ре.",
      "a": "ли",
-     "full": "Мои́ роди́тели отдыха́ли на мо́ре.",
+     "full": "В про́шлую суббо́ту мои́ роди́тели отдыха́ли на мо́ре.",
      "why": "роди́тели ko'pchilik: -ли."
     },
     {
@@ -1177,8 +1199,8 @@
      "alt": []
     },
     {
-     "a": "Он весь день лежа́л.",
-     "uz": "U (erkak) kun bo'yi yotdi.",
+     "a": "Он заболе́л и весь день лежа́л.",
+     "uz": "U (erkak) kasal bo'lib qoldi va kun bo'yi yotdi.",
      "alt": []
     }
    ]
@@ -1395,29 +1417,21 @@
      ]
     },
     {
-     "ru": "Вчера́ я до́лго рабо́та{л}, а пото́м отдыха́{л}.",
-     "uz": "Kecha men uzoq ishladim, keyin dam oldim.",
-     "add": "keyin-chi? (keyin esa = а пото́м)",
+     "ru": "Вчера́ я до́лго рабо́та{л} и о́чень уста́{л}.",
+     "uz": "Kecha men uzoq ishladim va juda charchadim.",
+     "add": "natija-chi? (va juda charchadim)",
      "alt": [
-      "Вчера́ я до́лго рабо́тала, а пото́м отдыха́ла.",
-      "Вчера́ я до́лго рабо́тал, пото́м отдыха́л.",
-      "Вчера́ я до́лго рабо́тала, пото́м отдыха́ла.",
-      "Вчера́ я до́лго рабо́тал, и пото́м отдыха́л.",
-      "Вчера́ я до́лго рабо́тала, и пото́м отдыха́ла.",
-      "Я вчера́ до́лго рабо́тал, а пото́м отдыха́л.",
-      "Я вчера́ до́лго рабо́тала, а пото́м отдыха́ла.",
-      "Я вчера́ до́лго рабо́тал, пото́м отдыха́л.",
-      "Я вчера́ до́лго рабо́тала, пото́м отдыха́ла.",
-      "Я вчера́ до́лго рабо́тал, и пото́м отдыха́л.",
-      "Я вчера́ до́лго рабо́тала, и пото́м отдыха́ла.",
-      "Вчера́ я до́лго рабо́тал, а пото́м я отдыха́л.",
-      "Вчера́ я до́лго рабо́тала, а пото́м я отдыха́ла.",
-      "Я вчера́ до́лго рабо́тал, а пото́м я отдыха́л.",
-      "Я вчера́ до́лго рабо́тала, а пото́м я отдыха́ла.",
-      "Вчера́ до́лго рабо́тал, а пото́м отдыха́л.",
-      "Вчера́ до́лго рабо́тала, а пото́м отдыха́ла.",
-      "Вчера́ я рабо́тал до́лго, а пото́м отдыха́л.",
-      "Вчера́ я рабо́тала до́лго, а пото́м отдыха́ла."
+      "Я вчера́ до́лго рабо́тал и о́чень уста́л.",
+      "Вчера́ до́лго рабо́тал и о́чень уста́л.",
+      "Вчера́ я до́лго рабо́тал и уста́л.",
+      "Вчера́ я рабо́тал до́лго и о́чень уста́л.",
+      "Вчера́ я до́лго рабо́тал и я о́чень уста́л.",
+      "Вчера́ я до́лго рабо́тала и о́чень уста́ла.",
+      "Я вчера́ до́лго рабо́тала и о́чень уста́ла.",
+      "Вчера́ до́лго рабо́тала и о́чень уста́ла.",
+      "Вчера́ я до́лго рабо́тала и уста́ла.",
+      "Вчера́ я рабо́тала до́лго и о́чень уста́ла.",
+      "Вчера́ я до́лго рабо́тала и я о́чень уста́ла."
      ]
     }
    ]

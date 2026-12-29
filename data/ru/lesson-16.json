@@ -742,6 +742,17 @@
    }
   },
   {
+   "ru": "сле́дующий",
+   "uz": "keyingi (в сле́дующую суббо́ту = keyingi shanba kuni)",
+   "g": "-",
+   "form": "в сле́дующий вто́рник, в сле́дующую суббо́ту",
+   "set": 1,
+   "ex": {
+    "ru": "В сле́дующий вто́рник у меня́ {бу́дет} экза́мен.",
+    "uz": "Keyingi seshanba kuni imtihonim bo'ladi."
+   }
+  },
+  {
    "ru": "ле́то",
    "uz": "yoz",
    "g": "n",
@@ -951,17 +962,6 @@
    }
   },
   {
-   "ru": "загора́ть",
-   "uz": "oftobda toblanmoq",
-   "g": "v",
-   "form": "{бу́ду} загора́ть",
-   "set": 4,
-   "ex": {
-    "ru": "На мо́ре я {бу́ду} загора́ть.",
-    "uz": "Dengizda oftobda toblanaman."
-   }
-  },
-  {
    "ru": "стро́ить",
    "uz": "qurmoq",
    "g": "v",
@@ -970,6 +970,28 @@
    "ex": {
     "ru": "Мой брат {бу́дет} стро́ить дом.",
     "uz": "Akam uy quradi."
+   }
+  },
+  {
+   "ru": "начина́ться",
+   "uz": "boshlanmoq (tayyor yodlang: начина́ется)",
+   "g": "v",
+   "form": "уро́к начина́ется",
+   "set": 4,
+   "ex": {
+    "ru": "Уро́к начина́ется в де́вять часо́в.",
+    "uz": "Dars soat to'qqizda boshlanadi."
+   }
+  },
+  {
+   "ru": "конча́ться",
+   "uz": "tugamoq (tayyor yodlang: конча́ется)",
+   "g": "v",
+   "form": "уро́к конча́ется",
+   "set": 4,
+   "ex": {
+    "ru": "Фильм конча́ется в во́семь часо́в.",
+    "uz": "Film soat sakkizda tugaydi."
    }
   }
  ],
@@ -1228,17 +1250,16 @@
      "why": "бу́ду + отдыха́ть. Uyda = до́ма."
     },
     {
-     "uz": "Ertaga menda imtihon bo'ladi.",
-     "a": "За́втра у меня́ бу́дет экза́мен.",
+     "uz": "Keyingi shanba kuni menda imtihon bo'ladi.",
+     "a": "В сле́дующую суббо́ту у меня́ бу́дет экза́мен.",
      "alt": [
-      "У меня́ за́втра бу́дет экза́мен.",
-      "У меня́ бу́дет экза́мен за́втра.",
-      "За́втра бу́дет у меня́ экза́мен.",
-      "За́втра у меня́ экза́мен.",
-      "У меня́ за́втра экза́мен.",
-      "За́втра у меня́ экза́мен бу́дет."
+      "У меня́ в сле́дующую суббо́ту бу́дет экза́мен.",
+      "У меня́ бу́дет экза́мен в сле́дующую суббо́ту.",
+      "В сле́дующую суббо́ту бу́дет у меня́ экза́мен.",
+      "В сле́дующую суббо́ту у меня́ экза́мен.",
+      "У меня́ экза́мен в сле́дующую суббо́ту."
      ],
-     "why": "экза́мен = он: бу́дет, бу́ду emas."
+     "why": "экза́мен = он: бу́дет, бу́ду emas. суббо́та → в сле́дующую суббо́ту."
     },
     {
      "uz": "Ertaga qor yog'adi.",
@@ -1295,15 +1316,14 @@
      "why": "Havo haqida o'tgan zamon: бы́ло + хо́лодно."
     },
     {
-     "uz": "Ular uy quryapti.",
-     "a": "Они́ стро́ят дом.",
+     "uz": "Ish soat to'qqizda boshlanadi.",
+     "a": "Рабо́та начина́ется в де́вять часо́в.",
      "alt": [
-      "Они́ сейча́с стро́ят дом.",
-      "Они́ дом стро́ят.",
-      "Сейча́с они́ стро́ят дом.",
-      "Стро́ят дом."
+      "Рабо́та в де́вять часо́в начина́ется.",
+      "В де́вять часо́в начина́ется рабо́та.",
+      "Рабо́та начина́ется в де́вять."
      ],
-     "why": "стро́ить 2-tur fe'l: они́ стро́ят. Hozir bo'layotgani uchun бу́дут kerak emas."
+     "why": "“Soat to'qqizda” = в де́вять часо́в. Har kungi ish, shuning uchun бу́дет kerak emas."
     },
     {
      "uz": "Akamning dala hovlisi katta.",
@@ -1668,8 +1688,8 @@
    "Yozda yoki ta'tilda nima qilasiz?",
    "Suhbatdoshingizdan rejasini so'rang"
   ],
-  "model": "Приве́т! За́втра я {бу́ду} рабо́тать в о́фисе. [По́сле] рабо́ты я {бу́ду} до́ма. Ве́чером мы {бу́дем} смотре́ть футбо́л. В выходны́е я не {бу́ду} рабо́тать. [Е́сли] {бу́дет} тепло́, мы {бу́дем} гуля́ть в па́рке. [Е́сли] {бу́дет} дождь, я {бу́ду} отдыха́ть до́ма. [Че́рез] ме́сяц у меня́ {бу́дет} о́тпуск. Ле́том мы {бу́дем} отдыха́ть на мо́ре. А что вы {бу́дете} де́лать ле́том?",
-  "modelUz": "Salom! Ertaga men ofisda ishlayman. Ishdan keyin uyda bo'laman. Kechqurun futbol ko'ramiz. Dam olish kunlari ishlamayman. Agar iliq bo'lsa, parkda sayr qilamiz. Agar yomg'ir yog'sa, uyda dam olaman. Bir oydan keyin ta'tilim bo'ladi. Yozda dengizda dam olamiz. Siz yozda nima qilasiz?",
+  "model": "Приве́т! За́втра я {бу́ду} рабо́тать в о́фисе. Рабо́та конча́ется в шесть часо́в. [По́сле] рабо́ты я {бу́ду} до́ма. Ве́чером мы {бу́дем} смотре́ть футбо́л. В выходны́е я не {бу́ду} рабо́тать. [Е́сли] {бу́дет} тепло́, мы {бу́дем} гуля́ть в па́рке. [Е́сли] {бу́дет} дождь, я {бу́ду} отдыха́ть до́ма. [Че́рез] ме́сяц у меня́ {бу́дет} о́тпуск. Ле́том мы {бу́дем} отдыха́ть на мо́ре. А что вы {бу́дете} де́лать ле́том?",
+  "modelUz": "Salom! Ertaga men ofisda ishlayman. Ish soat oltida tugaydi. Ishdan keyin uyda bo'laman. Kechqurun futbol ko'ramiz. Dam olish kunlari ishlamayman. Agar iliq bo'lsa, parkda sayr qilamiz. Agar yomg'ir yog'sa, uyda dam olaman. Bir oydan keyin ta'tilim bo'ladi. Yozda dengizda dam olamiz. Siz yozda nima qilasiz?",
   "rounds": [
    60,
    45,

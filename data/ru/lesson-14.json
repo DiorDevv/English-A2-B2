@@ -630,7 +630,7 @@
     "ru": "[Как дойти́ до] метро́?",
     "note": "Bu tayyor ibora, yaxlit yodlang. Piyoda boradigan joyni so'raganda aytiladi."
    },
-   "text": "До dan keyin joy nomi keladi, uning oxiri ham o'zgaradi. Qoidasini 15-darsda ko'rasiz, hozircha tayyor bo'laklarni oling. Javobda пря́мо, нале́во, напра́во eshitasiz. Avtobusning o'zi haqida идёт deyiladi: Како́й авто́бус идёт в центр?",
+   "text": "До dan keyin joy nomi keladi, uning oxiri ham o'zgaradi. Qoidasini 15-darsda ko'rasiz, hozircha tayyor bo'laklarni oling. Javobda пря́мо, нале́во, напра́во eshitasiz. Avtobusning o'zi haqida идёт deyiladi: Како́й авто́бус идёт в центр? “Qayerga burilaman?” savoliga нале́во, напра́во, “qayerda turibdi?” savoliga сле́ва, спра́ва deyiladi.",
    "table": {
     "head": [
      "Qayerga?",
@@ -661,8 +661,8 @@
      "uz": "Kechirasiz, metroga qanday boraman?"
     },
     {
-     "ru": "Пря́мо, а пото́м нале́во.",
-     "uz": "To'g'riga, keyin chapga."
+     "ru": "Пря́мо, а пото́м нале́во. Банк спра́ва.",
+     "uz": "To'g'riga, keyin chapga. Bank o'ng tomonda."
     },
     {
      "ru": "Како́й авто́бус идёт на вокза́л?",
@@ -923,17 +923,6 @@
    }
   },
   {
-   "ru": "платфо́рма",
-   "uz": "platforma, perron",
-   "g": "f",
-   "set": 3,
-   "form": "на платфо́рме",
-   "ex": {
-    "ru": "По́езд уже́ на платфо́рме.",
-    "uz": "Poyezd allaqachon platformada."
-   }
-  },
-  {
    "ru": "ка́сса",
    "uz": "kassa",
    "g": "f",
@@ -1022,17 +1011,6 @@
    }
   },
   {
-   "ru": "светофо́р",
-   "uz": "svetofor",
-   "g": "m",
-   "set": 4,
-   "form": "светофо́р",
-   "ex": {
-    "ru": "Вот светофо́р, а там остано́вка.",
-    "uz": "Mana svetofor, bekat esa u yerda."
-   }
-  },
-  {
    "ru": "перехо́д",
    "uz": "piyodalar o'tish joyi",
    "g": "m",
@@ -1041,6 +1019,28 @@
    "ex": {
     "ru": "Извини́те, где здесь перехо́д?",
     "uz": "Kechirasiz, bu yerda o'tish joyi qayerda?"
+   }
+  },
+  {
+   "ru": "сле́ва",
+   "uz": "chap tomonda (qayerda?)",
+   "g": "-",
+   "form": "банк сле́ва",
+   "set": 4,
+   "ex": {
+    "ru": "Апте́ка сле́ва.",
+    "uz": "Dorixona chap tomonda."
+   }
+  },
+  {
+   "ru": "спра́ва",
+   "uz": "o'ng tomonda (qayerda?)",
+   "g": "-",
+   "form": "по́чта спра́ва",
+   "set": 4,
+   "ex": {
+    "ru": "Метро́ спра́ва, ря́дом.",
+    "uz": "Metro o'ng tomonda, yaqin."
    }
   }
  ],
@@ -1397,15 +1397,15 @@
      "why": "про́бка = она́: была́ больша́я. “Markazda” = в це́нтре."
     },
     {
-     "uz": "Poyezdimiz soat beshda.",
-     "a": "Наш по́езд в пять часо́в.",
+     "uz": "Kassa chap tomonda, bekat esa o'ng tomonda.",
+     "a": "Ка́сса сле́ва, а остано́вка спра́ва.",
      "alt": [
-      "Наш по́езд в пять.",
-      "В пять часо́в наш по́езд.",
-      "У нас по́езд в пять часо́в.",
-      "Наш по́езд в семна́дцать часо́в."
+      "Сле́ва ка́сса, а спра́ва остано́вка.",
+      "Ка́сса сле́ва, остано́вка спра́ва.",
+      "Сле́ва ка́сса, спра́ва остано́вка.",
+      "Остано́вка спра́ва, а ка́сса сле́ва."
      ],
-     "why": "“Soat beshda” = в пять часо́в. Fe'l kerak emas."
+     "why": "“Turibdi” tarjima qilinmaydi, “esa” = а. Chap tomonda = сле́ва, o'ng tomonda = спра́ва."
     },
     {
      "uz": "Bu yerda chipta sotib olsa bo'ladimi?",

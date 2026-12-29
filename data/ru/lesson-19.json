@@ -764,6 +764,17 @@
    }
   },
   {
+   "ru": "бери́те",
+   "uz": "oling, olavering (брать dan)",
+   "g": "v",
+   "form": "[не] бери́, [не] бери́{те}",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] бери́{те} мой телефо́н.",
+    "uz": "Mening telefonimni olmang."
+   }
+  },
+  {
    "ru": "таре́лка",
    "uz": "likopcha, tarelka",
    "g": "f",
@@ -1622,8 +1633,8 @@
    "Buyurtma bering (принеси́те)",
    "Hisobni so'rang va rahmat ayting"
   ],
-  "model": "Здра́вствуйте! Да́й{те}, пожа́луйста, меню́. Извини́{те}, я пло́хо понима́ю. Повтори́{те}, пожа́луйста, ещё раз. Скажи́{те}, суп о́стрый? Хорошо́. О́льга, [дава́й] возьмём плов! Принеси́{те}, пожа́луйста, плов, сала́т и чай. И не могли́ бы вы закры́ть окно́? О́льга, [не] спеши́, чай горя́чий! Всё о́чень вку́сно. Да́й{те}, пожа́луйста, счёт. Большо́е спаси́бо!",
-  "modelUz": "Assalomu alaykum! Menyuni bering, iltimos. Kechirasiz, men yaxshi tushunmayapman. Yana bir marta takrorlang, iltimos. Aytingchi, sho'rva achchiqmi? Yaxshi. Olga, kel, palov olaylik! Palov, salat va choy olib keling, iltimos. Derazani ham yopib yubora olmaysizmi? Olga, shoshilma, choy issiq! Hammasi juda mazali. Hisobni bering, iltimos. Katta rahmat!",
+  "model": "Здра́вствуйте! Да́й{те}, пожа́луйста, меню́. Извини́{те}, я пло́хо понима́ю. Повтори́{те}, пожа́луйста, ещё раз. Скажи́{те}, суп о́стрый? О́льга, [не] бери́ суп, он о́стрый. [Дава́й] возьмём плов! Принеси́{те}, пожа́луйста, плов, сала́т и чай. И не могли́ бы вы закры́ть окно́? О́льга, [не] спеши́, чай горя́чий! Всё о́чень вку́сно. Да́й{те}, пожа́луйста, счёт. Большо́е спаси́бо!",
+  "modelUz": "Assalomu alaykum! Menyuni bering, iltimos. Kechirasiz, men yaxshi tushunmayapman. Yana bir marta takrorlang, iltimos. Aytingchi, sho'rva achchiqmi? Olga, sho'rva olma, u achchiq. Kel, palov olaylik! Palov, salat va choy olib keling, iltimos. Derazani ham yopib yubora olmaysizmi? Olga, shoshilma, choy issiq! Hammasi juda mazali. Hisobni bering, iltimos. Katta rahmat!",
   "rounds": [
    60,
    45,

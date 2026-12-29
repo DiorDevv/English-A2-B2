@@ -175,7 +175,7 @@
     "ru": "Он [ча́сто] чита́л кни́ги.",
     "note": "O'zbekchada -r edi, -ardi takrorni bildiradi. Ruschada jarayon so'zi buni o'zi bildiradi."
    },
-   "text": "Ish odat bo'lib takrorlangan bo'lsa, odatda yana jarayon so'zini olasiz. Har safar tugagan bo'lsa ham shunday, chunki siz bitta natijani emas, odatni aytyapsiz. Belgisi: ча́сто, всегда́, обы́чно, иногда́, ре́дко, ка́ждый день.",
+   "text": "Ish odat bo'lib takrorlangan bo'lsa, odatda yana jarayon so'zini olasiz. Har safar tugagan bo'lsa ham shunday, chunki siz bitta natijani emas, odatni aytyapsiz. Belgisi: ча́сто, всегда́, обы́чно, иногда́, ре́дко, ка́ждый день. Hech qachon qilinmagan ish ham shunday: Он никогда́ не звони́л. никогда́ va никто́ bilan не ham aytiladi, xuddi o'zbekcha “hech kim qilmadi” kabi.",
    "table": {
     "head": [
      "Bir marta, tugadi",
@@ -907,6 +907,17 @@
    }
   },
   {
+   "ru": "гото́во",
+   "uz": "tayyor",
+   "g": "-",
+   "form": "всё гото́во",
+   "set": 3,
+   "ex": {
+    "ru": "У́жин на столе́, всё гото́во.",
+    "uz": "Kechki ovqat stolda, hammasi tayyor."
+   }
+  },
+  {
    "ru": "всё",
    "uz": "hammasi; bo'ldi, tamom",
    "g": "-",
@@ -914,17 +925,6 @@
    "ex": {
     "ru": "Всё! Я {на}писа́л отчёт.",
     "uz": "Bo'ldi! Men hisobotni yozib bo'ldim."
-   }
-  },
-  {
-   "ru": "гото́во",
-   "uz": "tayyor",
-   "g": "-",
-   "form": "всё гото́во",
-   "set": 4,
-   "ex": {
-    "ru": "У́жин на столе́, всё гото́во.",
-    "uz": "Kechki ovqat stolda, hammasi tayyor."
    }
   },
   {
@@ -978,6 +978,28 @@
    "ex": {
     "ru": "Ка́ждое у́тро де́душка гуля́л.",
     "uz": "Buvam har kuni ertalab sayr qilardi."
+   }
+  },
+  {
+   "ru": "никогда́",
+   "uz": "hech qachon (fe'l oldida не ham kerak)",
+   "g": "-",
+   "form": "никогда́ не опа́здывал",
+   "set": 4,
+   "ex": {
+    "ru": "Он [никогда́ не] опа́здывал.",
+    "uz": "U hech qachon kechikmasdi."
+   }
+  },
+  {
+   "ru": "никто́",
+   "uz": "hech kim (fe'l oldida не ham kerak)",
+   "g": "-",
+   "form": "никто́ не звони́л",
+   "set": 4,
+   "ex": {
+    "ru": "Вчера́ никто́ [не] звони́л.",
+    "uz": "Kecha hech kim qo'ng'iroq qilmadi."
    }
   }
  ],
@@ -1203,19 +1225,19 @@
      "why": "Natijani so'rayapsiz: Что сде́лали? уже́ (allaqachon) buni kuchaytiradi."
     },
     {
-     "uz": "Oldin u kam qo'ng'iroq qilardi. (ayol)",
-     "a": "Ра́ньше она́ ре́дко звони́ла.",
+     "uz": "Oldin u hech qachon qo'ng'iroq qilmasdi. (ayol)",
+     "a": "Ра́ньше она́ никогда́ не звони́ла.",
      "alt": [
-      "Она́ ра́ньше ре́дко звони́ла.",
-      "Ра́ньше ре́дко она́ звони́ла.",
-      "Она́ ре́дко звони́ла ра́ньше.",
-      "Ра́ньше она́ звони́ла ре́дко.",
-      "Она́ ра́ньше звони́ла ре́дко."
+      "Она́ ра́ньше никогда́ не звони́ла.",
+      "Ра́ньше никогда́ она́ не звони́ла.",
+      "Она́ никогда́ ра́ньше не звони́ла.",
+      "Никогда́ ра́ньше она́ не звони́ла.",
+      "Она́ никогда́ не звони́ла ра́ньше."
      ],
      "extra": [
       "позвони́ла"
      ],
-     "why": "ре́дко ham takrorni bildiradi: звони́ла."
+     "why": "никогда́ bilan не ham kerak. Odat haqida gap, shuning uchun звони́ла."
     }
    ]
   },
@@ -1371,15 +1393,13 @@
      "why": "хочу́ + -ть. Bitta o'yinchoq kerak: купи́ть. игру́шка → игру́шку."
     },
     {
-     "uz": "Olga hozir oshxonada.",
-     "a": "О́льга сейча́с на ку́хне.",
+     "uz": "Uning (ayol) manzilini hech kim bilmaydi.",
+     "a": "Никто́ не зна́ет её а́дрес.",
      "alt": [
-      "Сейча́с О́льга на ку́хне.",
-      "О́льга на ку́хне сейча́с.",
-      "На ку́хне сейча́с О́льга.",
-      "О́льга сейча́с в ку́хне."
+      "Её а́дрес никто́ не зна́ет.",
+      "Никто́ её а́дрес не зна́ет."
      ],
-     "why": "ку́хня odatda на bilan aytiladi: на ку́хне."
+     "why": "никто́ bilan не ham kerak: никто́ не зна́ет. Uning (ayol) = её."
     }
    ]
   }

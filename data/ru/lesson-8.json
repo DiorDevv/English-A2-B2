@@ -602,7 +602,7 @@
  ],
  "sets": [
   "Xohish va ruxsat",
-  "Nima qilamiz?",
+  "Xarid qilamiz",
   "Do'konda",
   "Kafeda"
  ],
@@ -754,7 +754,7 @@
    "ru": "ско́лько сто́ит?",
    "uz": "qancha turadi?",
    "g": "-",
-   "set": 3,
+   "set": 2,
    "form": "ско́лько сто́ит {э́тот} сыр?",
    "ex": {
     "ru": "Ско́лько сто́ит {э́та} ры́ба?",
@@ -836,6 +836,17 @@
    "ex": {
     "ru": "[Мо́жно] паке́т, пожа́луйста?",
     "uz": "Paket bersangiz, iltimos."
+   }
+  },
+  {
+   "ru": "дёшево",
+   "uz": "arzon (narx haqida). Arzon narsa: дешёвый телефо́н",
+   "g": "-",
+   "form": "дешёвый телефо́н, дешёвая су́мка",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то о́чень дёшево!",
+    "uz": "Bu juda arzon!"
    }
   },
   {
@@ -1210,13 +1221,12 @@
      "why": "Мо́жно + narsaning o'zi. Xushmuomala buyurtma shunday aytiladi."
     },
     {
-     "uz": "Bu juda qimmat.",
-     "a": "Э́то о́чень до́рого.",
+     "uz": "Bu juda arzon.",
+     "a": "Э́то о́чень дёшево.",
      "alt": [
-      "О́чень до́рого.",
-      "Э́то сли́шком до́рого."
+      "О́чень дёшево."
      ],
-     "why": "Narx haqida: до́рого. -dir kabi so'z kerak emas."
+     "why": "Narx haqida: дёшево. Teskarisi: до́рого."
     }
    ]
   },
@@ -1411,7 +1421,7 @@
    "frame": "Я хочу́ купи́ть ___.",
    "hints": [
     "но́вый телефо́н",
-    "ку́ртку",
+    "дешёвую ку́ртку",
     "кварти́ру в це́нтре"
    ],
    "must": [

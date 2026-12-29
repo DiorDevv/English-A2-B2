@@ -271,7 +271,7 @@
     "ru": "[Мне] ну́жно рабо́тать.",
     "note": "Qolip o'zbekchadagidek: menga + kerak + ish."
    },
-   "text": "Biror ishni qilishingiz kerak bo'lsa: мне ну́жно + -ть. ну́жно hech kimga qarab o'zgarmaydi, faqat boshidagi so'z o'zgaradi: мне, тебе́, бра́ту. на́до ham xuddi shu ma'noda, og'zaki nutqda ko'p ishlatiladi. Kerak bo'lmasa: не ну́жно.",
+   "text": "Biror ishni qilishingiz kerak bo'lsa: мне ну́жно + -ть. ну́жно hech kimga qarab o'zgarmaydi, faqat boshidagi so'z o'zgaradi: мне, тебе́, бра́ту. на́до ham xuddi shu ma'noda, og'zaki nutqda ko'p ishlatiladi. Kerak bo'lmasa: не ну́жно. Majburiyat kuchliroq bo'lsa, до́лжен deymiz. U odamga moslashadi va мне emas, я bilan keladi: я до́лжен рабо́тать (erkak), я должна́ рабо́тать (ayol), мы должны́ рабо́тать.",
    "table": {
     "head": [
      "Kimga?",
@@ -925,6 +925,17 @@
    }
   },
   {
+   "ru": "до́лжен",
+   "uz": "-ishi kerak, majbur (erkak haqida)",
+   "g": "-",
+   "form": "она́ должна́, они́ должны́",
+   "set": 3,
+   "ex": {
+    "ru": "Я до́лжен рабо́тать.",
+    "uz": "Men ishlashim kerak. (erkak)"
+   }
+  },
+  {
    "ru": "ма́стер",
    "uz": "usta",
    "g": "m",
@@ -1283,13 +1294,16 @@
      "why": "мне нра́вится, shahar o'zgarmaydi: э́тот го́род."
     },
     {
-     "uz": "Sizga zerikarli emasmi?",
-     "a": "Вам не ску́чно?",
+     "uz": "Men shifokorga qo'ng'iroq qilishim kerak. (до́лжен / должна́)",
+     "a": "Я до́лжен позвони́ть врачу́.",
      "alt": [
-      "А вам не ску́чно?",
-      "Вам здесь не ску́чно?"
+      "Я должна́ позвони́ть врачу́.",
+      "Я до́лжен врачу́ позвони́ть.",
+      "Я должна́ врачу́ позвони́ть.",
+      "Мне ну́жно позвони́ть врачу́.",
+      "Мне на́до позвони́ть врачу́."
      ],
-     "why": "Sizga = вам, inkor не: вам не ску́чно?"
+     "why": "Erkak я до́лжен deydi, ayol я должна́. Kimga? врачу́. Мне ну́жно ham to'g'ri."
     },
     {
      "uz": "Bizga usta kerak.",

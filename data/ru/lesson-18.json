@@ -373,7 +373,7 @@
     "ru": "Я за́втра прид{у́}. Ты прид{ёшь}?",
     "note": "6-darsdagi живу́, живёшь qo'shimchalari."
    },
-   "text": "прийти́ va взять kelasi zamonda o'zagini o'zgartiradi: прид-, возьм-. Shuning uchun “я” va “ты” shaklini birga yodlang. Urg'u doim oxirida, shu sabab -ешь emas, -ёшь: придёшь, возьмёшь.",
+   "text": "прийти́ va взять kelasi zamonda o'zagini o'zgartiradi: прид-, возьм-. Shuning uchun “я” va “ты” shaklini birga yodlang. Urg'u doim oxirida, shu sabab -ешь emas, -ёшь: придёшь, возьмёшь. пойти́ (пойду́) va верну́ться (верну́сь) ham shu guruhda. Ulovda bo'lsa urg'u o'zakda qoladi, shuning uchun -ешь: пое́ду, пое́дешь, прие́ду, прие́дешь.",
    "table": {
     "head": [
      "Kim?",
@@ -731,7 +731,7 @@
   }
  ],
  "sets": [
-  "Va'da fe'llari",
+  "Kelish, ketish va va'da",
   "Kelishuv",
   "Qachon?",
   "Hayotdan"
@@ -749,28 +749,6 @@
    }
   },
   {
-   "ru": "отве́тить",
-   "uz": "javob bermoq (bir marta)",
-   "g": "v",
-   "form": "я отве́ч{у}, ты отве́т{ишь}",
-   "set": 1,
-   "ex": {
-    "ru": "Я отве́ч{у} ве́чером.",
-    "uz": "Men kechqurun javob beraman."
-   }
-  },
-  {
-   "ru": "прове́рить",
-   "uz": "tekshirib chiqmoq",
-   "g": "v",
-   "form": "я прове́р{ю}, ты прове́р{ишь}",
-   "set": 1,
-   "ex": {
-    "ru": "Учи́тель прове́р{ит} упражне́ние.",
-    "uz": "O'qituvchi mashqni tekshirib chiqadi."
-   }
-  },
-  {
    "ru": "принести́",
    "uz": "olib kelmoq (qo'lda)",
    "g": "v",
@@ -779,17 +757,6 @@
    "ex": {
     "ru": "Я принес{у́} докуме́нты.",
     "uz": "Men hujjatlarni olib kelaman."
-   }
-  },
-  {
-   "ru": "показа́ть",
-   "uz": "ko'rsatmoq (bir marta)",
-   "g": "v",
-   "form": "я покаж{у́}, ты пока́ж{ешь}",
-   "set": 1,
-   "ex": {
-    "ru": "Я покаж{у́} фо́то.",
-    "uz": "Men suratni ko'rsataman."
    }
   },
   {
@@ -812,6 +779,61 @@
    "ex": {
     "ru": "Я не забу́д{у}!",
     "uz": "Men unutmayman!"
+   }
+  },
+  {
+   "ru": "пойти́",
+   "uz": "bormoq, yo'lga chiqmoq (piyoda)",
+   "g": "v",
+   "form": "я пойд{у́}, ты пойд{ёшь}",
+   "set": 1,
+   "ex": {
+    "ru": "Ве́чером мы пойд{ём} в кино́.",
+    "uz": "Kechqurun kinoga boramiz."
+   }
+  },
+  {
+   "ru": "пое́хать",
+   "uz": "bormoq, yo'lga chiqmoq (ulovda)",
+   "g": "v",
+   "form": "я пое́д{у}, ты пое́д{ешь}",
+   "set": 1,
+   "ex": {
+    "ru": "Ле́том мы пое́д{ем} в Бухару́.",
+    "uz": "Yozda Buxoroga boramiz."
+   }
+  },
+  {
+   "ru": "прие́хать",
+   "uz": "kelmoq (ulovda, boshqa shahardan)",
+   "g": "v",
+   "form": "я прие́д{у}, ты прие́д{ешь}",
+   "set": 1,
+   "ex": {
+    "ru": "А́нна прие́д{ет} ле́том.",
+    "uz": "Anna yozda keladi."
+   }
+  },
+  {
+   "ru": "верну́ться",
+   "uz": "qaytmoq, qaytib kelmoq",
+   "g": "v",
+   "form": "я верн{у́сь}, он верн{ётся}",
+   "set": 1,
+   "ex": {
+    "ru": "Я верн{у́сь} в семь часо́в.",
+    "uz": "Men soat yettida qaytaman."
+   }
+  },
+  {
+   "ru": "отве́тить",
+   "uz": "javob bermoq (bir marta)",
+   "g": "v",
+   "form": "я отве́ч{у}, ты отве́т{ишь}",
+   "set": 2,
+   "ex": {
+    "ru": "Я отве́ч{у} ве́чером.",
+    "uz": "Men kechqurun javob beraman."
    }
   },
   {
@@ -887,27 +909,6 @@
    }
   },
   {
-   "ru": "я вам позвоню́",
-   "uz": "sizga qo'ng'iroq qilaman",
-   "g": "-",
-   "form": "я тебе́ позвоню́ (do'stga)",
-   "set": 2,
-   "ex": {
-    "ru": "Я вам позвон{ю́} за́втра.",
-    "uz": "Men sizga ertaga qo'ng'iroq qilaman."
-   }
-  },
-  {
-   "ru": "во́время",
-   "uz": "o'z vaqtida, kechikmay",
-   "g": "-",
-   "set": 3,
-   "ex": {
-    "ru": "Я прид{у́} во́время.",
-    "uz": "Men o'z vaqtida kelaman."
-   }
-  },
-  {
    "ru": "сра́зу",
    "uz": "darrov, shu zahoti",
    "g": "-",
@@ -968,6 +969,28 @@
    }
   },
   {
+   "ru": "прове́рить",
+   "uz": "tekshirib chiqmoq",
+   "g": "v",
+   "form": "я прове́р{ю}, ты прове́р{ишь}",
+   "set": 4,
+   "ex": {
+    "ru": "Учи́тель прове́р{ит} упражне́ние.",
+    "uz": "O'qituvchi mashqni tekshirib chiqadi."
+   }
+  },
+  {
+   "ru": "показа́ть",
+   "uz": "ko'rsatmoq (bir marta)",
+   "g": "v",
+   "form": "я покаж{у́}, ты пока́ж{ешь}",
+   "set": 4,
+   "ex": {
+    "ru": "Я покаж{у́} фо́то.",
+    "uz": "Men suratni ko'rsataman."
+   }
+  },
+  {
    "ru": "звоно́к",
    "uz": "qo'ng'iroq",
    "g": "m",
@@ -1017,16 +1040,6 @@
    "ex": {
     "ru": "Я напиш{у́} заявле́ние.",
     "uz": "Men ariza yozib beraman."
-   }
-  },
-  {
-   "ru": "сюрпри́з",
-   "uz": "syurpriz, kutilmagan sovg'a",
-   "g": "m",
-   "set": 4,
-   "ex": {
-    "ru": "За́втра бу́дет сюрпри́з!",
-    "uz": "Ertaga syurpriz bo'ladi!"
    }
   },
   {
@@ -1218,16 +1231,16 @@
      "why": "Tayyor ibora: Дава́йте встре́тимся + qachon."
     },
     {
-     "uz": "Siz qachon kelasiz?",
-     "a": "Когда́ вы придёте?",
+     "uz": "Siz qachon kelasiz? (ulovda)",
+     "a": "Когда́ вы прие́дете?",
      "alt": [
-      "Вы когда́ придёте?",
-      "Когда́ придёте вы?"
+      "Вы когда́ прие́дете?",
+      "Когда́ прие́дете вы?"
      ],
      "extra": [
-      "придёшь"
+      "прие́дешь"
      ],
-     "why": "вы bilan -ёте: придёте."
+     "why": "вы bilan -ете: прие́дете."
     },
     {
      "uz": "Men unutmayman, albatta qo'ng'iroq qilaman.",
@@ -1279,8 +1292,8 @@
      "alt": []
     },
     {
-     "a": "Мы возьмём такси́.",
-     "uz": "Biz taksi olamiz.",
+     "a": "Мы пойдём в теа́тр.",
+     "uz": "Biz teatrga boramiz.",
      "alt": []
     }
    ]
@@ -1374,13 +1387,14 @@
      "why": "цветы́ ko'plikda: краси́вые."
     },
     {
-     "uz": "Menda syurpriz bor.",
-     "a": "У меня́ есть сюрпри́з.",
+     "uz": "Bu akamdan posilka.",
+     "a": "Э́то посы́лка от бра́та.",
      "alt": [
-      "У меня́ сюрпри́з.",
-      "Есть у меня́ сюрпри́з."
+      "Вот посы́лка от бра́та.",
+      "Посы́лка от бра́та.",
+      "Э́то посы́лка от моего́ бра́та."
      ],
-     "why": "“Menda bor” = у меня́ есть."
+     "why": "Odamdan = от: от бра́та."
     },
     {
      "uz": "Kecha teatrda spektakl bo'ldi.",
@@ -1451,18 +1465,19 @@
      ]
     },
     {
-     "ru": "Я позвон{ю́} ве́чером и скаж{у́} а́дрес, когда́ прид{у́} домо́й.",
-     "uz": "Kechqurun uyga kelsam, qo'ng'iroq qilaman va manzilni aytaman.",
-     "add": "qaysi paytda? (uyga kelganda)",
+     "ru": "Я позвон{ю́} ве́чером и скаж{у́} а́дрес, когда́ верн{у́сь} домо́й.",
+     "uz": "Kechqurun uyga qaytsam, qo'ng'iroq qilaman va manzilni aytaman.",
+     "add": "qaysi paytda? (uyga qaytganda)",
      "alt": [
-      "Ве́чером я позвоню́ и скажу́ а́дрес, когда́ приду́ домо́й.",
-      "Ве́чером я позвоню́ и скажу́ а́дрес, когда́ я приду́ домо́й.",
-      "Я ве́чером позвоню́ и скажу́ а́дрес, когда́ приду́ домо́й.",
-      "Я ве́чером позвоню́ и скажу́ а́дрес, когда́ я приду́ домо́й.",
-      "Я позвоню́ ве́чером и скажу́ а́дрес, когда́ я приду́ домо́й.",
+      "Ве́чером я позвоню́ и скажу́ а́дрес, когда́ верну́сь домо́й.",
+      "Ве́чером я позвоню́ и скажу́ а́дрес, когда́ я верну́сь домо́й.",
+      "Я ве́чером позвоню́ и скажу́ а́дрес, когда́ верну́сь домо́й.",
+      "Я ве́чером позвоню́ и скажу́ а́дрес, когда́ я верну́сь домо́й.",
+      "Я позвоню́ ве́чером и скажу́ а́дрес, когда́ я верну́сь домо́й.",
       "Я позвоню́ ве́чером и скажу́ а́дрес, когда́ бу́ду до́ма.",
-      "Ве́чером, когда́ приду́ домо́й, я позвоню́ и скажу́ а́дрес.",
-      "Когда́ приду́ домо́й ве́чером, я позвоню́ и скажу́ а́дрес."
+      "Ве́чером, когда́ верну́сь домо́й, я позвоню́ и скажу́ а́дрес.",
+      "Когда́ верну́сь домо́й ве́чером, я позвоню́ и скажу́ а́дрес.",
+      "Я позвоню́ ве́чером и скажу́ а́дрес, когда́ приду́ домо́й."
      ]
     }
    ]
@@ -1606,7 +1621,7 @@
    "uz": "Ertaga dam olish kuni bo'lsa, nima qilasiz?",
    "frame": "Е́сли за́втра бу́дет выходно́й, я ___.",
    "hints": [
-    "посмотрю́ фильм",
+    "пое́ду в село́",
     "пригото́влю плов",
     "бу́ду весь день спать"
    ],
@@ -1766,8 +1781,8 @@
    "Vaqtingiz bo'lsa, nima qilasiz? (е́сли бу́дет вре́мя)",
    "Uchrashuvga taklif qiling: joy va vaqt"
   ],
-  "model": "Приве́т! Э́то Али́. За́втра у́тром я сде́ла{ю} отчёт, а пото́м купл{ю́} проду́кты. Когда́ прид{у́} домо́й, обяза́тельно позвон{ю́}. Е́сли бу́дет вре́мя, я пригото́вл{ю} плов. Дава́й встре́тимся в суббо́ту! Я прид{у́} в шесть часо́в и принес{у́} торт. Мади́на то́же прид{ёт}. Встре́тимся у фонта́на. Договори́лись? До встре́чи!",
-  "modelUz": "Salom! Bu Ali. Ertaga ertalab hisobotni qilib qo'yaman, keyin oziq-ovqat sotib olaman. Uyga kelsam, albatta qo'ng'iroq qilaman. Vaqtim bo'lsa, palov pishiraman. Kel, shanba kuni uchrashaylik! Men soat oltida kelaman va tort olib kelaman. Madina ham keladi. Favvora oldida uchrashamiz. Kelishdikmi? Ko'rishguncha!",
+  "model": "Приве́т! Э́то Али́. За́втра у́тром я сде́ла{ю} отчёт, а пото́м купл{ю́} проду́кты. Когда́ прид{у́} домо́й, обяза́тельно позвон{ю́}. Е́сли бу́дет вре́мя, я пригото́вл{ю} плов. Дава́й встре́тимся в суббо́ту! Я прид{у́} в шесть часо́в и принес{у́} торт. Мади́на то́же прид{ёт}. Встре́тимся у фонта́на. А в воскресе́нье мы пое́д{ем} в село́. Договори́лись? До встре́чи!",
+  "modelUz": "Salom! Bu Ali. Ertaga ertalab hisobotni qilib qo'yaman, keyin oziq-ovqat sotib olaman. Uyga kelsam, albatta qo'ng'iroq qilaman. Vaqtim bo'lsa, palov pishiraman. Kel, shanba kuni uchrashaylik! Men soat oltida kelaman va tort olib kelaman. Madina ham keladi. Favvora oldida uchrashamiz. Yakshanba kuni esa qishloqqa boramiz. Kelishdikmi? Ko'rishguncha!",
   "rounds": [
    60,
    45,

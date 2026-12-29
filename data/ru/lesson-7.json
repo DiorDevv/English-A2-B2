@@ -131,8 +131,8 @@
      "uz": "Olgani bilasanmi?"
     },
     {
-     "ru": "Мы не смо́трим переда́ч{у}.",
-     "uz": "Biz ko'rsatuvni ko'rmayapmiz."
+     "ru": "Мы не чита́ем газе́т{у}.",
+     "uz": "Biz gazeta o'qimaymiz."
     }
    ],
    "warn": "O'zbekchada -ni yo'q bo'lsa, ko'pchilik ruschada ham so'zni o'zgartirmaydi: “Я чита́ю кни́га”. To'g'risi: Я чита́ю кни́гу. O'zingizga savol bering: nimani? kimni? Javob birlikda va -а yoki -я bilan tugasa, uni o'zgartiring.",
@@ -639,7 +639,7 @@
  ],
  "sets": [
   "Ovqat",
-  "Ichimlik va yangi fe'llar",
+  "Ichimlik, ta'm va yangi fe'llar",
   "O'qiymiz, ko'ramiz, tinglaymiz",
   "Odamlar va hayvonlar"
  ],
@@ -711,10 +711,32 @@
    }
   },
   {
+   "ru": "о́вощи",
+   "uz": "sabzavotlar",
+   "g": "pl",
+   "form": "ем о́вощи",
+   "set": 1,
+   "ex": {
+    "ru": "Де́ти не лю́бят о́вощи.",
+    "uz": "Bolalar sabzavotni yaxshi ko'rmaydi."
+   }
+  },
+  {
+   "ru": "я́йца",
+   "uz": "tuxumlar (bittasi: яйцо́)",
+   "g": "pl",
+   "form": "ем я́йца",
+   "set": 1,
+   "ex": {
+    "ru": "У́тром брат ест я́йца.",
+    "uz": "Ertalab akam tuxum yeydi."
+   }
+  },
+  {
    "ru": "вку́сный",
    "uz": "mazali (О́чень вку́сно! = Juda mazali!)",
    "g": "-",
-   "set": 1,
+   "set": 2,
    "form": "вку́сный плов, вку́сная ры́ба",
    "ex": {
     "ru": "Ба́бушка гото́вит вку́сный плов.",
@@ -802,7 +824,7 @@
    "ru": "изуча́ть",
    "uz": "o'rganmoq (til, fan)",
    "g": "v",
-   "set": 2,
+   "set": 3,
    "form": "я изуча́ю, ты изуча́ешь, он изуча́ет",
    "ex": {
     "ru": "Я изуча́ю ру́сский язы́к.",
@@ -851,17 +873,6 @@
    "ex": {
     "ru": "Ба́бушка смо́трит сериа́л.",
     "uz": "Buvim serial ko'ryapti."
-   }
-  },
-  {
-   "ru": "переда́ча",
-   "uz": "ko'rsatuv (televizorda)",
-   "g": "f",
-   "set": 3,
-   "form": "смотрю́ переда́ч{у}",
-   "ex": {
-    "ru": "Вы смо́трите переда́ч{у}?",
-    "uz": "Ko'rsatuvni ko'ryapsizmi?"
    }
   },
   {
@@ -1232,15 +1243,15 @@
      "why": "“Kimni?” = Кого́? вы bilan ждёте."
     },
     {
-     "uz": "Bolalar baliq yeyapti.",
-     "a": "Де́ти едя́т ры́бу.",
+     "uz": "Bolalar sabzavot yeyapti.",
+     "a": "Де́ти едя́т о́вощи.",
      "alt": [
-      "Де́ти ры́бу едя́т.",
-      "Де́ти сейча́с едя́т ры́бу.",
-      "Сейча́с де́ти едя́т ры́бу.",
-      "Ребя́та едя́т ры́бу."
+      "Де́ти о́вощи едя́т.",
+      "Де́ти сейча́с едя́т о́вощи.",
+      "Сейча́с де́ти едя́т о́вощи.",
+      "Ребя́та едя́т о́вощи."
      ],
-     "why": "Де́ти = они́, shuning uchun едя́т. ры́ба → ры́бу."
+     "why": "Де́ти = они́, shuning uchun едя́т. о́вощи ko'plikda, o'zgarmaydi."
     },
     {
      "uz": "Bu Anna. Men uni yaxshi ko'raman. (люби́ть)",
@@ -1448,7 +1459,7 @@
     "ка́шу",
     "хлеб и сыр",
     "ры́бу",
-    "фру́кты"
+    "я́йца"
    ],
    "must": [
     "ем"
@@ -1644,8 +1655,8 @@
    "Kimni tez-tez ko'rasiz yoki kutasiz?",
    "Suhbatdoshingizga savol bering"
   ],
-  "model": "Приве́т! Я Али́. У́тром я ем ка́ш{у} и пью ко́фе. Днём я рабо́таю на ры́нке и ем плов. Ве́чером я чита́ю кни́г{у} и́ли смотрю́ сериа́л. Я люблю́ му́зык{у} и сейча́с слу́шаю но́в{ую} пе́сн{ю}. Я ча́сто ви́жу сосе́дк{у} О́льг{у}. Она́ {меня́} хорошо́ понима́ет. Сейча́с я до́ма, жду дру́г{а}. А что вы де́лаете ве́чером?",
-  "modelUz": "Salom! Men Aliman. Ertalab bo'tqa yeyman va qahva ichaman. Kunduzi bozorda ishlayman va palov yeyman. Kechqurun kitob o'qiyman yoki serial ko'raman. Musiqani yaxshi ko'raman va hozir yangi qo'shiq tinglayapman. Qo'shnim Olgani tez-tez ko'raman. U meni yaxshi tushunadi. Hozir uydaman, do'stimni kutyapman. Siz kechqurun nima qilasiz?",
+  "model": "Приве́т! Я Али́. У́тром я ем ка́ш{у} и пью ко́фе. Днём я рабо́таю на ры́нке и ем плов и о́вощи. Ве́чером я чита́ю кни́г{у} и́ли смотрю́ сериа́л. Я люблю́ му́зык{у} и сейча́с слу́шаю но́в{ую} пе́сн{ю}. Я ча́сто ви́жу сосе́дк{у} О́льг{у}. Она́ {меня́} хорошо́ понима́ет. Сейча́с я до́ма, жду дру́г{а}. А что вы де́лаете ве́чером?",
+  "modelUz": "Salom! Men Aliman. Ertalab bo'tqa yeyman va qahva ichaman. Kunduzi bozorda ishlayman va palov va sabzavot yeyman. Kechqurun kitob o'qiyman yoki serial ko'raman. Musiqani yaxshi ko'raman va hozir yangi qo'shiq tinglayapman. Qo'shnim Olgani tez-tez ko'raman. U meni yaxshi tushunadi. Hozir uydaman, do'stimni kutyapman. Siz kechqurun nima qilasiz?",
   "rounds": [
    60,
    45,
