@@ -1,10 +1,12 @@
 // @vitest-environment node
-/* data/ru/*.json kelishuv qolipiga mosmi. Fayl hali yo'q bo'lsa testlar o'tkazib yuboriladi */
+/* data/ru/*.json kelishuv qolipiga (2-nashr) mosmi. Fayl hali yo'q bo'lsa testlar o'tkazib yuboriladi.
+   Bitta dars: npx vitest run tests/ru-data.test.js -t lesson-4.json */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { pathToFileURL } from 'node:url';
 
-const DIR = new URL('../data/ru/', import.meta.url);
+const DIR = process.env.RU_DATA ? pathToFileURL(process.env.RU_DATA + '/') : new URL('../data/ru/', import.meta.url);
 const box = { window: {} };
 vm.runInNewContext(readFileSync(new URL('../js/ru/ru-check.js', import.meta.url), 'utf8'), box);
 const R = box.window.RuCheck;
@@ -20,7 +22,8 @@ const between = (n, a, b) => n >= a && n <= b;
 const VOWEL = /[аеёиоуыэюя]/gi;
 
 /* Urg'u xatosi: '' — to'g'ri. O'zak va qo'shimcha bo'laklari (-ии, ба́нк___) tekshirilmaydi */
-function stressErrors(s) {
+function stressErrors(raw) {
+  const s = R.clean(raw);
   const out = [];
   for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+/g)) {
     const w = m[0], before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
@@ -49,6 +52,17 @@ function wrongs(a) {
   });
 }
 
+/* {..} va [..] faqat shu maydonlarda bo'ladi */
+const MARKED = /^(intro\.lines\.\d+\.ru|rules\.\d+\.(uzbek\.(uz|ru)|table\.rows\.\d+\.\d+|examples\.\d+\.ru)|words\.\d+\.(form|ex\.ru)|chain\.\d+\.steps\.\d+\.ru|speech\.model)$/;
+function markErrors(at, s) {
+  if (!/[{}[\]]/.test(s)) return [];
+  if (!MARKED.test(at)) return [`${at}: bu maydonda belgi bo'lmaydi: ${s}`];
+  const rest = s.replace(/\{[^{}[\]]+\}|\[[^{}[\]]+\]/g, '');
+  if (/[{}[\]]/.test(rest)) return [`${at}: belgi juft yopilmagan yoki bo'sh: ${s}`];
+  return /[{}[\]]\u0301/.test(s) ? [`${at}: urg'u belgidan ajralib qolgan: ${s}`] : [];
+}
+const parsed = files.map(name => { try { return [name, read(name)]; } catch (e) { return [name, null, e.message]; } });
+
 describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   const course = hasCourse ? read('course.json') : { stages: [] };
   const stage = id => course.stages.find(s => s.id === id);
@@ -63,17 +77,22 @@ describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   });
   it('tayyor (ready) darslarning fayli bor va nomi bir xil', () => {
     const ready = stage('A1').lessons.filter(l => l.ready);
-    expect(ready.map(l => `lesson-${l.id}.json`).sort()).toEqual(files);
+    expect(ready.map(l => `lesson-${l.id}.json`).filter(f => !files.includes(f))).toEqual([]);
     for (const l of ready) expect(R.norm(read(`lesson-${l.id}.json`).title)).toBe(R.norm(l.title));
   });
 });
 
 describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
   if (!files.length) { it('dars fayli hali yo\'q', () => {}); return; }
-  describe.each(files)('%s', name => {
-    const L = read(name);
+  describe.each(parsed)('%s', (name, L, broken) => {
+    if (!L) { it('JSON o\'qiladi', () => { throw new Error(broken); }); return; }
+    const intro0 = L.id === '0a' || L.id === '0b', review = L.id === 12 || L.id === 24; // tayyorgarlik va yakuniy suhbat darslari
+    const chain = L.chain || [], own = L.own || [], talks = [].concat(L.talk || []);
+    const turns = talks.flatMap((t, k) => t.turns.map((x, i) => ({ id: `talk.${k}.turns.${i}`, talk: k, ...x })));
+    const says = (L.rules || []).map((x, i) => ({ id: `rules.${i}.say`, ...x.say }));
+    const said = says.filter(q => text(q.a)); // say yo'qligi alohida testda aytiladi
     const drill = type => (L.drills || []).flatMap((d, di) => d.type === type ? d.items.map((q, i) => ({ id: `drills.${di}.${i}`, group: d.items, ...q, item: q })) : []);
-    const written = [...drill('change'), ...drill('order'), ...drill('listen'), ...drill('translate')];
+    const written = [...said.map(q => ({ ...q, group: [], item: q })), ...drill('change'), ...drill('order'), ...drill('listen'), ...drill('translate')];
     const bad = (list, test) => list.filter(x => !test(x)).map(x => `${x.id}: ${x.a}`);
     const indexed = [
       ...(L.intro?.find || []).map((q, i) => ({ id: `find.${i}`, ...q })),
@@ -85,14 +104,45 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
     it('bo\'limlar soni kelishuvdagidek', () => {
       expect(`lesson-${L.id}.json`).toBe(name);
       expect([L.level, L.title, L.uz].every(text) && L.minutes > 0).toBe(true);
+      const items = L.drills.flatMap(d => d.items).length;
       const count = {
-        goals: [L.goals.length, 3, 3], lines: [L.intro.lines.length, 6, 8], find: [L.intro.find.length, 2, 2], rules: [L.rules.length, 3, 4],
-        words: [L.words.length, 20, 24], drills: [L.drills.length, 5, 6], items: [L.drills.flatMap(d => d.items).length, 26, 30], chain: [L.chain.length, 3, 3],
-        own: [L.own.length, 5, 5], turns: [L.talk.turns.length, 6, 6], plan: [L.speech.plan.length, 4, 5], watch: [L.speech.watch.length, 3, 3], quiz: [L.quiz.length, 10, 10],
+        goals: [L.goals.length, 3, 3], lines: [L.intro.lines.length, intro0 ? 4 : 6, 8], find: [L.intro.find.length, 2, 2], rules: [L.rules.length, 4, 6],
+        words: [L.words.length, ...(L.id === 12 ? [10, 14] : L.id === 24 ? [12, 16] : L.id === '0a' ? [20, 30] : [26, 30])],
+        drills: [L.drills.length, 5, 8], items: [items, ...(L.id === '0a' ? [20, 24] : [26, 32])], quiz: [L.quiz.length, 10, 10],
       };
-      expect(Object.entries(count).filter(([, [n, a, b]]) => !between(n, a, b))).toEqual([]);
+      const some = intro0 ? 1 : 0; // 0a va 0b da bo'lim qisqa bo'lishi yoki umuman bo'lmasligi mumkin
+      if (!some || L.chain) count.chain = [chain.length, some ? 1 : 3, 3];
+      if (!some || L.own) count.own = [own.length, some ? 2 : 5, 5];
+      if (!some || L.talk) { count.talks = [talks.length, ...(review ? [3, 4] : [1, 1])]; talks.forEach((t, i) => { count[`turns.${i}`] = [t.turns.length, some ? 3 : review ? 5 : 6, 6]; }); }
+      if (!some || L.speech) { count.plan = [L.speech.plan.length, 4, 5]; count.watch = [L.speech.watch.length, 3, 3]; }
+      expect(Object.entries(count).filter(([, [n, a, b]]) => !between(n, a, b)).map(([k, [n, a, b]]) => `${k}: ${n} (kerak ${a}-${b})`)).toEqual([]);
       expect(L.rules.filter(r => r.checks.length !== 2).map(r => r.title)).toEqual([]);
       expect(L.drills.map(d => d.type).filter(t => !['choice', 'ending', 'change', 'order', 'listen', 'translate'].includes(t))).toEqual([]);
+    });
+
+    it('"Oldingi darslardan" guruhi: 4 ta tarjima', () => {
+      if (L.id === '0a' || L.id === 1) return;
+      expect(L.drills.filter(d => /oldingi dars/i.test(d.title) && d.type === 'translate').map(d => d.items.length)).toEqual([4]);
+    });
+
+    it('so\'zlar kichik to\'plamlarga bo\'lingan (6-8 tadan), har to\'plamning nomi bor', () => {
+      const sets = L.sets || [], size = sets.map((_, i) => L.words.filter(w => w.set === i + 1).length);
+      expect(between(sets.length, review ? 1 : 3, 4) && sets.every(text)).toBe(true);
+      expect(L.words.filter(w => !(Number.isInteger(w.set) && w.set >= 1 && w.set <= sets.length)).map(w => w.ru)).toEqual([]);
+      expect(size.filter(n => !between(n, review ? 5 : 6, 8)).length, `to'plamlar: ${size}`).toBe(0);
+    });
+
+    it('har qoida kartasida say bor; harf kartasi faqat 0a va 0b da', () => {
+      expect(says.filter(q => !text(q.uz) || !text(q.a) || !text(q.why)).map(q => q.id)).toEqual([]);
+      const letters = L.rules.flatMap((x, i) => (x.letters || []).map((l, k) => ({ id: `rules.${i}.letters.${k}`, ...l })));
+      if (L.id === '0a') expect(letters.length).toBeGreaterThan(0);
+      if (!intro0) expect(letters).toEqual([]);
+      expect(letters.filter(l => ![l.l, l.uz, l.tip, l.ex?.ru, l.ex?.uz].every(text)).map(l => l.id)).toEqual([]);
+    });
+
+    it('belgilar {..} va [..] faqat ruxsat etilgan maydonda, juft va bo\'sh emas', () => {
+      expect(strings(L).flatMap(([at, s]) => markErrors(at, s))).toEqual([]);
+      if (L.id !== '0a') expect(strings(L).some(([at, s]) => MARKED.test(at) && /[{[]/.test(s))).toBe(true);
     });
 
     it('majburiy matnlar bo\'sh emas', () => {
@@ -102,15 +152,15 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
         ...need(L.rules.map(r => r.uzbek || {}), ['uz', 'ru'], 'rules.uzbek'), ...need(L.rules.flatMap(r => r.examples), ['ru', 'uz'], 'examples'),
         ...need(L.words, ['ru', 'uz', 'g'], 'words'), ...need(L.words.map(w => w.ex || {}), ['ru', 'uz'], 'words.ex'),
         ...need(L.drills, ['title', 'desc'], 'drills'), ...need(indexed, ['why'], 'opts'), ...need([...drill('ending'), ...drill('change'), ...drill('order'), ...drill('translate')], ['a', 'why'], 'items'),
-        ...need([...drill('order'), ...drill('listen'), ...drill('translate')], ['a', 'uz'], 'items'), ...need(L.chain.flatMap(c => c.steps), ['ru', 'uz', 'add'], 'chain'),
-        ...need(L.own, ['ask', 'uz', 'frame'], 'own'), ...need(L.talk.turns, ['bot', 'botUz', 'task', 'a'], 'turns'), ...need([L.talk], ['scene', 'you', 'bot'], 'talk'),
-        ...need([L.speech], ['task', 'model', 'modelUz'], 'speech'),
+        ...need([...drill('order'), ...drill('listen'), ...drill('translate')], ['a', 'uz'], 'items'), ...need(chain.flatMap(c => c.steps), ['ru', 'uz', 'add'], 'chain'),
+        ...need(own, ['ask', 'uz', 'frame'], 'own'), ...need(turns, ['bot', 'botUz', 'task', 'a'], 'turns'), ...need(talks, ['scene', 'you', 'bot'], 'talk'),
+        ...need(L.speech ? [L.speech] : [], ['task', 'model', 'modelUz'], 'speech'),
       ]).toEqual([]);
-      expect(L.speech.rounds).toEqual([60, 45, 30]);
+      if (L.speech) expect(L.speech.rounds).toEqual([60, 45, 30]);
     });
 
     it('variantli savollar: a indeksi ichkarida, variantlar har xil, test qoidasi mavjud', () => {
-      expect(bad(indexed, q => Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length && q.opts.length >= 2 && new Set(q.opts.map(R.plain)).size === q.opts.length)).toEqual([]);
+      expect(bad(indexed, q => Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length && q.opts.length >= 2 && new Set(q.opts.map(x => x.normalize('NFC'))).size === q.opts.length)).toEqual([]);
       expect(bad(L.quiz.map((q, id) => ({ id, ...q })), q => Number.isInteger(q.rule) && q.rule >= 1 && q.rule <= L.rules.length)).toEqual([]);
       expect(new Set(L.quiz.map(q => q.a)).size).toBeGreaterThan(1); // to'g'ri javob doim bir joyda turmaydi
     });
@@ -122,7 +172,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
     });
 
     it('urg\'u: ko\'p bo\'g\'inli so\'zda bitta, bir bo\'g\'inlida yo\'q', () => {
-      const skip = /(^|\.)(must|keys|id|level)(\.|$)/;
+      const skip = /(^|\.)(must|keys|id|level|l)(\.|$)/;
       const ends = new Set(drill('ending').map(q => `${q.id.replace(/(\d+)\.(\d+)$/, '$1.items.$2')}.a`));
       expect(strings(L).filter(([at]) => !skip.test(at) && !ends.has(at)).flatMap(([at, s]) => stressErrors(s).map(e => `${at} ${e}`))).toEqual([]);
     });
@@ -132,7 +182,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
     });
 
     it('to\'g\'ri javob va hamma alt qabul qilinadi', () => {
-      const all = [...written, ...L.talk.turns.map((t, i) => ({ id: `turns.${i}`, ...t })), ...L.chain.flatMap((c, i) => c.steps.map((s, k) => ({ id: `chain.${i}.${k}`, a: s.ru, alt: s.alt })))];
+      const all = [...written, ...turns, ...chain.flatMap((c, i) => c.steps.map((s, k) => ({ id: `chain.${i}.${k}`, a: s.ru, alt: s.alt })))];
       expect(bad(all, q => [q.a, ...(q.alt || [])].every(x => ok(x, q) && ok(R.plain(x).toLowerCase(), q)))).toEqual([]);
       expect(bad(drill('ending'), q => ok(q.a, q) && ok('-' + q.a, q) && /_{2,}/.test(q.q) && R.norm(fill(q.q, q.a)) === R.norm(q.full))).toEqual([]);
       expect(bad(drill('choice'), q => /_{2,}/.test(q.q))).toEqual([]);
@@ -157,25 +207,24 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
 
     it('ovoz: listen va suhbat javobi tanilsa o\'tadi, boshqasi o\'tmaydi', () => {
       expect(bad(drill('listen'), q => R.heard(R.plain(q.a), q).ok && !R.heard('', q).ok)).toEqual([]);
-      const turns = L.talk.turns.map((t, i) => ({ id: `turns.${i}`, ...t }));
       expect(bad(turns, t => Array.isArray(t.keys) && t.keys.every(text))).toEqual([]);
       expect(bad(turns, t => [t.a, ...(t.alt || [])].every(x => R.heard(R.plain(x).toLowerCase(), t).ok))).toEqual([]);
       /* Suhbatdosh gapini (butun yoki bo'lagini) takrorlash javob emas; bot berilmasa ham */
       expect(turns.flatMap(t => [t.bot, ...t.bot.split(/[.!?]+/)].filter(x => R.norm(x) && (R.heard(R.plain(x), t).ok || R.heard(R.plain(x), { a: t.a, alt: t.alt, keys: t.keys }).ok)).map(x => `${t.id}: ${x}`))).toEqual([]);
-      expect(turns.flatMap(t => turns.filter(o => o !== t && R.norm(o.a) !== R.norm(t.a) && R.heard(R.plain(o.a), t).ok).map(o => `${t.id}: ${o.a}`))).toEqual([]);
+      expect(turns.flatMap(t => turns.filter(o => o !== t && o.talk === t.talk && R.norm(o.a) !== R.norm(t.a) && R.heard(R.plain(o.a), t).ok).map(o => `${t.id}: ${o.a}`))).toEqual([]);
     });
 
     it('zanjir: 4 qadam, har qadamda oldingi so\'zlar qoladi va yangisi qo\'shiladi', () => {
       const stem = w => w.slice(0, Math.max(2, w.length - 2));
-      expect(L.chain.map(c => c.steps.length)).toEqual([4, 4, 4]);
-      expect(L.chain.flatMap((c, i) => c.steps.slice(1).filter((s, k) => {
+      expect(chain.filter(c => c.steps.length !== 4).map(c => c.steps[0]?.ru)).toEqual([]);
+      expect(chain.flatMap((c, i) => c.steps.slice(1).filter((s, k) => {
         const prev = R.norm(c.steps[k].ru).split(' '), now = R.norm(s.ru).split(' ');
         return now.length <= prev.length || !prev.every(w => now.some(x => x.startsWith(stem(w))));
       }).map(s => `chain.${i}: ${s.ru}`))).toEqual([]);
     });
 
     it('o\'zim haqimda: must o\'zagi qolipda yoki namunada bor', () => {
-      expect(L.own.filter(o => !(o.hints || []).length || !(o.must || []).length || !o.must.every(m => R.norm([o.frame, ...o.hints].join(' ')).split(' ').some(w => w.startsWith(R.norm(m))))).map(o => o.ask)).toEqual([]);
+      expect(own.filter(o => !(o.hints || []).length || !(o.must || []).length || !o.must.every(m => R.norm([o.frame, ...o.hints].join(' ')).split(' ').some(w => w.startsWith(R.norm(m))))).map(o => o.ask)).toEqual([]);
     });
   });
 });

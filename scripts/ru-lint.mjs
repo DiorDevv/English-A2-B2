@@ -1,0 +1,227 @@
+#!/usr/bin/env node
+/* Rus tili darslari uchun tahririy hisobot (test emas: natija har doim 0, qarorni muharrir qiladi).
+   node scripts/ru-lint.mjs          — hamma dars
+   node scripts/ru-lint.mjs 3 0b     — faqat shu darslar (oldingi darslar baribir hisobga olinadi)
+   a) ro'yxatda yo'q so'zlar  b) takror kiritilgan so'zlar  c) hali o'tilmagan grammatika
+   d) har xil urg'u            e) to'g'ri javob o'rni taqsimoti */
+import { readFileSync, readdirSync } from 'node:fs';
+import vm from 'node:vm';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = new URL('../', import.meta.url), DIR = process.env.RU_DATA ? pathToFileURL(process.env.RU_DATA + '/') : new URL('data/ru/', ROOT);
+const box = { window: {} };
+vm.runInNewContext(readFileSync(new URL('js/ru/ru-check.js', ROOT), 'utf8'), box);
+const R = box.window.RuCheck;
+const setOf = s => new Set(s.trim().split(/\s+/));
+
+/* Dars tartibi: 0a, 0b, 1, 2 ... */
+const rank = id => id === '0a' ? -1 : id === '0b' ? 0 : Number(id);
+const lessons = readdirSync(DIR).filter(f => /^lesson-.+\.json$/.test(f)).flatMap(f => {
+  try { return [JSON.parse(readFileSync(new URL(f, DIR), 'utf8'))]; } catch (e) { console.log(`! ${f}: JSON o'qilmadi (${e.message})`); return []; }
+}).sort((a, b) => rank(a.id) - rank(b.id));
+const only = process.argv.slice(2).map(String);
+const chosen = lessons.filter(l => !only.length || only.includes(String(l.id)));
+
+/* ── Lug'at yordamchilari ── */
+/* Yopiq so'zlar: qoida kartalarida o'rgatiladi, words ro'yxatida bo'lishi shart emas */
+const CLOSED = setOf(`я ты он она оно мы вы они меня тебя его ее нас вас их мне тебе ему ей нам вам им мной тобой ним ней ними него нее них нем обо
+ мой моя мое мои моего моей моем моих мою моим твой твоя твое твои твоего твоей твоем твою наш наша наше наши нашу нашей нашего нашем ваш ваша ваше ваши вашу вашей вашего вашем
+ это этот эта эти эту этого этой этом кто что кого кому чем ком чего где куда откуда когда как какой какая какое какие какую почему сколько
+ в во на с со из от до к ко о об у по за без для под над при и а но или не нет да ли же есть
+ был была было были буду будешь будет будем будете будут если чтобы который которая которое которые`);
+const NAMES = setOf(`али анна ольга мадина ташкент самарканд бухара хива андижан фергана наманган нукус москва петербург санкт казань россия узбекистан казахстан китай англия америка турция германия
+ иван иванов игорь каримов карим виктор максим олег ирина мария саша маша тимур азиз дильшод лола зухра антон сергей наташа елена чиланзар чорсу`);
+const NUMBERS = /^(ноль|один|одна|одно|одну|два|две|три|четыре|пят|шест|сем$|семь|семн|семьд|восем|восьм|девят|десят|одиннадц|двенадц|тринадц|четырнадц|двадц|тридц|сорок|сто$|двест|трист|тысяч|миллион)/;
+/* Dasturda "ibora" deb ruxsat berilgan tayyor gaplar: shu darsdan boshlab so'z va grammatika hisobiga kirmaydi */
+const PHRASES = [
+  [0, 'здравствуйте'], [0, 'привет'], [0, 'спасибо'], [0, 'пожалуйста'], [0, 'до свидания'], [0, 'извините'], [0, 'как дела'], [0, 'хорошо'],
+  [0, 'как вас зовут'], [0, 'как тебя зовут'], [0, 'меня зовут'], [0, 'очень приятно'], [0, 'добрый день'], [0, 'добрый вечер'], [0, 'доброе утро'],
+  [4, 'дома'], [8, 'сколько стоит'], [9, 'нет денег'], [9, 'нет времени'], [10, 'мне \\S+(?: \\S+)? (?:лет|года?)'], [11, 'родился'], [11, 'родилась'],
+  [14, 'как дойти до'], [18, 'встретимся'], [18, 'давайте'], [18, 'давай'], [19, 'не могли бы вы'], [19, 'дайте мне'],
+];
+/* O'zagi o'zgaradigan so'zlar: qaysi lug'at so'ziga tegishli */
+const ODD = Object.entries({
+  'дети детей детям детьми детях': 'ребенок', 'люди людей людям людьми людях': 'человек', 'друзья друзей друзьям друзьями': 'друг', 'иду идешь идет идем идете идут шел шла шли': 'идти', 'еду едешь едет едем едете едут': 'ехать',
+  'хочу хочешь хочет хотим хотите хотят': 'хотеть', 'могу можешь может можем можете могут': 'мочь', 'живу живешь живет живем живете живут': 'жить', 'пью пьешь пьет пьем пьете пьют': 'пить', 'ем ешь ест едим едите едят ел ела ели': 'есть',
+  'пишу пишешь пишет пишем пишете пишут': 'писать', 'возьму возьмешь возьмет возьмем': 'взять', 'беру берешь берет берем берете берут': 'брать', 'скажу скажешь скажет скажите скажи': 'сказать', 'приду придешь придет придем придете придут пришел пришла пришли': 'прийти',
+  'дня дни дней днем дню': 'день', 'отца отцу отцом': 'отец', 'времени временем': 'время', 'имени именем имена': 'имя', 'денег деньгам деньгами': 'деньги', 'лет года году годы': 'год', 'сплю спишь спит спят спим': 'спать', 'сестер сестры': 'сестра',
+  'помогу поможешь поможет помогите': 'помочь', 'зову зовут зовет': 'звать', 'ищу ищешь ищет ищем ищут': 'искать', 'жду ждешь ждет ждем ждут': 'ждать', 'дам даст дайте дай дадите': 'дать', 'мою моешь моет моем': 'мыть', 'лучше': 'хороший', 'ребенка ребенку': 'ребенок', 'куплю': 'купить',
+}).reduce((m, [forms, w]) => { forms.split(' ').forEach(f => m.set(f, w)); return m; }, new Map());
+const ENDINGS = /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ешь|ишь|ете|ите|йте|ует|уют|ую|юю|ая|яя|ое|ее|ые|ие|ый|ий|ой|ей|ом|ем|ам|ям|ах|ях|ов|ев|ых|их|ым|им|ет|ит|ут|ют|ат|ят|ия|ии|ию|ать|ять|ить|еть|уть|оть|ала|яла|ила|ела|али|яли|или|ели|ало|ило|ал|ял|ил|ел|ть|ти|а|я|о|е|у|ю|и|ы|ь|й)$/;
+/* Taxminiy o'zak: qo'shimcha, oxirgi undosh almashishi (д-ж, с-ш, к-ч) va tushib qoladigan о/е hisobga olinadi */
+function stem(w) {
+  let s = w.replace(/(ся|сь)$/, '').replace(ENDINGS, '');
+  s = s.replace(/(ыва|ива|ова|а|я|и|е|у)$/, x => s.length - x.length > 2 ? '' : x).replace(/([бпвмф])л$/, '$1');
+  if (s.length > 3) s = s.replace(/([^аеиоуыэюя])[оеь]([кнцлр])$/, '$1$2');
+  return s.replace(/[жз]$/, 'д').replace(/г$/, 'д').replace(/[шх]$/, 'с').replace(/[чщц]$/, 'к').replace(/т$/, 'к');
+}
+const wordsOf = s => R.norm(s).split(' ').filter(w => /[а-я]/.test(w));
+class Vocabulary {
+  constructor() { this.words = new Set(); this.stems = new Set(); }
+  add(text) { wordsOf(text).forEach(w => { this.words.add(w); this.stems.add(stem(w)); if (ODD.has(w)) { this.words.add(ODD.get(w)); this.stems.add(stem(ODD.get(w))); } }); }
+  has(w) {
+    if (this.words.has(w) || this.words.has(ODD.get(w))) return true;
+    const s = stem(w);
+    return this.stems.has(s) || (s.length > 3 && [...this.stems].some(x => x.length > 3 && Math.abs(x.length - s.length) < 2 && (x.startsWith(s) || s.startsWith(x))));
+  }
+}
+
+/* ── Darsdagi to'g'ri ruscha gaplar ── ataylab xato yozilgan joylar (warn, noto'g'ri variantlar) olinmaydi */
+function russian(l) {
+  const out = [], put = (at, s) => { if (typeof s === 'string' && /[а-яё]/i.test(s)) out.push({ at, s: R.clean(s).normalize('NFC') }); };
+  const right = (at, q) => { const o = q.opts?.[q.a]; if (typeof o === 'string') put(at, /_{2,}/.test(q.q) ? q.q.replace(/_{2,}/, o) : o); };
+  (l.intro?.lines || []).forEach((x, i) => put(`kirish.${i + 1}`, x.ru));
+  (l.rules || []).forEach((r, i) => {
+    const at = `qoida.${i + 1}`;
+    put(at, r.uzbek?.ru); put(at + '.say', r.say?.a);
+    (r.examples || []).forEach(x => put(at, x.ru)); (r.letters || []).forEach(x => put(at + '.harf', x.ex?.ru)); (r.checks || []).forEach(q => right(at + '.savol', q));
+    (r.table?.rows || []).forEach(row => row.forEach(c => put(at + '.jadval', c)));
+  });
+  (l.words || []).forEach(w => { put(`so'z ${R.plain(w.ru)}`, w.form); put(`so'z ${R.plain(w.ru)}`, w.ex?.ru); });
+  (l.drills || []).forEach((d, i) => d.items.forEach((q, k) => { const at = `mashq.${i + 1}.${k + 1}`; d.type === 'choice' ? right(at, q) : put(at, d.type === 'ending' ? q.full : q.a); }));
+  (l.chain || []).forEach((c, i) => c.steps.forEach((x, k) => put(`zanjir.${i + 1}.${k + 1}`, x.ru)));
+  (l.own || []).forEach((o, i) => { put(`ozim.${i + 1}`, o.ask); put(`ozim.${i + 1}`, o.frame); (o.hints || []).forEach(h => put(`ozim.${i + 1}`, h)); });
+  [].concat(l.talk || []).forEach((t, i) => t.turns.forEach((x, k) => { put(`suhbat.${i + 1}.${k + 1}`, x.bot); put(`suhbat.${i + 1}.${k + 1}`, x.a); }));
+  put('nutq', l.speech?.model);
+  (l.quiz || []).forEach((q, i) => right(`test.${i + 1}`, q));
+  return out;
+}
+/* Gaplarga bo'linadi, ruxsat etilgan iboralar olib tashlanadi */
+const phraseRe = PHRASES.map(([from, p]) => [from, new RegExp(`(?<=^| )${p}(?= |$)`, 'g')]);
+function sentences(l) {
+  const n = rank(l.id);
+  return russian(l).flatMap(({ at, s }) => s.split(/[.!?…;:→/()«»“”"\n]+|\s[—–=]\s/).filter(x => /[а-яё]/i.test(x)).map(raw => {
+    /* vergul so'z sifatida qoladi: "нет, я" va "нет маши́ны" farqlanadi */
+    const cut = raw.replace(/\S*_{2,}\S*/g, ' | ').replace(/(^|\s)[-–][а-яё\u0301]+/gi, ' ');
+    let t = cut.split(/([,|])/).map(p => /^[,|]$/.test(p) ? p : R.norm(p)).join(' ').replace(/\s+/g, ' ').trim();
+    const plainWords = cut.match(/[А-ЯЁа-яё\u0301-]+/g) || [];
+    const names = new Set(plainWords.slice(1).filter(w => /^[А-ЯЁ]/.test(w)).flatMap(wordsOf));
+    if (l.id !== '0a') phraseRe.forEach(([from, re]) => { if (n >= from) t = t.replace(re, ',').replace(/\s+/g, ' ').trim(); });
+    return { at, raw: raw.trim(), t, names };
+  }));
+}
+
+/* ── c) Grammatika belgilari ── */
+const VERB = `(?:работа|чита|дела|зна|дума|гуля|отдыха|понима|слуша|помога|покупа|игра|изуча|завтрака|обеда|ужина|начина|открыва|закрыва)(?:ю|ешь|ет|ем|ете|ют)`;
+const SPEAK = `(?:говор|смотр|уч|сто|помн|готов|звон|вид|сид|слыш|люб|куп|стро|кур|леж|спеш)(?:ю|у|ишь|ит|им|ите|ят|ат)|люблю|вижу|сижу|готовлю|сплю|спит|спят`;
+const LIVE = `жив(?:у|ешь|ет|ем|ете|ут)|пишу|пишешь|пишет|пишут|пью|пьешь|пьет|пьют|ем|ешь|ест|едим|едят`;
+const NOT_INF = setOf('мать кровать есть пять шесть девять десять двадцать тридцать опять сеть память власть часть дочь ночь новость гость кость скорость путь тетрадь скатерть зять четверть область');
+const NOT_PAST = /^(стол|стул|школ|дел|сел|зал|журнал|канал|отдел|футбол|угол|масл|числ|кресл|пол$|пола$|мыло|урал|материал|вокзал|сигнал|финал|апрел|недел|мал|бел|мил|вил|смел|цел|весел|спел|жил(ье|ой)|тыл|тел|похвал|скал|пчел|мебел|отел|чехол|или|если|были$)/;
+const GENITIVE = /[аяыи]$/;
+const has = (...w) => new RegExp(`(?<=^| )(?:${w.join('|')})(?= |$)`, 'g');
+/* "шко́ла", "бе́лый" kabi ot va sifatlar o'tgan zamon emas */
+const nouns = lessons.flatMap(l => (l.words || []).filter(w => w.g !== 'v').flatMap(w => wordsOf(w.ru)));
+const RULES = [ // [qaysi darsdan ruxsat, nomi, ifoda, (moslik, gap) => haqiqatan shundaymi]
+  [2, 'мой/твой/наш', has('(?:мо|тво)[йяеи]', '(?:наш|ваш)[аеи]?')],
+  [4, "fe'l", has(VERB, SPEAK, LIVE)],
+  [5, "2-tur fe'l (-ю -ишь -ит)", has(SPEAK)],
+  [5, "fe'lning -ть shakli", has('[а-я]{2,}(?:[аяиеыу]ть|йти|сти|чь)'), m => !NOT_INF.has(m)],
+  [6, 'в/на + -е (-da)', has('(?:в|на) (?:[а-я]+(?:ом|ем|ой|ей) )?[а-я]{2,}(?:е|ии)')],
+  [7, 'меня/тебя/... (-ni)', has('(?<!у )(?:меня|тебя|нас|вас)')],
+  [8, 'хочу́/могу́/мо́жно', has('хочу|хочешь|хочет|хотим|хотите|хотят|могу|можешь|может|можем|можете|могут|можно|нельзя')],
+  [8, 'э́тот/э́та', has('этот', 'эта', 'эту')],
+  [9, "у меня́ (bor/yo'q)", has('у (?:меня|тебя|него|нее|нас|вас|них|[а-я]+[аяыи])')],
+  [9, 'нет + -а/-ы', has('нет [а-я]{3,}'), m => GENITIVE.test(m) && !/ (она|они|моя|мои|наша|наши|ваша|спасибо)$/.test(m)],
+  [10, 'son + ot', has('(?:два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|\\d+) [а-я]{3,}'), m => !NUMBERS.test(m.split(' ')[1])],
+  [11, "o'tgan zamon (-л)", has('[а-я]+[аяиеыу]л[аои]?(?:с[яь])?', 'шел', 'шл[аи]', 'пошел', 'пошл[аи]', 'ел[аи]?'), m => !NOT_PAST.test(m) && !/тел[ия]?$/.test(m) && !nouns.some(w => w.startsWith(m.replace(/(л)[аои]?(с[яь])?$/, '$1')))],
+  [13, 'иду́/куда́', has('ид(?:у|ешь|ет|ем|ете|ут)', 'идти', 'куда', 'домой', 'туда', 'сюда')],
+  [14, 'е́хать/е́здить/ходи́ть', has('ед(?:у|ешь|ет|ем|ете|ут)', 'ехать', 'езжу', 'езд[а-я]+', 'хожу', 'ходи[а-я]+')],
+  [15, "из/от/без/мно́го + shakl", has('(?:из|от|без|много|мало) [а-я]+'), m => !/^(много|мало) .*(ю|шь|[еи]т|[еи]м|[еи]те|[уюая]т|ть|л[аи]?)$/.test(m)],
+  [16, 'бу́ду', has('буд(?:у|ешь|ет|ем|ете|ут)', 'если')],
+  [17, "tugallangan o'tgan zamon (сде́лал)", has('(?:сдела|прочита|написа|купи|сказа|взя|приготови|посмотре|позвони)л[аи]?')],
+  [18, 'сде́лаю/куплю́', has('(?:сдела|прочита)(?:ю|ешь|ет|ем|ете|ют)', 'куп(?:лю|ишь|ит|им|ите|ят)', 'скаж(?:у|ешь|ет|ем|ете|ут)', 'позвон(?:ю|ишь|ит|им|ят)', 'прид(?:у|ешь|ет|ем|ете|ут)', 'возьм(?:у|ешь|ет|ем|ете|ут)', 'помо(?:гу|жешь|жет|гут)')],
+  [19, 'buyruq (да́йте)', has('[а-я]{2,}йте', '(?:скаж|покаж|помог|подожд|пиш|смотр)и', '(?:скаж|покаж|помог|подожд)ите', 'дай', 'читай', 'слушай')],
+  [20, 'мне/ему́ (-ga), ну́жно', has('(?:мне|тебе|ему|ей|нам|вам|нужно|надо|нужен|нужна|нужны|нравится|нравятся)')],
+  [21, 'с + -ом/-ой (bilan)', has('со? (?:[а-я]+(?:им|ым|ой|ей|оим) )?[а-я]+(?:ом|ем|ой|ей|ью|им|ами|ями)', 'мной', 'тобой')],
+  [22, 'о + -е (haqida)', has('(?:о|об) [а-я]+(?:е|и)', 'обо мне', 'о (?:нем|ней|них)')],
+  [22, 'потому́ что/поэ́тому', has('потому что', 'поэтому')],
+  [23, 'что́бы/кото́рый', has('чтобы', 'котор[а-я]+')],
+];
+/* -у/-ю: so'z bosh shakli -а/-я bo'lgan tanish ot bo'lsagina tushum sanaladi */
+const feminine = new Set(lessons.flatMap(l => (l.words || []).filter(w => w.g === 'f').flatMap(w => wordsOf(w.ru))).filter(w => /[ая]$/.test(w)));
+function accusative(t) {
+  const w = t.split(' ');
+  return w.flatMap((x, i) => {
+    const base = /у$/.test(x) ? x.slice(0, -1) + 'а' : /ю$/.test(x) ? x.slice(0, -1) + 'я' : '';
+    if (!feminine.has(base)) return [];
+    const place = /^(в|на)$/.test(w[i - 1] || '') || (/^(в|на)$/.test(w[i - 2] || '') && /(ую|юю)$/.test(w[i - 1]));
+    if (place) return /^(сред|пятниц|суббот|минут)/.test(x) ? [[10, 'kun nomi (в сре́ду)', x]] : [[13, 'в/на + -у (-ga)', `${w[i - 1]} ${x}`]];
+    return /^(по|к)$/.test(w[i - 1] || '') ? [] : [[7, '-у/-ю (-ni)', x]];
+  });
+}
+
+/* ── d) Urg'u ── ma'nosi yoki shakli bilan farq qiladigan juftlar xato emas */
+const TWO_WAYS = setOf('дома города окна слова дела поезда места моря поля страны сестры руки ноги головы воды стены горы реки цены письма числа стоит плачу уже замок мука все больших потом доктора глаза паспорта адреса номера вечера учителя мою хлопок ноги ногу руку дорога кружки пора');
+const stressed = new Map(); // norm → Map(urg'uli ko'rinishi → [joylar])
+lessons.forEach(l => {
+  const n = String(l.id);
+  const list = [...russian(l), ...(l.words || []).map(w => ({ at: `so'z ${R.plain(w.ru)}`, s: R.clean(w.ru).normalize('NFC') }))];
+  list.forEach(({ at, s }) => (s.match(/[а-яё\u0301]+(?:-[а-яё\u0301]+)*/gi) || []).forEach(w => {
+    const key = R.norm(w), shown = w.toLowerCase();
+    if (!key || TWO_WAYS.has(key) || !(shown.includes('\u0301') || shown.includes('ё'))) return;
+    const m = stressed.get(key) || stressed.set(key, new Map()).get(key);
+    m.set(shown, [...(m.get(shown) || []), { lesson: n, at }]);
+  }));
+});
+
+/* ── Hisobot ── */
+const MAX = 40;
+const lines = [];
+const section = (title, rows) => { if (rows.length) lines.push(`  ${title} (${rows.length})`, ...rows.slice(0, MAX).map(r => `    ${r}`), ...(rows.length > MAX ? [`    ... yana ${rows.length - MAX} ta`] : [])); };
+const headWords = w => R.clean(w.ru).split(/[/,(]/).map(R.norm).filter(Boolean).slice(0, 1);
+
+const known = new Vocabulary(), taught = new Map();
+PHRASES.filter(([from]) => !from).forEach(([, p]) => known.add(p));
+let previous = -2;
+for (const l of lessons) {
+  const show = chosen.includes(l), n = rank(l.id), again = [];
+  (l.words || []).forEach(w => headWords(w).forEach(h => {
+    if (taught.has(h) && taught.get(h) !== l.id) again.push(`${R.clean(w.ru)}: ${taught.get(h)}-darsda bor`);
+    else taught.set(h, l.id);
+    known.add(w.ru); if (w.form) known.add(w.form);
+  }));
+  const missingBefore = n - previous - 1;
+  previous = n;
+  if (!show) continue;
+
+  const list = sentences(l), unknown = new Map(), early = new Map();
+  for (const { at, raw, t, names } of list) {
+    if (l.id !== '0a') t.split(' ').forEach(w => {
+      if (w.length < 2 || !/[а-я]/.test(w) || CLOSED.has(w) || names.has(w) || NUMBERS.test(w) || known.has(w)) return;
+      if ([...NAMES].some(x => w === x || (w.startsWith(x.slice(0, -1)) && w.length <= x.length + 2 && x.length > 3))) return;
+      const u = unknown.get(w) || unknown.set(w, { n: 0, at, raw }).get(w);
+      u.n++;
+    });
+    if (l.id === '0a') continue; // alifbo darsida faqat alohida so'zlar o'qiladi
+    const hits = accusative(t);
+    for (const [from, name, re, sure] of RULES) if (n < from) for (const m of t.match(re) || []) if (!sure || sure(m)) hits.push([from, name, m]);
+    for (const [from, name, m] of hits) if (n < from) {
+      const key = `${name} — ${from}-dars`, e = early.get(key) || early.set(key, []).get(key);
+      if (!e.some(x => x.m === m)) e.push({ m, at });
+    }
+  }
+  const seats = (name, qs) => {
+    const by = new Map();
+    qs.filter(q => Number.isInteger(q.a) && q.opts).forEach(q => { const k = q.opts.length; by.set(k, [...(by.get(k) || []), q.a]); });
+    return [...by].flatMap(([k, a]) => {
+      const count = Array.from({ length: k }, (_, i) => a.filter(x => x === i).length), top = Math.max(...count);
+      let run = 1, longest = 1;
+      a.forEach((x, i) => { run = i && x === a[i - 1] ? run + 1 : 1; longest = Math.max(longest, run); });
+      const skew = a.length > 4 && (top / a.length > (k === 2 ? 0.7 : 0.55) || count.includes(0)), row = longest > 3;
+      return skew || row ? [`${name}, ${k} variantli: ${count.join(' / ')}${row ? `, ketma-ket ${longest} marta bir joyda` : ''}`] : [];
+    });
+  };
+  const uneven = [...seats('mashq', (l.drills || []).filter(d => d.type === 'choice').flatMap(d => d.items)), ...seats('qoida savollari', (l.rules || []).flatMap(r => r.checks || [])), ...seats('test', l.quiz || [])];
+  const twice = [...stressed].filter(([, m]) => m.size > 1 && [...m.values()].flat().some(x => x.lesson === String(l.id)))
+    .map(([, m]) => [...m].map(([w, at]) => `${w} (${at[0].lesson}-dars ${at[0].at}${at.length > 1 ? `, jami ${at.length}` : ''})`).join('  |  '));
+
+  const start = lines.length;
+  section("a) So'zlar ro'yxatida yo'q", [...unknown].sort((x, y) => y[1].n - x[1].n).map(([w, u]) => `${w} ×${u.n}  ${u.at}: ${u.raw}`));
+  section("b) Oldin o'rgatilgan so'z yana kiritilgan", again);
+  section("c) Hali o'tilmagan grammatika", [...early].map(([k, e]) => `${k}: ${e.slice(0, 5).map(x => `${x.m} (${x.at})`).join(', ')}${e.length > 5 ? ` va yana ${e.length - 5} ta` : ''}`));
+  section("d) Urg'usi har xil", twice);
+  section("e) To'g'ri javob o'rni notekis", uneven);
+  const clear = lines.length === start;
+  lines.splice(start, 0, `\n${l.id}-dars  ${R.plain(l.title)}  (yangi so'z: ${(l.words || []).length})${missingBefore > 0 ? `  [oldingi ${missingBefore} ta dars fayli yo'q: a) bo'limida ortiqcha signal bo'ladi]` : ''}${clear ? '  toza' : ''}`);
+}
+console.log(lines.join('\n').trim() || 'Dars fayli topilmadi');

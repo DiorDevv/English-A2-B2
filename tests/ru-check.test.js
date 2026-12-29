@@ -28,6 +28,17 @@ describe('plain, norm, stress', () => {
     expect(R.stress('моё')).toBe('мо<span class="ru-st">ё</span>');
     expect(R.stress('<b>дом</b> & "я"')).toBe('&lt;b&gt;дом&lt;/b&gt; &amp; &quot;я&quot;');
   });
+  it('data belgilari {..} va [..] hech qayerda ko\'rinmaydi', () => {
+    const s = 'Я живу́ [в] Ташке́нт{е}.';
+    expect(R.clean(s)).toBe(LIVE);
+    expect([R.plain(s), R.norm(s), R.stress(s)]).toEqual([R.plain(LIVE), R.norm(LIVE), R.stress(LIVE)]);
+    expect(R.clean('Toshkent{da}')).toBe('Toshkentda');
+    expect(check('я живу в ташкенте', s)).toMatchObject({ ok: true });
+    expect(check('я живу', s).diff.right.map(x => x.t).join(' ')).toBe(LIVE);
+    expect(json(R.order(s)).sort()).toEqual(json(R.order(LIVE)).sort());
+    expect(heard('я живу в ташкенте', s).ok).toBe(true);
+    expect([R.clean(null), R.clean(undefined)]).toEqual(['', '']);
+  });
   it('latin', () => {
     expect(['Ya jivu', 'papa', 'Я живу в Toshkent', 'privet'].map(R.latin)).toEqual([true, true, true, true]);
     expect(['Я живу', 'Я живу в Tашкeнте', 'c', '', '25'].map(R.latin)).toEqual([false, false, false, false, false]);
@@ -76,7 +87,7 @@ describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
     ['Я жить в Ташкенте', 'Я живу́ в Ташке́нте.', /./],
     ['Я работать в школе', WORK, /lug'atdagi shaklda.*рабо́таю/],
     ['Вы жива в городе', 'Вы живёте в го́роде.', /«вы» bilan fe'l -ете\/-ите/],
-    ['Я читаю книга', 'Я чита́ю кни́гу.', /Qo'shimcha boshqacha: «кни́гу»/],
+    ['Я читаю книга', 'Я чита́ю кни́гу.', /-ni ma'nosi.*«кни́гу»/],
     ['Я в саде', 'Я в саду́.', /istisno.*в саду́/],
     ['Они говорют', 'Они́ говоря́т.', /boshqa guruhdan/],
     ['Али работаю', 'Али́ рабо́тает.', /Bitta odam/],
@@ -90,6 +101,47 @@ describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
     expect(r).toMatchObject({ ok: false, near: false });
     expect(r.tip).toMatch(tip);
     expect(r.diff.right.map(x => x.t).join(' ')).toBe(a);
+  });
+
+  it.each([
+    ['Это моё мама', 'Э́то моя́ ма́ма.', /ayol jinsida.*моя́/],
+    ['Это моя друзья', 'Э́то мои́ друзья́.', /ko'plikda.*мои́/],
+    ['Это большой город', 'Э́то больши́е города́.', /ko'plik/],
+    ['Мои книга', 'Мои́ кни́ги.', /ko'plik kerak: «кни́ги»/],
+    ['Это книгы', 'Э́то кни́ги.', /ы yozilmaydi/],
+    ['Ты работает', 'Ты рабо́таешь.', /«ты» bilan fe'l -ешь/],
+    ['Ты говорешь', 'Ты говори́шь.', /boshqa guruhdan/],
+    ['Я любю чай', 'Я люблю́ чай.', /undosh o'zgaradi/],
+    ['Я говорю русский', 'Я говорю́ по-ру́сски.', /по-, oxirida -ски/],
+    ['Я хочу купаю хлеб', 'Я хочу́ купа́ть хлеб.', /«хочу́» dan keyin.*-ть/],
+    ['Я читаю новая книгу', 'Я чита́ю но́вую кни́гу.', /-ni ma'nosi.*но́вую/],
+    ['Я вижу брат', 'Я ви́жу бра́та.', /odam va hayvon/],
+    ['Я читаю журнала', 'Я чита́ю журна́л.', /o'zgarmaydi/],
+    ['Я вчера работаю', 'Я вчера́ рабо́тал.', /O'tgan zamon/],
+    ['Она работал', 'Она́ рабо́тала.', /-ла ayol/],
+    ['У меня нет машина', 'У меня́ нет маши́ны.', /нет маши́ны/],
+    ['Два час', 'Два часа́.', /2, 3, 4 dan keyin/],
+    ['Пять рубль', 'Пять рубле́й.', /5 va undan katta/],
+    ['Я из Ташкент', 'Я из Ташке́нта.', /«из» dan keyin/],
+    ['Я иду в банке', 'Я иду́ в банк.', /-ga ma'nosi/],
+    ['Я звоню вы', 'Я звоню́ вам.', /«вы» shakli o'zgaradi: «вам»/],
+    ['Я с другу', 'Я с дру́гом.', /«Bilan»/],
+    ['Я в метре', 'Я в метро́.', /hech qachon o'zgarmaydi/],
+    ['Что это?', 'Кто э́то?', /«Кто» = kim/],
+    ['Я нет врач', 'Я не врач.', /«не»/],
+    ['Меня есть машина', 'У меня́ есть маши́на.', /«у» bilan boshlanadi/],
+  ])('yangi qoidalar: %s', (given, a, tip) => {
+    const r = check(given, a);
+    expect(r.ok).toBe(false);
+    expect(r.tip).toMatch(tip);
+  });
+  it('sabab aniq bo\'lmasa, jim turadi', () => {
+    for (const [given, a] of [['Я звоню брата', 'Я звоню́ бра́ту.'], ['Это стола', 'Э́то стол.'], ['Это школи', 'Э́то шко́ла.'], ['Я работаю в понедельнике', 'Я рабо́таю в понеде́льник.'],
+      ['Книга мама', 'Кни́га ма́мы.'], ['В новый доме', 'В но́вом до́ме.'], ['Он хочу', 'Мы хоти́м.']]) {
+      const r = check(given, a);
+      expect([given, r.ok, r.tip.replace(/^So'z yetishmaydi.*|^Bu yerda boshqa.*/, '')]).toEqual([given, false, '']);
+    }
+    expect(check('Нет брат дома', 'Нет, брат до́ма.').ok).toBe(true);
   });
 
   it('near: faqat bitta harflik imlo xatosi', () => {
