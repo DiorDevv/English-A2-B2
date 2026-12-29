@@ -3,6 +3,7 @@ LinguaLevel shriftlari (css/fonts/*.woff2)
 ll-sans.woff2 : Encode Sans (github.com/google/fonts, ofl/encodesans) - kichraytirilgan, nomi oʻzgartirilgan
 ll-mark.woff2 : Onest (ofl/onest) - faqat U+02BB
 ll-ipa.woff2  : Noto Sans (ofl/notosans) - faqat fonetik belgilar
+ll-cyr.woff2  : Adwaita Sans (gitlab.gnome.org/GNOME/adwaita-fonts, Inter asosida) - faqat kirill, urgʻu va №, nomi oʻzgartirilgan
 
 Hammasi SIL Open Font License 1.1 ostida.
 
@@ -14,6 +15,10 @@ Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
 ===================================================================
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+
+===================================================================
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright 2025 Jamie Gravendeel <me@jamie.garden> (Adwaita Sans)
 
 ===================================================================
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -6,6 +6,9 @@
 @font-face{font-family:"LL Mark";src:url(fonts/ll-mark.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+2BB}
 /* Talaffuz belgilari (IPA): faqat sahifada uchrasa yuklanadi */
 @font-face{font-family:"LL IPA";src:url(fonts/ll-ipa.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+250-258,U+25A-2BA,U+2BD-2C5,U+2C7,U+2C9-2CB,U+2CD-2D7,U+300-304,U+306,U+325,U+329,U+32F,U+3B2,U+3B8,U+3C7}
+/* Kirill (rus kursi): faqat sahifada uchrasa yuklanadi. O'lchami LL Sans x-balandligiga tenglangan.
+   U+301 shu yerda ham bor va --f-ui da LL IPA'dan oldin: urg'u harf bilan bitta shriftdan chiqishi shart */
+@font-face{font-family:"LL Cyr";src:url(fonts/ll-cyr.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:99.5%;ascent-override:103.5%;descent-override:22.1%;line-gap-override:0%;unicode-range:U+301,U+400-45F,U+2116}
 
 :root{
   color-scheme:dark;
@@ -28,7 +31,7 @@
   --c-focus:var(--c-accent-text);
 
   /* Yozuv: bitta shrift, sarlavhada kengroq (--fx-*) */
-  --f-ui:"LL Mark","LL Sans","LL IPA",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui:"LL Mark","LL Sans","LL Cyr","LL IPA",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-display:var(--f-ui);--f-mono:var(--f-ui);
   --fx-body:100%;--fx-title:118%;--fx-wide:125%;
   --fs-xs:14px;--fs-s:16px;--fs-m:17px;--fs-l:21px;--fs-xl:26px;
