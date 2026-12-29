@@ -94,7 +94,7 @@ async function walk(app, L, fail) {
   see();
   L.rules.forEach((r, i) => {
     if (r.uzbek || r.text) main(app);
-    if (r.letters) { r.letters.forEach((l, k) => { $(app, `.ru-let[data-i="${k}"]`).click(); expect($(app, '.ru-let.is-open').textContent).toContain(plain(l.ex.ru).slice(0, 1)); }); main(app); }
+    if (r.letters) { r.letters.forEach((l, k) => { $(app, `.ru-let[data-i="${k}"]`).click(); expect(plain($(app, '.ru-let-b').textContent)).toContain(plain(l.ex.ru).slice(0, 1)); }); main(app); }
     if (r.table?.rows?.length) main(app);
     if (r.examples?.length || r.warn) main(app);
     r.checks.forEach(c => { pick(app, c.a); ok(`qoida ${i}`); main(app); });
@@ -253,8 +253,9 @@ describe('mayda bo\'laklar', () => {
     expect(state(app).ans).toMatchObject({ 'qoida.0.0': '3', 'qoida.0.1': '1', 'qoida.0.s': '3' });
     main(app); main(app);
     $(app, '.ru-let').click();
-    expect(app.run('said.at(-1)')).toBe('ж. журна́л');
-    expect($(app, '.ru-let.is-open').textContent).toContain('til orqada');
+    expect(app.run('said.at(-1)')).toBe('журна́л'); // harf nomi emas, misol so'z
+    expect($(app, '.ru-let-b .ru-end').textContent).toBe('ж');
+    expect($(app, '.ru-let-b').textContent).toContain('til orqada');
   });
 
   it("so'zlar to'plam bo'yicha: kartalar, shu to'plamdan mashq, keyin keyingisi", async () => {
@@ -292,6 +293,13 @@ describe('mayda bo\'laklar', () => {
 });
 
 describe('sabab va keyingi dars', () => {
+  it("rod belgisi 2-darsdan boshlab ko'rinadi", async () => {
+    const app = await open('kirish'); app.window.__S = JSON.stringify(L);
+    const badge = id => { app.run(`RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),{...JSON.parse(__S),id:${JSON.stringify(id)}},{step:'sozlar'})`); return $(app, '.ru-g')?.textContent || ''; };
+    expect(['0a', '0b', 1, 2, 6].map(badge)).toEqual(['', '', '', 'erkak rod', 'erkak rod']);
+  });
+
+
   it("tip bo'sh bo'lsa ham xato izohsiz qolmaydi", async () => {
     const app = await open('qoida'), tip = () => ($(app, '.ru-tip') || $(app, '.ru-why')).textContent;
     app.run("RuCheck.check=(o=>(...a)=>({...o(...a),tip:''}))(RuCheck.check)");
