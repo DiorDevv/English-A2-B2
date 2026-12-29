@@ -1,0 +1,1705 @@
+{
+ "id": 30,
+ "level": "A2",
+ "title": "Учу́сь, встреча́емся",
+ "uz": "O'qiyman, uchrashamiz",
+ "minutes": 45,
+ "goals": [
+  "Kun tartibingizni aytasiz: uyg'onaman, kiyinaman, o'qiyman",
+  "Kim bilan uchrashishingiz va nimaga qiziqishingizni aytasiz",
+  "His-tuyg'ungizni aytasiz: xursandman, qo'rqaman, umid qilaman"
+ ],
+ "intro": {
+  "scene": "Kechqurun Anna ko'chada shoshib ketayotgan Alini uchratib qoldi. Ikkalasi hozir nima o'rganayotganini gaplashyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Приве́т, Али́! Куда́ ты торо́пишь{ся}?",
+    "uz": "Salom, Ali! Qayerga shoshyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "На курс! Я учу́{сь} ве́чером, уро́к начина́ет{ся} в семь часо́в.",
+    "uz": "Kursga! Men kechqurun o'qiyman, dars soat yettida boshlanadi."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Поня́тно! А я учу́ узбе́кский язы́к. Я уже́ здоро́ваю{сь} [с] на́шей медсестро́й по-узбе́кски.",
+    "uz": "Tushunarli! Men esa o'zbek tilini o'rganyapman. Hamshiramiz bilan endi o'zbekcha salomlashaman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Здо́рово! А она́ не смеёт{ся}?",
+    "uz": "Zo'r! U kulmaydimi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Нет, она́ улыба́ет{ся} и помога́ет мне. А тебе́ нра́вится твой курс?",
+    "uz": "Yo'q, u jilmayadi va menga yordam beradi. Senga kursing yoqadimi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, о́чень! Но у́тром мне тру́дно просыпа́ть{ся}.",
+    "uz": "Ha, juda! Lekin ertalab uyg'onish menga qiyin."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Дава́й за́втра встре́тим{ся} и бу́дем говори́ть по-узбе́кски!",
+    "uz": "Kel, ertaga uchrashamiz va o'zbekcha gaplashamiz!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali: “Я учу́сь ве́чером”. Anna: “Я учу́ узбе́кский язы́к”. Qaysi biri nimani o'rganayotganini aytdi?",
+    "opts": [
+     "Anna: учу́",
+     "Ali: учу́сь"
+    ],
+    "a": 0,
+    "why": "Учу́ dan keyin nima o'rganilayotgani aytiladi: язы́к. Учу́сь esa “o'qiyman, ta'lim olaman” degani."
+   },
+   {
+    "q": "торо́пишься, смеётся, lekin учу́сь, здоро́ваюсь. Oxirida qachon -сь keladi?",
+    "opts": [
+     "undoshdan keyin",
+     "unlidan keyin"
+    ],
+    "a": 1,
+    "why": "Unli (у, ю) dan keyin -сь, undosh (ш, т) dan keyin -ся."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "-ся: ish o'ziga qaytadi",
+   "uzbek": {
+    "uz": "cho'mil{tir}aman / cho'mil{a}man",
+    "ru": "купа́ю сы́на / купа́ю{сь}",
+    "note": "O'zbekchada farq fe'lning o'rtasida, ruschada eng oxirida."
+   },
+   "text": "Ona bolani yuvintirsa, ish boshqaga o'tadi va -ся yo'q. Ona o'zi yuvinsa, ish o'ziga qaytadi va fe'l oxiriga -ся (yoki -сь) qo'shiladi. O'zbekchada bu ko'pincha -in-: yuvinmoq, kiyinmoq. -ся li fe'ldan keyin “kimni? nimani?” aytilmaydi.",
+   "table": {
+    "head": [
+     "Kimni? Nimani?",
+     "O'zi"
+    ],
+    "rows": [
+     [
+      "умыва́ю сы́на",
+      "умыва́ю{сь} (yuvinaman)"
+     ],
+     [
+      "одева́ю ребёнка",
+      "одева́ю{сь} (kiyinaman)"
+     ],
+     [
+      "купа́ю соба́ку",
+      "купа́ю{сь} (cho'milaman)"
+     ],
+     [
+      "учу́ слова́",
+      "учу́{сь} (o'qiyman)"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я бы́стро одева́ю{сь}.",
+     "uz": "Men tez kiyinaman."
+    },
+    {
+     "ru": "Ма́ма одева́ет ребёнка.",
+     "uz": "Onasi bolani kiyintiryapti."
+    },
+    {
+     "ru": "Моя́ сестра́ у́чит{ся} в университе́те.",
+     "uz": "Singlim universitetda o'qiydi."
+    }
+   ],
+   "warn": "“Я учу́ в университе́те” desangiz, “universitetda dars beraman” bo'lib chiqadi. Talaba: Я учу́сь в университе́те. Kitob o'qisangiz esa чита́ю.",
+   "checks": [
+    {
+     "q": "Сын ещё ма́ленький, ма́ма ___ сы́на.",
+     "opts": [
+      "одева́ется",
+      "одева́ет"
+     ],
+     "a": 1,
+     "why": "Kimni? сы́на. Ish boshqaga o'tdi, -ся kerak emas."
+    },
+    {
+     "q": "Он студе́нт. Он ___ в Москве́.",
+     "opts": [
+      "у́чится",
+      "у́чит",
+      "учи́ться"
+     ],
+     "a": 0,
+     "why": "“O'qiydi, talaba” = у́чится."
+    }
+   ],
+   "say": {
+    "uz": "Ertalab men yuvinaman, kiyinaman va ishga boraman.",
+    "a": "У́тром я умыва́юсь, одева́юсь и иду́ на рабо́ту.",
+    "alt": [
+     "Я у́тром умыва́юсь, одева́юсь и иду́ на рабо́ту.",
+     "У́тром я умыва́юсь, одева́юсь и е́ду на рабо́ту.",
+     "У́тром умыва́юсь, одева́юсь и иду́ на рабо́ту.",
+     "У́тром я умыва́юсь, пото́м одева́юсь и иду́ на рабо́ту.",
+     "Я умыва́юсь у́тром, одева́юсь и иду́ на рабо́ту."
+    ],
+    "why": "Yuvinish va kiyinish o'zingizga qaytadi: умыва́юсь, одева́юсь."
+   }
+  },
+  {
+   "title": "Tuslanish: avval fe'l, keyin -ся yoki -сь",
+   "uzbek": {
+    "uz": "shosh{asan}, shosh{aman}",
+    "ru": "торо́пишь{ся}, тороплю́{сь}",
+    "note": "у́чится va учи́ться: oxiri bir xil eshitiladi, “tsa”. Farqi faqat urg'uda."
+   },
+   "text": "Yangi tuslanish yo'q: fe'l 4- va 5-darsdagidek o'zgaradi, -ся eng oxirida turaveradi. Undoshdan keyin -ся, unlidan keyin -сь. O'tgan zamonda ham shunday: учи́лся, lekin учи́лась, учи́лись. 21-darsda yodlagan занима́юсь mana shu qoida.",
+   "table": {
+    "head": [
+     "Kim?",
+     "учи́ться",
+     "просыпа́ться"
+    ],
+    "rows": [
+     [
+      "я",
+      "учу́{сь}",
+      "просыпа́ю{сь}"
+     ],
+     [
+      "ты",
+      "у́чишь{ся}",
+      "просыпа́ешь{ся}"
+     ],
+     [
+      "он, она́",
+      "у́чит{ся}",
+      "просыпа́ет{ся}"
+     ],
+     [
+      "мы",
+      "у́чим{ся}",
+      "просыпа́ем{ся}"
+     ],
+     [
+      "вы",
+      "у́чите{сь}",
+      "просыпа́ете{сь}"
+     ],
+     [
+      "они́",
+      "у́чат{ся}",
+      "просыпа́ют{ся}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вы у́чите{сь} и́ли рабо́таете?",
+     "uz": "Siz o'qiysizmi yoki ishlaysizmi?"
+    },
+    {
+     "ru": "Де́ти просыпа́ют{ся} ра́но.",
+     "uz": "Bolalar erta uyg'onadi."
+    },
+    {
+     "ru": "Ра́ньше я учи́л{ся} в Бухаре́.",
+     "uz": "Oldin men Buxoroda o'qiganman."
+    }
+   ],
+   "warn": "-ся ni hech bir shaxsda tashlab ketmang: “Мы купа́ем в мо́ре” xato, мы купа́емся в мо́ре.",
+   "checks": [
+    {
+     "q": "Куда́ вы ___?",
+     "opts": [
+      "торо́питеся",
+      "торо́питесь",
+      "торо́пите"
+     ],
+     "a": 1,
+     "why": "торо́пите unli bilan tugaydi, shuning uchun -сь."
+    },
+    {
+     "q": "Вчера́ Мади́на до́лго ___.",
+     "opts": [
+      "одева́лась",
+      "одева́лся",
+      "одева́лася"
+     ],
+     "a": 0,
+     "why": "Ayol: одева́ла + сь. Erkak bo'lsa: одева́лся."
+    }
+   ],
+   "say": {
+    "uz": "Dam olish kunlari men odatda soat o'nda uyg'onaman.",
+    "a": "В выходны́е я обы́чно просыпа́юсь в де́сять часо́в.",
+    "alt": [
+     "В выходны́е я обы́чно просыпа́юсь в де́сять.",
+     "Я обы́чно просыпа́юсь в выходны́е в де́сять часо́в.",
+     "В выходны́е обы́чно я просыпа́юсь в де́сять часо́в.",
+     "Обы́чно в выходны́е я просыпа́юсь в де́сять часо́в.",
+     "Обы́чно я просыпа́юсь в выходны́е в де́сять часо́в.",
+     "В выходны́е обы́чно просыпа́юсь в де́сять часо́в.",
+     "Я в выходны́е обы́чно просыпа́юсь в де́сять часо́в.",
+     "В выходны́е я просыпа́юсь обы́чно в де́сять часо́в."
+    ],
+    "why": "Я bilan: просыпа́ю + сь."
+   }
+  },
+  {
+   "title": "Birga qilingan ish: o'zbekcha -sh-",
+   "uzbek": {
+    "uz": "uchra{sh}amiz",
+    "ru": "встреча́ем{ся}",
+    "note": "18-darsdagi Дава́йте встре́тимся ham shu fe'l, faqat bir martalik shakli."
+   },
+   "text": "Uchrashmoq, tanishmoq, salomlashmoq, yarashmoq: bu ishni ikki kishi birga qiladi. O'zbekchada -sh-, ruschada yana -ся. Kim bilanligini 29-darsdagidek aytasiz: с мои́м дру́гом, с мое́й сестро́й.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Biz tez-tez uchrashamiz.",
+      "Мы ча́сто встреча́ем{ся}."
+     ],
+     [
+      "U qo'shnisi bilan salomlashadi.",
+      "Он здоро́вает{ся} [с] сосе́дом."
+     ],
+     [
+      "Men onam bilan maslahatlashaman.",
+      "Я сове́тую{сь} [с] ма́мой."
+     ],
+     [
+      "Ular urishib, keyin yarashadi.",
+      "Они́ ссо́рят{ся}, пото́м миря́т{ся}."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Где вы познако́мили{сь}?",
+     "uz": "Qayerda tanishgansizlar?"
+    },
+    {
+     "ru": "Она́ проща́ет{ся} [с] подру́гой.",
+     "uz": "U dugonasi bilan xayrlashyapti."
+    }
+   ],
+   "warn": "“Встреча́юсь дру́га” xato. -ся dan keyin “kimni?” kelmaydi, faqat “kim bilan?”: встреча́юсь с дру́гом.",
+   "checks": [
+    {
+     "q": "Ве́чером мы ___ в кафе́.",
+     "opts": [
+      "встреча́ем",
+      "встреча́емся",
+      "встреча́юсь"
+     ],
+     "a": 1,
+     "why": "Мы, birga: встреча́емся."
+    },
+    {
+     "q": "Я всегда́ здоро́ваюсь ___.",
+     "opts": [
+      "с дире́ктором",
+      "дире́ктора",
+      "дире́ктору"
+     ],
+     "a": 0,
+     "why": "Kim bilan? с дире́ктором."
+    }
+   ],
+   "say": {
+    "uz": "Shanba kuni men eski do'stim bilan uchrashaman.",
+    "a": "В суббо́ту я встреча́юсь с мои́м ста́рым дру́гом.",
+    "alt": [
+     "В суббо́ту я встреча́юсь со ста́рым дру́гом.",
+     "Я встреча́юсь с мои́м ста́рым дру́гом в суббо́ту.",
+     "Я встреча́юсь со ста́рым дру́гом в суббо́ту.",
+     "Я в суббо́ту встреча́юсь с мои́м ста́рым дру́гом.",
+     "Я в суббо́ту встреча́юсь со ста́рым дру́гом.",
+     "В суббо́ту я встре́чусь с мои́м ста́рым дру́гом.",
+     "В суббо́ту я встре́чусь со ста́рым дру́гом.",
+     "В суббо́ту мы с мои́м ста́рым дру́гом встреча́емся.",
+     "В суббо́ту я встреча́юсь с мое́й ста́рой подру́гой.",
+     "В суббо́ту я встреча́юсь со ста́рой подру́гой.",
+     "В суббо́ту я встреча́юсь со свои́м ста́рым дру́гом."
+    ],
+    "why": "Kim bilan? с мои́м ста́рым дру́гом. Встре́чусь (bir marta, kelasi zamon) ham to'g'ri."
+   }
+  },
+  {
+   "title": "His-tuyg'u: -ся fe'lning bir bo'lagi",
+   "uzbek": {
+    "uz": "kulaman, qo'rqaman",
+    "ru": "смею́{сь}, бою́{сь}",
+    "note": "Нра́вится ham shunday: 20-darsda uni tayyor so'z sifatida o'rgangansiz."
+   },
+   "text": "Kulmoq, jilmaymoq, qo'rqmoq, umid qilmoq ruschada har doim -ся bilan. Bu yerda uning alohida ma'nosi yo'q, -ся siz bunday so'zning o'zi yo'q. “Nega?” deb o'ylamang, butun holda yodlang. Qo'rqqan narsangiz 27-darsdagi “-ning” shaklida turadi.",
+   "table": {
+    "head": [
+     "Kim?",
+     "смея́ться",
+     "боя́ться"
+    ],
+    "rows": [
+     [
+      "я",
+      "смею́{сь}",
+      "бою́{сь}"
+     ],
+     [
+      "ты",
+      "смеёшь{ся}",
+      "бои́шь{ся}"
+     ],
+     [
+      "он, она́",
+      "смеёт{ся}",
+      "бои́т{ся}"
+     ],
+     [
+      "они́",
+      "смею́т{ся}",
+      "боя́т{ся}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Она́ всегда́ улыба́ет{ся}.",
+     "uz": "U doim jilmayadi."
+    },
+    {
+     "ru": "Сын бои́т{ся} большо́й соба́ки.",
+     "uz": "O'g'lim katta itdan qo'rqadi."
+    },
+    {
+     "ru": "Мы наде́ем{ся}, что вы придёте.",
+     "uz": "Kelasiz deb umid qilamiz."
+    }
+   ],
+   "warn": "“Бою́сь от соба́ки” xato. O'zbekcha “-dan” tarjima qilinmaydi: бою́сь соба́ки.",
+   "checks": [
+    {
+     "q": "Фильм весёлый, де́ти ___.",
+     "opts": [
+      "смею́т",
+      "смею́сь",
+      "смею́тся"
+     ],
+     "a": 2,
+     "why": "Де́ти = они́: смею́тся. -ся siz “kulmoq” bo'lmaydi."
+    },
+    {
+     "q": "Ба́бушка бои́тся ___.",
+     "opts": [
+      "от врача́",
+      "врача́",
+      "врачу́"
+     ],
+     "a": 1,
+     "why": "Oldiga от qo'yilmaydi: бои́тся врача́."
+    }
+   ],
+   "say": {
+    "uz": "Umid qilamanki, ertaga havo yaxshi bo'ladi.",
+    "a": "Я наде́юсь, что за́втра бу́дет хоро́шая пого́да.",
+    "alt": [
+     "Наде́юсь, что за́втра бу́дет хоро́шая пого́да.",
+     "Я наде́юсь, за́втра бу́дет хоро́шая пого́да.",
+     "Наде́юсь, за́втра бу́дет хоро́шая пого́да.",
+     "Я наде́юсь, что за́втра пого́да бу́дет хоро́шая.",
+     "Я наде́юсь, что пого́да за́втра бу́дет хоро́шая.",
+     "Наде́юсь, что за́втра пого́да бу́дет хоро́шая.",
+     "Я наде́юсь, что хоро́шая пого́да бу́дет за́втра.",
+     "Я наде́юсь, что за́втра пого́да бу́дет хоро́шей.",
+     "Наде́юсь, за́втра пого́да бу́дет хоро́шая.",
+     "Наде́юсь, за́втра пого́да бу́дет хоро́шей."
+    ],
+    "why": "наде́юсь, keyin что va gapning o'zi, xuddi Я ду́маю, что kabi."
+   }
+  },
+  {
+   "title": "Ish o'zi bo'ladi: уро́к начина́ется",
+   "uzbek": {
+    "uz": "Dars boshla{n}adi.",
+    "ru": "Уро́к начина́ет{ся}.",
+    "note": "16-darsda yodlagan начина́ется, конча́ется mana shu qoida."
+   },
+   "text": "Darsni kimdir boshlaydi, lekin kimligi muhim emas va aytilmaydi. Gap boshida odam emas, narsa turadi (уро́к, фильм), fe'l esa -ся oladi. O'zbekchada ham shunday: boshlanadi, davom etadi. Ikki shakl yetadi: bitta narsaga va ko'p narsaga.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Bitta narsa",
+     "Ko'p narsa"
+    ],
+    "rows": [
+     [
+      "boshlanadi",
+      "начина́ет{ся}",
+      "начина́ют{ся}"
+     ],
+     [
+      "davom etadi",
+      "продолжа́ет{ся}",
+      "продолжа́ют{ся}"
+     ],
+     [
+      "tugaydi",
+      "конча́ет{ся}",
+      "конча́ют{ся}"
+     ],
+     [
+      "eplanadi, chiqadi",
+      "получа́ет{ся}",
+      "получа́ют{ся}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Фильм продолжа́ет{ся} два часа́.",
+     "uz": "Film ikki soat davom etadi."
+    },
+    {
+     "ru": "У меня́ не получа́ет{ся}.",
+     "uz": "Menda chiqmayapti, eplolmayapman."
+    },
+    {
+     "ru": "Когда́ начина́ют{ся} экза́мены?",
+     "uz": "Imtihonlar qachon boshlanadi?"
+    }
+   ],
+   "warn": "“Уро́к начина́ет в семь” xato: eshitgan odam “dars nimani boshlaydi?” deb o'ylaydi. -ся ni qo'shing.",
+   "checks": [
+    {
+     "q": "Ле́кции ___ в де́вять часо́в.",
+     "opts": [
+      "начина́ется",
+      "начина́ются",
+      "начина́ют"
+     ],
+     "a": 1,
+     "why": "Ле́кции ko'plikda: начина́ются."
+    },
+    {
+     "q": "Я учу́ э́ту пе́сню, но у меня́ не ___.",
+     "opts": [
+      "получа́ется",
+      "получа́юсь",
+      "получа́ю"
+     ],
+     "a": 0,
+     "why": "Ish o'zi “chiqmayapti”: у меня́ не получа́ется."
+    }
+   ],
+   "say": {
+    "uz": "Bizning darsimiz soat yettida boshlanadi va ikki soat davom etadi.",
+    "a": "Наш уро́к начина́ется в семь часо́в и продолжа́ется два часа́.",
+    "alt": [
+     "Наш уро́к начина́ется в семь и продолжа́ется два часа́.",
+     "Наш уро́к начина́ется в семь часо́в ве́чера и продолжа́ется два часа́.",
+     "У нас уро́к начина́ется в семь часо́в и продолжа́ется два часа́.",
+     "В семь часо́в начина́ется наш уро́к и продолжа́ется два часа́.",
+     "Наш уро́к в семь часо́в начина́ется и продолжа́ется два часа́.",
+     "Наш уро́к начина́ется в семь часо́в и идёт два часа́."
+    ],
+    "why": "Dars bitta: начина́ется, продолжа́ется."
+   }
+  },
+  {
+   "title": "Qiziqaman: интересу́юсь му́зыкой",
+   "uzbek": {
+    "uz": "musiqa{ga} qiziqaman",
+    "ru": "интересу́ю{сь} му́зык{ой}",
+    "note": "Здоро́ваться bu guruhga kirmaydi: я здоро́ваюсь."
+   },
+   "text": "-овать li fe'lda hozirgi zamonda -ова- o'rniga -у- keladi: интересова́ться → интересу́юсь. O'tgan zamonda -ова- qaytadi: интересова́лся. “Nimaga?” ning javobi “bilan” shaklida, lekin с siz: му́зыкой. По́льзоваться va занима́ться dan keyin ham shunday.",
+   "table": {
+    "head": [
+     "Kim?",
+     "сове́товать",
+     "интересова́ться"
+    ],
+    "rows": [
+     [
+      "я",
+      "сове́т{у}ю",
+      "интерес{у́}юсь"
+     ],
+     [
+      "ты",
+      "сове́т{у}ешь",
+      "интерес{у́}ешься"
+     ],
+     [
+      "он, она́",
+      "сове́т{у}ет",
+      "интерес{у́}ется"
+     ],
+     [
+      "они́",
+      "сове́т{у}ют",
+      "интерес{у́}ются"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Чем вы интересу́ете{сь}?",
+     "uz": "Siz nimaga qiziqasiz?"
+    },
+    {
+     "ru": "Я по́льзую{сь} но́в{ым} телефо́н{ом}.",
+     "uz": "Men yangi telefondan foydalanyapman."
+    },
+    {
+     "ru": "Она́ занима́ет{ся} спо́рт{ом}.",
+     "uz": "U sport bilan shug'ullanadi."
+    }
+   ],
+   "warn": "Ikki xato ko'p uchraydi: “интересова́юсь” (интересу́юсь kerak) va “интересу́юсь с му́зыкой” (с ortiqcha).",
+   "checks": [
+    {
+     "q": "Мой брат ___ исто́рией.",
+     "opts": [
+      "интересу́ется",
+      "интересова́ется",
+      "интересу́ет"
+     ],
+     "a": 0,
+     "why": "-ова- o'rniga -у-, oxirida -ся: интересу́ется."
+    },
+    {
+     "q": "Ты по́льзуешься ___?",
+     "opts": [
+      "э́тот банкома́т",
+      "с э́тим банкома́том",
+      "э́тим банкома́том"
+     ],
+     "a": 2,
+     "why": "“Bilan” shakli, с siz: э́тим банкома́том."
+    }
+   ],
+   "say": {
+    "uz": "Men rus musiqasiga qiziqaman va har kuni yangi qo'shiqlar tinglayman.",
+    "a": "Я интересу́юсь ру́сской му́зыкой и ка́ждый день слу́шаю но́вые пе́сни.",
+    "alt": [
+     "Я интересу́юсь ру́сской му́зыкой и слу́шаю но́вые пе́сни ка́ждый день.",
+     "Интересу́юсь ру́сской му́зыкой и ка́ждый день слу́шаю но́вые пе́сни.",
+     "Я интересу́юсь ру́сской му́зыкой, ка́ждый день слу́шаю но́вые пе́сни.",
+     "Я интересу́юсь ру́сской му́зыкой и я ка́ждый день слу́шаю но́вые пе́сни.",
+     "Я интересу́юсь ру́сской му́зыкой и ка́ждый день но́вые пе́сни слу́шаю."
+    ],
+    "why": "интересу́юсь + ру́сской му́зыкой: “bilan” shakli, с siz."
+   }
+  }
+ ],
+ "sets": [
+  "Kun tartibi",
+  "Birga",
+  "His-tuyg'u",
+  "Qiziqish"
+ ],
+ "words": [
+  {
+   "ru": "учи́ться",
+   "uz": "o'qimoq (ta'lim), o'rganmoq",
+   "g": "v",
+   "form": "учу́{сь}, у́чишь{ся}, у́чат{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Мой брат у́чит{ся} в шко́ле.",
+    "uz": "Ukam maktabda o'qiydi."
+   }
+  },
+  {
+   "ru": "просыпа́ться",
+   "uz": "uyg'onmoq",
+   "g": "v",
+   "form": "просыпа́ю{сь}; bir marta: просну́ть{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Я просыпа́ю{сь} в семь часо́в.",
+    "uz": "Men soat yettida uyg'onaman."
+   }
+  },
+  {
+   "ru": "умыва́ться",
+   "uz": "yuvinmoq (yuz-qo'l)",
+   "g": "v",
+   "form": "умыва́ю{сь}; bir marta: умы́ть{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Де́ти уже́ умыва́ют{ся}.",
+    "uz": "Bolalar allaqachon yuvinyapti."
+   }
+  },
+  {
+   "ru": "одева́ться",
+   "uz": "kiyinmoq",
+   "g": "v",
+   "form": "одева́ю{сь}; bir marta: оде́ть{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Подожди́те, я одева́ю{сь}.",
+    "uz": "Kutib turing, kiyinyapman."
+   }
+  },
+  {
+   "ru": "купа́ться",
+   "uz": "cho'milmoq",
+   "g": "v",
+   "form": "купа́ю{сь}, купа́ют{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Ле́том мы купа́ем{ся} в мо́ре.",
+    "uz": "Yozda biz dengizda cho'milamiz."
+   }
+  },
+  {
+   "ru": "торопи́ться",
+   "uz": "shoshilmoq",
+   "g": "v",
+   "form": "тороплю́{сь}, торо́пишь{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, я тороплю́{сь}.",
+    "uz": "Kechirasiz, shoshyapman."
+   }
+  },
+  {
+   "ru": "стара́ться",
+   "uz": "harakat qilmoq, tirishmoq",
+   "g": "v",
+   "form": "стара́ю{сь}, стара́ет{ся}",
+   "set": 1,
+   "ex": {
+    "ru": "Я стара́ю{сь} говори́ть пра́вильно.",
+    "uz": "To'g'ri gapirishga harakat qilyapman."
+   }
+  },
+  {
+   "ru": "встреча́ться",
+   "uz": "uchrashmoq",
+   "g": "v",
+   "form": "встреча́ю{сь}; bir marta: встре́тить{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Мы ча́сто встреча́ем{ся} в па́рке.",
+    "uz": "Biz ko'pincha parkda uchrashamiz."
+   }
+  },
+  {
+   "ru": "познако́миться",
+   "uz": "tanishmoq (bir marta)",
+   "g": "v",
+   "form": "мы познако́мили{сь}; jufti знако́мить{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Мы познако́мили{сь} в по́езде.",
+    "uz": "Biz poyezdda tanishganmiz."
+   }
+  },
+  {
+   "ru": "здоро́ваться",
+   "uz": "salomlashmoq",
+   "g": "v",
+   "form": "здоро́ваю{сь}, здоро́вает{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Он не здоро́вает{ся} [со] мной.",
+    "uz": "U men bilan salomlashmaydi."
+   }
+  },
+  {
+   "ru": "проща́ться",
+   "uz": "xayrlashmoq",
+   "g": "v",
+   "form": "проща́ю{сь}, проща́ет{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Го́сти уже́ проща́ют{ся}.",
+    "uz": "Mehmonlar xayrlashyapti."
+   }
+  },
+  {
+   "ru": "ссо́риться",
+   "uz": "urishib qolmoq",
+   "g": "v",
+   "form": "ссо́рю{сь}, ссо́рят{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Не на́до ссо́рить{ся}!",
+    "uz": "Urishish kerak emas!"
+   }
+  },
+  {
+   "ru": "мири́ться",
+   "uz": "yarashmoq",
+   "g": "v",
+   "form": "мирю́{сь}, миря́т{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Они́ всегда́ бы́стро миря́т{ся}.",
+    "uz": "Ular doim tez yarashadi."
+   }
+  },
+  {
+   "ru": "сове́товаться",
+   "uz": "maslahatlashmoq",
+   "g": "v",
+   "form": "сове́тую{сь}, сове́тует{ся}",
+   "set": 2,
+   "ex": {
+    "ru": "Я сове́тую{сь} [с] отцо́м.",
+    "uz": "Men otam bilan maslahatlashaman."
+   }
+  },
+  {
+   "ru": "улыба́ться",
+   "uz": "jilmaymoq",
+   "g": "v",
+   "form": "улыба́ю{сь}, улыба́ет{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Почему́ ты улыба́ешь{ся}?",
+    "uz": "Nega jilmayyapsan?"
+   }
+  },
+  {
+   "ru": "смея́ться",
+   "uz": "kulmoq",
+   "g": "v",
+   "form": "смею́{сь}, смеёт{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Мы мно́го смея́ли{сь}.",
+    "uz": "Biz ko'p kuldik."
+   }
+  },
+  {
+   "ru": "боя́ться",
+   "uz": "qo'rqmoq (nimadan?)",
+   "g": "v",
+   "form": "бою́{сь}, бои́т{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Я не бою́{сь} экза́мена.",
+    "uz": "Men imtihondan qo'rqmayman."
+   }
+  },
+  {
+   "ru": "наде́яться",
+   "uz": "umid qilmoq",
+   "g": "v",
+   "form": "наде́ю{сь}, наде́ет{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Наде́ю{сь}, всё бу́дет хорошо́.",
+    "uz": "Hammasi yaxshi bo'ladi deb umid qilaman."
+   }
+  },
+  {
+   "ru": "удивля́ться",
+   "uz": "hayron bo'lmoq",
+   "g": "v",
+   "form": "удивля́ю{сь}, удивля́ет{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Он всегда́ удивля́ет{ся}.",
+    "uz": "U doim hayron bo'ladi."
+   }
+  },
+  {
+   "ru": "ра́доваться",
+   "uz": "xursand bo'lmoq",
+   "g": "v",
+   "form": "ра́дую{сь}, ра́дует{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Роди́тели ра́дуют{ся}, когда́ мы до́ма.",
+    "uz": "Biz uyda bo'lsak, ota-onam xursand bo'ladi."
+   }
+  },
+  {
+   "ru": "серди́ться",
+   "uz": "jahli chiqmoq",
+   "g": "v",
+   "form": "сержу́{сь}, се́рдит{ся}",
+   "set": 3,
+   "ex": {
+    "ru": "Почему́ ма́ма се́рдит{ся}?",
+    "uz": "Nega onamning jahli chiqyapti?"
+   }
+  },
+  {
+   "ru": "интересова́ться",
+   "uz": "qiziqmoq (nimaga?)",
+   "g": "v",
+   "form": "интересу́ю{сь}, интересу́ет{ся}",
+   "set": 4,
+   "ex": {
+    "ru": "Она́ интересу́ет{ся} исто́ри{ей}.",
+    "uz": "U tarixga qiziqadi."
+   }
+  },
+  {
+   "ru": "по́льзоваться",
+   "uz": "foydalanmoq (nimadan?)",
+   "g": "v",
+   "form": "по́льзую{сь}, по́льзует{ся}",
+   "set": 4,
+   "ex": {
+    "ru": "Я по́льзую{сь} интерне́т{ом} ка́ждый день.",
+    "uz": "Internetdan har kuni foydalanaman."
+   }
+  },
+  {
+   "ru": "продолжа́ться",
+   "uz": "davom etmoq",
+   "g": "v",
+   "form": "продолжа́ет{ся}, продолжа́ют{ся}",
+   "set": 4,
+   "ex": {
+    "ru": "Встре́ча продолжа́ет{ся} час.",
+    "uz": "Uchrashuv bir soat davom etadi."
+   }
+  },
+  {
+   "ru": "получа́ться",
+   "uz": "eplanmoq, chiqmoq",
+   "g": "v",
+   "form": "у меня́ получа́ет{ся}; bir marta: получи́ть{ся}",
+   "set": 4,
+   "ex": {
+    "ru": "У тебя́ хорошо́ получа́ет{ся}!",
+    "uz": "Senda yaxshi chiqyapti!"
+   }
+  },
+  {
+   "ru": "хо́бби",
+   "uz": "xobbi",
+   "g": "n",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Како́е у вас хо́бби?",
+    "uz": "Qanday xobbingiz bor?"
+   }
+  },
+  {
+   "ru": "привы́чка",
+   "uz": "odat",
+   "g": "f",
+   "form": "плоха́я привы́чка",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то хоро́шая привы́чка.",
+    "uz": "Bu yaxshi odat."
+   }
+  },
+  {
+   "ru": "переда́ча",
+   "uz": "ko'rsatuv",
+   "g": "f",
+   "form": "смотре́ть переда́чу",
+   "set": 4,
+   "ex": {
+    "ru": "Когда́ начина́ет{ся} переда́ча?",
+    "uz": "Ko'rsatuv qachon boshlanadi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "-ся kerakmi va qaysi shakl?",
+   "desc": "Ish o'ziga qaytadimi, birga qilinadimi yoki boshqaga o'tadimi? Keyin odamga qarang.",
+   "items": [
+    {
+     "q": "Моему́ бра́ту семь лет, он ___ в шко́ле.",
+     "opts": [
+      "учи́ться",
+      "у́чится",
+      "у́чит"
+     ],
+     "a": 1,
+     "why": "“Maktabda o'qiydi” = у́чится."
+    },
+    {
+     "q": "Я всегда́ ___ в шесть часо́в.",
+     "opts": [
+      "просыпа́ешься",
+      "просыпа́ется",
+      "просыпа́юсь"
+     ],
+     "a": 2,
+     "why": "Я: просыпа́ю + сь."
+    },
+    {
+     "q": "Сего́дня мы ___ с на́шим партнёром.",
+     "opts": [
+      "встреча́емся",
+      "встреча́ем",
+      "встреча́ется"
+     ],
+     "a": 0,
+     "why": "Мы, kim bilan? встреча́емся."
+    },
+    {
+     "q": "Мой сын бои́тся ___.",
+     "opts": [
+      "но́вый учи́тель",
+      "с но́вым учи́телем",
+      "но́вого учи́теля"
+     ],
+     "a": 2,
+     "why": "боя́ться + “-ning” shakli, predlogsiz: но́вого учи́теля."
+    },
+    {
+     "q": "Ты ча́сто ___ интерне́том?",
+     "opts": [
+      "по́льзуешься",
+      "по́льзоваешься",
+      "по́льзуюсь"
+     ],
+     "a": 0,
+     "why": "-ова- o'rniga -у-, ты bilan -ешься."
+    },
+    {
+     "q": "Встре́ча ___ уже́ два часа́.",
+     "opts": [
+      "продолжа́ет",
+      "продолжа́ется",
+      "продолжа́ются"
+     ],
+     "a": 1,
+     "why": "Ish o'zi davom etadi, bitta: продолжа́ется."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing: -ся, -сь yoki so'z qo'shimchasi.",
+   "items": [
+    {
+     "q": "Я ча́сто улыба́ю___.",
+     "a": "сь",
+     "full": "Я ча́сто улыба́юсь.",
+     "why": "ю unli: -сь."
+    },
+    {
+     "q": "Ты у́чишь___ и́ли рабо́таешь?",
+     "a": "ся",
+     "full": "Ты у́чишься и́ли рабо́таешь?",
+     "why": "ш undosh: -ся."
+    },
+    {
+     "q": "Она́ интересу́ется му́зык___.",
+     "a": "ой",
+     "full": "Она́ интересу́ется му́зыкой.",
+     "why": "Nimaga? “Bilan” shakli, с siz: му́зыкой."
+    },
+    {
+     "q": "Вчера́ А́нна познако́мила___ с Тиму́ром.",
+     "a": "сь",
+     "full": "Вчера́ А́нна познако́милась с Тиму́ром.",
+     "why": "O'tgan zamonda ayol -ла, unlidan keyin -сь."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Yangi boshlanishga moslab, gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Он у́чится в Ташке́нте. → Я ...",
+     "uz": "Men Toshkentda o'qiyman.",
+     "a": "Я учу́сь в Ташке́нте.",
+     "alt": [
+      "Я в Ташке́нте учу́сь."
+     ],
+     "why": "Я bilan: учу́ + сь."
+    },
+    {
+     "q": "Мы интересу́емся спо́ртом. → Моя́ сестра́ ...",
+     "uz": "Singlim sportga qiziqadi.",
+     "a": "Моя́ сестра́ интересу́ется спо́ртом.",
+     "alt": [
+      "Моя́ сестра́ спо́ртом интересу́ется."
+     ],
+     "why": "Она́: интересу́ет + ся."
+    },
+    {
+     "q": "Сейча́с он бои́тся экза́мена. → Ра́ньше она́ ...",
+     "uz": "Oldin u (ayol) imtihondan qo'rqardi.",
+     "a": "Ра́ньше она́ боя́лась экза́мена.",
+     "alt": [
+      "Ра́ньше она́ экза́мена боя́лась."
+     ],
+     "why": "Ayol, o'tgan zamon: боя́ла + сь."
+    },
+    {
+     "q": "Ма́ма одева́ет ребёнка. → Ребёнок ...",
+     "uz": "Bola (o'zi) kiyinyapti.",
+     "a": "Ребёнок одева́ется.",
+     "alt": [
+      "Ребёнок уже́ одева́ется.",
+      "Ребёнок сейча́с одева́ется."
+     ],
+     "why": "Endi ish o'ziga qaytdi: -ся."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu ko'rsatuv qachon boshlanadi?",
+     "a": "Когда́ начина́ется э́та переда́ча?",
+     "alt": [
+      "Когда́ э́та переда́ча начина́ется?",
+      "Э́та переда́ча когда́ начина́ется?"
+     ],
+     "extra": [
+      "начина́ет"
+     ],
+     "why": "Ko'rsatuvning o'zi boshlanadi: начина́ется."
+    },
+    {
+     "uz": "Men doim otam bilan maslahatlashaman.",
+     "a": "Я всегда́ сове́туюсь с мои́м отцо́м.",
+     "alt": [
+      "Я с мои́м отцо́м всегда́ сове́туюсь.",
+      "Всегда́ я сове́туюсь с мои́м отцо́м."
+     ],
+     "extra": [
+      "отца́"
+     ],
+     "why": "Kim bilan? с мои́м отцо́м."
+    },
+    {
+     "uz": "Biz hech qachon urishmaymiz.",
+     "a": "Мы никогда́ не ссо́римся.",
+     "alt": [
+      "Никогда́ мы не ссо́римся."
+     ],
+     "extra": [
+      "ссо́рим"
+     ],
+     "why": "Никогда́ bilan не ham kerak: никогда́ не ссо́римся."
+    },
+    {
+     "uz": "U yangi kompyuterdan foydalanyapti. (erkak)",
+     "a": "Он по́льзуется но́вым компью́тером.",
+     "alt": [
+      "Он но́вым компью́тером по́льзуется."
+     ],
+     "extra": [
+      "с"
+     ],
+     "why": "по́льзоваться + “bilan” shakli, lekin с siz."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. “tsa” eshitilsa, -тся yoki -ться yoziladi.",
+   "items": [
+    {
+     "a": "Подожди́ мину́ту, я уже́ одева́юсь.",
+     "uz": "Bir daqiqa kutib tur, kiyinyapman.",
+     "alt": []
+    },
+    {
+     "a": "Они́ ча́сто ссо́рятся, но бы́стро миря́тся.",
+     "uz": "Ular tez-tez urishadi, lekin tez yarashadi.",
+     "alt": []
+    },
+    {
+     "a": "Почему́ вы удивля́етесь?",
+     "uz": "Nega hayron bo'lyapsiz?",
+     "alt": []
+    },
+    {
+     "a": "Я ра́дуюсь, когда́ идёт снег.",
+     "uz": "Qor yog'ganda xursand bo'laman.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bolalar dengizda cho'milyapti.",
+     "a": "Де́ти купа́ются в мо́ре.",
+     "alt": [
+      "Де́ти сейча́с купа́ются в мо́ре.",
+      "Де́ти в мо́ре купа́ются."
+     ],
+     "why": "Они́: купа́ют + ся."
+    },
+    {
+     "uz": "Men Anna bilan ziyofatda tanishganman.",
+     "a": "Я познако́мился с А́нной на вечери́нке.",
+     "alt": [
+      "Я познако́милась с А́нной на вечери́нке.",
+      "На вечери́нке я познако́мился с А́нной.",
+      "На вечери́нке я познако́милась с А́нной.",
+      "Мы с А́нной познако́мились на вечери́нке."
+     ],
+     "why": "Erkak: познако́мился, ayol: познако́милась. Kim bilan? с А́нной."
+    },
+    {
+     "uz": "Kechirasiz, men shoshyapman.",
+     "a": "Извини́те, я тороплю́сь.",
+     "alt": [
+      "Извини́те, тороплю́сь.",
+      "Извини́те, я спешу́.",
+      "Извини́те, я о́чень тороплю́сь.",
+      "Прости́те, я тороплю́сь."
+     ],
+     "why": "Я: тороплю́ + сь, orada л chiqadi, xuddi люблю́ kabi. Спешу́ ham to'g'ri."
+    },
+    {
+     "uz": "Siz nimaga qiziqasiz?",
+     "a": "Чем вы интересу́етесь?",
+     "alt": [
+      "А чем вы интересу́етесь?",
+      "Вы чем интересу́етесь?"
+     ],
+     "why": "Nimaga? = чем? Вы: интересу́ете + сь."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-29-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Mening yangi xobbim bor.",
+     "a": "У меня́ но́вое хо́бби.",
+     "alt": [
+      "У меня́ есть но́вое хо́бби."
+     ],
+     "why": "9-dars: у меня́. Хо́бби o'rta rod: но́вое."
+    },
+    {
+     "uz": "Bu ko'rsatuv opamga yoqadi. (opam = моя́ сестра́)",
+     "a": "Э́та переда́ча нра́вится мое́й сестре́.",
+     "alt": [
+      "Мое́й сестре́ нра́вится э́та переда́ча.",
+      "Мое́й сестре́ э́та переда́ча нра́вится.",
+      "Э́та переда́ча мое́й сестре́ нра́вится.",
+      "Мое́й ста́ршей сестре́ нра́вится э́та переда́ча."
+     ],
+     "why": "29-dars: kimga yoqadi? мое́й сестре́."
+    },
+    {
+     "uz": "Bu ko'rsatuv filmdan qiziqarliroq.",
+     "a": "Э́та переда́ча интере́снее, чем фильм.",
+     "alt": [
+      "Э́та переда́ча интере́снее фи́льма.",
+      "Э́та переда́ча бо́лее интере́сная, чем фильм."
+     ],
+     "why": "26-dars: интере́снее, чем."
+    },
+    {
+     "uz": "Bolalikda men bu ko'rsatuvni ko'rardim.",
+     "a": "В де́тстве я смотре́л э́ту переда́чу.",
+     "alt": [
+      "В де́тстве я смотре́ла э́ту переда́чу.",
+      "Я смотре́л э́ту переда́чу в де́тстве.",
+      "Я смотре́ла э́ту переда́чу в де́тстве.",
+      "Я в де́тстве смотре́л э́ту переда́чу.",
+      "Я в де́тстве смотре́ла э́ту переда́чу."
+     ],
+     "why": "7- va 11-dars: смотре́л, nimani? э́ту переда́чу."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я просыпа́ю{сь}.",
+     "uz": "Men uyg'onaman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я просыпа́ю{сь} в шесть часо́в.",
+     "uz": "Men soat oltida uyg'onaman.",
+     "add": "soat nechada?",
+     "alt": [
+      "Я просыпа́юсь в шесть.",
+      "Я в шесть часо́в просыпа́юсь."
+     ]
+    },
+    {
+     "ru": "Обы́чно я просыпа́ю{сь} в шесть часо́в.",
+     "uz": "Odatda men soat oltida uyg'onaman.",
+     "add": "qanchalik tez-tez? (odatda)",
+     "alt": [
+      "Я обы́чно просыпа́юсь в шесть часо́в.",
+      "Обы́чно я просыпа́юсь в шесть.",
+      "Я обы́чно просыпа́юсь в шесть."
+     ]
+    },
+    {
+     "ru": "Обы́чно я просыпа́ю{сь} в шесть часо́в, потому́ что рабо́та начина́ет{ся} ра́но.",
+     "uz": "Odatda men soat oltida uyg'onaman, chunki ish erta boshlanadi.",
+     "add": "nega? (ish erta boshlanadi)",
+     "alt": [
+      "Я обы́чно просыпа́юсь в шесть часо́в, потому́ что рабо́та начина́ется ра́но.",
+      "Обы́чно я просыпа́юсь в шесть, потому́ что рабо́та начина́ется ра́но.",
+      "Обы́чно я просыпа́юсь в шесть часо́в, потому́ что моя́ рабо́та начина́ется ра́но.",
+      "Обы́чно я просыпа́юсь в шесть часо́в, потому́ что рабо́та ра́но начина́ется."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я встреча́ю{сь} [с] дру́гом.",
+     "uz": "Men do'stim bilan uchrashaman.",
+     "add": "kim bilan nima qilasiz?",
+     "alt": [
+      "Я встреча́юсь с подру́гой.",
+      "Я встреча́юсь с мои́м дру́гом."
+     ]
+    },
+    {
+     "ru": "Я встреча́ю{сь} [с] дру́гом в кафе́.",
+     "uz": "Men do'stim bilan kafeda uchrashaman.",
+     "add": "qayerda?",
+     "alt": [
+      "Я встреча́юсь в кафе́ с дру́гом.",
+      "Я встреча́юсь с подру́гой в кафе́.",
+      "Я встреча́юсь с мои́м дру́гом в кафе́."
+     ]
+    },
+    {
+     "ru": "Ка́ждую пя́тницу я встреча́ю{сь} [с] дру́гом в кафе́.",
+     "uz": "Har juma do'stim bilan kafeda uchrashaman.",
+     "add": "qachon? (har juma)",
+     "alt": [
+      "Я встреча́юсь с дру́гом в кафе́ ка́ждую пя́тницу.",
+      "Ка́ждую пя́тницу я встреча́юсь в кафе́ с дру́гом.",
+      "Ка́ждую пя́тницу я встреча́юсь с подру́гой в кафе́.",
+      "Я ка́ждую пя́тницу встреча́юсь с дру́гом в кафе́.",
+      "Ка́ждую пя́тницу я встреча́юсь с мои́м дру́гом в кафе́.",
+      "По пя́тницам я встреча́юсь с дру́гом в кафе́."
+     ]
+    },
+    {
+     "ru": "Ка́ждую пя́тницу я встреча́ю{сь} [с] дру́гом в кафе́, и мы мно́го смеём{ся}.",
+     "uz": "Har juma do'stim bilan kafeda uchrashaman va biz ko'p kulamiz.",
+     "add": "birga nima qilasizlar? (biz ko'p kulamiz)",
+     "alt": [
+      "Ка́ждую пя́тницу я встреча́юсь в кафе́ с дру́гом, и мы мно́го смеёмся.",
+      "Ка́ждую пя́тницу я встреча́юсь с подру́гой в кафе́, и мы мно́го смеёмся.",
+      "Я ка́ждую пя́тницу встреча́юсь с дру́гом в кафе́, и мы мно́го смеёмся.",
+      "Ка́ждую пя́тницу я встреча́юсь с мои́м дру́гом в кафе́, и мы мно́го смеёмся.",
+      "По пя́тницам я встреча́юсь с дру́гом в кафе́, и мы мно́го смеёмся.",
+      "Ка́ждую пя́тницу мы с дру́гом встреча́емся в кафе́ и мно́го смеёмся."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Сестра́ у́чит{ся}.",
+     "uz": "Singlim o'qiydi.",
+     "add": "kim? nima qiladi?",
+     "alt": [
+      "Моя́ сестра́ у́чится."
+     ]
+    },
+    {
+     "ru": "Сестра́ у́чит{ся} петь.",
+     "uz": "Singlim qo'shiq aytishni o'rganyapti.",
+     "add": "nima qilishni o'rganyapti?",
+     "alt": [
+      "Моя́ сестра́ у́чится петь."
+     ]
+    },
+    {
+     "ru": "Моя́ мла́дшая сестра́ у́чит{ся} петь.",
+     "uz": "Kichik singlim qo'shiq aytishni o'rganyapti.",
+     "add": "qaysi singlingiz? (mening kichik ...)",
+     "alt": [
+      "Мла́дшая сестра́ у́чится петь."
+     ]
+    },
+    {
+     "ru": "Моя́ мла́дшая сестра́ у́чит{ся} петь, потому́ что интересу́ет{ся} му́зык{ой}.",
+     "uz": "Kichik singlim qo'shiq aytishni o'rganyapti, chunki musiqaga qiziqadi.",
+     "add": "nega? (musiqaga qiziqadi)",
+     "alt": [
+      "Моя́ мла́дшая сестра́ у́чится петь, потому́ что она́ интересу́ется му́зыкой.",
+      "Мла́дшая сестра́ у́чится петь, потому́ что интересу́ется му́зыкой.",
+      "Моя́ мла́дшая сестра́ у́чится петь, потому́ что она́ лю́бит му́зыку."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Когда́ вы обы́чно просыпа́етесь и что де́лаете пото́м?",
+   "uz": "Odatda qachon uyg'onasiz va keyin nima qilasiz?",
+   "frame": "Обы́чно я просыпа́юсь ___.",
+   "hints": [
+    "в семь часо́в, пото́м умыва́юсь и за́втракаю",
+    "в шесть часо́в, пото́м одева́юсь и иду́ на рабо́ту",
+    "в во́семь часо́в, пото́м пью чай"
+   ],
+   "must": [
+    "просыпа"
+   ]
+  },
+  {
+   "ask": "Чем вы интересу́етесь?",
+   "uz": "Siz nimaga qiziqasiz?",
+   "frame": "Я интересу́юсь ___.",
+   "hints": [
+    "спо́ртом и ча́сто смотрю́ футбо́л",
+    "му́зыкой и ча́сто слу́шаю пе́сни",
+    "исто́рией и ча́сто чита́ю кни́ги"
+   ],
+   "must": [
+    "интересу"
+   ]
+  },
+  {
+   "ask": "С кем вы ча́сто встреча́етесь?",
+   "uz": "Kim bilan tez-tez uchrashasiz?",
+   "frame": "Я ча́сто встреча́юсь с ___.",
+   "hints": [
+    "мои́м ста́рым дру́гом в на́шем па́рке",
+    "мое́й сестро́й в кафе́",
+    "мои́м бра́том в це́нтре"
+   ],
+   "must": [
+    "встреча"
+   ]
+  },
+  {
+   "ask": "Чего́ вы бои́тесь, а чего́ не бои́тесь?",
+   "uz": "Nimadan qo'rqasiz, nimadan qo'rqmaysiz?",
+   "frame": "Я бою́сь ___.",
+   "hints": [
+    "большо́й соба́ки, но не бою́сь экза́мена",
+    "но́вого нача́льника, но не бою́сь рабо́ты",
+    "экза́мена, но не бою́сь говори́ть по-ру́сски"
+   ],
+   "must": [
+    "боюс"
+   ]
+  },
+  {
+   "ask": "Когда́ вы ра́дуетесь?",
+   "uz": "Qachon xursand bo'lasiz?",
+   "frame": "Я ра́дуюсь, когда́ ___.",
+   "hints": [
+    "встреча́юсь с друзья́ми",
+    "у меня́ выходно́й день",
+    "у меня́ хорошо́ получа́ется",
+    "мой сын улыба́ется"
+   ],
+   "must": [
+    "раду"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Rus tili kursi, ertalab, tanaffus. Yangi kursdoshingiz Lola siz bilan tanishmoqchi.",
+  "you": "Siz: shu kursda o'qiysiz. Kun tartibingiz va qiziqishingizni aytasiz.",
+  "bot": "Ло́ла, kursdoshingiz",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Дава́йте познако́мимся! Я Ло́ла.",
+    "botUz": "Assalomu alaykum! Keling, tanishaylik! Men Lolaman.",
+    "task": "Ismingizni ayting va shu yerda o'qishingizni ayting.",
+    "a": "О́чень прия́тно! Меня́ зову́т Руста́м, я учу́сь здесь.",
+    "alt": [
+     "Здра́вствуйте! Меня́ зову́т Руста́м, я учу́сь здесь.",
+     "Меня́ зову́т Руста́м, я учу́сь здесь.",
+     "О́чень прия́тно! Я Руста́м, я учу́сь здесь.",
+     "О́чень прия́тно! Меня́ зову́т Руста́м, я то́же учу́сь здесь.",
+     "О́чень прия́тно! Меня́ зову́т Руста́м, я здесь учу́сь.",
+     "Здра́вствуйте! Я Руста́м, я учу́сь здесь.",
+     "О́чень прия́тно! Меня́ зову́т Мади́на, я учу́сь здесь.",
+     "Здра́вствуйте! Я Руста́м, я то́же учу́сь здесь."
+    ],
+    "keys": [
+     "учусь"
+    ]
+   },
+   {
+    "bot": "Уро́к начина́ется о́чень ра́но! Когда́ вы просыпа́етесь?",
+    "botUz": "Dars juda erta boshlanadi! Siz qachon uyg'onasiz?",
+    "task": "Odatda soat oltida uyg'onib, tez kiyinishingizni ayting.",
+    "a": "Обы́чно я просыпа́юсь в шесть часо́в и бы́стро одева́юсь.",
+    "alt": [
+     "Я обы́чно просыпа́юсь в шесть часо́в и бы́стро одева́юсь.",
+     "Обы́чно я просыпа́юсь в шесть и бы́стро одева́юсь.",
+     "Я обы́чно просыпа́юсь в шесть и бы́стро одева́юсь.",
+     "Я просыпа́юсь в шесть часо́в и бы́стро одева́юсь.",
+     "Обы́чно просыпа́юсь в шесть часо́в и бы́стро одева́юсь.",
+     "Обы́чно в шесть часо́в я просыпа́юсь и бы́стро одева́юсь."
+    ],
+    "keys": [
+     "просыпаюсь",
+     "одеваюсь"
+    ]
+   },
+   {
+    "bot": "Здо́рово! А чем вы интересу́етесь?",
+    "botUz": "Zo'r! Siz nimaga qiziqasiz?",
+    "task": "Sportga va rus musiqasiga qiziqishingizni ayting.",
+    "a": "Я о́чень интересу́юсь спо́ртом и ру́сской му́зыкой.",
+    "alt": [
+     "Я интересу́юсь спо́ртом и ру́сской му́зыкой.",
+     "Я интересу́юсь ру́сской му́зыкой и спо́ртом.",
+     "Интересу́юсь спо́ртом и ру́сской му́зыкой.",
+     "Спо́ртом и ру́сской му́зыкой.",
+     "Я занима́юсь спо́ртом и интересу́юсь ру́сской му́зыкой."
+    ],
+    "keys": [
+     "спортом",
+     "музыкой"
+    ]
+   },
+   {
+    "bot": "Я то́же! А вы не бои́тесь говори́ть по-ру́сски?",
+    "botUz": "Men ham! Ruscha gapirishdan qo'rqmaysizmi?",
+    "task": "Oldin qo'rqqansiz, hozir esa har kuni gapirishga harakat qilasiz. Shuni ayting.",
+    "a": "Ра́ньше я боя́лся, а сейча́с стара́юсь говори́ть ка́ждый день.",
+    "alt": [
+     "Ра́ньше я боя́лась, а сейча́с стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше боя́лся, а сейча́с стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше боя́лась, а сейча́с стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше я боя́лся, а сейча́с я стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше я боя́лась, а сейча́с я стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше я боя́лся, но сейча́с стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше я боя́лась, но сейча́с стара́юсь говори́ть ка́ждый день.",
+     "Ра́ньше я боя́лся, а сейча́с ка́ждый день стара́юсь говори́ть.",
+     "Ра́ньше я боя́лась, а сейча́с ка́ждый день стара́юсь говори́ть.",
+     "Ра́ньше я боя́лся, а сейча́с не бою́сь и стара́юсь говори́ть ка́ждый день."
+    ],
+    "keys": [
+     "боял",
+     "стараюсь"
+    ]
+   },
+   {
+    "bot": "Пра́вильно! А е́сли у вас не получа́ется?",
+    "botUz": "To'g'ri! Agar eplolmasangiz-chi?",
+    "task": "Unda o'qituvchingiz bilan maslahatlashishingizni ayting.",
+    "a": "Е́сли не получа́ется, я сове́туюсь с на́шим учи́телем.",
+    "alt": [
+     "Е́сли у меня́ не получа́ется, я сове́туюсь с на́шим учи́телем.",
+     "Я сове́туюсь с на́шим учи́телем.",
+     "Я сове́туюсь с мои́м учи́телем.",
+     "Е́сли не получа́ется, я сове́туюсь с мои́м учи́телем.",
+     "Е́сли не получа́ется, я сове́туюсь с учи́телем.",
+     "Е́сли не получа́ется, я сове́туюсь с на́шей учи́тельницей.",
+     "Я сове́туюсь с на́шей учи́тельницей.",
+     "Сове́туюсь с на́шим учи́телем.",
+     "Тогда́ я сове́туюсь с на́шим учи́телем."
+    ],
+    "keys": [
+     "советуюсь",
+     "учител"
+    ]
+   },
+   {
+    "bot": "Хорошо́! Уро́к конча́ется че́рез час. Что вы де́лаете пото́м?",
+    "botUz": "Yaxshi! Dars bir soatdan keyin tugaydi. Keyin nima qilasiz?",
+    "task": "Darsdan keyin do'stingiz bilan kafeda uchrashishingizni ayting.",
+    "a": "По́сле уро́ка я встреча́юсь с мои́м дру́гом в кафе́.",
+    "alt": [
+     "По́сле уро́ка я встреча́юсь с дру́гом в кафе́.",
+     "Пото́м я встреча́юсь с мои́м дру́гом в кафе́.",
+     "Пото́м я встреча́юсь с дру́гом в кафе́.",
+     "Я встреча́юсь с дру́гом в кафе́.",
+     "Я встреча́юсь с мои́м дру́гом в кафе́.",
+     "По́сле уро́ка я встреча́юсь с подру́гой в кафе́.",
+     "По́сле уро́ка я встреча́юсь в кафе́ с дру́гом.",
+     "По́сле уро́ка я встре́чусь с дру́гом в кафе́.",
+     "По́сле уро́ка мы с дру́гом встреча́емся в кафе́.",
+     "Пото́м мы с дру́гом встреча́емся в кафе́.",
+     "Пото́м я встреча́юсь с подру́гой в кафе́."
+    ],
+    "keys": [
+     "встреч",
+     "другом|подругой"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Bir kuningizni va qiziqishingizni aytib bering. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qachon uyg'onasiz, ertalab nima qilasiz",
+   "Ish yoki o'qish qachon boshlanadi",
+   "Nimaga qiziqasiz, nima bilan shug'ullanasiz",
+   "Kim bilan uchrashasiz, birga nima qilasizlar",
+   "Nimaga umid qilasiz: Я наде́юсь, что ..."
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Али́. Обы́чно я просыпа́ю{сь} в шесть часо́в, бы́стро умыва́ю{сь} и одева́ю{сь}. Моя́ рабо́та начина́ет{ся} в де́вять часо́в. Ве́чером я учу́{сь}, уро́к продолжа́ет{ся} два часа́. Иногда́ у меня́ не получа́ет{ся}, но я стара́ю{сь}. Ещё я интересу́ю{сь} спо́рт{ом}. В выходны́е я встреча́ю{сь} [с] А́нной, и мы мно́го смеём{ся}. Я наде́ю{сь}, что всё бу́дет хорошо́. А чем вы интересу́ете{сь}?",
+  "modelUz": "Assalomu alaykum! Ismim Ali. Odatda soat oltida uyg'onaman, tez yuvinib, kiyinaman. Ishim soat to'qqizda boshlanadi. Kechqurun o'qiyman, dars ikki soat davom etadi. Ba'zan eplolmayman, lekin harakat qilaman. Yana sportga qiziqaman. Dam olish kunlari Anna bilan uchrashamiz va ko'p kulamiz. Hammasi yaxshi bo'ladi deb umid qilaman. Siz nimaga qiziqasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Fe'l oxiri tushib qolmadimi? Я просыпа́юсь, я учу́сь: har safar -сь bilan.",
+   "“Qiziqaman” dan keyin с qo'shmadingizmi? Интересу́юсь спо́ртом.",
+   "Uchrashganda с bormi? Встреча́юсь с дру́гом."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men universitetda o'qiyman” qanday bo'ladi?",
+   "opts": [
+    "Я учу́ в университе́те.",
+    "Я учу́сь в университе́те.",
+    "Я чита́ю в университе́те."
+   ],
+   "a": 1,
+   "why": "Ta'lim olmoq = учи́ться: я учу́сь.",
+   "rule": 1
+  },
+  {
+   "q": "Ма́ма ___ ма́ленького сы́на.",
+   "opts": [
+    "умыва́ется",
+    "умыва́юсь",
+    "умыва́ет"
+   ],
+   "a": 2,
+   "why": "Kimni? сы́на. Ish boshqaga o'tdi: умыва́ет.",
+   "rule": 1
+  },
+  {
+   "q": "Мы всегда́ ___ на рабо́ту.",
+   "opts": [
+    "торо́пимся",
+    "торо́пимсь",
+    "торо́пим"
+   ],
+   "a": 0,
+   "why": "м undosh: -ся.",
+   "rule": 2
+  },
+  {
+   "q": "Вчера́ О́льга ___ по́здно.",
+   "opts": [
+    "просыпа́лся",
+    "просну́лась",
+    "просну́лся"
+   ],
+   "a": 1,
+   "why": "Ayol, bir marta: просну́ла + сь.",
+   "rule": 2
+  },
+  {
+   "q": "Он никогда́ не здоро́вается ___.",
+   "opts": [
+    "со мной",
+    "меня́",
+    "мне"
+   ],
+   "a": 0,
+   "why": "Kim bilan? со мной.",
+   "rule": 3
+  },
+  {
+   "q": "“Ular yarashishyapti” qanday bo'ladi?",
+   "opts": [
+    "Они́ ссо́рятся.",
+    "Они́ проща́ются.",
+    "Они́ миря́тся."
+   ],
+   "a": 2,
+   "why": "Yarashmoq = мири́ться. Ссо́риться esa urishmoq.",
+   "rule": 3
+  },
+  {
+   "q": "Де́ти боя́тся ___.",
+   "opts": [
+    "большо́й соба́ки",
+    "от большо́й соба́ки",
+    "с большо́й соба́кой"
+   ],
+   "a": 0,
+   "why": "боя́ться + “-ning” shakli, от kerak emas.",
+   "rule": 4
+  },
+  {
+   "q": "Когда́ ___ экза́мены?",
+   "opts": [
+    "начина́ется",
+    "начина́ют",
+    "начина́ются"
+   ],
+   "a": 2,
+   "why": "Экза́мены ko'plikda, o'zi boshlanadi: начина́ются.",
+   "rule": 5
+  },
+  {
+   "q": "Я не ___ э́той ка́ртой.",
+   "opts": [
+    "по́льзоваюсь",
+    "по́льзуюсь",
+    "по́льзую"
+   ],
+   "a": 1,
+   "why": "-ова- o'rniga -у-, oxirida -сь.",
+   "rule": 6
+  },
+  {
+   "q": "Моя́ подру́га интересу́ется ___.",
+   "opts": [
+    "исто́рией",
+    "с исто́рией",
+    "исто́рию"
+   ],
+   "a": 0,
+   "why": "“Bilan” shakli, с siz: исто́рией.",
+   "rule": 6
+  }
+ ]
+}

@@ -290,7 +290,7 @@
      "uz": "Akamda, akamning",
      "rule": "\"-ning\" sifat bilan: -ого, -ой",
      "can": "Oilangiz va tanishingizni batafsil tasvirlaysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 28,
@@ -298,7 +298,7 @@
      "uz": "Birinchi may",
      "rule": "\"-nchi\" va sana: пе́рвого ма́я",
      "can": "Sana, tug'ilgan kun, qavat va \"yarim\"li vaqtni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 29,
@@ -306,7 +306,7 @@
      "uz": "Do'stim bilan, do'stimga",
      "rule": "\"bilan\" va \"-ga\" sifat bilan: -ым, -ому",
      "can": "Odamlarni tanishtirasiz, kim bilan va kimga ekanini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 30,
@@ -314,7 +314,7 @@
      "uz": "O'qiyman, uchrashamiz",
      "rule": "Fe'l + -ся: учу́сь, встреча́емся",
      "can": "Kun tartibingiz, qiziqishingiz va his-tuyg'ungizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 31,
