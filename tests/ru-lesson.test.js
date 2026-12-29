@@ -800,6 +800,17 @@ describe('zanjir, o\'zim haqimda, suhbat', () => {
     expect(tip).toContain('Bu yerda «в» kerak');
     expect(tip).not.toMatch(/«из»|Ташкента/);
   });
+  it('suhbat navbatidagi son: true tekshiruvga yetib boradi', async () => {
+    for (const son of [true, undefined]) {
+      const app = await open('kirish'), data = JSON.parse(readFile(new URL('../data/ru/lesson-45.json', import.meta.url), 'utf8'));
+      [].concat(data.talk)[0].turns[0] = { bot: 'Когда́?', botUz: 'Qachon?', task: 'Ayting.', a: 'Уже́ три дня.', alt: [], keys: ['уже'], ...(son ? { son } : {}) };
+      app.window.__S = JSON.stringify(data);
+      app.run("RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'suhbat'})");
+      type(app, 'уже пять дней'); main(app);
+      expect([son, fb(app).className.includes('is-ok')]).toEqual([son, !!son]);
+    }
+  });
+
   it("suhbatda tushunarli javob qabul, eshitilmagan so'z aytiladi; yordam bosqichma-bosqich", async () => {
     const app = await open('suhbat', { voice: true }), T = L.talk[0].turns;
     expect(app.run('said.at(-1)')).toBe(T[0].bot);

@@ -699,6 +699,31 @@ describe('heard', () => {
     for (const x of ['мне не с кем говорить', 'мне ни с кем говорить']) expect(heard(x, lack).ok).toBe(true);
     expect(heard('мне ни с кем не говорить', lack).ok).toBe(false);
   });
+  it('son: true — istalgan son mos, qolgan mazmun va kalitlar o\'z kuchida; maydonsiz avvalgidek', () => {
+    const cases = [
+      ['Дава́йте на понеде́льник, на де́сять часо́в.', ['понедельник'], ['Давайте на понедельник, на четыре часа', 'Давайте на понедельник, на 4 часа', 'давайте на понедельник на 16:00'], ['на четыре часа', 'Давайте на среду, на десять часов']],
+      ['Уже́ три дня.', ['уже'], ['Уже пять дней', 'уже 10 дней', 'Уже двадцать один день'], ['четыре дня', 'Уже поздно']],
+      ['Мне ну́жно пятьдеся́т миллио́нов на три го́да.', ['год|лет'], ['Мне нужно 30 миллионов на 5 лет', 'мне нужно сто двадцать миллионов на два года'], ['мне нужно тридцать долларов']],
+      ['Я роди́лся пя́того ма́я.', ['родил'], ['Я родился десятого июня', 'Я родился 12 июня', 'Я родился двадцать первого сентября'], ['Я родился в Ташкенте']],
+      ['Я рабо́таю с девяти́ до шести́.', ['работаю'], ['Я работаю с восьми до пяти', 'я работаю с 8 до 5', 'я работаю с 9:00 до 17:00'], ['Я не работаю с восьми до пяти']],
+      ['У меня́ дво́е дете́й.', ['детей|ребенок|ребенка'], ['У меня пять детей', 'У меня трое детей', 'У меня три ребёнка'], ['У меня три брата']],
+    ];
+    for (const [a, keys, yes, no] of cases) {
+      for (const x of yes) expect([x, heard(x, a, { keys, son: true }).ok, check(x, a, { son: true }).ok]).toEqual([x, true, true]);
+      for (const x of no) expect([x, heard(x, a, { keys, son: true }).ok, check(x, a, { son: true }).ok]).toEqual([x, false, false]);
+      if (!/дво́е/.test(a)) expect([a, heard(yes[0], a, { keys }).ok, check(yes[0], a).ok]).toEqual([a, false, false]); // "дво́е" maydonsiz ham ovozda yumshoq
+    }
+    /* Yozma javobda son va sanalgan so'z shakli baribir tekshiriladi */
+    for (const [x, a] of [['Уже пять дня', 'Уже́ три дня.'], ['я родился пять мая', 'Я роди́лся пя́того ма́я.'], ['Я работаю с восемь до пять', 'Я рабо́таю с девяти́ до шести́.']]) expect([x, check(x, a, { son: true }).ok]).toEqual([x, false]);
+  });
+
+  it('kalitga bir harf yaqin boshqa haqiqiy so\'z kalit o\'rniga o\'tmaydi, tanish xatosi o\'tadi', () => {
+    for (const [key, a, no, yes] of [['устал', 'Я о́чень уста́л.', 'я очень встал', 'я очень устол'], ['договор', 'Мне ну́жен догово́р.', 'мне нужен поговорю', 'мне нужен договар'], ['ответ', 'Мне ну́жен отве́т.', 'мне нужен отчет', 'мне нужен отвед'], ['болит', 'У меня́ боли́т спина́.', 'у меня боится спина', 'у меня балит спина']]) {
+      expect([no, heard(no, a, { keys: [key] }).ok]).toEqual([no, false]);
+      expect([yes, heard(yes, a, { keys: [key] }).ok]).toEqual([yes, true]);
+    }
+  });
+
   it('boshqa joy aytilsa, qolgan so\'zlar mos kelsa ham o\'tmaydi', () => {
     const more = { alt: ['Да, я живу́ здесь.'], keys: ['да'] };
     expect(heard('да я живу в Самарканде', 'Да, я живу́ в це́нтре.', more).ok).toBe(false);

@@ -803,8 +803,9 @@ function wholeForms(q,full,end){
   return part?[part[0].replace(BLANK,end),sentence]:[sentence];
 }
 
+const sonPair=(g,r)=>{const e=sonList(r.list,true),m=sonList(g.list,true,e.tags,r.list.some(y=>/^час/.test(y.w)));return[{...g,list:m.list},{...r,list:e.list}]};
 /* given: o'quvchi yozgani. Savol obyekti to'liq berilsa (q, full), qo'shimcha savolida sabab ham aniqroq chiqadi */
-function check(given,{a,alt=[],q,full,bot}={}){
+function check(given,{a,alt=[],q,full,bot,son}={}){
   const text=String(given??''),answers=[a,...(alt||[])].filter(x=>x!=null&&norm(x)).map(String);
   const g=ownName(tokens(text),answers,bot),key=joined(g);
   /* Savolning o'zi "мой" li gap bo'lsa, uni ko'chirib yozish javob emas */
@@ -815,13 +816,13 @@ function check(given,{a,alt=[],q,full,bot}={}){
     if(possess(norm(String(a??'')))&&joined({list:ownSwap(mine.list,r)})===joined(r))return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(a).shown.map(t=>({t,off:false}))},tip:''};
   }
   const accepted=[...answers,...wholeForms(q,full,String(a??''))];
-  const hit=key&&accepted.find(x=>{const r=tokens(x);if(joined(r)===key&&!allClash(g,r).length)return true;const mine=joined(adapt(g,r));return mine===joined(r)||(r.list.some(y=>y.w==='бы')&&wouldForms(r).includes(mine))});
+  const hit=key&&accepted.find(x=>{const r=tokens(x);if(joined(r)===key&&!allClash(g,r).length)return true;const mine=joined(adapt(g,r));return mine===joined(r)||(r.list.some(y=>y.w==='бы')&&wouldForms(r).includes(mine))||(!!son&&(([m,e])=>joined(m)===joined(e))(sonPair(adapt(g,r),r)))});
   if(hit)return{ok:true,near:false,diff:{given:g.shown.map(t=>({t,off:false})),right:tokens(hit).shown.map(t=>({t,off:false}))},tip:''};
   if(!key||!answers.length)return{ok:false,near:false,diff:{given:[],right:tokens(answers[0]).shown.map(t=>({t,off:true}))},tip:'Javob hali yozilmagan.'};
 
   let best=null;
   answers.forEach(x=>{
-    const r=tokens(x),mine=adapt(g,r),al=align(mine.list,r.list),far=distance(joined(mine),joined(r));
+    const [mine,r]=son?sonPair(adapt(g,tokens(x)),tokens(x)):[adapt(g,tokens(x)),tokens(x)],al=align(mine.list,r.list),far=distance(joined(mine),joined(r));
     if(!best||al.cost<best.al.cost||(al.cost===best.al.cost&&far<best.far))best={r,al,far,mine};
   });
   const {r,al,far,mine}=best;
@@ -928,6 +929,44 @@ function wouldForms(r){
   forms.forEach(f=>{all=all.flatMap(x=>f.map(y=>(x+' '+y).trim()))});
   if(cut.length===2&&cut.some(p=>p[0]==='если'&&p[1]==='бы'))forms[1].forEach(y=>forms[0].forEach(x=>all.push(y+' '+x)));
   return all;
+}
+/* ── son:true navbat ── javobdagi istalgan son mos: sonlar "#" ga, ular sanagan so'z ("дня", "дней") bitta ko'rinishga keltiriladi.
+   strict (yozma): son shakli (#o kelishik, #r tartib) va sanalgan so'z shakli songa mos bo'lishi shart */
+const COUNTED=['день дня дней','год года лет','час часа часов','минута минуты минут','неделя недели недель','месяц месяца месяцев','раз раза раз','человек человека человек','ребенок ребенка детей','рубль рубля рублей','сум сума сумов','доллар доллара долларов','процент процента процентов','гость гостя гостей','друг друга друзей','брат брата братьев','сестра сестры сестер','комната комнаты комнат','билет билета билетов'].map(x=>x.split(' '));
+const COLLECT=/^(двое|трое|четверо|пятеро|шестеро)$/,HALF=/^(полтора|полторы|половин[ауые]|полчаса|полгода)$/,BIG=/^(миллион|миллиард|тысяч|сот)(|а|и|у|ов|ам|ами|ей|ен|н[яюие])$/;
+const BENT=/^(одного|одному|одной|одним|одном|двоих|троих|двоим|троим|полутора|ста|девяноста|(три|четыр|шест|сем|восем|девят)надцати|(шести|семи|восьми)десяти|(двух|трех|четырех|пяти|шести|семи|восьми|девяти)сот)$/;
+/* → {tag, n} yoki null */
+function sonOf({w,parts}){
+  if(DIGIT.test(w))return{tag:!parts||parts.some(y=>DIGIT.test(y.w))?'?':'',n:Number(w)};
+  if(Object.hasOwn(NUMBER,w)||w==='одну')return{tag:'',n:NUMBER[w]??1};
+  if(COLLECT.test(w)||BIG.test(w))return{tag:'',n:5};
+  if(HALF.test(w)||(/^пол/.test(w)&&Object.hasOwn(ORDINAL,w.slice(3))))return{tag:'',n:2};
+  if(Object.hasOwn(OBLIQUE,w)||BENT.test(w))return{tag:'o',n:null};
+  const o=ordinalOf(w);
+  return o&&{tag:'r'+o.end,n:null};
+}
+function sonList(list,strict,tags=[],hours=true){
+  const out=[],found=[];
+  let run=null,k=0;
+  const close=()=>{if(run){const tag=strict?run.tag==='?'?tags[k]??'':run.tag:'';k++;found.push(tag);run.token.w='#'+tag;run.token.n=run.n;run=null}};
+  numbers(list).forEach(x=>{
+    const v=sonOf(x);
+    if(v){if(run){run.tag=v.tag==='?'?run.tag:v.tag;run.n=v.n}else{run={token:{...x},...v};out.push(run.token)}return}
+    if(run&&run.tag==='?'&&TAIL.test(x.w)&&x.src===run.token.src)return; // "5-го"
+    close();
+    if(!hours&&/^час/.test(x.w)&&out.at(-1)?.w[0]==='#'&&out.at(-1).src===x.src)return; // "9:00" — javobda "часо́в" yo'q
+    const prev=out.at(-1),row=COUNTED.findIndex(f=>f.includes(x.w)||(/[ая]$/.test(f[0])&&x.w===f[0].slice(0,-1)+(/а$/.test(f[0])?'у':'ю')));
+    if(prev?.w[0]==='#'&&MONTH.test(x.w)){out.push({...x,w:strict&&!/[ая]$/.test(x.w)?x.w:'января'});return}
+    if(row>=0&&/^(на|за|через)$/.test(prev?.w||'')&&row<6&&!COUNTED[row].slice(1).includes(x.w)){out.push({...x,w:'#',n:1},{...x,w:'@'+row});found.push('');k++;return} // "на год" = "на # лет"
+    if(row>=0&&prev?.w[0]==='#'){
+      const n=prev.n,last=n%100>10&&n%100<20?0:n%10,form=last===1?0:last>1&&last<5?1:2,f=COUNTED[row];
+      const fits=!strict||n==null||(form?x.w===f[form]:x.w!==f[1]&&(x.w!==f[2]||f[2]===f[0]));
+      out.push({...x,w:fits&&(!strict||n!=null)?'@'+row:x.w});return;
+    }
+    out.push(x);
+  });
+  close();
+  return{list:out,tags:found};
 }
 /* Kutilgan gapdagi sonlar, tartib sonlar bilan: "два́дцать пе́рвого" = 21 */
 function numberGroups(list){
@@ -1082,12 +1121,17 @@ function likeness(a,b){
 }
 const weight=w=>PREPS.has(w)||WORDS_ALONE.has(w)?0.5:1;
 
+/* Kalit o'zagi : unga bir harf yaqin, lekin boshqa ma'noli haqiqiy so'zlar. Ovoz xatosi deb kechirilmaydi.
+   "отчет:ответ" ataylab yo'q: u saytdagi 17, 23, 38-darslar xulqini o'zgartirardi */
+const CONFUSED='ответ:отчет ветер:вечер привет:придет,прилет хотим:ходим плавать:плакать плака:плава спать:стать,статья отдал:отдел мечта:места,месте выходные:выгодн выгодн:выходн договор:поговор долго:договор отмен:обмен повар:товар,подар товар:повар позже:пожел,пожен устал:встал,стал,остал юрист:триста болит:боит дешев:дерев пенси:песн продав:подав приход:природ,провод прост:рост помож:похож,подож,полож уточн:точны юбиле:билет получ:полчас,поруч купили:купал,курил остал:устал,встал,достал,стал течет:мечет протек:проект разбит:развит оплач:плач оплат:плать,платф попро:вопро взять:зять обеща:обеда,общаюсь разбер:размер болел:болтл вместе:месте посчита:почита исправ:справа,справк,справедл сразу:разу метро:петро пожар:повар,подар помню:помою радио:радо только:столько жалко:жарко,балкон равно:рано,давно давно:равно,рано скажу:сажу,скалу проверю:поверю поверил:провер стран:станци,стано похож:помож,подож плачу:плану молча:полчас роман:коман отказ:оказа неправ:направо спеши:специ счасть:часть тобой:собой просит:прочит,бросит читаю:считаю честн:местн,шест,лестн редко:рекой массаж:пассаж погуля:популяр костр:остр,постр сидел:видел,сделал бежал:лежал'
+  .split(' ').map(x=>x.split(':')).map(([k,v])=>[k,v.split(',')]);
+const confused=(k,w)=>CONFUSED.some(([stem,others])=>k.startsWith(stem)&&others.some(o=>w.startsWith(o)));
 function keyHeard(key,list){
   return String(key).split(/[|/]/).some(one=>{
     const parts=spoken(one).list.map(x=>x.w);
     return parts.length>0&&parts.every(k=>list.some(({w})=>{
       if(k.length<3||/\d/.test(k))return w===k||(PREPS.has(k)&&PREPS.has(w)&&samePrep(k,w));
-      return w.startsWith(k)||sound(w).startsWith(sound(k))||(k.length>4&&[-1,0,1].some(d=>distance(w.slice(0,k.length+d),k)<=1));
+      return w.startsWith(k)||sound(w).startsWith(sound(k))||(k.length>4&&!confused(k,w)&&[-1,0,1].some(d=>distance(w.slice(0,k.length+d),k)<=1));
     }));
   });
 }
@@ -1112,16 +1156,18 @@ function isEcho(transcript,bot,score,own){
     return e.score>=0.9&&e.score>score;
   });
 }
-function heard(transcript,{a,alt=[],keys=[],bot}={}){
+function heard(transcript,{a,alt=[],keys=[],bot,son}={}){
   const answers=[a,...(alt||[])].filter(x=>x!=null&&norm(x)).map(String);
   const said=ownName(sayTokens(transcript),answers,bot,true),all=sayWords(said);
   const values=t=>numberGroups(t.list).map(y=>y.w+(y.end?'-':'')); // tartib son sanoq sondan farq qiladi
   const known=new Set(answers.flatMap(x=>values(sayTokens(x)))); // javoblarning birida bor sonlar
   let best=null;
   answers.forEach(x=>{
-    const r=spoken(x),wanted=new Set(r.list.map(y=>y.w));
+    const r=spoken(x);
+    if(son)r.list=sonList(r.list).list;
+    const wanted=new Set(r.list.map(y=>y.w));
     const matched=adapt(said,sayTokens(x),true),mine=sayWords(matched);
-    const h=mine.filter(y=>wanted.has(y.w)||!FILLERS.test(y.w)),free=new Set(h.keys());
+    const h=(son?sonList(mine,false,[],r.list.some(y=>y.w==='@2')).list:mine).filter(y=>wanted.has(y.w)||!FILLERS.test(y.w)),free=new Set(h.keys());
     const got=new Array(r.list.length).fill(0);
     /* Avval aniq moslar olinadi, keyin o'xshashlari: tartib muhim emas, har so'z bir marta ishlatiladi */
     [1,0.5].forEach(level=>r.list.forEach((y,j)=>{
@@ -1138,7 +1184,7 @@ function heard(transcript,{a,alt=[],keys=[],bot}={}){
     const otherPlace=r.list.some((y,j)=>!got[j]&&(weight(y.w)===1||/^(здесь|тут|там)$/.test(y.w)))
       &&h.some((y,i)=>i>0&&free.has(i)&&/^(в|во|на)$/.test(h[i-1].w)&&/[еиу]$/.test(y.w));
     /* Son yoki sana boshqa: "5 ма́я" — "пе́рвого ма́я" emas, qolgan so'zlar mos kelsa ham */
-    const need=values(sayTokens(x)),have=values(matched),less=(p,q)=>{const rest=[...q];return p.some(v=>{const k=rest.indexOf(v);if(k>=0)rest.splice(k,1);return k<0})},otherNumber=(less(need,have)&&less(have,need))||(known.size>0&&have.some(v=>!known.has(v)));
+    const need=values(sayTokens(x)),have=values(matched),less=(p,q)=>{const rest=[...q];return p.some(v=>{const k=rest.indexOf(v);if(k>=0)rest.splice(k,1);return k<0})},otherNumber=!son&&((less(need,have)&&less(have,need))||(known.size>0&&have.some(v=>!known.has(v))));
     /* keys yo'q joyda aynan shu gap kutiladi: "Где он рабо́тает?" o'rniga "Где вы рабо́таете?" boshqa savol */
     const otherPerson=!(keys&&keys.length)&&r.list.some((y,j)=>got[j]<1&&(PRONOUN.test(y.w)
       ?h.some((z,i)=>free.has(i)&&PRONOUN.test(z.w))

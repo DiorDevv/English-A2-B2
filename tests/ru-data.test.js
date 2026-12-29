@@ -250,6 +250,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
     it('ovoz: listen va suhbat javobi tanilsa o\'tadi, boshqasi o\'tmaydi', () => {
       expect(bad(drill('listen'), q => R.heard(R.plain(q.a), q).ok && !R.heard('', q).ok)).toEqual([]);
       expect(bad(turns, t => Array.isArray(t.keys) && t.keys.every(text))).toEqual([]);
+      expect(bad(turns, t => !('son' in t) || t.son === true)).toEqual([]);
       expect(bad(turns, t => [t.a, ...(t.alt || [])].every(x => R.heard(R.plain(x).toLowerCase(), t).ok))).toEqual([]);
       /* Suhbatdosh gapini (butun yoki bo'lagini) takrorlash javob emas (ekran navbat obyektini bot bilan to'liq beradi) */
       expect(turns.flatMap(t => [t.bot, ...t.bot.split(/[.!?]+/)].filter(x => R.norm(x) && R.heard(R.plain(x), t).ok).map(x => `${t.id}: ${x}`))).toEqual([]);

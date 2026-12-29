@@ -25,7 +25,8 @@ O'quvchi: o'zbek, noldan, o'qituvchisiz. Maqsad: hayotda bemalol gaplashish. Yod
 - `stress(s)` → HTML: urg'uli unli `<span class="ru-st">а́</span>`, qolgani esc.
 - `check(given, {a, alt=[]})` → `{ok, near, diff:{given:[{t,off}], right:[{t,off}]}, tip}`. near: faqat bir harf/imlo xatosi (ok=false). tip: sababli o'zbekcha maslahat yoki '' (qoida aniqlansa: kelishik qo'shimchasi, в/на, lotin harfi yozilgan va h.k.).
 - `order(a, extra=[])` → aralashtirilgan so'zlar (qat'iy tartib, boshlang'ich tartib to'g'ri bo'lmasin).
-- `heard(transcript, {a, alt, keys})` → `{ok, score 0..1, missed:[so'z]}`: ovoz tanish natijasi (raqam/so'z, ё/е farqsiz).
+- `heard(transcript, {a, alt, keys, son})` → `{ok, score 0..1, missed:[so'z]}`: ovoz tanish natijasi (raqam/so'z, ё/е farqsiz).
+- `son: true` (suhbat navbati, ixtiyoriy; `check` ham, `heard` ham o'qiydi): javobdagi istalgan son mos keladi (so'z, raqam, kelishik, tartib son, sana), qolgan so'zlar va `keys` avvalgidek tekshiriladi. Yozma javobda son shakli va sanalgan so'z ("5 дней", "3 дня") baribir to'g'ri bo'lishi kerak. Faqat o'quvchi sonni O'ZI tanlaydigan navbatga; vazifada aniq son berilgan bo'lsa QO'YILMAYDI. Har gap qolipidan ("на … часо́в", "че́рез … дней", "до … ма́я") alt da bittadan namuna bo'lsin. Yo'q bo'lsa maydon yozilmaydi (`false` emas).
 - `latin(s)`: lotincha yozilgan bo'lsa true.
 `RuSpeech` (ru-speech.js): `canSpeak()`, `canListen()`, `say(text,{slow,onend})` (ru-RU ovoz, urg'u belgisiz), `stop()`, `listen({onresult,onend,onerror,maxMs})`→`{stop()}`, `record({maxMs})`→Promise `{stop(), url}` (o'zini qayta eshitish, serverga YUBORILMAYDI), `voiceHelp()` → ovoz yo'q bo'lsa o'zbekcha yo'riqnoma matni.
 `RuState` (ru-state.js): `lesson(id)`→`{step,at,ans,score,done,talk}`, `setStep(id,step,at)`, `answer(id,key,val)` (val: '1' to'g'ri, '2' xato, '3' tuzatilgan), `finish(id,score)`, `summary()`→`{done:[ids],scores,days:{'YYYY-MM-DD':n},xp}`, `due()`→takrorlash navbati `[{id,key}]`, `review(id,key,ok)`, `draft(id,key[,val])`, `pull()`, `push()`, `on(fn)`. Bosqichlar: STEPS.
@@ -44,7 +45,7 @@ Server: `GET/POST /api/v1/ru/progress` → `{data, rev}` / body `{data, rev}`.
    choice {"q":"Я живу́ ___ Ташке́нте.","opts":["в","на"],"a":0,"why":""} ; ending {"q":"Я рабо́таю в ба́нк___.","a":"е","full":"Я рабо́таю в ба́нке.","why":""} ; change {"q":"шко́ла → Я рабо́таю ...","uz":"","a":"Я рабо́таю в шко́ле.","alt":[],"why":""} ; order {"uz":"","a":"","alt":[],"extra":[],"why":""} ; listen {"a":"","uz":"","alt":[]} ; translate {"uz":"","a":"","alt":[],"why":""}
  "chain":[{"steps":[{"ru":"Я живу́.","uz":"Men yashayman.","add":"kim? nima qiladi?"},{"ru":"Я живу́ в Ташке́нте.","uz":"","add":"qayerda?"}, ...]}] (3 zanjir, 4 qadamdan; har qadamda o'quvchi yangi qismni O'ZI qo'shib yozadi/aytadi; "alt" bo'lishi mumkin),
  "own":[{"ask":"Где вы живёте?","uz":"","frame":"Я живу́ в ___.","hints":["в Самарка́нде"],"must":["жив"]}] (5: o'zi haqida; erkin javob, must = o'zak; javobni model bilan solishtiradi),
- "talk":{"scene":"","you":"","bot":"","turns":[{"bot":"","botUz":"","task":"uz","a":"","alt":[],"keys":[]}]} (6),
+ "talk":{"scene":"","you":"","bot":"","turns":[{"bot":"","botUz":"","task":"uz","a":"","alt":[],"keys":[],"son":true (ixtiyoriy)}]} (6),
  "speech":{"task":"uz","plan":["uz"] (4-5),"model":"","modelUz":"","rounds":[60,45,30],"watch":["uz: birinchi urinishdan keyin tekshiriladigan xato"] (3)},
  "quiz":[{"q":"","opts":["","",""],"a":0,"rule":1,"why":""}] (10) }
 course.json: { "stages":[{"id":"A1","title":"","lessons":[{"id":0..,"title":"","uz":"","rule":"","ready":false}]}] }: A1 24 dars + tayyorgarlik "0a","0b"; faqat 6 ready:true. A2/B1 faqat umumiy (soni 24/32, lessons bo'sh).
