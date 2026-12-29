@@ -1,0 +1,1763 @@
+{
+ "id": 7,
+ "level": "A1",
+ "title": "Я чита́ю кни́гу",
+ "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
+ "minutes": 45,
+ "goals": [
+  "Nima yeyishingiz va ichishingizni aytasiz: ем ры́бу, пью чай",
+  "Nima o'qishingiz, ko'rishingiz va tinglashingizni aytasiz: чита́ю кни́гу",
+  "Kimni bilishingiz, ko'rishingiz yoki kutishingizni aytasiz: зна́ю Мади́ну, жду бра́та"
+ ],
+ "intro": {
+  "scene": "Kechqurun. Olga qo'shnisi Aliga telefon qildi. Ular nima qilayotganini bir-biriga aytib beradi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Приве́т, Али́! Что ты де́лаешь?",
+    "uz": "Salom, Ali! Nima qilyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т! Я чита́ю кни́г{у} и жду дру́г{а}. А ты?",
+    "uz": "Salom! Kitob o'qiyapman va do'stimni kutyapman. Sen-chi?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А я ем ры́б{у} и смотрю́ сериа́л.",
+    "uz": "Men esa baliq yeyapman va serial ko'ryapman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Ты лю́бишь ры́б{у}?",
+    "uz": "Baliqni yaxshi ko'rasanmi?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Да, о́чень люблю́! А что де́лает Мади́на?",
+    "uz": "Ha, juda yaxshi ko'raman! Madina nima qilyapti?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Она́ пьёт чай и слу́шает му́зык{у}.",
+    "uz": "U choy ichyapti va musiqa tinglayapti."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Я ча́сто ви́жу Мади́н{у} на остано́вке.",
+    "uz": "Men Madinani bekatda tez-tez ko'raman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, она́ {тебя́} хорошо́ зна́ет!",
+    "uz": "Ha, u seni yaxshi biladi!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Lug'atda кни́га, ры́ба, му́зыка. Suhbatda esa чита́ю кни́гу, ем ры́бу, слу́шает му́зыку. Oxirgi -а nimaga almashdi?",
+    "opts": [
+     "-е",
+     "-у",
+     "-и"
+    ],
+    "a": 1,
+    "why": "Ish shu narsaga qaratilgan bo'lsa, -а o'rniga -у keladi: кни́гу, ры́бу, му́зыку."
+   },
+   {
+    "q": "Olga “смотрю́ сериа́л” dedi, Madina esa “пьёт чай”. Сериа́л va чай so'zlarining oxiri o'zgardimi?",
+    "opts": [
+     "Yo'q, lug'atdagidek qoldi",
+     "Ha, -у qo'shildi"
+    ],
+    "a": 0,
+    "why": "Сериа́л va чай erkak rodidagi narsalar. Ular o'zgarmaydi. Buni 2-kartada batafsil ko'ramiz."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "-ni: -а o'rniga -у, -я o'rniga -ю",
+   "uzbek": {
+    "uz": "kitob{ni} o'qiyman, kitob o'qiyman",
+    "ru": "чита́ю кни́г{у}",
+    "note": "O'zbekchada -ni ba'zan aytiladi, ba'zan tushib qoladi. Ruschada so'z oxiri ikkalasida ham o'zgaradi."
+   },
+   "text": "Nimani o'qiysiz? Nimani ko'ryapsiz? Shu savolga javob bo'lgan so'z (birlikda) -а bilan tugasa, -у bo'ladi: кни́га → кни́гу. -я bilan tugasa, -ю bo'ladi: пе́сня → пе́сню. O'zbekchada “kitob o'qiyman” desak, -ni eshitilmaydi, lekin ish baribir kitobga qaratilgan. Shuning uchun ruschada bu ham чита́ю кни́гу.",
+   "table": {
+    "head": [
+     "-ni bilan",
+     "-ni siz",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "kitob{ni} o'qiyman",
+      "kitob o'qiyman",
+      "чита́ю кни́г{у}"
+     ],
+     [
+      "musiqa{ni} tinglayman",
+      "musiqa tinglayman",
+      "слу́шаю му́зык{у}"
+     ],
+     [
+      "qo'shiq{ni} tinglayman",
+      "qo'shiq tinglayman",
+      "слу́шаю пе́сн{ю}"
+     ],
+     [
+      "Anna{ni} bilaman (taniyman)",
+      "—",
+      "зна́ю А́нн{у}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я слу́шаю му́зык{у}.",
+     "uz": "Men musiqa tinglayapman."
+    },
+    {
+     "ru": "Ты зна́ешь О́льг{у}?",
+     "uz": "Olgani bilasanmi?"
+    },
+    {
+     "ru": "Мы не смо́трим переда́ч{у}.",
+     "uz": "Biz ko'rsatuvni ko'rmayapmiz."
+    }
+   ],
+   "warn": "O'zbekchada -ni yo'q bo'lsa, ko'pchilik ruschada ham so'zni o'zgartirmaydi: “Я чита́ю кни́га”. To'g'risi: Я чита́ю кни́гу. O'zingizga savol bering: nimani? kimni? Javob birlikda va -а yoki -я bilan tugasa, uni o'zgartiring.",
+   "checks": [
+    {
+     "q": "Мади́на слу́шает ___.",
+     "opts": [
+      "му́зыка",
+      "му́зыку",
+      "му́зыке"
+     ],
+     "a": 1,
+     "why": "Nimani tinglayapti? Musiqani: -а o'rniga -у."
+    },
+    {
+     "q": "“Men kitob o'qiyapman” gapini toping. Bu gapda -ni yo'q.",
+     "opts": [
+      "Я чита́ю кни́гу.",
+      "Я чита́ю кни́га."
+     ],
+     "a": 0,
+     "why": "-ni aytilmasa ham, nimani o'qiyapsiz? Kitobni. Shuning uchun кни́гу."
+    }
+   ],
+   "say": {
+    "uz": "Men gazeta o'qiyapman.",
+    "a": "Я чита́ю газе́ту.",
+    "alt": [
+     "Я газе́ту чита́ю.",
+     "Я сейча́с чита́ю газе́ту.",
+     "Сейча́с я чита́ю газе́ту.",
+     "Чита́ю газе́ту.",
+     "Газе́ту чита́ю.",
+     "Сейча́с чита́ю газе́ту."
+    ],
+    "why": "O'zbekchada -ni yo'q, ruschada baribir газе́та → газе́ту."
+   }
+  },
+  {
+   "title": "Qaysi narsalar o'zgarmaydi?",
+   "uzbek": {
+    "uz": "telefon{ni}, xat{ni} ko'ryapman",
+    "ru": "ви́жу телефо́н, ви́жу письмо́",
+    "note": "O'zbekchada -ni hamma so'zga qo'shiladi. Ruschada bu narsalar lug'atdagidek qoladi."
+   },
+   "text": "Erkak rodidagi narsa o'zgarmaydi: смотрю́ фильм, пью чай. O'rta roddagi so'z ham (письмо́, молоко́). Ko'plikdagi narsalar ham o'sha-o'sha: чита́ю кни́ги, ем фру́кты. Ayol rodida -ь bilan tugagan so'z ham o'zgarmaydi: ви́жу дверь.",
+   "table": {
+    "head": [
+     "Nima?",
+     "Nimani?"
+    ],
+    "rows": [
+     [
+      "фильм",
+      "смотрю́ фильм"
+     ],
+     [
+      "хлеб",
+      "ем хлеб"
+     ],
+     [
+      "письмо́",
+      "чита́ю письмо́"
+     ],
+     [
+      "дверь",
+      "ви́жу дверь"
+     ],
+     [
+      "кни́ги",
+      "чита́ю кни́ги"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Оте́ц смо́трит футбо́л.",
+     "uz": "Otam futbol ko'ryapti."
+    },
+    {
+     "ru": "Я пью молоко́.",
+     "uz": "Men sut ichyapman."
+    },
+    {
+     "ru": "Ты чита́ешь но́вости?",
+     "uz": "Yangiliklarni o'qiyapsanmi?"
+    }
+   ],
+   "warn": "-у ni hamma so'zga qo'shish xato: “смотрю́ фи́льму”, “пью ча́ю”. Avval so'z oxiriga qarang: narsalardan faqat ayol rodidagi -а va -я o'zgaradi. Shu sababli “смотрю́ фильм” to'g'ri.",
+   "checks": [
+    {
+     "q": "Я ем ___.",
+     "opts": [
+      "мя́су",
+      "мя́се",
+      "мя́со"
+     ],
+     "a": 2,
+     "why": "мя́со o'rta rodda (оно́), shuning uchun o'zgarmaydi."
+    },
+    {
+     "q": "Qaysi so'z “чита́ю” dan keyin o'zgaradi?",
+     "opts": [
+      "журна́л",
+      "газе́та",
+      "письмо́"
+     ],
+     "a": 1,
+     "why": "Faqat газе́та -а bilan tugaydi: чита́ю газе́ту. журна́л va письмо́ o'sha-o'sha qoladi."
+    }
+   ],
+   "say": {
+    "uz": "Men film ko'ryapman. (смотре́ть)",
+    "a": "Я смотрю́ фильм.",
+    "alt": [
+     "Я смотрю́ кино́.",
+     "Я фильм смотрю́.",
+     "Я сейча́с смотрю́ фильм.",
+     "Сейча́с я смотрю́ фильм.",
+     "Смотрю́ фильм.",
+     "Смотрю́ кино́.",
+     "Фильм смотрю́.",
+     "Сейча́с смотрю́ фильм."
+    ],
+    "why": "фильм erkak rodidagi narsa, u o'zgarmaydi."
+   }
+  },
+  {
+   "title": "Kimni? Erkak kishi: бра́та, дру́га",
+   "uzbek": {
+    "uz": "akam{ni} ko'ryapman",
+    "ru": "ви́жу бра́т{а}",
+    "note": "O'zbekchada odam ham, uy ham bir xil -ni oladi. Ruschada odam -а oladi, bo'lmasa kim kimni ko'rayotgani bilinmay qoladi."
+   },
+   "text": "Erkak rodidagi so'z narsa bo'lsa, o'zgarmaydi: ви́жу дом. Bitta odam yoki hayvon bo'lsa, oxiriga -а qo'shiladi: ви́жу бра́та. -ь bilan tugasa, o'rniga -я keladi: учи́тель → учи́теля. “Kimni?” = Кого́?, “nimani?” = Что?",
+   "table": {
+    "head": [
+     "Kim?",
+     "Kimni?"
+    ],
+    "rows": [
+     [
+      "брат",
+      "ви́жу бра́т{а}"
+     ],
+     [
+      "друг",
+      "жду дру́г{а}"
+     ],
+     [
+      "сосе́д",
+      "зна́ю сосе́д{а}"
+     ],
+     [
+      "врач",
+      "жду врач{а́}"
+     ],
+     [
+      "оте́ц",
+      "ви́жу отц{а́}"
+     ],
+     [
+      "учи́тель",
+      "зна́ю учи́тел{я}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Кого́ ты ждёшь?",
+     "uz": "Kimni kutyapsan?"
+    },
+    {
+     "ru": "Я жду дру́г{а}.",
+     "uz": "Men do'stimni kutyapman."
+    },
+    {
+     "ru": "Она́ хорошо́ зна́ет Кари́м{а}.",
+     "uz": "U Karimni yaxshi biladi."
+    }
+   ],
+   "warn": "“Я ви́жу брат” xato: brat odam, shuning uchun бра́та. Па́па va дя́дя so'zlari esa -а, -я bilan tugaydi, ular 1-kartadagidek: зна́ю па́пу, дя́дю. Али́ ismi umuman o'zgarmaydi: зна́ю Али́. Bu darsdagi ikki so'zda urg'u oxiriga o'tadi: врача́, отца́ (отца́ da е ham tushadi).",
+   "checks": [
+    {
+     "q": "Я ви́жу ___.",
+     "opts": [
+      "сосе́д",
+      "сосе́да",
+      "сосе́ду"
+     ],
+     "a": 1,
+     "why": "Kimni? Qo'shnini. U erkak kishi, shuning uchun -а: сосе́да."
+    },
+    {
+     "q": "Qaysi gap to'g'ri?",
+     "opts": [
+      "Я ви́жу стола́ и дру́га.",
+      "Я ви́жу стол и друг.",
+      "Я ви́жу стол и дру́га."
+     ],
+     "a": 2,
+     "why": "стол narsa, o'zgarmaydi. друг odam, shuning uchun дру́га."
+    }
+   ],
+   "say": {
+    "uz": "Men do'stimni ko'ryapman. (ви́деть)",
+    "a": "Я ви́жу дру́га.",
+    "alt": [
+     "Я дру́га ви́жу.",
+     "Я ви́жу моего́ дру́га.",
+     "Я ви́жу своего́ дру́га.",
+     "Я ви́жу подру́гу.",
+     "Я ви́жу мою́ подру́гу.",
+     "Я ви́жу свою́ подру́гу.",
+     "Ви́жу дру́га.",
+     "Дру́га ви́жу.",
+     "Ви́жу моего́ дру́га.",
+     "Ви́жу своего́ дру́га.",
+     "Ви́жу подру́гу.",
+     "Ви́жу мою́ подру́гу.",
+     "Ви́жу свою́ подру́гу."
+    ],
+    "why": "друг odam: дру́га. “Mening” so'zini aytish shart emas. Do'stingiz ayol bo'lsa: подру́гу."
+   }
+  },
+  {
+   "title": "Yangi kitobni: но́вую, мою́",
+   "uzbek": {
+    "uz": "yangi kitob{ni}, opam{ni}",
+    "ru": "но́в{ую} кни́г{у}, мо{ю́} сестр{у́}",
+    "note": "O'zbekchada -ni faqat oxirgi so'zga qo'shiladi. Ruschada oldidagi so'z ham o'zgaradi."
+   },
+   "text": "Ayol rodida ikkala so'z birga o'zgaradi: но́вая → но́вую, моя́ → мою́, ва́ша → ва́шу. O'zgarmaydigan narsalar oldida esa bular ham o'zgarmaydi: чита́ю но́вый журна́л, моё письмо́. Erkak kishi oldida shakl boshqa (моего́ бра́та). Hozircha uni aytmasangiz ham bo'ladi: ви́жу бра́та.",
+   "table": {
+    "head": [
+     "Nima? Kim?",
+     "Nimani? Kimni?"
+    ],
+    "rows": [
+     [
+      "но́вая кни́га",
+      "чита́ю но́в{ую} кни́г{у}"
+     ],
+     [
+      "хоро́шая пе́сня",
+      "слу́шаю хоро́ш{ую} пе́сн{ю}"
+     ],
+     [
+      "моя́ ма́ма",
+      "жду мо{ю́} ма́м{у}"
+     ],
+     [
+      "ва́ша сестра́",
+      "зна́ю ва́ш{у} сестр{у́}"
+     ],
+     [
+      "но́вый фильм",
+      "смотрю́ но́вый фильм"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я ви́жу тво{ю́} маши́н{у}.",
+     "uz": "Men sening mashinangni ko'ryapman."
+    },
+    {
+     "ru": "Как{у́ю} му́зык{у} ты лю́бишь?",
+     "uz": "Qanaqa musiqani yaxshi ko'rasan?"
+    },
+    {
+     "ru": "Я люблю́ ру́сск{ую} му́зык{у}.",
+     "uz": "Men rus musiqasini yaxshi ko'raman."
+    }
+   ],
+   "warn": "Faqat otni o'zgartirib, sifatni qoldirish xato: “чита́ю но́вая кни́гу”. Ikkalasi birga: чита́ю но́вую кни́гу.",
+   "checks": [
+    {
+     "q": "Я зна́ю ___ сестру́.",
+     "opts": [
+      "твою́",
+      "твоя́",
+      "твой"
+     ],
+     "a": 0,
+     "why": "сестру́ -у oldi, oldidagi so'z ham: твоя́ → твою́."
+    },
+    {
+     "q": "Мы смо́трим ___ сериа́л.",
+     "opts": [
+      "но́вую",
+      "но́вая",
+      "но́вый"
+     ],
+     "a": 2,
+     "why": "сериа́л erkak rodidagi narsa: u ham, но́вый ham o'zgarmaydi."
+    }
+   ],
+   "say": {
+    "uz": "Men yangi kitob o'qiyapman.",
+    "a": "Я чита́ю но́вую кни́гу.",
+    "alt": [
+     "Я но́вую кни́гу чита́ю.",
+     "Я сейча́с чита́ю но́вую кни́гу.",
+     "Сейча́с я чита́ю но́вую кни́гу.",
+     "Чита́ю но́вую кни́гу.",
+     "Но́вую кни́гу чита́ю.",
+     "Сейча́с чита́ю но́вую кни́гу."
+    ],
+    "why": "Ikkala so'z ham o'zgaradi: но́вая → но́вую, кни́га → кни́гу."
+   }
+  },
+  {
+   "title": "Meni, seni, uni: меня́, тебя́, его́",
+   "uzbek": {
+    "uz": "me{ni}, se{ni}, u{ni}",
+    "ru": "{меня́}, {тебя́}, {его́}",
+    "note": "“Меня́ зову́т...” iborasini bilasiz. Undagi меня́ aynan shu so'z."
+   },
+   "text": "Bu so'zlar butunlay o'zgaradi, ularni yodlang. “Uni” ikki xil: erkak haqida его́, ayol haqida её. Narsalar ham shunday: телефо́н = его́, кни́га = её. Odatda ular fe'ldan oldin turadi: Я тебя́ понима́ю. Fe'ldan keyin qo'yish ham to'g'ri: Я понима́ю тебя́.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Kimni?"
+    ],
+    "rows": [
+     [
+      "я",
+      "{меня́} (meni)"
+     ],
+     [
+      "ты",
+      "{тебя́} (seni)"
+     ],
+     [
+      "он, оно́",
+      "{его́} (uni)"
+     ],
+     [
+      "она́",
+      "{её} (uni)"
+     ],
+     [
+      "мы",
+      "{нас} (bizni)"
+     ],
+     [
+      "вы",
+      "{вас} (sizni)"
+     ],
+     [
+      "они́",
+      "{их} (ularni)"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вы {меня́} понима́ете?",
+     "uz": "Meni tushunyapsizmi?"
+    },
+    {
+     "ru": "Э́то А́нна. Я {её} зна́ю.",
+     "uz": "Bu Anna. Men uni bilaman."
+    },
+    {
+     "ru": "Где телефо́н? Я {его́} не ви́жу.",
+     "uz": "Telefon qayerda? Uni ko'rmayapman."
+    }
+   ],
+   "warn": "“Я зна́ю он” xato, to'g'risi: Я его́ зна́ю. Ayol haqida его́ demang: Мади́на = её. Его́ so'zi “yivo” deb o'qiladi: г bu yerda “v” bo'ladi.",
+   "checks": [
+    {
+     "q": "Э́то О́льга. Ты ___ зна́ешь?",
+     "opts": [
+      "его́",
+      "её",
+      "она́"
+     ],
+     "a": 1,
+     "why": "Olga ayol, “uni” = её."
+    },
+    {
+     "q": "“Men sizni tushunmayapman” qaysi gap?",
+     "opts": [
+      "Я вас не понима́ю.",
+      "Я вы не понима́ю.",
+      "Вы меня́ не понима́ете."
+     ],
+     "a": 0,
+     "why": "“Sizni” = вас. Uchinchi gap esa “Siz meni tushunmayapsiz” degani."
+    }
+   ],
+   "say": {
+    "uz": "Sen meni tushunyapsanmi?",
+    "a": "Ты меня́ понима́ешь?",
+    "alt": [
+     "Ты понима́ешь меня́?",
+     "Меня́ понима́ешь?",
+     "Понима́ешь меня́?"
+    ],
+    "why": "“Meni” = меня́. Fe'l ты ga mos: понима́ешь."
+   }
+  },
+  {
+   "title": "Yeyman, ichaman: ем, пью",
+   "uzbek": {
+    "uz": "baliq ye{yman}, suv ich{aman}",
+    "ru": "{ем} ры́бу, пь{ю} во́ду",
+    "note": "O'zbekchada ovqat haqida gapirganda -ni deyarli aytilmaydi. Ruschada ры́ба va вода́ baribir o'zgaradi."
+   },
+   "text": "Bu ikki fe'l alohida yodlanadi. Пить da -ю, -ёшь, -ёт qo'shimchalari o'zingizga tanish, faqat oldida пь- turadi. Есть esa boshqacha: я ем, ты ешь, он ест. Вода́ so'zida urg'u boshiga o'tadi: пью во́ду.",
+   "table": {
+    "head": [
+     "Kim?",
+     "есть (yemoq)",
+     "пить (ichmoq)"
+    ],
+    "rows": [
+     [
+      "я",
+      "{ем}",
+      "пь{ю}"
+     ],
+     [
+      "ты",
+      "{ешь}",
+      "пь{ёшь}"
+     ],
+     [
+      "он, она́",
+      "{ест}",
+      "пь{ёт}"
+     ],
+     [
+      "мы",
+      "ед{и́м}",
+      "пь{ём}"
+     ],
+     [
+      "вы",
+      "ед{и́те}",
+      "пь{ёте}"
+     ],
+     [
+      "они́",
+      "ед{я́т}",
+      "пь{ют}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "У́тром я {ем} ка́шу.",
+     "uz": "Ertalab men bo'tqa yeyman."
+    },
+    {
+     "ru": "Мади́на пь{ёт} ко́фе.",
+     "uz": "Madina qahva ichyapti."
+    },
+    {
+     "ru": "Что вы ед{и́те}?",
+     "uz": "Nima yeyapsiz?"
+    },
+    {
+     "ru": "Они́ не ед{я́т} мя́со.",
+     "uz": "Ular go'sht yemaydi."
+    }
+   ],
+   "warn": "“Я есть ры́бу” xato: “men” bilan ем. “Он ем” ham xato: он ест. Ко́фе so'zi hech qachon o'zgarmaydi: пью ко́фе.",
+   "checks": [
+    {
+     "q": "Мой брат ___ плов.",
+     "opts": [
+      "ем",
+      "ешь",
+      "ест"
+     ],
+     "a": 2,
+     "why": "Mening akam = он, shuning uchun ест."
+    },
+    {
+     "q": "Вы ___ чай?",
+     "opts": [
+      "пьёте",
+      "пьёт",
+      "пью"
+     ],
+     "a": 0,
+     "why": "вы bilan -ёте: вы пьёте."
+    }
+   ],
+   "say": {
+    "uz": "Sen suv ichyapsanmi?",
+    "a": "Ты пьёшь во́ду?",
+    "alt": [
+     "Ты во́ду пьёшь?",
+     "Пьёшь во́ду?",
+     "Ты сейча́с пьёшь во́ду?"
+    ],
+    "why": "ты bilan пьёшь. вода́ → во́ду, urg'u boshiga o'tadi."
+   }
+  }
+ ],
+ "sets": [
+  "Ovqat va ichimlik",
+  "Yangi fe'llar",
+  "O'qiymiz, ko'ramiz, tinglaymiz",
+  "Odamlar va hayvonlar"
+ ],
+ "words": [
+  {
+   "ru": "ка́ша",
+   "uz": "bo'tqa",
+   "g": "f",
+   "set": 1,
+   "form": "ем ка́ш{у}",
+   "ex": {
+    "ru": "Де́ти едя́т ка́ш{у}.",
+    "uz": "Bolalar bo'tqa yeyapti."
+   }
+  },
+  {
+   "ru": "ры́ба",
+   "uz": "baliq",
+   "g": "f",
+   "set": 1,
+   "form": "ем ры́б{у}",
+   "ex": {
+    "ru": "Я о́чень люблю́ ры́б{у}.",
+    "uz": "Men baliqni juda yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "ку́рица",
+   "uz": "tovuq (go'shti ham)",
+   "g": "f",
+   "set": 1,
+   "form": "гото́влю ку́риц{у}",
+   "ex": {
+    "ru": "Ма́ма гото́вит ку́риц{у}.",
+    "uz": "Oyim tovuq pishiryapti."
+   }
+  },
+  {
+   "ru": "карто́шка",
+   "uz": "kartoshka",
+   "g": "f",
+   "set": 1,
+   "form": "ем карто́шк{у}",
+   "ex": {
+    "ru": "Он не ест карто́шк{у}.",
+    "uz": "U kartoshka yemaydi."
+   }
+  },
+  {
+   "ru": "плов",
+   "uz": "palov, osh",
+   "g": "m",
+   "set": 1,
+   "form": "ем плов",
+   "ex": {
+    "ru": "Мы вме́сте гото́вим плов.",
+    "uz": "Biz birga palov pishiryapmiz."
+   }
+  },
+  {
+   "ru": "фру́кты",
+   "uz": "mevalar",
+   "g": "pl",
+   "set": 1,
+   "form": "ем фру́кты",
+   "ex": {
+    "ru": "Я ка́ждый день ем фру́кты.",
+    "uz": "Men har kuni meva yeyman."
+   }
+  },
+  {
+   "ru": "ко́фе",
+   "uz": "qahva (o'zgarmaydi)",
+   "g": "m",
+   "set": 1,
+   "form": "пью ко́фе",
+   "ex": {
+    "ru": "У́тром я пью ко́фе.",
+    "uz": "Ertalab men qahva ichaman."
+   }
+  },
+  {
+   "ru": "сок",
+   "uz": "sharbat",
+   "g": "m",
+   "set": 1,
+   "form": "пью сок",
+   "ex": {
+    "ru": "Мой сын пьёт сок.",
+    "uz": "O'g'lim sharbat ichyapti."
+   }
+  },
+  {
+   "ru": "есть",
+   "uz": "yemoq",
+   "g": "v",
+   "set": 2,
+   "form": "я {ем}, ты {ешь}, он {ест}",
+   "ex": {
+    "ru": "Ты {ешь} мя́со?",
+    "uz": "Go'sht yeysanmi?"
+   }
+  },
+  {
+   "ru": "пить",
+   "uz": "ichmoq",
+   "g": "v",
+   "set": 2,
+   "form": "я пь{ю}, ты пь{ёшь}, он пь{ёт}",
+   "ex": {
+    "ru": "Мы пь{ём} чай.",
+    "uz": "Biz choy ichyapmiz."
+   }
+  },
+  {
+   "ru": "писа́ть",
+   "uz": "yozmoq",
+   "g": "v",
+   "set": 2,
+   "form": "я пишу́, ты пи́шешь, он пи́шет",
+   "ex": {
+    "ru": "Что ты пи́шешь?",
+    "uz": "Nima yozyapsan?"
+   }
+  },
+  {
+   "ru": "ждать",
+   "uz": "kutmoq",
+   "g": "v",
+   "set": 2,
+   "form": "я жду, ты ждёшь, они́ ждут",
+   "ex": {
+    "ru": "Я {вас} жду.",
+    "uz": "Men sizni kutyapman."
+   }
+  },
+  {
+   "ru": "по́мнить",
+   "uz": "eslamoq, yodda tutmoq",
+   "g": "v",
+   "set": 2,
+   "form": "я по́мню, ты по́мнишь, он по́мнит",
+   "ex": {
+    "ru": "Вы {меня́} по́мните?",
+    "uz": "Meni eslaysizmi?"
+   }
+  },
+  {
+   "ru": "изуча́ть",
+   "uz": "o'rganmoq (til, fan)",
+   "g": "v",
+   "set": 2,
+   "form": "я изуча́ю, ты изуча́ешь, он изуча́ет",
+   "ex": {
+    "ru": "Я изуча́ю ру́сский язы́к.",
+    "uz": "Men rus tilini o'rganyapman."
+   }
+  },
+  {
+   "ru": "газе́та",
+   "uz": "gazeta",
+   "g": "f",
+   "set": 3,
+   "form": "чита́ю газе́т{у}",
+   "ex": {
+    "ru": "Де́душка чита́ет газе́т{у}.",
+    "uz": "Bobom gazeta o'qiyapti."
+   }
+  },
+  {
+   "ru": "но́вости",
+   "uz": "yangiliklar",
+   "g": "pl",
+   "set": 3,
+   "form": "смотрю́ но́вости",
+   "ex": {
+    "ru": "Ве́чером мы смо́трим но́вости.",
+    "uz": "Kechqurun biz yangiliklarni ko'ramiz."
+   }
+  },
+  {
+   "ru": "пе́сня",
+   "uz": "qo'shiq",
+   "g": "f",
+   "set": 3,
+   "form": "слу́шаю пе́сн{ю}",
+   "ex": {
+    "ru": "Я слу́шаю хоро́шую пе́сн{ю}.",
+    "uz": "Men yaxshi qo'shiq tinglayapman."
+   }
+  },
+  {
+   "ru": "сериа́л",
+   "uz": "serial",
+   "g": "m",
+   "set": 3,
+   "form": "смотрю́ сериа́л",
+   "ex": {
+    "ru": "Ба́бушка смо́трит сериа́л.",
+    "uz": "Buvim serial ko'ryapti."
+   }
+  },
+  {
+   "ru": "переда́ча",
+   "uz": "ko'rsatuv (televizorda)",
+   "g": "f",
+   "set": 3,
+   "form": "смотрю́ переда́ч{у}",
+   "ex": {
+    "ru": "Вы смо́трите переда́ч{у}?",
+    "uz": "Ko'rsatuvni ko'ryapsizmi?"
+   }
+  },
+  {
+   "ru": "письмо́",
+   "uz": "xat",
+   "g": "n",
+   "set": 3,
+   "form": "пишу́ письмо́",
+   "ex": {
+    "ru": "Сестра́ пи́шет письмо́.",
+    "uz": "Opam xat yozyapti."
+   }
+  },
+  {
+   "ru": "сообще́ние",
+   "uz": "xabar (telefonda)",
+   "g": "n",
+   "set": 3,
+   "form": "пишу́ сообще́ние",
+   "ex": {
+    "ru": "Я чита́ю твоё сообще́ние.",
+    "uz": "Men sening xabaringni o'qiyapman."
+   }
+  },
+  {
+   "ru": "оте́ц",
+   "uz": "ota",
+   "g": "m",
+   "set": 4,
+   "form": "зна́ю отц{а́}",
+   "ex": {
+    "ru": "Я жду отц{а́}.",
+    "uz": "Men otamni kutyapman."
+   }
+  },
+  {
+   "ru": "ма́льчик",
+   "uz": "o'g'il bola",
+   "g": "m",
+   "set": 4,
+   "form": "ви́жу ма́льчик{а}",
+   "ex": {
+    "ru": "Вы ви́дите ма́льчик{а}?",
+    "uz": "O'g'il bolani ko'ryapsizmi?"
+   }
+  },
+  {
+   "ru": "де́вушка",
+   "uz": "qiz (yosh ayol)",
+   "g": "f",
+   "set": 4,
+   "form": "зна́ю де́вушк{у}",
+   "ex": {
+    "ru": "Ты ви́дишь де́вушк{у}? Э́то моя́ сестра́.",
+    "uz": "Qizni ko'ryapsanmi? Bu mening singlim."
+   }
+  },
+  {
+   "ru": "нача́льник",
+   "uz": "boshliq",
+   "g": "m",
+   "set": 4,
+   "form": "жду нача́льник{а}",
+   "ex": {
+    "ru": "Мы ждём нача́льник{а}.",
+    "uz": "Biz boshliqni kutyapmiz."
+   }
+  },
+  {
+   "ru": "гость",
+   "uz": "mehmon",
+   "g": "m",
+   "set": 4,
+   "form": "жду го́ст{я}",
+   "ex": {
+    "ru": "Ма́ма ждёт го́ст{я}.",
+    "uz": "Oyim mehmonni kutyapti."
+   }
+  },
+  {
+   "ru": "соба́ка",
+   "uz": "it",
+   "g": "f",
+   "set": 4,
+   "form": "ви́жу соба́к{у}",
+   "ex": {
+    "ru": "Мой сын лю́бит на́ш{у} соба́к{у}.",
+    "uz": "O'g'lim itimizni yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "ко́шка",
+   "uz": "mushuk",
+   "g": "f",
+   "set": 4,
+   "form": "ви́жу ко́шк{у}",
+   "ex": {
+    "ru": "Ты ви́дишь мо{ю́} ко́шк{у}?",
+    "uz": "Mushugimni ko'ryapsanmi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "O'zgaradimi yoki yo'qmi?",
+   "desc": "So'zning mos shaklini tanlang.",
+   "items": [
+    {
+     "q": "Оте́ц чита́ет ___.",
+     "opts": [
+      "газе́та",
+      "газе́ту",
+      "газе́те"
+     ],
+     "a": 1,
+     "why": "Nimani? -а o'rniga -у: газе́ту."
+    },
+    {
+     "q": "Мы смо́трим ___.",
+     "opts": [
+      "сериа́л",
+      "сериа́ла",
+      "сериа́лу"
+     ],
+     "a": 0,
+     "why": "сериа́л erkak rodidagi narsa, o'zgarmaydi."
+    },
+    {
+     "q": "Я ка́ждый день ви́жу ___.",
+     "opts": [
+      "нача́льник",
+      "нача́льнику",
+      "нача́льника"
+     ],
+     "a": 2,
+     "why": "Kimni? Boshliqni. Erkak kishi -а oladi: нача́льника."
+    },
+    {
+     "q": "Вы зна́ете ___?",
+     "opts": [
+      "Мади́ну",
+      "Мади́на",
+      "Мади́не"
+     ],
+     "a": 0,
+     "why": "Kimni? Ismlar ham o'zgaradi: Мади́на → Мади́ну."
+    },
+    {
+     "q": "Сестра́ пи́шет ___.",
+     "opts": [
+      "письму́",
+      "письмо́"
+     ],
+     "a": 1,
+     "why": "письмо́ o'rta rodda, o'zgarmaydi."
+    },
+    {
+     "q": "А́нна ___ во́ду.",
+     "opts": [
+      "пью",
+      "пьют",
+      "пьёт"
+     ],
+     "a": 2,
+     "why": "Anna = она́, shuning uchun пьёт."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Я слу́шаю му́зык___.",
+     "a": "у",
+     "full": "Я слу́шаю му́зыку.",
+     "why": "му́зыка → му́зыку: -а o'rniga -у."
+    },
+    {
+     "q": "Мы ждём дру́г___.",
+     "a": "а",
+     "full": "Мы ждём дру́га.",
+     "why": "друг erkak kishi: дру́га."
+    },
+    {
+     "q": "Де́ти слу́шают но́вую пе́сн___.",
+     "a": "ю",
+     "full": "Де́ти слу́шают но́вую пе́сню.",
+     "why": "но́вую bitta qo'shiq haqida: пе́сня → пе́сню, -я o'rniga -ю."
+    },
+    {
+     "q": "Он чита́ет но́в___ кни́гу.",
+     "a": "ую",
+     "full": "Он чита́ет но́вую кни́гу.",
+     "why": "кни́гу oldida sifat ham o'zgaradi: но́вую."
+    },
+    {
+     "q": "Они́ ед___ ка́шу.",
+     "a": "я́т",
+     "full": "Они́ едя́т ка́шу.",
+     "why": "они́ bilan: едя́т."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni davom ettiring",
+   "desc": "Berilgan so'zni kerakli shaklga qo'yib, gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "ры́ба → Я ем ...",
+     "uz": "Men baliq yeyapman.",
+     "a": "Я ем ры́бу.",
+     "alt": [
+      "Я ры́бу ем.",
+      "Ем ры́бу.",
+      "Ры́бу ем."
+     ],
+     "why": "-ni aytilmasa ham: ры́ба → ры́бу."
+    },
+    {
+     "q": "брат → Я жду ...",
+     "uz": "Men akamni kutyapman.",
+     "a": "Я жду бра́та.",
+     "alt": [
+      "Я бра́та жду.",
+      "Жду бра́та.",
+      "Бра́та жду."
+     ],
+     "why": "брат erkak kishi: бра́та."
+    },
+    {
+     "q": "моя́ сестра́ → Вы зна́ете ...?",
+     "uz": "Opamni bilasizmi?",
+     "a": "Вы зна́ете мою́ сестру́?",
+     "alt": [
+      "Вы мою́ сестру́ зна́ете?",
+      "Зна́ете мою́ сестру́?"
+     ],
+     "why": "Ikkala so'z ham o'zgaradi: мою́ сестру́."
+    },
+    {
+     "q": "он → Я хорошо́ зна́ю ...",
+     "uz": "Men uni yaxshi bilaman.",
+     "a": "Я хорошо́ зна́ю его́.",
+     "alt": [
+      "Я его́ хорошо́ зна́ю.",
+      "Я хорошо́ его́ зна́ю.",
+      "Я его́ зна́ю хорошо́.",
+      "Я зна́ю его́ хорошо́.",
+      "Хорошо́ зна́ю его́.",
+      "Его́ хорошо́ зна́ю.",
+      "Хорошо́ его́ зна́ю.",
+      "Его́ зна́ю хорошо́.",
+      "Зна́ю его́ хорошо́."
+     ],
+     "why": "“Uni” (erkak haqida) = его́. Ko'pincha fe'ldan oldin aytiladi: Я его́ хорошо́ зна́ю."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men har kuni qahva ichaman.",
+     "a": "Я ка́ждый день пью ко́фе.",
+     "alt": [
+      "Ка́ждый день я пью ко́фе.",
+      "Я пью ко́фе ка́ждый день.",
+      "Ко́фе я пью ка́ждый день."
+     ],
+     "extra": [
+      "пьёт"
+     ],
+     "why": "я bilan пью. ко́фе o'zgarmaydi."
+    },
+    {
+     "uz": "Otam yangiliklarni ko'ryapti.",
+     "a": "Оте́ц смо́трит но́вости.",
+     "alt": [
+      "Но́вости смо́трит оте́ц."
+     ],
+     "extra": [
+      "отца́"
+     ],
+     "why": "Kim ko'ryapti? оте́ц. “Kimni?” emas, shuning uchun u o'zgarmaydi."
+    },
+    {
+     "uz": "Ular bizni kutyapti.",
+     "a": "Они́ нас ждут.",
+     "alt": [
+      "Они́ ждут нас.",
+      "Нас они́ ждут."
+     ],
+     "extra": [
+      "мы"
+     ],
+     "why": "“Bizni” = нас."
+    },
+    {
+     "uz": "Madina yangi qo'shiq tinglayapti.",
+     "a": "Мади́на слу́шает но́вую пе́сню.",
+     "alt": [
+      "Мади́на но́вую пе́сню слу́шает.",
+      "Но́вую пе́сню слу́шает Мади́на."
+     ],
+     "extra": [
+      "но́вая"
+     ],
+     "why": "пе́сню oldida но́вая ham o'zgaradi: но́вую."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Ма́льчик ест карто́шку.",
+     "uz": "O'g'il bola kartoshka yeyapti.",
+     "alt": []
+    },
+    {
+     "a": "Я ви́жу твою́ соба́ку.",
+     "uz": "Men sening itingni ko'ryapman.",
+     "alt": []
+    },
+    {
+     "a": "Она́ меня́ не по́мнит.",
+     "uz": "U meni eslamaydi.",
+     "alt": []
+    },
+    {
+     "a": "Мы пьём сок.",
+     "uz": "Biz sharbat ichyapmiz.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men Olgani bilaman.",
+     "a": "Я зна́ю О́льгу.",
+     "alt": [
+      "Я О́льгу зна́ю.",
+      "Зна́ю О́льгу.",
+      "О́льгу зна́ю."
+     ],
+     "why": "О́льга → О́льгу: ismlar ham o'zgaradi."
+    },
+    {
+     "uz": "Siz kimni kutyapsiz?",
+     "a": "Кого́ вы ждёте?",
+     "alt": [
+      "Вы кого́ ждёте?",
+      "Кого́ ждёте?",
+      "А кого́ вы ждёте?"
+     ],
+     "why": "“Kimni?” = Кого́? вы bilan ждёте."
+    },
+    {
+     "uz": "Bolalar baliq yeyapti.",
+     "a": "Де́ти едя́т ры́бу.",
+     "alt": [
+      "Де́ти ры́бу едя́т.",
+      "Де́ти сейча́с едя́т ры́бу.",
+      "Сейча́с де́ти едя́т ры́бу.",
+      "Ребя́та едя́т ры́бу."
+     ],
+     "why": "Де́ти = они́, shuning uchun едя́т. ры́ба → ры́бу."
+    },
+    {
+     "uz": "Bu Anna. Men uni yaxshi ko'raman. (люби́ть)",
+     "a": "Э́то А́нна. Я её люблю́.",
+     "alt": [
+      "Э́то А́нна. Я люблю́ её.",
+      "Э́то А́нна. Я люблю́ А́нну.",
+      "Э́то А́нна. Я её о́чень люблю́.",
+      "Э́то А́нна. Люблю́ её."
+     ],
+     "why": "Anna ayol: “uni” = её."
+    },
+    {
+     "uz": "Akam xabar yozyapti.",
+     "a": "Брат пи́шет сообще́ние.",
+     "alt": [
+      "Мой брат пи́шет сообще́ние.",
+      "Мой ста́рший брат пи́шет сообще́ние.",
+      "Ста́рший брат пи́шет сообще́ние.",
+      "Брат сейча́с пи́шет сообще́ние.",
+      "Мой брат сейча́с пи́шет сообще́ние.",
+      "Сейча́с брат пи́шет сообще́ние.",
+      "Сейча́с мой брат пи́шет сообще́ние.",
+      "Брат сообще́ние пи́шет.",
+      "Мой брат сообще́ние пи́шет."
+     ],
+     "why": "Aka = он: пи́шет. сообще́ние o'rta rodda, o'zgarmaydi."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar va bugungi so'zlar birga.",
+   "items": [
+    {
+     "uz": "Itim katta.",
+     "a": "Моя́ соба́ка больша́я.",
+     "alt": [
+      "Соба́ка у меня́ больша́я.",
+      "У меня́ больша́я соба́ка.",
+      "Мой пёс большо́й."
+     ],
+     "why": "Bu yerda “kimni?” yo'q, shuning uchun соба́ка o'zgarmaydi. соба́ка = она́: моя́, больша́я."
+    },
+    {
+     "uz": "Boshliq ofisda.",
+     "a": "Нача́льник в о́фисе.",
+     "alt": [
+      "Мой нача́льник в о́фисе.",
+      "Наш нача́льник в о́фисе.",
+      "Нача́льник сейча́с в о́фисе.",
+      "Мой нача́льник сейча́с в о́фисе.",
+      "Наш нача́льник сейча́с в о́фисе."
+     ],
+     "why": "-da: oldida в, oxirida -е."
+    },
+    {
+     "uz": "Mushuging qayerda?",
+     "a": "Где твоя́ ко́шка?",
+     "alt": [
+      "А где твоя́ ко́шка?",
+      "Твоя́ ко́шка где?",
+      "Где твой кот?",
+      "А где твой кот?"
+     ],
+     "why": "ко́шка = она́: твоя́."
+    },
+    {
+     "uz": "Yangi qo'shiqlar juda chiroyli.",
+     "a": "Но́вые пе́сни о́чень краси́вые.",
+     "alt": [],
+     "why": "Ko'plik: пе́сня → пе́сни, sifat -ые."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я чита́ю.",
+     "uz": "Men o'qiyapman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я чита́ю кни́г{у}.",
+     "uz": "Men kitob o'qiyapman.",
+     "add": "nimani?",
+     "alt": [
+      "Я кни́гу чита́ю."
+     ]
+    },
+    {
+     "ru": "Я чита́ю но́в{ую} кни́г{у}.",
+     "uz": "Men yangi kitob o'qiyapman.",
+     "add": "qanday kitobni?",
+     "alt": [
+      "Я но́вую кни́гу чита́ю."
+     ]
+    },
+    {
+     "ru": "Ве́чером я чита́ю но́в{ую} кни́г{у}.",
+     "uz": "Kechqurun men yangi kitob o'qiyman.",
+     "add": "qachon?",
+     "alt": [
+      "Я ве́чером чита́ю но́вую кни́гу.",
+      "Я чита́ю но́вую кни́гу ве́чером.",
+      "Ве́чером чита́ю но́вую кни́гу."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я ем.",
+     "uz": "Men yeyapman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я ем ры́б{у}.",
+     "uz": "Men baliq yeyapman.",
+     "add": "nimani?",
+     "alt": [
+      "Я ры́бу ем."
+     ]
+    },
+    {
+     "ru": "Я ем ры́б{у} и пью чай.",
+     "uz": "Men baliq yeyapman va choy ichyapman.",
+     "add": "yana nima qiladi? (va = и)",
+     "alt": [
+      "Я пью чай и ем ры́бу.",
+      "Я ем ры́бу и чай пью."
+     ]
+    },
+    {
+     "ru": "Я ем ры́б{у} и пью чай, а брат пьёт во́д{у}.",
+     "uz": "Men baliq yeyapman va choy ichyapman, akam esa suv ichyapti.",
+     "add": "akangiz-chi? (esa = а)",
+     "alt": [
+      "Я ем ры́бу и пью чай, а мой брат пьёт во́ду.",
+      "Я пью чай и ем ры́бу, а брат пьёт во́ду.",
+      "Я пью чай и ем ры́бу, а мой брат пьёт во́ду.",
+      "Я ем ры́бу и пью чай, а брат — во́ду.",
+      "Я ем ры́бу и пью чай, а мой брат — во́ду."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я жду.",
+     "uz": "Men kutyapman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я жду дру́г{а}.",
+     "uz": "Men do'stimni kutyapman.",
+     "add": "kimni?",
+     "alt": [
+      "Я дру́га жду.",
+      "Я жду подру́гу.",
+      "Я жду мою́ подру́гу.",
+      "Я жду моего́ дру́га."
+     ]
+    },
+    {
+     "ru": "Я жду дру́г{а} на остано́вке.",
+     "uz": "Men do'stimni bekatda kutyapman.",
+     "add": "qayerda?",
+     "alt": [
+      "Я на остано́вке жду дру́га.",
+      "На остано́вке я жду дру́га.",
+      "Я жду на остано́вке дру́га.",
+      "Я жду подру́гу на остано́вке.",
+      "Я жду мою́ подру́гу на остано́вке.",
+      "Я жду моего́ дру́га на остано́вке."
+     ]
+    },
+    {
+     "ru": "Я жду дру́г{а} на остано́вке и слу́шаю му́зык{у}.",
+     "uz": "Men do'stimni bekatda kutyapman va musiqa tinglayapman.",
+     "add": "yana nima qiladi? (va = и)",
+     "alt": [
+      "Я на остано́вке жду дру́га и слу́шаю му́зыку.",
+      "Я жду подру́гу на остано́вке и слу́шаю му́зыку.",
+      "Я жду мою́ подру́гу на остано́вке и слу́шаю му́зыку.",
+      "Я жду моего́ дру́га на остано́вке и слу́шаю му́зыку.",
+      "Я слу́шаю му́зыку и жду дру́га на остано́вке."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы еди́те у́тром?",
+   "uz": "Ertalab nima yeysiz?",
+   "frame": "У́тром я ем ___.",
+   "hints": [
+    "ка́шу",
+    "хлеб и сыр",
+    "ры́бу",
+    "фру́кты"
+   ],
+   "must": [
+    "ем"
+   ]
+  },
+  {
+   "ask": "Что вы пьёте ка́ждый день?",
+   "uz": "Har kuni nima ichasiz?",
+   "frame": "Я ка́ждый день пью ___.",
+   "hints": [
+    "чай",
+    "ко́фе",
+    "во́ду",
+    "сок и молоко́"
+   ],
+   "must": [
+    "пь"
+   ]
+  },
+  {
+   "ask": "Что вы чита́ете?",
+   "uz": "Nima o'qiysiz?",
+   "frame": "Я чита́ю ___.",
+   "hints": [
+    "газе́ту",
+    "но́вую кни́гу",
+    "но́вости"
+   ],
+   "must": [
+    "чита"
+   ]
+  },
+  {
+   "ask": "Каку́ю му́зыку вы лю́бите?",
+   "uz": "Qanaqa musiqani yaxshi ko'rasiz?",
+   "frame": "Я люблю́ ___ му́зыку.",
+   "hints": [
+    "узбе́кскую",
+    "ру́сскую",
+    "краси́вую"
+   ],
+   "must": [
+    "музык"
+   ]
+  },
+  {
+   "ask": "Кого́ вы ча́сто ви́дите?",
+   "uz": "Kimni tez-tez ko'rasiz?",
+   "frame": "Я ча́сто ви́жу ___.",
+   "hints": [
+    "бра́та",
+    "сестру́",
+    "сосе́да",
+    "ма́му и отца́"
+   ],
+   "must": [
+    "виж"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz ofisda tushlik qilyapsiz. Yoningizga hamkasbingiz Viktor keldi va suhbat boshladi.",
+  "you": "Siz: palov yeyapsiz, choy ichyapsiz va do'stingizni kutyapsiz.",
+  "bot": "Ви́ктор, hamkasbingiz",
+  "turns": [
+   {
+    "bot": "До́брый день! Вы обе́даете? Что вы еди́те?",
+    "botUz": "Xayrli kun! Tushlik qilyapsizmi? Nima yeyapsiz?",
+    "task": "Palov yeyayotganingizni va choy ichayotganingizni ayting.",
+    "a": "Я ем плов и пью чай.",
+    "alt": [
+     "Ем плов и пью чай.",
+     "Да, я ем плов и пью чай.",
+     "До́брый день! Я ем плов и пью чай.",
+     "До́брый день! Да, я ем плов и пью чай.",
+     "Я пью чай и ем плов."
+    ],
+    "keys": [
+     "плов",
+     "чай"
+    ]
+   },
+   {
+    "bot": "А я ем ры́бу. Вы лю́бите ры́бу?",
+    "botUz": "Men esa baliq yeyapman. Baliqni yaxshi ko'rasizmi?",
+    "task": "“Yo'q” deng va go'shtni yaxshi ko'rishingizni ayting.",
+    "a": "Нет, я люблю́ мя́со.",
+    "alt": [
+     "Нет, люблю́ мя́со.",
+     "Нет, я мя́со люблю́.",
+     "Нет, я не люблю́ ры́бу. Я люблю́ мя́со.",
+     "Нет, не люблю́. Я люблю́ мя́со.",
+     "Нет, я бо́льше люблю́ мя́со."
+    ],
+    "keys": [
+     "нет",
+     "мясо"
+    ]
+   },
+   {
+    "bot": "Хорошо́. А что вы де́лаете ве́чером?",
+    "botUz": "Yaxshi. Kechqurun nima qilasiz?",
+    "task": "Kechqurun kitob o'qishingizni va musiqa tinglashingizni ayting.",
+    "a": "Ве́чером я чита́ю кни́гу и слу́шаю му́зыку.",
+    "alt": [
+     "Я чита́ю кни́гу и слу́шаю му́зыку.",
+     "Чита́ю кни́гу и слу́шаю му́зыку.",
+     "Я чита́ю кни́ги и слу́шаю му́зыку.",
+     "Ве́чером я чита́ю кни́ги и слу́шаю му́зыку.",
+     "Чита́ю кни́ги и слу́шаю му́зыку.",
+     "Я слу́шаю му́зыку и чита́ю кни́гу.",
+     "Я слу́шаю му́зыку и чита́ю кни́ги.",
+     "Ве́чером я слу́шаю му́зыку и чита́ю кни́гу.",
+     "Ве́чером я слу́шаю му́зыку и чита́ю кни́ги.",
+     "Я ве́чером чита́ю кни́гу и слу́шаю му́зыку.",
+     "Я ве́чером чита́ю кни́ги и слу́шаю му́зыку."
+    ],
+    "keys": [
+     "книг",
+     "музыку"
+    ]
+   },
+   {
+    "bot": "Я то́же люблю́ му́зыку! А вы зна́ете Мади́ну? Она́ учи́тельница.",
+    "botUz": "Men ham musiqani yaxshi ko'raman! Madinani bilasizmi? U o'qituvchi.",
+    "task": "“Ha” deng va uni bilishingizni ayting.",
+    "a": "Да, я её зна́ю.",
+    "alt": [
+     "Да, я зна́ю её.",
+     "Да, зна́ю.",
+     "Да, я зна́ю.",
+     "Да, я зна́ю Мади́ну.",
+     "Да, я её хорошо́ зна́ю.",
+     "Да, я хорошо́ её зна́ю.",
+     "Да, я Мади́ну зна́ю.",
+     "Да, коне́чно, я её зна́ю."
+    ],
+    "keys": [
+     "да",
+     "знаю"
+    ]
+   },
+   {
+    "bot": "О́чень хорошо́! А кого́ вы сейча́с ждёте?",
+    "botUz": "Juda yaxshi! Hozir kimni kutyapsiz?",
+    "task": "Do'stingizni kutayotganingizni ayting.",
+    "a": "Я жду дру́га.",
+    "alt": [
+     "Жду дру́га.",
+     "Дру́га.",
+     "Я дру́га жду.",
+     "Сейча́с я жду дру́га.",
+     "Я сейча́с жду дру́га.",
+     "Я жду моего́ дру́га.",
+     "Я жду своего́ дру́га.",
+     "Я жду подру́гу.",
+     "Жду подру́гу.",
+     "Подру́гу.",
+     "Я жду мою́ подру́гу.",
+     "Я жду свою́ подру́гу."
+    ],
+    "keys": [
+     "друга|подругу"
+    ]
+   },
+   {
+    "bot": "Вы хорошо́ говори́те по-ру́сски!",
+    "botUz": "Siz ruscha yaxshi gapirasiz!",
+    "task": "Rahmat ayting va sizni tushunyaptimi, deb so'rang (“вы” bilan).",
+    "a": "Спаси́бо! Вы меня́ понима́ете?",
+    "alt": [
+     "Спаси́бо! Вы понима́ете меня́?",
+     "Спаси́бо! Вы меня́ хорошо́ понима́ете?",
+     "Спаси́бо! Вы хорошо́ меня́ понима́ете?",
+     "Спаси́бо! А вы меня́ понима́ете?",
+     "Спаси́бо! А вы меня́ хорошо́ понима́ете?",
+     "Спаси́бо! Меня́ понима́ете?",
+     "Большо́е спаси́бо! Вы меня́ понима́ете?"
+    ],
+    "keys": [
+     "меня",
+     "понимаете"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Kuningizni gapirib bering: nima yeysiz va ichasiz, nima o'qiysiz yoki ko'rasiz, kimni ko'rasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va ismingizni ayting",
+   "Ertalab va kunduzi nima yeysiz, nima ichasiz?",
+   "Kechqurun nima o'qiysiz, ko'rasiz yoki tinglaysiz?",
+   "Kimni tez-tez ko'rasiz yoki kutasiz?",
+   "Suhbatdoshingizga savol bering"
+  ],
+  "model": "Приве́т! Я Али́. У́тром я ем ка́ш{у} и пью ко́фе. Днём я рабо́таю на ры́нке и ем плов. Ве́чером я чита́ю кни́г{у} и́ли смотрю́ сериа́л. Я люблю́ му́зык{у} и сейча́с слу́шаю но́в{ую} пе́сн{ю}. Я ча́сто ви́жу сосе́дк{у} О́льг{у}. Она́ {меня́} хорошо́ понима́ет. Сейча́с я до́ма, жду дру́г{а}. А что вы де́лаете ве́чером?",
+  "modelUz": "Salom! Men Aliman. Ertalab bo'tqa yeyman va qahva ichaman. Kunduzi bozorda ishlayman va palov yeyman. Kechqurun kitob o'qiyman yoki serial ko'raman. Musiqani yaxshi ko'raman va hozir yangi qo'shiq tinglayapman. Qo'shnim Olgani tez-tez ko'raman. U meni yaxshi tushunadi. Hozir uydaman, do'stimni kutyapman. Siz kechqurun nima qilasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "-а va -я o'zgardimi? “чита́ю кни́га” emas, чита́ю кни́гу.",
+   "Erkak kishi -а oldimi? “жду друг” emas, жду дру́га.",
+   "я ем, я пью: “я есть”, “я пить” emas."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men musiqa tinglayapman” qanday bo'ladi?",
+   "opts": [
+    "Я слу́шаю му́зыка.",
+    "Я слу́шаю му́зыку.",
+    "Я слу́шаю му́зыке."
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "-ni aytilmasa ham: му́зыка → му́зыку."
+  },
+  {
+   "q": "Мы смо́трим ___.",
+   "opts": [
+    "фильм",
+    "фи́льма",
+    "фи́льму"
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "фильм erkak rodidagi narsa, o'zgarmaydi."
+  },
+  {
+   "q": "Де́ти ждут ___.",
+   "opts": [
+    "учи́тель",
+    "учи́телю",
+    "учи́теля"
+   ],
+   "a": 2,
+   "rule": 3,
+   "why": "O'qituvchi odam. -ь o'rniga -я: учи́теля."
+  },
+  {
+   "q": "Вы зна́ете ___ ма́му?",
+   "opts": [
+    "моя́",
+    "мой",
+    "мою́"
+   ],
+   "a": 2,
+   "rule": 4,
+   "why": "ма́му o'zgardi, oldidagi so'z ham: моя́ → мою́."
+  },
+  {
+   "q": "“Sen meni ko'ryapsanmi?” gapini toping.",
+   "opts": [
+    "Ты я ви́дишь?",
+    "Ты меня́ ви́дишь?",
+    "Ты мой ви́дишь?"
+   ],
+   "a": 1,
+   "rule": 5,
+   "why": "“Meni” = меня́."
+  },
+  {
+   "q": "Оте́ц ___ плов.",
+   "opts": [
+    "ем",
+    "ест",
+    "еди́м"
+   ],
+   "a": 1,
+   "rule": 6,
+   "why": "оте́ц = он, shuning uchun ест."
+  },
+  {
+   "q": "Я ем ___.",
+   "opts": [
+    "ку́рицу",
+    "ку́рица",
+    "ку́рице"
+   ],
+   "a": 0,
+   "rule": 1,
+   "why": "Nimani? ку́рица → ку́рицу."
+  },
+  {
+   "q": "“Ular choy ichyapti” qanday bo'ladi?",
+   "opts": [
+    "Они́ пьёт чай.",
+    "Они́ пью чай.",
+    "Они́ пьют чай."
+   ],
+   "a": 2,
+   "rule": 6,
+   "why": "они́ bilan пьют."
+  },
+  {
+   "q": "Э́то Мади́на. Я ___ хорошо́ зна́ю.",
+   "opts": [
+    "её",
+    "его́",
+    "она́"
+   ],
+   "a": 0,
+   "rule": 5,
+   "why": "Madina ayol: “uni” = её."
+  },
+  {
+   "q": "“Men do'konni va akamni ko'ryapman” gapini toping.",
+   "opts": [
+    "Я ви́жу магази́на и бра́та.",
+    "Я ви́жу магази́н и бра́та.",
+    "Я ви́жу магази́н и брат."
+   ],
+   "a": 1,
+   "rule": 3,
+   "why": "магази́н narsa, o'zgarmaydi. брат odam: бра́та."
+  }
+ ]
+}

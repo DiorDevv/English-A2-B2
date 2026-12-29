@@ -1,0 +1,1724 @@
+{
+ "id": 8,
+ "level": "A1",
+ "title": "Я хочу́ купи́ть",
+ "uz": "Sotib olmoqchiman",
+ "minutes": 45,
+ "goals": [
+  "Nima xohlashingizni aytasiz: хочу́ ко́фе, хочу́ купи́ть ку́ртку",
+  "Ruxsat so'raysiz: Мо́жно приме́рить? Здесь мо́жно рабо́тать?",
+  "Do'kon va kafeda narxni so'raysiz va buyurtma berasiz"
+ ],
+ "intro": {
+  "scene": "Ali kiyim do'konida. U yangi kurtka sotib olmoqchi va sotuvchi bilan gaplashyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Продаве́ц",
+    "ru": "Здра́вствуйте! Что вы хот{и́те} купи́{ть}?",
+    "uz": "Assalomu alaykum! Nima sotib olmoqchisiz?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Здра́вствуйте! Я хоч{у́} купи́{ть} ку́ртку.",
+    "uz": "Assalomu alaykum! Men kurtka sotib olmoqchiman."
+   },
+   {
+    "who": "A",
+    "name": "Продаве́ц",
+    "ru": "Вот хоро́шая чёрная ку́ртка.",
+    "uz": "Mana yaxshi qora kurtka."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "[Мо́жно] приме́ри{ть} {э́ту} ку́ртку?",
+    "uz": "Bu kurtkani kiyib ko'rsam bo'ladimi?"
+   },
+   {
+    "who": "A",
+    "name": "Продаве́ц",
+    "ru": "Коне́чно, [мо́жно]!",
+    "uz": "Albatta, mumkin!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "О́чень хорошо́. Ско́лько сто́ит {э́та} ку́ртка?",
+    "uz": "Juda yaxshi. Bu kurtka qancha turadi?"
+   },
+   {
+    "who": "A",
+    "name": "Продаве́ц",
+    "ru": "Вот цена́.",
+    "uz": "Mana narxi."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Э́то до́рого. Я не мог{у́} её купи́{ть}.",
+    "uz": "Bu qimmat. Men uni sotib ololmayman."
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali “sotib olmoqchiman” ni qanday aytdi?",
+    "opts": [
+     "Я хочу́ купи́ть",
+     "Я купи́ть",
+     "Я хочу́ куплю́"
+    ],
+    "a": 0,
+    "why": "Ikki so'z kerak: хочу́ va -ть bilan tugagan fe'l: хочу́ купи́ть."
+   },
+   {
+    "q": "“Bu kurtkani kiyib ko'rsam bo'ladimi?” gapi qaysi so'z bilan boshlandi?",
+    "opts": [
+     "Хочу́",
+     "Мо́жно",
+     "Не могу́"
+    ],
+    "a": 1,
+    "why": "Ruxsat so'raganda Мо́жно aytiladi. U “mumkinmi? bo'ladimi?” degani."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Xohlayman: хочу́, хо́чешь, хо́чет",
+   "uzbek": {
+    "uz": "qahva xohlay{man}",
+    "ru": "я хоч{у́} ко́фе",
+    "note": "-man = -у, -san = -ешь, -di = -ет. “Biz, siz, ular” bilan и/я chiqadi."
+   },
+   "text": "Хочу́ = xohlayman. Bu fe'l aralash: я, ты, он bilan ч va е (хо́чешь), мы, вы, они́ bilan esa т va и/я (хоти́м, хотя́т). Undan keyin narsa kelsa, 7-darsdagi -ni qoidasi ishlaydi: хочу́ ры́бу, хочу́ чай. Inkor oddiy: Я не хочу́.",
+   "table": {
+    "head": [
+     "Kim?",
+     "хоте́ть (xohlamoq)"
+    ],
+    "rows": [
+     [
+      "я",
+      "хоч{у́}"
+     ],
+     [
+      "ты",
+      "хо́ч{ешь}"
+     ],
+     [
+      "он, она́",
+      "хо́ч{ет}"
+     ],
+     [
+      "мы",
+      "хот{и́м}"
+     ],
+     [
+      "вы",
+      "хот{и́те}"
+     ],
+     [
+      "они́",
+      "хот{я́т}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я хоч{у́} шашлы́к.",
+     "uz": "Men shashlik xohlayman."
+    },
+    {
+     "ru": "Ты хо́ч{ешь} чай?",
+     "uz": "Choy xohlaysanmi?"
+    },
+    {
+     "ru": "Мы не хот{и́м} торт.",
+     "uz": "Biz tort xohlamaymiz."
+    }
+   ],
+   "warn": "“Мы хо́чем”, “они́ хо́чут” deyilmaydi. To'g'risi: мы хоти́м, они́ хотя́т. Urg'uga ham qarang: хочу́, lekin хо́чешь, хо́чет.",
+   "checks": [
+    {
+     "q": "Вы ___ ко́фе?",
+     "opts": [
+      "хо́чете",
+      "хоти́те",
+      "хо́чешь"
+     ],
+     "a": 1,
+     "why": "вы bilan т va и: хоти́те."
+    },
+    {
+     "q": "Мади́на ___ сала́т.",
+     "opts": [
+      "хо́чет",
+      "хочу́",
+      "хотя́т"
+     ],
+     "a": 0,
+     "why": "Madina = она́, shuning uchun хо́чет."
+    }
+   ],
+   "say": {
+    "uz": "Men salat xohlayman.",
+    "a": "Я хочу́ сала́т.",
+    "alt": [
+     "Я сала́т хочу́.",
+     "Хочу́ сала́т.",
+     "Сала́т хочу́."
+    ],
+    "why": "я bilan хочу́. сала́т erkak rodidagi narsa, o'zgarmaydi."
+   }
+  },
+  {
+   "title": "-moqchiman = хочу́ + -ть",
+   "uzbek": {
+    "uz": "sotib ol{moqchiman}",
+    "ru": "хоч{у́} купи́{ть}",
+    "note": "O'zbekchada bitta so'z. Ruschada ikkita: хочу́ va -ть bilan tugagan fe'l."
+   },
+   "text": "Buni люблю́ чита́ть dan bilasiz (5-dars). Faqat хоте́ть odamga qarab o'zgaradi, ikkinchi fe'l -ть da qoladi: он хо́чет купи́ть, мы хоти́м купи́ть. Купи́ть, взять, заказа́ть, посмотре́ть: ishni bir marta qilib bo'lish uchun tayyor so'zlar (sumkani посмотре́ть, lekin filmni uzoq ko'rasiz: смотре́ть). Я хочу́ есть = qornim och, я хочу́ пить = chanqadim.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "sotib ol{moqchiman}",
+      "я хочу́ купи́{ть}"
+     ],
+     [
+      "buyurtma ber{moqchisan}",
+      "ты хо́чешь заказа́{ть}"
+     ],
+     [
+      "dam ol{moqchi}",
+      "он хо́чет отдыха́{ть}"
+     ],
+     [
+      "ishla{moqchi emasmiz}",
+      "мы не хоти́м рабо́та{ть}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я хочу́ купи́{ть} руба́шку.",
+     "uz": "Men ko'ylak sotib olmoqchiman."
+    },
+    {
+     "ru": "Что вы хоти́те заказа́{ть}?",
+     "uz": "Nima buyurtma bermoqchisiz?"
+    },
+    {
+     "ru": "Де́ти хотя́т ес{ть}.",
+     "uz": "Bolalarning qorni och."
+    }
+   ],
+   "warn": "Ikki fe'lni ham o'zgartirish xato: “я хочу́ рабо́таю”. To'g'risi: я хочу́ рабо́тать. So'roqda что boshida turadi: “Вы хоти́те что купи́ть?” emas, Что вы хоти́те купи́ть?",
+   "checks": [
+    {
+     "q": "Я хочу́ ___ су́мку.",
+     "opts": [
+      "купи́ть",
+      "куплю́",
+      "ку́пит"
+     ],
+     "a": 0,
+     "why": "хочу́ dan keyin fe'l -ть shaklida: купи́ть."
+    },
+    {
+     "q": "“U (Ali) uxlamoqchi” qaysi gap?",
+     "opts": [
+      "Он хо́чет спит.",
+      "Он хоте́ть спать.",
+      "Он хо́чет спать."
+     ],
+     "a": 2,
+     "why": "хо́чет odamga mos, спать esa -ть da qoladi."
+    }
+   ],
+   "say": {
+    "uz": "Men non sotib olmoqchiman.",
+    "a": "Я хочу́ купи́ть хлеб.",
+    "alt": [
+     "Я хочу́ хлеб купи́ть.",
+     "Хочу́ купи́ть хлеб.",
+     "Хлеб хочу́ купи́ть.",
+     "Хочу́ хлеб купи́ть."
+    ],
+    "why": "хочу́ + купи́ть. хлеб o'zgarmaydi."
+   }
+  },
+  {
+   "title": "Qila olaman: могу́ + -ть",
+   "uzbek": {
+    "uz": "ishlay ol{aman}",
+    "ru": "мог{у́} рабо́та{ть}",
+    "note": "“Ol” o'rnida мочь fe'li turadi, asosiy fe'l esa -ть da."
+   },
+   "text": "Могу́ = qila olaman. Я va они́ bilan г turadi: могу́, мо́гут. Qolganlarida ж: мо́жешь, мо́жет, мо́жем, мо́жете. Undan keyin yana -ть: могу́ заплати́ть. Yordam so'rash ham shu bilan: Вы мо́жете помо́чь?",
+   "table": {
+    "head": [
+     "Kim?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "я",
+      "мог{у́} рабо́тать"
+     ],
+     [
+      "ты",
+      "мо́ж{ешь} рабо́тать"
+     ],
+     [
+      "он, она́",
+      "мо́ж{ет} рабо́тать"
+     ],
+     [
+      "мы",
+      "мо́ж{ем} рабо́тать"
+     ],
+     [
+      "вы",
+      "мо́ж{ете} рабо́тать"
+     ],
+     [
+      "они́",
+      "мо́г{ут} рабо́тать"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я мог{у́} ждать здесь.",
+     "uz": "Men shu yerda kuta olaman."
+    },
+    {
+     "ru": "Вы мо́ж{ете} помо́{чь}?",
+     "uz": "Yordam bera olasizmi?"
+    },
+    {
+     "ru": "Он не мо́ж{ет} говори́{ть}.",
+     "uz": "U gapira olmaydi."
+    }
+   ],
+   "warn": "“Я мо́жу” deyilmaydi: я могу́. “Они́ мо́жут” ham xato: они́ мо́гут. Помо́чь so'zi -чь bilan tugaydi, bu ham -ть shaklining bir turi.",
+   "checks": [
+    {
+     "q": "Ты ___ ждать?",
+     "opts": [
+      "могу́",
+      "мо́жешь",
+      "мо́гешь"
+     ],
+     "a": 1,
+     "why": "ты bilan г emas, ж: мо́жешь."
+    },
+    {
+     "q": "Они́ не ___ рабо́тать.",
+     "opts": [
+      "мо́жут",
+      "мо́жет",
+      "мо́гут"
+     ],
+     "a": 2,
+     "why": "они́ bilan yana г: мо́гут."
+    }
+   ],
+   "say": {
+    "uz": "Men bugun ishlay olmayman.",
+    "a": "Я сего́дня не могу́ рабо́тать.",
+    "alt": [
+     "Сего́дня я не могу́ рабо́тать.",
+     "Я не могу́ сего́дня рабо́тать.",
+     "Я не могу́ рабо́тать сего́дня.",
+     "Сего́дня не могу́ рабо́тать.",
+     "Не могу́ сего́дня рабо́тать.",
+     "Не могу́ рабо́тать сего́дня."
+    ],
+    "why": "не могу́ + рабо́тать: ikkinchi fe'l o'zgarmaydi."
+   }
+  },
+  {
+   "title": "Mumkinmi? Mumkin emas: мо́жно, нельзя́",
+   "uzbek": {
+    "uz": "kiyib ko'rsam {bo'ladimi}?",
+    "ru": "[Мо́жно] приме́рить?",
+    "note": "O'zbekchada “-sam bo'ladimi?” yoki “mumkinmi?”. Ruschada bitta so'z: мо́жно."
+   },
+   "text": "Мо́жно = mumkin, нельзя́ = mumkin emas. Bu so'zlar o'zgarmaydi va я, ты siz aytiladi, chunki gap bir odam haqida emas, umuman ruxsat haqida. Keyin fe'l -ть da: Здесь мо́жно рабо́тать? Здесь нельзя́ кури́ть.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Ko'rsam bo'ladimi?",
+      "[Мо́жно] посмотре́ть?"
+     ],
+     [
+      "Ha, mumkin.",
+      "Да, [мо́жно]."
+     ],
+     [
+      "Bu yerda chekish mumkin emas.",
+      "Здесь [нельзя́] кури́ть."
+     ],
+     [
+      "Ishlasa bo'ladimi?",
+      "[Мо́жно] рабо́тать?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Мо́жно] посмотре́ть су́мку?",
+     "uz": "Sumkani ko'rsam bo'ladimi?"
+    },
+    {
+     "ru": "Здесь [мо́жно] рабо́тать?",
+     "uz": "Bu yerda ishlasa bo'ladimi?"
+    },
+    {
+     "ru": "На рабо́те [нельзя́] спать.",
+     "uz": "Ishda uxlash mumkin emas."
+    }
+   ],
+   "warn": "“Я мо́жно посмотре́ть?” xato: мо́жно yoniga я qo'yilmaydi. Мо́жно посмотре́ть? deng. “Mumkin emas” ni “не мо́жно” deyish ham xato, buning o'z so'zi bor: нельзя́.",
+   "checks": [
+    {
+     "q": "___ приме́рить пла́тье?",
+     "opts": [
+      "Мо́жно",
+      "Я мо́жно",
+      "Мо́жно я"
+     ],
+     "a": 0,
+     "why": "Ruxsat so'rash: Мо́жно + -ть. я kerak emas."
+    },
+    {
+     "q": "Здесь ___ кури́ть. (mumkin emas)",
+     "opts": [
+      "не мо́жно",
+      "не мо́жет",
+      "нельзя́"
+     ],
+     "a": 2,
+     "why": "“Mumkin emas” = нельзя́."
+    }
+   ],
+   "say": {
+    "uz": "Bu yerda chekish mumkin emas. (кури́ть)",
+    "a": "Здесь нельзя́ кури́ть.",
+    "alt": [
+     "Тут нельзя́ кури́ть.",
+     "Нельзя́ здесь кури́ть.",
+     "Нельзя́ тут кури́ть.",
+     "Кури́ть здесь нельзя́.",
+     "Кури́ть тут нельзя́.",
+     "Здесь кури́ть нельзя́.",
+     "Тут кури́ть нельзя́.",
+     "Нельзя́ кури́ть здесь.",
+     "Нельзя́ кури́ть тут."
+    ],
+    "why": "нельзя́ + -ть, hech qanday я yoki ты kerak emas."
+   }
+  },
+  {
+   "title": "Qahva bersangiz: Мо́жно ко́фе?",
+   "uzbek": {
+    "uz": "suv {bersangiz}",
+    "ru": "[Мо́жно] во́ду?",
+    "note": "O'zbekchada “bersangiz” yoki “bersangiz bo'ladimi?” deymiz. Ruschada “bering” so'zi shart emas."
+   },
+   "text": "Do'kon va kafeda biror narsa so'rash uchun мо́жно dan keyin fe'l emas, narsaning o'zini ayting: Мо́жно ко́фе? Siz shu narsani so'rayapsiz, shuning uchun u -ni shaklida turadi: вода́ → Мо́жно во́ду? Oxiriga пожа́луйста qo'shsangiz, xushmuomala bo'ladi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Hisobni bersangiz.",
+      "[Мо́жно] счёт?"
+     ],
+     [
+      "Menyuni bersangiz.",
+      "[Мо́жно] меню́?"
+     ],
+     [
+      "Suv bersangiz.",
+      "[Мо́жно] во́ду?"
+     ],
+     [
+      "Ruchkangizni bersangiz.",
+      "[Мо́жно] ва́шу ру́чку?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Мо́жно] сала́т и чай, пожа́луйста?",
+     "uz": "Salat va choy bersangiz, iltimos."
+    },
+    {
+     "ru": "[Мо́жно] ры́бу, пожа́луйста?",
+     "uz": "Baliq bersangiz, iltimos."
+    },
+    {
+     "ru": "[Мо́жно] паке́т?",
+     "uz": "Paket bersangiz."
+    }
+   ],
+   "warn": "“Мо́жно вода́?” xato: nimani so'rayapsiz? Suvni, shuning uchun Мо́жно во́ду? Чай, сала́т, счёт esa o'zgarmaydi (7-dars).",
+   "checks": [
+    {
+     "q": "Мо́жно ___, пожа́луйста?",
+     "opts": [
+      "ры́ба",
+      "ры́бу",
+      "ры́бе"
+     ],
+     "a": 1,
+     "why": "Nimani so'rayapsiz? Baliqni: ры́ба → ры́бу."
+    },
+    {
+     "q": "Kafedasiz. “Salat bersangiz” qanday aytiladi?",
+     "opts": [
+      "Я мо́жно сала́т?",
+      "Мо́жно сала́ту?",
+      "Мо́жно сала́т?"
+     ],
+     "a": 2,
+     "why": "Мо́жно + narsaning o'zi. сала́т o'zgarmaydi, я kerak emas."
+    }
+   ],
+   "say": {
+    "uz": "Suv bersangiz, iltimos. (мо́жно)",
+    "a": "Мо́жно во́ду, пожа́луйста?",
+    "alt": [
+     "Мо́жно во́ду?",
+     "Мо́жно воды́?",
+     "Мо́жно воды́, пожа́луйста?",
+     "Пожа́луйста, мо́жно во́ду?",
+     "Мо́жно, пожа́луйста, во́ду?",
+     "Мо́жно мне во́ду, пожа́луйста?",
+     "Мо́жно мне во́ду?",
+     "Во́ду, пожа́луйста."
+    ],
+    "why": "Мо́жно + -ni shakli: вода́ → во́ду, urg'u boshiga o'tadi."
+   }
+  },
+  {
+   "title": "Shu sumka: э́тот, э́та, э́то, э́ту",
+   "uzbek": {
+    "uz": "{bu} sumka, {bu} sumka{ni}",
+    "ru": "{э́та} су́мка, {э́ту} су́мку",
+    "note": "O'zbekchada “bu” o'zgarmaydi. Ruschada yonidagi so'zning rodiga moslashadi."
+   },
+   "text": "“Qaysi biri? Mana shu” deganda: э́тот стол (он), э́та су́мка (она́), э́то пла́тье (оно́), э́ти кни́ги (ko'plik). -ni ma'nosida faqat э́та o'zgaradi: э́та → э́ту. Э́тот (narsa oldida), э́то, э́ти o'sha-o'sha qoladi. Narxni so'rashda tayyor savol: Ско́лько сто́ит э́та су́мка?",
+   "table": {
+    "head": [
+     "Nima?",
+     "Nimani?"
+    ],
+    "rows": [
+     [
+      "{э́тот} телефо́н",
+      "хочу́ {э́тот} телефо́н"
+     ],
+     [
+      "{э́та} су́мка",
+      "хочу́ {э́ту} су́мку"
+     ],
+     [
+      "{э́то} пла́тье",
+      "хочу́ {э́то} пла́тье"
+     ],
+     [
+      "{э́ти} фру́кты",
+      "хочу́ {э́ти} фру́кты"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ско́лько сто́ит {э́тот} телефо́н?",
+     "uz": "Bu telefon qancha turadi?"
+    },
+    {
+     "ru": "Я хочу́ купи́ть {э́ту} кни́гу.",
+     "uz": "Men bu kitobni sotib olmoqchiman."
+    },
+    {
+     "ru": "{Э́та} ку́ртка но́вая.",
+     "uz": "Bu kurtka yangi."
+    }
+   ],
+   "warn": "Э́то су́мка = Bu sumka (nima ekanini aytamiz, э́то o'zgarmaydi). Э́та су́мка = shu sumka (qaysi biri). Shuning uchun “э́то су́мка краси́вая” emas, э́та су́мка краси́вая.",
+   "checks": [
+    {
+     "q": "Ско́лько сто́ит ___ руба́шка?",
+     "opts": [
+      "э́тот",
+      "э́та",
+      "э́ту"
+     ],
+     "a": 1,
+     "why": "руба́шка = она́. Bu yerda -ni yo'q, shuning uchun э́та."
+    },
+    {
+     "q": "Мо́жно посмотре́ть ___ су́мку?",
+     "opts": [
+      "э́ту",
+      "э́та",
+      "э́то"
+     ],
+     "a": 0,
+     "why": "Nimani? Bu sumkani: э́та → э́ту."
+    }
+   ],
+   "say": {
+    "uz": "Men bu ko'ylakni sotib olmoqchiman. (руба́шка)",
+    "a": "Я хочу́ купи́ть э́ту руба́шку.",
+    "alt": [
+     "Я э́ту руба́шку хочу́ купи́ть.",
+     "Э́ту руба́шку я хочу́ купи́ть.",
+     "Я хочу́ э́ту руба́шку купи́ть.",
+     "Хочу́ купи́ть э́ту руба́шку.",
+     "Э́ту руба́шку хочу́ купи́ть.",
+     "Хочу́ э́ту руба́шку купи́ть."
+    ],
+    "why": "-ni: ikkala so'z ham o'zgaradi: э́та → э́ту, руба́шка → руба́шку."
+   }
+  }
+ ],
+ "sets": [
+  "Xohish va ruxsat",
+  "Nima qilamiz?",
+  "Do'konda",
+  "Kafeda"
+ ],
+ "words": [
+  {
+   "ru": "хоте́ть",
+   "uz": "xohlamoq",
+   "g": "v",
+   "set": 1,
+   "form": "я хоч{у́}, ты хо́ч{ешь}, мы хот{и́м}",
+   "ex": {
+    "ru": "Он хо́ч{ет} но́вый телефо́н.",
+    "uz": "U yangi telefon xohlaydi."
+   }
+  },
+  {
+   "ru": "мочь",
+   "uz": "qila olmoq",
+   "g": "v",
+   "set": 1,
+   "form": "я мог{у́}, ты мо́ж{ешь}, они́ мо́г{ут}",
+   "ex": {
+    "ru": "Ты мо́ж{ешь} ждать?",
+    "uz": "Kuta olasanmi?"
+   }
+  },
+  {
+   "ru": "мо́жно",
+   "uz": "mumkin; bo'ladi",
+   "g": "-",
+   "set": 1,
+   "form": "[мо́жно] посмотре́ть",
+   "ex": {
+    "ru": "[Мо́жно] ва́шу ру́чку?",
+    "uz": "Ruchkangizni bersangiz bo'ladimi?"
+   }
+  },
+  {
+   "ru": "нельзя́",
+   "uz": "mumkin emas",
+   "g": "-",
+   "set": 1,
+   "form": "[нельзя́] опа́здывать",
+   "ex": {
+    "ru": "Здесь [нельзя́] гро́мко говори́ть.",
+    "uz": "Bu yerda baland ovozda gapirish mumkin emas."
+   }
+  },
+  {
+   "ru": "коне́чно",
+   "uz": "albatta (“kaneshna” deb o'qiladi)",
+   "g": "-",
+   "set": 1,
+   "form": "коне́чно, [мо́жно]",
+   "ex": {
+    "ru": "Да, коне́чно!",
+    "uz": "Ha, albatta!"
+   }
+  },
+  {
+   "ru": "кури́ть",
+   "uz": "chekmoq",
+   "g": "v",
+   "set": 1,
+   "form": "нельзя́ кури́{ть}",
+   "ex": {
+    "ru": "В больни́це нельзя́ кури́{ть}.",
+    "uz": "Shifoxonada chekish mumkin emas."
+   }
+  },
+  {
+   "ru": "помо́чь",
+   "uz": "yordam bermoq",
+   "g": "v",
+   "set": 1,
+   "form": "мо́жете помо́{чь}",
+   "ex": {
+    "ru": "Я могу́ помо́{чь}.",
+    "uz": "Men yordam bera olaman."
+   }
+  },
+  {
+   "ru": "купи́ть",
+   "uz": "sotib olmoq",
+   "g": "v",
+   "set": 2,
+   "form": "хочу́ купи́{ть}",
+   "ex": {
+    "ru": "Мы хоти́м купи́{ть} маши́ну.",
+    "uz": "Biz mashina sotib olmoqchimiz."
+   }
+  },
+  {
+   "ru": "взять",
+   "uz": "olmoq (bir marta)",
+   "g": "v",
+   "set": 2,
+   "form": "мо́жно взя{ть}",
+   "ex": {
+    "ru": "Мо́жно взя{ть} э́тот журна́л?",
+    "uz": "Bu jurnalni olsam bo'ladimi?"
+   }
+  },
+  {
+   "ru": "заказа́ть",
+   "uz": "buyurtma bermoq",
+   "g": "v",
+   "set": 2,
+   "form": "хочу́ заказа́{ть}",
+   "ex": {
+    "ru": "Я хочу́ заказа́{ть} шашлы́к.",
+    "uz": "Men shashlik buyurtma bermoqchiman."
+   }
+  },
+  {
+   "ru": "заплати́ть",
+   "uz": "to'lamoq, pul to'lamoq",
+   "g": "v",
+   "set": 2,
+   "form": "могу́ заплати́{ть}",
+   "ex": {
+    "ru": "Где мо́жно заплати́{ть}?",
+    "uz": "Qayerda to'lasa bo'ladi?"
+   }
+  },
+  {
+   "ru": "посмотре́ть",
+   "uz": "ko'rib olmoq, bir qarab ko'rmoq",
+   "g": "v",
+   "set": 2,
+   "form": "мо́жно посмотре́{ть}",
+   "ex": {
+    "ru": "Мо́жно посмотре́{ть} меню́?",
+    "uz": "Menyuni ko'rsam bo'ladimi?"
+   }
+  },
+  {
+   "ru": "приме́рить",
+   "uz": "kiyib ko'rmoq",
+   "g": "v",
+   "set": 2,
+   "form": "хочу́ приме́ри{ть}",
+   "ex": {
+    "ru": "Она́ хо́чет приме́ри{ть} пла́тье.",
+    "uz": "U ko'ylakni kiyib ko'rmoqchi."
+   }
+  },
+  {
+   "ru": "ско́лько сто́ит?",
+   "uz": "qancha turadi?",
+   "g": "-",
+   "set": 3,
+   "form": "ско́лько сто́ит {э́тот} сыр?",
+   "ex": {
+    "ru": "Ско́лько сто́ит {э́та} ры́ба?",
+    "uz": "Bu baliq qancha turadi?"
+   }
+  },
+  {
+   "ru": "цена́",
+   "uz": "narx",
+   "g": "f",
+   "set": 3,
+   "form": "хоро́шая цена́",
+   "ex": {
+    "ru": "Кака́я цена́?",
+    "uz": "Narxi qanday?"
+   }
+  },
+  {
+   "ru": "до́рого",
+   "uz": "qimmat",
+   "g": "-",
+   "set": 3,
+   "form": "о́чень до́рого",
+   "ex": {
+    "ru": "Э́то о́чень до́рого.",
+    "uz": "Bu juda qimmat."
+   }
+  },
+  {
+   "ru": "ку́ртка",
+   "uz": "kurtka",
+   "g": "f",
+   "set": 3,
+   "form": "хочу́ {э́ту} ку́ртку",
+   "ex": {
+    "ru": "{Э́та} ку́ртка хоро́шая.",
+    "uz": "Bu kurtka yaxshi."
+   }
+  },
+  {
+   "ru": "руба́шка",
+   "uz": "ko'ylak (erkaklarniki)",
+   "g": "f",
+   "set": 3,
+   "form": "хочу́ {э́ту} руба́шку",
+   "ex": {
+    "ru": "Мой брат хо́чет бе́лую руба́шку.",
+    "uz": "Akam oq ko'ylak xohlaydi."
+   }
+  },
+  {
+   "ru": "пла́тье",
+   "uz": "ko'ylak (ayollarniki)",
+   "g": "n",
+   "set": 3,
+   "form": "хочу́ {э́то} пла́тье",
+   "ex": {
+    "ru": "{Э́то} пла́тье о́чень краси́вое.",
+    "uz": "Bu ko'ylak juda chiroyli."
+   }
+  },
+  {
+   "ru": "разме́р",
+   "uz": "o'lcham, razmer",
+   "g": "m",
+   "set": 3,
+   "form": "{э́тот} разме́р",
+   "ex": {
+    "ru": "Како́й э́то разме́р?",
+    "uz": "Bu qaysi razmer?"
+   }
+  },
+  {
+   "ru": "паке́т",
+   "uz": "paket, xaltacha",
+   "g": "m",
+   "set": 3,
+   "form": "[мо́жно] паке́т",
+   "ex": {
+    "ru": "[Мо́жно] паке́т, пожа́луйста?",
+    "uz": "Paket bersangiz, iltimos."
+   }
+  },
+  {
+   "ru": "сала́т",
+   "uz": "salat",
+   "g": "m",
+   "set": 4,
+   "form": "[мо́жно] сала́т",
+   "ex": {
+    "ru": "Мы хоти́м заказа́ть сала́т.",
+    "uz": "Biz salat buyurtma bermoqchimiz."
+   }
+  },
+  {
+   "ru": "шашлы́к",
+   "uz": "shashlik, kabob",
+   "g": "m",
+   "set": 4,
+   "form": "хочу́ шашлы́к",
+   "ex": {
+    "ru": "Здесь хоро́ший шашлы́к.",
+    "uz": "Bu yerda shashlik yaxshi."
+   }
+  },
+  {
+   "ru": "торт",
+   "uz": "tort",
+   "g": "m",
+   "set": 4,
+   "form": "хочу́ {э́тот} торт",
+   "ex": {
+    "ru": "Де́ти хотя́т торт.",
+    "uz": "Bolalar tort xohlaydi."
+   }
+  },
+  {
+   "ru": "счёт",
+   "uz": "hisob (kafeda)",
+   "g": "m",
+   "set": 4,
+   "form": "[мо́жно] счёт",
+   "ex": {
+    "ru": "[Мо́жно] счёт, пожа́луйста?",
+    "uz": "Hisobni bersangiz, iltimos."
+   }
+  },
+  {
+   "ru": "официа́нт",
+   "uz": "ofitsiant",
+   "g": "m",
+   "set": 4,
+   "form": "наш официа́нт",
+   "ex": {
+    "ru": "Где наш официа́нт?",
+    "uz": "Ofitsiantimiz qayerda?"
+   }
+  },
+  {
+   "ru": "сто́лик",
+   "uz": "stol (kafeda)",
+   "g": "m",
+   "set": 4,
+   "form": "{э́тот} сто́лик",
+   "ex": {
+    "ru": "Мо́жно {э́тот} сто́лик?",
+    "uz": "Shu stolga o'tirsak bo'ladimi?"
+   }
+  },
+  {
+   "ru": "горя́чий",
+   "uz": "issiq (ovqat, choy)",
+   "g": "-",
+   "set": 4,
+   "form": "горя́чий чай",
+   "ex": {
+    "ru": "Я хочу́ горя́чий суп.",
+    "uz": "Men issiq sho'rva xohlayman."
+   }
+  },
+  {
+   "ru": "холо́дный",
+   "uz": "sovuq",
+   "g": "-",
+   "set": 4,
+   "form": "холо́дная вода́",
+   "ex": {
+    "ru": "Мо́жно холо́дную во́ду?",
+    "uz": "Sovuq suv bersangiz bo'ladimi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "Bo'sh joyga mos keladigan shaklni tanlang.",
+   "items": [
+    {
+     "q": "Мы ___ чай.",
+     "opts": [
+      "хо́чем",
+      "хоти́м",
+      "хотя́т"
+     ],
+     "a": 1,
+     "why": "мы bilan т va и: хоти́м."
+    },
+    {
+     "q": "Я ___ заплати́ть здесь.",
+     "opts": [
+      "могу́",
+      "мо́жет",
+      "мо́жу"
+     ],
+     "a": 0,
+     "why": "я bilan г: могу́."
+    },
+    {
+     "q": "Он хо́чет ___ пла́тье.",
+     "opts": [
+      "ку́пит",
+      "куплю́",
+      "купи́ть"
+     ],
+     "a": 2,
+     "why": "хо́чет dan keyin -ть: купи́ть."
+    },
+    {
+     "q": "В больни́це ___ кури́ть. (mumkin emas)",
+     "opts": [
+      "мо́жно",
+      "нельзя́"
+     ],
+     "a": 1,
+     "why": "Shifoxonada chekish mumkin emas: нельзя́."
+    },
+    {
+     "q": "Ско́лько сто́ит ___ торт?",
+     "opts": [
+      "э́та",
+      "э́ту",
+      "э́тот"
+     ],
+     "a": 2,
+     "why": "торт = он, shuning uchun э́тот."
+    },
+    {
+     "q": "Я хочу́ взять ___ кни́гу.",
+     "opts": [
+      "э́ту",
+      "э́та",
+      "э́тот"
+     ],
+     "a": 0,
+     "why": "кни́гу o'zgardi, э́та ham: э́ту."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Ты хо́ч___ ко́фе?",
+     "a": "ешь",
+     "full": "Ты хо́чешь ко́фе?",
+     "why": "ты bilan -ешь: хо́чешь."
+    },
+    {
+     "q": "Они́ хот___ заказа́ть плов.",
+     "a": "я́т",
+     "full": "Они́ хотя́т заказа́ть плов.",
+     "why": "они́ bilan: хотя́т."
+    },
+    {
+     "q": "Вы мо́ж___ помо́чь?",
+     "a": "ете",
+     "full": "Вы мо́жете помо́чь?",
+     "why": "вы bilan -ете: мо́жете."
+    },
+    {
+     "q": "Мо́жно посмотре́___ меню́?",
+     "a": "ть",
+     "full": "Мо́жно посмотре́ть меню́?",
+     "why": "мо́жно dan keyin fe'l -ть shaklida."
+    },
+    {
+     "q": "Мо́жно приме́рить э́т___ руба́шку?",
+     "a": "у",
+     "full": "Мо́жно приме́рить э́ту руба́шку?",
+     "why": "руба́шку oldida э́та → э́ту."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Berilgan gapni yangi odam yoki yangi ma'noga moslab, to'liq yozing.",
+   "items": [
+    {
+     "q": "Я хочу́ спать. → Мы ...",
+     "uz": "Biz uxlamoqchimiz.",
+     "a": "Мы хоти́м спать.",
+     "alt": [],
+     "why": "Faqat birinchi fe'l o'zgaradi: хоти́м. спать o'sha-o'sha."
+    },
+    {
+     "q": "Я могу́ ждать. → Она́ ...",
+     "uz": "U kuta oladi.",
+     "a": "Она́ мо́жет ждать.",
+     "alt": [],
+     "why": "она́ bilan мо́жет."
+    },
+    {
+     "q": "Я рабо́таю. → Я хочу́ ...",
+     "uz": "Men ishlamoqchiman.",
+     "a": "Я хочу́ рабо́тать.",
+     "alt": [
+      "Хочу́ рабо́тать."
+     ],
+     "why": "хочу́ dan keyin -ть: рабо́тать."
+    },
+    {
+     "q": "э́та ку́ртка → Мо́жно посмотре́ть ...?",
+     "uz": "Bu kurtkani ko'rsam bo'ladimi?",
+     "a": "Мо́жно посмотре́ть э́ту ку́ртку?",
+     "alt": [
+      "Мо́жно э́ту ку́ртку посмотре́ть?"
+     ],
+     "why": "-ni: э́ту ку́ртку."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz nima sotib olmoqchisiz?",
+     "a": "Что вы хоти́те купи́ть?",
+     "alt": [
+      "Вы что хоти́те купи́ть?"
+     ],
+     "extra": [
+      "хо́чет"
+     ],
+     "why": "Savol so'zi boshida, вы bilan хоти́те."
+    },
+    {
+     "uz": "Bu yerda ishlasa bo'ladimi?",
+     "a": "Здесь мо́жно рабо́тать?",
+     "alt": [
+      "Мо́жно здесь рабо́тать?",
+      "Мо́жно рабо́тать здесь?",
+      "Рабо́тать здесь мо́жно?",
+      "Здесь рабо́тать мо́жно?"
+     ],
+     "extra": [
+      "я"
+     ],
+     "why": "мо́жно yoniga я qo'yilmaydi."
+    },
+    {
+     "uz": "Bu ko'ylak qancha turadi?",
+     "a": "Ско́лько сто́ит э́то пла́тье?",
+     "alt": [
+      "Э́то пла́тье ско́лько сто́ит?",
+      "Ско́лько э́то пла́тье сто́ит?"
+     ],
+     "extra": [
+      "э́та"
+     ],
+     "why": "пла́тье = оно́, shuning uchun э́то."
+    },
+    {
+     "uz": "U bugun ishlay olmaydi.",
+     "a": "Он сего́дня не мо́жет рабо́тать.",
+     "alt": [
+      "Сего́дня он не мо́жет рабо́тать.",
+      "Он не мо́жет сего́дня рабо́тать.",
+      "Он не мо́жет рабо́тать сего́дня."
+     ],
+     "extra": [
+      "могу́"
+     ],
+     "why": "он bilan мо́жет, не undan oldin turadi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Мо́жно горя́чий чай?",
+     "uz": "Issiq choy bersangiz bo'ladimi?",
+     "alt": []
+    },
+    {
+     "a": "Я не хочу́ торт.",
+     "uz": "Men tort xohlamayman.",
+     "alt": []
+    },
+    {
+     "a": "Э́та руба́шка о́чень краси́вая.",
+     "uz": "Bu ko'ylak juda chiroyli.",
+     "alt": []
+    },
+    {
+     "a": "Вы мо́жете помо́чь?",
+     "uz": "Yordam bera olasizmi?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Do'kon yoki kafedasiz. Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu telefon qancha turadi?",
+     "a": "Ско́лько сто́ит э́тот телефо́н?",
+     "alt": [
+      "А ско́лько сто́ит э́тот телефо́н?",
+      "Э́тот телефо́н ско́лько сто́ит?",
+      "Ско́лько э́тот телефо́н сто́ит?"
+     ],
+     "why": "Tayyor savol: Ско́лько сто́ит? телефо́н = он: э́тот."
+    },
+    {
+     "uz": "Kurtkani kiyib ko'rsam bo'ladimi?",
+     "a": "Мо́жно приме́рить ку́ртку?",
+     "alt": [
+      "Мо́жно ку́ртку приме́рить?",
+      "Ку́ртку мо́жно приме́рить?",
+      "Мо́жно мне приме́рить ку́ртку?",
+      "Мо́жно приме́рить э́ту ку́ртку?",
+      "Могу́ я приме́рить ку́ртку?",
+      "Я могу́ приме́рить ку́ртку?",
+      "Могу́ приме́рить ку́ртку?",
+      "Мо́жно поме́рить ку́ртку?",
+      "Мо́жно поме́рить э́ту ку́ртку?"
+     ],
+     "why": "Мо́жно + -ть, keyin -ni: ку́ртку."
+    },
+    {
+     "uz": "Biz palov buyurtma bermoqchimiz.",
+     "a": "Мы хоти́м заказа́ть плов.",
+     "alt": [
+      "Мы плов хоти́м заказа́ть.",
+      "Мы хоти́м плов заказа́ть.",
+      "Хоти́м заказа́ть плов."
+     ],
+     "why": "мы хоти́м + заказа́ть."
+    },
+    {
+     "uz": "Hisobni bersangiz, iltimos. (мо́жно)",
+     "a": "Мо́жно счёт, пожа́луйста?",
+     "alt": [
+      "Мо́жно счёт?",
+      "Пожа́луйста, мо́жно счёт?",
+      "Счёт, пожа́луйста.",
+      "Мо́жно, пожа́луйста, счёт?",
+      "Счёт мо́жно, пожа́луйста?",
+      "Счёт мо́жно?",
+      "Мо́жно наш счёт, пожа́луйста?"
+     ],
+     "why": "Мо́жно + narsaning o'zi. Xushmuomala buyurtma shunday aytiladi."
+    },
+    {
+     "uz": "Bu juda qimmat.",
+     "a": "Э́то о́чень до́рого.",
+     "alt": [
+      "О́чень до́рого.",
+      "Э́то сли́шком до́рого."
+     ],
+     "why": "Narx haqida: до́рого. -dir kabi so'z kerak emas."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar va bugungi so'zlar birga.",
+   "items": [
+    {
+     "uz": "Ofitsiant kafeda ishlaydi.",
+     "a": "Официа́нт рабо́тает в кафе́.",
+     "alt": [
+      "Официа́нт в кафе́ рабо́тает.",
+      "В кафе́ рабо́тает официа́нт.",
+      "Официа́нтка рабо́тает в кафе́."
+     ],
+     "why": "кафе́ hech qachon o'zgarmaydi: в кафе́."
+    },
+    {
+     "uz": "Bu mening yangi kurtkam.",
+     "a": "Э́то моя́ но́вая ку́ртка.",
+     "alt": [
+      "Вот моя́ но́вая ку́ртка."
+     ],
+     "why": "Nima ekanini aytyapmiz: э́то o'zgarmaydi. ку́ртка = она́: моя́ но́вая."
+    },
+    {
+     "uz": "Bolalar tort yeyapti.",
+     "a": "Де́ти едя́т торт.",
+     "alt": [
+      "Де́ти торт едя́т.",
+      "Де́ти сейча́с едя́т торт.",
+      "Сейча́с де́ти едя́т торт.",
+      "Ребя́та едя́т торт."
+     ],
+     "why": "Де́ти = они́: едя́т. торт o'zgarmaydi."
+    },
+    {
+     "uz": "Men sovuq suv ichaman.",
+     "a": "Я пью холо́дную во́ду.",
+     "alt": [
+      "Я холо́дную во́ду пью.",
+      "Пью холо́дную во́ду.",
+      "Холо́дную во́ду пью."
+     ],
+     "why": "-ni: холо́дная вода́ → холо́дную во́ду."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я хочу́ купи́{ть} су́мку.",
+     "uz": "Men sumka sotib olmoqchiman.",
+     "add": "nima qilmoqchisiz?",
+     "alt": [
+      "Я хочу́ су́мку купи́ть."
+     ]
+    },
+    {
+     "ru": "Я хочу́ купи́{ть} {э́ту} су́мку.",
+     "uz": "Men bu sumkani sotib olmoqchiman.",
+     "add": "qaysi sumkani? (mana shu)",
+     "alt": [
+      "Я хочу́ э́ту су́мку купи́ть.",
+      "Я э́ту су́мку хочу́ купи́ть."
+     ]
+    },
+    {
+     "ru": "Я хочу́ купи́{ть} {э́ту} чёрную су́мку.",
+     "uz": "Men bu qora sumkani sotib olmoqchiman.",
+     "add": "rangi qanday?",
+     "alt": [
+      "Я хочу́ э́ту чёрную су́мку купи́ть.",
+      "Я э́ту чёрную су́мку хочу́ купи́ть."
+     ]
+    },
+    {
+     "ru": "Я хочу́ купи́{ть} {э́ту} чёрную су́мку, но э́то до́рого.",
+     "uz": "Men bu qora sumkani sotib olmoqchiman, lekin bu qimmat.",
+     "add": "narxi-chi? (lekin = но)",
+     "alt": [
+      "Я хочу́ купи́ть э́ту чёрную су́мку, но до́рого.",
+      "Я хочу́ купи́ть э́ту чёрную су́мку, но э́то о́чень до́рого.",
+      "Я хочу́ э́ту чёрную су́мку купи́ть, но э́то до́рого.",
+      "Я хочу́ купи́ть э́ту чёрную су́мку, но она́ дорога́я."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "[Мо́жно] ко́фе?",
+     "uz": "Qahva bersangiz bo'ladimi?",
+     "add": "nima so'raysiz?",
+     "alt": [
+      "Ко́фе мо́жно?"
+     ]
+    },
+    {
+     "ru": "[Мо́жно] ко́фе и сала́т?",
+     "uz": "Qahva va salat bersangiz bo'ladimi?",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Мо́жно сала́т и ко́фе?"
+     ]
+    },
+    {
+     "ru": "[Мо́жно] ко́фе и сала́т, пожа́луйста?",
+     "uz": "Qahva va salat bersangiz, iltimos.",
+     "add": "xushmuomala so'z (iltimos)",
+     "alt": [
+      "Мо́жно сала́т и ко́фе, пожа́луйста?",
+      "Мо́жно, пожа́луйста, ко́фе и сала́т?",
+      "Пожа́луйста, мо́жно ко́фе и сала́т?"
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! [Мо́жно] ко́фе и сала́т, пожа́луйста?",
+     "uz": "Assalomu alaykum! Qahva va salat bersangiz, iltimos.",
+     "add": "gapni nima bilan boshlaysiz? (salom)",
+     "alt": [
+      "Здра́вствуйте! Мо́жно сала́т и ко́фе, пожа́луйста?",
+      "До́брый день! Мо́жно сала́т и ко́фе, пожа́луйста?",
+      "До́брый день! Мо́жно ко́фе и сала́т, пожа́луйста?",
+      "Здра́вствуйте! Мо́жно, пожа́луйста, ко́фе и сала́т?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я хоч{у́} спа{ть}.",
+     "uz": "Men uxlamoqchiman.",
+     "add": "nima qilmoqchisiz?",
+     "alt": []
+    },
+    {
+     "ru": "Я о́чень хоч{у́} спа{ть}.",
+     "uz": "Men juda uxlamoqchiman.",
+     "add": "qanchalik? (juda)",
+     "alt": [
+      "Я хочу́ о́чень спать.",
+      "О́чень хочу́ спать."
+     ]
+    },
+    {
+     "ru": "Я о́чень хоч{у́} спа{ть} и не мог{у́} рабо́та{ть}.",
+     "uz": "Men juda uxlamoqchiman va ishlay olmayman.",
+     "add": "yana nima? (ishlay olmayman)",
+     "alt": [
+      "Я не могу́ рабо́тать и о́чень хочу́ спать.",
+      "Я о́чень хочу́ спать и рабо́тать не могу́.",
+      "Я о́чень хочу́ спать, я не могу́ рабо́тать."
+     ]
+    },
+    {
+     "ru": "Сего́дня я о́чень хоч{у́} спа{ть} и не мог{у́} рабо́та{ть}.",
+     "uz": "Bugun men juda uxlamoqchiman va ishlay olmayman.",
+     "add": "qachon?",
+     "alt": [
+      "Я сего́дня о́чень хочу́ спать и не могу́ рабо́тать.",
+      "Я о́чень хочу́ спать и не могу́ сего́дня рабо́тать.",
+      "Я о́чень хочу́ спать и не могу́ рабо́тать сего́дня.",
+      "Сего́дня я не могу́ рабо́тать и о́чень хочу́ спать."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы хоти́те де́лать сего́дня ве́чером?",
+   "uz": "Bugun kechqurun nima qilmoqchisiz?",
+   "frame": "Сего́дня ве́чером я хочу́ ___.",
+   "hints": [
+    "чита́ть кни́гу",
+    "смотре́ть фильм",
+    "отдыха́ть до́ма"
+   ],
+   "must": [
+    "хочу"
+   ]
+  },
+  {
+   "ask": "Что вы хоти́те купи́ть?",
+   "uz": "Nima sotib olmoqchisiz?",
+   "frame": "Я хочу́ купи́ть ___.",
+   "hints": [
+    "но́вый телефо́н",
+    "ку́ртку",
+    "кварти́ру в це́нтре"
+   ],
+   "must": [
+    "купи"
+   ]
+  },
+  {
+   "ask": "Вы в кафе́. Что вы хоти́те заказа́ть?",
+   "uz": "Siz kafedasiz. Nima buyurtma bermoqchisiz?",
+   "frame": "Я хочу́ заказа́ть ___.",
+   "hints": [
+    "ко́фе и торт",
+    "шашлы́к и сала́т",
+    "горя́чий суп"
+   ],
+   "must": [
+    "хочу"
+   ]
+  },
+  {
+   "ask": "Вы мо́жете рабо́тать ве́чером?",
+   "uz": "Kechqurun ishlay olasizmi?",
+   "frame": "Ве́чером я ___.",
+   "hints": [
+    "могу́ рабо́тать до́ма",
+    "могу́ рабо́тать в о́фисе",
+    "не могу́ рабо́тать"
+   ],
+   "must": [
+    "мог"
+   ]
+  },
+  {
+   "ask": "Что нельзя́ де́лать на рабо́те?",
+   "uz": "Ishda nima qilish mumkin emas?",
+   "frame": "На рабо́те нельзя́ ___.",
+   "hints": [
+    "спать",
+    "кури́ть",
+    "гро́мко говори́ть"
+   ],
+   "must": [
+    "нельзя"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz kafedasiz. Ofitsiant yoningizga keldi. Ovqat buyurtma bering, narxini so'rang va hisobni oling.",
+  "you": "Siz: palov va salat xohlaysiz, issiq choy ichasiz.",
+  "bot": "Официа́нт, kafeda",
+  "turns": [
+   {
+    "bot": "До́брый день! Вот ваш сто́лик. Что вы хоти́те заказа́ть?",
+    "botUz": "Xayrli kun! Mana sizning stolingiz. Nima buyurtma bermoqchisiz?",
+    "task": "Palov va salat buyurtma bermoqchi ekaningizni ayting.",
+    "a": "Я хочу́ заказа́ть плов и сала́т.",
+    "alt": [
+     "Хочу́ заказа́ть плов и сала́т.",
+     "Я хочу́ плов и сала́т.",
+     "Хочу́ плов и сала́т.",
+     "Плов и сала́т, пожа́луйста.",
+     "Мо́жно плов и сала́т?",
+     "Мо́жно плов и сала́т, пожа́луйста?",
+     "До́брый день! Я хочу́ заказа́ть плов и сала́т.",
+     "До́брый день! Мо́жно плов и сала́т?",
+     "Я хочу́ сала́т и плов.",
+     "Я хочу́ заказа́ть сала́т и плов.",
+     "Сала́т и плов, пожа́луйста."
+    ],
+    "keys": [
+     "плов",
+     "салат"
+    ]
+   },
+   {
+    "bot": "Хорошо́. А что вы хоти́те пить?",
+    "botUz": "Yaxshi. Nima ichmoqchisiz?",
+    "task": "“Мо́жно” bilan issiq choy so'rang.",
+    "a": "Мо́жно горя́чий чай?",
+    "alt": [
+     "Мо́жно горя́чий чай, пожа́луйста?",
+     "Горя́чий чай, пожа́луйста.",
+     "Горя́чий чай.",
+     "Хочу́ горя́чий чай.",
+     "Я хочу́ горя́чий чай.",
+     "Хочу́ пить горя́чий чай.",
+     "Я хочу́ пить горя́чий чай.",
+     "Мо́жно, пожа́луйста, горя́чий чай?"
+    ],
+    "keys": [
+     "горячий",
+     "чай"
+    ]
+   },
+   {
+    "bot": "Коне́чно! А вот торт. Он о́чень хоро́ший.",
+    "botUz": "Albatta! Mana tort ham bor. U juda yaxshi.",
+    "task": "Tort qancha turishini so'rang.",
+    "a": "Ско́лько сто́ит торт?",
+    "alt": [
+     "А ско́лько сто́ит торт?",
+     "Ско́лько сто́ит э́тот торт?",
+     "А ско́лько сто́ит э́тот торт?",
+     "Ско́лько он сто́ит?",
+     "А ско́лько он сто́ит?",
+     "Ско́лько сто́ит?",
+     "А ско́лько сто́ит?",
+     "Торт ско́лько сто́ит?",
+     "А торт ско́лько сто́ит?"
+    ],
+    "keys": [
+     "сколько"
+    ]
+   },
+   {
+    "bot": "Вот меню́, а вот цена́.",
+    "botUz": "Mana menyu, mana narxi.",
+    "task": "Bu qimmatligini va tort xohlamasligingizni ayting.",
+    "a": "Э́то до́рого. Я не хочу́ торт.",
+    "alt": [
+     "До́рого. Я не хочу́ торт.",
+     "Э́то до́рого. Не хочу́ торт.",
+     "Э́то о́чень до́рого. Я не хочу́ торт.",
+     "О́чень до́рого. Я не хочу́ торт.",
+     "Э́то до́рого. Я не хочу́.",
+     "Э́то до́рого. Я не хочу́ э́тот торт.",
+     "Э́то до́рого. Торт не хочу́.",
+     "Э́то до́рого. Я торт не хочу́."
+    ],
+    "keys": [
+     "дорого",
+     "не"
+    ]
+   },
+   {
+    "bot": "Хорошо́, я понима́ю. Вот ваш плов, сала́т и чай.",
+    "botUz": "Yaxshi, tushunaman. Mana palovingiz, salatingiz va choyingiz.",
+    "task": "Rahmat ayting va bu yerda ishlasa bo'ladimi, deb so'rang.",
+    "a": "Спаси́бо! Здесь мо́жно рабо́тать?",
+    "alt": [
+     "Спаси́бо! А здесь мо́жно рабо́тать?",
+     "Спаси́бо! Мо́жно здесь рабо́тать?",
+     "Спаси́бо! Мо́жно рабо́тать здесь?",
+     "Спаси́бо! Тут мо́жно рабо́тать?",
+     "Спаси́бо! А тут мо́жно рабо́тать?",
+     "Спаси́бо! Мо́жно тут рабо́тать?",
+     "Большо́е спаси́бо! Здесь мо́жно рабо́тать?"
+    ],
+    "keys": [
+     "можно",
+     "работать"
+    ]
+   },
+   {
+    "bot": "Коне́чно, мо́жно. Вы хоти́те ко́фе?",
+    "botUz": "Albatta, mumkin. Qahva xohlaysizmi?",
+    "task": "“Yo'q, rahmat” deng va hisobni so'rang.",
+    "a": "Нет, спаси́бо. Мо́жно счёт?",
+    "alt": [
+     "Нет, спаси́бо. Мо́жно счёт, пожа́луйста?",
+     "Нет, спаси́бо. Счёт, пожа́луйста.",
+     "Нет, спаси́бо. А мо́жно счёт?",
+     "Нет, спаси́бо, я не хочу́. Мо́жно счёт?",
+     "Нет, я не хочу́. Мо́жно счёт?",
+     "Спаси́бо, нет. Мо́жно счёт?",
+     "Нет. Мо́жно счёт?",
+     "Нет, спаси́бо. Я хочу́ заплати́ть. Мо́жно счёт?"
+    ],
+    "keys": [
+     "нет",
+     "счет"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "O'zingizni avval do'konda, keyin kafeda deb tasavvur qiling: nima xohlaysiz, nima so'raysiz? Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va nima sotib olmoqchi ekaningizni ayting",
+   "Narsani ko'rish yoki kiyib ko'rish uchun ruxsat so'rang",
+   "Narxini so'rang: qimmatmi? Sotib ola olasizmi?",
+   "Kafeda ovqat va ichimlik buyurtma bering",
+   "Hisobni so'rang"
+  ],
+  "model": "Здра́вствуйте! Я хоч{у́} купи́{ть} ку́ртку. [Мо́жно] посмотре́{ть} {э́ту} чёрную ку́ртку? Спаси́бо! [Мо́жно] её приме́ри{ть}? О́чень хорошо́! Ско́лько сто́ит {э́та} ку́ртка? Э́то до́рого, я не мог{у́} её купи́{ть}. А сейча́с я в кафе́. До́брый день! Я хоч{у́} заказа́{ть} плов и сала́т. [Мо́жно] горя́чий чай? Спаси́бо! [Мо́жно] счёт, пожа́луйста?",
+  "modelUz": "Assalomu alaykum! Men kurtka sotib olmoqchiman. Bu qora kurtkani ko'rsam bo'ladimi? Rahmat! Uni kiyib ko'rsam bo'ladimi? Juda yaxshi! Bu kurtka qancha turadi? Bu qimmat, men uni sotib ololmayman. Hozir esa kafedaman. Xayrli kun! Men palov va salat buyurtma bermoqchiman. Issiq choy bersangiz bo'ladimi? Rahmat! Hisobni bersangiz, iltimos.",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "хочу́ va могу́ dan keyin -ть bormi? “хочу́ рабо́таю” emas, хочу́ рабо́тать.",
+   "мо́жно yonida я yo'qmi? “я мо́жно” emas, Мо́жно?",
+   "-ni bo'lsa э́ту: хочу́ купи́ть э́ту ку́ртку. -ni bo'lmasa э́та: Ско́лько сто́ит э́та ку́ртка?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Biz choy xohlaymiz” qanday bo'ladi?",
+   "opts": [
+    "Мы хо́чем чай.",
+    "Мы хоти́м чай.",
+    "Мы хотя́т чай."
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "мы bilan хоти́м."
+  },
+  {
+   "q": "Я хочу́ ___ шашлы́к.",
+   "opts": [
+    "заказа́ть",
+    "закажу́",
+    "зака́жет"
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "хочу́ dan keyin fe'l -ть shaklida."
+  },
+  {
+   "q": "Они́ не ___ ждать.",
+   "opts": [
+    "могу́",
+    "мо́жут",
+    "мо́гут"
+   ],
+   "a": 2,
+   "rule": 3,
+   "why": "они́ bilan г: мо́гут."
+  },
+  {
+   "q": "Ruxsat so'rayapsiz. Qaysi savol to'g'ri?",
+   "opts": [
+    "Я мо́жно посмотре́ть?",
+    "Мо́жно посмотре́ть?",
+    "Мо́жно смотрю́?"
+   ],
+   "a": 1,
+   "rule": 4,
+   "why": "Мо́жно + -ть, я siz."
+  },
+  {
+   "q": "Я хочу́ купи́ть ___ су́мку.",
+   "opts": [
+    "э́та",
+    "э́то",
+    "э́ту"
+   ],
+   "a": 2,
+   "rule": 6,
+   "why": "су́мку o'zgardi, э́та ham: э́ту."
+  },
+  {
+   "q": "Kafeda suv so'rayapsiz. Qaysi gap to'g'ri?",
+   "opts": [
+    "Мо́жно во́ду?",
+    "Мо́жно вода́?",
+    "Я мо́жно во́ду?"
+   ],
+   "a": 0,
+   "why": "Мо́жно + -ni shakli, я siz: вода́ → во́ду.",
+   "rule": 5
+  },
+  {
+   "q": "“Ofisda chekish mumkin emas” gapini toping.",
+   "opts": [
+    "В о́фисе не мо́жно кури́ть.",
+    "В о́фисе не могу́ кури́ть.",
+    "В о́фисе нельзя́ кури́ть."
+   ],
+   "a": 2,
+   "rule": 4,
+   "why": "“Mumkin emas” = нельзя́."
+  },
+  {
+   "q": "Mashinaning narxini so'rayapsiz. Qaysi gap to'g'ri?",
+   "opts": [
+    "Ско́лько сто́ит э́та маши́на?",
+    "Ско́лько сто́ит э́ту маши́ну?",
+    "Ско́лько сто́ит э́тот маши́на?"
+   ],
+   "a": 0,
+   "rule": 6,
+   "why": "маши́на = она́ va bu yerda -ni yo'q: э́та маши́на."
+  },
+  {
+   "q": "“U (Madina) dam olmoqchi” qanday bo'ladi?",
+   "opts": [
+    "Она́ хо́чет отдыха́ет.",
+    "Она́ хо́чет отдыха́ть.",
+    "Она́ хоте́ть отдыха́ть."
+   ],
+   "a": 1,
+   "rule": 2,
+   "why": "Birinchi fe'l odamga mos, ikkinchisi -ть da."
+  },
+  {
+   "q": "Вы ___ помо́чь?",
+   "opts": [
+    "мо́жет",
+    "мо́гут",
+    "мо́жете"
+   ],
+   "a": 2,
+   "rule": 3,
+   "why": "вы bilan мо́жете."
+  }
+ ]
+}
