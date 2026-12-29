@@ -45,14 +45,14 @@
    {
     "who": "B",
     "name": "Али́",
-    "ru": "А когда́ вы отдыха́ете?",
-    "uz": "Qachon dam olasiz?"
+    "ru": "А когда́ ты отдыха́ешь?",
+    "uz": "Qachon dam olasan?"
    },
    {
     "who": "A",
     "name": "О́льга",
-    "ru": "[В] суббо́т{у} и [в] воскресе́нье. А вы?",
-    "uz": "Shanba va yakshanba kuni. Siz-chi?"
+    "ru": "[В] суббо́т{у} и [в] воскресе́нье. А ты?",
+    "uz": "Shanba va yakshanba kuni. Sen-chi?"
    },
    {
     "who": "B",

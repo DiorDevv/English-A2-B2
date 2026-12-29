@@ -171,7 +171,7 @@
      "uz": "Qayerga? -ga qo'shimchasi",
      "rule": "в/на + tushum; иду́",
      "can": "Qayerga ketayotganingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 14,
@@ -179,7 +179,7 @@
      "uz": "Avtobusda qatnayman",
      "rule": "идти́, ходи́ть, е́хать, е́здить",
      "can": "Yo'lni va nimada borishingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 15,
@@ -187,7 +187,7 @@
      "uz": "-dan va -ning qo'shimchalari",
      "rule": "Qaratqich kelishigi",
      "can": "Qayerdanligingizni va narsa kimniki ekanini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 16,
@@ -195,7 +195,7 @@
      "uz": "Ertaga ishlayman",
      "rule": "Kelasi zamon: бу́ду + fe'l",
      "can": "Ertangi rejangizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 17,
@@ -203,7 +203,7 @@
      "uz": "Qilardim va qilib bo'ldim",
      "rule": "Fe'lning ikki turi",
      "can": "Ish tugadimi yoki shunchaki qilindimi, farqini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 18,
@@ -211,7 +211,7 @@
      "uz": "Qilib qo'yaman",
      "rule": "Tugallangan kelasi zamon",
      "can": "Va'da berasiz va uchrashuvga kelishasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 19,
@@ -219,7 +219,7 @@
      "uz": "Bering, ayting",
      "rule": "Buyruq va iltimos",
      "can": "Iltimos qilasiz va yo'l so'raysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 20,
@@ -227,7 +227,7 @@
      "uz": "Menga kerak, akamga qo'ng'iroq qilaman",
      "rule": "Jo'nalish kelishigi",
      "can": "Nima kerakligi va nima yoqishini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 21,
