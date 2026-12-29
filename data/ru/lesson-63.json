@@ -27,8 +27,8 @@
    {
     "who": "A",
     "name": "А́нна",
-    "ru": "“Фи́рма, рабо́та{ющая} в Ташке́нте, откры́ла о́фис в Москве́”.",
-    "uz": "“Toshkentda ishlayotgan firma Moskvada ofis ochdi”."
+    "ru": "“Фи́рма, рабо́та{ющая} в Ташке́нте, откры́ла но́вый о́фис в Москве́”.",
+    "uz": "“Toshkentda ishlayotgan firma Moskvada yangi ofis ochdi”."
    },
    {
     "who": "B",
@@ -57,8 +57,8 @@
    {
     "who": "B",
     "name": "Али́",
-    "ru": "Тогда́ расскажу́ сестре́ про́сто: мы откры́ли о́фис!",
-    "uz": "Unda opamga oddiy aytaman: biz ofis ochdik!"
+    "ru": "Тогда́ расскажу́ сестре́ про́сто: мы откры́ли но́вый о́фис!",
+    "uz": "Unda opamga oddiy aytaman: biz yangi ofis ochdik!"
    }
   ],
   "find": [
@@ -129,7 +129,7 @@
      "uz": "Shu yerda ishlaydigan erkak mening qo'shnim."
     },
     {
-     "ru": "Студе́нты, жив{у́щие} здесь, пло́тят ме́ньше.",
+     "ru": "Студе́нты, жив{у́щие} здесь, пла́тят ме́ньше.",
      "uz": "Shu yerda yashaydigan talabalar kamroq to'laydi."
     }
    ],
@@ -546,7 +546,7 @@
    "ru": "сообща́ть",
    "uz": "xabar bermoq",
    "g": "v",
-   "form": "jufti сообщи́ть: сообщу́, сообщи́шь",
+   "form": "bir marta сообщи́ть: сообщу́, сообщи́шь",
    "set": 1,
    "ex": {
     "ru": "Нам сра́зу сообщи́ли об э́том.",
@@ -557,7 +557,7 @@
    "ru": "опубликова́ть",
    "uz": "e'lon qilmoq",
    "g": "v",
-   "form": "опублику́ю, опублику́ешь; jufti публикова́ть",
+   "form": "опублику́ю, опублику́ешь; har safar: публикова́ть",
    "set": 1,
    "ex": {
     "ru": "Газе́та опубликова́ла его́ письмо́.",
@@ -711,7 +711,7 @@
    "ru": "поги́бнуть",
    "uz": "halok bo'lmoq",
    "g": "v",
-   "form": "поги́б, поги́бла, поги́бли; jufti погиба́ть",
+   "form": "поги́б, поги́бла, поги́бли; har safar: погиба́ть",
    "set": 3,
    "ex": {
     "ru": "К сча́стью, никто́ не поги́б.",
@@ -733,7 +733,7 @@
    "ru": "увели́читься",
    "uz": "ko'paymoq",
    "g": "v",
-   "form": "увели́чится; jufti увели́чиваться",
+   "form": "увели́чится; har safar: увели́чиваться",
    "set": 4,
    "ex": {
     "ru": "Число́ тури́стов увели́чилось.",
@@ -744,7 +744,7 @@
    "ru": "сни́зиться",
    "uz": "pasaymoq",
    "g": "v",
-   "form": "сни́зится; jufti снижа́ться",
+   "form": "сни́зится; har safar: снижа́ться",
    "set": 4,
    "ex": {
     "ru": "Це́ны на биле́ты сни́зились.",
@@ -1396,7 +1396,8 @@
     ],
     "keys": [
      "вчера|сегодня|ночью|утром|вечером|понедельник|воскресенье|субботу|пятницу|прошлой|недавно|назад|знаю|помню|только что|позавчера"
-    ]
+    ],
+    "son": true
    },
    {
     "bot": "Вот как! И что ты об э́том ду́маешь?",
@@ -1531,8 +1532,8 @@
    "Sizning fikringiz va sababi",
    "Suhbatdoshga savol"
   ],
-  "model": "Вчера́ А́нна показа́ла мне но́вость на са́йте. Там пи́шут о на́шей фи́рме! Сообща́ют, [что] мы откры́ли о́фис в Москве́. На откры́тие прие́хал дире́ктор, [кото́рый] обы́чно рабо́тает в Ташке́нте. Он отве́тил на вопро́сы журнали́стов. [Когда́] его́ спроси́ли о пла́нах, он сказа́л, что фи́рма растёт. За год число́ клие́нтов увели́чилось в два ра́за. Коне́чно, не всё в статье́ пра́вда. Наприме́р, пи́шут, что у нас рабо́тает сто челове́к, а нас то́лько со́рок. Поэ́тому я всегда́ проверя́ю исто́чник. Но в це́лом э́то хоро́шая но́вость. [Когда́] я прочита́л статью́, я сра́зу позвони́л сестре́. А каки́е но́вости чита́ете вы?",
-  "modelUz": "Kecha Anna menga saytdagi yangilikni ko'rsatdi. U yerda firmamiz haqida yozishyapti! Moskvada ofis ochganimizni xabar qilishyapti. Ochilishga odatda Toshkentda ishlaydigan direktor kelibdi. U jurnalistlarning savollariga javob berdi. Undan rejalar haqida so'rashganda, u firma o'sib borayotganini aytdi. Bir yilda mijozlar soni ikki baravar ko'paydi. Albatta, maqolada hammasi rost emas. Masalan, bizda yuz kishi ishlaydi deb yozishyapti, biz esa atigi qirq kishimiz. Shuning uchun men doim manbani tekshiraman. Lekin umuman bu yaxshi yangilik. Maqolani o'qigach, darrov opamga qo'ng'iroq qildim. Siz qanday yangiliklarni o'qiysiz?",
+  "model": "Вчера́ А́нна показа́ла мне но́вость на са́йте. Там пи́шут о на́шей фи́рме! Сообща́ют, [что] мы откры́ли но́вый о́фис в Москве́. На откры́тие прие́хал дире́ктор, [кото́рый] обы́чно рабо́тает в Ташке́нте. Он отве́тил на вопро́сы журнали́стов. [Когда́] его́ спроси́ли о пла́нах, он сказа́л, что фи́рма растёт. За год число́ клие́нтов увели́чилось в два ра́за. Коне́чно, не всё в статье́ пра́вда. Наприме́р, пи́шут, что у нас рабо́тает сто челове́к, а нас то́лько со́рок. Поэ́тому я всегда́ проверя́ю исто́чник. Но в це́лом э́то хоро́шая но́вость. [Когда́] я прочита́л статью́, я сра́зу позвони́л сестре́. А каки́е но́вости чита́ете вы?",
+  "modelUz": "Kecha Anna menga saytdagi yangilikni ko'rsatdi. U yerda firmamiz haqida yozishyapti! Moskvada yangi ofis ochganimizni xabar qilishyapti. Ochilishga odatda Toshkentda ishlaydigan direktor kelibdi. U jurnalistlarning savollariga javob berdi. Undan rejalar haqida so'rashganda, u firma o'sib borayotganini aytdi. Bir yilda mijozlar soni ikki baravar ko'paydi. Albatta, maqolada hammasi rost emas. Masalan, bizda yuz kishi ishlaydi deb yozishyapti, biz esa atigi qirq kishimiz. Shuning uchun men doim manbani tekshiraman. Lekin umuman bu yaxshi yangilik. Maqolani o'qigach, darrov opamga qo'ng'iroq qildim. Siz qanday yangiliklarni o'qiysiz?",
   "rounds": [
    60,
    45,

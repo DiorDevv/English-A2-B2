@@ -612,7 +612,7 @@
      "uz": "Agar bilganimda edi",
      "rule": "е́сли бы + -л, … бы + -л",
      "can": "Bo'lmagan ishni, afsus va orzuni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 50,
@@ -621,7 +621,7 @@
      "uz": "Majbur bo'ldim, ko'nglim tusayapti",
      "rule": "мне пришло́сь, хо́чется, везёт + -ть",
      "can": "Nega majbur bo'lganingizni va ko'nglingiz nima xohlashini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 51,
@@ -630,7 +630,7 @@
      "uz": "Qancha ko'p bo'lsa, shuncha yaxshi",
      "rule": "чем …, тем …; всё лу́чше",
      "can": "Tanlovingizni solishtirib, batafsil tushuntirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 52,
@@ -639,7 +639,7 @@
      "uz": "Keling, uchrashuvni ko'chiraylik",
      "rule": "перенести́ на, отмени́ть, пло́хо слы́шно",
      "can": "Telefonda uchrashuvni ko'chirasiz yoki bekor qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 53,
@@ -648,7 +648,7 @@
      "uz": "Yomg'ir tufayli, do'stim sharofati bilan",
      "rule": "из-за + -а, благодаря́ + -у, несмотря́ на",
      "can": "Nega shunday bo'lganini bitta gapda tushuntirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 54,
@@ -657,7 +657,7 @@
      "uz": "Bir haftada va bir haftaga",
      "rule": "за, на, к, с … до, уже́ + muddat",
      "can": "Ish qancha davom etgani va qachonga tayyor bo'lishini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 55,
@@ -666,7 +666,7 @@
      "uz": "Shifokorda va sartaroshxonada",
      "rule": "бо́льно + -ть; хочу́ постри́чься",
      "can": "Qabulga yozilasiz, shikoyatingizni va qanday soch olishni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 56,
@@ -675,7 +675,7 @@
      "uz": "Gapirish sinovi: ta'tildan keyin",
      "rule": "49-55-darslar takrori",
      "can": "Ta'til, telefon va shifokor suhbatini o'zingiz olib borasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 57,
@@ -684,7 +684,7 @@
      "uz": "Yugurdi, suzdi, aylanib o'tdi",
      "rule": "бежа́ть / бе́гать, плыть / пла́вать; об-, с-",
      "can": "Safar va harakatni batafsil aytib berasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 58,
@@ -693,7 +693,7 @@
      "uz": "Ya'ni, go'yo",
      "rule": "то есть, как бу́дто, для того́ что́бы",
      "can": "Fikringizni boshqacha qilib tushuntirasiz va aniqlashtirib so'raysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 59,
@@ -702,7 +702,7 @@
      "uz": "Ikki do'stim bilan, hammada",
      "rule": "двух, двум, двумя́; все, всех, всем",
      "can": "Son va “hamma” bilan har qanday gapni tuzasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 60,
@@ -711,7 +711,7 @@
      "uz": "Bankda: kredit va ro'yxatdan o'tish",
      "rule": "под проце́нт, на год, по па́спорту",
      "can": "Bank va idorada shartlarni so'rab, hujjat topshirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 61,
@@ -720,7 +720,7 @@
      "uz": "Hammasi qilingan",
      "rule": "сде́лан, постро́ен, откры́т; стро́ится",
      "can": "Nima qilingan va nima qilinmaganini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 62,
@@ -729,7 +729,7 @@
      "uz": "Ishdagi tortishuv",
      "rule": "вме́сто того́ что́бы; дава́йте так",
      "can": "Ishdagi nizoni xotirjam gapirib hal qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 63,
@@ -738,7 +738,7 @@
      "uz": "Yangiliklarni o'qiymiz",
      "rule": "рабо́тающий, сде́ланный, чита́я = кото́рый, когда́",
      "can": "Yangilikni o'qib tushunasiz va oddiy gap bilan aytib berasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 64,
@@ -747,7 +747,7 @@
      "uz": "Aytishlaricha...",
      "rule": "говоря́т, что; ли; что́бы; я́кобы",
      "can": "Eshitgan gap, savol va iltimosni yetkazasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 65,
@@ -756,7 +756,7 @@
      "uz": "Oxirigacha o'qidim, qaytadan qildim",
      "rule": "до-, пере-, за-, по-",
      "can": "Ishni oxirigacha, qaytadan yoki birdan qilganingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 66,
@@ -765,7 +765,7 @@
      "uz": "Menimcha...",
      "rule": "счита́ю, во-пе́рвых, допу́стим",
      "can": "Bahsda dalil keltirasiz, e'tiroz bildirasiz va kelishasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 67,
@@ -774,7 +774,7 @@
      "uz": "Hamdardman! Tabriklayman!",
      "rule": "поздравля́ю с, жела́ю + -а, сочу́вствую + -у",
      "can": "Qayg'u va quvonchda to'g'ri so'z aytasiz, uzoq hikoya qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 68,
@@ -783,7 +783,7 @@
      "uz": "Erkin gaplashamiz",
      "rule": "B1 yakuni",
      "can": "Istalgan kundalik mavzuda tayyorgarliksiz gaplashasiz",
-     "ready": false
+     "ready": true
     }
    ]
   }

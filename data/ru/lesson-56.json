@@ -139,7 +139,7 @@
      "why": "Yordam bergan va “-ga” shakli: благодаря́ врачу́."
     },
     {
-     "q": "Мы пошли́ гуля́ть ___ плоху́ю пого́ду.",
+     "q": "Мы пошли́ гуля́ть, ___ плоху́ю пого́ду.",
      "opts": [
       "несмотря́ на",
       "из-за",
@@ -173,7 +173,7 @@
     "ru": "[на] неде́л{ю}, [за] неде́л{ю}",
     "note": "52, 54 va 55-darslar bitta jadvalda."
    },
-   "text": "Vaqt so'zi bir xil, ma'noni oldidagi kichik so'z beradi. O'zbekcha qo'shimchaga qarang: -ga bo'lsa на, -da bo'lsa за, -dan beri bo'lsa уже́. Qo'shimcha bo'lmasa, ruschada ham bo'lak yo'q. “Shanbaga tayyor” esa к bilan.",
+   "text": "Vaqt so'zi bir xil, ma'noni oldidagi kichik so'z beradi. O'zbekcha qo'shimchaga qarang: -ga bo'lsa на, -da bo'lsa за, -dan beri bo'lsa уже́. Qo'shimcha bo'lmasa, ruschada ham predlog yo'q. “Shanbaga tayyor” esa к bilan.",
    "table": {
     "head": [
      "Savol",
@@ -261,7 +261,7 @@
     "ru": "мн{е} [пришло́сь], я [бы]",
     "note": "49, 50 va 55-darslar: kimda мне, kimda я?"
    },
-   "text": "Holat sizga o'zi “kelgan” bo'lsa, мне deysiz va fe'l -ть shaklida turadi: xohish, majburiyat, omad, og'riq. Xayolda esa siz o'zingiz ish qilasiz: я, ikkala tomonda бы va o'tgan zamon.",
+   "text": "Holat sizga o'zi “kelgan” bo'lsa, мне deysiz va fe'l -ть shaklida turadi: xohish, majburiyat, omad, og'riq. Xayolda esa siz o'zingiz ish qilasiz: я, ikkala tomonda бы va -л shakli.",
    "table": {
     "head": [
      "Ma'nosi",
@@ -320,7 +320,7 @@
       "бу́дем ходи́ть"
      ],
      "a": 1,
-     "why": "Xayol: ikkala tomonda бы va o'tgan zamon."
+     "why": "Xayol: ikkala tomonda бы va -л shakli."
     }
    ],
    "say": {
@@ -344,7 +344,7 @@
     "ru": "[чем] ра́ньше, [тем] деше́вле",
     "note": "51 va 55-darslar: hammasida “-roq” shakli."
    },
-   "text": "Beshta qolipning hammasida “-roq” so'z o'zgarmaydi, faqat oldiga bo'lak qo'shiladi. Birinchisida чем … тем juft yuradi. Farq ikki baravar bo'lsa в два ра́за, sal bo'lsa по-. Tanlab bo'lgach, sababini ham ayting: потому́ что.",
+   "text": "Beshta qolipning hammasida “-roq” so'z o'zgarmaydi, faqat oldiga kichik so'z yoki по- qo'shiladi. Birinchisida чем … тем juft yuradi. Farq ikki baravar bo'lsa в два ра́за, sal bo'lsa по-. Tanlab bo'lgach, sababini ham ayting: потому́ что.",
    "table": {
     "head": [
      "Ma'nosi",
@@ -1143,7 +1143,8 @@
      ],
      "keys": [
       "отлично|нормально|хорошо|неплохо|плохо|море|дома|горах|горы|деревн|недел|дней|дня|отдыхал|отдыхали|ездили"
-     ]
+     ],
+     "son": true
     },
     {
      "bot": "Поня́тно. А что вам понра́вилось бо́льше всего́?",
@@ -1319,7 +1320,8 @@
      ],
      "keys": [
       "понедельник|вторник|среду|четверг|пятницу|субботу|неделе|завтра|послезавтра"
-     ]
+     ],
+     "son": true
     },
     {
      "bot": "Алло́? Алло́? Вас пло́хо слы́шно, связь прерыва́ется!",
@@ -1341,7 +1343,8 @@
      ],
      "keys": [
       "перезвон|напишу|выйду|подождите|трубку|теперь|слышите"
-     ]
+     ],
+     "son": true
     },
     {
      "bot": "Тепе́рь хорошо́ слы́шно. Я согла́сен, э́то вре́мя мне подхо́дит. А где встре́тимся?",
@@ -1422,7 +1425,8 @@
      ],
      "keys": [
       "голова|болит|болят|больно|боль|кружится|тошнит|температур|кашель|насморк|беспокоит"
-     ]
+     ],
+     "son": true
     },
     {
      "bot": "Поня́тно. А как вы ду́маете, из-за чего́ э́то?",
@@ -1476,7 +1480,8 @@
      ],
      "keys": [
       "постараюсь|могу|смогу|попробую|конечно|хорошо|работ|трудно|дня|отчет"
-     ]
+     ],
+     "son": true
     },
     {
      "bot": "Гла́вное, бо́льше отдыха́йте. Вот лека́рство, принима́йте его́ два ра́за в день.",

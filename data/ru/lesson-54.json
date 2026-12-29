@@ -133,7 +133,7 @@
      "uz": "U yerda yarim yil yashadim."
     }
    ],
-   "warn": "“Я прочита́л кни́гу два часа́” xato: natija fe'li davomni aytmaydi. Davom bo'lsa: чита́л два часа́.",
+   "warn": "“Я прочита́л кни́гу два часа́” xato: natija so'zi davomni aytmaydi. Davom bo'lsa: чита́л два часа́.",
    "checks": [
     {
      "q": "Вчера́ мы ныря́ли ___.",
@@ -167,7 +167,7 @@
      "Мы пла́вали и ныря́ли три часа́ в суббо́ту.",
      "В суббо́ту мы купа́лись и ныря́ли три часа́."
     ],
-    "why": "Davom etgan ish: jarayon fe'li + три часа́, predlogsiz."
+    "why": "Davom etgan ish: jarayon so'zi + три часа́, predlogsiz."
    }
   },
   {
@@ -175,9 +175,9 @@
    "uzbek": {
     "uz": "bir hafta{da} qildim",
     "ru": "сде́лал [за] неде́л{ю}",
-    "note": "Har safargi ishda jarayon fe'li ham keladi: Обы́чно я дохожу́ за де́сять мину́т."
+    "note": "Har safargi ishda jarayon so'zi ham keladi: Обы́чно я дохожу́ за де́сять мину́т."
    },
-   "text": "Ish tugadi va unga qancha vaqt ketganini aytsangiz, за qo'yiladi. O'zbekchada bu “-da”: bir haftada, bir soatda. Natija bor, shuning uchun bir martalik ishda natija fe'li keladi: сде́лал, прочита́л, дошёл.",
+   "text": "Ish tugadi va unga qancha vaqt ketganini aytsangiz, за qo'yiladi. O'zbekchada bu “-da”: bir haftada, bir soatda. Natija bor, shuning uchun bir martalik ishda natija so'zi keladi: сде́лал, прочита́л, дошёл.",
    "table": {
     "head": [
      "Davom etdi",
@@ -232,7 +232,7 @@
       "убра́ли"
      ],
      "a": 2,
-     "why": "за два дня va наконе́ц: ish tugadi, natija fe'li убра́ли."
+     "why": "за два дня va наконе́ц: ish tugadi, natija so'zi убра́ли."
     }
    ],
    "say": {
@@ -705,7 +705,7 @@
    "ru": "понра́виться",
    "uz": "yoqib qolmoq",
    "g": "v",
-   "form": "он понра́вился, она́ понра́вилась; jufti нра́виться",
+   "form": "он понра́вился, она́ понра́вилась; doim: нра́виться",
    "set": 3,
    "ex": {
     "ru": "Мне о́чень понра́вилось мо́ре.",
@@ -749,7 +749,7 @@
    "ru": "подгото́вить",
    "uz": "tayyorlamoq (hujjat, reja)",
    "g": "v",
-   "form": "я подгото́влю; jufti гото́вить",
+   "form": "я подгото́влю; har safar: гото́вить",
    "set": 4,
    "ex": {
     "ru": "Я подгото́влю докуме́нты [к] утр{у́}.",
@@ -925,7 +925,7 @@
       "Я прочита́л за неде́лю э́ту кни́гу.",
       "Я прочита́ла за неде́лю э́ту кни́гу."
      ],
-     "why": "Tugadi: natija fe'li va за неде́лю."
+     "why": "Tugadi: natija so'zi va за неде́лю."
     },
     {
      "q": "Она́ начала́ рабо́тать здесь год наза́д. → Она́ рабо́тает здесь уже́ ...",
@@ -1381,7 +1381,8 @@
     ],
     "keys": [
      "недел|день|дня|дней|вчера|сегодня|месяц|давно|недавно|позавчера"
-    ]
+    ],
+    "son": true
    },
    {
     "bot": "А я здесь уже́ три дня. Вам нра́вится э́то ме́сто?",
@@ -1483,7 +1484,8 @@
     ],
     "keys": [
      "воскрес|понедел|вторник|сред|четверг|пятниц|суббот|конц|завтра|месяц|недел|уезжа|уеду|дня|дней"
-    ]
+    ],
+    "son": true
    },
    {
     "bot": "Я живу́ в Ташке́нте. Дава́йте встре́тимся там по́сле о́тпуска!",
@@ -1531,7 +1533,7 @@
   ],
   "watch": [
    "Keldim, bordim + muddat: на неде́лю. За неде́лю emas.",
-   "Tugatdim, o'rgandim: за два дня, natija fe'li bilan.",
+   "Tugatdim, o'rgandim: за два дня, natija so'zi bilan.",
    "Hali davom etyaptimi? уже́ пять лет рабо́тает, рабо́тал emas."
   ]
  },
@@ -1555,7 +1557,7 @@
     "подгото́вить"
    ],
    "a": 0,
-   "why": "весь ве́чер = davom etgan ish, jarayon fe'li.",
+   "why": "весь ве́чер = davom etgan ish, jarayon so'zi.",
    "rule": 1
   },
   {
@@ -1577,7 +1579,7 @@
     "Я гото́вил час."
    ],
    "a": 0,
-   "why": "-da = за, natija fe'li bilan.",
+   "why": "-da = за, natija so'zi bilan.",
    "rule": 2
   },
   {
