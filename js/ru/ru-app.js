@@ -132,8 +132,12 @@ const RuApp=(function(){
     RuLesson.mount(root(),lesson,{
       step:r.step,
       onStep(step){if(open&&STEPS.includes(step)&&step!==open.step){open.step=step;location.hash=lessonHash(open.id,step)}},
-      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title} yoki null; onExit('next') o'shanga, onExit() bosh sahifaga */
-      next(){const n=RuHome.after(course,RuState.summary(),r.id);return n?{id:n.id,label:RuHome.label(n.id),title:n.title}:null},
+      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title} yoki null (keyingi darajada bo'lsa level:'A2' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
+      next(){
+        const n=RuHome.after(course,RuState.summary(),r.id);if(!n)return null;
+        const at=RuHome.stageAt(course,n.id);
+        return{id:n.id,label:RuHome.label(n.id),title:n.title,...(at!==RuHome.stageAt(course,r.id)?{level:course.stages[at].id}:{})};
+      },
       onExit(to){const n=to==='next'&&RuHome.after(course,RuState.summary(),r.id);go(n?lessonHash(n.id):'#bosh')}
     });
     first=false;

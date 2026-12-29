@@ -14,8 +14,10 @@ vm.runInNewContext(readFileSync(new URL('js/ru/ru-check.js', ROOT), 'utf8'), box
 const R = box.window.RuCheck;
 const setOf = s => new Set(s.trim().split(/\s+/));
 
-/* Dars tartibi: 0a, 0b, 1, 2 ... */
-const rank = id => id === '0a' ? -1 : id === '0b' ? 0 : Number(id);
+/* Dars tartibi course.json dan (hamma daraja ketma-ket). Unda hali yo'q darslar (yozilayotgan daraja) oxirida, raqami bo'yicha */
+const listed = (() => { try { return JSON.parse(readFileSync(new URL('course.json', DIR), 'utf8')).stages.flatMap(s => s.lessons || []).map(l => String(l.id)); } catch (e) { console.log(`! course.json o'qilmadi: ${e.message}`); return ['0a', '0b']; } })();
+const order = [...listed, ...Array.from({ length: 99 }, (_, i) => String(i + 1)).filter(id => !listed.includes(id))];
+const rank = id => order.indexOf(String(id));
 const lessons = readdirSync(DIR).filter(f => /^lesson-.+\.json$/.test(f)).flatMap(f => {
   try { return [JSON.parse(readFileSync(new URL(f, DIR), 'utf8'))]; } catch (e) { console.log(`! ${f}: JSON o'qilmadi (${e.message})`); return []; }
 }).sort((a, b) => rank(a.id) - rank(b.id));
@@ -95,7 +97,7 @@ function russian(l) {
   return out;
 }
 /* Gaplarga bo'linadi, ruxsat etilgan iboralar olib tashlanadi */
-const phraseRe = PHRASES.map(([from, p]) => [from, new RegExp(`(?<=^| )${p}(?= |$)`, 'g')]);
+const phraseRe = PHRASES.map(([from, p]) => [from ? rank(from) : 0, new RegExp(`(?<=^| )${p}(?= |$)`, 'g')]);
 function sentences(l) {
   const n = rank(l.id);
   return russian(l).flatMap(({ at, s }) => s.split(/[.!?…;:→/()«»“”"\n]+|\s[—–=]\s/).filter(x => /[а-яё]/i.test(x)).map(raw => {
@@ -180,7 +182,7 @@ const headWords = w => R.clean(w.ru).split(/[/,(]/).map(norm).filter(Boolean).sl
 
 const known = new Vocabulary(), taught = new Map();
 PHRASES.filter(([from]) => !from).forEach(([, p]) => known.add(p));
-let previous = -2;
+let previous = -1;
 for (const l of lessons) {
   const show = chosen.includes(l), n = rank(l.id), again = [];
   (l.words || []).forEach(w => headWords(w).forEach(h => {
@@ -207,8 +209,8 @@ for (const l of lessons) {
     });
     if (l.id === '0a') continue; // alifbo darsida faqat alohida so'zlar o'qiladi
     const hits = accusative(t);
-    for (const [from, name, re, sure] of RULES) if (n < from) for (const m of t.match(re) || []) if (!sure || sure(m)) hits.push([from, name, m]);
-    for (const [from, name, m] of hits) if (n < from) {
+    for (const [from, name, re, sure] of RULES) if (n < rank(from)) for (const m of t.match(re) || []) if (!sure || sure(m)) hits.push([from, name, m]);
+    for (const [from, name, m] of hits) if (n < rank(from)) {
       const key = `${name} — ${from}-dars`, e = early.get(key) || early.set(key, []).get(key);
       if (!e.some(x => x.m === m)) e.push({ m, at });
     }

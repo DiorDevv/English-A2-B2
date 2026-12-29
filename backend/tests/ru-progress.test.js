@@ -113,6 +113,12 @@ describe('/ru/progress', () => {
     expect(db.writes).toEqual([]);
   });
 
+  it('A1, A2 va B1 ning hamma javobi (0a, 0b, 1-80, darsiga 120 ta) sig\'adi', async () => {
+    const a = Object.fromEntries(Array.from({ length: 120 }, (_, i) => [`mashq.${i % 8}.${i}`, ['3', T, 1, 2, '2026-12-30']]));
+    const lessons = Object.fromEntries(['0a', '0b', ...Array.from({ length: 80 }, (_, i) => i + 1)].map(id => [id, { s: ['natija', 0, T], a, b: [90, T], f: [90, T], k: [90, T] }]));
+    expect((await post({ data: { lessons }, rev: 0 })).body).toEqual({ rev: 1 });
+  });
+
   it('chegaradan katta natija 400', async () => {
     const a = Object.fromEntries(Array.from({ length: 500 }, (_, i) => [String(i).padEnd(60, 'x'), ['1', T, 1]]));
     const lessons = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i, { a }]));

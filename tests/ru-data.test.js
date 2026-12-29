@@ -63,6 +63,24 @@ function markErrors(at, s) {
   if (/[{}[\]]/.test(rest)) return [`${at}: belgi juft yopilmagan yoki bo'sh: ${s}`];
   return /[{}[\]]\u0301/.test(s) ? [`${at}: urg'u belgidan ajralib qolgan: ${s}`] : [];
 }
+/* Daraja → darslari tartib bilan. A2 va B1 yo butunlay bo'sh, yo to'liq ro'yxat (yozilmagani ready:false) */
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
+const LEVELS = { A1: ['0a', '0b', ...range(1, 24)], A2: range(25, 48), B1: range(49, 80) };
+/* Yakuniy suhbat darslari: raqami → so'zlar soni [eng kam, eng ko'p] */
+const REVIEW = { 12: [10, 14], 24: [12, 16], 36: [10, 14], 48: [12, 16] };
+function courseErrors(course) {
+  const out = [], ids = list => (list || []).map(x => String(x.id ?? x));
+  if (ids(course.stages).join() !== Object.keys(LEVELS).join()) return [`darajalar: ${ids(course.stages)}`];
+  for (const s of course.stages) {
+    const want = LEVELS[s.id], got = ids(s.lessons);
+    if (s.count !== want.filter(id => !/^0/.test(id)).length) out.push(`${s.id}: count ${s.count}`);
+    if (s.id !== 'A1' && !got.length) continue;
+    if (got.join() !== want.join()) out.push(`${s.id}: darslar ${got}`);
+    if (s.blocks && ids(s.blocks.flatMap(b => b.ids)).join() !== got.join()) out.push(`${s.id}: bloklar darslar bilan bir xil emas`); // blokka tushmagan dars bosh sahifada ko'rinmaydi
+    for (const l of s.lessons) if (![l.title, l.uz, l.rule, l.can].every(text) || typeof l.ready !== 'boolean') out.push(`${l.id}: nomi, uz, rule, can yoki ready yo'q`);
+  }
+  return out;
+}
 const parsed = files.map(name => { try { return [name, read(name)]; } catch (e) { return [name, null, e.message]; } });
 
 describe('urg\'u tekshiruvi', () => {
@@ -74,18 +92,23 @@ describe('urg\'u tekshiruvi', () => {
 
 describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   const course = hasCourse ? read('course.json') : { stages: [] };
-  const stage = id => course.stages.find(s => s.id === id);
-  it('A1: 0a, 0b va 1-24 dars tartib bilan; A2 va B1 hali bo\'sh', () => {
-    expect(course.stages.map(s => s.id)).toEqual(['A1', 'A2', 'B1']);
-    expect(stage('A1').lessons.map(l => String(l.id))).toEqual(['0a', '0b', ...Array.from({ length: 24 }, (_, i) => String(i + 1))]);
-    expect([stage('A2').lessons, stage('B1').lessons]).toEqual([[], []]);
+  it('darajalar, darslar tartibi, bloklar va majburiy matnlar joyida', () => { expect(courseErrors(course)).toEqual([]); });
+  it('A2 qo\'shilganda: to\'liq ro\'yxat o\'tadi, chala, tartibsiz yoki bloksiz dars ushlanadi', () => {
+    const a2 = fn => {
+      const c = structuredClone(course), s = c.stages.find(x => x.id === 'A2');
+      s.lessons = LEVELS.A2.map(id => ({ id: +id, title: 'Дом', uz: 'x', rule: 'x', can: 'x', ready: false }));
+      s.blocks = [{ title: 'x', ids: s.lessons.slice(0, 12).map(l => l.id) }, { title: 'y', ids: s.lessons.slice(12).map(l => l.id) }];
+      fn?.(s);
+      return courseErrors(c);
+    };
+    expect(a2()).toEqual([]);
+    for (const broken of [s => s.lessons.pop(), s => s.lessons.reverse(), s => s.blocks[1].ids.pop(), s => { delete s.lessons[3].can; }]) expect(a2(broken)).not.toEqual([]);
   });
-  it('har darsning nomi, o\'zbekchasi va qoidasi bor, urg\'usi to\'g\'ri', () => {
-    expect(stage('A1').lessons.filter(l => !text(l.title) || !text(l.uz) || !text(l.rule) || typeof l.ready !== 'boolean').map(l => l.id)).toEqual([]);
+  it('urg\'usi to\'g\'ri', () => {
     expect(strings(course).flatMap(([at, s]) => stressErrors(s).map(e => `${at} ${e}`))).toEqual([]);
   });
   it('tayyor (ready) darslarning fayli bor va nomi bir xil', () => {
-    const ready = stage('A1').lessons.filter(l => l.ready);
+    const ready = course.stages.flatMap(s => s.lessons).filter(l => l.ready);
     expect(ready.map(l => `lesson-${l.id}.json`).filter(f => !files.includes(f))).toEqual([]);
     for (const l of ready) expect(R.norm(read(`lesson-${l.id}.json`).title)).toBe(R.norm(l.title));
   });
@@ -95,7 +118,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
   if (!files.length) { it('dars fayli hali yo\'q', () => {}); return; }
   describe.each(parsed)('%s', (name, L, broken) => {
     if (!L) { it('JSON o\'qiladi', () => { throw new Error(broken); }); return; }
-    const intro0 = L.id === '0a' || L.id === '0b', review = L.id === 12 || L.id === 24; // tayyorgarlik va yakuniy suhbat darslari
+    const intro0 = L.id === '0a' || L.id === '0b', review = L.id in REVIEW; // tayyorgarlik va yakuniy suhbat darslari
     const chain = L.chain || [], own = L.own || [], talks = [].concat(L.talk || []);
     const turns = talks.flatMap((t, k) => t.turns.map((x, i) => ({ id: `talk.${k}.turns.${i}`, talk: k, ...x })));
     const says = (L.rules || []).map((x, i) => ({ id: `rules.${i}.say`, ...x.say }));
@@ -116,7 +139,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
       const items = L.drills.flatMap(d => d.items).length;
       const count = {
         goals: [L.goals.length, 3, 3], lines: [L.intro.lines.length, intro0 ? 4 : 6, 8], find: [L.intro.find.length, 2, 2], rules: [L.rules.length, 4, 7],
-        words: [L.words.length, ...(L.id === 12 ? [10, 14] : L.id === 24 ? [12, 16] : L.id === '0a' ? [20, 30] : [26, 30])],
+        words: [L.words.length, ...(REVIEW[L.id] || (L.id === '0a' ? [20, 30] : [26, 30]))],
         drills: [L.drills.length, 5, 8], items: [items, ...(L.id === '0a' ? [20, 24] : [26, 32])], quiz: [L.quiz.length, 10, 10],
       };
       const some = intro0 ? 1 : 0; // 0a va 0b da bo'lim qisqa bo'lishi yoki umuman bo'lmasligi mumkin

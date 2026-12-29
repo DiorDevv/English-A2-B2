@@ -267,6 +267,11 @@ function summary(){
   for(const[k,v]of Object.entries(d.days))out.days[k]=Object.values(v).reduce((n,x)=>n+x,0);
   return out;
 }
+/* Darslar oxirgi ish vaqti bo'yicha, yangisi oldin: tugagani tugatilgan vaqti, chalasi oxirgi bosqich vaqti bilan */
+function recent(){
+  return Object.entries(read().data.lessons).filter(([,l])=>l.f||l.s).map(([id,l])=>({id:outId(id),done:!!l.f,t:l.f?l.f[1]:l.s[2]}))
+    .sort((a,b)=>b.t-a.t).map(({id,done})=>({id,done}));
+}
 /* Bugun takrorlanadigan savollar, eng ko'p kutgani oldin */
 function due(){
   const now=dayKey(),list=[];
@@ -428,5 +433,5 @@ if(gt()&&_owner){
   document.addEventListener('DOMContentLoaded',()=>{pull()});
 }
 
-return{STEPS,lesson,setStep,answer,finish,talk,skip,summary,due,review,drop,draft,pull,push,on,merge};
+return{STEPS,lesson,setStep,answer,finish,talk,skip,summary,recent,due,review,drop,draft,pull,push,on,merge};
 })();

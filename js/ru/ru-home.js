@@ -1,4 +1,4 @@
-/* ── Rus tili bosh sahifasi ── bitta keyingi qadam, bugungi takrorlash, A1 yo'li.
+/* ── Rus tili bosh sahifasi ── bitta keyingi qadam, bugungi takrorlash, joriy daraja darslari, qolgan darajalar yig'ilgan.
    Holatni o'zgartirmaydi: RuState va course.json dan o'qib chizadi. DOM namunasi css/ru.css bilan kelishilgan (.ruh-*). */
 const RuHome=(function(){
   /* Ichki bosqich → o'quvchi ko'radigan 5 bo'lim (docs/ru/5-BOLIM.md) */
@@ -6,6 +6,8 @@ const RuHome=(function(){
   const same=(a,b)=>String(a)===String(b);
   const isDone=(sum,id)=>((sum&&sum.done)||[]).some(x=>same(x,id));
   const lessonsOf=course=>((course&&course.stages)||[]).flatMap(s=>s.lessons||[]);
+  const stagesOf=course=>(course&&course.stages)||[];
+  const stageAt=(course,id)=>stagesOf(course).findIndex(s=>(s.lessons||[]).some(l=>same(l.id,id)));
   const label=id=>/^0[ab]$/.test(id)?'Tayyorgarlik darsi':`${id}-dars`;
   /* "Ruscha o'qiy olaman": 0a va 0b tavsiya qilinmaydi, lekin ochiq qoladi. RuState.skip o'qish hisoblanmaydi:
      XP va kun qo'shilmaydi, tanlov boshqa qurilmaga ham o'tadi */
@@ -20,10 +22,19 @@ const RuHome=(function(){
   }
   const unfinished=(course,sum)=>lessonsOf(course).filter(l=>l.ready&&!isDone(sum,l.id));
 
-  /* Hozir nima qilish kerak: tartib bo'yicha tugallanmagan birinchi tayyor dars. half: chala qolgan boshqa dars
-     → {kind:'lesson',lesson,step,started,half} | {kind:'review',count} | {kind:'wait',lesson} */
+  /* O'quvchi qaysi darajada (stages dagi o'rni): oxirgi tugatgan darsi, hali yo'q bo'lsa oxirgi boshlagan darsi qayerda bo'lsa.
+     Shunda A1 ni bilib, A2 dan boshlagan odam A1 ga qaytarilmaydi; A2 ga bir qarab chiqqan A1 o'quvchisi esa A1 da qoladi */
+  function levelAt(course){
+    const all=RuState.recent().filter(x=>stageAt(course,x.id)>=0),hit=all.find(x=>x.done)||all.find(x=>started(x.id));
+    return hit?stageAt(course,hit.id):0;
+  }
+  const complete=(stage,sum)=>!!stage&&(stage.lessons||[]).length>0&&stage.lessons.every(l=>isDone(sum,l.id)||skipped(l.id));
+
+  /* Hozir nima qilish kerak: o'z darajasidan boshlab tugallanmagan birinchi tayyor dars, oldinda qolmasa pastroq darajada qolib
+     ketgani. half: chala qolgan boshqa dars. → {kind:'lesson',lesson,step,started,half} | {kind:'review',count} | {kind:'wait',lesson} */
   function next(course,sum){
-    const open=unfinished(course,sum),lesson=open.find(l=>!skipped(l.id));
+    const from=levelAt(course),open=unfinished(course,sum);
+    const lesson=open.find(l=>stageAt(course,l.id)>=from&&!skipped(l.id))||open.find(l=>!isPrep(l.id));
     if(lesson){
       const on=started(lesson.id);
       return{kind:'lesson',lesson,started:on,step:on?RuState.lesson(lesson.id).step||'kirish':'',half:open.find(l=>l!==lesson&&started(l.id))};
@@ -39,19 +50,28 @@ const RuHome=(function(){
     return at<0?null:open.find(l=>all.indexOf(l)>at&&!skipped(l.id))||null;
   }
 
-  function hero(a){
+  /* Daraja tugaganda qisqa xabar: keyingi darajaning darsi boshlanguncha turadi */
+  function ended(course,a,sum){
+    const from=levelAt(course),s=stagesOf(course)[from],at=a.lesson?stageAt(course,a.lesson.id):from;
+    if(!complete(s,sum)||(a.kind==='lesson'&&(a.started||at===from)))return'';
+    const text=`${s.id} darajasini tugatdingiz`;
+    return a.kind!=='lesson'?text:`${text}. ${at>from?`Endi ${stagesOf(course)[at].id}`:`${stagesOf(course)[at].id} da qolgan dars`}: ${label(a.lesson.id)}`;
+  }
+
+  function hero(a,end){
     const l=a.lesson,ru=s=>RuCheck.stress(s||'');
     if(a.kind==='lesson'){
-      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Qoida'} bo'limida to'xtagansiz`:`${label(l.id)}, keyingi qadamingiz`,h=a.half;
+      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Qoida'} bo'limida to'xtagansiz`:end||`${label(l.id)}, keyingi qadamingiz`,h=a.half;
       return`<p class="ruh-where">${esc(where)}</p><h1 class="ruh-title" lang="ru" tabindex="-1">${ru(l.title)}</h1><p class="ruh-uz">${esc(l.can||l.uz||'')}</p>
         <div class="ruh-go"><a class="btn" href="#dars-${esc(l.id)}${a.started?'/'+esc(a.step):''}">${a.started?'Davom ettirish':'Boshlash'}</a>${
           isPrep(l.id)?'<button type="button" class="btn-text" data-ru-act="skip">Ruscha o\'qiy olaman, o\'tkazib yuboraman</button>'
           :h?'':`<span class="muted">${a.started?'Javoblaringiz saqlangan.':'Qoidani tushunasiz, keyin gapni o\'zingiz tuzasiz.'}</span>`}${
           h?`<a class="btn-text" href="#dars-${esc(h.id)}">Chala qolgan ${esc(label(h.id).toLowerCase())}ni davom ettirish</a>`:''}</div>`;
     }
-    if(a.kind==='review')return`<p class="ruh-where">Tayyor darslar tugadi</p><h1 class="ruh-title" tabindex="-1">Takrorlash vaqti</h1><p class="ruh-uz">Bugun ${a.count} ta savolni qaytarasiz: avval xato qilganlaringiz.</p>
+    const over=esc(end||'Tayyor darslar tugadi');
+    if(a.kind==='review')return`<p class="ruh-where">${over}</p><h1 class="ruh-title" tabindex="-1">Takrorlash vaqti</h1><p class="ruh-uz">Bugun ${a.count} ta savolni qaytarasiz: avval xato qilganlaringiz.</p>
       <div class="ruh-go"><a class="btn" href="#takror">Takrorlashni boshlash</a></div>`;
-    return`<p class="ruh-where">Tayyor darslar tugadi</p><h1 class="ruh-title" tabindex="-1">Bugungi ish bajarildi</h1><p class="ruh-uz">Keyingi darslar tayyorlanmoqda. Ungacha o'tgan darsni qayta ko'rishingiz mumkin.</p>
+    return`<p class="ruh-where">${over}</p><h1 class="ruh-title" tabindex="-1">Bugungi ish bajarildi</h1><p class="ruh-uz">Keyingi darslar tayyorlanmoqda. Ungacha o'tgan darsni qayta ko'rishingiz mumkin.</p>
       ${l?`<div class="ruh-go"><a class="btn-2" href="#dars-${esc(l.id)}/kirish">${esc(label(l.id))}ni qayta ochish</a></div>`:''}`;
   }
 
@@ -69,7 +89,7 @@ const RuHome=(function(){
     const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t"><b lang="ru">${RuCheck.stress(l.title||'')}</b><span class="ruh-rule">${esc(l.can||l.uz||'')}</span></span><span class="ruh-state">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
     return`<li class="ruh-item is-${st}">${l.ready?`<a class="ruh-row" href="#dars-${esc(l.id)}"${now?' aria-current="step"':''}>${inner}</a>`:`<div class="ruh-row">${inner}</div>`}</li>`;
   }
-  /* Bosqich darslari kichik bloklarda; blok yozilmagan bo'lsa bitta ro'yxat */
+  /* Daraja darslari kichik bloklarda; blok yozilmagan bo'lsa bitta ro'yxat */
   function blocks(stage,a,sum){
     const all=stage.lessons||[],list=ls=>`<ol class="ruh-list">${ls.map(l=>row(l,a,sum)).join('')}</ol>`;
     if(!(stage.blocks||[]).length)return list(all);
@@ -79,12 +99,20 @@ const RuHome=(function(){
     }).join('');
   }
 
+  /* Joriy bo'lmagan daraja: darslari bo'lsa bosilganda ochiladigan qator, bo'lmasa faqat nomi */
+  function level(s,a,sum){
+    const ls=s.lessons||[],n=ls.filter(l=>isDone(sum,l.id)||!skipped(l.id)).length||s.count,ready=ls.some(l=>l.ready);
+    const info=ready?`${ls.filter(l=>isDone(sum,l.id)).length} / ${n} dars tugagan`:`${n?n+' dars, k':'K'}eyinroq ochiladi`;
+    const inner=`<b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${info}</span>`;
+    return ls.length?`<details class="ruh-level" data-level="${esc(s.id)}"><summary class="ruh-stage">${inner}</summary>${blocks(s,a,sum)}</details>`:`<div class="ruh-stage">${inner}</div>`;
+  }
+
   function html(course,sum){
     const a=next(course,sum),due=RuState.due().length,st=streak(sum&&sum.days);
-    const stages=(course&&course.stages)||[],now=stages[0]||{lessons:[]},later=stages.slice(1);
-    const count=s=>s.count||s.total||{A2:24,B1:32}[s.id];
+    const stages=stagesOf(course),at=a.lesson?stageAt(course,a.lesson.id):levelAt(course),now=stages[at]||{lessons:[]},rest=stages.filter(s=>s!==now);
+    const ahead=stages.slice(at+1).some(s=>(s.lessons||[]).some(l=>l.ready));
     return`<div class="ruh">
-      <section class="ruh-hero" aria-label="Keyingi qadam">${hero(a)}</section>
+      <section class="ruh-hero" aria-label="Keyingi qadam">${hero(a,ended(course,a,sum))}</section>
       <section class="ruh-today" aria-label="Bugun">
         <div class="ruh-stat"><h2>Bugungi takrorlash</h2><p class="ruh-v">${due} <small>ta savol</small></p><p>${due?(a.kind==='review'?'Xatolar shu yerda tuzatiladi.':'<a href="#takror">Takrorlashni boshlash</a>'):'Hozircha takrorlaydigan savol yo\'q.'}</p></div>
         <div class="ruh-stat"><h2>Ketma-ket</h2><p class="ruh-v">${st.days} <small>kun</small></p><p>${st.today?'Bugun ham o\'qidingiz.':st.days?'Bugun ham o\'qisangiz, qator uzilmaydi.':'Bugun boshlasangiz, 1 kun bo\'ladi.'}</p></div>
@@ -92,15 +120,17 @@ const RuHome=(function(){
       <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id||'A1')}: ${esc(now.title||'birinchi daraja')}</h2>
         <p class="muted">Har darsdan keyin nima ayta olishingiz yozilgan. Tartib bilan o'tish tavsiya qilinadi, lekin istagan tayyor darsni ochishingiz mumkin.</p>
         ${blocks(now,a,sum)}</section>
-      ${later.length?`<section class="ruh-stages"><h2>Keyingi darajalar</h2>${later.map(s=>`<div class="ruh-stage"><b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${count(s)?count(s)+' dars, k':'K'}eyinroq ochiladi</span></div>`).join('')}</section>`:''}
+      ${rest.length?`<section class="ruh-stages"><h2>${at>0?'Boshqa':'Keyingi'} darajalar</h2>${ahead?`<p class="muted">${esc(now.id)} ni bilsangiz, keyingi darajaning istagan tayyor darsidan boshlashingiz mumkin.</p>`:''}${rest.map(s=>level(s,a,sum)).join('')}</section>`:''}
     </div>`;
   }
 
-  /* Mazmun o'zgarmagan bo'lsa DOM'ga tegilmaydi: fokus va o'rin joyida qoladi */
+  /* Mazmun o'zgarmagan bo'lsa DOM'ga tegilmaydi: fokus va o'rin joyida qoladi. Qayta chizilganda ochib qo'yilgan daraja ochiq qoladi */
   function render(el,course,summary){
     const out=html(course,summary);
     if(el._ruHome===out&&el.querySelector('.ruh'))return;
+    const open=[...el.querySelectorAll('.ruh-level[open]')].map(d=>d.dataset.level);
     el.innerHTML=out;el._ruHome=out;
+    el.querySelectorAll('.ruh-level').forEach(d=>{d.open=open.includes(d.dataset.level)});
   }
-  return{render,next,after,skipPrep,streak,label,STEP_NAME,lessonsOf};
+  return{render,next,after,skipPrep,streak,label,STEP_NAME,lessonsOf,stageAt};
 })();
