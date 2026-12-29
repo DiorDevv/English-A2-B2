@@ -134,6 +134,16 @@ const migrations=[
     up:`
       ALTER TABLE users ADD COLUMN IF NOT EXISTS username VARCHAR(30);
       CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower ON users(LOWER(username)) WHERE username IS NOT NULL;`
+  },
+  {
+    version:9,name:'ru_progress (Russian course)',
+    up:`
+      CREATE TABLE IF NOT EXISTS ru_progress(
+        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        data JSONB NOT NULL DEFAULT '{}',
+        rev INTEGER NOT NULL DEFAULT 0,
+        updated_at TIMESTAMP DEFAULT NOW()
+      );`
   }
 ];
 

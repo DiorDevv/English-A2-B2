@@ -7,6 +7,7 @@ import fs from 'fs';
 import {fileURLToPath} from 'url';
 import authRoutes from './routes/auth.js';
 import progressRoutes from './routes/progress.js';
+import ruProgressRoutes from './routes/ru-progress.js';
 import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import speakingRoutes from './routes/speaking.js';
@@ -43,6 +44,7 @@ applyRateLimit([API_PREFIX+'/auth/verify-otp'],limiter('verifyOtp',{...RATE_LIMI
 applyRateLimit([API_PREFIX+'/speaking/upload'],limiter('speakingUpload',{...RATE_LIMITS.speakingUpload,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 applyRateLimit([API_PREFIX+'/admin'],limiter('admin',{...RATE_LIMITS.admin,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 applyRateLimit([API_PREFIX+'/progress'],limiter('progress',{...RATE_LIMITS.progress,message:{error:'Ko\'p so\'rov yubordingiz'}}));
+applyRateLimit([API_PREFIX+'/ru/progress'],limiter('ruProgress',{...RATE_LIMITS.progress,message:{error:'Ko\'p so\'rov yubordingiz'}}));
 
 const publicDir=path.join(__dirname,'../public');
 if(fs.existsSync(publicDir)) app.use(express.static(publicDir));
@@ -59,6 +61,7 @@ app.use('/api',(req,res,next)=>{
 });
 app.use(API_PREFIX+'/auth',authRoutes);
 app.use(API_PREFIX+'/progress',progressRoutes);
+app.use(API_PREFIX+'/ru/progress',ruProgressRoutes);
 app.use(API_PREFIX+'/admin',adminRoutes);
 app.use(API_PREFIX+'/ai',aiRoutes);
 app.use(API_PREFIX+'/speaking',speakingRoutes);

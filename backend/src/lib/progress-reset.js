@@ -45,6 +45,13 @@ export async function resetAll(client,ids,now=Date.now()){
      ON CONFLICT(user_id) DO UPDATE SET progress_data=EXCLUDED.progress_data,updated_at=NOW()`,
     [ids,JSON.stringify({stats:{resetAt:at}})]
   );
+  // Russian course: a row is written even for a user without one, so a device with unsent results learns about the reset
+  await client.query(
+    `INSERT INTO ru_progress(user_id,data,rev)
+     SELECT id,$2::jsonb,1 FROM users WHERE id=ANY($1)
+     ON CONFLICT(user_id) DO UPDATE SET data=EXCLUDED.data,rev=ru_progress.rev+1,updated_at=NOW()`,
+    [ids,JSON.stringify({resetAt:at})]
+  );
 }
 
 /* Erases the results of lesson `from` and later ones. Must run inside a transaction */
