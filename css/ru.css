@@ -29,18 +29,20 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .ru-name>span:first-child{color:var(--c-text-2);font-weight:450}
 .ru-line{display:block;width:100%;min-height:48px;padding:6px 0 0;border:0;background:none;text-align:left}
-.ru-line-b{display:flex;gap:14px}
-.ru-line-g{display:flex;flex:var(--n,1);gap:4px}
-.ru-line-b i{flex:1;height:3px;background:var(--c-line)}
-.ru-line-b .is-done{background:var(--c-line-strong)}
-.ru-line-b .is-now{height:5px;margin-top:-1px;background:var(--c-accent-text)}
+/* 5 bo'lak: o'tilgani to'la, hozirgisi ichidagi ulushcha (--v) to'ladi */
+.ru-line-b{display:flex;align-items:center;gap:6px;height:6px}
+.ru-line-b i{flex:1;height:4px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
+.ru-line-b i::after{content:"";display:block;width:var(--v,0%);height:100%;border-radius:inherit;background:var(--c-line-strong);transition:width var(--d-base) var(--ease)}
+.ru-line-b .is-done::after{width:100%}
+.ru-line-b .is-now{height:6px}
+.ru-line-b .is-now::after{min-width:12px;background:var(--c-accent-text)}
 .ru-line-t{display:flex;justify-content:space-between;gap:12px;margin-top:7px;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.4}
 .ru-line-t b{color:var(--c-accent-text);font-weight:650}
 .ru-track{padding:8px 0 12px;border-bottom:1px solid var(--c-line)}
-.ru-track:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
-.ru-track h2{padding:8px 0 4px;color:var(--c-text-2);font-size:var(--fs-s);font-weight:550;font-stretch:100%;letter-spacing:0}
+.ru-track ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
 .ru-track button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:var(--c-text);line-height:1.25;text-align:left}
 .ru-track button:hover span:last-child{text-decoration:underline;text-underline-offset:.3em}
+.ru-track button:focus-visible{outline-offset:-2px}
 .ru-track button:disabled{color:var(--c-text-3);cursor:not-allowed}
 .ru-track-n{flex:none;display:flex;justify-content:center;width:1.5em;color:var(--c-text-2);font-variant-numeric:tabular-nums}
 .ru-track .is-done .ru-track-n{color:var(--c-ok)}
@@ -58,17 +60,10 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-side :is(h2,h3){font-size:var(--fs-l)}
 .ru-side h2+.ru-fb{margin-top:16px}
 
-.ru-meta{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px;color:var(--c-text-2);font-size:var(--fs-s)}
-.ru-main>.progress{margin-bottom:30px}
-/* Kichik yo'l: qoida kartasi bo'laklari va so'z to'plamlari */
-.ru-parts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:-16px 0 26px;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.5}
-.ru-parts b{font-weight:500}
-.ru-parts .is-done{color:var(--c-ok)}
-.ru-parts .is-now{color:var(--c-accent-text)}
-.ru-parts .is-now b{font-weight:650}
 .ru-info{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--c-accent-text);font-weight:550}
 .ru-info+.ru-scene{margin-top:12px}
 .ru-rest{margin-bottom:34px;padding-bottom:30px;border-bottom:1px solid var(--c-line)}
+.ru-rest+.ru-can{margin-top:-22px}
 .ru-rest .badge{margin-bottom:14px;font-size:var(--fs-s)}
 .ru-rest .ru-text{margin-top:16px}
 .ru-rest .ru-t{margin-top:10px}
@@ -136,10 +131,10 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-diff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0 14px;margin-top:14px;font-size:20px;font-weight:500;line-height:1.45}
 .ru-diff-l{min-width:4em;padding-top:.3em;color:var(--c-text-2);font-size:var(--fs-s);font-weight:450;line-height:1.45}
 .ru-diff .ru-say{margin:-7px -10px -7px 0}
-.ru-w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;text-decoration-skip-ink:none}
-.ru-w.is-ok{color:var(--c-ok)}
-.ru-w.is-bad{color:var(--c-bad);text-decoration-style:wavy;text-decoration-thickness:1.5px}
-.ru-w .ru-st{color:inherit}
+span.ru-w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;text-decoration-skip-ink:none}
+span.ru-w.is-ok{color:var(--c-ok)}
+span.ru-w.is-bad{color:var(--c-bad);text-decoration-style:wavy;text-decoration-thickness:1.5px}
+span.ru-w .ru-st{color:inherit}
 .ru-tip{margin-top:16px;font-weight:550;line-height:1.5}
 .ru-why{margin-top:12px;color:var(--c-text-2);line-height:1.5}
 .ru-again{margin-top:12px;color:var(--c-text-2);font-size:var(--fs-s)}
@@ -191,11 +186,61 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-ex .ru-say{margin:-6px 0 0 -12px}
 .ru-ex .ru-t{font-size:20px}
 .ru-main .note{margin-top:28px}
-.ru-checks{margin-top:44px}
-.ru-check{padding:18px 0 24px;border-bottom:1px solid var(--c-line)}
-.ru-check:last-child{border:0}
-.ru-check-q{margin-bottom:14px;font-size:20px;font-weight:500;line-height:1.4}
 .ru-why.is-ok{color:var(--c-ok)}.ru-why.is-bad{color:var(--c-bad)}
+
+/* ── Butun kenglikdagi ekranlar: qoida, tekshiruv, so'zlar ro'yxati. Yon panel yo'q, amal tugmalari pastdagi yopishqoq qatorda ── */
+.ru-split:has(.ru-rule,.ru-checks,.ru-words){display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:36px 0}
+:is(.ru-rule,.ru-checks,.ru-words) .ru-h{font-size:clamp(27px,2.7vw,38px)}
+.ru-split:has(.ru-rule,.ru-checks,.ru-words)>.ru-main{padding-bottom:44px}
+.ru-split:has(.ru-rule,.ru-checks,.ru-words)>.ru-side{display:contents}
+.ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:row-reverse;align-items:center;gap:12px 28px;margin:auto calc(-1*var(--gutter)) 0;padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line);background:var(--c-bg)}
+.ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act>:first-child:not(.btn-text){min-width:240px}
+.ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act>:is(:last-child:not(:first-child),.btn-text:only-child){margin-right:auto}
+
+/* Qoida: chapda ma'no (taqqoslash, matn), o'ngda shakl (jadval, misol) */
+.ru-rule{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:start}
+.ru-rule:not(:has(>.ru-rule-b)){grid-template-columns:minmax(0,760px)}
+.ru-rule .ru-vs{margin-top:22px}
+.ru-rule .ru-vs-c{grid-template-columns:5.6em minmax(0,1fr);padding:14px 0 16px}
+.ru-rule .ru-vs-t{font-size:clamp(25px,2.5vw,36px);line-height:1.25}
+.ru-rule .ru-vs-n{padding:12px 0 14px}
+.ru-rule .ru-text{margin-top:20px;font-size:18px}
+.ru-rule .ru-sub{margin-top:14px;font-size:var(--fs-s)}
+.ru-rule .note{margin-top:24px}
+.ru-rule-b>:first-child{margin-top:0}
+.ru-rule-b>*+*{margin-top:28px}
+.ru-rule .ru-lets{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-top:12px}
+.ru-rule .ru-tb td{padding-block:10px}
+.ru-rule .ru-ex li:last-child{border:0}
+
+/* Tekshiruv: bitta faol savol. Chapda savol va izohi, o'ngda javob */
+.ru-checks{margin-top:22px;border-top:1px solid var(--c-line)}
+.ru-check{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:0 20px;padding:24px 0;border-bottom:1px solid var(--c-line);scroll-margin:24px 0 120px}
+.ru-check-n{grid-area:1/1;display:flex;justify-content:center;align-items:center;width:32px;height:32px;border:1px solid var(--c-line-strong);border-radius:50%;color:var(--c-text-2);font-size:var(--fs-s);font-weight:600;font-variant-numeric:tabular-nums}
+.ru-check-q{grid-area:1/2;min-width:0;font-size:clamp(20px,1.9vw,25px);font-weight:500;line-height:1.4;text-wrap:pretty}
+.ru-check-q small{display:block;margin-bottom:2px;color:var(--c-text-2);font-size:var(--fs-s);font-weight:450}
+.ru-check-r{grid-area:2/2;min-width:0}
+.ru-check-r:empty{display:none}
+.ru-check-r>:first-child{margin-top:14px}
+.ru-check>:is(.ru-opts,.options,.ru-field){grid-area:1/3/3/4;align-self:start;min-width:0;margin:0}
+/* Kenglik matnga qarab: uzun variant o'z qatoriga tushadi. Belgi joyi oldindan band, javobdan keyin siljimaydi */
+.ru-check .ru-opts{display:flex;flex-wrap:wrap}
+.ru-check .ru-opts .option{flex:1 1 auto;width:auto;min-width:min(130px,100%);max-width:100%;min-height:56px;padding-right:48px}
+.ru-check .ru-opts .option>.ic{right:16px}
+.ru-check-r .ru-fb-h{font-size:var(--fs-m)}
+.ru-check-r .ru-why{margin-top:6px}
+.ru-check-r .ru-t.is-big{font-size:23px}
+.ru-check-r .ru-sub{margin-top:4px;font-size:var(--fs-s)}
+.ru-check-r .ru-t+.ru-say{margin-left:-12px}
+.ru-check.is-now .ru-check-n{border-color:var(--c-accent-line);background:var(--c-accent);color:var(--c-on-accent)}
+.ru-check.is-ok .ru-check-n{border-color:var(--c-ok);color:var(--c-ok)}
+.ru-check.is-ok .ru-check-q{color:var(--c-text-2)}
+.ru-check.is-off :is(.ru-check-q,.option){color:var(--c-text-3)}
+.ru-check.is-off .ru-check-q{font-weight:400}
+.ru-check.is-off .ru-check-n{border-style:dashed}
+.ru-check.is-off .option{border-color:var(--c-line);border-style:dashed}
+.ru-check.is-off .ru-st{color:inherit}
+.ru-check.is-off :is(.ru-field,.ru-gap){color:inherit;border-color:currentColor}
 
 /* Harf kartalari: tafsilot yuqorida doimiy joyda, panjara siljimaydi */
 .ru-let-b{display:grid;align-content:center;gap:6px;min-height:148px;margin-top:22px;padding:16px 20px;border-radius:var(--r-l);background:var(--c-surface-2);line-height:1.45}
@@ -212,18 +257,28 @@ body[data-ru-view=dars]{padding-bottom:0}
 .ru-let.is-done .ru-let-s{color:var(--c-ok)}
 .ru-let.is-open{border-color:var(--c-accent-text);box-shadow:inset 0 0 0 1px var(--c-accent-text)}
 
-/* ── So'z kartasi ── */
-.ru-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:min(380px,48vh);align-content:center;padding:28px 0;border-block:1px solid var(--c-line-strong)}
-.ru-g{justify-self:start;grid-column:1/-1;font-size:var(--fs-s)}
-.ru-card-w{min-width:0;margin-top:10px;font-size:clamp(42px,6.2vw,84px);font-weight:600;letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
+/* ── So'zlar ro'yxati: chap ustunda ruscha (so'z, shakl), o'ngda o'zbekcha va misol ── */
+.ru-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:22px;border-top:1px solid var(--c-line-strong)}
+li.ru-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-content:start;gap:2px 16px;padding:12px 0 16px;border-bottom:1px solid var(--c-line)}
+.ru-w-h{grid-area:1/1;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-width:0;min-height:var(--tap)}
+.ru-w-t{min-width:0;font-size:25px;font-weight:600;letter-spacing:-.015em;line-height:1.2;overflow-wrap:anywhere}
+.ru-w-h .ru-g{font-size:var(--fs-xs)}
+.ru-w-uz{grid-area:1/2;padding-top:10px;font-size:18px;font-weight:550;line-height:1.3}
+.ru-w-f{grid-area:2/1;color:var(--c-accent-text);font-weight:500;line-height:1.45}
+.ru-w-x{grid-area:2/2/3/4;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;min-width:0;font-size:var(--fs-s)}
+.ru-w-x>*{grid-column:1}
+.ru-w-x>.ru-say{grid-area:1/2/3/3;margin:-6px -10px -6px 0}
+.ru-w-x .ru-t{font-weight:450}
+.ru-w-k{grid-area:1/3;align-self:start;display:inline-flex;align-items:center;gap:8px;min-width:var(--tap);min-height:var(--tap);margin-right:-10px;padding:0 10px;border:0;border-radius:var(--r-s);background:none;color:var(--c-text-2);font-size:var(--fs-s);font-weight:500}
+.ru-w-k::before{content:"";width:12px;height:12px;border:1.5px solid currentColor;border-radius:50%}
+.ru-w-k:hover{background:var(--c-surface-2);color:var(--c-text)}
+.ru-w-k[aria-pressed=true]{background:var(--c-warn-soft);color:var(--c-warn);font-weight:650}
+.ru-w-k[aria-pressed=true]::before{background:currentColor}
+
+/* ── So'z mashqi: savoldagi so'z ── */
+.ru-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-top:20px;padding:22px 0;border-block:1px solid var(--c-line-strong)}
+.ru-card-w{min-width:0;font-size:clamp(42px,6.2vw,84px);font-weight:600;letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
 .ru-card>.ru-say{width:56px;height:56px;border:1px solid var(--c-line-strong);border-radius:50%;font-size:22px}
-.ru-card:not(:has(.ru-g)) .ru-card-w{margin-top:0}
-.ru-card.is-ask{min-height:0;margin-top:20px;padding:22px 0}
-.ru-card-b{grid-column:1/-1;margin-top:18px;animation:ui-fade var(--d-base) var(--ease)}
-.ru-card-uz{font-size:clamp(23px,2.3vw,30px);line-height:1.3}
-.ru-card-f{margin:10px 0 20px;color:var(--c-accent-text);font-size:22px;font-weight:550}
-.ru-card-uz+.ru-t{margin-top:18px}
-.ru-card-b .ru-t{padding-top:18px;border-top:1px solid var(--c-line);font-size:21px}
 
 /* ── Gap zanjiri: har qadamda chiziq gap bilan birga uzayadi ── */
 .ru-chain{display:grid;gap:22px;margin-top:28px}
@@ -364,6 +419,11 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
   .ru-main{padding-bottom:28px}
   /* Izoh oqimda turadi, faqat amal tugmalari pastga yopishadi; javob izohi, suhbat vazifasi yoki zanjir topshirig'i bo'lsa butun panel */
   .ru-side{display:contents}
+  .ru-rule{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .ru-rule>div{display:contents}
+  .ru-rule .note{order:9} /* tartib: matn, jadval, misol, oxirida tipik xato */
+  .ru-rule-b>:first-child{margin-top:24px}
+  .ru-words{grid-template-columns:minmax(0,1fr)}
   .ru-side>:not(.ru-act){margin-bottom:24px}
   .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *){position:sticky;top:auto;bottom:0;z-index:5;margin-inline:calc(-1*var(--gutter));padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line);border-radius:0;background:var(--c-bg)}
   .ru-side>:not(.ru-act):not([hidden])~.ru-act{margin-top:auto}
@@ -381,12 +441,30 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
   .ru-side>:is(h2,h3):not(.ru-act){margin-bottom:8px}
 }
 @media(max-width:760px){
-  .ru-main>.progress{margin-bottom:22px}
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words){padding-top:20px}
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words)>.ru-main{padding-bottom:28px}
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act{gap:14px}
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act>:first-child:not(.btn-text){flex:1;min-width:0}
+  /* Uchta amal bo'lsa asosiysi alohida qatorda */
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act:has(>:nth-child(3)){flex-wrap:wrap;gap:8px 14px}
+  .ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act:has(>:nth-child(3))>:first-child:not(.btn-text){flex:0 0 100%}
+  .ru-rule .ru-text{font-size:var(--fs-m)}
+  .ru-rule .ru-lets{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ru-tb td{font-size:18px}
+  .ru-tb :is(th,td){padding-right:10px}
+  .ru-check{grid-template-columns:32px minmax(0,1fr);grid-template-rows:none;gap:0 12px;padding:18px 0}
+  .ru-check>:is(.ru-opts,.options,.ru-field){grid-area:2/1/3/-1;margin-top:14px}
+  .ru-check-r{grid-area:3/1/4/-1}
+  .ru-check .ru-opts .option{padding-inline:14px 40px}
+  .ru-check .ru-opts .option>.ic{right:12px}
+  .ru-check.is-off .ru-opts{display:none}
+  li.ru-w{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px 0 14px}
+  .ru-w-k{grid-area:1/2}
+  .ru-w-uz{grid-area:2/1/3/-1;padding-top:0}
+  .ru-w-f{grid-area:3/1/4/-1}
+  .ru-w-x{grid-area:4/1/5/-1;margin-top:4px}
   .ru-sub,.ru-text,.ru-scene{font-size:18px}
-  .ru-parts{gap:4px 16px;margin:-10px 0 20px}
-  .ru-parts li:not(.is-now) b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ru-track:not([hidden]){grid-template-columns:minmax(0,1fr);max-height:70vh;overflow-y:auto}
-  .ru-track ol{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .ru-track ol{grid-template-columns:1fr 1fr;gap:0 16px}
   .ru-lets{gap:8px}
   .ru-let{min-height:66px;padding:6px 8px;align-items:center;text-align:center}
   .ru-let-l{font-size:24px}
@@ -401,14 +479,11 @@ a.ruh-row:hover b{text-decoration:underline;text-decoration-color:var(--c-line-s
   .ru-ln{max-width:96%}
   .ru-bub{padding:11px 15px 12px}.ru-bub .ru-t{font-size:19px}
   .ru-vs-c{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0 18px}
-  .ru-card{min-height:280px;padding:22px 0}
-  /* Uzun so'z qatorga sig'sin: ovoz tugmasi belgi yoniga chiqadi */
-  .ru-g{grid-column:1;grid-row:1}
   .ru-card>.ru-say{grid-column:2;grid-row:1;width:48px;height:48px}
-  .ru-card-w{grid-column:1/-1;font-size:clamp(34px,11vw,56px)}
-  .ru-card:not(:has(.ru-g)) .ru-card-w{grid-column:1}
+  .ru-card{margin-top:14px;padding:14px 0}
+  .ru-card>.ru-say{width:48px;height:48px}
+  .ru-card-w{font-size:clamp(34px,11vw,56px)}
   .ru-card-w.is-long{font-size:clamp(30px,9vw,46px)}
-  .ru-card.is-ask{min-height:0;margin-top:14px;padding:14px 0}
   .is-small .ru-ln,.is-small .ru-ln.is-b{grid-template-columns:3.8em minmax(0,1fr) var(--tap)}
   .ru-diff{font-size:19px}
   /* Klaviatura ekran chetigacha: 11-12 tugmali qatorda har piksel kerak */
