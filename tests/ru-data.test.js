@@ -111,6 +111,11 @@ describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   it('urg\'usi to\'g\'ri', () => {
     expect(strings(course).flatMap(([at, s]) => stressErrors(s).map(e => `${at} ${e}`))).toEqual([]);
   });
+  it('tayyor darsning o\'zbekcha mavzusi (topic) bor, 40 belgigacha, takrorlanmaydi', () => {
+    const ready = course.stages.flatMap(s => s.lessons).filter(l => l.ready), topics = ready.map(l => String(l.topic).trim().toLowerCase());
+    expect(ready.filter(l => !text(l.topic) || l.topic !== l.topic.trim() || l.topic.length > 40).map(l => `${l.id}: ${l.topic}`)).toEqual([]);
+    expect(ready.filter((l, i) => topics.indexOf(topics[i]) !== i).map(l => `${l.id}: ${l.topic}`)).toEqual([]);
+  });
   it('tayyor (ready) darslarning fayli bor va nomi bir xil', () => {
     const ready = course.stages.flatMap(s => s.lessons).filter(l => l.ready);
     expect(ready.map(l => `lesson-${l.id}.json`).filter(f => !files.includes(f))).toEqual([]);

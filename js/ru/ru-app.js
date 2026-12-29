@@ -113,12 +113,13 @@ const RuApp=(function(){
     if(list&&list.scrollIntoView)list.scrollIntoView();
   }
 
+  const nameOf=l=>l.topic||RuCheck.plain(l.title||'');
   async function showLesson(r,course,live){
     const info=RuHome.lessonsOf(course).find(l=>String(l.id)===r.id);
     if(!info){location.replace('#bosh');return}
     if(!info.ready){
       close();setView('bosh');
-      message('clock','Tayyorlanmoqda',`"${RuCheck.plain(info.title||'')}" darsi hali ochilmagan. Tayyor bo'lgach, shu yerda paydo bo'ladi.`,homeLink);
+      message('clock','Tayyorlanmoqda',`"${nameOf(info)}" darsi hali ochilmagan. Tayyor bo'lgach, shu yerda paydo bo'ladi.`,homeLink);
       arrive('h1');return;
     }
     /* Saqlangan nom boshqa versiyadan bo'lishi mumkin: noma'lumi cheksiz yo'naltirmasin */
@@ -128,16 +129,17 @@ const RuApp=(function(){
     if(!live())return;
     setView('dars');root().innerHTML='';
     window.scrollTo(0,0); // mount'dan oldin: dars o'zi kerakli joyga (suhbatning hozirgi gapiga) suradi
-    document.title=`${RuCheck.plain(info.title||'')} | LinguaLevel`;
+    document.title=`${nameOf(info)} | LinguaLevel`;
     open={id:r.id,step:r.step};
     RuLesson.mount(root(),lesson,{
+      topic:info.topic, // o'zbekcha mavzu; yozilmagan bo'lsa undefined
       step:r.step,
       onStep(step){if(open&&STEPS.includes(step)&&step!==open.step){open.step=step;location.hash=lessonHash(open.id,step)}},
-      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title} yoki null (keyingi darajada bo'lsa level:'A2' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
+      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title,topic} yoki null (keyingi darajada bo'lsa level:'A2' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
       next(){
         const n=RuHome.after(course,RuState.summary(),r.id);if(!n)return null;
         const at=RuHome.stageAt(course,n.id);
-        return{id:n.id,label:RuHome.label(n.id),title:n.title,...(at!==RuHome.stageAt(course,r.id)?{level:course.stages[at].id}:{})};
+        return{id:n.id,label:RuHome.label(n.id),title:n.title,topic:n.topic,...(at!==RuHome.stageAt(course,r.id)?{level:course.stages[at].id}:{})};
       },
       /* Darajaning oxirgi darsi: keyingi daraja hali ochilmagan bo'lsa ham natijada aytiladi */
       last:(course.stages[RuHome.stageAt(course,r.id)]?.lessons||[]).at(-1)?.id===info.id,

@@ -58,11 +58,15 @@ const RuHome=(function(){
     return a.kind!=='lesson'?text:`${text}. ${at>from?`Endi ${stagesOf(course)[at].id}`:`${stagesOf(course)[at].id} da qolgan dars`}: ${label(a.lesson.id)}`;
   }
 
+  /* Dars nomi: o'zbekcha mavzu (topic) asosiy, ruscha nomi uning ostida. Mavzu yozilmagan bo'lsa ruscha nomi asosiy */
+  const topic=l=>esc(l.topic).replace(/(^|[\s(/“])(-[^\s,)/”]+)/g,'$1<span class="ruh-nb">$2</span>'); // "-da" qatorda chiziqchadan bo'linmaydi
+  const ruName=(l,tag)=>l.topic?`<${tag} class="ruh-ru" lang="ru">${RuCheck.stress(l.title||'')}</${tag}>`:'';
+
   function hero(a,end){
-    const l=a.lesson,ru=s=>RuCheck.stress(s||'');
+    const l=a.lesson;
     if(a.kind==='lesson'){
       const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Qoida'} bo'limida to'xtagansiz`:end||`${label(l.id)}, keyingi qadamingiz`,h=a.half;
-      return`<p class="ruh-where">${esc(where)}</p><h1 class="ruh-title" lang="ru" tabindex="-1">${ru(l.title)}</h1><p class="ruh-uz">${esc(l.can||l.uz||'')}</p>
+      return`<p class="ruh-where">${esc(where)}</p>${l.topic?`<h1 class="ruh-title is-topic" tabindex="-1">${topic(l)}</h1>`:`<h1 class="ruh-title" lang="ru" tabindex="-1">${RuCheck.stress(l.title||'')}</h1>`}${ruName(l,'p')}<p class="ruh-uz">${esc(l.can||l.uz||'')}</p>
         <div class="ruh-go"><a class="btn" href="#dars-${esc(l.id)}${a.started?'/'+esc(a.step):''}">${a.started?'Davom ettirish':'Boshlash'}</a>${
           isPrep(l.id)?'<button type="button" class="btn-text" data-ru-act="skip">Ruscha o\'qiy olaman, o\'tkazib yuboraman</button>'
           :h?'':`<span class="muted">${a.started?'Javoblaringiz saqlangan.':'Qoidani tushunasiz, keyin gapni o\'zingiz tuzasiz.'}</span>`}${
@@ -85,8 +89,8 @@ const RuHome=(function(){
   function row(l,a,sum){
     const done=isDone(sum,l.id),now=a.kind==='lesson'&&same(a.lesson.id,l.id),st=!l.ready?'soon':done?'done':now?'now':'open';
     const score=sum&&sum.scores?sum.scores[l.id]:undefined;
-    const text=st==='soon'?'Tayyorlanmoqda':st==='done'?'Tugagan'+(typeof score==='number'?`, ${Math.round(score)}%`:''):started(l.id)?'Davom etmoqda':now?'Keyingi dars':skipped(l.id)?'O\'tkazib yuborilgan':'Tayyor';
-    const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t"><b lang="ru">${RuCheck.stress(l.title||'')}</b><span class="ruh-rule">${esc(l.can||l.uz||'')}</span></span><span class="ruh-state">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
+    const text=st==='soon'?'Tayyorlanmoqda':st==='done'?`<span class="ruh-ok">Tugagan${typeof score==='number'?`, </span>${Math.round(score)}%`:'</span>'}`:started(l.id)?'Davom etmoqda':now?'Keyingi dars':skipped(l.id)?'O\'tkazib yuborilgan':'Tayyor';
+    const inner=`<span class="ruh-n">${esc(l.id)}</span><span class="ruh-t">${l.topic?`<span class="ruh-name"><b>${topic(l)}</b>${ruName(l,'span')}</span>`:`<b lang="ru">${RuCheck.stress(l.title||'')}</b>`}<span class="ruh-rule">${esc(l.can||l.uz||'')}</span></span><span class="ruh-state${text==='Tayyor'?' is-plain':''}">${text}</span>${st==='soon'?'':icon(st==='done'?'check':'next')}`;
     return`<li class="ruh-item is-${st}">${l.ready?`<a class="ruh-row" href="#dars-${esc(l.id)}"${now?' aria-current="step"':''}>${inner}</a>`:`<div class="ruh-row">${inner}</div>`}</li>`;
   }
   /* Daraja darslari kichik bloklarda; blok yozilmagan bo'lsa bitta ro'yxat */

@@ -320,6 +320,32 @@ describe('ko\'p darsli kurs', () => {
   });
 });
 
+describe('dars mavzusi (topic)', () => {
+  const withTopic = async topic => {
+    const app = await openRu();
+    app.run(`RuApp.getCourse().then(c=>c.stages[0].lessons.forEach(l=>{if(['6','7'].includes(String(l.id))){l.ready=true;l.topic=${JSON.stringify(topic)}[l.id]}else delete l.topic}))`);
+    await go(app, '#darslar'); await go(app, '#bosh');
+    return app;
+  };
+  const row = (app, n) => [...app.document.querySelectorAll('.ruh-item')].find(x => x.querySelector('.ruh-n').textContent === n);
+  it('mavzu asosiy, ruscha nomi ostida, natija izohi qoladi; mavzusiz dars eski ko\'rinishda', async () => {
+    const app = await withTopic({ 6: '-da: qayerda <b>', 7: undefined }), h1 = $(app, 'h1'), t = row(app, '6'), old = row(app, '7');
+    expect([h1.textContent, h1.lang, $(app, '.ruh-hero .ruh-ru').lang, text(app, '.ruh-hero .ruh-ru')]).toEqual(['-da: qayerda <b>', '', 'ru', 'Я живу в Ташкенте']);
+    expect([t.querySelector('b').textContent, t.querySelectorAll('b').length, t.querySelector('[lang=ru]').className]).toEqual(['-da: qayerda <b>', 1, 'ruh-ru']);
+    expect(t.querySelector('.ruh-rule').textContent).not.toBe('');
+    expect([old.querySelector('b').lang, old.querySelector('.ruh-ru')]).toEqual(['ru', null]);
+  });
+  it('dars ekraniga va keyingi darsga beriladi, sahifa nomida ham', async () => {
+    const app = await withTopic({ 6: 'Qayerda: -da', 7: 'Nimani: -ni' });
+    app.run('var _m=RuLesson.mount;RuLesson.mount=(el,l,o)=>{window.__topic=o.topic;return _m(el,l,o)}');
+    await go(app, '#dars-6');
+    expect([app.run('__topic'), app.document.title, app.run('__o.next().topic')]).toEqual(['Qayerda: -da', 'Qayerda: -da | LinguaLevel', 'Nimani: -ni']);
+    const none = await withTopic({});
+    await go(none, '#dars-6');
+    expect(none.document.title.replace(/\u0301/g, '')).toBe('Я живу в Ташкенте | LinguaLevel');
+  });
+});
+
 /* A2 darslari soxta (mazmuni hali yo'q): 25-48, to'rt blok. Hammasi tayyor, dars fayli o'rniga 6-dars */
 describe('A1 dan A2 ga', () => {
   const A1 = ['0a', '0b', ...Array.from({ length: 24 }, (_, i) => i + 1)], finish = ids => ids.map(id => `RuState.finish(${JSON.stringify(id)},90);`).join('');
