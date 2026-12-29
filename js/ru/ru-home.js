@@ -1,7 +1,8 @@
 /* ── Rus tili bosh sahifasi ── bitta keyingi qadam, bugungi takrorlash, A1 yo'li.
    Holatni o'zgartirmaydi: RuState va course.json dan o'qib chizadi. DOM namunasi css/ru.css bilan kelishilgan (.ruh-*). */
 const RuHome=(function(){
-  const STEP_NAME={kirish:'Kirish',qoida:'Qoida',sozlar:'So\'zlar',mashq:'Mashq',zanjir:'Gapni uzaytirish',ozim:'O\'zim haqimda',suhbat:'Suhbat',nutq:'3 marta gapirish',test:'Test',natija:'Natija'};
+  /* Ichki bosqich → o'quvchi ko'radigan 5 bo'lim (docs/ru/5-BOLIM.md) */
+  const STEP_NAME={kirish:'Qoida',qoida:'Qoida',sozlar:'So\'zlar',mashq:'Mashq',zanjir:'Mashq',ozim:'Gapirish',suhbat:'Gapirish',nutq:'Gapirish',test:'Test',natija:'Test'};
   const same=(a,b)=>String(a)===String(b);
   const isDone=(sum,id)=>((sum&&sum.done)||[]).some(x=>same(x,id));
   const lessonsOf=course=>((course&&course.stages)||[]).flatMap(s=>s.lessons||[]);
@@ -41,7 +42,7 @@ const RuHome=(function(){
   function hero(a){
     const l=a.lesson,ru=s=>RuCheck.stress(s||'');
     if(a.kind==='lesson'){
-      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Kirish'} bosqichida to'xtagansiz`:`${label(l.id)}, keyingi qadamingiz`,h=a.half;
+      const where=a.started?`${label(l.id)}, ${STEP_NAME[a.step]||'Qoida'} bo'limida to'xtagansiz`:`${label(l.id)}, keyingi qadamingiz`,h=a.half;
       return`<p class="ruh-where">${esc(where)}</p><h1 class="ruh-title" lang="ru" tabindex="-1">${ru(l.title)}</h1><p class="ruh-uz">${esc(l.can||l.uz||'')}</p>
         <div class="ruh-go"><a class="btn" href="#dars-${esc(l.id)}${a.started?'/'+esc(a.step):''}">${a.started?'Davom ettirish':'Boshlash'}</a>${
           isPrep(l.id)?'<button type="button" class="btn-text" data-ru-act="skip">Ruscha o\'qiy olaman, o\'tkazib yuboraman</button>'
@@ -88,10 +89,10 @@ const RuHome=(function(){
         <div class="ruh-stat"><h2>Bugungi takrorlash</h2><p class="ruh-v">${due} <small>ta savol</small></p><p>${due?(a.kind==='review'?'Xatolar shu yerda tuzatiladi.':'<a href="#takror">Takrorlashni boshlash</a>'):'Hozircha takrorlaydigan savol yo\'q.'}</p></div>
         <div class="ruh-stat"><h2>Ketma-ket</h2><p class="ruh-v">${st.days} <small>kun</small></p><p>${st.today?'Bugun ham o\'qidingiz.':st.days?'Bugun ham o\'qisangiz, qator uzilmaydi.':'Bugun boshlasangiz, 1 kun bo\'ladi.'}</p></div>
       </section>
-      <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id||'A1')}: ${esc(now.title||'birinchi bosqich')}</h2>
+      <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id||'A1')}: ${esc(now.title||'birinchi daraja')}</h2>
         <p class="muted">Har darsdan keyin nima ayta olishingiz yozilgan. Tartib bilan o'tish tavsiya qilinadi, lekin istagan tayyor darsni ochishingiz mumkin.</p>
         ${blocks(now,a,sum)}</section>
-      ${later.length?`<section class="ruh-stages"><h2>Keyingi bosqichlar</h2>${later.map(s=>`<div class="ruh-stage"><b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${count(s)?count(s)+' dars, k':'K'}eyinroq ochiladi</span></div>`).join('')}</section>`:''}
+      ${later.length?`<section class="ruh-stages"><h2>Keyingi darajalar</h2>${later.map(s=>`<div class="ruh-stage"><b>${esc(s.id)}</b><span>${esc(s.title||'')}</span><span class="muted">${count(s)?count(s)+' dars, k':'K'}eyinroq ochiladi</span></div>`).join('')}</section>`:''}
     </div>`;
   }
 

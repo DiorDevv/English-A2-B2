@@ -145,11 +145,15 @@ describe('rus kursi: manzillar', () => {
   });
   it('to\'xtagan bosqichdan davom etadi; onExit bosh sahifaga', async () => {
     const app = await openRu({ before: 'RuState.setStep(6,"mashq",3);' });
-    expect(text(app, '.ruh-where')).toBe('6-dars, Mashq bosqichida to\'xtagansiz');
+    expect(text(app, '.ruh-where')).toBe('6-dars, Mashq bo\'limida to\'xtagansiz');
     await go(app, $(app, '.ruh-go .btn').getAttribute('href'));
     expect(mounts(app)).toEqual([{ id: 6, step: 'mashq' }]);
     app.run('__o.onExit()'); await app.advance(300);
     expect(hash(app)).toBe('#bosh');
+  });
+  it.each([['qoida', 'Qoida'], ['zanjir', 'Mashq'], ['suhbat', 'Gapirish'], ['natija', 'Test']])('ichki %s bosqichi "%s" bo\'limi deb ko\'rinadi, manzil o\'zgarmaydi', async (step, name) => {
+    const app = await openRu({ before: `RuState.setStep(6,"${step}",0);` });
+    expect([text(app, '.ruh-where'), $(app, '.ruh-go .btn').getAttribute('href')]).toEqual([`6-dars, ${name} bo'limida to'xtagansiz`, `#dars-6/${step}`]);
   });
   it('tayyor bo\'lmagan dars va yo\'q dars', async () => {
     const app = await openRu({ hash: '#dars-7' });
@@ -439,7 +443,7 @@ describe('haqiqiy dars ekrani bilan', () => {
     app = await app.reopen({ hash: '#dars-6/mashq' }); await app.advance(3000);
     expect([$(app, '.ru-lesson').dataset.step, place(app)]).toEqual(['mashq', at]);
     await click(app, '[data-act=exit]');
-    expect([hash(app), !!$(app, '.ru-lesson'), text(app, '.ruh-where')]).toEqual(['#bosh', false, '6-dars, Mashq bosqichida to\'xtagansiz']);
+    expect([hash(app), !!$(app, '.ru-lesson'), text(app, '.ruh-where')]).toEqual(['#bosh', false, '6-dars, Mashq bo\'limida to\'xtagansiz']);
     expect(app.errors).toEqual([]);
   });
 

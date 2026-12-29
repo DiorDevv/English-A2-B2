@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, afterEach } from 'vitest';
-import { loadApp, fakeServer, session, user, closeAll, settle } from './helpers/load-app.js';
+import { loadApp, fakeServer, session, user, closeAll, settle, START_TIME } from './helpers/load-app.js';
 
 const SEC = 1000;
 const isPost = c => c.path === '/progress' && c.method === 'POST';
@@ -258,4 +258,24 @@ it.each(['index.html', 'login.html', 'register.html'])('%s skript xatosisiz ochi
   await app.advance(20 * SEC);
   expect(app.errors).toEqual([]);
   expect(app.navigations).toBe(0);
+});
+
+/* Ketma-ket kunlar bonusi (xp-system.js) faqat ilovada: kirish sahifalarida streakOf (storage-migrate.js) yo'q */
+describe('ketma-ket kunlar bonusi', () => {
+  const load = page => {
+    const activity = {};
+    for (let d = new Date(START_TIME), i = 0; i < 5; i++, d.setDate(d.getDate() - 1)) activity[dayKey(d)] = 1;
+    return loadApp({ page, server: fakeServer(), storage: { ...(page === 'index.html' ? session(1) : {}), eng_appStats: { activity } } });
+  };
+  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const bonus = app => [JSON.parse(app.window.localStorage.getItem('eng_xpLog') || '[]').filter(e => e.source === 'streak').map(e => e.amount), Object.keys(app.window.localStorage).filter(k => k.startsWith('eng_streakBonus_')).length];
+
+  it.each(['login.html', 'register.html'])('%s: hisoblanmaydi, konsol toza', async page => {
+    const app = await load(page);
+    expect([app.warnings, bonus(app)]).toEqual([[], [[], 0]]);
+  });
+  it('index.html: 5 kunga 10 XP, bir marta', async () => {
+    const app = await load('index.html');
+    expect([app.warnings, bonus(app)]).toEqual([[], [[10], 1]]);
+  });
 });

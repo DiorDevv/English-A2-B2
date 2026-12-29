@@ -214,6 +214,8 @@ window.setXP = function(v) { xpEngine.addTotal(v - xpEngine.getTotal()) };
 window.addXP = function(a) { xpEngine.addTotal(a); return xpEngine.getTotal() };
 
 (function checkStreakBonus() {
+  // Kirish sahifalarida storage-migrate.js yo'q: bonus faqat ilovaning o'zida beriladi
+  if (typeof streakOf !== 'function') return;
   try {
     const stats = JSON.parse(localStorage.getItem('eng_appStats') || '{}');
     const activity = stats.activity || {};

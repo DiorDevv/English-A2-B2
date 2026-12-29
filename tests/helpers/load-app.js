@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const START_TIME = Date.parse('2026-01-15T09:00:00Z');
+export const START_TIME = Date.parse('2026-01-15T09:00:00Z');
 const KEEPALIVE_LIMIT = 64 * 1024; // brauzer bundan katta keepalive tanasini rad etadi
 
 const clone = v => JSON.parse(JSON.stringify(v));
@@ -63,13 +63,14 @@ export async function loadApp({ page = 'index.html', hash = '', storage = {}, se
   const html = read(page);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .map(([, attrs, code]) => ({ src: (attrs.match(/src="\/?([^"?]+)/) || [])[1], code }));
-  const errors = [];
+  const errors = [], warnings = []; // warnings: console.warn matnlari
   let navigations = 0; // jsdom sahifa almashtira olmaydi: location'ga yozish va reload shu yerda sanaladi
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', e => {
     if (/navigation/.test(e.message)) navigations++;
     else errors.push(e.detail?.stack || e.message);
   });
+  virtualConsole.on('warn', (...a) => { warnings.push(a.map(String).join(' ')); });
   const dom = new JSDOM(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''), {
     url: 'http://localhost/' + (page === 'index.html' ? '' : page) + hash, runScripts: 'outside-only', virtualConsole,
   });
@@ -117,7 +118,7 @@ export async function loadApp({ page = 'index.html', hash = '', storage = {}, se
 
   const fire = (target, type, init) => target.dispatchEvent(Object.assign(new w.Event(type), init));
   const app = {
-    window: w, document: w.document, run, calls, errors,
+    window: w, document: w.document, run, calls, errors, warnings,
     advance: clock.advance,
     get navigations() { return navigations; },
     /* /progress ga ketgan so'rovlar */
