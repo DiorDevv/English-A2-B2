@@ -48,3 +48,5 @@
 43. **B1 faktlari (61-62):** 61: noyabr, Moskva; Ali yangi ofis ta'mirini kuzatadi, Igor Petrovichga hisobot beradi, oshxona kafel singani uchun kechikyapti, jumaga va'da. 62: noyabr oxiri, Ali qaytgan; Sergey hisobotni kechiktiradi, Alini jadval uchun ayblaydi, ishni teng bo'lishadi, uzr so'raydi; "вы".
 
 44. **B1 muharriridan (49-52):** (a) har suhbat navbatiga 5-6 qisqa javob yozib `heard` da sinang ("Да, коне́чно", "Не могу́", "Хорошо́", bitta so'zli sabab), o'xshash `alt` bo'lmasa o'tmaydi; (b) so'z tartibi savolida noto'g'ri variantni rus odam aytsa, u xato emas; (c) bot gapi oldingi navbatdagi har qanday javobga (rad, "o'ylab ko'raman") mos kelsin; (d) jadval qatori kartadagi qoidaga bo'ysunsin, istisno so'z izohiga; (e) fakt o'zgarsa kirish, nutq va suhbatni birga tuzating.
+
+45. **B1 faktlari (63-64):** dekabr. 63: Alining firmasi Moskvada ofis ochgani saytda chiqdi, ochilishga Toshkentdagi direktor kelgan, mijozlar ikki baravar ko'paygan, firmada 40 kishi (maqolada xato 100). 64: "Anna ketyapti" mish-mishini qo'shni ayol tarqatgan; Anna ota-onasinikiga ikki haftaga ketadi, yanvarda qaytadi, shartnomasi uzaytirilgan.

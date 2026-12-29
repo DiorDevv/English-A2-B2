@@ -1,0 +1,1650 @@
+{
+ "id": 63,
+ "level": "B1",
+ "title": "Чита́ем но́вости",
+ "uz": "Yangiliklarni o'qiymiz",
+ "minutes": 45,
+ "goals": [
+  "Yangilikdagi uzun so'zni tanib, ma'nosini tushunasiz: рабо́тающий, прие́хавший, сде́ланный",
+  "Uni oddiy gapga aylantirasiz: кото́рый рабо́тает, когда́ прочита́л",
+  "Yangilikni o'z so'zlaringiz bilan aytib berib, fikr bildirasiz"
+ ],
+ "intro": {
+  "scene": "Dekabr. Alining firmasi haqida yangilik chiqdi. Anna uni saytdan o'qib beryapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Али́, смотри́! О твое́й фи́рме пи́шут в новостя́х!",
+    "uz": "Ali, qara! Firmang haqida yangiliklarda yozishyapti!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Пра́вда? Прочита́й, пожа́луйста!",
+    "uz": "Rostdanmi? O'qib ber, iltimos!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "“Фи́рма, рабо́та{ющая} в Ташке́нте, откры́ла о́фис в Москве́”.",
+    "uz": "“Toshkentda ishlayotgan firma Moskvada ofis ochdi”."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, э́то мы! А что ещё пи́шут?",
+    "uz": "Ha, bu biz! Yana nima yozishyapti?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "“Дире́ктор, прие́ха{вший} на откры́тие, отве́тил на вопро́сы”.",
+    "uz": "“Ochilishga kelgan direktor savollarga javob berdi”."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "То есть дире́ктор, [кото́рый] прие́хал на откры́тие?",
+    "uz": "Ya'ni ochilishga kelgan direktormi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Да. В новостя́х пи́шут дли́нно, а мы говори́м про́ще.",
+    "uz": "Ha. Yangiliklarda uzun yozishadi, biz esa soddaroq gapiramiz."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Тогда́ расскажу́ сестре́ про́сто: мы откры́ли о́фис!",
+    "uz": "Unda opamga oddiy aytaman: biz ofis ochdik!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Фи́рма, рабо́тающая в Ташке́нте” oddiy gapda qanday bo'ladi?",
+    "opts": [
+     "кото́рая рабо́тает",
+     "кото́рая рабо́тала",
+     "кото́рую откры́ли"
+    ],
+    "a": 0,
+    "why": "-ющая = hozir ishlayotgan: кото́рая рабо́тает."
+   },
+   {
+    "q": "“Дире́ктор, прие́хавший на откры́тие”. Direktor nima qilgan?",
+    "opts": [
+     "Hali kelmagan",
+     "Kelgan",
+     "Ketmoqchi"
+    ],
+    "a": 1,
+    "why": "-вший = -gan: кото́рый прие́хал."
+   }
+  ]
+ },
+ "sets": [
+  "Xabar",
+  "Jamiyat",
+  "Hodisalar",
+  "Rivojlanish"
+ ],
+ "rules": [
+  {
+   "title": "-щий: ishlayotgan = кото́рый рабо́тает",
+   "uzbek": {
+    "uz": "ishla{yotgan} odam",
+    "ru": "челове́к, рабо́та{ющий} здесь",
+    "note": "O'zbekcha “-ayotgan”ga juda o'xshaydi. Faqat taniymiz, o'zimiz кото́рый bilan aytamiz."
+   },
+   "text": "Yangilikda кото́рый o'rniga bitta uzun so'z turadi. -щ- ni ko'rsangiz, bu hozirgi ish: рабо́тающий = кото́рый рабо́тает. Oxiri sifatdagidek o'zgaradi: -щий, -щая, -щие. Gapda buni ishlatish shart emas: ruslar ham suhbatda кото́рый deydi.",
+   "table": {
+    "head": [
+     "Yangilikda",
+     "Oddiy gapda"
+    ],
+    "rows": [
+     [
+      "врач, рабо́та{ющий} здесь",
+      "врач, [кото́рый] рабо́тает здесь"
+     ],
+     [
+      "же́нщина, жив{у́щая} ря́дом",
+      "же́нщина, [кото́рая] живёт ря́дом"
+     ],
+     [
+      "лю́ди, чита́{ющие} но́вости",
+      "лю́ди, [кото́рые] чита́ют но́вости"
+     ],
+     [
+      "музе́й, наход{я́щийся} в це́нтре",
+      "музе́й, [кото́рый] нахо́дится в це́нтре"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мужчи́на, рабо́та{ющий} здесь, мой сосе́д.",
+     "uz": "Shu yerda ishlaydigan erkak mening qo'shnim."
+    },
+    {
+     "ru": "Студе́нты, жив{у́щие} здесь, пло́тят ме́ньше.",
+     "uz": "Shu yerda yashaydigan talabalar kamroq to'laydi."
+    }
+   ],
+   "warn": "сле́дующий, бу́дущий ham -щий bilan tugaydi, lekin ular oddiy sifat: “keyingi”, “kelajakdagi”. Ularni gapda bemalol ishlating.",
+   "checks": [
+    {
+     "q": "“Врачи́, рабо́тающие но́чью” kimlar?",
+     "opts": [
+      "Tunda ishlaydigan shifokorlar",
+      "Tunda ishlagan shifokorlar",
+      "Tunda kelgan shifokorlar"
+     ],
+     "a": 0,
+     "why": "-ющие = hozir ishlaydigan: кото́рые рабо́тают."
+    },
+    {
+     "q": "“Де́вушка, говоря́щая по-узбе́кски” = де́вушка, ___ по-узбе́кски.",
+     "opts": [
+      "кото́рая говори́ла",
+      "кото́рой говоря́т",
+      "кото́рая говори́т"
+     ],
+     "a": 2,
+     "why": "-щая = кото́рая + hozirgi zamon: говори́т."
+    }
+   ],
+   "say": {
+    "uz": "Bu uyda yashaydigan qo'shni gazeta o'qiydi. (oddiy gap bilan)",
+    "a": "Сосе́д, кото́рый живёт в э́том до́ме, чита́ет газе́ту.",
+    "alt": [
+     "Сосе́д, кото́рый живёт в э́том до́ме, чита́ет газе́ты.",
+     "Сосе́дка, кото́рая живёт в э́том до́ме, чита́ет газе́ту.",
+     "Сосе́дка, кото́рая живёт в э́том до́ме, чита́ет газе́ты."
+    ],
+    "why": "-digan = кото́рый + hozirgi zamon: кото́рый живёт."
+   }
+  },
+  {
+   "title": "-вший: kelgan = кото́рый прие́хал",
+   "uzbek": {
+    "uz": "kel{gan} mehmon",
+    "ru": "гость, прие́ха{вший} вчера́",
+    "note": "Ish bo'lib o'tgan: o'zbekcha “-gan”."
+   },
+   "text": "-вш- ko'rinsa, ish o'tgan zamonda: прие́хавший = кото́рый прие́хал. Yangiliklarda ko'p uchraydi, chunki voqea bo'lib o'tgan. Oxiri bu yerda ham sifatdagidek. пострада́вший (jabrlanuvchi) ham shundan chiqqan, u endi alohida so'z.",
+   "table": {
+    "head": [
+     "Yangilikda",
+     "Oddiy gapda"
+    ],
+    "rows": [
+     [
+      "гость, прие́ха{вший} вчера́",
+      "гость, [кото́рый] прие́хал вчера́"
+     ],
+     [
+      "учёная, написа́{вшая} кни́гу",
+      "учёная, [кото́рая] написа́ла кни́гу"
+     ],
+     [
+      "лю́ди, потеря́{вшие} дом",
+      "лю́ди, [кото́рые] потеря́ли дом"
+     ],
+     [
+      "врач, спа́с{ший} ребёнка",
+      "врач, [кото́рый] спас ребёнка"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Полице́йский, уви́де{вший} пожа́р, позвони́л спаса́телям.",
+     "uz": "Yong'inni ko'rgan politsiyachi qutqaruvchilarga qo'ng'iroq qildi."
+    },
+    {
+     "ru": "Студе́нт, вы́игра{вший} в лотере́ю, живёт в Самарка́нде.",
+     "uz": "Lotereyada yutgan talaba Samarqandda yashaydi."
+    }
+   ],
+   "warn": "Ba'zan в tushib qoladi: спас → спа́сший. -ший ko'rinsa ham o'sha ma'no: “-gan”.",
+   "checks": [
+    {
+     "q": "“Свиде́тель, позвони́вший в поли́цию” nima qilgan?",
+     "opts": [
+      "Hozir qo'ng'iroq qilyapti",
+      "Qo'ng'iroq qilgan",
+      "Unga qo'ng'iroq qilishgan"
+     ],
+     "a": 1,
+     "why": "-вший = -gan: кото́рый позвони́л."
+    },
+    {
+     "q": "“Же́нщина, купи́вшая биле́т” = же́нщина, ___ биле́т.",
+     "opts": [
+      "кото́рая купи́ла",
+      "кото́рая покупа́ет",
+      "кото́рой купи́ли"
+     ],
+     "a": 0,
+     "why": "-вшая = кото́рая + o'tgan zamon: купи́ла."
+    }
+   ],
+   "say": {
+    "uz": "Menga yordam bergan shifokor Moskvaga ketdi. (oddiy gap bilan)",
+    "a": "Врач, кото́рый мне помо́г, уе́хал в Москву́.",
+    "alt": [
+     "Врач, кото́рый помо́г мне, уе́хал в Москву́.",
+     "Врач, кото́рая мне помогла́, уе́хала в Москву́.",
+     "Врач, кото́рая помогла́ мне, уе́хала в Москву́.",
+     "До́ктор, кото́рый мне помо́г, уе́хал в Москву́.",
+     "До́ктор, кото́рый помо́г мне, уе́хал в Москву́."
+    ],
+    "why": "-gan = кото́рый + o'tgan zamon: кото́рый мне помо́г."
+   }
+  },
+  {
+   "title": "-нный, -тый: qilingan = кото́рый сде́лали",
+   "uzbek": {
+    "uz": "may{da} qur{ilgan} uy",
+    "ru": "дом, постро́е{нный} в ма́е",
+    "note": "61-darsdagi постро́ен + sifat oxiri = постро́енный."
+   },
+   "text": "Bu safar odam emas, narsa: uni kimdir qilgan. -нн- yoki -т- + sifat oxiri: сде́ланный, откры́тый. Oddiy gapda кото́рый + “ular”siz ko'plik: дом, кото́рый постро́или. Narsa ayol rodida bo'lsa, кото́рую: шко́ла, кото́рую постро́или.",
+   "table": {
+    "head": [
+     "Yangilikda",
+     "Oddiy gapda"
+    ],
+    "rows": [
+     [
+      "дом, постро́е{нный} в ма́е",
+      "дом, [кото́рый] постро́или в ма́е"
+     ],
+     [
+      "статья́, напи́са{нная} вчера́",
+      "статья́, [кото́рую] написа́ли вчера́"
+     ],
+     [
+      "письмо́, полу́че{нное} у́тром",
+      "письмо́, [кото́рое] получи́ли у́тром"
+     ],
+     [
+      "магази́ны, закры́{тые} зимо́й",
+      "магази́ны, [кото́рые] закры́ли зимо́й"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то биле́ты, ку́пле{нные} зара́нее.",
+     "uz": "Bular oldindan olingan chiptalar."
+    },
+    {
+     "ru": "Парк, откры́{тый} в сре́ду, уже́ популя́рный.",
+     "uz": "Chorshanba kuni ochilgan park allaqachon mashhur."
+    }
+   ],
+   "warn": "-вший bilan adashtirmang: написа́вший = yozgan odam, напи́санный = yozilgan narsa.",
+   "checks": [
+    {
+     "q": "“Зако́н, при́нятый в декабре́” nimani bildiradi?",
+     "opts": [
+      "Dekabrda qabul qilgan odam",
+      "Dekabrda qabul qilingan qonun",
+      "Dekabrda qabul qilinadigan qonun"
+     ],
+     "a": 1,
+     "why": "-тый = -ilgan: зако́н, кото́рый при́няли."
+    },
+    {
+     "q": "“Кни́га, пода́ренная дру́гом”. Kitobni kim sovg'a qilgan?",
+     "opts": [
+      "Kitob egasi",
+      "Hali hech kim",
+      "Do'sti"
+     ],
+     "a": 2,
+     "why": "пода́ренная = sovg'a qilingan, дру́гом = do'sti tomonidan."
+    }
+   ],
+   "say": {
+    "uz": "O'tgan yili qurilgan maktab juda katta. (oddiy gap bilan)",
+    "a": "Шко́ла, кото́рую постро́или в про́шлом году́, о́чень больша́я.",
+    "alt": [
+     "Шко́ла, кото́рую в про́шлом году́ постро́или, о́чень больша́я."
+    ],
+    "why": "шко́лу постро́или, shuning uchun кото́рую + постро́или."
+   }
+  },
+  {
+   "title": "чита́я, прочита́в = когда́",
+   "uzbek": {
+    "uz": "maqolani o'qi{b}, …",
+    "ru": "прочита́{в} статью́, …",
+    "note": "O'zbekcha “-b”, “-gach” kabi. Rus tilida bular ko'proq yozuvda uchraydi."
+   },
+   "text": "Ikki ishni bir odam qiladi. -я: ikkalasi bir paytda, чита́я = когда́ чита́ет yoki чита́л. -в: avval birinchisi tugaydi, прочита́в = когда́ (по́сле того́ как) прочита́л. -ся li fe'lda -ясь, -вшись: возвраща́ясь, верну́вшись. Gapda когда́ deymiz.",
+   "table": {
+    "head": [
+     "Yangilikda",
+     "Oddiy gapda"
+    ],
+    "rows": [
+     [
+      "чита́{я} статью́, он улыба́лся",
+      "[когда́] он чита́л статью́, он улыба́лся"
+     ],
+     [
+      "прочита́{в} статью́, он позвони́л",
+      "[когда́] он прочита́л статью́, он позвони́л"
+     ],
+     [
+      "возвраща́{ясь} домо́й, она́ …",
+      "[когда́] она́ возвраща́лась домо́й, …"
+     ],
+     [
+      "верну́{вшись} домо́й, она́ …",
+      "[по́сле того́ как] она́ верну́лась домо́й, …"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Узна́{в} но́вость, она́ сра́зу позвони́ла мне.",
+     "uz": "Yangilikni bilgach, u darrov menga qo'ng'iroq qildi."
+    },
+    {
+     "ru": "Гуля́{я} в па́рке, он уви́дел пожа́р.",
+     "uz": "Parkda sayr qilib yurib, u yong'inni ko'rdi."
+    }
+   ],
+   "warn": "Inkorda не turadi: не зна́я = bilmasdan. “Ничего́ не зна́я” = hech narsa bilmasdan.",
+   "checks": [
+    {
+     "q": "“Уви́дев пожа́р, он вы́звал спаса́телей”. Avval nima bo'ldi?",
+     "opts": [
+      "Qutqaruvchilarni chaqirdi",
+      "Yong'inni ko'rdi",
+      "Ikkalasi bir paytda"
+     ],
+     "a": 1,
+     "why": "-в = oldin tugagan ish: avval ko'rdi."
+    },
+    {
+     "q": "“Слу́шая ра́дио, она́ гото́вила обе́д”. Qanday tushunasiz?",
+     "opts": [
+      "Radio tinglab, ovqat pishirgan",
+      "Avval ovqat, keyin radio",
+      "Radio unga xalaqit bergan"
+     ],
+     "a": 0,
+     "why": "-я = ikkala ish bir paytda: когда́ слу́шала."
+    }
+   ],
+   "say": {
+    "uz": "Bu yangilikni o'qigach, men akamga qo'ng'iroq qildim. (oddiy gap bilan)",
+    "a": "Когда́ я прочита́л э́ту но́вость, я позвони́л бра́ту.",
+    "alt": [
+     "Когда́ я прочита́ла э́ту но́вость, я позвони́ла бра́ту.",
+     "По́сле того́ как я прочита́л э́ту но́вость, я позвони́л бра́ту.",
+     "По́сле того́ как я прочита́ла э́ту но́вость, я позвони́ла бра́ту.",
+     "Я позвони́л бра́ту, когда́ прочита́л э́ту но́вость.",
+     "Я позвони́ла бра́ту, когда́ прочита́ла э́ту но́вость.",
+     "Я прочита́л э́ту но́вость и позвони́л бра́ту.",
+     "Я прочита́ла э́ту но́вость и позвони́ла бра́ту.",
+     "Когда́ я прочита́л э́ту но́вость, я позвони́л ста́ршему бра́ту.",
+     "Когда́ я прочита́ла э́ту но́вость, я позвони́ла ста́ршему бра́ту."
+    ],
+    "why": "-gach = когда́ + o'tgan zamon: когда́ я прочита́л."
+   }
+  },
+  {
+   "title": "Yangilikni aytib berish: 3 qadam",
+   "uzbek": {
+    "uz": "o'qidim {va} aytib berdim",
+    "ru": "прочита́л [и] рассказа́л",
+    "note": "Yangi qoida yo'q: oldingi to'rt kartani birga ishlatamiz."
+   },
+   "text": "1-qadam: kim va nima bo'ldi, faqat shuni toping. 2-qadam: uzun so'zni кото́рый yoki когда́ ga almashtiring. 3-qadam: qisqa gap bilan ayting va fikringizni qo'shing: Я ду́маю, э́то хоро́шая но́вость. Boshlash uchun: Пи́шут, что … yoki Сообща́ют, что …",
+   "table": {
+    "head": [
+     "Qadam",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "yangilikda",
+      "Спаса́тели, прие́ха{вшие} но́чью, нашли́ дете́й."
+     ],
+     [
+      "1. kim, nima",
+      "Спаса́тели нашли́ дете́й."
+     ],
+     [
+      "2. oddiy gap",
+      "Спаса́тели, [кото́рые] прие́хали но́чью, нашли́ дете́й."
+     ],
+     [
+      "3. o'z so'zim",
+      "Дете́й нашли́! Я о́чень рад."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Пи́шут, [что] це́ны сни́зились.",
+     "uz": "Narxlar pasayibdi deb yozishyapti."
+    },
+    {
+     "ru": "Сообща́ют, [что] никто́ не поги́б.",
+     "uz": "Hech kim halok bo'lmagan deb xabar berishyapti."
+    }
+   ],
+   "warn": "Hamma so'zni tarjima qilib o'tirmang. Avval fe'lni toping: откры́ли, случи́лось, сообщи́ли. Uzun so'z faqat qo'shimcha ma'lumot.",
+   "checks": [
+    {
+     "q": "“Музе́й, постро́енный сто лет наза́д, сно́ва откры́ли”. Asosiy yangilik nima?",
+     "opts": [
+      "Muzey qurildi",
+      "Muzey yana ochildi",
+      "Muzey yopildi"
+     ],
+     "a": 1,
+     "why": "Asosiy fe'l откры́ли. постро́енный faqat qo'shimcha."
+    },
+    {
+     "q": "Yangilikni do'stingizga qanday boshlaysiz?",
+     "opts": [
+      "Пи́шут, что …",
+      "Пиши́, что …",
+      "Что́бы писа́ть …"
+     ],
+     "a": 0,
+     "why": "“Ular”siz ko'plik: Пи́шут, что … = yozishyapti."
+    }
+   ],
+   "say": {
+    "uz": "Shahrimizda yangi zavod ochilibdi deb yozishyapti.",
+    "a": "Пи́шут, что в на́шем го́роде откры́ли но́вый заво́д.",
+    "alt": [
+     "Пи́шут, что в на́шем го́роде откры́лся но́вый заво́д.",
+     "Пи́шут, что у нас в го́роде откры́ли но́вый заво́д.",
+     "Пи́шут, что у нас в го́роде откры́лся но́вый заво́д.",
+     "Пи́шут, что но́вый заво́д откры́ли в на́шем го́роде.",
+     "Сообща́ют, что в на́шем го́роде откры́ли но́вый заво́д.",
+     "Сообща́ют, что в на́шем го́роде откры́лся но́вый заво́д.",
+     "Пи́шут, что в го́роде откры́ли но́вый заво́д."
+    ],
+    "why": "Пи́шут, что + oddiy gap: откры́ли заво́д."
+   }
+  }
+ ],
+ "words": [
+  {
+   "ru": "заголо́вок",
+   "uz": "sarlavha",
+   "g": "m",
+   "form": "ko'pligi: заголо́вки",
+   "set": 1,
+   "ex": {
+    "ru": "Я чита́ю то́лько заголо́вки.",
+    "uz": "Faqat sarlavhalarni o'qiyman."
+   }
+  },
+  {
+   "ru": "исто́чник",
+   "uz": "manba",
+   "g": "m",
+   "form": "ko'pligi: исто́чники",
+   "set": 1,
+   "ex": {
+    "ru": "Како́й у э́той но́вости исто́чник?",
+    "uz": "Bu yangilikning manbasi qanday?"
+   }
+  },
+  {
+   "ru": "собы́тие",
+   "uz": "voqea",
+   "g": "n",
+   "form": "ko'pligi: собы́тия",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то гла́вное собы́тие го́да.",
+    "uz": "Bu yilning asosiy voqeasi."
+   }
+  },
+  {
+   "ru": "происше́ствие",
+   "uz": "hodisa",
+   "g": "n",
+   "form": "ko'pligi: происше́ствия",
+   "set": 1,
+   "ex": {
+    "ru": "На доро́ге случи́лось происше́ствие.",
+    "uz": "Yo'lda hodisa yuz berdi."
+   }
+  },
+  {
+   "ru": "коммента́рий",
+   "uz": "izoh",
+   "g": "m",
+   "form": "ko'pligi: коммента́рии",
+   "set": 1,
+   "ex": {
+    "ru": "Не чита́й коммента́рии!",
+    "uz": "Izohlarni o'qima!"
+   }
+  },
+  {
+   "ru": "сообща́ть",
+   "uz": "xabar bermoq",
+   "g": "v",
+   "form": "jufti сообщи́ть: сообщу́, сообщи́шь",
+   "set": 1,
+   "ex": {
+    "ru": "Нам сра́зу сообщи́ли об э́том.",
+    "uz": "Bu haqda bizga darrov xabar berishdi."
+   }
+  },
+  {
+   "ru": "опубликова́ть",
+   "uz": "e'lon qilmoq",
+   "g": "v",
+   "form": "опублику́ю, опублику́ешь; jufti публикова́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Газе́та опубликова́ла его́ письмо́.",
+    "uz": "Gazeta uning xatini e'lon qildi."
+   }
+  },
+  {
+   "ru": "прави́тельство",
+   "uz": "hukumat",
+   "g": "n",
+   "form": "прави́тельства",
+   "set": 2,
+   "ex": {
+    "ru": "Прави́тельство помога́ет молоды́м се́мьям.",
+    "uz": "Hukumat yosh oilalarga yordam beradi."
+   }
+  },
+  {
+   "ru": "президе́нт",
+   "uz": "prezident",
+   "g": "m",
+   "form": "президе́нта",
+   "set": 2,
+   "ex": {
+    "ru": "Президе́нт прие́хал в Самарка́нд.",
+    "uz": "Prezident Samarqandga keldi."
+   }
+  },
+  {
+   "ru": "зако́н",
+   "uz": "qonun",
+   "g": "m",
+   "form": "по зако́ну = qonun bo'yicha",
+   "set": 2,
+   "ex": {
+    "ru": "Но́вый зако́н рабо́тает с января́.",
+    "uz": "Yangi qonun yanvardan ishlaydi."
+   }
+  },
+  {
+   "ru": "о́бщество",
+   "uz": "jamiyat",
+   "g": "n",
+   "form": "о́бщества",
+   "set": 2,
+   "ex": {
+    "ru": "О́бщество бы́стро меня́ется.",
+    "uz": "Jamiyat tez o'zgaryapti."
+   }
+  },
+  {
+   "ru": "населе́ние",
+   "uz": "aholi",
+   "g": "n",
+   "form": "faqat birlikda",
+   "set": 2,
+   "ex": {
+    "ru": "Населе́ние го́рода растёт.",
+    "uz": "Shahar aholisi ko'payyapti."
+   }
+  },
+  {
+   "ru": "эконо́мика",
+   "uz": "iqtisodiyot",
+   "g": "f",
+   "form": "в эконо́мике",
+   "set": 2,
+   "ex": {
+    "ru": "Он изуча́ет эконо́мику.",
+    "uz": "U iqtisodiyotni o'rganadi."
+   }
+  },
+  {
+   "ru": "вы́боры",
+   "uz": "saylov",
+   "g": "pl",
+   "form": "faqat ko'plikda; на вы́борах",
+   "set": 2,
+   "ex": {
+    "ru": "Вы́боры бу́дут в воскресе́нье.",
+    "uz": "Saylov yakshanba kuni bo'ladi."
+   }
+  },
+  {
+   "ru": "пожа́р",
+   "uz": "yong'in",
+   "g": "m",
+   "form": "ko'pligi: пожа́ры",
+   "set": 3,
+   "ex": {
+    "ru": "Но́чью был си́льный пожа́р.",
+    "uz": "Tunda kuchli yong'in bo'ldi."
+   }
+  },
+  {
+   "ru": "землетрясе́ние",
+   "uz": "zilzila",
+   "g": "n",
+   "form": "ko'pligi: землетрясе́ния",
+   "set": 3,
+   "ex": {
+    "ru": "Ты почу́вствовал землетрясе́ние?",
+    "uz": "Zilzilani sezdingmi?"
+   }
+  },
+  {
+   "ru": "спаса́тель",
+   "uz": "qutqaruvchi",
+   "g": "m",
+   "form": "ko'pligi: спаса́тели",
+   "set": 3,
+   "ex": {
+    "ru": "Спаса́тели прие́хали че́рез пять мину́т.",
+    "uz": "Qutqaruvchilar besh daqiqada kelishdi."
+   }
+  },
+  {
+   "ru": "пострада́вший",
+   "uz": "jabrlanuvchi",
+   "g": "m",
+   "form": "ko'pligi: пострада́вшие",
+   "set": 3,
+   "ex": {
+    "ru": "Пострада́вших отвезли́ в больни́цу.",
+    "uz": "Jabrlanganlarni kasalxonaga olib borishdi."
+   }
+  },
+  {
+   "ru": "свиде́тель",
+   "uz": "guvoh",
+   "g": "m",
+   "form": "ko'pligi: свиде́тели",
+   "set": 3,
+   "ex": {
+    "ru": "Поли́ция и́щет свиде́телей.",
+    "uz": "Politsiya guvohlarni qidiryapti."
+   }
+  },
+  {
+   "ru": "уча́стник",
+   "uz": "ishtirokchi",
+   "g": "m",
+   "form": "ko'pligi: уча́стники",
+   "set": 3,
+   "ex": {
+    "ru": "Уча́стники получи́ли пода́рки.",
+    "uz": "Ishtirokchilar sovg'a olishdi."
+   }
+  },
+  {
+   "ru": "поги́бнуть",
+   "uz": "halok bo'lmoq",
+   "g": "v",
+   "form": "поги́б, поги́бла, поги́бли; jufti погиба́ть",
+   "set": 3,
+   "ex": {
+    "ru": "К сча́стью, никто́ не поги́б.",
+    "uz": "Baxtga, hech kim halok bo'lmadi."
+   }
+  },
+  {
+   "ru": "разви́тие",
+   "uz": "rivojlanish",
+   "g": "n",
+   "form": "разви́тия",
+   "set": 4,
+   "ex": {
+    "ru": "Спорт ва́жен для разви́тия дете́й.",
+    "uz": "Sport bolalar rivojlanishi uchun muhim."
+   }
+  },
+  {
+   "ru": "увели́читься",
+   "uz": "ko'paymoq",
+   "g": "v",
+   "form": "увели́чится; jufti увели́чиваться",
+   "set": 4,
+   "ex": {
+    "ru": "Число́ тури́стов увели́чилось.",
+    "uz": "Sayyohlar soni ko'paydi."
+   }
+  },
+  {
+   "ru": "сни́зиться",
+   "uz": "pasaymoq",
+   "g": "v",
+   "form": "сни́зится; jufti снижа́ться",
+   "set": 4,
+   "ex": {
+    "ru": "Це́ны на биле́ты сни́зились.",
+    "uz": "Chipta narxlari pasaydi."
+   }
+  },
+  {
+   "ru": "предприя́тие",
+   "uz": "korxona",
+   "g": "n",
+   "form": "ko'pligi: предприя́тия; на предприя́тии",
+   "set": 4,
+   "ex": {
+    "ru": "Мой дя́дя рабо́тает на предприя́тии.",
+    "uz": "Amakim korxonada ishlaydi."
+   }
+  },
+  {
+   "ru": "иссле́дование",
+   "uz": "tadqiqot",
+   "g": "n",
+   "form": "ko'pligi: иссле́дования",
+   "set": 4,
+   "ex": {
+    "ru": "Врачи́ на́чали но́вое иссле́дование.",
+    "uz": "Shifokorlar yangi tadqiqot boshlashdi."
+   }
+  },
+  {
+   "ru": "учёный",
+   "uz": "olim",
+   "g": "m",
+   "form": "учёная; ko'pligi: учёные",
+   "set": 4,
+   "ex": {
+    "ru": "Э́тот учёный рабо́тает в Ташке́нте.",
+    "uz": "Bu olim Toshkentda ishlaydi."
+   }
+  },
+  {
+   "ru": "откры́тие",
+   "uz": "kashfiyot; ochilish",
+   "g": "n",
+   "form": "ko'pligi: откры́тия; на откры́тии",
+   "set": 4,
+   "ex": {
+    "ru": "Она́ сде́лала ва́жное откры́тие.",
+    "uz": "U muhim kashfiyot qildi."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Bu nimani bildiradi?",
+   "desc": "Uzun so'zning o'rtasiga qarang: -щ-, -вш-, -нн-, -т- yoki oxiri -я, -в.",
+   "items": [
+    {
+     "q": "“Учёный, сде́лавший откры́тие” = учёный, ___.",
+     "opts": [
+      "кото́рый де́лает откры́тие",
+      "кото́рый сде́лал откры́тие",
+      "кото́рого откры́ли"
+     ],
+     "a": 1,
+     "why": "-вший = кото́рый + o'tgan zamon."
+    },
+    {
+     "q": "“Мост, постро́енный в ма́е” = мост, ___.",
+     "opts": [
+      "кото́рый постро́или",
+      "кото́рый стро́ит",
+      "кото́рый стро́ят"
+     ],
+     "a": 0,
+     "why": "-нный = -ilgan: кото́рый постро́или."
+    },
+    {
+     "q": "“Узна́в но́вость, она́ ушла́” = ___ но́вость, …",
+     "opts": [
+      "Пока́ она́ узнаёт",
+      "Что́бы узна́ть",
+      "Когда́ она́ узна́ла"
+     ],
+     "a": 2,
+     "why": "-в = avval shu ish tugadi: когда́ узна́ла."
+    },
+    {
+     "q": "“Же́нщина, продаю́щая цветы́” = же́нщина, ___ цветы́.",
+     "opts": [
+      "кото́рая продала́",
+      "кото́рая продаёт",
+      "кото́рой прода́ли"
+     ],
+     "a": 1,
+     "why": "-щая = кото́рая + hozirgi zamon: продаёт."
+    },
+    {
+     "q": "“Гуля́я по го́роду, мы разгова́ривали” = ___ по го́роду, мы разгова́ривали.",
+     "opts": [
+      "По́сле того́ как погуля́ли",
+      "Е́сли бы гуля́ли",
+      "Когда́ мы гуля́ли"
+     ],
+     "a": 2,
+     "why": "-я = ikki ish bir paytda: когда́ гуля́ли."
+    },
+    {
+     "q": "“Письмо́, напи́санное ма́мой” = письмо́, кото́рое ___.",
+     "opts": [
+      "написа́ла ма́ма",
+      "написа́ли ма́ме",
+      "пи́шет ма́ма"
+     ],
+     "a": 0,
+     "why": "напи́санное ма́мой = onam yozgan: кото́рое написа́ла ма́ма."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "кото́рый ni moslang",
+   "desc": "Oddiy gapda кото́рый oxirini to'g'ri yozing.",
+   "items": [
+    {
+     "q": "Лю́ди, кото́р___ живу́т здесь, чита́ют газе́ты.",
+     "a": "ые",
+     "full": "Лю́ди, кото́рые живу́т здесь, чита́ют газе́ты.",
+     "why": "лю́ди ko'plik: кото́рые живу́т."
+    },
+    {
+     "q": "Статья́, кото́р___ написа́ли вчера́, о́чень интере́сная.",
+     "a": "ую",
+     "full": "Статья́, кото́рую написа́ли вчера́, о́чень интере́сная.",
+     "why": "написа́ли nimani? статью́, shuning uchun кото́рую."
+    },
+    {
+     "q": "Свиде́тель, кото́р___ всё ви́дел, позвони́л в поли́цию.",
+     "a": "ый",
+     "full": "Свиде́тель, кото́рый всё ви́дел, позвони́л в поли́цию.",
+     "why": "свиде́тель erkak rodida, o'zi ko'rgan: кото́рый."
+    },
+    {
+     "q": "Письмо́, кото́р___ я получи́л у́тром, лежи́т на столе́.",
+     "a": "ое",
+     "full": "Письмо́, кото́рое я получи́л у́тром, лежи́т на столе́.",
+     "why": "письмо́ o'rta rodda: кото́рое."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Oddiy gapga aylantiring",
+   "desc": "Yangilikdagi gapni suhbatdagidek ayting: кото́рый yoki когда́ bilan.",
+   "items": [
+    {
+     "q": "Студе́нты, живу́щие в це́нтре, е́здят на метро́. → Студе́нты, кото́рые …",
+     "uz": "Markazda yashaydigan talabalar metroda yuradi.",
+     "a": "Студе́нты, кото́рые живу́т в це́нтре, е́здят на метро́.",
+     "alt": [],
+     "why": "живу́щие = кото́рые живу́т."
+    },
+    {
+     "q": "Прочита́в письмо́, он позвони́л отцу́. → Когда́ …",
+     "uz": "Xatni o'qigach, otasiga qo'ng'iroq qildi.",
+     "a": "Когда́ он прочита́л письмо́, он позвони́л отцу́.",
+     "alt": [
+      "Когда́ он прочита́л письмо́, позвони́л отцу́."
+     ],
+     "why": "прочита́в = когда́ он прочита́л."
+    },
+    {
+     "q": "Врач, прие́хавший но́чью, помо́г всем. → Врач, кото́рый …",
+     "uz": "Tunda kelgan shifokor hammaga yordam berdi.",
+     "a": "Врач, кото́рый прие́хал но́чью, помо́г всем.",
+     "alt": [
+      "Врач, кото́рый но́чью прие́хал, помо́г всем."
+     ],
+     "why": "прие́хавший = кото́рый прие́хал."
+    },
+    {
+     "q": "Мне нра́вится парк, откры́тый в ма́е. → Мне нра́вится парк, кото́рый …",
+     "uz": "Menga may oyida ochilgan park yoqadi.",
+     "a": "Мне нра́вится парк, кото́рый откры́ли в ма́е.",
+     "alt": [
+      "Мне нра́вится парк, кото́рый в ма́е откры́ли.",
+      "Мне нра́вится парк, кото́рый откры́лся в ма́е."
+     ],
+     "why": "откры́тый = кото́рый откры́ли."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "Yangilikni oddiy gap bilan ayting. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Yong'inni ko'rgan guvoh politsiyaga qo'ng'iroq qildi.",
+     "a": "Свиде́тель, кото́рый уви́дел пожа́р, позвони́л в поли́цию.",
+     "alt": [],
+     "why": "Guvohning o'zi ko'rgan: кото́рый уви́дел.",
+     "extra": [
+      "кото́рого"
+     ]
+    },
+    {
+     "uz": "Shahar aholisi ko'paydi deb yozishyapti.",
+     "a": "Пи́шут, что населе́ние го́рода увели́чилось.",
+     "alt": [
+      "Пи́шут, что увели́чилось населе́ние го́рода."
+     ],
+     "why": "Пи́шут, что + oddiy gap.",
+     "extra": [
+      "что́бы"
+     ]
+    },
+    {
+     "uz": "Qutqaruvchilar kelganda, yong'in kichkina edi.",
+     "a": "Когда́ прие́хали спаса́тели, пожа́р был ма́ленький.",
+     "alt": [
+      "Когда́ спаса́тели прие́хали, пожа́р был ма́ленький.",
+      "Пожа́р был ма́ленький, когда́ прие́хали спаса́тели.",
+      "Пожа́р был ма́ленький, когда́ спаса́тели прие́хали."
+     ],
+     "why": "когда́ + прие́хали.",
+     "extra": [
+      "кото́рый"
+     ]
+    },
+    {
+     "uz": "Olimlar qilgan kashfiyot juda muhim.",
+     "a": "Откры́тие, кото́рое сде́лали учёные, о́чень ва́жное.",
+     "alt": [
+      "Откры́тие, кото́рое учёные сде́лали, о́чень ва́жное.",
+      "О́чень ва́жное откры́тие, кото́рое сде́лали учёные."
+     ],
+     "why": "откры́тие o'rta rodda: кото́рое.",
+     "extra": [
+      "кото́рый"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Yangilikdagi asosiy fe'lni tuting.",
+   "items": [
+    {
+     "a": "Це́ны на биле́ты сни́зились.",
+     "uz": "Chiptalar narxi pasaydi.",
+     "alt": []
+    },
+    {
+     "a": "На предприя́тии случи́лся пожа́р.",
+     "uz": "Korxonada yong'in yuz berdi.",
+     "alt": []
+    },
+    {
+     "a": "Но́вый зако́н опубликова́ли вчера́.",
+     "uz": "Yangi qonunni kecha e'lon qilishdi.",
+     "alt": []
+    },
+    {
+     "a": "К сча́стью, никто́ не поги́б.",
+     "uz": "Baxtga, hech kim halok bo'lmadi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Do'stingizga aytayotgandek: qisqa va oddiy gap bilan.",
+   "items": [
+    {
+     "uz": "Yangiliklarda nima deb yozishyapti?",
+     "a": "Что пи́шут в новостя́х?",
+     "alt": [
+      "А что пи́шут в новостя́х?",
+      "Что в новостя́х пи́шут?",
+      "Что сейча́с пи́шут в новостя́х?"
+     ],
+     "why": "“Ular”siz ko'plik: что пи́шут?"
+    },
+    {
+     "uz": "Bu kitobni yozgan olim Toshkentda yashaydi.",
+     "a": "Учёный, кото́рый написа́л э́ту кни́гу, живёт в Ташке́нте.",
+     "alt": [
+      "Учёная, кото́рая написа́ла э́ту кни́гу, живёт в Ташке́нте."
+     ],
+     "why": "yozgan = кото́рый написа́л."
+    },
+    {
+     "uz": "Bu yangilikning manbasi yo'q.",
+     "a": "У э́той но́вости нет исто́чника.",
+     "alt": [
+      "Нет исто́чника у э́той но́вости.",
+      "У э́той но́вости исто́чника нет."
+     ],
+     "why": "нет + “-ning” shakli: исто́чника."
+    },
+    {
+     "uz": "Kecha zilzila bo'ldi, lekin hech kim halok bo'lmadi.",
+     "a": "Вчера́ бы́ло землетрясе́ние, но никто́ не поги́б.",
+     "alt": [
+      "Вчера́ случи́лось землетрясе́ние, но никто́ не поги́б.",
+      "Вчера́ бы́ло землетрясе́ние, одна́ко никто́ не поги́б.",
+      "Вчера́ произошло́ землетрясе́ние, но никто́ не поги́б."
+     ],
+     "why": "никто́ bilan не ham kerak: никто́ не поги́б."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Maqola allaqachon yozilgan.",
+     "a": "Статья́ уже́ напи́сана.",
+     "alt": [
+      "Статью́ уже́ написа́ли.",
+      "Уже́ напи́сана статья́."
+     ],
+     "why": "61-dars: natija, статья́ напи́сана."
+    },
+    {
+     "uz": "Yong'in tufayli yo'l yopiq.",
+     "a": "Из-за пожа́ра доро́га закры́та.",
+     "alt": [
+      "Доро́га закры́та из-за пожа́ра.",
+      "Из-за пожа́ра закры́та доро́га."
+     ],
+     "why": "53-dars: из-за + “-ning” shakli."
+    },
+    {
+     "uz": "Izohlarni o'qima!",
+     "a": "Не чита́й коммента́рии!",
+     "alt": [
+      "Не чита́йте коммента́рии!",
+      "Не на́до чита́ть коммента́рии!",
+      "Коммента́рии не чита́й!"
+     ],
+     "why": "A2: “qilma” = не + jarayon so'zi: не чита́й."
+    },
+    {
+     "uz": "Men har kuni yangiliklarni o'qiyman.",
+     "a": "Я ка́ждый день чита́ю но́вости.",
+     "alt": [
+      "Ка́ждый день я чита́ю но́вости.",
+      "Я чита́ю но́вости ка́ждый день."
+     ],
+     "why": "A1: ка́ждый день + чита́ю."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Пи́шут, [что] откры́ли шко́лу.",
+     "uz": "Maktab ochishibdi deb yozishyapti.",
+     "add": "nima deb yozishyapti?",
+     "alt": [
+      "Пи́шут, что откры́лась шко́ла."
+     ]
+    },
+    {
+     "ru": "Пи́шут, [что] в на́шем райо́не откры́ли шко́лу.",
+     "uz": "Tumanimizda maktab ochishibdi deb yozishyapti.",
+     "add": "qayerda?",
+     "alt": [
+      "Пи́шут, что откры́ли шко́лу в на́шем райо́не.",
+      "Пи́шут, что в на́шем райо́не откры́лась шко́ла."
+     ]
+    },
+    {
+     "ru": "Пи́шут, [что] в на́шем райо́не откры́ли шко́лу, [кото́рую] стро́или два го́да.",
+     "uz": "Tumanimizda ikki yil qurilgan maktabni ochishibdi deb yozishyapti.",
+     "add": "qanday maktab? (ikki yil qurishgan)",
+     "alt": [
+      "Пи́шут, что в на́шем райо́не откры́ли шко́лу, кото́рую два го́да стро́или.",
+      "Пи́шут, что в на́шем райо́не откры́лась шко́ла, кото́рую стро́или два го́да."
+     ]
+    },
+    {
+     "ru": "Пи́шут, [что] в на́шем райо́не откры́ли большу́ю шко́лу, [кото́рую] стро́или два го́да.",
+     "uz": "Tumanimizda ikki yil qurilgan katta maktabni ochishibdi deb yozishyapti.",
+     "add": "maktab qanaqa? (katta)",
+     "alt": [
+      "Пи́шут, что в на́шем райо́не откры́ли большу́ю шко́лу, кото́рую два го́да стро́или.",
+      "Пи́шут, что в на́шем райо́не откры́лась больша́я шко́ла, кото́рую стро́или два го́да."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "[Когда́] я прочита́л но́вость, я позвони́л дру́гу.",
+     "uz": "Yangilikni o'qigach, do'stimga qo'ng'iroq qildim.",
+     "add": "yangilikni o'qigach, nima qildingiz?",
+     "alt": [
+      "Когда́ я прочита́ла но́вость, я позвони́ла дру́гу.",
+      "Когда́ я прочита́ла но́вость, я позвони́ла подру́ге."
+     ]
+    },
+    {
+     "ru": "[Когда́] я прочита́л но́вость, я сра́зу позвони́л дру́гу.",
+     "uz": "Yangilikni o'qigach, darrov do'stimga qo'ng'iroq qildim.",
+     "add": "darrovmi?",
+     "alt": [
+      "Когда́ я прочита́ла но́вость, я сра́зу позвони́ла дру́гу.",
+      "Когда́ я прочита́ла но́вость, я сра́зу позвони́ла подру́ге."
+     ]
+    },
+    {
+     "ru": "[Когда́] я прочита́л но́вость, я сра́зу позвони́л дру́гу, [кото́рый] живёт в Москве́.",
+     "uz": "Yangilikni o'qigach, darrov Moskvada yashaydigan do'stimga qo'ng'iroq qildim.",
+     "add": "qaysi do'stingizga? (Moskvada yashaydigan)",
+     "alt": [
+      "Когда́ я прочита́ла но́вость, я сра́зу позвони́ла дру́гу, кото́рый живёт в Москве́.",
+      "Когда́ я прочита́ла но́вость, я сра́зу позвони́ла подру́ге, кото́рая живёт в Москве́."
+     ]
+    },
+    {
+     "ru": "[Когда́] я прочита́л но́вость о пожа́ре, я сра́зу позвони́л дру́гу, [кото́рый] живёт в Москве́.",
+     "uz": "Yong'in haqidagi yangilikni o'qigach, darrov Moskvada yashaydigan do'stimga qo'ng'iroq qildim.",
+     "add": "nima haqidagi yangilik? (yong'in)",
+     "alt": [
+      "Когда́ я прочита́ла но́вость о пожа́ре, я сра́зу позвони́ла дру́гу, кото́рый живёт в Москве́.",
+      "Когда́ я прочита́ла но́вость о пожа́ре, я сра́зу позвони́ла подру́ге, кото́рая живёт в Москве́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Учёные сде́лали откры́тие.",
+     "uz": "Olimlar kashfiyot qildi.",
+     "add": "kim nima qildi?",
+     "alt": []
+    },
+    {
+     "ru": "Учёные сде́лали ва́жное откры́тие.",
+     "uz": "Olimlar muhim kashfiyot qildi.",
+     "add": "qanday kashfiyot?",
+     "alt": []
+    },
+    {
+     "ru": "Учёные, [кото́рые] рабо́тают в Ташке́нте, сде́лали ва́жное откры́тие.",
+     "uz": "Toshkentda ishlaydigan olimlar muhim kashfiyot qildi.",
+     "add": "qaysi olimlar? (Toshkentda ishlaydigan)",
+     "alt": []
+    },
+    {
+     "ru": "Сообща́ют, [что] учёные, [кото́рые] рабо́тают в Ташке́нте, сде́лали ва́жное откры́тие.",
+     "uz": "Toshkentda ishlaydigan olimlar muhim kashfiyot qilgani haqida xabar berishyapti.",
+     "add": "xabar qilib ayting: сообща́ют …",
+     "alt": [
+      "Пи́шут, что учёные, кото́рые рабо́тают в Ташке́нте, сде́лали ва́жное откры́тие."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Каку́ю но́вость вы неда́вно слы́шали?",
+   "uz": "Yaqinda qanday yangilik eshitdingiz? Bitta qisqa gap va кото́рый bilan ayting.",
+   "frame": "Неда́вно мне сказа́ли, что ___.",
+   "hints": [
+    "в на́шем го́роде откры́ли парк, кото́рый стро́или три го́да",
+    "це́ны на биле́ты сни́зились, поэ́тому мо́жно пое́хать на мо́ре",
+    "учёный, кото́рый живёт в Самарка́нде, сде́лал ва́жное откры́тие"
+   ],
+   "must": [
+    "недавно"
+   ]
+  },
+  {
+   "ask": "Где вы обы́чно чита́ете но́вости и почему́ там?",
+   "uz": "Yangiliklarni odatda qayerdan o'qiysiz va nega?",
+   "frame": "Обы́чно я чита́ю но́вости ___.",
+   "hints": [
+    "в телефо́не, потому́ что э́то быстре́е",
+    "на са́йте, кото́рый мне посове́товал друг",
+    "в газе́те, когда́ я пью чай у́тром"
+   ],
+   "must": [
+    "новости"
+   ]
+  },
+  {
+   "ask": "Вы ве́рите всему́, что пи́шут в интерне́те?",
+   "uz": "Internetda yozilgan hamma narsaga ishonasizmi?",
+   "frame": "Я не всему́ ве́рю, потому́ что ___.",
+   "hints": [
+    "у мно́гих новосте́й нет исто́чника",
+    "лю́ди, кото́рые пи́шут коммента́рии, ча́сто ошиба́ются",
+    "заголо́вок быва́ет стра́шный, а в статье́ ничего́ ва́жного нет"
+   ],
+   "must": [
+    "верю"
+   ]
+  },
+  {
+   "ask": "Что измени́лось в ва́шем го́роде за год?",
+   "uz": "Bir yilda shahringizda nima o'zgardi?",
+   "frame": "За э́тот год в на́шем го́роде ___.",
+   "hints": [
+    "увели́чилось населе́ние, поэ́тому стро́ят но́вые дома́",
+    "откры́ли предприя́тие, на кото́ром рабо́тает мой брат",
+    "постро́или больни́цу, кото́рую все о́чень жда́ли"
+   ],
+   "must": [
+    "город"
+   ]
+  },
+  {
+   "ask": "Как вы узна́ли о како́м-нибудь ва́жном собы́тии?",
+   "uz": "Biror muhim voqeani qanday bilgansiz? когда́ bilan ayting.",
+   "frame": "Когда́ мне сообщи́ли об э́том, ___.",
+   "hints": [
+    "я сра́зу позвони́л роди́телям",
+    "я сра́зу позвони́ла роди́телям",
+    "я был на рабо́те и о́чень удиви́лся",
+    "я была́ до́ма и о́чень удиви́лась"
+   ],
+   "must": [
+    "сообщили"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Kursdoshingiz Lola bilan choyxonadasiz. U bugun yangiliklarni ko'rmagan va sizdan so'rayapti. Bitta xabarni oddiy gaplar bilan aytib bering: uzun kitobiy so'zlar kerak emas.",
+  "you": "Siz: yangiliklarni o'qib kelgan kursdoshi. U bilan “sen”lashasiz.",
+  "bot": "Ло́ла, kursdoshingiz",
+  "turns": [
+   {
+    "bot": "Приве́т! Я сего́дня ничего́ не чита́ла. Что но́вого?",
+    "botUz": "Salom! Men bugun hech narsa o'qimadim. Nima yangilik?",
+    "task": "Bitta xabarni tanlab, oddiy gap bilan ayting: yangi metro bekati ochildi, bozorda yong'in bo'ldi yoki chipta narxlari pasaydi.",
+    "a": "Пи́шут, что откры́ли но́вую ста́нцию метро́.",
+    "alt": [
+     "Пи́шут, что на ры́нке был пожа́р.",
+     "Пи́шут, что на база́ре был пожа́р.",
+     "Пи́шут, что це́ны на биле́ты сни́зились.",
+     "Откры́ли но́вую ста́нцию метро́.",
+     "Откры́лась но́вая ста́нция метро́.",
+     "Пи́шут, что откры́лась но́вая ста́нция метро́.",
+     "В го́роде откры́ли но́вую ста́нцию метро́.",
+     "На ры́нке был пожа́р.",
+     "На база́ре был пожа́р.",
+     "Вчера́ на ры́нке был пожа́р.",
+     "Но́чью на ры́нке был пожа́р.",
+     "На ры́нке случи́лся пожа́р.",
+     "Це́ны на биле́ты сни́зились.",
+     "Биле́ты ста́ли деше́вле.",
+     "Пи́шут, что биле́ты ста́ли деше́вле.",
+     "Сни́зились це́ны на биле́ты.",
+     "Пи́шут, что биле́ты подешеве́ли."
+    ],
+    "keys": [
+     "станци|метро|пожар|билет|снизил|дешевле|подешевел"
+    ]
+   },
+   {
+    "bot": "Ничего́ себе́! А отку́да ты э́то зна́ешь?",
+    "botUz": "Qoyil-ey! Buni qayerdan bilasan?",
+    "task": "Yangilik manbasini o'zingiz tanlab ayting: sayt, gazeta, televizor yoki biror odam.",
+    "a": "Я прочита́л об э́том на са́йте.",
+    "alt": [
+     "Я прочита́ла об э́том на са́йте.",
+     "Я прочита́л в газе́те.",
+     "Я прочита́ла в газе́те.",
+     "Я прочита́л в интерне́те.",
+     "Я прочита́ла в интерне́те.",
+     "Из интерне́та.",
+     "Не по́мню.",
+     "Я не по́мню.",
+     "Все говоря́т.",
+     "Все об э́том говоря́т.",
+     "Из новосте́й.",
+     "Из газе́ты.",
+     "Из Телегра́ма.",
+     "Прочита́л в Телегра́ме.",
+     "Прочита́ла в Телегра́ме.",
+     "На са́йте.",
+     "В интерне́те.",
+     "В Телегра́ме.",
+     "Мне сказа́л друг.",
+     "Ма́ма сказа́ла.",
+     "Ви́дел в новостя́х.",
+     "Ви́дела в новостя́х.",
+     "Мне сказа́ла подру́га.",
+     "Мне друг рассказа́л.",
+     "Мне сказа́ли на рабо́те.",
+     "По телеви́зору сказа́ли.",
+     "По телеви́зору показа́ли.",
+     "Я смотре́л но́вости по телеви́зору.",
+     "Я смотре́ла но́вости по телеви́зору.",
+     "Я слы́шал по ра́дио.",
+     "Я слы́шала по ра́дио."
+    ],
+    "keys": [
+     "помню|все говорят|все об|сайт|газет|интернет|телеграм|телевизор|радио|сказал|рассказал|из новостей|в новостях|новости по"
+    ]
+   },
+   {
+    "bot": "А когда́ э́то случи́лось?",
+    "botUz": "Bu qachon yuz berdi?",
+    "task": "Vaqtini ayting (kecha, bugun ertalab, tunda …).",
+    "a": "Э́то случи́лось вчера́ ве́чером.",
+    "alt": [
+     "Вчера́.",
+     "Вчера́ ве́чером.",
+     "Сего́дня.",
+     "Сего́дня у́тром.",
+     "Сего́дня но́чью.",
+     "Вчера́ но́чью.",
+     "Но́чью.",
+     "У́тром.",
+     "Вчера́ днём.",
+     "Э́то случи́лось сего́дня у́тром.",
+     "Э́то случи́лось но́чью.",
+     "Э́то бы́ло вчера́.",
+     "Э́то бы́ло сего́дня у́тром.",
+     "В понеде́льник.",
+     "В воскресе́нье.",
+     "В суббо́ту.",
+     "В пя́тницу.",
+     "На про́шлой неде́ле.",
+     "Неда́вно.",
+     "Два дня наза́д.",
+     "Не зна́ю.",
+     "То́чно не зна́ю.",
+     "Не по́мню.",
+     "Я не по́мню.",
+     "То́лько что."
+    ],
+    "keys": [
+     "вчера|сегодня|ночью|утром|вечером|понедельник|воскресенье|субботу|пятницу|прошлой|недавно|назад|знаю|помню|только что"
+    ]
+   },
+   {
+    "bot": "Вот как! И что ты об э́том ду́маешь?",
+    "botUz": "Shunaqami! Bu haqda nima deb o'ylaysan?",
+    "task": "Fikringizni o'zingiz tanlab ayting va sababini qo'shing: yaxshimi, yomonmi, nega?",
+    "a": "По-мо́ему, э́то хоро́шая но́вость, потому́ что лю́дям бу́дет удо́бнее.",
+    "alt": [
+     "По-мо́ему, э́то хорошо́, потому́ что лю́дям бу́дет удо́бнее.",
+     "Э́то хоро́шая но́вость.",
+     "Я ду́маю, э́то хорошо́.",
+     "Я ду́маю, что э́то хорошо́.",
+     "Я ду́маю, э́то хоро́шая но́вость.",
+     "Я рад, потому́ что бу́дет удо́бнее.",
+     "Я ра́да, потому́ что бу́дет удо́бнее.",
+     "Я о́чень рад.",
+     "Я о́чень ра́да.",
+     "Э́то пло́хо.",
+     "Э́то о́чень пло́хо.",
+     "Э́то плоха́я но́вость.",
+     "Э́то стра́шно, но, к сча́стью, никто́ не поги́б.",
+     "К сча́стью, никто́ не поги́б.",
+     "К сча́стью, пострада́вших нет.",
+     "Э́то ужа́сно.",
+     "Мне жаль э́тих люде́й.",
+     "Мне жа́лко люде́й.",
+     "Хорошо́, потому́ что тепе́рь деше́вле е́здить.",
+     "Тепе́рь мо́жно ча́ще е́здить к роди́телям.",
+     "Тепе́рь мне бли́же е́здить на рабо́ту.",
+     "Э́то о́чень удо́бно.",
+     "Не зна́ю.",
+     "Я не зна́ю.",
+     "Тру́дно сказа́ть.",
+     "Пло́хо, коне́чно.",
+     "Хорошо́, коне́чно.",
+     "Э́то отли́чно!",
+     "Мне всё равно́."
+    ],
+    "keys": [
+     "хорош|плох|рад|рада|удобн|погиб|пострадавших|ужасно|страшно|жаль|жалко|ездить|знаю|трудно|отлично|все равно"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А ты ве́ришь всему́, что пи́шут?",
+    "botUz": "Tushunarli. Yozilgan hamma narsaga ishonasanmi?",
+    "task": "Rostini ayting: ishonasizmi yoki yo'qmi va xabarni qanday tekshirasiz?",
+    "a": "Нет, не всему́. Я всегда́ проверя́ю исто́чник.",
+    "alt": [
+     "Нет, не всему́.",
+     "Нет, коне́чно.",
+     "Нет, я проверя́ю исто́чник.",
+     "Нет. Я чита́ю ра́зные са́йты.",
+     "Нет, не ве́рю.",
+     "Нет, я не ве́рю.",
+     "Не всегда́.",
+     "Нет, не всегда́.",
+     "Не всему́.",
+     "Я смотрю́, како́й исто́чник.",
+     "Я проверя́ю исто́чник.",
+     "Да, ве́рю.",
+     "Да.",
+     "Нет.",
+     "Иногда́ ве́рю.",
+     "Да, обы́чно ве́рю.",
+     "Да, е́сли есть исто́чник.",
+     "Да, е́сли э́то хоро́ший сайт.",
+     "Иногда́.",
+     "Е́сли есть исто́чник, ве́рю.",
+     "Нет, потому́ что лю́ди ча́сто ошиба́ются.",
+     "Коне́чно, нет.",
+     "Да, коне́чно.",
+     "Коне́чно.",
+     "Не о́чень.",
+     "Не зна́ю.",
+     "Когда́ как."
+    ],
+    "keys": [
+     "нет|не всему|не всегда|источник|верю|да|иногда|конечно|не очень|знаю|когда как"
+    ]
+   },
+   {
+    "bot": "И ещё вопро́с: каки́е но́вости тебе́ интере́снее всего́?",
+    "botUz": "Yana bir savol: senga qanday yangiliklar hammasidan qiziqroq?",
+    "task": "O'zingizga qiziq mavzuni ayting va nega qiziqligini qo'shing.",
+    "a": "Мне интере́сен спорт, потому́ что я люблю́ футбо́л.",
+    "alt": [
+     "Спорт.",
+     "Спорт, потому́ что я люблю́ футбо́л.",
+     "О спо́рте.",
+     "О спо́рте, потому́ что я люблю́ футбо́л.",
+     "Мне интере́сны но́вости о спо́рте.",
+     "Но́вости о спо́рте.",
+     "Об эконо́мике.",
+     "Эконо́мика.",
+     "Эконо́мика, потому́ что я рабо́таю в ба́нке.",
+     "Но́вости об эконо́мике.",
+     "Нау́ка.",
+     "О нау́ке.",
+     "Но́вости о на́шем го́роде.",
+     "О на́шем го́роде.",
+     "О на́шем го́роде, потому́ что я здесь живу́.",
+     "Пого́да.",
+     "О пого́де.",
+     "О му́зыке.",
+     "О кино́.",
+     "О фи́льмах и му́зыке.",
+     "О поли́тике.",
+     "Поли́тика.",
+     "О путеше́ствиях.",
+     "О техноло́гиях.",
+     "Об учёных и их откры́тиях.",
+     "О маши́нах.",
+     "Все.",
+     "Мне всё интере́сно.",
+     "Никаки́е.",
+     "Не зна́ю.",
+     "Ра́зные."
+    ],
+    "keys": [
+     "спорт|футбол|экономик|наук|о нашем городе|погод|музык|кино|фильм|политик|путешеств|технолог|ученых|открыти|машинах|все|никакие|знаю|разные"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Bitta yangilikni o'z so'zlaringiz bilan aytib bering, xuddi do'stingizga aytayotgandek. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Yangilikni qayerda va qachon o'qidingiz",
+   "Kim va nima bo'ldi",
+   "Tafsilot: кото́рый yoki когда́ bilan",
+   "Sizning fikringiz va sababi",
+   "Suhbatdoshga savol"
+  ],
+  "model": "Вчера́ А́нна показа́ла мне но́вость на са́йте. Там пи́шут о на́шей фи́рме! Сообща́ют, [что] мы откры́ли о́фис в Москве́. На откры́тие прие́хал дире́ктор, [кото́рый] обы́чно рабо́тает в Ташке́нте. Он отве́тил на вопро́сы журнали́стов. [Когда́] его́ спроси́ли о пла́нах, он сказа́л, что фи́рма растёт. За год число́ клие́нтов увели́чилось в два ра́за. Коне́чно, не всё в статье́ пра́вда. Наприме́р, пи́шут, что у нас рабо́тает сто челове́к, а нас то́лько со́рок. Поэ́тому я всегда́ проверя́ю исто́чник. Но в це́лом э́то хоро́шая но́вость. [Когда́] я прочита́л статью́, я сра́зу позвони́л сестре́. А каки́е но́вости чита́ете вы?",
+  "modelUz": "Kecha Anna menga saytdagi yangilikni ko'rsatdi. U yerda firmamiz haqida yozishyapti! Moskvada ofis ochganimizni xabar qilishyapti. Ochilishga odatda Toshkentda ishlaydigan direktor kelibdi. U jurnalistlarning savollariga javob berdi. Undan rejalar haqida so'rashganda, u firma o'sib borayotganini aytdi. Bir yilda mijozlar soni ikki baravar ko'paydi. Albatta, maqolada hammasi rost emas. Masalan, bizda yuz kishi ishlaydi deb yozishyapti, biz esa atigi qirq kishimiz. Shuning uchun men doim manbani tekshiraman. Lekin umuman bu yaxshi yangilik. Maqolani o'qigach, darrov opamga qo'ng'iroq qildim. Siz qanday yangiliklarni o'qiysiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Avval kim va nima bo'lganini aytdingizmi?",
+   "Uzun kitobiy so'z o'rniga кото́рый yoki когда́ ishlatdingizmi?",
+   "Oxirida o'z fikringizni va sababini aytdingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Учи́тель, живу́щий в на́шем до́ме” = учи́тель, ___.",
+   "opts": [
+    "кото́рый жил у нас",
+    "кото́рый здесь живёт",
+    "кото́рому здесь жить"
+   ],
+   "a": 1,
+   "why": "-щий = кото́рый + hozirgi zamon: живёт.",
+   "rule": 1
+  },
+  {
+   "q": "“Де́ти, игра́ющие во дворе́” kimlar?",
+   "opts": [
+    "Hovlida o'ynayotgan bolalar",
+    "Hovlida o'ynagan bolalar",
+    "Hovliga kelgan bolalar"
+   ],
+   "a": 0,
+   "why": "-ющие = -ayotgan.",
+   "rule": 1
+  },
+  {
+   "q": "“Маши́на, стоя́вшая у ба́нка”. Mashina qachon turgan?",
+   "opts": [
+    "Hozir turibdi",
+    "Ertaga turadi",
+    "Oldin turgan"
+   ],
+   "a": 2,
+   "why": "-вшая = o'tgan zamon: кото́рая стоя́ла.",
+   "rule": 2
+  },
+  {
+   "q": "“Журнали́ст, написа́вший статью́” = журнали́ст, ___ статью́.",
+   "opts": [
+    "кото́рому написа́ли",
+    "кото́рый написа́л",
+    "кото́рый пи́шет"
+   ],
+   "a": 1,
+   "why": "-вший = кото́рый + o'tgan zamon.",
+   "rule": 2
+  },
+  {
+   "q": "“Де́ньги, потра́ченные на ремо́нт” = де́ньги, ___ на ремо́нт.",
+   "opts": [
+    "кото́рые потра́тили",
+    "кото́рые тра́тят",
+    "кото́рые потра́тят"
+   ],
+   "a": 0,
+   "why": "-нные = -ilgan: кото́рые потра́тили.",
+   "rule": 3
+  },
+  {
+   "q": "Qaysi so'z NARSA haqida (qilingan ish)?",
+   "opts": [
+    "купи́вший",
+    "покупа́ющий",
+    "ку́пленный"
+   ],
+   "a": 2,
+   "why": "-нный = -ilgan: ку́пленный = sotib olingan.",
+   "rule": 3
+  },
+  {
+   "q": "“Верну́вшись домо́й, он позвони́л ма́ме”. Avval nima qildi?",
+   "opts": [
+    "Uyga qaytdi",
+    "Onasiga qo'ng'iroq qildi",
+    "Ikkalasi bir paytda"
+   ],
+   "a": 0,
+   "why": "-вшись = oldin tugagan ish: когда́ он верну́лся.",
+   "rule": 4
+  },
+  {
+   "q": "“За́втракая, я слу́шаю но́вости” = ___, я слу́шаю но́вости.",
+   "opts": [
+    "По́сле за́втрака",
+    "Что́бы за́втракать",
+    "Когда́ я за́втракаю"
+   ],
+   "a": 2,
+   "why": "-я = bir paytda: когда́ я за́втракаю.",
+   "rule": 4
+  },
+  {
+   "q": "“Дом, постро́енный в про́шлом ве́ке, вчера́ про́дали”. Asosiy yangilik nima?",
+   "opts": [
+    "Uy qurildi",
+    "Uy sotildi",
+    "Uy yopildi"
+   ],
+   "a": 1,
+   "why": "Asosiy fe'l про́дали, постро́енный esa qo'shimcha.",
+   "rule": 5
+  },
+  {
+   "q": "“Зако́н, при́нятый вчера́, помо́жет студе́нтам”. Do'stingizga qanday aytasiz?",
+   "opts": [
+    "Студе́нты вчера́ при́няли зако́н.",
+    "Вчера́ студе́нтам помогли́.",
+    "При́няли зако́н, кото́рый помо́жет студе́нтам."
+   ],
+   "a": 2,
+   "why": "Qonunni qabul qilishdi, u talabalarga yordam beradi: кото́рый помо́жет.",
+   "rule": 5
+  }
+ ]
+}
