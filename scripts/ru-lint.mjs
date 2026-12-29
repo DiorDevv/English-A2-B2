@@ -36,7 +36,7 @@ const NUMBERS = /^(ноль|один|одна|одно|одну|два|две|т
 const PHRASES = [
   [0, 'здравствуйте'], [0, 'привет'], [0, 'спасибо'], [0, 'пожалуйста'], [0, 'до свидания'], [0, 'извините'], [0, 'как дела'], [0, 'хорошо'],
   [0, 'как вас зовут'], [0, 'как тебя зовут'], [0, 'меня зовут'], [0, 'очень приятно'], [0, 'добрый день'], [0, 'добрый вечер'], [0, 'доброе утро'],
-  [4, 'домаадв'], [8, 'сколько стоит'], [9, 'нет денег'], [9, 'нет времени'], [10, 'мне \\S+(?: \\S+)? (?:лет|года?)'], [11, 'родился'], [11, 'родилась'],
+  [4, 'домаадв'], [8, 'сколько стоит'], [9, 'нет денег'], [9, 'нет времени'], [8, 'с удовольствием'], [10, 'который час'], [10, 'мне \\|'], [10, 'сколько (?:вам|тебе|ему|ей) лет'], [10, 'мне \\S+(?: \\S+)? (?:лет|года?)'], [11, 'родился'], [11, 'родилась'],
   [14, 'как дойти до'], [18, 'встретимся'], [18, 'давайте'], [18, 'давай'], [19, 'не могли бы вы'], [19, 'дайте мне'],
 ];
 /* O'zagi o'zgaradigan so'zlar: qaysi lug'at so'ziga tegishli */
@@ -59,15 +59,18 @@ function stem(w) {
 /* до́ма (uyda) va дома́ (uylar) faqat urg'u bilan farq qiladi: birinchisi alohida so'z. "нет до́ма, из до́ма" esa дом so'zining shakli */
 const HOME = /(?<![а-яё\u0301-])(?<!(?:нет|из|от|до|у|без|около|два|три|четыре)\s)до\u0301ма(?![а-яё\u0301-])/gi;
 const norm = s => R.norm(String(s ?? '').replace(HOME, 'домаадв'));
+/* "брат" va "сериа́л" oxiri fe'l qo'shimchasiga o'xshaydi, shuning uchun qisqa kesilgan o'zak ham solishtiriladi */
+const stems = w => [stem(w), stem(w.replace(/[аяоеуюиыьй]$/, '') + 'ы')];
 const wordsOf = s => norm(s).split(' ').filter(w => /[а-я]/.test(w));
 class Vocabulary {
   constructor() { this.words = new Set(); this.stems = new Set(); }
-  add(text) { wordsOf(text).forEach(w => { this.words.add(w); this.stems.add(stem(w)); if (ODD.has(w)) { this.words.add(ODD.get(w)); this.stems.add(stem(ODD.get(w))); } }); }
+  add(text) { wordsOf(text).forEach(w => { this.words.add(w); stems(w).forEach(x => this.stems.add(x)); if (ODD.has(w)) { this.words.add(ODD.get(w)); this.stems.add(stem(ODD.get(w))); } }); }
   has(w) {
     if (this.words.has(w) || this.words.has(ODD.get(w))) return true;
     if (w === 'домаадв') return false;
+    if (/[аяиеыу]л[аои]?$/.test(w) && this.words.has(w.replace(/л[аои]?$/, 'ть'))) return true; // спала́ — спать
     const s = stem(w);
-    return this.stems.has(s) || (s.length > 3 && [...this.stems].some(x => x.length > 3 && Math.abs(x.length - s.length) < 2 && (x.startsWith(s) || s.startsWith(x))));
+    return stems(w).some(x => x.length > 2 && this.stems.has(x)) || this.stems.has(s) || (s.length > 3 && [...this.stems].some(x => x.length > 3 && Math.abs(x.length - s.length) < 2 && (x.startsWith(s) || s.startsWith(x))));
   }
 }
 

@@ -72,6 +72,14 @@ describe('check: to\'g\'ri javob rad etilmaydi', () => {
     expect(check('Один книга', 'Одна́ кни́га.').tip).toMatch(/ayol jinsida.*Одна́/);
     expect(check('5 рубль', 'Пять рубле́й.')).toMatchObject({ tip: expect.stringMatching(/5 va undan katta.*Пять рубле́й/), diff: { given: [{ t: '5', off: false }, { t: 'рубль', off: true }] } });
   });
+  it('"не был" va "не́ был" teng', () => {
+    for (const [given, a] of [['Я не был дома', 'Я не́ был до́ма.'], ['Я не́ был до́ма', 'Я не был до́ма.'], ['Его не было', 'Его́ не́ было.'], ['Мы не́ были дома', 'Мы не́ были до́ма.']]) {
+      expect(check(given, a).ok).toBe(true);
+      expect(heard(given, a)).toMatchObject({ ok: true, score: 1 });
+    }
+    expect(check('Я был дома', 'Я не́ был до́ма.').ok).toBe(false);
+    expect(heard('я был дома', 'Я не́ был до́ма.').ok).toBe(false);
+  });
   it('"я" bilan o\'tgan zamon: alt berilsa ikkala jins ham to\'g\'ri', () => {
     const both = { alt: ['Вчера́ я рабо́тала.'], keys: [] };
     for (const x of ['Вчера я работал', 'Вчера я работала']) {

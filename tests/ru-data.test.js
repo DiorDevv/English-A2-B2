@@ -23,7 +23,8 @@ const VOWEL = /[аеёиоуыэюя]/gi;
 
 /* Urg'u xatosi: '' — to'g'ri. O'zak va qo'shimcha bo'laklari (-ии, ба́нк___) tekshirilmaydi */
 function stressErrors(raw) {
-  const s = R.clean(raw);
+  /* Istisno: "не́ был, не́ было, не́ были" da urg'u не ga o'tadi ("не была́" da esa yo'q) */
+  const s = R.clean(raw).normalize('NFC').replace(/(?<![\u0400-\u04FF\u0301])(н)е\u0301(\s+)бы(л[ои]?)(?![\u0400-\u04FF\u0301])/gi, '$1е$2б$3');
   const out = [];
   for (const m of s.normalize('NFC').matchAll(/[\u0400-\u04FF\u0301]+/g)) {
     const w = m[0], before = s.normalize('NFC')[m.index - 1], after = s.normalize('NFC')[m.index + w.length];
@@ -62,6 +63,13 @@ function markErrors(at, s) {
   return /[{}[\]]\u0301/.test(s) ? [`${at}: urg'u belgidan ajralib qolgan: ${s}`] : [];
 }
 const parsed = files.map(name => { try { return [name, read(name)]; } catch (e) { return [name, null, e.message]; } });
+
+describe('urg\'u tekshiruvi', () => {
+  it('не́ faqat был/было/были oldidan', () => {
+    expect(['Я не́ был до́ма.', 'Его́ не́ было.', 'Не́ были', 'Она́ не была́ до́ма.', 'Я не́ бы{ли}'].flatMap(stressErrors)).toEqual([]);
+    for (const s of ['Она́ не́ была́', 'Она́ не́ была', 'Я не́ врач', 'До́м', 'было', 'не было']) expect([s, stressErrors(s).length > 0]).toEqual([s, true]);
+  });
+});
 
 describe.skipIf(!hasCourse)('data/ru/course.json', () => {
   const course = hasCourse ? read('course.json') : { stages: [] };
@@ -156,7 +164,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
         ...need(own, ['ask', 'uz', 'frame'], 'own'), ...need(turns, ['bot', 'botUz', 'task', 'a'], 'turns'), ...need(talks, ['scene', 'you', 'bot'], 'talk'),
         ...need(L.speech ? [L.speech] : [], ['task', 'model', 'modelUz'], 'speech'),
       ]).toEqual([]);
-      if (L.speech) expect(L.speech.rounds).toEqual([60, 45, 30]);
+      if (L.speech) expect(L.speech.rounds).toEqual(review ? [90, 75, 60] : [60, 45, 30]);
     });
 
     it('variantli savollar: a indeksi ichkarida, variantlar har xil, test qoidasi mavjud', () => {
