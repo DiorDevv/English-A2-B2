@@ -26,7 +26,7 @@ function ruServer() {
 }
 
 const open = new Set();
-afterEach(() => { open.forEach(w => w.close()); open.clear(); });
+afterEach(async () => { await settle(); open.forEach(w => w.close()); open.clear(); });
 
 /* Bitta qurilma: o'z localStorage'i, soati va taymerlari bilan */
 async function device(server, { storage = {}, now = START, user = 1, online = true } = {}) {
@@ -195,7 +195,9 @@ describe('birlashtirish', () => {
 describe('server bilan sinxron', () => {
   it('ketma-ket o\'zgarishlar bitta so\'rov bo\'lib ketadi, keyin so\'rov takrorlanmaydi', async () => {
     const s = ruServer(), d = await device(s);
-    d.ru.answer(6, 'a', '1'); await d.wait(3 * SEC); d.ru.answer(6, 'b', '1'); await d.wait(10 * SEC);
+    d.ru.answer(6, 'a', '1'); await d.wait(3 * SEC); d.ru.answer(6, 'b', '1'); await d.wait(26 * SEC);
+    expect(posts(s)).toEqual([]);
+    await d.wait(2 * SEC);
     expect(posts(s)).toHaveLength(1);
     expect(posts(s)[0].auth).toBe('Bearer tok1');
     expect(Object.keys(s.data.lessons[6].a)).toEqual(['a', 'b']);
@@ -207,13 +209,13 @@ describe('server bilan sinxron', () => {
   it('ikki qurilma: hech birining natijasi va kunlik soni yo\'qolmaydi, ortiqcha POST yo\'q', async () => {
     const s = ruServer(), a = await device(s), b = await device(s);
     a.ru.answer(6, 'a', '1'); a.ru.finish(6, 90); b.ru.answer(6, 'b', '2'); b.ru.setStep(6, 'test', 1);
-    await a.wait(20 * SEC); await b.wait(20 * SEC);
+    await a.wait(40 * SEC); await b.wait(40 * SEC);
     await a.ru.pull();
     expect(a.json(a.ru.lesson(6))).toEqual(b.json(b.ru.lesson(6)));
     expect(a.json(a.ru.lesson(6))).toMatchObject({ ans: { a: '1', b: '2' }, done: true, score: 90, step: 'test' });
     expect(a.json(a.ru.summary().days)).toEqual({ '2026-12-29': 3 });
     const n = posts(s).length;
-    await a.wait(120 * SEC); await b.wait(120 * SEC); await b.ru.pull(); await b.wait(20 * SEC);
+    await a.wait(120 * SEC); await b.wait(120 * SEC); await b.ru.pull(); await b.wait(40 * SEC);
     expect(posts(s)).toHaveLength(n);
   });
 
@@ -228,7 +230,7 @@ describe('server bilan sinxron', () => {
 
   it('500 da keyinroq qayta uriniladi, 400 da bir xil so\'rov takrorlanmaydi', async () => {
     const s = ruServer(), d = await device(s);
-    s.status = 500; d.ru.answer(6, 'a', '1'); await d.wait(9 * SEC);
+    s.status = 500; d.ru.answer(6, 'a', '1'); await d.wait(31 * SEC);
     expect(posts(s)).toHaveLength(1);
     s.status = 0; await d.wait(61 * SEC);
     expect(s.rev).toBe(1);
@@ -236,9 +238,38 @@ describe('server bilan sinxron', () => {
     expect(posts(s)).toHaveLength(3);
   });
 
+  it('dars tugaganda darrov yuboriladi', async () => {
+    const s = ruServer(), d = await device(s);
+    d.ru.answer(6, 'a', '1'); d.ru.finish(6, 80); await settle();
+    expect(posts(s)).toHaveLength(1);
+    expect(s.data.lessons[6]).toMatchObject({ a: { a: ['1', START, 1] }, f: [80, START] });
+    await d.wait(120 * SEC);
+    expect(posts(s)).toHaveLength(1);
+  });
+
+  it('429: natija qoladi, yangi javoblar urinishni tezlashtirmaydi, limit ochilgach hammasi ketadi', async () => {
+    const s = ruServer(), d = await device(s);
+    s.status = 429; d.ru.answer(6, 'a', '1'); await d.wait(31 * SEC);
+    expect(posts(s)).toHaveLength(1);
+    d.ru.answer(6, 'b', '1'); await d.wait(58 * SEC);
+    expect(posts(s)).toHaveLength(1);
+    s.status = 0; await d.wait(33 * SEC);
+    expect(posts(s)).toHaveLength(2);
+    expect(Object.keys(s.data.lessons[6].a)).toEqual(['a', 'b']);
+  });
+
+  it('yopilishdagi so\'rov 429 olsa ham natija keyinroq ketadi', async () => {
+    const s = ruServer(), d = await device(s);
+    s.status = 429; d.ru.answer(6, 'a', '1'); await d.fire(d.w, 'pagehide');
+    s.status = 0; await d.wait(59 * SEC);
+    expect(posts(s)).toHaveLength(1);
+    await d.wait(32 * SEC);
+    expect(s.data.lessons[6].a.a[0]).toBe('1');
+  });
+
   it('401: sessiya yopiladi, natija qoladi va qayta kirganda ketadi', async () => {
     const s = ruServer(), d = await device(s);
-    s.status = 401; d.ru.answer(6, 'a', '1'); await d.wait(9 * SEC);
+    s.status = 401; d.ru.answer(6, 'a', '1'); await d.wait(31 * SEC);
     expect(d.w.localStorage.getItem('eng_token')).toBeNull();
     s.status = 0;
     const back = await device(s, { storage: { ...d.store(), eng_token: 'tok1' } });
@@ -273,7 +304,7 @@ describe('admin tozalashi', () => {
     d.ru.answer(6, 'old', '1'); d.ru.finish(6, 95); d.ru.draft(6, 'q', 'x'); await d.wait(10 * SEC);
     s.reset(d.now + 1);
     d.now += 60 * SEC; d.ru.answer(6, 'new', '1');
-    await d.wait(20 * SEC);
+    await d.wait(40 * SEC);
     expect(d.json(d.ru.lesson(6))).toEqual({ step: null, at: 0, ans: { new: '1' }, score: null, done: false, talk: 0 });
     expect(Object.keys(s.data.lessons[6].a)).toEqual(['new']);
     expect(d.json(d.ru.summary())).toMatchObject({ xp: 1, days: { '2026-12-29': 1 } });
@@ -283,16 +314,30 @@ describe('admin tozalashi', () => {
   it('dars tozalashdan keyin qayta tugatilsa, eski yuqori ball emas, yangisi qoladi', async () => {
     const s = ruServer(), d = await device(s);
     d.ru.finish(6, 95); await d.wait(10 * SEC);
-    s.reset(d.now + 1); d.now += 60 * SEC; d.ru.finish(6, 60); await d.wait(20 * SEC);
+    s.reset(d.now + 1); d.now += 60 * SEC; d.ru.finish(6, 60); await d.wait(40 * SEC);
     expect(d.ru.lesson(6)).toMatchObject({ done: true, score: 60 });
   });
 
   it('qurilma soati bir kun oldinda bo\'lsa ham eski natija o\'chadi', async () => {
     const s = ruServer(), d = await device(s, { now: START + DAY });
-    d.ru.answer(6, 'old', '1'); await d.wait(10 * SEC);
+    d.ru.answer(6, 'old', '1'); await d.wait(31 * SEC);
     s.ahead = DAY; s.reset(d.now + 1 - DAY); d.now += 60 * SEC;
     await d.ru.pull();
     expect(d.json(d.ru.lesson(6).ans)).toEqual({});
+  });
+});
+
+describe('admin tozalashi: yozgan qurilma soati oldinda', () => {
+  it.each([['1 soat', DAY / 24], ['1 kun', DAY]])('%s: natijani olib bo\'lgan boshqa qurilma uni qaytarmaydi', async (_, ahead) => {
+    const s = ruServer(), a = await device(s, { now: START + ahead }), b = await device(s);
+    s.ahead = ahead; a.ru.answer(6, 'old', '1'); a.ru.finish(6, 90); await a.wait(5 * SEC);
+    s.ahead = 0; await b.ru.pull();
+    expect(b.ru.lesson(6).done).toBe(true);
+    b.now += 60 * SEC; s.reset(b.now); await b.ru.pull(); await b.wait(120 * SEC);
+    expect(b.json(b.ru.summary())).toEqual({ done: [], scores: {}, days: {}, xp: 0 });
+    expect(s.data).toEqual({ resetAt: b.raw().data.resetAt });
+    b.ru.answer(6, 'new', '1'); await b.wait(31 * SEC);
+    expect(Object.keys(s.data.lessons[6].a)).toEqual(['new']);
   });
 });
 
@@ -317,7 +362,7 @@ describe('chidamlilik', () => {
     d.ru.answer(6, 'b', '1'); d.ru.draft(6, 'q', 'z');
     expect(d.json(d.ru.lesson(6).ans)).toEqual({ a: '1', b: '1' });
     expect(d.ru.draft(6, 'q')).toBe('z');
-    await d.wait(10 * SEC);
+    await d.wait(31 * SEC);
     expect(Object.keys(s.data.lessons[6].a)).toEqual(['a', 'b']);
     d.full = false; d.ru.answer(6, 'c', '1');
     expect(Object.keys(d.raw().data.lessons[6].a)).toEqual(['a', 'b', 'c']);

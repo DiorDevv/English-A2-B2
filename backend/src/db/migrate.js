@@ -147,30 +147,64 @@ const migrations=[
   }
 ];
 
+/* Three Vercel projects build from one push and migrate the same database at the same time.
+   Each step runs in its own transaction under one advisory lock. The lock is transaction-scoped, because a session
+   lock is unreliable behind pgbouncer, and it goes away by itself on commit, rollback or a lost connection.
+   It is polled, not waited for: a wait inside one statement would be cut by statement_timeout (8 s on Vercel). */
+const LOCK_KEY=722635140,LOCK_WAIT_MS=60000,LOCK_POLL_MS=250;
+async function locked(client,fn){
+  const until=Date.now()+LOCK_WAIT_MS;
+  for(;;){
+    await client.query('BEGIN');
+    try{
+      const {rows}=await client.query('SELECT pg_try_advisory_xact_lock($1::bigint) AS ok',[LOCK_KEY]);
+      if(rows[0].ok){
+        const out=await fn();
+        await client.query('COMMIT');
+        return out;
+      }
+      await client.query('ROLLBACK');
+    }catch(e){
+      await client.query('ROLLBACK').catch(()=>{}); // keep the original error
+      throw e;
+    }
+    if(Date.now()>=until) throw new Error(`Another migration has held the lock for ${LOCK_WAIT_MS/1000} s`);
+    await new Promise(r=>setTimeout(r,LOCK_POLL_MS));
+  }
+}
+
 export async function migrate(){
   const client=await pool.connect();
   try{
-    await client.query('CREATE TABLE IF NOT EXISTS _migrations(version INTEGER PRIMARY KEY,name VARCHAR(255) NOT NULL,applied_at TIMESTAMP DEFAULT NOW())');
-    const {rows:applied}=await client.query('SELECT version FROM _migrations ORDER BY version');
+    const applied=await locked(client,async()=>{
+      await client.query('CREATE TABLE IF NOT EXISTS _migrations(version INTEGER PRIMARY KEY,name VARCHAR(255) NOT NULL,applied_at TIMESTAMP DEFAULT NOW())');
+      return (await client.query('SELECT version FROM _migrations ORDER BY version')).rows;
+    });
     const appliedVersions=new Set(applied.map(r=>r.version));
 
     for(const m of migrations){
       if(appliedVersions.has(m.version)) continue;
-      console.log(`Migration ${m.version}: ${m.name}...`);
-      await client.query(m.up);
-      await client.query('INSERT INTO _migrations(version,name) VALUES($1,$2)',[m.version,m.name]);
-      console.log(`  Done`);
+      await locked(client,async()=>{
+        // A parallel build may have applied it while this one waited
+        if((await client.query('SELECT 1 FROM _migrations WHERE version=$1',[m.version])).rows.length) return;
+        console.log(`Migration ${m.version}: ${m.name}...`);
+        await client.query(m.up);
+        await client.query('INSERT INTO _migrations(version,name) VALUES($1,$2)',[m.version,m.name]);
+        console.log(`  Done`);
+      });
     }
 
     const ADMIN_EMAIL=process.env.ADMIN_EMAIL;
     const ADMIN_PASSWORD=process.env.ADMIN_PASSWORD;
     if(ADMIN_EMAIL&&ADMIN_PASSWORD){
-      const exists=await client.query("SELECT id FROM users WHERE email=$1",[ADMIN_EMAIL]);
-      if(exists.rows.length===0){
-        const hash=await bcrypt.hash(ADMIN_PASSWORD,10);
-        await client.query("INSERT INTO users(email,password,name,role) VALUES($1,$2,'Admin','admin')",[ADMIN_EMAIL,hash]);
-        console.log('Admin user created from env');
-      }
+      await locked(client,async()=>{
+        const exists=await client.query("SELECT id FROM users WHERE email=$1",[ADMIN_EMAIL]);
+        if(exists.rows.length===0){
+          const hash=await bcrypt.hash(ADMIN_PASSWORD,10);
+          await client.query("INSERT INTO users(email,password,name,role) VALUES($1,$2,'Admin','admin')",[ADMIN_EMAIL,hash]);
+          console.log('Admin user created from env');
+        }
+      });
     }
     console.log('All migrations completed');
   }finally{

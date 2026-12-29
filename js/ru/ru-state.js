@@ -13,7 +13,7 @@ const KEY=LS_PREFIX+'ru',DRAFT_KEY=LS_PREFIX+'ruDraft',PATH='/ru/progress';
 const STEPS=['kirish','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
 const GAPS=[1,3,7,21]; // xato javob necha kundan keyin qaytadi; hammasidan o'tsa navbatdan chiqadi
 const XP_ANSWER=1,XP_LESSON=20;
-const DELAY=8000,SOON=2000,RETRY=60000,PULL_TTL=5*60*1000,KEEPALIVE_MAX=60*1024,T_MAX=1e14,DRAFT_MAX=5000;
+const DELAY=30000,SOON=2000,RETRY=60000,JITTER=30000,PULL_TTL=5*60*1000,KEEPALIVE_MAX=60*1024,T_MAX=1e14,DRAFT_MAX=5000;
 
 /* ── Tozalash: kutilgan shaklda bo'lmagan yozuv tashlanadi ── */
 const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -214,6 +214,7 @@ function finish(id,score){
     if(!l.b||n>l.b[0])l.b=[n,t];
     countDay(d,st.dev);
   });
+  push(); // dars tugadi: kutilmaydi
 }
 /* Suhbat yoki gapirish natijasi 0..100, kattasi qoladi */
 function talk(id,n){
@@ -268,16 +269,30 @@ function draft(id,key,...rest){
 }
 
 /* ── Server bilan sinxron ── */
-let _timer=null,_pushing=null,_pulling=null,_lastPull=0,_hidden=null;
-/* Kutayotgan yuborish surilmaydi: uzluksiz mashqda ham har 8 soniyada bir marta ketadi */
+let _timer=null,_timerAt=0,_hold=0,_pushing=null,_pulling=null,_lastPull=0,_hidden=null;
+/* Kutayotgan yuborish keyinga surilmaydi: uzluksiz mashqda ham har DELAY da bir marta ketadi.
+   Server limiti IP bo'yicha (daqiqasiga 30), shuning uchun bitta Wi-Fi'dagi sinf uchun oraliq katta.
+   _hold: xatodan keyin shu vaqtgacha o'zi urinmaydi, yangi javob ham uni tezlashtirmaydi */
 function schedule(ms){
-  if(_timer)return;
-  _timer=setTimeout(()=>{_timer=null;push()},ms);
+  const at=Math.max(Date.now()+ms,_hold);
+  if(_timer){if(_timerAt<=at)return;clearTimeout(_timer)}
+  _timerAt=at;
+  _timer=setTimeout(()=>{_timer=null;push()},at-Date.now());
+}
+/* 429: bitta tarmoqdagi qurilmalar yana birga urinmasligi uchun tasodifiy qo'shimcha */
+const retryMs=e=>RETRY+(e&&e.status===429?Math.floor(Math.random()*JITTER):0);
+function backoff(ms){
+  _hold=Date.now()+ms;
+  if(_timer){clearTimeout(_timer);_timer=null}
+  schedule(ms);
 }
 function adopt(d){
   const st=read(),skew=typeof d.now==='number'&&Math.abs(Date.now()-d.now)>60000?Date.now()-d.now:0;
   const server=clean(d.data),was=canon(st.data),reset=(server.resetAt||0)>(st.data.resetAt||0);
-  const data=merge(st.data,server,{dev:st.dev,skew}),next=canon(data);
+  /* Yuborilmagan o'zgarish yo'q bo'lsa, lokaldagining hammasi tozalashdan oldin serverda bo'lgan: vaqtga qaralmaydi.
+     Aks holda soati oldinda qurilma yozgan yozuv "tozalashdan keyingi" ko'rinib, qaytib kelardi */
+  const mine=reset&&st.c<=st.s?{}:st.data;
+  const data=merge(mine,server,{dev:st.dev,skew}),next=canon(data);
   const same=next===canon(server),c=same||st.c>st.s?st.c:st.c+1;
   write({...st,data,rev:int(d.rev,Number.MAX_SAFE_INTEGER)?d.rev:0,c,s:same?c:st.s});
   if(reset){_draftMem=null;localStorage.removeItem(DRAFT_KEY)}
@@ -332,13 +347,14 @@ function push(){
       }
     }catch(e){
       // 400 kabi doimiy xatoda bir xil so'rov takrorlanmaydi: keyingi o'zgarishni kutadi
-      if(e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429)retry=0;
+      retry=e&&e.status>=400&&e.status<500&&e.status!==408&&e.status!==429?0:retryMs(e);
       console.warn('Rus tili natijasi yuborilmadi:',e);
     }
     return false;
   })().then(ok=>{
     _pushing=null;
-    if(!ok&&retry&&ownerOk()&&isDirty())schedule(retry);
+    if(ok)_hold=0;
+    else if(retry&&ownerOk()&&isDirty())retry===SOON?schedule(SOON):backoff(retry);
     return ok;
   });
   return _pushing;
@@ -354,11 +370,14 @@ function flushOnHide(){
   _hidden=st.c;
   fetch(API+PATH,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body})
     .then(async r=>{
-      if(!r.ok)throw new Error('HTTP '+r.status);
+      if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});
       const d=await r.json(),now=read();
       if(ownerOk()&&int(d.rev,Number.MAX_SAFE_INTEGER))write({...now,rev:Math.max(now.rev,d.rev),s:Math.max(now.s,st.c)});
     })
-    .catch(()=>{_hidden=null;if(ownerOk()&&isDirty())schedule(SOON)});
+    .catch(e=>{
+      _hidden=null;
+      if(ownerOk()&&isDirty())e.status===409?schedule(SOON):backoff(retryMs(e));
+    });
 }
 window.addEventListener('pagehide',flushOnHide);
 document.addEventListener('visibilitychange',()=>{
