@@ -10,6 +10,7 @@
 <script>/* theme (accent) + mode (light/dark/auto) before first paint */(function(){try{var d=document.documentElement,t=localStorage.getItem('eng_theme')||'gold',m=localStorage.getItem('eng_mode');if(t==='light'){t='gold';m=m||'light';localStorage.setItem('eng_theme',t);localStorage.setItem('eng_mode',m)}m=m||'dark';var r=m==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;d.setAttribute('data-theme',t);d.setAttribute('data-mode',r)}catch(e){}})()</script>
 <script src="/version.js"></script>
 <script src="js/config.js?v=33"></script>
+<script src="js/course.js?v=33"></script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>LinguaLevel | Dashboard</title>
@@ -36,6 +37,10 @@
       <a class="top-link" href="#month-1" data-go="lessons" data-learner>Darslar</a>
       <a class="top-link" href="#dashboard" data-go="stats" data-learner>Statistika</a>
       <a class="top-link" href="/admin.html" data-go="admin" data-admin hidden>Admin panel</a>
+    </nav>
+    <nav class="course-sw" aria-label="Kurs" data-learner>
+      <a href="/#dashboard" data-course="en" data-go="home" aria-current="true">Ingliz<span> tili</span></a>
+      <a href="/ru.html" data-course="ru">Rus<span> tili</span></a>
     </nav>
     <div class="top-end">
       <button type="button" class="icon-btn top-ai" id="tutorTop" data-go="tutor" aria-label="AI o'qituvchini ochish" hidden><i data-icon="chat"></i></button>
@@ -101,6 +106,9 @@ if(!gt()){window.location='/login.html'}
   }
 })();
 
+/* ── Yangi o'quvchi: qaysi til (js/course.js) ── */
+Course.start();
+
 /* ── Hide features the server has not configured (e.g. AI without OPENROUTER_API_KEY) ── */
 getAppConfig().then(function(cfg){
   var f=(cfg&&cfg.features)||{};
@@ -116,7 +124,7 @@ setTimeout(function(){
   if(sessionStorage.getItem('eng_rec')) return;
   if(typeof getLessonIndex==='function'&&getLessonIndex().length>0) return;
   sessionStorage.setItem('eng_rec','1');
-  location.href = '/?' + Date.now();
+  location.href = '/?' + Date.now() + location.hash;
 }, 15000);
 </script>
 

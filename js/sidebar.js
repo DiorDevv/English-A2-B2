@@ -77,6 +77,7 @@ function renderDashSidebar(){
         <div class="sidebar-user-info"><div class="sidebar-user-name">${esc(u.name||u.email||'English Learner')}</div><div class="sidebar-user-level" data-count="${isAdmin?'admin':'progress'}"></div></div>
         <button type="button" class="icon-btn" data-go="menu" aria-label="Menyuni yopish">${icon('x')}</button>
       </div>
+      ${isAdmin?'':`<nav class="course-sw is-menu" aria-label="Kurs"><a href="/#dashboard" data-course="en" data-go="home" aria-current="true">Ingliz tili</a><a href="/ru.html" data-course="ru">Rus tili</a></nav>`}
       <nav class="sidebar-nav" aria-label="Hamma bo'limlar">
         ${item('home','home','Bosh sahifa')}
         ${item('stats','chart','Statistika')}
