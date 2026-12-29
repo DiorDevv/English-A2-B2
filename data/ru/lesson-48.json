@@ -396,6 +396,10 @@
      [
       "birga hal qilish",
       "[Дава́й обсу́дим] э́то за́втра."
+     ],
+     [
+      "so'z topolmasangiz",
+      "Как э́то сказа́ть по-ру́сски?"
      ]
     ]
    },
@@ -1371,7 +1375,7 @@
   },
   {
    "scene": "3-suhbat: xizmat. Uyingizda internet ishlamayapti. Siz qo'llab-quvvatlash xizmatiga qo'ng'iroq qildingiz.",
-   "you": "Siz: internet kechadan beri ishlamaydi, hammasini o'zingiz tekshirdingiz. Usta bugun kelishini istaysiz.",
+   "you": "Siz: internet kechadan beri ishlamaydi, texnik so'zlarni yaxshi bilmaysiz. Usta bugun kelishini istaysiz.",
    "bot": "Xizmat xodimi",
    "turns": [
     {
@@ -1414,28 +1418,29 @@
      ]
     },
     {
-     "bot": "Поня́тно. А вы са́ми что́-нибудь проверя́ли?",
-     "botUz": "Tushunarli. O'zingiz biror narsani tekshirib ko'rdingizmi?",
-     "task": "Hammasini tekshirganingizni, lekin yordam bermaganini ayting.",
-     "a": "Да, я всё прове́рил, но э́то не помогло́.",
+     "bot": "Поня́тно. А ро́утер вы перезагружа́ли?",
+     "botUz": "Tushunarli. Routerni “perezagruzka” qildingizmi?",
+     "task": "“перезагружа́ли” so'zini tushunmadingiz. Kechirim so'rang va u nima degani ekanini so'rang.",
+     "a": "Извини́те, я не по́нял. Что зна́чит “перезагружа́ли”?",
      "alt": [
-      "Да, я всё прове́рила, но э́то не помогло́.",
-      "Да, я всё прове́рил.",
-      "Да, я всё прове́рила.",
-      "Да, всё прове́рил.",
-      "Да, всё прове́рила.",
-      "Да, но э́то не помогло́.",
-      "Да, но ничего́ не помогло́.",
-      "Да, я всё вы́ключил и включи́л.",
-      "Да, я всё вы́ключила и включи́ла."
+      "Извини́те, я не поняла́. Что зна́чит “перезагружа́ли”?",
+      "Извини́те, что зна́чит “перезагружа́ли”?",
+      "Что зна́чит “перезагружа́ли”?",
+      "А что зна́чит “перезагружа́ли”?",
+      "Извини́те, что зна́чит э́то сло́во?",
+      "Что зна́чит э́то сло́во?",
+      "Извини́те, а что э́то зна́чит?",
+      "Что э́то зна́чит?",
+      "Извини́те, я не по́нял. Повтори́те, пожа́луйста.",
+      "Извини́те, я не поняла́. Повтори́те, пожа́луйста."
      ],
      "keys": [
-      "проверил|помогло|включ|выключ"
+      "что значит|что это значит|повторите"
      ]
     },
     {
-     "bot": "Хорошо́. Ма́стер мо́жет прийти́ за́втра у́тром. Вам удо́бно?",
-     "botUz": "Yaxshi. Usta ertaga ertalab kela oladi. Sizga qulaymi?",
+     "bot": "То есть вы́ключить и включи́ть ещё раз. Е́сли э́то не помо́жет, ма́стер придёт за́втра у́тром. Вам удо́бно?",
+     "botUz": "Ya'ni o'chirib, yana yoqish. Agar bu yordam bermasa, usta ertaga ertalab keladi. Sizga qulaymi?",
      "task": "Ertaga band ekaningizni ayting. Ustaning bugun kelishini istashingizni bildiring.",
      "a": "За́втра я за́нят. Я хоте́л бы, что́бы он пришёл сего́дня.",
      "alt": [
