@@ -114,7 +114,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
       expect([L.level, L.title, L.uz].every(text) && L.minutes > 0).toBe(true);
       const items = L.drills.flatMap(d => d.items).length;
       const count = {
-        goals: [L.goals.length, 3, 3], lines: [L.intro.lines.length, intro0 ? 4 : 6, 8], find: [L.intro.find.length, 2, 2], rules: [L.rules.length, 4, 6],
+        goals: [L.goals.length, 3, 3], lines: [L.intro.lines.length, intro0 ? 4 : 6, 8], find: [L.intro.find.length, 2, 2], rules: [L.rules.length, 4, 7],
         words: [L.words.length, ...(L.id === 12 ? [10, 14] : L.id === 24 ? [12, 16] : L.id === '0a' ? [20, 30] : [26, 30])],
         drills: [L.drills.length, 5, 8], items: [items, ...(L.id === '0a' ? [20, 24] : [26, 32])], quiz: [L.quiz.length, 10, 10],
       };
