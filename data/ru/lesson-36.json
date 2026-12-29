@@ -1,0 +1,1633 @@
+{
+ "id": 36,
+ "level": "A2",
+ "title": "Говори́м са́ми: пое́здка и кварти́ра",
+ "uz": "Gapirish sinovi: safar va kvartira",
+ "minutes": 45,
+ "goals": [
+  "Uchta hayotiy suhbatni o'zingiz olib borasiz: poyezd chiptasi, mehmonxona, uy ijarasi",
+  "Narx, sana, hujjat va shartlarni so'raysiz, qulayini tanlab, sababini aytasiz",
+  "Safaringiz va uyingiz haqida to'xtamay 1-2 daqiqa gapirasiz"
+ ],
+ "intro": {
+  "scene": "Noyabr oxiri, Annaning onasi uyiga uchib ketgan. Ali Annani Samarqandga taklif qilmoqchi, Anna esa mehmonxonadan charchab, kvartira qidiryapti. Bu suhbatda 25-35-darslarning deyarli hammasi bor.",
+  "lines": [
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А́нна, мы [с] Тиму́р{ом} е́дем [в] Самарка́нд. Пое́дешь с на́ми?",
+    "uz": "Anna, biz Timur bilan Samarqandga ketyapmiz. Biz bilan borasanmi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "С удово́льствием! А когда́?",
+    "uz": "Jon deb! Qachon?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Два́дцать шест{о́го} ноября́. Я уже́ заброни́ровал номера́ [в] хоро́ш{ей} гости́нице.",
+    "uz": "Yigirma oltinchi noyabrda. Yaxshi mehmonxonada xonalarni band qilib qo'ydim."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Здо́рово! А я ищу́ кварти́ру. Я живу́ [в] гости́нице уже́ не́сколько ме́сяц{ев}!",
+    "uz": "Zo'r! Men esa kvartira qidiryapman. Bir necha oydan beri mehmonxonada yashayapman!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А каку́ю кварти́ру ты хо́чешь снять?",
+    "uz": "Qanaqa kvartira ijaraga olmoqchisan?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Све́тл{ую}, [с] краси́в{ым} ви́дом из окна́. И лу́чше недалеко́ [от] больни́ц{ы}.",
+    "uz": "Yorug', derazasidan chiroyli manzara ko'rinadigan. Yaxshisi, shifoxonadan uzoq bo'lmasin."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Сосе́д Тиму́ра сдаёт кварти́ру. Она́ деше́вле, [чем] гости́ница!",
+    "uz": "Timurning qo'shnisi kvartira ijaraga beryapti. U mehmonxonadan arzonroq!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Пра́вда? Мо́жно посмотре́ть кварти́ру? Я {прие́ду} по́сле рабо́ты.",
+    "uz": "Rostdanmi? Kvartirani ko'rsa bo'ladimi? Ishdan keyin boraman."
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali “два́дцать шесто́го ноября́” dedi. Bu qaysi savolga javob?",
+    "opts": [
+     "Bugun qaysi sana?",
+     "Qachon?"
+    ],
+    "a": 1,
+    "why": "Qachon? → два́дцать шесто́го ноября́. Bugungi sana esa два́дцать шесто́е ноября́."
+   },
+   {
+    "q": "“Сосе́д сдаёт кварти́ру”. Qo'shni nima qilyapti?",
+    "opts": [
+     "Kvartirani ijaraga beryapti",
+     "Kvartirani ijaraga olyapti",
+     "Kvartirani sotyapti"
+    ],
+    "a": 0,
+    "why": "сдава́ть = ijaraga bermoq. Ijaraga olmoq esa снять."
+   }
+  ]
+ },
+ "sets": [
+  "Uy ijarasi va sharoiti",
+  "Mehmonxona va safar"
+ ],
+ "rules": [
+  {
+   "title": "Birinchi xarita: yangi uyda, yangi do'stimga",
+   "uzbek": {
+    "uz": "yangi {uyda}, yangi {do'stimga}",
+    "ru": "[в] но́в{ом} до́ме, но́в{ому} дру́гу",
+    "note": "25, 27 va 29-darslar bitta jadvalda."
+   },
+   "text": "O'zbekchada “yangi” o'zgarmaydi, ruschada u ham oxirini o'zgartiradi. Erkak rodida har savolga alohida oxir bor. Ayol rodida esa -da, -ning, bilan, -ga uchun bittasi yetadi: -ой. Faqat -ni ajralib turadi: но́вую. мой va твой ham shu yo'ldan yuradi: моему́, мое́й.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Erkak rodi",
+     "Ayol rodi"
+    ],
+    "rows": [
+     [
+      "-da",
+      "[в] но́в{ом} до́ме",
+      "[в] но́в{ой} кварти́ре"
+     ],
+     [
+      "-ning",
+      "но́в{ого} до́ма",
+      "но́в{ой} кварти́ры"
+     ],
+     [
+      "bilan",
+      "[с] но́в{ым} дру́гом",
+      "[с] но́в{ой} подру́гой"
+     ],
+     [
+      "-ga",
+      "но́в{ому} дру́гу",
+      "но́в{ой} подру́ге"
+     ],
+     [
+      "-ni",
+      "но́в{ого} дру́га, но́в{ый} дом",
+      "но́в{ую} кварти́ру"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы живём [в] хоро́ш{ей} гости́нице.",
+     "uz": "Biz yaxshi mehmonxonada yashayapmiz."
+    },
+    {
+     "ru": "Я е́ду [с] мо{и́м} бра́том.",
+     "uz": "Akam bilan ketyapman."
+    },
+    {
+     "ru": "Позвони́ мо{е́й} сестре́.",
+     "uz": "Opamga qo'ng'iroq qil."
+    }
+   ],
+   "warn": "Ayol rodida -ом yoki -ому bo'lmaydi: “в но́вом кварти́ре” emas, в но́вой кварти́ре.",
+   "checks": [
+    {
+     "q": "Наш гид живёт в ___ до́ме.",
+     "opts": [
+      "ста́ром",
+      "ста́рой",
+      "ста́рого"
+     ],
+     "a": 0,
+     "why": "дом erkak rodida, -da: в ста́ром до́ме."
+    },
+    {
+     "q": "Я уже́ написа́л ___ сосе́дке.",
+     "opts": [
+      "но́вую",
+      "но́вому",
+      "но́вой"
+     ],
+     "a": 2,
+     "why": "-ga, ayol rodi: но́вой сосе́дке."
+    }
+   ],
+   "say": {
+    "uz": "Men yangi hamkasbim bilan Samarqandga boraman.",
+    "a": "Я пое́ду в Самарка́нд с но́вым колле́гой.",
+    "alt": [
+     "Я е́ду в Самарка́нд с но́вым колле́гой.",
+     "Я пое́ду с но́вым колле́гой в Самарка́нд.",
+     "Я е́ду с но́вым колле́гой в Самарка́нд.",
+     "Я пое́ду в Самарка́нд с но́вой колле́гой.",
+     "Я е́ду в Самарка́нд с но́вой колле́гой.",
+     "Я пое́ду в Самарка́нд с мои́м но́вым колле́гой.",
+     "Я е́ду в Самарка́нд с мои́м но́вым колле́гой."
+    ],
+    "why": "Erkak hamkasb: с но́вым колле́гой. Ayol bo'lsa: с но́вой колле́гой."
+   }
+  },
+  {
+   "title": "Ikkinchi xarita: old qo'shimcha yo'lni ko'rsatadi",
+   "uzbek": {
+    "uz": "xonadan {chiqdi}",
+    "ru": "{вы́}шел [из] ко́мнаты",
+    "note": "32, 34 va 35-darslar bitta jadvalda."
+   },
+   "text": "Fe'l bitta, old qo'shimcha yo'nalishni aytadi: keldi, ketdi, kirdi, chiqdi. Undan keyingi kichik so'z ham ko'pincha juft keladi: в va из, к va от. Oxirigacha yetsa: до. Ulovda ham shu: прие́хал, уе́хал. Olib yurishda ham: принёс, отнёс.",
+   "table": {
+    "head": [
+     "Ma'nosi",
+     "Birinchi fe'l",
+     "Ikkinchi fe'l"
+    ],
+    "rows": [
+     [
+      "keldi / ketdi",
+      "{при}е́хал [в] го́род",
+      "{у}е́хал [из] го́рода"
+     ],
+     [
+      "kirdi / chiqdi",
+      "{во}шёл [в] ко́мнату",
+      "{вы́}шел [из] ко́мнаты"
+     ],
+     [
+      "yaqinlashdi / nari ketdi",
+      "{подо}шёл [к] окну́",
+      "{ото}шёл [от] окна́"
+     ],
+     [
+      "kesib o'tdi / ko'chdi",
+      "{пере}шёл у́лицу",
+      "{пере}е́хал [в] го́род"
+     ],
+     [
+      "yetib bordi / kirib o'tdi",
+      "{до}шёл [до] метро́",
+      "{за}шёл [в] магази́н"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы {вы́}шли [из] гости́ницы и {пере}шли́ у́лицу.",
+     "uz": "Mehmonxonadan chiqib, ko'chani kesib o'tdik."
+    },
+    {
+     "ru": "По доро́ге я {за}шёл [в] апте́ку.",
+     "uz": "Yo'l-yo'lakay dorixonaga kirib o'tdim."
+    },
+    {
+     "ru": "Как {до}е́хать [до] вокза́ла?",
+     "uz": "Vokzalgacha qanday boriladi?"
+    }
+   ],
+   "warn": "“Вы́шел с до́ма” emas: в bilan kirilgan joydan из bilan chiqiladi, вы́шел из до́ма.",
+   "checks": [
+    {
+     "q": "Тури́сты ___ из музе́я и се́ли в авто́бус.",
+     "opts": [
+      "вошли́",
+      "вы́шли",
+      "дошли́"
+     ],
+     "a": 1,
+     "why": "Ichkaridan tashqariga, из bilan: вы́шли."
+    },
+    {
+     "q": "А́нна ___ в другу́ю кварти́ру и живёт там.",
+     "opts": [
+      "перее́хала",
+      "дое́хала",
+      "подошла́"
+     ],
+     "a": 0,
+     "why": "Boshqa uyga ko'chdi: перее́хала."
+    }
+   ],
+   "say": {
+    "uz": "Biz vokzalgacha taksida yetib bordik.",
+    "a": "Мы дое́хали до вокза́ла на такси́.",
+    "alt": [
+     "Мы на такси́ дое́хали до вокза́ла.",
+     "На такси́ мы дое́хали до вокза́ла.",
+     "До вокза́ла мы дое́хали на такси́.",
+     "Дое́хали до вокза́ла на такси́."
+    ],
+    "why": "Oxirigacha, ulovda: дое́хали до + вокза́ла."
+   }
+  },
+  {
+   "title": "Uchinchi xarita: nechta va qachon",
+   "uzbek": {
+    "uz": "beshta yangi {kitob}",
+    "ru": "пять но́в{ых} книг",
+    "note": "28 va 31-darslar, 1-kursdagi два дня ham shu yerda."
+   },
+   "text": "Sondan keyin ikki xil shakl bor: два дня, lekin пять дней. Ko'p, bir necha va besh, o'n kabi sonlardan keyin sifat -ых oladi: пять но́вых книг. Sana bilan “qachon?” desangiz, oxiri -ого: пе́рвого ма́я. Oyning o'zi в bilan: в ма́е.",
+   "table": {
+    "head": [
+     "Savol",
+     "Javob",
+     "O'zbekcha"
+    ],
+    "rows": [
+     [
+      "Ско́лько?",
+      "{два} дн{я}, {пять} дн{ей}",
+      "ikki kun, besh kun"
+     ],
+     [
+      "Ско́лько книг?",
+      "{пять} но́в{ых} книг",
+      "beshta yangi kitob"
+     ],
+     [
+      "Мно́го госте́й?",
+      "[мно́го] гост{е́й}",
+      "ko'p mehmon"
+     ],
+     [
+      "Когда́?",
+      "пе́рв{ого} ма́{я}",
+      "birinchi mayda"
+     ],
+     [
+      "В како́м ме́сяце?",
+      "[в] ма́{е}",
+      "may oyida"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы жи́ли там {пять} дн{ей}.",
+     "uz": "U yerda besh kun yashadik."
+    },
+    {
+     "ru": "В гости́нице {де́сять} свобо́дн{ых} номер{о́в}.",
+     "uz": "Mehmonxonada o'nta bo'sh xona bor."
+    },
+    {
+     "ru": "Мы вернёмся два́дцать восьм{о́го} ноября́.",
+     "uz": "Yigirma sakkizinchi noyabrda qaytamiz."
+    }
+   ],
+   "warn": "“Я прие́ду пе́рвое ма́я” emas: пе́рвого ма́я. Son ikki so'zli bo'lsa, faqat oxirgisi o'zgaradi (28-dars): два́дцать шесто́го ноября́.",
+   "checks": [
+    {
+     "q": "В на́шем до́ме шесть ___ кварти́р.",
+     "opts": [
+      "но́вые",
+      "но́вых",
+      "но́вая"
+     ],
+     "a": 1,
+     "why": "шесть dan keyin ko'plikdagi “-ning” shakli, но́вых кварти́р."
+    },
+    {
+     "q": "Я верну́сь домо́й ___ ма́рта.",
+     "opts": [
+      "деся́тое",
+      "деся́тый",
+      "деся́того"
+     ],
+     "a": 2,
+     "why": "Qachon? → деся́того ма́рта."
+    }
+   ],
+   "say": {
+    "uz": "Mehmonlar birinchi dekabrda keladi.",
+    "a": "Го́сти прие́дут пе́рвого декабря́.",
+    "alt": [
+     "Го́сти приду́т пе́рвого декабря́.",
+     "Пе́рвого декабря́ прие́дут го́сти.",
+     "Пе́рвого декабря́ го́сти прие́дут.",
+     "Пе́рвого декабря́ приду́т го́сти.",
+     "На́ши го́сти прие́дут пе́рвого декабря́.",
+     "Го́сти приезжа́ют пе́рвого декабря́.",
+     "Го́сти прилетя́т пе́рвого декабря́."
+    ],
+    "why": "Qachon? → пе́рвого декабря́."
+   }
+  },
+  {
+   "title": "To'rtinchi xarita: solishtirib tanlayman",
+   "uzbek": {
+    "uz": "kvartira {arzonroq}",
+    "ru": "кварти́ра {деше́вле}",
+    "note": "26-dars: endi tanlab, sababini ham aytasiz."
+   },
+   "text": "Tanlashda uch ish kerak. Solishtirasiz: Э́тот но́мер деше́вле, чем тот. Eng zo'rini aytasiz: са́мый ти́хий но́мер. Sababini qo'shasiz: потому́ что там споко́йнее. Farqni ham aytsangiz, savdo osonlashadi: на сто ты́сяч деше́вле. Xushmuomala boshlash: Мо́жно посмотре́ть кварти́ру?",
+   "table": {
+    "head": [
+     "Nima qilasiz?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "solishtirasiz",
+      "По́езд {деше́вле}, [чем] самолёт."
+     ],
+     [
+      "farqini aytasiz",
+      "[на] два́дцать ты́сяч {доро́же}"
+     ],
+     [
+      "eng zo'rini aytasiz",
+      "[са́мый] ти́хий но́мер"
+     ],
+     [
+      "sababini aytasiz",
+      "[потому́ что] там споко́йн{ее}"
+     ],
+     [
+      "so'raysiz",
+      "А есть {деше́вле}?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́та кварти́ра {бо́льше}, [чем] на́ша.",
+     "uz": "Bu kvartira biznikidan kattaroq."
+    },
+    {
+     "ru": "Э́то [са́мая] ста́рая у́лица в го́роде.",
+     "uz": "Bu shahardagi eng eski ko'cha."
+    },
+    {
+     "ru": "Я возьму́ э́тот но́мер, [потому́ что] он {деше́вле}.",
+     "uz": "Shu xonani olaman, chunki u arzonroq."
+    }
+   ],
+   "warn": "“Бо́лее деше́вле” va “са́мый деше́вле” xato: деше́вле yoki са́мый дешёвый.",
+   "checks": [
+    {
+     "q": "В це́нтре аре́нда ___, чем здесь.",
+     "opts": [
+      "дорога́я",
+      "доро́же",
+      "са́мая дорога́я"
+     ],
+     "a": 1,
+     "why": "чем bor, demak solishtirish: доро́же."
+    },
+    {
+     "q": "Региста́н — ___ ме́сто в Самарка́нде.",
+     "opts": [
+      "краси́вее",
+      "са́мый краси́вый",
+      "са́мое краси́вое"
+     ],
+     "a": 2,
+     "why": "“Eng”, ме́сто o'rta rodda: са́мое краси́вое ме́сто."
+    }
+   ],
+   "say": {
+    "uz": "Poyezd avtobusdan tezroq.",
+    "a": "По́езд быстре́е, чем авто́бус.",
+    "alt": [
+     "По́езд быстре́е авто́буса.",
+     "По́езд е́дет быстре́е, чем авто́бус.",
+     "На по́езде быстре́е, чем на авто́бусе."
+    ],
+    "why": "бы́стрый → быстре́е, -dan = чем."
+   }
+  }
+ ],
+ "words": [
+  {
+   "ru": "снять кварти́ру",
+   "uz": "kvartira ijaraga olmoq",
+   "g": "v",
+   "form": "я сниму́, он сни́мет; o'tgan: снял, сняла́",
+   "set": 1,
+   "ex": {
+    "ru": "Я хочу́ {снять} кварти́ру в це́нтре.",
+    "uz": "Markazda kvartira ijaraga olmoqchiman."
+   }
+  },
+  {
+   "ru": "сдава́ть кварти́ру",
+   "uz": "kvartira ijaraga bermoq",
+   "g": "v",
+   "form": "я сдаю́, он сдаёт, вы сдаёте",
+   "set": 1,
+   "ex": {
+    "ru": "Сосе́д {сдаёт} кварти́ру.",
+    "uz": "Qo'shni kvartira ijaraga beryapti."
+   }
+  },
+  {
+   "ru": "аре́нда",
+   "uz": "ijara (haqi)",
+   "g": "f",
+   "form": "цена́ аре́нд{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Ско́лько сто́ит аре́нда?",
+    "uz": "Ijara qancha turadi?"
+   }
+  },
+  {
+   "ru": "зало́г",
+   "uz": "garov puli",
+   "g": "m",
+   "form": "без зало́г{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Зало́г — два миллио́на су́мов.",
+    "uz": "Garov puli ikki million so'm."
+   }
+  },
+  {
+   "ru": "коммуна́льные услу́ги",
+   "uz": "kommunal xizmatlar",
+   "g": "pl",
+   "form": "faqat ko'plikda aytiladi",
+   "set": 1,
+   "ex": {
+    "ru": "Кто пла́тит за коммуна́льные услу́ги?",
+    "uz": "Kommunal xizmatlarga kim to'laydi?"
+   }
+  },
+  {
+   "ru": "кондиционе́р",
+   "uz": "konditsioner",
+   "g": "m",
+   "form": "ko'pligi: кондиционе́ры",
+   "set": 1,
+   "ex": {
+    "ru": "Ле́том ну́жен кондиционе́р.",
+    "uz": "Yozda konditsioner kerak."
+   }
+  },
+  {
+   "ru": "вид из окна́",
+   "uz": "derazadan manzara",
+   "g": "m",
+   "form": "с ви́д{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Како́й краси́вый вид из окна́!",
+    "uz": "Derazadan qanday chiroyli manzara!"
+   }
+  },
+  {
+   "ru": "заброни́ровать",
+   "uz": "band qilmoq",
+   "g": "v",
+   "form": "я заброни́рую, он заброни́рует",
+   "set": 2,
+   "ex": {
+    "ru": "Я хочу́ {заброни́ровать} но́мер.",
+    "uz": "Xona band qilmoqchiman."
+   }
+  },
+  {
+   "ru": "двухме́стный но́мер",
+   "uz": "ikki kishilik xona",
+   "g": "m",
+   "form": "в двухме́стн{ом} но́мер{е}; ko'pligi: номера́",
+   "set": 2,
+   "ex": {
+    "ru": "Есть свобо́дный двухме́стный но́мер?",
+    "uz": "Bo'sh ikki kishilik xona bormi?"
+   }
+  },
+  {
+   "ru": "за́втрак",
+   "uz": "nonushta",
+   "g": "m",
+   "form": "на за́втрак = nonushtaga",
+   "set": 2,
+   "ex": {
+    "ru": "За́втрак в во́семь часо́в.",
+    "uz": "Nonushta soat sakkizda."
+   }
+  },
+  {
+   "ru": "включено́",
+   "uz": "ichiga kiradi",
+   "g": "-",
+   "form": "он включён, она́ включена́, они́ включены́",
+   "set": 2,
+   "ex": {
+    "ru": "В це́ну всё включено́.",
+    "uz": "Narxga hammasi kiradi."
+   }
+  },
+  {
+   "ru": "гид",
+   "uz": "gid",
+   "g": "m",
+   "form": "с ги́д{ом}; ko'pligi: ги́ды",
+   "set": 2,
+   "ex": {
+    "ru": "Наш гид говори́т по-узбе́кски.",
+    "uz": "Gidimiz o'zbekcha gapiradi."
+   }
+  },
+  {
+   "ru": "достопримеча́тельность",
+   "uz": "diqqatga sazovor joy",
+   "g": "f",
+   "form": "ko'pligi: достопримеча́тельности",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то гла́вная достопримеча́тельность го́рода.",
+    "uz": "Bu shaharning asosiy diqqatga sazovor joyi."
+   }
+  },
+  {
+   "ru": "душ",
+   "uz": "dush",
+   "g": "m",
+   "form": "в ду́ш{е}",
+   "set": 2,
+   "ex": {
+    "ru": "В но́мере есть душ?",
+    "uz": "Xonada dush bormi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Savolga mos javob",
+   "desc": "Avval savolni tushuning: qayerda, qachon, qancha, qanaqasi? Keyin javobni tanlang.",
+   "items": [
+    {
+     "q": "— Где вы живёте? — В ___ гости́нице.",
+     "opts": [
+      "но́вом",
+      "но́вой",
+      "но́вую"
+     ],
+     "a": 1,
+     "why": "Qayerda? Ayol rodi: в но́вой гости́нице."
+    },
+    {
+     "q": "— Когда́ вы прие́хали? — ___ октября́.",
+     "opts": [
+      "Тре́тьего",
+      "Тре́тье",
+      "Тре́тий"
+     ],
+     "a": 0,
+     "why": "Qachon? → тре́тьего октября́."
+    },
+    {
+     "q": "— Ско́лько там ко́мнат? — Пять ___.",
+     "opts": [
+      "больши́е ко́мнаты",
+      "больша́я ко́мната",
+      "больши́х ко́мнат"
+     ],
+     "a": 2,
+     "why": "пять dan keyin: больши́х ко́мнат."
+    },
+    {
+     "q": "— Гид уже́ здесь? — Да, он уже́ ___.",
+     "opts": [
+      "ушёл",
+      "пришёл",
+      "вы́шел"
+     ],
+     "a": 1,
+     "why": "Shu yerda, demak yetib kelgan: пришёл."
+    },
+    {
+     "q": "— Како́й но́мер вы возьмёте? — Тот, кото́рый ___.",
+     "opts": [
+      "деше́вле",
+      "са́мый деше́вле",
+      "деше́вле чем"
+     ],
+     "a": 0,
+     "why": "Arzonrog'ini: кото́рый деше́вле."
+    },
+    {
+     "q": "— Кому́ вы сдаёте кварти́ру? — ___ врачу́.",
+     "opts": [
+      "Молодо́го",
+      "Молоды́м",
+      "Молодо́му"
+     ],
+     "a": 2,
+     "why": "Кому́? (-ga) → молодо́му врачу́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Я хочу́ снять кварти́ру с хоро́ш___ ви́дом из окна́.",
+     "a": "им",
+     "full": "Я хочу́ снять кварти́ру с хоро́шим ви́дом из окна́.",
+     "why": "с + вид, erkak rodi, ш dan keyin и: хоро́шим."
+    },
+    {
+     "q": "Мы жи́ли в э́той гости́нице семь дн___.",
+     "a": "ей",
+     "full": "Мы жи́ли в э́той гости́нице семь дней.",
+     "why": "семь dan keyin: дней."
+    },
+    {
+     "q": "На́ши го́сти уезжа́ют втор___ ноября́.",
+     "a": "ого",
+     "full": "На́ши го́сти уезжа́ют второ́го ноября́.",
+     "why": "Qachon? → второ́го ноября́."
+    },
+    {
+     "q": "В два часа́ мы вы́шли из больш___ музе́я.",
+     "a": "ого",
+     "full": "В два часа́ мы вы́шли из большо́го музе́я.",
+     "why": "из + музе́й, erkak rodi: большо́го музе́я."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "To'liq javob bering",
+   "desc": "Savolga qavsdagi so'z bilan to'liq gap qilib javob bering.",
+   "items": [
+    {
+     "q": "С кем вы е́дете? (мой брат) → Я ...",
+     "uz": "Men akam bilan ketyapman.",
+     "a": "Я е́ду с мои́м бра́том.",
+     "alt": [
+      "Я е́ду с бра́том.",
+      "Е́ду с мои́м бра́том.",
+      "Е́ду с бра́том."
+     ],
+     "why": "С кем? → с мои́м бра́том."
+    },
+    {
+     "q": "Когда́ вы хоти́те перее́хать? (пе́рвое декабря́) → Я ...",
+     "uz": "Men birinchi dekabrda ko'chmoqchiman.",
+     "a": "Я хочу́ перее́хать пе́рвого декабря́.",
+     "alt": [
+      "Я пе́рвого декабря́ хочу́ перее́хать.",
+      "Хочу́ перее́хать пе́рвого декабря́."
+     ],
+     "why": "Qachon? → пе́рвого декабря́."
+    },
+    {
+     "q": "Куда́ вы зашли́ по доро́ге? (но́вая апте́ка) → Мы ...",
+     "uz": "Biz yo'l-yo'lakay yangi dorixonaga kirib o'tdik.",
+     "a": "Мы зашли́ в но́вую апте́ку.",
+     "alt": [
+      "Мы по доро́ге зашли́ в но́вую апте́ку.",
+      "Мы зашли́ по доро́ге в но́вую апте́ку.",
+      "Мы зашли́ в но́вую апте́ку по доро́ге.",
+      "Зашли́ в но́вую апте́ку."
+     ],
+     "why": "Куда́? → в но́вую апте́ку."
+    },
+    {
+     "q": "Како́й но́мер вам нра́вится? (са́мый ти́хий) → Мне ...",
+     "uz": "Menga eng tinch xona yoqadi.",
+     "a": "Мне нра́вится са́мый ти́хий но́мер.",
+     "alt": [
+      "Мне нра́вится са́мый ти́хий.",
+      "Са́мый ти́хий но́мер мне нра́вится."
+     ],
+     "why": "Eng tinchi: са́мый ти́хий."
+    },
+    {
+     "q": "Кто привёз вас в гости́ницу? (наш гид) → Нас ...",
+     "uz": "Bizni mehmonxonaga gidimiz olib keldi.",
+     "a": "Нас привёз наш гид.",
+     "alt": [
+      "Нас привёз в гости́ницу наш гид.",
+      "Нас в гости́ницу привёз наш гид.",
+      "Нас наш гид привёз в гости́ницу.",
+      "Нас привёз гид."
+     ],
+     "why": "Ulovda olib keldi: привёз."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Agar nonushta narxga kirsa, biz bu xonani olamiz.",
+     "a": "Е́сли за́втрак включён, мы возьмём э́тот но́мер.",
+     "alt": [
+      "Мы возьмём э́тот но́мер, е́сли за́втрак включён."
+     ],
+     "why": "е́сли bilan shart, keyin kelasi zamon: возьмём.",
+     "extra": [
+      "взял"
+     ]
+    },
+    {
+     "uz": "Kvartirani bugun kechqurun ko'rsa bo'ladimi?",
+     "a": "Мо́жно посмотре́ть кварти́ру сего́дня ве́чером?",
+     "alt": [
+      "Мо́жно сего́дня ве́чером посмотре́ть кварти́ру?",
+      "Сего́дня ве́чером мо́жно посмотре́ть кварти́ру?",
+      "Кварти́ру мо́жно посмотре́ть сего́дня ве́чером?"
+     ],
+     "why": "Мо́жно dan keyin -ть: посмотре́ть.",
+     "extra": [
+      "посмотре́л"
+     ]
+    },
+    {
+     "uz": "Gid kassaga yaqinlashdi va bizga chipta sotib oldi.",
+     "a": "Гид подошёл к ка́ссе и купи́л нам биле́ты.",
+     "alt": [
+      "Гид подошёл к ка́ссе и купи́л биле́ты нам.",
+      "Гид подошёл к ка́ссе и нам купи́л биле́ты."
+     ],
+     "why": "Yaqinlashdi: подошёл к.",
+     "extra": [
+      "отошёл"
+     ]
+    },
+    {
+     "uz": "Poyezd arzonroq, lekin samolyot tezroq.",
+     "a": "По́езд деше́вле, но самолёт быстре́е.",
+     "alt": [
+      "Самолёт быстре́е, но по́езд деше́вле."
+     ],
+     "why": "Ikki gapni но ulaydi, чем kerak emas.",
+     "extra": [
+      "чем"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Vokzal, mehmonxona va telefonda eshitiladigan gaplar. Tinglang va yozing.",
+   "items": [
+    {
+     "a": "Аре́нда сто́ит три миллио́на в ме́сяц.",
+     "uz": "Ijara oyiga uch million turadi.",
+     "alt": []
+    },
+    {
+     "a": "Ваш но́мер на второ́м этаже́.",
+     "uz": "Xonangiz ikkinchi qavatda.",
+     "alt": []
+    },
+    {
+     "a": "За́втрак включён, а обе́д нет.",
+     "uz": "Nonushta narxga kiradi, tushlik esa yo'q.",
+     "alt": []
+    },
+    {
+     "a": "Вы́йдите из вокза́ла и перейди́те у́лицу.",
+     "uz": "Vokzaldan chiqib, ko'chani kesib o'ting.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Safarda va uy qidirganda kerak bo'ladigan gaplar. Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Garov puli qancha?",
+     "a": "Како́й у вас зало́г?",
+     "alt": [
+      "Како́й зало́г?",
+      "А како́й зало́г?",
+      "А како́й у вас зало́г?",
+      "Ско́лько зало́г?",
+      "А ско́лько зало́г?",
+      "Ско́лько сто́ит зало́г?",
+      "А зало́г како́й?"
+     ],
+     "why": "Garov haqida ko'proq како́й bilan so'raladi: Како́й зало́г? сто́ит esa ijara uchun: Ско́лько сто́ит аре́нда?"
+    },
+    {
+     "uz": "Xonada konditsioner va dush bormi?",
+     "a": "В но́мере есть кондиционе́р и душ?",
+     "alt": [
+      "Есть в но́мере кондиционе́р и душ?",
+      "Кондиционе́р и душ есть в но́мере?",
+      "В но́мере есть душ и кондиционе́р?",
+      "А в но́мере есть кондиционе́р и душ?"
+     ],
+     "why": "“Bormi?” = есть, savol ohangi bilan."
+    },
+    {
+     "uz": "Biz ikki kishilik xona band qilmoqchimiz.",
+     "a": "Мы хоти́м заброни́ровать двухме́стный но́мер.",
+     "alt": [
+      "Мы хоте́ли бы заброни́ровать двухме́стный но́мер.",
+      "Хоти́м заброни́ровать двухме́стный но́мер.",
+      "Мы хоти́м заказа́ть двухме́стный но́мер."
+     ],
+     "why": "хоти́м dan keyin -ть: заброни́ровать."
+    },
+    {
+     "uz": "Bu shaharning eng chiroyli joyi qayerda?",
+     "a": "Где са́мое краси́вое ме́сто в го́роде?",
+     "alt": [
+      "Где са́мое краси́вое ме́сто в э́том го́роде?",
+      "Где са́мое краси́вое ме́сто го́рода?",
+      "Где са́мое краси́вое ме́сто э́того го́рода?",
+      "Где в э́том го́роде са́мое краси́вое ме́сто?",
+      "Где в го́роде са́мое краси́вое ме́сто?"
+     ],
+     "why": "ме́сто o'rta rodda: са́мое краси́вое."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Kursning turli joyidan to'rt gap, yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Menga arzon kvartira kerak.",
+     "a": "Мне нужна́ дешёвая кварти́ра.",
+     "alt": [
+      "Мне нужна́ недорога́я кварти́ра.",
+      "Нужна́ дешёвая кварти́ра.",
+      "Мне дешёвая кварти́ра нужна́."
+     ],
+     "why": "20-dars: кварти́ра ayol rodida, shuning uchun нужна́."
+    },
+    {
+     "uz": "Dush ishlamayapti.",
+     "a": "Душ не рабо́тает.",
+     "alt": [
+      "В но́мере не рабо́тает душ.",
+      "Не рабо́тает душ.",
+      "У меня́ не рабо́тает душ."
+     ],
+     "why": "1-kurs: он рабо́тает, inkorda не."
+    },
+    {
+     "uz": "Konditsioner karavotning tepasida osilib turibdi.",
+     "a": "Кондиционе́р виси́т над крова́тью.",
+     "alt": [
+      "Над крова́тью виси́т кондиционе́р."
+     ],
+     "why": "33-dars: над + крова́тью, osilib: виси́т."
+    },
+    {
+     "uz": "Gid bizga suv olib keldi. (qo'lida)",
+     "a": "Гид принёс нам во́ду.",
+     "alt": [
+      "Гид принёс нам воды́.",
+      "Гид нам принёс во́ду.",
+      "Гид нам принёс воды́.",
+      "Наш гид принёс нам во́ду.",
+      "Нам гид принёс во́ду."
+     ],
+     "why": "35-dars: qo'lda, он: принёс."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я {заброни́ровал} но́мер.",
+     "uz": "Men xona band qildim.",
+     "add": "nima qildingiz?",
+     "alt": [
+      "Я заброни́ровала но́мер.",
+      "Я заказа́л но́мер.",
+      "Я заказа́ла но́мер."
+     ]
+    },
+    {
+     "ru": "Я {заброни́ровал} но́мер [в] хоро́ш{ей} гости́нице.",
+     "uz": "Yaxshi mehmonxonada xona band qildim.",
+     "add": "qanaqa mehmonxonada?",
+     "alt": [
+      "Я заброни́ровала но́мер в хоро́шей гости́нице."
+     ]
+    },
+    {
+     "ru": "Я {заброни́ровал} но́мер [в] хоро́ш{ей} гости́нице на {пять} дн{ей}.",
+     "uz": "Yaxshi mehmonxonada besh kunga xona band qildim.",
+     "add": "necha kunga?",
+     "alt": [
+      "Я заброни́ровала но́мер в хоро́шей гости́нице на пять дней.",
+      "Я заброни́ровал на пять дней но́мер в хоро́шей гости́нице.",
+      "Я заброни́ровала на пять дней но́мер в хоро́шей гости́нице."
+     ]
+    },
+    {
+     "ru": "Я {заброни́ровал} но́мер [в] хоро́ш{ей} гости́нице на {пять} дн{ей}, [потому́ что] там ти́хо.",
+     "uz": "Yaxshi mehmonxonada besh kunga xona band qildim, chunki u yer tinch.",
+     "add": "nega? (u yer tinch)",
+     "alt": [
+      "Я заброни́ровала но́мер в хоро́шей гости́нице на пять дней, потому́ что там ти́хо."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я хочу́ {снять} кварти́ру.",
+     "uz": "Men kvartira ijaraga olmoqchiman.",
+     "add": "nima qilmoqchisiz?",
+     "alt": [
+      "Хочу́ снять кварти́ру."
+     ]
+    },
+    {
+     "ru": "Я хочу́ {снять} све́тл{ую} кварти́ру.",
+     "uz": "Men yorug' kvartira ijaraga olmoqchiman.",
+     "add": "qanaqa?",
+     "alt": [
+      "Хочу́ снять све́тлую кварти́ру."
+     ]
+    },
+    {
+     "ru": "Я хочу́ {снять} све́тл{ую} кварти́ру недалеко́ [от] рабо́т{ы}.",
+     "uz": "Men ishimga yaqin yorug' kvartira ijaraga olmoqchiman.",
+     "add": "qayerda? (ishdan uzoq emas)",
+     "alt": [
+      "Я хочу́ снять све́тлую кварти́ру недалеко́ от мое́й рабо́ты.",
+      "Хочу́ снять све́тлую кварти́ру недалеко́ от рабо́ты."
+     ]
+    },
+    {
+     "ru": "Я хочу́ {снять} све́тл{ую} кварти́ру недалеко́ [от] рабо́т{ы}, [е́сли] она́ недорога́я.",
+     "uz": "Agar qimmat bo'lmasa, ishimga yaqin yorug' kvartira ijaraga olmoqchiman.",
+     "add": "qaysi shart bilan? (agar qimmat bo'lmasa)",
+     "alt": [
+      "Я хочу́ снять све́тлую кварти́ру недалеко́ от рабо́ты, е́сли она́ не дорога́я.",
+      "Я хочу́ снять све́тлую кварти́ру недалеко́ от рабо́ты, е́сли э́то недо́рого.",
+      "Хочу́ снять све́тлую кварти́ру недалеко́ от рабо́ты, е́сли она́ недорога́я."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы {вы́}шли [из] гости́ниц{ы}.",
+     "uz": "Biz mehmonxonadan chiqdik.",
+     "add": "qayerdan chiqdingiz?",
+     "alt": [
+      "Вы́шли из гости́ницы."
+     ]
+    },
+    {
+     "ru": "Мы {вы́}шли [из] гости́ниц{ы} [с] на́ш{им} ги́дом.",
+     "uz": "Gidimiz bilan mehmonxonadan chiqdik.",
+     "add": "kim bilan? (gidimiz bilan)",
+     "alt": [
+      "Мы вы́шли с на́шим ги́дом из гости́ницы.",
+      "Мы с на́шим ги́дом вы́шли из гости́ницы."
+     ]
+    },
+    {
+     "ru": "Мы {вы́}шли [из] гости́ниц{ы} [с] на́ш{им} ги́дом и {до}шли́ [до] музе́{я}.",
+     "uz": "Gidimiz bilan mehmonxonadan chiqib, muzeygacha yetib bordik.",
+     "add": "qayergacha yetib bordingiz?",
+     "alt": [
+      "Мы вы́шли с на́шим ги́дом из гости́ницы и дошли́ до музе́я.",
+      "Мы с на́шим ги́дом вы́шли из гости́ницы и дошли́ до музе́я."
+     ]
+    },
+    {
+     "ru": "Мы {вы́}шли [из] гости́ниц{ы} [с] на́ш{им} ги́дом и {до}шли́ [до] са́м{ого} ста́р{ого} музе́{я}.",
+     "uz": "Gidimiz bilan mehmonxonadan chiqib, eng eski muzeygacha yetib bordik.",
+     "add": "qanaqa muzey? (eng eski)",
+     "alt": [
+      "Мы вы́шли с на́шим ги́дом из гости́ницы и дошли́ до са́мого ста́рого музе́я.",
+      "Мы с на́шим ги́дом вы́шли из гости́ницы и дошли́ до са́мого ста́рого музе́я."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Куда́ вы е́здили и с кем?",
+   "uz": "Oxirgi safaringiz: qayerga, qachon, kim bilan bordingiz? 2-3 gap ayting.",
+   "frame": "Мы е́здили ___.",
+   "hints": [
+    "в Самарка́нд с мои́м бра́том. Мы прие́хали туда́ пе́рвого ма́я. Мне нра́вится э́тот го́род, потому́ что он о́чень краси́вый",
+    "в Бухару́ с мое́й сестро́й. Мы жи́ли там пять дней. Мы вы́брали гости́ницу, кото́рая была́ деше́вле",
+    "на мо́ре с друзья́ми. Мы бы́ли там неде́лю. Когда́ мы уезжа́ли, шёл дождь"
+   ],
+   "must": [
+    "ездил"
+   ]
+  },
+  {
+   "ask": "Каку́ю гости́ницу вы выбира́ете и почему́?",
+   "uz": "Qanaqa mehmonxona tanlaysiz va nega? Solishtirib ayting.",
+   "frame": "Я выбира́ю гости́ницу, ___.",
+   "hints": [
+    "кото́рая недалеко́ от це́нтра. Там удо́бнее, чем в ти́хом райо́не. Мне нужны́ за́втрак и душ",
+    "где за́втрак включён, потому́ что э́то удо́бнее. Мне ну́жен ти́хий но́мер",
+    "кото́рая деше́вле, потому́ что я весь день гуля́ю. Большо́й но́мер мне не ну́жен"
+   ],
+   "must": [
+    "гостиниц"
+   ]
+  },
+  {
+   "ask": "Каку́ю кварти́ру вы хоти́те снять?",
+   "uz": "Qanaqa kvartira ijaraga olmoqchisiz? Joyi, xonalari va narxini ayting.",
+   "frame": "Я хочу́ снять кварти́ру ___.",
+   "hints": [
+    "в ти́хом райо́не, потому́ что там споко́йнее. Мне нужны́ две ко́мнаты и кондиционе́р",
+    "недалеко́ от метро́, потому́ что у меня́ нет маши́ны. Аре́нда не должна́ быть дорого́й",
+    "с краси́вым ви́дом из окна́. Е́сли она́ доро́же, э́то не пробле́ма"
+   ],
+   "must": [
+    "квартир"
+   ]
+  },
+  {
+   "ask": "Как дойти́ от ва́шего до́ма до магази́на?",
+   "uz": "Uyingizdan do'kongacha qanday boriladi? Yo'lni tushuntiring.",
+   "frame": "Вы вы́йдете из до́ма ___.",
+   "hints": [
+    "и повернёте напра́во. Пото́м перейдёте у́лицу. Магази́н, кото́рый вам ну́жен, ря́дом с апте́кой",
+    "и дойдёте до остано́вки. Е́сли повернёте нале́во, вы уви́дите магази́н"
+   ],
+   "must": [
+    "дома"
+   ]
+  },
+  {
+   "ask": "Где вам нра́вится жить: в це́нтре и́ли в ти́хом райо́не?",
+   "uz": "Sizga qayerda yashash yoqadi: markazdami yoki tinch mahalladami? Solishtiring va sababini ayting.",
+   "frame": "Мне нра́вится жить ___.",
+   "hints": [
+    "в це́нтре, потому́ что там интере́снее. Но кварти́ры там доро́же, чем в на́шем райо́не",
+    "в ти́хом райо́не, потому́ что там споко́йнее. На рабо́ту я е́зжу на метро́",
+    "в селе́, потому́ что там ти́хо. На́ше село́ краси́вее, чем го́род"
+   ],
+   "must": [
+    "нрав",
+    "потому"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "1-suhbat: vokzal. Siz Toshkent vokzalidagi kassadasiz va Samarqandga chipta olyapsiz.",
+   "you": "Siz: yigirma oltinchi noyabrda ertalab Samarqandga ketasiz, yigirma sakkizinchi noyabrda qaytasiz. Pasportingiz yoningizda.",
+   "bot": "Kassir",
+   "turns": [
+    {
+     "bot": "До́брый день! Слу́шаю вас.",
+     "botUz": "Xayrli kun! Eshitaman.",
+     "task": "Salomlashing va Samarqandga chipta kerakligini ayting.",
+     "a": "Здра́вствуйте! Мне ну́жен биле́т в Самарка́нд.",
+     "alt": [
+      "Мне ну́жен биле́т в Самарка́нд.",
+      "До́брый день! Мне ну́жен биле́т в Самарка́нд.",
+      "Здра́вствуйте! Оди́н биле́т в Самарка́нд, пожа́луйста.",
+      "Оди́н биле́т в Самарка́нд, пожа́луйста.",
+      "Здра́вствуйте! Я хочу́ купи́ть биле́т в Самарка́нд.",
+      "Я хочу́ купи́ть биле́т в Самарка́нд."
+     ],
+     "keys": [
+      "билет",
+      "самарканд"
+     ]
+    },
+    {
+     "bot": "Когда́ вы хоти́те е́хать?",
+     "botUz": "Qachon ketmoqchisiz?",
+     "task": "Sana va vaqtni ayting: yigirma oltinchi noyabrda, ertalab.",
+     "a": "Два́дцать шесто́го ноября́, у́тром.",
+     "alt": [
+      "Два́дцать шесто́го ноября́.",
+      "У́тром два́дцать шесто́го ноября́.",
+      "Я хочу́ е́хать два́дцать шесто́го ноября́, у́тром.",
+      "Я хочу́ е́хать два́дцать шесто́го ноября́.",
+      "Два́дцать шесто́го ноября́ у́тром, пожа́луйста.",
+      "Два́дцать шесто́го, у́тром."
+     ],
+     "keys": [
+      "шест|26",
+      "ноябр|утр"
+     ]
+    },
+    {
+     "bot": "У́тром есть два по́езда: в во́семь часо́в и в де́вять часо́в.",
+     "botUz": "Ertalab ikkita poyezd bor: soat sakkizda va to'qqizda.",
+     "task": "Qaysi poyezd arzonroq ekanini so'rang.",
+     "a": "А како́й по́езд деше́вле?",
+     "alt": [
+      "Како́й по́езд деше́вле?",
+      "Како́й деше́вле?",
+      "А како́й деше́вле?",
+      "Како́й биле́т деше́вле?",
+      "А како́й биле́т деше́вле?",
+      "Скажи́те, пожа́луйста, како́й по́езд деше́вле?"
+     ],
+     "keys": [
+      "дешевле"
+     ]
+    },
+    {
+     "bot": "Второ́й. Он сто́ит сто ты́сяч су́мов. Берёте?",
+     "botUz": "Ikkinchisi. U yuz ming so'm turadi. Olasizmi?",
+     "task": "“Ha, olaman” deng va deraza yonidan joy bormi, so'rang.",
+     "a": "Да, беру́. А мо́жно ме́сто у окна́?",
+     "alt": [
+      "Да. А мо́жно ме́сто у окна́?",
+      "Да, я беру́ э́тот биле́т. Мо́жно ме́сто у окна́?",
+      "Да, беру́. Мо́жно ме́сто у окна́?",
+      "Да, мо́жно ме́сто у окна́?",
+      "Да, беру́. Ме́сто у окна́, пожа́луйста.",
+      "Да, возьму́. А есть ме́сто у окна́?",
+      "Да, беру́. А есть ме́сто у окна́?",
+      "Да. У окна́, пожа́луйста."
+     ],
+     "keys": [
+      "окна"
+     ]
+    },
+    {
+     "bot": "Да, коне́чно. Да́йте, пожа́луйста, ваш докуме́нт.",
+     "botUz": "Ha, albatta. Hujjatingizni bering, iltimos.",
+     "task": "“Mana pasportim” deng va poyezd Samarqandga qachon kelishini so'rang.",
+     "a": "Вот мой па́спорт. А когда́ по́езд прие́дет в Самарка́нд?",
+     "alt": [
+      "Вот па́спорт. Когда́ по́езд прие́дет в Самарка́нд?",
+      "Вот мой па́спорт. Когда́ по́езд прие́дет в Самарка́нд?",
+      "Вот, пожа́луйста, мой па́спорт. Когда́ мы прие́дем в Самарка́нд?",
+      "Вот мой па́спорт. А когда́ мы прие́дем в Самарка́нд?",
+      "Пожа́луйста, вот мой па́спорт. Когда́ по́езд прие́дет?",
+      "Вот мой па́спорт. Когда́ по́езд прие́дет?",
+      "Вот мой па́спорт. Во ско́лько по́езд прие́дет в Самарка́нд?",
+      "Вот, пожа́луйста. А когда́ по́езд прие́дет в Самарка́нд?"
+     ],
+     "keys": [
+      "паспорт|документ|вот|пожалуйста",
+      "когда|сколько"
+     ]
+    },
+    {
+     "bot": "По́сле обе́да, в час. А когда́ вы е́дете обра́тно?",
+     "botUz": "Tushdan keyin, soat birda. Qachon qaytasiz?",
+     "task": "Yigirma sakkizinchi noyabrda, kechqurun qaytishingizni ayting.",
+     "a": "Два́дцать восьмо́го ноября́, ве́чером.",
+     "alt": [
+      "Два́дцать восьмо́го ноября́.",
+      "Ве́чером два́дцать восьмо́го ноября́.",
+      "Обра́тно я е́ду два́дцать восьмо́го ноября́, ве́чером.",
+      "Я е́ду обра́тно два́дцать восьмо́го ноября́, ве́чером.",
+      "Я е́ду обра́тно два́дцать восьмо́го ноября́.",
+      "Два́дцать восьмо́го, ве́чером."
+     ],
+     "keys": [
+      "восьм|28",
+      "ноябр|вечер"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "2-suhbat: Samarqanddagi mehmonxona. Poyezddan tushib, mehmonxonaga keldingiz.",
+   "you": "Siz: ikki kishilik xona band qilgansiz. Ikki kun turasiz. Narx, nonushta va xonani so'rab bilasiz.",
+   "bot": "Mehmonxona xodimi",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Чем могу́ помо́чь?",
+     "botUz": "Assalomu alaykum! Qanday yordam bera olaman?",
+     "task": "Salomlashing va ikki kishilik xona band qilganingizni ayting.",
+     "a": "Здра́вствуйте! Я заброни́ровал двухме́стный но́мер.",
+     "alt": [
+      "Здра́вствуйте! Я заброни́ровала двухме́стный но́мер.",
+      "Я заброни́ровал двухме́стный но́мер.",
+      "Я заброни́ровала двухме́стный но́мер.",
+      "До́брый день! Я заброни́ровал двухме́стный но́мер.",
+      "До́брый день! Я заброни́ровала двухме́стный но́мер.",
+      "Здра́вствуйте! Я заброни́ровал но́мер.",
+      "Здра́вствуйте! Я заброни́ровала но́мер.",
+      "Здра́вствуйте! Я заказа́л двухме́стный но́мер.",
+      "Здра́вствуйте! Я заказа́ла двухме́стный но́мер."
+     ],
+     "keys": [
+      "забронир|заказ"
+     ]
+    },
+    {
+     "bot": "Да, ваш но́мер гото́в. Ско́лько дней вы бу́дете у нас?",
+     "botUz": "Ha, xonangiz tayyor. Biznikida necha kun bo'lasiz?",
+     "task": "Ikki kun bo'lishingizni ayting.",
+     "a": "Мы бу́дем здесь два дня.",
+     "alt": [
+      "Два дня.",
+      "Я бу́ду здесь два дня.",
+      "Мы бу́дем у вас два дня.",
+      "Я бу́ду у вас два дня.",
+      "То́лько два дня.",
+      "На два дня."
+     ],
+     "keys": [
+      "два|2",
+      "дня"
+     ]
+    },
+    {
+     "bot": "Хорошо́. Но́мер сто́ит четы́реста ты́сяч су́мов в день.",
+     "botUz": "Yaxshi. Xona kuniga to'rt yuz ming so'm turadi.",
+     "task": "Nonushta narxga kirish-kirmasligini so'rang.",
+     "a": "А за́втрак включён в це́ну?",
+     "alt": [
+      "А за́втрак включён?",
+      "За́втрак включён?",
+      "За́втрак включён в це́ну?",
+      "Скажи́те, пожа́луйста, за́втрак включён?",
+      "А за́втрак то́же включён?",
+      "За́втрак вхо́дит в це́ну?"
+     ],
+     "keys": [
+      "завтрак"
+     ]
+    },
+    {
+     "bot": "Да, включён. Рестора́н на пе́рвом этаже́. А ваш но́мер на второ́м.",
+     "botUz": "Ha, kiradi. Restoran birinchi qavatda. Sizning xonangiz esa ikkinchisida.",
+     "task": "Derazadan chiroyli manzarali xona so'rang.",
+     "a": "А мо́жно но́мер с краси́вым ви́дом из окна́?",
+     "alt": [
+      "Мо́жно но́мер с краси́вым ви́дом из окна́?",
+      "А есть но́мер с краси́вым ви́дом из окна́?",
+      "У вас есть но́мер с краси́вым ви́дом из окна́?",
+      "А у вас есть но́мер с краси́вым ви́дом из окна́?",
+      "А мо́жно но́мер с краси́вым ви́дом?",
+      "Есть но́мер с краси́вым ви́дом?",
+      "А есть но́мер с хоро́шим ви́дом из окна́?"
+     ],
+     "keys": [
+      "видом"
+     ]
+    },
+    {
+     "bot": "Есть, на пя́том этаже́. Но он доро́же на пятьдеся́т ты́сяч.",
+     "botUz": "Bor, beshinchi qavatda. Lekin u ellik mingga qimmatroq.",
+     "task": "Rozi ekaningizni va shu xonani olishingizni ayting.",
+     "a": "Хорошо́, мы возьмём э́тот но́мер.",
+     "alt": [
+      "Хорошо́, я возьму́ э́тот но́мер.",
+      "Хорошо́, я беру́ э́тот но́мер.",
+      "Хорошо́, мы берём э́тот но́мер.",
+      "Я возьму́ э́тот но́мер.",
+      "Мы возьмём э́тот но́мер.",
+      "Хорошо́, возьму́.",
+      "Хорошо́, беру́.",
+      "Ничего́, мы возьмём э́тот но́мер.",
+      "Ничего́, я возьму́ э́тот но́мер.",
+      "Хорошо́, я согла́сен.",
+      "Хорошо́, я согла́сна.",
+      "Хорошо́, мы согла́сны.",
+      "Согла́сен.",
+      "Согла́сна."
+     ],
+     "keys": [
+      "возьм|бер|соглас"
+     ]
+    },
+    {
+     "bot": "Хорошо́! Вот ваш ключ. У вас есть ещё вопро́сы?",
+     "botUz": "Yaxshi! Mana kalitingiz. Yana savollaringiz bormi?",
+     "task": "Registonga qanday borishni yoki u qayerda ekanini so'rang.",
+     "a": "Да. Скажи́те, пожа́луйста, как дойти́ до Региста́на?",
+     "alt": [
+      "Да. Как дойти́ до Региста́на?",
+      "Как дойти́ до Региста́на?",
+      "Скажи́те, пожа́луйста, как дойти́ до Региста́на?",
+      "Да. Как дое́хать до Региста́на?",
+      "Как дое́хать до Региста́на?",
+      "Да, есть. Как дойти́ до Региста́на?",
+      "Как пройти́ к Региста́ну?",
+      "А где Региста́н?",
+      "Где нахо́дится Региста́н?"
+     ],
+     "keys": [
+      "как|где",
+      "регистан"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "3-suhbat: uy ijarasi. Do'stingiz Anna mehmonxonadan chiqib, kvartiraga ko'chmoqchi. Siz uning uchun uy egasiga qo'ng'iroq qilyapsiz.",
+   "you": "Siz: Annaning do'stisiz. Anna shifokor, birinchi dekabrda ko'chmoqchi. Narx va shartlarni so'raysiz.",
+   "bot": "Uy egasi",
+   "turns": [
+    {
+     "bot": "Алло́! Слу́шаю вас.",
+     "botUz": "Allo! Eshitaman.",
+     "task": "Salomlashing va u kvartira ijaraga berayotganini so'rang.",
+     "a": "Здра́вствуйте! Вы сдаёте кварти́ру?",
+     "alt": [
+      "До́брый день! Вы сдаёте кварти́ру?",
+      "Вы сдаёте кварти́ру?",
+      "Здра́вствуйте! Э́то вы сдаёте кварти́ру?",
+      "Здра́вствуйте! Вы ещё сдаёте кварти́ру?",
+      "Здра́вствуйте! Кварти́ра ещё сдаётся?"
+     ],
+     "keys": [
+      "сдае"
+     ]
+    },
+    {
+     "bot": "Да. Две ко́мнаты, но́вый кондиционе́р, метро́ ря́дом. А кто бу́дет там жить?",
+     "botUz": "Ha. Ikki xona, yangi konditsioner, metro yonida. U yerda kim yashaydi?",
+     "task": "Dugonangiz Anna yashashini va u shifokor ekanini ayting.",
+     "a": "Моя́ подру́га. Она́ врач.",
+     "alt": [
+      "Там бу́дет жить моя́ подру́га. Она́ врач.",
+      "Моя́ подру́га, она́ врач.",
+      "Моя́ подру́га А́нна. Она́ врач.",
+      "Моя́ подру́га бу́дет там жить. Она́ врач.",
+      "Моя́ подру́га А́нна, она́ врач.",
+      "Моя́ подру́га. Она́ рабо́тает в больни́це.",
+      "Там бу́дет жить А́нна. Она́ врач."
+     ],
+     "keys": [
+      "подруг|анна"
+     ]
+    },
+    {
+     "bot": "О́чень хорошо́! Кварти́ра све́тлая и ти́хая.",
+     "botUz": "Juda yaxshi! Kvartira yorug' va tinch.",
+     "task": "Bir oylik ijara qancha turishini so'rang.",
+     "a": "А ско́лько сто́ит аре́нда в ме́сяц?",
+     "alt": [
+      "Ско́лько сто́ит аре́нда в ме́сяц?",
+      "А ско́лько сто́ит аре́нда?",
+      "Ско́лько сто́ит аре́нда?",
+      "А ско́лько сто́ит кварти́ра в ме́сяц?",
+      "Ско́лько сто́ит кварти́ра в ме́сяц?",
+      "А ско́лько она́ сто́ит в ме́сяц?",
+      "А кака́я аре́нда в ме́сяц?"
+     ],
+     "keys": [
+      "сколько|какая"
+     ]
+    },
+    {
+     "bot": "Четы́ре миллио́на в ме́сяц. И зало́г то́же четы́ре миллио́на.",
+     "botUz": "Oyiga to'rt million. Garov puli ham to'rt million.",
+     "task": "Kommunal xizmatlar narxga kirish-kirmasligini so'rang.",
+     "a": "А коммуна́льные услу́ги включены́?",
+     "alt": [
+      "Коммуна́льные услу́ги включены́?",
+      "А коммуна́льные услу́ги включены́ в це́ну?",
+      "Коммуна́льные услу́ги включены́ в це́ну?",
+      "А коммуна́льные услу́ги то́же включены́?",
+      "А кто пла́тит за коммуна́льные услу́ги?",
+      "А коммуна́льные?"
+     ],
+     "keys": [
+      "коммунал"
+     ]
+    },
+    {
+     "bot": "Нет, за свет и во́ду вы пла́тите са́ми. А когда́ ва́ша подру́га хо́чет перее́хать?",
+     "botUz": "Yo'q, chiroq va suv uchun o'zingiz to'laysiz. Dugonangiz qachon ko'chmoqchi?",
+     "task": "Birinchi dekabrda ko'chmoqchi ekanini ayting.",
+     "a": "Она́ хо́чет перее́хать пе́рвого декабря́.",
+     "alt": [
+      "Пе́рвого декабря́.",
+      "Она́ перее́дет пе́рвого декабря́.",
+      "А́нна хо́чет перее́хать пе́рвого декабря́.",
+      "Пе́рвого декабря́, е́сли мо́жно."
+     ],
+     "keys": [
+      "перв|1",
+      "декабр"
+     ]
+    },
+    {
+     "bot": "Хорошо́! У вас есть ещё вопро́сы?",
+     "botUz": "Yaxshi! Yana savolingiz bormi?",
+     "task": "Kvartirani ertaga kechqurun ko'rsa bo'ladimi, so'rang.",
+     "a": "Да. Мо́жно посмотре́ть кварти́ру за́втра ве́чером?",
+     "alt": [
+      "Мо́жно посмотре́ть кварти́ру за́втра ве́чером?",
+      "Да. Мо́жно за́втра ве́чером посмотре́ть кварти́ру?",
+      "Да, мо́жно посмотре́ть кварти́ру за́втра?",
+      "Мо́жно посмотре́ть кварти́ру за́втра?",
+      "Когда́ мо́жно посмотре́ть кварти́ру?",
+      "А мо́жно посмотре́ть кварти́ру за́втра ве́чером?",
+      "Мо́жно за́втра ве́чером?",
+      "За́втра ве́чером мо́жно?",
+      "За́втра ве́чером."
+     ],
+     "keys": [
+      "посмотреть|завтра"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Ikki mavzuni bitta nutqqa yig'ing: safaringiz va qanaqa uyda yashashni xohlaysiz. Uch marta gapirasiz, har safar vaqt qisqaradi. Vaqt tugasa ham davom etishingiz mumkin.",
+  "plan": [
+   "Safar: qayerga, qachon, kim bilan bordingiz yoki borasiz",
+   "Yo'l va mehmonxona: nimada, necha kunga, qanaqa xona, nega shuni tanladingiz",
+   "U yerda nima qildingiz: qayerdan chiqib, qayergacha bordingiz",
+   "Kvartira: qanaqasi kerak, narxi, oldingisidan nimasi yaxshi",
+   "Suhbatdoshga savol"
+  ],
+  "model": "Два́дцать шест{о́го} ноября́ мы [с] мои́м колле́гой пое́дем [в] Самарка́нд. Я уже́ купи́л биле́ты. По́езд деше́вле, [чем] самолёт. Я {заброни́ровал} номера́ [в] хоро́ш{ей} гости́нице на два дня. За́втрак включён. Из окна́ краси́вый вид. Мы {вы́й}дем [из] гости́ниц{ы}, {перей}дём у́лицу и дойдём [до] Региста́н{а}. Э́то [са́мое] краси́вое ме́сто в го́роде! С на́ми е́дет А́нна. Она́ сейча́с и́щет кварти́ру, [потому́ что] не хо́чет бо́льше жить [в] гости́нице. Ей нужна́ све́тлая кварти́ра недалеко́ [от] больни́ц{ы}. Аре́нда [в] на́ш{ем} райо́не деше́вле. [Е́сли] кварти́ра бу́дет хоро́шая, она́ {перее́дет} туда́ пе́рв{ого} декабря́. А где вы хоти́те жить: [в] це́нтре и́ли [в] ти́х{ом} райо́не?",
+  "modelUz": "Yigirma oltinchi noyabrda hamkasbim bilan Samarqandga boramiz. Chiptalarni sotib oldim. Poyezd samolyotdan arzonroq. Yaxshi mehmonxonada ikki kunga xonalar band qildim. Nonushta narxga kiradi. Derazadan chiroyli manzara ko'rinadi. Mehmonxonadan chiqib, ko'chani kesib o'tib, Registongacha boramiz. Bu shahardagi eng chiroyli joy! Biz bilan Anna ham ketyapti. U hozir kvartira qidiryapti, chunki boshqa mehmonxonada yashashni istamaydi. Unga shifoxonadan uzoq bo'lmagan yorug' kvartira kerak. Bizning mahallada ijara arzonroq. Agar kvartira yaxshi bo'lsa, birinchi dekabrda o'sha yerga ko'chadi. Siz qayerda yashashni xohlaysiz: markazdami yoki tinch mahalladami?",
+  "rounds": [
+   90,
+   75,
+   60
+  ],
+  "watch": [
+   "Sifat oxiri rodga moslashdimi? в хоро́шей гости́нице, в ти́хом райо́не",
+   "Sanani “qachon?” shaklida aytdingizmi? два́дцать шесто́го ноября́",
+   "Kamida bitta solishtirish va ikkita bog'lovchi bormi? деше́вле, чем; потому́ что; е́сли"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мы сня́ли дом в ___ райо́не.",
+   "opts": [
+    "ти́хой",
+    "ти́хом",
+    "ти́хого"
+   ],
+   "a": 1,
+   "why": "райо́н erkak rodida, -da: в ти́хом.",
+   "rule": 1
+  },
+  {
+   "q": "Э́то телефо́н ___ сестры́.",
+   "opts": [
+    "мое́й",
+    "моего́",
+    "мою́"
+   ],
+   "a": 0,
+   "why": "-ning, ayol rodi: мое́й сестры́.",
+   "rule": 1
+  },
+  {
+   "q": "Он позвони́л ___ дру́гу.",
+   "opts": [
+    "ста́рым",
+    "ста́рого",
+    "ста́рому"
+   ],
+   "a": 2,
+   "why": "-ga, erkak rodi: ста́рому дру́гу.",
+   "rule": 1
+  },
+  {
+   "q": "Гид ___ к нам и сказа́л: “Здра́вствуйте!”",
+   "opts": [
+    "отошёл",
+    "подошёл",
+    "вы́шел"
+   ],
+   "a": 1,
+   "why": "Yaqinlashdi, к bilan: подошёл.",
+   "rule": 2
+  },
+  {
+   "q": "Мы ___ до метро́ и купи́ли биле́ты.",
+   "opts": [
+    "дошли́",
+    "вошли́",
+    "перешли́"
+   ],
+   "a": 0,
+   "why": "до bilan, yetib bordik: дошли́.",
+   "rule": 2
+  },
+  {
+   "q": "Ма́ма ___ из Москвы́ и сейча́с до́ма.",
+   "opts": [
+    "перешла́",
+    "дошла́",
+    "прие́хала"
+   ],
+   "a": 2,
+   "why": "Keldi va shu yerda: прие́хала.",
+   "rule": 2
+  },
+  {
+   "q": "В гости́нице мно́го ___.",
+   "opts": [
+    "но́вые го́сти",
+    "но́вых госте́й",
+    "но́вый гость"
+   ],
+   "a": 1,
+   "why": "мно́го dan keyin: но́вых госте́й.",
+   "rule": 3
+  },
+  {
+   "q": "Уро́ки начина́ются ___ сентября́.",
+   "opts": [
+    "второ́е",
+    "второ́й",
+    "второ́го"
+   ],
+   "a": 2,
+   "why": "Qachon? → второ́го сентября́.",
+   "rule": 3
+  },
+  {
+   "q": "Э́тот но́мер ___, чем тот.",
+   "opts": [
+    "удо́бнее",
+    "удо́бный",
+    "са́мый удо́бный"
+   ],
+   "a": 0,
+   "why": "чем bor, solishtirish: удо́бнее.",
+   "rule": 4
+  },
+  {
+   "q": "Э́то ___ гости́ница в го́роде.",
+   "opts": [
+    "деше́вле",
+    "са́мая дешёвая",
+    "са́мый дешёвый"
+   ],
+   "a": 1,
+   "why": "“Eng”, гости́ница ayol rodida: са́мая дешёвая.",
+   "rule": 4
+  }
+ ]
+}

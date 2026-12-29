@@ -1,0 +1,1734 @@
+{
+ "id": 35,
+ "level": "A2",
+ "title": "Принёс и привёз",
+ "uz": "Olib keldi",
+ "minutes": 45,
+ "goals": [
+  "Qo'lda, ulovda yoki yetaklab olib ketayotganingizni aytasiz: несу́, везу́, веду́",
+  "Kim nima yoki kimni olib kelganini, eltib berganini aytasiz: принёс, привёз, привёл, отвёз",
+  "Yetkazib berish xizmati bilan telefonda gaplashasiz va muammoni hal qilasiz"
+ ],
+ "intro": {
+  "scene": "Noyabr oxiri. Anna onasini aeroportga kuzatib, Alining uyiga keldi. Ali esa buyurtmasini kutyapti.",
+  "lines": [
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А́нна, приве́т! Ты уже́ {отвезла́} ма́му в аэропо́рт?",
+    "uz": "Anna, salom! Onangni aeroportga eltib qo'ydingmi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Да, она́ улете́ла у́тром. А я {принесла́} тебе́ шарф. Ма́ма {привезла́} его́ из Москвы́.",
+    "uz": "Ha, u ertalab uchib ketdi. Men esa senga sharf olib keldim. Onam uni Moskvadan olib kelgan."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Како́й тёплый! Спаси́бо! А у меня́ пробле́ма: курье́р не {привёз} мой зака́з.",
+    "uz": "Qanday issiq! Rahmat! Menda esa muammo: kuryer buyurtmamni olib kelmadi."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А что ты заказа́л?",
+    "uz": "Nima buyurtma qilgan eding?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Кроссо́вки. Он написа́л, что всё {привёз}, но коро́бки нет!",
+    "uz": "Krossovka. U hammasini olib keldim deb yozibdi, lekin quti yo'q!"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Али́, э́то твоя́ коро́бка? Курье́р {принёс} её мне.",
+    "uz": "Ali, bu sening qutingmi? Kuryer uni menga olib kelibdi."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да, моя́! Спаси́бо, О́льга! А кто э́то с тобо́й?",
+    "uz": "Ha, meniki! Rahmat, Olga! Yoningdagi kim?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Э́то мой племя́нник. Сестра́ {привела́} его́ ко мне на весь день.",
+    "uz": "Bu jiyanim. Singlim uni kun bo'yiga menikiga olib keldi."
+   }
+  ],
+  "find": [
+   {
+    "q": "Sharf haqida: Anna uni Aliga qo'lida olib keldi, onasi esa Moskvadan samolyotda. Onasi haqida qaysi fe'l aytildi?",
+    "opts": [
+     "принесла́",
+     "привезла́",
+     "привела́"
+    ],
+    "a": 1,
+    "why": "Uzoqdan, ulovda: привезла́. Qo'lda, piyoda: принесла́."
+   },
+   {
+    "q": "Olganing singlisi jiyanini boshlab keldi. Odam haqida qaysi fe'l aytildi?",
+    "opts": [
+     "привела́",
+     "принесла́"
+    ],
+    "a": 0,
+    "why": "Narsani принесла́, o'zi yuradigan odamni привела́."
+   }
+  ]
+ },
+ "sets": [
+  "Olib yurish",
+  "Kiyim",
+  "Yetkazib berish",
+  "Berish va olish"
+ ],
+ "rules": [
+  {
+   "title": "Olib ketyapman: несу́, везу́, веду́",
+   "uzbek": {
+    "uz": "kitobni {olib ketyapman}",
+    "ru": "{несу́} кни́гу",
+    "note": "So'zdagi farq: qo'lda несу́, ulovda везу́, yetaklab веду́."
+   },
+   "text": "O'zbekchada bitta “olib ketyapman”, ruschada uchta. Narsa qo'lingizda, o'zingiz piyoda: несу́. Narsa yoki odam ulovda: везу́. Odam yoki it o'z oyog'ida, siz boshlab ketyapsiz: веду́. 14-darsdagi иду́ va е́ду kabi, avval qanday ketayotganingizni o'ylang.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Qo'lda / ulovda",
+     "Yetaklab"
+    ],
+    "rows": [
+     [
+      "я",
+      "нес{у́} / вез{у́}",
+      "вед{у́}"
+     ],
+     [
+      "ты",
+      "нес{ёшь} / вез{ёшь}",
+      "вед{ёшь}"
+     ],
+     [
+      "он, она́",
+      "нес{ёт} / вез{ёт}",
+      "вед{ёт}"
+     ],
+     [
+      "мы",
+      "нес{ём} / вез{ём}",
+      "вед{ём}"
+     ],
+     [
+      "вы",
+      "нес{ёте} / вез{ёте}",
+      "вед{ёте}"
+     ],
+     [
+      "они́",
+      "нес{у́т} / вез{у́т}",
+      "вед{у́т}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {несу́} тебе́ чай.",
+     "uz": "Senga choy olib ketyapman."
+    },
+    {
+     "ru": "Такси́ {везёт} нас в аэропо́рт.",
+     "uz": "Taksi bizni aeroportga olib ketyapti."
+    },
+    {
+     "ru": "Он {ведёт} сы́на в де́тский сад.",
+     "uz": "U o'g'lini bog'chaga yetaklab ketyapti."
+    }
+   ],
+   "warn": "“Я несу́ сы́на в шко́лу” desangiz, uni qo'lda ko'tarib ketyapsiz. O'zi yursa: веду́ сы́на.",
+   "checks": [
+    {
+     "q": "Я иду́ пешко́м и ___ тяжёлую коро́бку.",
+     "opts": [
+      "везу́",
+      "несу́",
+      "веду́"
+     ],
+     "a": 1,
+     "why": "Piyoda, quti qo'lda: несу́."
+    },
+    {
+     "q": "Э́тот авто́бус ___ тури́стов в Самарка́нд.",
+     "opts": [
+      "везёт",
+      "ведёт",
+      "несёт"
+     ],
+     "a": 0,
+     "why": "Avtobus ulov: везёт."
+    }
+   ],
+   "say": {
+    "uz": "Men qizimni maktabga yetaklab ketyapman.",
+    "a": "Я веду́ дочь в шко́лу.",
+    "alt": [
+     "Веду́ дочь в шко́лу.",
+     "Я веду́ до́чку в шко́лу.",
+     "Веду́ до́чку в шко́лу.",
+     "Я веду́ в шко́лу дочь.",
+     "Я веду́ мою́ дочь в шко́лу.",
+     "Я веду́ свою́ дочь в шко́лу.",
+     "Я сейча́с веду́ дочь в шко́лу."
+    ],
+    "why": "Qizingiz o'zi yuryapti: веду́. дочь “-ni” da o'zgarmaydi."
+   }
+  },
+  {
+   "title": "Olib keldi: принёс, привёз, привёл",
+   "uzbek": {
+    "uz": "tort {olib keldi}",
+    "ru": "{принёс} торт",
+    "note": "Narsa boshqa shahardan kelgan bo'lsa, doim привёз: uzoqdan ulovsiz kelinmaydi."
+   },
+   "text": "32-darsdagi при- (yetib keldi) endi shu uch fe'lga qo'shiladi. Qo'lda принёс, ulovda привёз, odamni boshlab привёл. Erkak haqida принёс va привёз oxirida -л yo'q. Ayol va ko'plikda urg'u oxiriga ko'chadi, ё esa е bo'ladi: принесла́, привезли́.",
+   "table": {
+    "head": [
+     "Qanday?",
+     "он",
+     "она́ / они́"
+    ],
+    "rows": [
+     [
+      "qo'lda",
+      "{принёс}",
+      "{принесла́} / {принесли́}"
+     ],
+     [
+      "ulovda",
+      "{привёз}",
+      "{привезла́} / {привезли́}"
+     ],
+     [
+      "odamni boshlab",
+      "{привёл}",
+      "{привела́} / {привели́}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Али́ {принёс} торт.",
+     "uz": "Ali tort olib keldi. (qo'lida)"
+    },
+    {
+     "ru": "Тиму́р {привёз} на маши́не два арбу́за.",
+     "uz": "Timur mashinada ikkita tarvuz olib keldi."
+    },
+    {
+     "ru": "О́льга {привела́} племя́нника.",
+     "uz": "Olga jiyanini olib keldi. (boshlab)"
+    }
+   ],
+   "warn": "“Принёсла” degan so'z yo'q: принёс, lekin принесла́. “Он принёс дру́га” ham kulgili: do'st qutidek ko'tarib kelinmaydi, привёл дру́га.",
+   "checks": [
+    {
+     "q": "Ма́ма прилете́ла и ___ нам пода́рки из Москвы́.",
+     "opts": [
+      "привела́",
+      "принесла́",
+      "привезла́"
+     ],
+     "a": 2,
+     "why": "Samolyotda, uzoqdan: привезла́."
+    },
+    {
+     "q": "Он пришёл в го́сти и ___ мла́дшую сестру́.",
+     "opts": [
+      "принёс",
+      "привёл",
+      "привела́"
+     ],
+     "a": 1,
+     "why": "Odamni boshlab keldi, он: привёл."
+    }
+   ],
+   "say": {
+    "uz": "Singlim menga choy olib keldi. (oshxonadan)",
+    "a": "Сестра́ принесла́ мне чай.",
+    "alt": [
+     "Моя́ сестра́ принесла́ мне чай.",
+     "Мла́дшая сестра́ принесла́ мне чай.",
+     "Моя́ мла́дшая сестра́ принесла́ мне чай.",
+     "Сестра́ мне принесла́ чай.",
+     "Мне сестра́ принесла́ чай.",
+     "Сестра́ принесла́ чай мне.",
+     "Мне принесла́ чай сестра́."
+    ],
+    "why": "Qo'lda va она́: принесла́."
+   }
+  },
+  {
+   "title": "Eltib berdi: отнёс, отвёз, отвёл",
+   "uzbek": {
+    "uz": "onamni aeroportga {eltib qo'ydim}",
+    "ru": "{отвёз} ма́му в аэропо́рт",
+    "note": "при- bu yerga, от- u yerga."
+   },
+   "text": "от- qo'shilsa, yo'nalish teskari: bu yerdan olib borib, o'sha yerda qoldirdi. Qo'lda отнёс, ulovda отвёз, odamni yetaklab отвёл. Joyga в yoki на, odam oldiga к (29-dars). Narsani odamga bersangiz, faqat “kimga?” shakli: отнёс сосе́дке.",
+   "table": {
+    "head": [
+     "Qanday?",
+     "Bu yerga",
+     "U yerga"
+    ],
+    "rows": [
+     [
+      "qo'lda",
+      "{при}нёс, {при}несла́",
+      "{от}нёс, {от}несла́"
+     ],
+     [
+      "ulovda",
+      "{при}вёз, {при}везла́",
+      "{от}вёз, {от}везла́"
+     ],
+     [
+      "odamni boshlab",
+      "{при}вёл, {при}вела́",
+      "{от}вёл, {от}вела́"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {отнёс} докуме́нты [в] банк.",
+     "uz": "Hujjatlarni bankka eltib berdim."
+    },
+    {
+     "ru": "А́нна {отвезла́} ма́му [в] аэропо́рт.",
+     "uz": "Anna onasini aeroportga eltib qo'ydi."
+    },
+    {
+     "ru": "Он {отвёл} сы́на [к] врачу́.",
+     "uz": "U o'g'lini shifokorga olib bordi. (yetaklab)"
+    }
+   ],
+   "warn": "взял faqat “oldi” degani, “olib borib berdi” uchun yetmaydi: Я взял кни́гу и отнёс её дру́гу.",
+   "checks": [
+    {
+     "q": "Вчера́ Тиму́р ___ ма́му на вокза́л на маши́не.",
+     "opts": [
+      "отнёс",
+      "отвёз",
+      "отвёл"
+     ],
+     "a": 1,
+     "why": "Mashinada: отвёз."
+    },
+    {
+     "q": "Ба́бушка пешко́м ___ вну́ка в шко́лу.",
+     "opts": [
+      "отвела́",
+      "отнесла́",
+      "отвезла́"
+     ],
+     "a": 0,
+     "why": "Piyoda, nabira o'zi yuradi: отвела́."
+    }
+   ],
+   "say": {
+    "uz": "Kecha men qutini pochtaga eltib berdim. (piyoda)",
+    "a": "Вчера́ я отнёс коро́бку на по́чту.",
+    "alt": [
+     "Вчера́ я отнесла́ коро́бку на по́чту.",
+     "Я вчера́ отнёс коро́бку на по́чту.",
+     "Я вчера́ отнесла́ коро́бку на по́чту.",
+     "Вчера́ отнёс коро́бку на по́чту.",
+     "Вчера́ отнесла́ коро́бку на по́чту.",
+     "Вчера́ я отнёс на по́чту коро́бку.",
+     "Вчера́ я отнесла́ на по́чту коро́бку.",
+     "Я отнёс коро́бку на по́чту вчера́.",
+     "Я отнесла́ коро́бку на по́чту вчера́."
+    ],
+    "why": "Qo'lda, u yerga: отнёс, ayol aytsa отнесла́."
+   }
+  },
+  {
+   "title": "Ertaga olib kelaman: принесу́, привезу́",
+   "uzbek": {
+    "uz": "ertaga {olib kelaman}",
+    "ru": "за́втра {принесу́}",
+    "note": "Tayyor ibora: Заберу́ за́втра = ertaga olib ketaman."
+   },
+   "text": "18-darsda приду́ va принесу́ aytgansiz: bir marta, natija bilan. Bu yerda ham shunday, бу́ду kerak emas. Birinchi kartadagi shaklga при- yoki от- qo'shsangiz, kelasi zamon tayyor: несу́ → принесу́. Iltimos qilsangiz: Принеси́те, пожа́луйста, …",
+   "table": {
+    "head": [
+     "Kim?",
+     "Olib kelish",
+     "Eltib berish"
+    ],
+    "rows": [
+     [
+      "я",
+      "{при}несу́",
+      "{от}несу́"
+     ],
+     [
+      "ты",
+      "{при}везёшь",
+      "{от}везёшь"
+     ],
+     [
+      "он, она́",
+      "{при}ведёт",
+      "{от}ведёт"
+     ],
+     [
+      "вы",
+      "{при}несёте",
+      "{от}несёте"
+     ],
+     [
+      "они́",
+      "{при}везу́т",
+      "{от}везу́т"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "За́втра я {принесу́} твой зонт.",
+     "uz": "Ertaga soyaboningni olib kelaman."
+    },
+    {
+     "ru": "Мы {отвезём} вас в гости́ницу.",
+     "uz": "Sizni mehmonxonaga eltib qo'yamiz."
+    },
+    {
+     "ru": "{Принеси́те}, пожа́луйста, счёт.",
+     "uz": "Iltimos, hisobni olib keling."
+    }
+   ],
+   "warn": "“Я бу́ду принесу́” xato: принесу́ ning o'zi kelasi zamon.",
+   "checks": [
+    {
+     "q": "За́втра грузови́к ___ наш холоди́льник.",
+     "opts": [
+      "приведёт",
+      "принесёт",
+      "привезёт"
+     ],
+     "a": 2,
+     "why": "Yuk mashinasi ulov: привезёт."
+    },
+    {
+     "q": "За́втра по́сле обе́да я ___ вам докуме́нты.",
+     "opts": [
+      "бу́ду принесу́",
+      "принесу́",
+      "принёс"
+     ],
+     "a": 1,
+     "why": "Ertaga, bir marta: принесу́."
+    }
+   ],
+   "say": {
+    "uz": "Kuryer buyurtmani ertaga olib keladi.",
+    "a": "Курье́р привезёт зака́з за́втра.",
+    "alt": [
+     "За́втра курье́р привезёт зака́з.",
+     "Курье́р за́втра привезёт зака́з.",
+     "Курье́р принесёт зака́з за́втра.",
+     "За́втра курье́р принесёт зака́з.",
+     "Курье́р за́втра принесёт зака́з.",
+     "Зака́з курье́р привезёт за́втра."
+    ],
+    "why": "Kuryer ko'pincha ulovda: привезёт. Piyoda bo'lsa, принесёт ham to'g'ri."
+   }
+  },
+  {
+   "title": "Har kuni: ношу́, вожу́",
+   "uzbek": {
+    "uz": "har kuni {olib boraman}",
+    "ru": "ка́ждый день {вожу́}",
+    "note": "Xuddi 14-darsdagidek: иду́ → хожу́, е́ду → е́зжу."
+   },
+   "text": "Doim yoki borib-qaytib qilinadigan ish uchun boshqa juft bor: несу́ → ношу́, везу́ → вожу́, веду́ → вожу́. “Men” shakli ikkalasida bir xil: вожу́. Boshqa shaxslarda farq bor: он во́зит (ulovda), он во́дит (yetaklab). при- bilan ham shunday: приношу́, прино́сит.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Qo'lda",
+     "Ulovda / yetaklab"
+    ],
+    "rows": [
+     [
+      "я",
+      "нош{у́}",
+      "вож{у́}"
+     ],
+     [
+      "ты",
+      "но́с{ишь}",
+      "во́з{ишь} / во́д{ишь}"
+     ],
+     [
+      "он, она́",
+      "но́с{ит}",
+      "во́з{ит} / во́д{ит}"
+     ],
+     [
+      "вы",
+      "но́с{ите}",
+      "во́з{ите} / во́д{ите}"
+     ],
+     [
+      "они́",
+      "но́с{ят}",
+      "во́з{ят} / во́д{ят}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Па́па {во́зит} нас в шко́лу на маши́не.",
+     "uz": "Dadam bizni maktabga mashinada olib boradi."
+    },
+    {
+     "ru": "Он всегда́ {прино́сит} мне ко́фе.",
+     "uz": "U menga doim qahva olib keladi."
+    }
+   ],
+   "warn": "“Я ка́ждый день везу́ сы́на” xato. ка́ждый день, всегда́, ча́сто bilan: вожу́.",
+   "checks": [
+    {
+     "q": "Ка́ждое у́тро она́ ___ дочь в шко́лу на авто́бусе.",
+     "opts": [
+      "везёт",
+      "во́зит",
+      "во́дит"
+     ],
+     "a": 1,
+     "why": "Har kuni va ulovda: во́зит."
+    },
+    {
+     "q": "Мой брат всегда́ ___ мне цветы́.",
+     "opts": [
+      "принёс",
+      "принесёт",
+      "прино́сит"
+     ],
+     "a": 2,
+     "why": "всегда́ takrorni bildiradi: прино́сит."
+    }
+   ],
+   "say": {
+    "uz": "Men har kuni o'g'limni maktabga olib boraman.",
+    "a": "Я ка́ждый день вожу́ сы́на в шко́лу.",
+    "alt": [
+     "Ка́ждый день я вожу́ сы́на в шко́лу.",
+     "Я вожу́ сы́на в шко́лу ка́ждый день.",
+     "Ка́ждый день вожу́ сы́на в шко́лу.",
+     "Вожу́ сы́на в шко́лу ка́ждый день.",
+     "Я ка́ждый день отвожу́ сы́на в шко́лу.",
+     "Ка́ждый день я отвожу́ сы́на в шко́лу.",
+     "Я ка́ждый день вожу́ в шко́лу сы́на.",
+     "Я ка́ждый день вожу́ своего́ сы́на в шко́лу.",
+     "Ка́ждый день я вожу́ своего́ сы́на в шко́лу."
+    ],
+    "why": "Mashinada ham, yetaklab ham “men” shakli bitta: вожу́."
+   }
+  },
+  {
+   "title": "Ko'zoynak taqaman, mashina haydayman",
+   "uzbek": {
+    "uz": "ko'zoynak {taqaman}",
+    "ru": "{ношу́} очки́",
+    "note": "Shu fe'llarning yana ikkita kundalik ma'nosi bor."
+   },
+   "text": "носи́ть kiyim va ko'zoynak bilan “kiyib yurmoq, taqib yurmoq” degani: ношу́ очки́. води́ть маши́ну esa “mashina haydamoq”: вожу́ маши́ну. Ikkalasi ham odat haqida. Hozir egnida nima borligini в bilan aytasiz: Он в ша́пке.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "Men ko'zoynak taqaman.",
+      "Я нош{у́} очки́."
+     ],
+     [
+      "U ko'pincha yubka kiyadi.",
+      "Она́ ча́сто но́с{ит} ю́бку."
+     ],
+     [
+      "U hozir shapkada.",
+      "Он сейча́с [в] ша́пке."
+     ],
+     [
+      "Mashina haydaysizmi?",
+      "Вы во́д{ите} маши́ну?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Зимо́й я {ношу́} тёплую ша́пку.",
+     "uz": "Qishda issiq shapka kiyaman."
+    },
+    {
+     "ru": "Моя́ сестра́ хорошо́ {во́дит} маши́ну.",
+     "uz": "Opam mashinani yaxshi haydaydi."
+    }
+   ],
+   "warn": "Bitta на ma'noni o'zgartiradi: вожу́ маши́ну = mashina haydayman, вожу́ сы́на на маши́не = o'g'limni mashinada olib boraman.",
+   "checks": [
+    {
+     "q": "Ба́бушка пло́хо ви́дит и ___ очки́.",
+     "opts": [
+      "но́сит",
+      "во́дит",
+      "несёт"
+     ],
+     "a": 0,
+     "why": "Ko'zoynak taqmoq = носи́ть очки́."
+    },
+    {
+     "q": "“Akam mashina haydaydi” qanday bo'ladi?",
+     "opts": [
+      "Брат во́зит маши́ну.",
+      "Брат но́сит маши́ну.",
+      "Брат во́дит маши́ну."
+     ],
+     "a": 2,
+     "why": "Haydamoq = води́ть маши́ну."
+    }
+   ],
+   "say": {
+    "uz": "Men mashina haydamayman.",
+    "a": "Я не вожу́ маши́ну.",
+    "alt": [
+     "Не вожу́ маши́ну.",
+     "Я маши́ну не вожу́.",
+     "Я не уме́ю води́ть маши́ну."
+    ],
+    "why": "Odat haqida: вожу́ маши́ну, inkorda oldida не."
+   }
+  }
+ ],
+ "words": [
+  {
+   "ru": "нести́",
+   "uz": "ko'tarib bormoq (qo'lda)",
+   "g": "v",
+   "form": "нес{у́}, нес{ёт}; doim: носи́ть, нош{у́}, но́с{ит}",
+   "set": 1,
+   "ex": {
+    "ru": "Я {несу́} тяжёлую су́мку.",
+    "uz": "Og'ir sumka ko'tarib ketyapman."
+   }
+  },
+  {
+   "ru": "везти́",
+   "uz": "olib bormoq (ulovda)",
+   "g": "v",
+   "form": "вез{у́}, вез{ёт}; doim: вози́ть, вож{у́}, во́з{ит}",
+   "set": 1,
+   "ex": {
+    "ru": "По́езд {везёт} нас домо́й.",
+    "uz": "Poyezd bizni uyga olib ketyapti."
+   }
+  },
+  {
+   "ru": "вести́",
+   "uz": "yetaklab bormoq; haydamoq",
+   "g": "v",
+   "form": "вед{у́}, вед{ёт}; doim: води́ть, вож{у́}, во́д{ит}",
+   "set": 1,
+   "ex": {
+    "ru": "Она́ {ведёт} соба́ку в парк.",
+    "uz": "U itini parkka yetaklab ketyapti."
+   }
+  },
+  {
+   "ru": "приноси́ть",
+   "uz": "olib kelmoq (qo'lda, har safar)",
+   "g": "v",
+   "form": "принош{у́}, прино́с{ит}; bir marta: принести́",
+   "set": 1,
+   "ex": {
+    "ru": "Он ча́сто {прино́сит} нам фру́кты.",
+    "uz": "U bizga tez-tez meva olib keladi."
+   }
+  },
+  {
+   "ru": "привезти́",
+   "uz": "olib kelmoq (ulovda, bir marta)",
+   "g": "v",
+   "form": "{привёз}, {привезла́}, привез{у́}; jufti привози́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Что ты {привёз} из Ту́рции?",
+    "uz": "Turkiyadan nima olib kelding?"
+   }
+  },
+  {
+   "ru": "привести́",
+   "uz": "boshlab kelmoq (odamni)",
+   "g": "v",
+   "form": "{привёл}, {привела́}, привед{у́}; jufti приводи́ть; eltib qo'ysa: {отвёл}, {отвела́}",
+   "set": 1,
+   "ex": {
+    "ru": "Сын {привёл} дру́га.",
+    "uz": "O'g'lim do'stini boshlab keldi."
+   }
+  },
+  {
+   "ru": "отнести́",
+   "uz": "eltib bermoq (qo'lda)",
+   "g": "v",
+   "form": "{отнёс}, {отнесла́}, отнес{у́}; jufti относи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Я {отнесу́} письмо́ на по́чту.",
+    "uz": "Xatni pochtaga eltib beraman."
+   }
+  },
+  {
+   "ru": "отвезти́",
+   "uz": "eltib qo'ymoq (ulovda)",
+   "g": "v",
+   "form": "{отвёз}, {отвезла́}, отвез{у́}; jufti отвози́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Кто {отвезёт} нас на вокза́л?",
+    "uz": "Kim bizni vokzalga eltib qo'yadi?"
+   }
+  },
+  {
+   "ru": "о́бувь",
+   "uz": "oyoq kiyim",
+   "g": "f",
+   "form": "faqat birlikda: но́вая о́бувь",
+   "set": 2,
+   "ex": {
+    "ru": "Здесь ка́чественная о́бувь.",
+    "uz": "Bu yerda sifatli oyoq kiyim bor."
+   }
+  },
+  {
+   "ru": "ту́фли",
+   "uz": "tufli",
+   "g": "pl",
+   "form": "bittasi: ту́фля",
+   "set": 2,
+   "ex": {
+    "ru": "Э́ти ту́фли о́чень удо́бные.",
+    "uz": "Bu tuflilar juda qulay."
+   }
+  },
+  {
+   "ru": "кроссо́вки",
+   "uz": "krossovka",
+   "g": "pl",
+   "form": "bittasi: кроссо́вка",
+   "set": 2,
+   "ex": {
+    "ru": "Я купи́л бе́лые кроссо́вки.",
+    "uz": "Oq krossovka sotib oldim."
+   }
+  },
+  {
+   "ru": "брю́ки",
+   "uz": "shim",
+   "g": "pl",
+   "form": "doim ko'plikda: чёрные брю́ки",
+   "set": 2,
+   "ex": {
+    "ru": "Мне нра́вятся э́ти брю́ки.",
+    "uz": "Menga bu shim yoqadi."
+   }
+  },
+  {
+   "ru": "ю́бка",
+   "uz": "yubka",
+   "g": "f",
+   "form": "в ю́бке; ko'pligi: ю́бки",
+   "set": 2,
+   "ex": {
+    "ru": "Кака́я краси́вая ю́бка!",
+    "uz": "Qanday chiroyli yubka!"
+   }
+  },
+  {
+   "ru": "ша́пка",
+   "uz": "issiq bosh kiyim, shapka",
+   "g": "f",
+   "form": "в ша́пке; ko'pligi: ша́пки",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня хо́лодно, где твоя́ ша́пка?",
+    "uz": "Bugun sovuq, shapkang qani?"
+   }
+  },
+  {
+   "ru": "шарф",
+   "uz": "sharf",
+   "g": "m",
+   "form": "в ша́рфе; ko'pligi: ша́рфы",
+   "set": 2,
+   "ex": {
+    "ru": "Э́тот шарф о́чень тёплый.",
+    "uz": "Bu sharf juda issiq."
+   }
+  },
+  {
+   "ru": "очки́",
+   "uz": "ko'zoynak",
+   "g": "pl",
+   "form": "doim ko'plikda; yo'q: нет очко́в",
+   "set": 2,
+   "ex": {
+    "ru": "Где мои́ очки́?",
+    "uz": "Ko'zoynagim qani?"
+   }
+  },
+  {
+   "ru": "доста́вка",
+   "uz": "yetkazib berish",
+   "g": "f",
+   "form": "без доста́вки",
+   "set": 3,
+   "ex": {
+    "ru": "Доста́вка сто́ит два́дцать ты́сяч.",
+    "uz": "Yetkazib berish yigirma ming turadi."
+   }
+  },
+  {
+   "ru": "курье́р",
+   "uz": "kuryer",
+   "g": "m",
+   "form": "жду курье́ра",
+   "set": 3,
+   "ex": {
+    "ru": "Курье́р прие́дет че́рез час.",
+    "uz": "Kuryer bir soatdan keyin keladi."
+   }
+  },
+  {
+   "ru": "зака́з",
+   "uz": "buyurtma",
+   "g": "m",
+   "form": "ko'pligi: зака́зы",
+   "set": 3,
+   "ex": {
+    "ru": "Где мой зака́з?",
+    "uz": "Buyurtmam qani?"
+   }
+  },
+  {
+   "ru": "коро́бка",
+   "uz": "quti",
+   "g": "f",
+   "form": "в коро́бке; ko'pligi: коро́бки",
+   "set": 3,
+   "ex": {
+    "ru": "Что в э́той коро́бке?",
+    "uz": "Bu qutida nima bor?"
+   }
+  },
+  {
+   "ru": "грузови́к",
+   "uz": "yuk mashinasi",
+   "g": "m",
+   "form": "на грузовике́",
+   "set": 3,
+   "ex": {
+    "ru": "Грузови́к стои́т во дворе́.",
+    "uz": "Yuk mashinasi hovlida turibdi."
+   }
+  },
+  {
+   "ru": "инструме́нт",
+   "uz": "asbob",
+   "g": "m",
+   "form": "ko'pligi: инструме́нты",
+   "set": 3,
+   "ex": {
+    "ru": "У ма́стера хоро́шие инструме́нты.",
+    "uz": "Ustaning asboblari yaxshi."
+   }
+  },
+  {
+   "ru": "дава́ть",
+   "uz": "bermoq (har safar)",
+   "g": "v",
+   "form": "я даю́, он даёт; bir marta: дать",
+   "set": 4,
+   "ex": {
+    "ru": "Ба́бушка всегда́ даёт нам я́блоки.",
+    "uz": "Buvim bizga doim olma beradi."
+   }
+  },
+  {
+   "ru": "получи́ть",
+   "uz": "olmoq (qabul qilib)",
+   "g": "v",
+   "form": "я получу́, он полу́чит; jufti получа́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Я получи́л твоё письмо́!",
+    "uz": "Xatingni oldim!"
+   }
+  },
+  {
+   "ru": "отпра́вить",
+   "uz": "jo'natmoq",
+   "g": "v",
+   "form": "я отпра́влю, он отпра́вит; jufti отправля́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Вчера́ я отпра́вил посы́лку.",
+    "uz": "Kecha posilka jo'natdim."
+   }
+  },
+  {
+   "ru": "верну́ть",
+   "uz": "qaytarib bermoq",
+   "g": "v",
+   "form": "я верну́, он вернёт; jufti возвраща́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Я хочу́ верну́ть э́ту ку́ртку.",
+    "uz": "Bu kurtkani qaytarmoqchiman."
+   }
+  },
+  {
+   "ru": "переда́ть",
+   "uz": "uzatmoq, yetkazmoq",
+   "g": "v",
+   "form": "я переда́м, он переда́ст; jufti передава́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Переда́йте, пожа́луйста, соль.",
+    "uz": "Iltimos, tuzni uzating."
+   }
+  },
+  {
+   "ru": "сюрпри́з",
+   "uz": "syurpriz",
+   "g": "m",
+   "form": "ko'pligi: сюрпри́зы",
+   "set": 4,
+   "ex": {
+    "ru": "У меня́ для тебя́ сюрпри́з!",
+    "uz": "Sen uchun syurprizim bor!"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos fe'lni tanlang",
+   "desc": "O'zingizdan so'rang: qo'ldami, ulovdami yoki odamnimi?",
+   "items": [
+    {
+     "q": "Такси́ ___ нас на вокза́л.",
+     "opts": [
+      "несёт",
+      "везёт",
+      "ведёт"
+     ],
+     "a": 1,
+     "why": "Taksi ulov: везёт."
+    },
+    {
+     "q": "Я ___ соба́ку в парк, она́ идёт ря́дом.",
+     "opts": [
+      "веду́",
+      "несу́",
+      "везу́"
+     ],
+     "a": 0,
+     "why": "It o'zi yuryapti: веду́."
+    },
+    {
+     "q": "О́льга пришла́ и ___ нам пиро́г.",
+     "opts": [
+      "привела́",
+      "принёс",
+      "принесла́"
+     ],
+     "a": 2,
+     "why": "Piyoda keldi, qo'lida pirog, она́: принесла́."
+    },
+    {
+     "q": "Друзья́ прие́хали на маши́не и ___ арбу́зы.",
+     "opts": [
+      "привезли́",
+      "привели́",
+      "привёз"
+     ],
+     "a": 0,
+     "why": "Mashinada, ko'plik: привезли́."
+    },
+    {
+     "q": "Ка́ждую неде́лю курье́р ___ нам проду́кты.",
+     "opts": [
+      "привёз",
+      "привезёт",
+      "приво́зит"
+     ],
+     "a": 2,
+     "why": "Har hafta, takror: приво́зит."
+    },
+    {
+     "q": "Зимо́й я всегда́ ___ тёплую ша́пку.",
+     "opts": [
+      "вожу́",
+      "ношу́",
+      "несу́"
+     ],
+     "a": 1,
+     "why": "Kiyib yurmoq = носи́ть: ношу́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Вчера́ сестра́ принес___ торт.",
+     "a": "ла",
+     "full": "Вчера́ сестра́ принесла́ торт.",
+     "why": "сестра́ = она́: принесла́, urg'u oxirida."
+    },
+    {
+     "q": "Сейча́с я нес___ тяжёлую су́мку.",
+     "a": "у",
+     "full": "Сейча́с я несу́ тяжёлую су́мку.",
+     "why": "я: несу́."
+    },
+    {
+     "q": "Куда́ ты вед___ сы́на?",
+     "a": "ёшь",
+     "full": "Куда́ ты ведёшь сы́на?",
+     "why": "ты: ведёшь."
+    },
+    {
+     "q": "Вчера́ мы отвез___ ба́бушку домо́й.",
+     "a": "ли",
+     "full": "Вчера́ мы отвезли́ ба́бушку домо́й.",
+     "why": "Kecha va мы: отвезли́."
+    },
+    {
+     "q": "За́втра курье́р принес___ зака́з.",
+     "a": "ёт",
+     "full": "За́втра курье́р принесёт зака́з.",
+     "why": "Ertaga, он: принесёт."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Yangi egasi yoki yangi vaqt bilan to'liq gap yozing.",
+   "items": [
+    {
+     "q": "Он принёс докуме́нты. → Она́ …",
+     "uz": "U (ayol) hujjatlarni olib keldi.",
+     "a": "Она́ принесла́ докуме́нты.",
+     "alt": [
+      "Она́ докуме́нты принесла́."
+     ],
+     "why": "она́: ё o'rniga е, urg'u oxirida: принесла́."
+    },
+    {
+     "q": "Я принёс пода́рок. → За́втра я …",
+     "uz": "Ertaga men sovg'ani olib kelaman.",
+     "a": "За́втра я принесу́ пода́рок.",
+     "alt": [
+      "Я за́втра принесу́ пода́рок.",
+      "За́втра принесу́ пода́рок."
+     ],
+     "why": "Kelasi zamon, бу́ду siz: принесу́."
+    },
+    {
+     "q": "Тиму́р отвёз ма́му в больни́цу. → О́льга …",
+     "uz": "Olga onasini shifoxonaga eltib qo'ydi.",
+     "a": "О́льга отвезла́ ма́му в больни́цу.",
+     "alt": [
+      "О́льга отвезла́ в больни́цу ма́му."
+     ],
+     "why": "О́льга = она́: отвезла́."
+    },
+    {
+     "q": "Сего́дня я везу́ сы́на в шко́лу. → Ка́ждый день я …",
+     "uz": "Har kuni o'g'limni maktabga olib boraman.",
+     "a": "Ка́ждый день я вожу́ сы́на в шко́лу.",
+     "alt": [
+      "Я ка́ждый день вожу́ сы́на в шко́лу.",
+      "Ка́ждый день вожу́ сы́на в шко́лу."
+     ],
+     "why": "Takror: везу́ → вожу́."
+    },
+    {
+     "q": "Он привёл дру́га. → Они́ …",
+     "uz": "Ular do'stini boshlab keldi.",
+     "a": "Они́ привели́ дру́га.",
+     "alt": [
+      "Они́ дру́га привели́."
+     ],
+     "why": "они́: привели́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kuryer qutimni qo'shnimga eltib beribdi.",
+     "a": "Курье́р отнёс мою́ коро́бку сосе́дке.",
+     "alt": [
+      "Курье́р отнёс сосе́дке мою́ коро́бку.",
+      "Мою́ коро́бку курье́р отнёс сосе́дке."
+     ],
+     "why": "Narsa qo'lda: отнёс. Kimga? сосе́дке.",
+     "extra": [
+      "отвёл"
+     ]
+    },
+    {
+     "uz": "Men bu tuflini do'konga qaytarmoqchiman.",
+     "a": "Я хочу́ верну́ть э́ти ту́фли в магази́н.",
+     "alt": [
+      "Я хочу́ э́ти ту́фли верну́ть в магази́н.",
+      "Э́ти ту́фли я хочу́ верну́ть в магази́н.",
+      "Я хочу́ верну́ть в магази́н э́ти ту́фли."
+     ],
+     "why": "хочу́ dan keyin -ть: верну́ть.",
+     "extra": [
+      "верну́л"
+     ]
+    },
+    {
+     "uz": "Akam meni aeroportga eltib qo'yadi.",
+     "a": "Брат отвезёт меня́ в аэропо́рт.",
+     "alt": [
+      "Меня́ отвезёт в аэропо́рт брат.",
+      "Брат меня́ отвезёт в аэропо́рт.",
+      "В аэропо́рт меня́ отвезёт брат.",
+      "Меня́ в аэропо́рт отвезёт брат.",
+      "В аэропо́рт брат отвезёт меня́."
+     ],
+     "why": "Hali bo'lmagan ish: отвезёт.",
+     "extra": [
+      "отвёз"
+     ]
+    },
+    {
+     "uz": "Iltimos, menga bir stakan suv olib keling.",
+     "a": "Принеси́те мне, пожа́луйста, стака́н воды́.",
+     "alt": [
+      "Пожа́луйста, принеси́те мне стака́н воды́.",
+      "Принеси́те, пожа́луйста, мне стака́н воды́.",
+      "Принеси́те мне стака́н воды́, пожа́луйста."
+     ],
+     "why": "Iltimos: принеси́те. Suvning stakani: стака́н воды́.",
+     "extra": [
+      "принёс"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Tinglang va yozing. Fe'lning oxiriga quloq soling: erkakmi, ayolmi?",
+   "items": [
+    {
+     "a": "Ма́ма привезла́ мне тёплый шарф.",
+     "uz": "Onam menga issiq sharf olib keldi.",
+     "alt": []
+    },
+    {
+     "a": "Кто во́дит его́ в шко́лу?",
+     "uz": "Uni maktabga kim olib boradi?",
+     "alt": []
+    },
+    {
+     "a": "Вы получи́ли на́шу посы́лку?",
+     "uz": "Posilkamizni oldingizmi?",
+     "alt": []
+    },
+    {
+     "a": "Мой оте́ц не но́сит очки́.",
+     "uz": "Otam ko'zoynak taqmaydi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval o'ylang: qo'lda, ulovda yoki odamni? Keyin yozing.",
+   "items": [
+    {
+     "uz": "Opam bizga osh olib keldi. (piyoda)",
+     "a": "Сестра́ принесла́ нам плов.",
+     "alt": [
+      "Моя́ сестра́ принесла́ нам плов.",
+      "Ста́ршая сестра́ принесла́ нам плов.",
+      "Моя́ ста́ршая сестра́ принесла́ нам плов.",
+      "Сестра́ нам принесла́ плов.",
+      "Нам сестра́ принесла́ плов."
+     ],
+     "why": "Qo'lda, она́: принесла́."
+    },
+    {
+     "uz": "Men seni vokzalga eltib qo'yaman. (mashinada)",
+     "a": "Я отвезу́ тебя́ на вокза́л.",
+     "alt": [
+      "Я тебя́ отвезу́ на вокза́л.",
+      "Отвезу́ тебя́ на вокза́л.",
+      "Я отвезу́ тебя́ на вокза́л на маши́не.",
+      "На вокза́л я тебя́ отвезу́."
+     ],
+     "why": "Mashinada, u yerga, kelasi zamon: отвезу́."
+    },
+    {
+     "uz": "Siz mashina haydaysizmi?",
+     "a": "Вы во́дите маши́ну?",
+     "alt": [
+      "А вы во́дите маши́ну?",
+      "Вы маши́ну во́дите?",
+      "Во́дите маши́ну?",
+      "Вы уме́ете води́ть маши́ну?"
+     ],
+     "why": "Haydamoq = води́ть маши́ну."
+    },
+    {
+     "uz": "Buyurtmani qachon olib kelasiz?",
+     "a": "Когда́ вы привезёте зака́з?",
+     "alt": [
+      "Когда́ привезёте зака́з?",
+      "Когда́ вы принесёте зака́з?",
+      "Когда́ принесёте зака́з?",
+      "Когда́ вы привезёте мой зака́з?",
+      "А когда́ вы привезёте зака́з?",
+      "Зака́з когда́ привезёте?"
+     ],
+     "why": "Kuryer ulovda: привезёте. Kelasi zamon, bir marta."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Menga qora shim kerak.",
+     "a": "Мне нужны́ чёрные брю́ки.",
+     "alt": [
+      "Мне чёрные брю́ки нужны́.",
+      "Нужны́ чёрные брю́ки."
+     ],
+     "why": "20-dars: брю́ки doim ko'plikda, shuning uchun нужны́."
+    },
+    {
+     "uz": "Tufli divan tagida turibdi.",
+     "a": "Ту́фли стоя́т под дива́ном.",
+     "alt": [
+      "Под дива́ном стоя́т ту́фли.",
+      "Ту́фли под дива́ном.",
+      "Ту́фли лежа́т под дива́ном."
+     ],
+     "why": "33-dars: под + -ом. Ko'plikda стоя́т."
+    },
+    {
+     "uz": "Yuk mashinasi allaqachon ketdi.",
+     "a": "Грузови́к уже́ уе́хал.",
+     "alt": [
+      "Уже́ уе́хал грузови́к.",
+      "Грузови́к уе́хал уже́."
+     ],
+     "why": "32-dars: у- = ketdi, endi yo'q: уе́хал."
+    },
+    {
+     "uz": "Bu yubka arzonroq.",
+     "a": "Э́та ю́бка деше́вле.",
+     "alt": [
+      "Ю́бка э́та деше́вле.",
+      "Вот э́та ю́бка деше́вле."
+     ],
+     "why": "26-dars: дешёвый → деше́вле."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Курье́р {привёз} коро́бку.",
+     "uz": "Kuryer quti olib keldi.",
+     "add": "kim? nima qildi? (mashinada)",
+     "alt": [
+      "Курье́р принёс коро́бку."
+     ]
+    },
+    {
+     "ru": "Сего́дня курье́р {привёз} коро́бку.",
+     "uz": "Bugun kuryer quti olib keldi.",
+     "add": "qachon?",
+     "alt": [
+      "Курье́р сего́дня привёз коро́бку.",
+      "Сего́дня курье́р принёс коро́бку.",
+      "Курье́р сего́дня принёс коро́бку."
+     ]
+    },
+    {
+     "ru": "Сего́дня курье́р {привёз} большу́ю коро́бку.",
+     "uz": "Bugun kuryer katta quti olib keldi.",
+     "add": "qanaqa quti?",
+     "alt": [
+      "Курье́р сего́дня привёз большу́ю коро́бку.",
+      "Сего́дня курье́р принёс большу́ю коро́бку."
+     ]
+    },
+    {
+     "ru": "Сего́дня курье́р {привёз} большу́ю коро́бку, но э́то не мой зака́з.",
+     "uz": "Bugun kuryer katta quti olib keldi, lekin bu mening buyurtmam emas.",
+     "add": "lekin nima muammo? (bu mening buyurtmam emas)",
+     "alt": [
+      "Курье́р сего́дня привёз большу́ю коро́бку, но э́то не мой зака́з.",
+      "Сего́дня курье́р принёс большу́ю коро́бку, но э́то не мой зака́з.",
+      "Сего́дня курье́р привёз большу́ю коро́бку, но э́то не моя́ коро́бка."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я {вожу́} сы́на в шко́лу.",
+     "uz": "Men o'g'limni maktabga olib boraman.",
+     "add": "kimni? qayerga?",
+     "alt": [
+      "Вожу́ сы́на в шко́лу."
+     ]
+    },
+    {
+     "ru": "Ка́ждое у́тро я {вожу́} сы́на в шко́лу.",
+     "uz": "Har kuni ertalab o'g'limni maktabga olib boraman.",
+     "add": "qachon? (har kuni ertalab = ка́ждое у́тро)",
+     "alt": [
+      "Я ка́ждое у́тро вожу́ сы́на в шко́лу.",
+      "Я вожу́ сы́на в шко́лу ка́ждое у́тро."
+     ]
+    },
+    {
+     "ru": "Ка́ждое у́тро я {вожу́} сы́на в шко́лу на маши́не.",
+     "uz": "Har kuni ertalab o'g'limni maktabga mashinada olib boraman.",
+     "add": "nimada?",
+     "alt": [
+      "Я ка́ждое у́тро вожу́ сы́на в шко́лу на маши́не.",
+      "Ка́ждое у́тро я на маши́не вожу́ сы́на в шко́лу."
+     ]
+    },
+    {
+     "ru": "Ка́ждое у́тро я {вожу́} сы́на в шко́лу на маши́не, потому́ что шко́ла далеко́.",
+     "uz": "Har kuni ertalab o'g'limni maktabga mashinada olib boraman, chunki maktab uzoq.",
+     "add": "nega? (maktab uzoq)",
+     "alt": [
+      "Я ка́ждое у́тро вожу́ сы́на в шко́лу на маши́не, потому́ что шко́ла далеко́.",
+      "Ка́ждое у́тро я вожу́ сы́на в шко́лу на маши́не, потому́ что она́ далеко́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я {отвёз} ма́му.",
+     "uz": "Men onamni eltib qo'ydim.",
+     "add": "kimni nima qildingiz? (mashinada)",
+     "alt": [
+      "Я отвезла́ ма́му."
+     ]
+    },
+    {
+     "ru": "Я {отвёз} ма́му [в] аэропо́рт.",
+     "uz": "Men onamni aeroportga eltib qo'ydim.",
+     "add": "qayerga?",
+     "alt": [
+      "Я отвезла́ ма́му в аэропо́рт."
+     ]
+    },
+    {
+     "ru": "Вчера́ я {отвёз} ма́му [в] аэропо́рт.",
+     "uz": "Kecha onamni aeroportga eltib qo'ydim.",
+     "add": "qachon?",
+     "alt": [
+      "Вчера́ я отвезла́ ма́му в аэропо́рт.",
+      "Я вчера́ отвёз ма́му в аэропо́рт.",
+      "Я вчера́ отвезла́ ма́му в аэропо́рт."
+     ]
+    },
+    {
+     "ru": "Вчера́ я {отвёз} ма́му [в] аэропо́рт, и она́ улете́ла домо́й.",
+     "uz": "Kecha onamni aeroportga eltib qo'ydim va u uyiga uchib ketdi.",
+     "add": "keyin nima bo'ldi? (uyiga uchib ketdi)",
+     "alt": [
+      "Вчера́ я отвезла́ ма́му в аэропо́рт, и она́ улете́ла домо́й.",
+      "Я вчера́ отвёз ма́му в аэропо́рт, и она́ улете́ла домо́й.",
+      "Я вчера́ отвезла́ ма́му в аэропо́рт, и она́ улете́ла домо́й.",
+      "Вчера́ я отвёз ма́му в аэропо́рт, а пото́м она́ улете́ла домо́й.",
+      "Вчера́ я отвезла́ ма́му в аэропо́рт, а пото́м она́ улете́ла домо́й."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы но́сите зимо́й?",
+   "uz": "Qishda nima kiyasiz?",
+   "frame": "Зимо́й я ношу́ ___.",
+   "hints": [
+    "тёплую ша́пку и шарф, потому́ что хо́лодно",
+    "ку́ртку и тёплую о́бувь, потому́ что мно́го хожу́ пешко́м",
+    "то́лько ку́ртку, потому́ что е́зжу на маши́не"
+   ],
+   "must": [
+    "ношу"
+   ]
+  },
+  {
+   "ask": "Вы во́дите маши́ну?",
+   "uz": "Mashina haydaysizmi?",
+   "frame": "Я ___.",
+   "hints": [
+    "вожу́ маши́ну, потому́ что рабо́таю далеко́",
+    "не вожу́ маши́ну, потому́ что люблю́ ходи́ть пешко́м",
+    "не вожу́ маши́ну, потому́ что у меня́ нет маши́ны"
+   ],
+   "must": [
+    "вожу"
+   ]
+  },
+  {
+   "ask": "Что вы обы́чно прино́сите, когда́ идёте в го́сти?",
+   "uz": "Mehmonga borganda odatda nima olib borasiz?",
+   "frame": "Когда́ я иду́ в го́сти, я обы́чно приношу́ ___.",
+   "hints": [
+    "торт и фру́кты",
+    "цветы́ для хозя́йки",
+    "пода́рок, е́сли у дру́га день рожде́ния"
+   ],
+   "must": [
+    "принош"
+   ]
+  },
+  {
+   "ask": "Кто и что вам неда́вно привёз?",
+   "uz": "Yaqinda kim sizga nima olib keldi?",
+   "frame": "Неда́вно ___.",
+   "hints": [
+    "брат привёз мне шарф, потому́ что у меня́ был день рожде́ния",
+    "подру́га привезла́ мне ва́зу, кото́рая мне о́чень нра́вится",
+    "роди́тели привезли́ нам фру́кты из села́, когда́ бы́ли у нас в гостя́х"
+   ],
+   "must": [
+    "прив"
+   ]
+  },
+  {
+   "ask": "Кто во́дит и́ли во́зит дете́й в шко́лу в ва́шей семье́?",
+   "uz": "Oilangizda bolalarni maktabga kim olib boradi?",
+   "frame": "В на́шей семье́ ___.",
+   "hints": [
+    "дете́й в шко́лу во́зит па́па, потому́ что шко́ла далеко́",
+    "сы́на в шко́лу во́дит ба́бушка, потому́ что она́ не рабо́тает",
+    "дочь в шко́лу вожу́ я, когда́ у меня́ есть вре́мя"
+   ],
+   "must": [
+    "школу"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Buyurtmangiz kelmadi. Siz yetkazib berish xizmatiga qo'ng'iroq qilyapsiz.",
+  "you": "Siz: krossovka va sharf buyurtma qilgansiz, pulini to'lab bo'lgansiz. Kun bo'yi uyda edingiz, lekin kuryer kelmadi.",
+  "bot": "Yetkazib berish xizmati xodimi",
+  "turns": [
+   {
+    "bot": "Алло́, э́то доста́вка. Что случи́лось?",
+    "botUz": "Allo, bu yetkazib berish xizmati. Nima bo'ldi?",
+    "task": "Salomlashing va kuryer buyurtmangizni olib kelmaganini ayting.",
+    "a": "Здра́вствуйте! Курье́р не привёз мой зака́з.",
+    "alt": [
+     "Курье́р не привёз мой зака́з.",
+     "Здра́вствуйте! Курье́р не принёс мой зака́з.",
+     "До́брый день! Курье́р не привёз мой зака́з.",
+     "До́брый день! Курье́р не принёс мой зака́з.",
+     "Здра́вствуйте! Я не получи́л мой зака́з.",
+     "Здра́вствуйте! Я не получи́ла мой зака́з.",
+     "Здра́вствуйте! Я не получи́л свой зака́з.",
+     "Здра́вствуйте! Я не получи́ла свой зака́з.",
+     "Здра́вствуйте! Мне не привезли́ зака́з.",
+     "Здра́вствуйте! Мой зака́з не привезли́."
+    ],
+    "keys": [
+     "не",
+     "заказ"
+    ]
+   },
+   {
+    "bot": "Как не привёз? А что вы заказа́ли?",
+    "botUz": "Qanday qilib olib kelmadi? Nima buyurtma qilgan edingiz?",
+    "task": "Krossovka va sharf buyurtma qilganingizni ayting.",
+    "a": "Я заказа́л кроссо́вки и шарф.",
+    "alt": [
+     "Я заказа́ла кроссо́вки и шарф.",
+     "Кроссо́вки и шарф.",
+     "Кроссо́вки.",
+     "Я заказа́л шарф и кроссо́вки.",
+     "Я заказа́ла шарф и кроссо́вки.",
+     "Заказа́л кроссо́вки и шарф.",
+     "Заказа́ла кроссо́вки и шарф."
+    ],
+    "keys": [
+     "кроссовки"
+    ]
+   },
+   {
+    "bot": "Одну́ мину́ту. Курье́р написа́л, что вас не́ было и он отнёс коро́бку сосе́дке.",
+    "botUz": "Bir daqiqa. Kuryer sizni yo'q edi, qutini qo'shningizga eltib berdim deb yozibdi.",
+    "task": "E'tiroz bildiring: siz kun bo'yi uyda edingiz.",
+    "a": "Но я весь день был до́ма!",
+    "alt": [
+     "Но я весь день была́ до́ма!",
+     "Я весь день был до́ма!",
+     "Я весь день была́ до́ма!",
+     "Нет, я весь день был до́ма!",
+     "Нет, я весь день была́ до́ма!",
+     "Но я был до́ма весь день!",
+     "Но я была́ до́ма весь день!",
+     "Как? Я весь день был до́ма!",
+     "Как? Я весь день была́ до́ма!",
+     "Но я был до́ма!",
+     "Но я была́ до́ма!"
+    ],
+    "keys": [
+     "дома"
+    ]
+   },
+   {
+    "bot": "Извини́те, э́то на́ша оши́бка. А сосе́дка сейча́с до́ма?",
+    "botUz": "Kechirasiz, bu bizning xatomiz. Qo'shningiz hozir uydami?",
+    "task": "“Yo'q” deng va u allaqachon ishga ketganini ayting.",
+    "a": "Нет, она́ уже́ ушла́ на рабо́ту.",
+    "alt": [
+     "Нет, она́ ушла́ на рабо́ту.",
+     "Нет, она́ уже́ уе́хала на рабо́ту.",
+     "Нет, она́ уе́хала на рабо́ту.",
+     "Нет, сосе́дка уже́ ушла́ на рабо́ту.",
+     "Нет, уже́ ушла́ на рабо́ту.",
+     "Нет, она́ на рабо́те.",
+     "Нет, её нет до́ма, она́ ушла́ на рабо́ту."
+    ],
+    "keys": [
+     "нет",
+     "работ"
+    ]
+   },
+   {
+    "bot": "Поня́тно. За́втра курье́р принесёт вам ва́шу коро́бку. Когда́ вам удо́бно?",
+    "botUz": "Tushunarli. Ertaga kuryer qutingizni sizga olib keladi. Qachon qulay?",
+    "task": "Kechqurun, soat yettida qulayligini ayting.",
+    "a": "Мне удо́бно ве́чером, в семь часо́в.",
+    "alt": [
+     "Ве́чером, в семь часо́в.",
+     "Мне удо́бно в семь часо́в ве́чера.",
+     "За́втра ве́чером, в семь часо́в.",
+     "В семь часо́в ве́чера.",
+     "Мне удо́бно за́втра ве́чером, в семь часо́в.",
+     "Ве́чером, в семь.",
+     "Мне удо́бно ве́чером.",
+     "За́втра ве́чером.",
+     "За́втра в 19:00."
+    ],
+    "keys": [
+     "вечер|семь|19"
+    ]
+   },
+   {
+    "bot": "Договори́лись! Вы бу́дете плати́ть ка́ртой?",
+    "botUz": "Kelishdik! To'lovni karta bilan qilasizmi?",
+    "task": "“Yo'q” deng, pulini allaqachon to'laganingizni ayting va rahmat deng.",
+    "a": "Нет, я уже́ заплати́л. Спаси́бо!",
+    "alt": [
+     "Нет, я уже́ заплати́ла. Спаси́бо!",
+     "Я уже́ заплати́л. Спаси́бо!",
+     "Я уже́ заплати́ла. Спаси́бо!",
+     "Нет, я уже́ заплати́л.",
+     "Нет, я уже́ заплати́ла.",
+     "Нет, спаси́бо, я уже́ заплати́л.",
+     "Нет, спаси́бо, я уже́ заплати́ла.",
+     "Я уже́ всё заплати́л, спаси́бо!",
+     "Я уже́ всё заплати́ла, спаси́бо!",
+     "Нет, я уже́ оплати́л. Спаси́бо!",
+     "Нет, я уже́ оплати́ла. Спаси́бо!"
+    ],
+    "keys": [
+     "заплатил|оплатил"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Kecha kim nima yoki kimni olib kelgani haqida aytib bering. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Kecha kimni yoki nimani qayerga eltib qo'ydingiz",
+   "Kim sizga nima olib keldi (qo'lda yoki ulovda)",
+   "Mehmonga kim kimni boshlab keldi",
+   "Ertaga siz nima olib borasiz",
+   "Suhbatdoshga savol"
+  ],
+  "model": "Вчера́ был интере́сный день. У́тром А́нна {отвезла́} ма́му [в] аэропо́рт. Пото́м она́ пришла́ ко мне и {принесла́} тёплый шарф. Её ма́ма {привезла́} его́ из Москвы́. А я весь день ждал кроссо́вки, но курье́р {отнёс} мою́ коро́бку О́льге. Ве́чером О́льга {принесла́} коро́бку и {привела́} племя́нника. Мы пи́ли чай и мно́го смея́лись. За́втра я {отнесу́} О́льге торт, потому́ что хочу́ сказа́ть ей спаси́бо. А что вам неда́вно {привёз} курье́р?",
+  "modelUz": "Kecha qiziq kun bo'ldi. Ertalab Anna onasini aeroportga eltib qo'ydi. Keyin menikiga kelib, issiq sharf olib keldi. Uni onasi Moskvadan olib kelgan. Men esa kun bo'yi krossovka kutdim, lekin kuryer qutimni Olgaga eltib beribdi. Kechqurun Olga qutini olib keldi va jiyanini boshlab keldi. Choy ichib, ko'p kuldik. Ertaga Olgaga tort eltib beraman, chunki unga rahmat aytmoqchiman. Sizga yaqinda kuryer nima olib keldi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Qo'ldami, ulovdami, odamnimi? принёс, привёз, привёл to'g'ri tanlandimi?",
+   "Ayol haqida oxiri -ла́ va urg'u oxirida bo'ldimi? принесла́, привезла́, привела́",
+   "Ertangi ish uchun бу́ду qo'shmadingizmi? отнесу́, “бу́ду отнесу́” emas"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Э́тот авто́бус ___ нас в центр.",
+   "opts": [
+    "ведёт",
+    "везёт",
+    "несёт"
+   ],
+   "a": 1,
+   "why": "Avtobus ulov: везёт.",
+   "rule": 1
+  },
+  {
+   "q": "Ма́ма и сын иду́т пешко́м. Ма́ма ___ его́ в шко́лу.",
+   "opts": [
+    "везёт",
+    "несёт",
+    "ведёт"
+   ],
+   "a": 2,
+   "why": "O'g'li o'zi yuryapti: ведёт.",
+   "rule": 1
+  },
+  {
+   "q": "Сестра́ пришла́ и ___ мне чай.",
+   "opts": [
+    "принесла́",
+    "принёс",
+    "привела́"
+   ],
+   "a": 0,
+   "why": "Qo'lda, она́: принесла́.",
+   "rule": 2
+  },
+  {
+   "q": "Тиму́р пришёл в го́сти и ___ бра́та.",
+   "opts": [
+    "принёс",
+    "привёл",
+    "привела́"
+   ],
+   "a": 1,
+   "why": "Odamni boshlab keldi, он: привёл.",
+   "rule": 2
+  },
+  {
+   "q": "Али́ пешко́м ___ докуме́нты в банк.",
+   "opts": [
+    "отвёл",
+    "отвёз",
+    "отнёс"
+   ],
+   "a": 2,
+   "why": "Hujjat qo'lda, piyoda: отнёс.",
+   "rule": 3
+  },
+  {
+   "q": "А́нна ___ ма́му в аэропо́рт на такси́.",
+   "opts": [
+    "отвела́",
+    "отвезла́",
+    "отнесла́"
+   ],
+   "a": 1,
+   "why": "Taksida: отвезла́.",
+   "rule": 3
+  },
+  {
+   "q": "За́втра я ___ вам докуме́нты.",
+   "opts": [
+    "принесу́",
+    "принёс",
+    "бу́ду принесу́"
+   ],
+   "a": 0,
+   "why": "Kelasi zamon, бу́ду siz: принесу́.",
+   "rule": 4
+  },
+  {
+   "q": "Он ка́ждый день ___ дочь в шко́лу на маши́не.",
+   "opts": [
+    "во́дит",
+    "привёз",
+    "во́зит"
+   ],
+   "a": 2,
+   "why": "Har kuni, mashinada: во́зит.",
+   "rule": 5
+  },
+  {
+   "q": "Когда́ ба́бушка прихо́дит в го́сти, она́ всегда́ ___ варе́нье.",
+   "opts": [
+    "прино́сит",
+    "принесёт",
+    "принесла́"
+   ],
+   "a": 0,
+   "why": "всегда́: takror, прино́сит.",
+   "rule": 5
+  },
+  {
+   "q": "“U ko'zoynak taqadi” qanday bo'ladi?",
+   "opts": [
+    "Он во́дит очки́.",
+    "Он но́сит очки́.",
+    "Он несёт очки́."
+   ],
+   "a": 1,
+   "why": "Taqib yurmoq = носи́ть.",
+   "rule": 6
+  }
+ ]
+}

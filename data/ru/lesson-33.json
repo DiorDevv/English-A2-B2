@@ -1,0 +1,1573 @@
+{
+ "id": 33,
+ "level": "A2",
+ "title": "Стои́т под столо́м",
+ "uz": "Stol tagida turibdi",
+ "minutes": 45,
+ "goals": [
+  "Narsa qayerda turgani, yotgani yoki osilganini aniq aytasiz",
+  "Yo'qolgan narsani qidirib, qayerdaligini so'raysiz",
+  "Shaharda nima nimaning yonida, orqasida yoki qarshisida ekanini tushuntirasiz"
+ ],
+ "intro": {
+  "scene": "Anna Olganikida mehmonda. Ketmoqchi edi, lekin kaliti yo'q. Ikkalasi uni birga qidiryapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А́нна, что случи́лось? Что ты и́щешь?",
+    "uz": "Anna, nima bo'ldi? Nimani qidiryapsan?"
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Мой ключ! У́тром он {лежа́л} в су́мке, а сейча́с его́ нет.",
+    "uz": "Kalitimni! Ertalab sumkada yotgan edi, hozir esa yo'q."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Дава́й иска́ть вме́сте. Он не [под] дива́н{ом}?",
+    "uz": "Kel, birga qidiramiz. Divanning tagida emasmi?"
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Нет, [под] дива́н{ом} то́лько поду́шка. [За] кре́сл{ом} то́же нет.",
+    "uz": "Yo'q, divanning tagida faqat yostiq. Kresloning orqasida ham yo'q."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А что там {лежи́т} [на] пол{у́}, [ме́жду] стол{о́м} и стен{о́й}?",
+    "uz": "Anavi yerda, polda, stol bilan devorning orasida nima yotibdi?"
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Э́то твоя́ ру́чка. А где моя́ ку́ртка?",
+    "uz": "Bu ruchkang. Mening kurtkam qani?"
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Она́ {виси́т} [в] шкаф{у́}. Смотри́, [под] ку́ртк{ой} {лежи́т} ключ!",
+    "uz": "U shkafda osilib turibdi. Qara, kurtkaning tagida kalit yotibdi!"
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Вот он! Большо́е спаси́бо, О́льга!",
+    "uz": "Mana u! Katta rahmat, Olga!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Ключ лежи́т, ку́ртка виси́т. Nega ikki xil so'z?",
+    "opts": [
+     "Kalit yotibdi, kurtka ilingan",
+     "Kalit kichik, kurtka katta"
+    ],
+    "a": 0,
+    "why": "Ruslar narsaning holatini aytadi: yotgan narsa лежи́т, ilingan narsa виси́т."
+   },
+   {
+    "q": "Под дива́ном, за кре́слом. Bu shakl qaysi biriga o'xshaydi?",
+    "opts": [
+     "у дру́га (-ning)",
+     "с дру́гом (bilan)"
+    ],
+    "a": 1,
+    "why": "-ом: bu “bilan” shakli. Yangi qo'shimcha yodlash kerak emas."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Bitta “turibdi”, ruschada uchta",
+   "uzbek": {
+    "uz": "Kitob stolda {turibdi}.",
+    "ru": "Кни́га {лежи́т} на столе́.",
+    "note": "Urg'uga e'tibor bering: стои́т “turibdi”, сто́ит esa “narxi ...”."
+   },
+   "text": "O'zbekchada deyarli hammasiga “turibdi” deymiz. Ruslar narsaning holatiga qaraydi. Tik, oyog'ida yoki tagida tursa стои́т: stakan, stul, mashina, hatto yassi tarelka ham. Yotiq bo'lsa лежи́т: kitob, kalit, telefon. Devorda yoki ilgichda bo'lsa виси́т: rasm, kurtka.",
+   "table": {
+    "head": [
+     "Holati",
+     "Bitta",
+     "Ko'p"
+    ],
+    "rows": [
+     [
+      "tik turibdi",
+      "ла́мпа {стои́т}",
+      "ла́мпы {стоя́т}"
+     ],
+     [
+      "yotibdi",
+      "ключ {лежи́т}",
+      "ключи́ {лежа́т}"
+     ],
+     [
+      "osilib turibdi",
+      "карти́на {виси́т}",
+      "карти́ны {вися́т}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "На столе́ {стоя́т} таре́лки.",
+     "uz": "Stolda tarelkalar turibdi."
+    },
+    {
+     "ru": "Телефо́н {лежи́т} на дива́не.",
+     "uz": "Telefon divanda yotibdi."
+    },
+    {
+     "ru": "На стене́ {виси́т} зе́ркало.",
+     "uz": "Devorda ko'zgu osilib turibdi."
+    }
+   ],
+   "warn": "“Кни́га стои́т на столе́” desangiz, kitob tik turgandek ko'rinadi. Tokchada tik terilgan bo'lsa esa to'g'ri: кни́ги стоя́т на по́лке.",
+   "checks": [
+    {
+     "q": "На стене́ ___ краси́вая карти́на.",
+     "opts": [
+      "лежи́т",
+      "виси́т",
+      "стои́т"
+     ],
+     "a": 1,
+     "why": "Rasm devorga ilingan: виси́т."
+    },
+    {
+     "q": "Ва́ши ключи́ ___ на столе́.",
+     "opts": [
+      "стоя́т",
+      "лежи́т",
+      "лежа́т"
+     ],
+     "a": 2,
+     "why": "Kalit yotadi, ular ko'p: лежа́т."
+    }
+   ],
+   "say": {
+    "uz": "Yangi lampa stolda turibdi, telefon esa divanda yotibdi.",
+    "a": "Но́вая ла́мпа стои́т на столе́, а телефо́н лежи́т на дива́не.",
+    "alt": [
+     "На столе́ стои́т но́вая ла́мпа, а телефо́н лежи́т на дива́не.",
+     "На столе́ стои́т но́вая ла́мпа, а на дива́не лежи́т телефо́н.",
+     "Но́вая ла́мпа стои́т на столе́, а на дива́не лежи́т телефо́н."
+    ],
+    "why": "Lampa oyog'ida: стои́т. Telefon yotiq: лежи́т."
+   }
+  },
+  {
+   "title": "Tagida, tepasida, orqasida, oldida",
+   "uzbek": {
+    "uz": "stol{ning tagida}",
+    "ru": "[под] стол{о́м}",
+    "note": "Ikki juftlik: под va над (tagida, tepasida), за va пе́ред (orqasida, oldida). Крова́ть, дверь esa 21-darsdagi соль kabi: крова́тью, две́рью."
+   },
+   "text": "O'zbekchada joy so'zi oxirida turadi, ruschada boshida: под, keyin stol. Yangi shakl yo'q: bu 21- va 29-darslardagi “bilan” shakli, faqat с o'rniga под, над, за, пе́ред turibdi. Oldidagi sifat ham o'sha -ым, -ой: за но́вым до́мом.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "divanning tagida",
+      "[под] дива́н{ом}"
+     ],
+     [
+      "karavotning tepasida",
+      "[над] крова́т{ью}"
+     ],
+     [
+      "yangi uyning orqasida",
+      "[за] но́в{ым} до́м{ом}"
+     ],
+     [
+      "maktabning oldida",
+      "[пе́ред] шко́л{ой}"
+     ],
+     [
+      "sizning oldingizda",
+      "[пе́ред] в{а́ми}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ко́шка спит [под] стол{о́м}.",
+     "uz": "Mushuk stolning tagida uxlayapti."
+    },
+    {
+     "ru": "[Над] стол{о́м} виси́т ла́мпа.",
+     "uz": "Stolning tepasida lampa osilib turibdi."
+    },
+    {
+     "ru": "[За] на́ш{им} до́м{ом} есть река́.",
+     "uz": "Uyimizning orqasida daryo bor."
+    }
+   ],
+   "warn": "“Stolning” deganga qarab “под стола́” demang. “Под стол” ham bo'lmaydi: qayerda? savoliga faqat под столо́м.",
+   "checks": [
+    {
+     "q": "Соба́ка спит под ___.",
+     "opts": [
+      "дива́на",
+      "дива́н",
+      "дива́ном"
+     ],
+     "a": 2,
+     "why": "под + “bilan” shakli: дива́ном."
+    },
+    {
+     "q": "“Bankning oldida” qanday bo'ladi?",
+     "opts": [
+      "пе́ред ба́нком",
+      "за ба́нком",
+      "пе́ред ба́нка"
+     ],
+     "a": 0,
+     "why": "Oldida = пе́ред, keyin -ом. За ба́нком “bankning orqasida”."
+    }
+   ],
+   "say": {
+    "uz": "Mening eski mashinam katta uyning orqasida turibdi.",
+    "a": "Моя́ ста́рая маши́на стои́т за больши́м до́мом.",
+    "alt": [
+     "За больши́м до́мом стои́т моя́ ста́рая маши́на.",
+     "Моя́ ста́рая маши́на за больши́м до́мом."
+    ],
+    "why": "Mashina g'ildiragida: стои́т. Orqasida: за больши́м до́мом."
+   }
+  },
+  {
+   "title": "O'rtasida va yonida: ме́жду, ря́дом с",
+   "uzbek": {
+    "uz": "bank bilan dorixona {o'rtasida}",
+    "ru": "[ме́жду] ба́нк{ом} и апте́к{ой}",
+    "note": "O'zbekchada ham “bilan” deyapmiz, eslab qolish oson."
+   },
+   "text": "“O'rtasida” deganda ikki narsa aytiladi va ikkalasi ham “bilan” shaklida turadi, orasida и. “Yonida” = ря́дом с, u ham xuddi shu shakl. Suhbatdosh joyni bilsa, 14-darsdagidek yolg'iz ря́дом yetadi: Апте́ка ря́дом.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "maktab bilan park o'rtasida",
+      "[ме́жду] шко́л{ой} и па́рк{ом}"
+     ],
+     [
+      "divan bilan devor o'rtasida",
+      "[ме́жду] дива́н{ом} и стен{о́й}"
+     ],
+     [
+      "bekatning yonida",
+      "[ря́дом с] остано́вк{ой}"
+     ],
+     [
+      "yangi do'konning yonida",
+      "[ря́дом с] но́в{ым} магази́н{ом}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Стол стои́т [ме́жду] окн{о́м} и две́р{ью}.",
+     "uz": "Stol deraza bilan eshik o'rtasida turibdi."
+    },
+    {
+     "ru": "Я живу́ [ря́дом с] больни́ц{ей}.",
+     "uz": "Men shifoxonaning yonida yashayman."
+    }
+   ],
+   "warn": "“Ме́жду ба́нком и апте́ка” xato: ikkinchi so'z ham o'zgaradi. “Ря́дом ба́нка” ham xato: с tushib qolgan.",
+   "checks": [
+    {
+     "q": "Кафе́ нахо́дится ме́жду теа́тром и ___.",
+     "opts": [
+      "гости́ница",
+      "гости́ницей",
+      "гости́ницы"
+     ],
+     "a": 1,
+     "why": "Ikkalasi ham “bilan” shaklida: теа́тром и гости́ницей."
+    },
+    {
+     "q": "Мы рабо́таем ря́дом ___.",
+     "opts": [
+      "с вокза́лом",
+      "вокза́ла",
+      "от вокза́ла"
+     ],
+     "a": 0,
+     "why": "ря́дом с + “bilan” shakli."
+    }
+   ],
+   "say": {
+    "uz": "Bizning shifoxonamiz eski park bilan daryo o'rtasida joylashgan.",
+    "a": "На́ша больни́ца нахо́дится ме́жду ста́рым па́рком и реко́й.",
+    "alt": [
+     "На́ша больни́ца нахо́дится ме́жду реко́й и ста́рым па́рком.",
+     "На́ша больни́ца ме́жду ста́рым па́рком и реко́й.",
+     "На́ша больни́ца ме́жду реко́й и ста́рым па́рком.",
+     "Ме́жду ста́рым па́рком и реко́й нахо́дится на́ша больни́ца.",
+     "На́ша больни́ца стои́т ме́жду ста́рым па́рком и реко́й."
+    ],
+    "why": "Ikkalasi o'zgaradi: ста́рым па́рком и реко́й."
+   }
+  },
+  {
+   "title": "Qarshisida, yaqinida: напро́тив, о́коло",
+   "uzbek": {
+    "uz": "bank{ning qarshisida}",
+    "ru": "[напро́тив] ба́нк{а}",
+    "note": "Bu guruhda o'zbekchadagi “-ning” to'g'ri yordam beradi."
+   },
+   "text": "Bu so'zlardan keyin 27-darsdagi “-ning” shakli keladi. Напро́тив va о́коло ning o'zi yetadi. Недалеко́, спра́ва, сле́ва ga esa от ham kerak: недалеко́ от ба́нка. О́коло vaqt va son bilan “taxminan” degani: о́коло ча́са.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "uyimizning qarshisida",
+      "[напро́тив] на́ш{его} до́м{а}"
+     ],
+     [
+      "maktabning yaqinida",
+      "[о́коло] шко́л{ы}"
+     ],
+     [
+      "daryodan uzoq emas",
+      "[недалеко́ от] рек{и́}"
+     ],
+     [
+      "kirishning o'ng tomonida",
+      "[спра́ва от] вхо́д{а}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Парко́вка [напро́тив] больни́ц{ы}.",
+     "uz": "Avtoturargoh shifoxonaning qarshisida."
+    },
+    {
+     "ru": "Я жду тебя́ [о́коло] метро́.",
+     "uz": "Men seni metroning yonida kutyapman."
+    },
+    {
+     "ru": "Ка́сса [сле́ва от] вхо́д{а}.",
+     "uz": "Kassa kirishning chap tomonida."
+    }
+   ],
+   "warn": "“О́коло с до́мом” xato: bu so'zlardan с faqat ря́дом ga kerak. Ря́дом с до́мом, lekin о́коло до́ма.",
+   "checks": [
+    {
+     "q": "Банк напро́тив ___.",
+     "opts": [
+      "больши́м ры́нком",
+      "большо́го ры́нка",
+      "большо́му ры́нку"
+     ],
+     "a": 1,
+     "why": "напро́тив + “-ning” shakli: большо́го ры́нка."
+    },
+    {
+     "q": "Скаме́йка стои́т ___ па́мятника.",
+     "opts": [
+      "ря́дом с",
+      "пе́ред",
+      "о́коло"
+     ],
+     "a": 2,
+     "why": "па́мятника “-ning” shaklida, demak о́коло. Ря́дом с va пе́ред -ом talab qiladi."
+    }
+   ],
+   "say": {
+    "uz": "Bizning ofisimiz yangi mehmonxonadan uzoq emas.",
+    "a": "Наш о́фис нахо́дится недалеко́ от но́вой гости́ницы.",
+    "alt": [
+     "Наш о́фис недалеко́ от но́вой гости́ницы.",
+     "Недалеко́ от но́вой гости́ницы нахо́дится наш о́фис.",
+     "Наш о́фис нахо́дится о́коло но́вой гости́ницы.",
+     "Наш о́фис о́коло но́вой гости́ницы."
+    ],
+    "why": "недалеко́ от + “-ning” shakli: но́вой гости́ницы."
+   }
+  },
+  {
+   "title": "Maxsus “-da”: в шкафу́, на полу́",
+   "uzbek": {
+    "uz": "shkaf{da}, pol{da}",
+    "ru": "[в] шкаф{у́}, [на] пол{у́}",
+    "note": "Urg'u doim oxirgi -у́ da."
+   },
+   "text": "Bir necha qisqa so'z “-da” ma'nosida -е emas, -у́ oladi. Ular kam: jadvaldagi beshtasi va sizga tanish в про́шлом году́. Oldidagi sifat odatdagidek -ом oladi: в большо́м шкафу́. “Haqida” desangiz esa -е qoladi: о шка́фе.",
+   "table": {
+    "head": [
+     "Nima?",
+     "Qayerda?"
+    ],
+    "rows": [
+     [
+      "шкаф",
+      "[в] шкаф{у́}"
+     ],
+     [
+      "пол",
+      "[на] пол{у́}"
+     ],
+     [
+      "у́гол",
+      "[в] угл{у́}"
+     ],
+     [
+      "сад",
+      "[в] сад{у́}"
+     ],
+     [
+      "мост",
+      "[на] мост{у́}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ва́ше полоте́нце [в] шкаф{у́}.",
+     "uz": "Sochig'ingiz shkafda."
+    },
+    {
+     "ru": "Де́ти сидя́т [на] пол{у́}.",
+     "uz": "Bolalar polda o'tiribdi."
+    }
+   ],
+   "warn": "“На по́ле” demang: bu “dalada” degan boshqa so'z. Polda = на полу́.",
+   "checks": [
+    {
+     "q": "Ла́мпа стои́т в ___.",
+     "opts": [
+      "у́гле",
+      "углу́",
+      "у́гол"
+     ],
+     "a": 1,
+     "why": "у́гол → в углу́, o'rtadagi о tushib qoladi."
+    },
+    {
+     "q": "Ба́бушка сейча́с в ___.",
+     "opts": [
+      "саду́",
+      "са́де",
+      "сад"
+     ],
+     "a": 0,
+     "why": "сад → в саду́."
+    }
+   ],
+   "say": {
+    "uz": "Eski sumkam shkafda, polda yotibdi.",
+    "a": "Моя́ ста́рая су́мка лежи́т в шкафу́ на полу́.",
+    "alt": [
+     "Моя́ ста́рая су́мка лежи́т на полу́ в шкафу́.",
+     "Моя́ ста́рая су́мка в шкафу́ на полу́.",
+     "Моя́ ста́рая су́мка в шкафу́, лежи́т на полу́.",
+     "В шкафу́ на полу́ лежи́т моя́ ста́рая су́мка.",
+     "Ста́рая су́мка лежи́т в шкафу́ на полу́."
+    ],
+    "why": "шкаф → в шкафу́, пол → на полу́."
+   }
+  }
+ ],
+ "sets": [
+  "Turibdi, qidiramiz",
+  "Qayerda aniq",
+  "Uydagi narsalar",
+  "Shaharda"
+ ],
+ "words": [
+  {
+   "ru": "стоя́ть",
+   "uz": "turmoq (tik)",
+   "g": "v",
+   "form": "я стою́, он стои́т, они́ стоя́т",
+   "set": 1,
+   "ex": {
+    "ru": "Маши́на {стои́т} во дворе́.",
+    "uz": "Mashina hovlida turibdi."
+   }
+  },
+  {
+   "ru": "висе́ть",
+   "uz": "osilib turmoq",
+   "g": "v",
+   "form": "он виси́т, они́ вися́т",
+   "set": 1,
+   "ex": {
+    "ru": "Ку́ртка {виси́т} [в] шкаф{у́}.",
+    "uz": "Kurtka shkafda osilib turibdi."
+   }
+  },
+  {
+   "ru": "иска́ть",
+   "uz": "qidirmoq",
+   "g": "v",
+   "form": "я ищу́, он и́щет",
+   "set": 1,
+   "ex": {
+    "ru": "Я ищу́ телефо́н.",
+    "uz": "Men telefonimni qidiryapman."
+   }
+  },
+  {
+   "ru": "оста́вить",
+   "uz": "qoldirmoq (bir marta)",
+   "g": "v",
+   "form": "я оста́влю, он оста́вил; jufti оставля́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Я оста́вил ключ до́ма.",
+    "uz": "Kalitni uyda qoldiribman."
+   }
+  },
+  {
+   "ru": "спря́тать",
+   "uz": "yashirib qo'ymoq (bir marta)",
+   "g": "v",
+   "form": "я спря́чу, он спря́тал; jufti пря́тать",
+   "set": 1,
+   "ex": {
+    "ru": "Кто спря́тал мой телефо́н?",
+    "uz": "Telefonimni kim yashirib qo'ydi?"
+   }
+  },
+  {
+   "ru": "по́лка",
+   "uz": "tokcha, javon",
+   "g": "f",
+   "form": "на по́лке",
+   "set": 1,
+   "ex": {
+    "ru": "Кни́ги {стоя́т} на по́лке.",
+    "uz": "Kitoblar tokchada turibdi."
+   }
+  },
+  {
+   "ru": "под",
+   "uz": "tagida",
+   "g": "-",
+   "form": "[под] стол{о́м}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой рюкза́к [под] стол{о́м}.",
+    "uz": "Ryukzagim stolning tagida."
+   }
+  },
+  {
+   "ru": "над",
+   "uz": "tepasida",
+   "g": "-",
+   "form": "[над] стол{о́м}",
+   "set": 2,
+   "ex": {
+    "ru": "[Над] дива́н{ом} виси́т карти́на.",
+    "uz": "Divanning tepasida rasm osilib turibdi."
+   }
+  },
+  {
+   "ru": "за",
+   "uz": "orqasida",
+   "g": "-",
+   "form": "[за] до́м{ом}",
+   "set": 2,
+   "ex": {
+    "ru": "Гара́ж [за] до́м{ом}.",
+    "uz": "Garaj uyning orqasida."
+   }
+  },
+  {
+   "ru": "пе́ред",
+   "uz": "oldida",
+   "g": "-",
+   "form": "[пе́ред] до́м{ом}",
+   "set": 2,
+   "ex": {
+    "ru": "Встре́тимся [пе́ред] теа́тр{ом}!",
+    "uz": "Teatrning oldida uchrashamiz!"
+   }
+  },
+  {
+   "ru": "ме́жду",
+   "uz": "orasida, o'rtasida",
+   "g": "-",
+   "form": "[ме́жду] до́м{ом} и шко́л{ой}",
+   "set": 2,
+   "ex": {
+    "ru": "Апте́ка [ме́жду] ба́нк{ом} и по́чт{ой}.",
+    "uz": "Dorixona bank bilan pochta orasida."
+   }
+  },
+  {
+   "ru": "о́коло",
+   "uz": "yonida; taxminan",
+   "g": "-",
+   "form": "[о́коло] до́м{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Авто́бус стои́т [о́коло] шко́л{ы}.",
+    "uz": "Avtobus maktabning yonida turibdi."
+   }
+  },
+  {
+   "ru": "напро́тив",
+   "uz": "qarshisida",
+   "g": "-",
+   "form": "[напро́тив] до́м{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Кафе́ [напро́тив] на́ш{его} о́фис{а}.",
+    "uz": "Kafe ofisimizning qarshisida."
+   }
+  },
+  {
+   "ru": "недалеко́",
+   "uz": "uzoq emas",
+   "g": "-",
+   "form": "[недалеко́ от] до́м{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Я живу́ [недалеко́ от] це́нтр{а}.",
+    "uz": "Men markazdan uzoq bo'lmagan joyda yashayman."
+   }
+  },
+  {
+   "ru": "я́щик",
+   "uz": "tortma, quti",
+   "g": "m",
+   "form": "в я́щике, в я́щик",
+   "set": 3,
+   "ex": {
+    "ru": "Докуме́нты {лежа́т} в я́щике.",
+    "uz": "Hujjatlar tortmada yotibdi."
+   }
+  },
+  {
+   "ru": "у́гол",
+   "uz": "burchak",
+   "g": "m",
+   "form": "[в] угл{у́}",
+   "set": 3,
+   "ex": {
+    "ru": "Кре́сло стои́т [в] угл{у́}.",
+    "uz": "Kreslo burchakda turibdi."
+   }
+  },
+  {
+   "ru": "ла́мпа",
+   "uz": "lampa",
+   "g": "f",
+   "form": "[под] ла́мп{ой}",
+   "set": 3,
+   "ex": {
+    "ru": "Ла́мпа не рабо́тает.",
+    "uz": "Lampa ishlamayapti."
+   }
+  },
+  {
+   "ru": "розе́тка",
+   "uz": "rozetka",
+   "g": "f",
+   "form": "[о́коло] розе́тк{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Где здесь розе́тка?",
+    "uz": "Bu yerda rozetka qayerda?"
+   }
+  },
+  {
+   "ru": "полоте́нце",
+   "uz": "sochiq",
+   "g": "n",
+   "form": "полоте́нца (ko'p)",
+   "set": 3,
+   "ex": {
+    "ru": "Да́йте, пожа́луйста, чи́стое полоте́нце.",
+    "uz": "Toza sochiq bering, iltimos."
+   }
+  },
+  {
+   "ru": "поду́шка",
+   "uz": "yostiq",
+   "g": "f",
+   "form": "[под] поду́шк{ой}",
+   "set": 3,
+   "ex": {
+    "ru": "Кака́я удо́бная поду́шка!",
+    "uz": "Qanday qulay yostiq!"
+   }
+  },
+  {
+   "ru": "мост",
+   "uz": "ko'prik",
+   "g": "m",
+   "form": "[на] мост{у́}, [за] мост{о́м}",
+   "set": 4,
+   "ex": {
+    "ru": "Мы стои́м [на] мост{у́}.",
+    "uz": "Biz ko'prikda turibmiz."
+   }
+  },
+  {
+   "ru": "река́",
+   "uz": "daryo",
+   "g": "f",
+   "form": "ре́ки; [за] рек{о́й}",
+   "set": 4,
+   "ex": {
+    "ru": "Дом стои́т [о́коло] рек{и́}.",
+    "uz": "Uy daryoning yonida turibdi."
+   }
+  },
+  {
+   "ru": "о́зеро",
+   "uz": "ko'l",
+   "g": "n",
+   "form": "озёра; [о́коло] о́зер{а}",
+   "set": 4,
+   "ex": {
+    "ru": "Мы отдыха́ли на о́зере.",
+    "uz": "Biz ko'lda dam oldik."
+   }
+  },
+  {
+   "ru": "гора́",
+   "uz": "tog'",
+   "g": "f",
+   "form": "го́ры; [за] гор{о́й}",
+   "set": 4,
+   "ex": {
+    "ru": "Кака́я высо́кая гора́!",
+    "uz": "Qanday baland tog'!"
+   }
+  },
+  {
+   "ru": "де́рево",
+   "uz": "daraxt",
+   "g": "n",
+   "form": "дере́вья; [под] де́рев{ом}",
+   "set": 4,
+   "ex": {
+    "ru": "Ба́бушка сиди́т [под] де́рев{ом}.",
+    "uz": "Buvim daraxtning tagida o'tiribdi."
+   }
+  },
+  {
+   "ru": "па́мятник",
+   "uz": "haykal",
+   "g": "m",
+   "form": "[пе́ред] па́мятник{ом}",
+   "set": 4,
+   "ex": {
+    "ru": "На пло́щади стои́т па́мятник.",
+    "uz": "Maydonda haykal turibdi."
+   }
+  },
+  {
+   "ru": "парко́вка",
+   "uz": "avtoturargoh",
+   "g": "f",
+   "form": "на парко́вке",
+   "set": 4,
+   "ex": {
+    "ru": "Парко́вка [за] магази́н{ом}.",
+    "uz": "Avtoturargoh do'konning orqasida."
+   }
+  },
+  {
+   "ru": "скаме́йка",
+   "uz": "o'rindiq, skameyka",
+   "g": "f",
+   "form": "на скаме́йке",
+   "set": 4,
+   "ex": {
+    "ru": "Мы сиде́ли на скаме́йке.",
+    "uz": "Biz o'rindiqda o'tirdik."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Holat va joy",
+   "desc": "Avval narsani ko'z oldingizga keltiring, keyin so'z oxiriga qarang.",
+   "items": [
+    {
+     "q": "Полоте́нце ___ на стене́ в ва́нной.",
+     "opts": [
+      "лежи́т",
+      "виси́т",
+      "стои́т"
+     ],
+     "a": 1,
+     "why": "Sochiq devorda ilingan: виси́т."
+    },
+    {
+     "q": "Больша́я маши́на ___ пе́ред на́шим до́мом.",
+     "opts": [
+      "стои́т",
+      "лежи́т",
+      "виси́т"
+     ],
+     "a": 0,
+     "why": "Mashina g'ildiragida turadi: стои́т."
+    },
+    {
+     "q": "Ко́шка лю́бит спать под ___.",
+     "opts": [
+      "крова́ть",
+      "крова́ти",
+      "крова́тью"
+     ],
+     "a": 2,
+     "why": "под + “bilan” shakli. Крова́ть ham соль kabi: крова́тью."
+    },
+    {
+     "q": "Апте́ка нахо́дится ___ ба́нком и по́чтой.",
+     "opts": [
+      "о́коло",
+      "ме́жду",
+      "напро́тив"
+     ],
+     "a": 1,
+     "why": "Ikki narsa va -ом, -ой: ме́жду."
+    },
+    {
+     "q": "Дава́йте встре́тимся ___ ста́рого теа́тра.",
+     "opts": [
+      "пе́ред",
+      "за",
+      "о́коло"
+     ],
+     "a": 2,
+     "why": "ста́рого теа́тра “-ning” shaklida: о́коло."
+    },
+    {
+     "q": "На́ши друзья́ стоя́т на ___.",
+     "opts": [
+      "мосту́",
+      "мо́сте",
+      "мост"
+     ],
+     "a": 0,
+     "why": "мост → на мосту́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "За на́шим до́м___ есть ма́ленький парк.",
+     "a": "ом",
+     "full": "За на́шим до́мом есть ма́ленький парк.",
+     "why": "за + “bilan” shakli: до́мом."
+    },
+    {
+     "q": "Мы сиде́ли под ста́р___ де́ревом.",
+     "a": "ым",
+     "full": "Мы сиде́ли под ста́рым де́ревом.",
+     "why": "Oldidagi sifat -ым, ot -ом: 29-darsdagidek."
+    },
+    {
+     "q": "Поликли́ника напро́тив шко́л___.",
+     "a": "ы",
+     "full": "Поликли́ника напро́тив шко́лы.",
+     "why": "напро́тив + “-ning” shakli: шко́лы."
+    },
+    {
+     "q": "Что там лежи́т на пол___?",
+     "a": "у́",
+     "full": "Что там лежи́т на полу́?",
+     "why": "пол → на полу́."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Boshqacha ayting",
+   "desc": "Yangi boshlanish yoki qavsdagi so'z bilan gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Стол стои́т под карти́ной. → Карти́на виси́т ...",
+     "uz": "Rasm stolning tepasida osilib turibdi.",
+     "a": "Карти́на виси́т над столо́м.",
+     "alt": [
+      "Над столо́м виси́т карти́на."
+     ],
+     "why": "Tagida ↔ tepasida: над столо́м."
+    },
+    {
+     "q": "Шко́ла нахо́дится напро́тив ба́нка. (ря́дом)",
+     "uz": "Maktab bankning yonida joylashgan.",
+     "a": "Шко́ла нахо́дится ря́дом с ба́нком.",
+     "alt": [
+      "Шко́ла ря́дом с ба́нком.",
+      "Ря́дом с ба́нком нахо́дится шко́ла."
+     ],
+     "why": "напро́тив ба́нка, lekin ря́дом с ба́нком."
+    },
+    {
+     "q": "Спра́ва парк, сле́ва музе́й. → Мы стои́м ме́жду ...",
+     "uz": "Biz park bilan muzey o'rtasida turibmiz.",
+     "a": "Мы стои́м ме́жду па́рком и музе́ем.",
+     "alt": [
+      "Мы стои́м ме́жду музе́ем и па́рком."
+     ],
+     "why": "Ikkala so'z ham o'zgaradi: па́рком и музе́ем."
+    },
+    {
+     "q": "Ру́чка лежи́т на столе́. (пол)",
+     "uz": "Ruchka polda yotibdi.",
+     "a": "Ру́чка лежи́т на полу́.",
+     "alt": [
+      "На полу́ лежи́т ру́чка."
+     ],
+     "why": "стол → на столе́, пол esa → на полу́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kalitlarim qayerda yotganini bilmayman.",
+     "a": "Я не зна́ю, где лежа́т мои́ ключи́.",
+     "alt": [
+      "Я не зна́ю, где мои́ ключи́ лежа́т."
+     ],
+     "extra": [
+      "лежи́т"
+     ],
+     "why": "ключи́ ko'p: лежа́т."
+    },
+    {
+     "uz": "Daryoning orqasida baland tog' bor.",
+     "a": "За реко́й есть высо́кая гора́.",
+     "alt": [],
+     "extra": [
+      "реки́"
+     ],
+     "why": "за + “bilan” shakli: реко́й."
+    },
+    {
+     "uz": "Divan bilan kreslo o'rtasida nima turibdi?",
+     "a": "Что стои́т ме́жду дива́ном и кре́слом?",
+     "alt": [
+      "Что ме́жду дива́ном и кре́слом стои́т?",
+      "Что стои́т ме́жду кре́слом и дива́ном?"
+     ],
+     "extra": [
+      "кре́сло"
+     ],
+     "why": "Ikkalasi ham o'zgaradi: дива́ном и кре́слом."
+    },
+    {
+     "uz": "Avtoturargoh mehmonxonaning orqasida joylashgan.",
+     "a": "Парко́вка нахо́дится за гости́ницей.",
+     "alt": [
+      "За гости́ницей нахо́дится парко́вка."
+     ],
+     "extra": [
+      "гости́ницы"
+     ],
+     "why": "за гости́ницей: “bilan” shakli."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Твоё полоте́нце виси́т в ва́нной.",
+     "uz": "Sochig'ing vannaxonada osilib turibdi.",
+     "alt": []
+    },
+    {
+     "a": "Подожди́те меня́ пе́ред вхо́дом.",
+     "uz": "Meni kirish oldida kutib turing.",
+     "alt": []
+    },
+    {
+     "a": "На́ша кварти́ра над магази́ном.",
+     "uz": "Kvartiramiz do'konning tepasida.",
+     "alt": []
+    },
+    {
+     "a": "Скаме́йка стои́т в саду́, под де́ревом.",
+     "uz": "O'rindiq bog'da, daraxtning tagida turibdi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men sizni haykalning oldida kutyapman.",
+     "a": "Я жду вас пе́ред па́мятником.",
+     "alt": [
+      "Я вас жду пе́ред па́мятником.",
+      "Жду вас пе́ред па́мятником.",
+      "Я жду вас о́коло па́мятника.",
+      "Я жду вас у па́мятника.",
+      "Я жду вас ря́дом с па́мятником.",
+      "Я вас жду о́коло па́мятника.",
+      "Я вас жду у па́мятника."
+     ],
+     "why": "Oldida: пе́ред па́мятником. О́коло па́мятника ham tushunarli."
+    },
+    {
+     "uz": "Telefoning yostiqning tagida yotibdi.",
+     "a": "Твой телефо́н лежи́т под поду́шкой.",
+     "alt": [
+      "Телефо́н лежи́т под поду́шкой.",
+      "Твой телефо́н под поду́шкой.",
+      "Под поду́шкой лежи́т твой телефо́н."
+     ],
+     "why": "Telefon yotiq: лежи́т. Tagida: под поду́шкой."
+    },
+    {
+     "uz": "Bolalar daryoning yonida o'ynayapti.",
+     "a": "Де́ти игра́ют о́коло реки́.",
+     "alt": [
+      "Де́ти игра́ют у реки́.",
+      "Де́ти игра́ют ря́дом с реко́й.",
+      "Де́ти сейча́с игра́ют о́коло реки́.",
+      "О́коло реки́ игра́ют де́ти."
+     ],
+     "why": "о́коло реки́ yoki ря́дом с реко́й: ikkalasi to'g'ri, oxiri har xil."
+    },
+    {
+     "uz": "Rozetka shkafning orqasida.",
+     "a": "Розе́тка за шка́фом.",
+     "alt": [
+      "Розе́тка нахо́дится за шка́фом.",
+      "За шка́фом розе́тка.",
+      "За шка́фом есть розе́тка."
+     ],
+     "why": "Orqasida: за шка́фом. -у́ faqat “-da” da: в шкафу́."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-32-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Bizning shahrimizda ko'priklar ko'p.",
+     "a": "В на́шем го́роде мно́го мосто́в.",
+     "alt": [
+      "У нас в го́роде мно́го мосто́в.",
+      "Мно́го мосто́в в на́шем го́роде."
+     ],
+     "why": "31-dars: мно́го мосто́в. 25-dars: в на́шем го́роде."
+    },
+    {
+     "uz": "Kecha men kalitimni yo'qotib qo'ydim.",
+     "a": "Вчера́ я потеря́л ключ.",
+     "alt": [
+      "Вчера́ я потеря́ла ключ.",
+      "Вчера́ я потеря́л мой ключ.",
+      "Вчера́ я потеря́ла мой ключ.",
+      "Я вчера́ потеря́л ключ.",
+      "Я вчера́ потеря́ла ключ.",
+      "Я потеря́л ключ вчера́.",
+      "Я потеря́ла ключ вчера́.",
+      "Вчера́ я потеря́л свой ключ.",
+      "Вчера́ я потеря́ла свой ключ."
+     ],
+     "why": "11- va 23-dars: потеря́л, ayol aytsa потеря́ла."
+    },
+    {
+     "uz": "Olga allaqachon ketdi, lekin soyabonini qoldirdi.",
+     "a": "О́льга уже́ ушла́, но оста́вила зонт.",
+     "alt": [
+      "О́льга уже́ ушла́, но зонт оста́вила.",
+      "О́льга ушла́, но оста́вила зонт.",
+      "О́льга уже́ уе́хала, но оста́вила зонт.",
+      "О́льга уже́ ушла́, но оста́вила свой зонт."
+     ],
+     "why": "32-dars: ушла́ = ketdi, endi bu yerda yo'q."
+    },
+    {
+     "uz": "Bu eng baland tog'.",
+     "a": "Э́то са́мая высо́кая гора́.",
+     "alt": [
+      "Э́та гора́ са́мая высо́кая."
+     ],
+     "why": "26-dars: eng = са́мая, гора́ = она́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Ключ {лежи́т} [под] кре́сл{ом}.",
+     "uz": "Kalit kresloning tagida yotibdi.",
+     "add": "nima qayerda yotibdi?",
+     "alt": [
+      "Ключ под кре́слом.",
+      "Под кре́слом лежи́т ключ."
+     ]
+    },
+    {
+     "ru": "Твой ключ {лежи́т} [под] кре́сл{ом}.",
+     "uz": "Kaliting kresloning tagida yotibdi.",
+     "add": "kimning kaliti? (sening)",
+     "alt": [
+      "Твой ключ под кре́слом.",
+      "Под кре́слом лежи́т твой ключ."
+     ]
+    },
+    {
+     "ru": "Твой ключ {лежи́т} [под] кре́сл{ом}, [ря́дом с] су́мк{ой}.",
+     "uz": "Kaliting kresloning tagida, sumkaning yonida yotibdi.",
+     "add": "aniqroq qayerda? (sumkaning yonida)",
+     "alt": [
+      "Твой ключ лежи́т ря́дом с су́мкой, под кре́слом.",
+      "Твой ключ под кре́слом, ря́дом с су́мкой."
+     ]
+    },
+    {
+     "ru": "Твой ключ {лежи́т} [под] кре́сл{ом}, [ря́дом с] чёрн{ой} су́мк{ой}.",
+     "uz": "Kaliting kresloning tagida, qora sumkaning yonida yotibdi.",
+     "add": "qaysi sumka? (qora)",
+     "alt": [
+      "Твой ключ лежи́т ря́дом с чёрной су́мкой, под кре́слом.",
+      "Твой ключ под кре́слом, ря́дом с чёрной су́мкой."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я живу́ в но́вом до́ме.",
+     "uz": "Men yangi uyda yashayman.",
+     "add": "qanaqa uyda yashaysiz?",
+     "alt": [
+      "Живу́ в но́вом до́ме."
+     ]
+    },
+    {
+     "ru": "Я живу́ в но́вом до́ме [ря́дом с] па́рк{ом}.",
+     "uz": "Men parkning yonidagi yangi uyda yashayman.",
+     "add": "nimaning yonida? (park)",
+     "alt": [
+      "Я живу́ ря́дом с па́рком в но́вом до́ме."
+     ]
+    },
+    {
+     "ru": "Сейча́с я живу́ в но́вом до́ме [ря́дом с] па́рк{ом}.",
+     "uz": "Hozir men parkning yonidagi yangi uyda yashayman.",
+     "add": "qachon? (hozir)",
+     "alt": [
+      "Я сейча́с живу́ в но́вом до́ме ря́дом с па́рком.",
+      "Сейча́с я живу́ ря́дом с па́рком в но́вом до́ме."
+     ]
+    },
+    {
+     "ru": "Сейча́с я живу́ в но́вом до́ме [ря́дом с] па́рк{ом}, [напро́тив] шко́л{ы}.",
+     "uz": "Hozir men parkning yonidagi, maktabning qarshisidagi yangi uyda yashayman.",
+     "add": "yana nimaning qarshisida? (maktab)",
+     "alt": [
+      "Я сейча́с живу́ в но́вом до́ме ря́дом с па́рком, напро́тив шко́лы.",
+      "Сейча́с я живу́ в но́вом до́ме напро́тив шко́лы, ря́дом с па́рком."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Маши́на {стои́т} [за] до́м{ом}.",
+     "uz": "Mashina uyning orqasida turibdi.",
+     "add": "nima qayerda turibdi?",
+     "alt": [
+      "За до́мом стои́т маши́на.",
+      "Маши́на за до́мом."
+     ]
+    },
+    {
+     "ru": "Моя́ маши́на {стои́т} [за] до́м{ом}.",
+     "uz": "Mashinam uyning orqasida turibdi.",
+     "add": "kimning mashinasi? (mening)",
+     "alt": [
+      "За до́мом стои́т моя́ маши́на.",
+      "Моя́ маши́на за до́мом."
+     ]
+    },
+    {
+     "ru": "Моя́ маши́на всегда́ {стои́т} [за] до́м{ом}.",
+     "uz": "Mashinam doim uyning orqasida turadi.",
+     "add": "qanchalik tez-tez? (doim)",
+     "alt": [
+      "Моя́ маши́на всегда́ за до́мом."
+     ]
+    },
+    {
+     "ru": "Моя́ маши́на всегда́ {стои́т} [за] до́м{ом}, потому́ что [пе́ред] до́м{ом} нет ме́ста.",
+     "uz": "Mashinam doim uyning orqasida turadi, chunki uyning oldida joy yo'q.",
+     "add": "nega? (uyning oldida joy yo'q)",
+     "alt": [
+      "Моя́ маши́на всегда́ стои́т за до́мом, потому́ что нет ме́ста пе́ред до́мом.",
+      "Моя́ маши́на всегда́ за до́мом, потому́ что пе́ред до́мом нет ме́ста."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Где вы живёте и что нахо́дится ря́дом?",
+   "uz": "Qayerda yashaysiz va yoningizda nima bor?",
+   "frame": "Мой дом нахо́дится ря́дом с ___.",
+   "hints": [
+    "больши́м па́рком",
+    "ста́рым ры́нком",
+    "реко́й",
+    "вокза́лом"
+   ],
+   "must": [
+    "ряд"
+   ]
+  },
+  {
+   "ask": "Что стои́т и виси́т в ва́шей ко́мнате?",
+   "uz": "Xonangizda nima turibdi, nima osilib turibdi?",
+   "frame": "В мое́й ко́мнате ___.",
+   "hints": [
+    "стои́т удо́бный дива́н, а на стене́ виси́т карти́на",
+    "стои́т большо́й шкаф, а над столо́м виси́т зе́ркало"
+   ],
+   "must": [
+    "сто"
+   ]
+  },
+  {
+   "ask": "Где вы и́щете ключ, когда́ его́ нет в су́мке?",
+   "uz": "Kalit sumkangizda bo'lmasa, uni qayerdan qidirasiz?",
+   "frame": "Когда́ ключа́ нет в су́мке, я ищу́ его́ ___.",
+   "hints": [
+    "на полу́ и под дива́ном",
+    "в ку́ртке, кото́рая виси́т в шкафу́",
+    "на по́лке ря́дом с две́рью"
+   ],
+   "must": [
+    "ищу"
+   ]
+  },
+  {
+   "ask": "Где вы обы́чно встреча́етесь с дру́гом?",
+   "uz": "Do'stingiz bilan odatda qayerda uchrashasiz?",
+   "frame": "Мы обы́чно встреча́емся ___.",
+   "hints": [
+    "пе́ред теа́тром, потому́ что э́то удо́бно",
+    "о́коло метро́, потому́ что э́то недалеко́ от на́шего до́ма",
+    "в па́рке, потому́ что там ти́хо"
+   ],
+   "must": [
+    "встреча"
+   ]
+  },
+  {
+   "ask": "Что вы ви́дите, когда́ стои́те о́коло окна́?",
+   "uz": "Deraza yonida turganingizda nimani ko'rasiz?",
+   "frame": "Когда́ я стою́ о́коло окна́, я ви́жу ___.",
+   "hints": [
+    "де́рево пе́ред до́мом",
+    "парко́вку напро́тив магази́на",
+    "шко́лу за па́рком"
+   ],
+   "must": [
+    "вижу"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Annaning onasi Moskvadan mehmonga kelgan. Siz unga shaharni ko'rsatyapsiz.",
+  "you": "Siz: shaharni yaxshi bilasiz, nima qayerdaligini aytasiz.",
+  "bot": "Annaning onasi",
+  "turns": [
+   {
+    "bot": "Како́й краси́вый го́род! А где здесь апте́ка?",
+    "botUz": "Qanday chiroyli shahar! Bu yerda dorixona qayerda?",
+    "task": "Dorixona uzoq emas, bank bilan yangi maktab o'rtasida ekanini ayting.",
+    "a": "Апте́ка недалеко́, ме́жду ба́нком и но́вой шко́лой.",
+    "alt": [
+     "Апте́ка нахо́дится недалеко́, ме́жду ба́нком и но́вой шко́лой.",
+     "Апте́ка нахо́дится ме́жду ба́нком и но́вой шко́лой.",
+     "Апте́ка ме́жду ба́нком и но́вой шко́лой.",
+     "Недалеко́, ме́жду ба́нком и но́вой шко́лой.",
+     "Апте́ка недалеко́, ме́жду но́вой шко́лой и ба́нком.",
+     "Она́ недалеко́, ме́жду ба́нком и но́вой шко́лой.",
+     "Ме́жду ба́нком и но́вой шко́лой."
+    ],
+    "keys": [
+     "между",
+     "банком"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! А что нахо́дится за реко́й?",
+    "botUz": "Rahmat! Daryoning orqasida nima bor?",
+    "task": "Daryoning orqasida eski bozor va yaxshi choyxona borligini ayting.",
+    "a": "За реко́й есть ста́рый ры́нок и хоро́шая чайхана́.",
+    "alt": [
+     "За реко́й нахо́дится ста́рый ры́нок и хоро́шая чайхана́.",
+     "Там ста́рый ры́нок и хоро́шая чайхана́.",
+     "Там есть ста́рый ры́нок и хоро́шая чайхана́.",
+     "За реко́й ста́рый ры́нок и хоро́шая чайхана́.",
+     "Там нахо́дится ста́рый ры́нок и хоро́шая чайхана́.",
+     "Ста́рый ры́нок и хоро́шая чайхана́.",
+     "Там ста́рый база́р и хоро́шая чайхана́."
+    ],
+    "keys": [
+     "рынок|базар",
+     "чайхана"
+    ]
+   },
+   {
+    "bot": "Как интере́сно! Но я немно́го уста́ла. Здесь есть скаме́йка?",
+    "botUz": "Qanday qiziq! Lekin biroz charchadim. Bu yerda o'rindiq bormi?",
+    "task": "Ha, o'rindiq katta daraxtning tagida, haykalning yonida turibdi.",
+    "a": "Да, скаме́йка стои́т под больши́м де́ревом, ря́дом с па́мятником.",
+    "alt": [
+     "Да, она́ стои́т под больши́м де́ревом, ря́дом с па́мятником.",
+     "Да, под больши́м де́ревом, ря́дом с па́мятником.",
+     "Скаме́йка стои́т под больши́м де́ревом, ря́дом с па́мятником.",
+     "Да, есть, под больши́м де́ревом, ря́дом с па́мятником.",
+     "Да, скаме́йка под больши́м де́ревом.",
+     "Да, под де́ревом.",
+     "Да, скаме́йка стои́т под больши́м де́ревом, о́коло па́мятника.",
+     "Да, она́ под больши́м де́ревом, о́коло па́мятника.",
+     "Да, скаме́йка стои́т ря́дом с па́мятником, под больши́м де́ревом."
+    ],
+    "keys": [
+     "под",
+     "деревом"
+    ]
+   },
+   {
+    "bot": "Как хорошо́ здесь сиде́ть! А где мой телефо́н?",
+    "botUz": "Bu yerda o'tirish qanday yaxshi! Telefonim qani?",
+    "task": "Telefoni o'rindiqda, sumkasining tagida yotganini ayting.",
+    "a": "Ваш телефо́н лежи́т на скаме́йке, под су́мкой.",
+    "alt": [
+     "Ваш телефо́н лежи́т на скаме́йке, под ва́шей су́мкой.",
+     "Он лежи́т на скаме́йке, под су́мкой.",
+     "Он лежи́т на скаме́йке, под ва́шей су́мкой.",
+     "Телефо́н лежи́т на скаме́йке, под су́мкой.",
+     "Ваш телефо́н лежи́т под су́мкой на скаме́йке.",
+     "Он лежи́т под су́мкой.",
+     "Ваш телефо́н лежи́т под су́мкой.",
+     "Он на скаме́йке, под су́мкой.",
+     "Телефо́н на скаме́йке, под ва́шей су́мкой."
+    ],
+    "keys": [
+     "сумкой"
+    ]
+   },
+   {
+    "bot": "Большо́е спаси́бо! А где нас ждёт А́нна?",
+    "botUz": "Katta rahmat! Anna bizni qayerda kutyapti?",
+    "task": "Anna sizlarni teatrning oldida, favvoraning yonida kutayotganini ayting.",
+    "a": "А́нна ждёт нас пе́ред теа́тром, о́коло фонта́на.",
+    "alt": [
+     "Она́ ждёт нас пе́ред теа́тром, о́коло фонта́на.",
+     "А́нна ждёт нас пе́ред теа́тром, ря́дом с фонта́ном.",
+     "Она́ ждёт нас пе́ред теа́тром, ря́дом с фонта́ном.",
+     "А́нна ждёт нас о́коло фонта́на, пе́ред теа́тром.",
+     "Пе́ред теа́тром, о́коло фонта́на.",
+     "Пе́ред теа́тром, ря́дом с фонта́ном.",
+     "А́нна ждёт нас пе́ред теа́тром.",
+     "Она́ ждёт нас у теа́тра, о́коло фонта́на."
+    ],
+    "keys": [
+     "театр"
+    ]
+   },
+   {
+    "bot": "А теа́тр далеко́?",
+    "botUz": "Teatr uzoqmi?",
+    "task": "Yo'q, uzoq emasligini va teatr shu ko'prikning orqasida ekanini ayting.",
+    "a": "Нет, недалеко́. Теа́тр нахо́дится за э́тим мосто́м.",
+    "alt": [
+     "Нет, недалеко́. Он нахо́дится за э́тим мосто́м.",
+     "Нет, теа́тр нахо́дится за э́тим мосто́м.",
+     "Нет, он за э́тим мосто́м.",
+     "Нет, недалеко́, за э́тим мосто́м.",
+     "Нет, теа́тр за э́тим мосто́м.",
+     "Нет, недалеко́. Теа́тр за э́тим мосто́м.",
+     "Нет, э́то недалеко́, за э́тим мосто́м."
+    ],
+    "keys": [
+     "мостом"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Uyingiz atrofini va xonangizni tasvirlang: nima qayerda. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Uyingiz qayerda: ря́дом с ..., недалеко́ от ...",
+   "Uyning oldida, orqasida, qarshisida nima bor",
+   "Xonangizda nima turibdi, yotibdi, osilib turibdi",
+   "Kalit yoki telefoningiz doim qayerda yotadi va nega"
+  ],
+  "model": "Здра́вствуйте! Я Али́. Мой дом нахо́дится [недалеко́ от] це́нтр{а}, [ме́жду] па́рк{ом} и шко́л{ой}. [Пе́ред] до́м{ом} {стоя́т} скаме́йки, а [за] до́м{ом} есть ма́ленькая парко́вка. [Напро́тив] на́ш{его} до́м{а} нахо́дится апте́ка, э́то о́чень удо́бно. В мое́й ко́мнате {стои́т} большо́й стол, а [над] стол{о́м} {виси́т} карти́на. [В] угл{у́} {стои́т} ста́рая ла́мпа. Мои́ ключи́ всегда́ {лежа́т} на по́лке, потому́ что ра́ньше я ча́сто их иска́л. А что нахо́дится [ря́дом с] ва́ш{им} до́м{ом}?",
+  "modelUz": "Assalomu alaykum! Men Aliman. Uyim markazdan uzoq emas, park bilan maktab o'rtasida joylashgan. Uyning oldida o'rindiqlar turibdi, orqasida esa kichik avtoturargoh bor. Uyimizning qarshisida dorixona bor, bu juda qulay. Xonamda katta stol turibdi, stolning tepasida esa rasm osilib turibdi. Burchakda eski lampa turibdi. Kalitlarim doim tokchada yotadi, chunki oldin ularni tez-tez qidirardim. Sizning uyingiz yonida nima bor?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Hammasiga стои́т demadingizmi? Kitob va kalit лежи́т, rasm виси́т.",
+   "Под, над, за, пе́ред, ме́жду dan keyin -ом yoki -ой aytdingizmi?",
+   "О́коло va напро́тив dan keyin -а yoki -ы: о́коло до́ма, напро́тив шко́лы."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Газе́та ___ на столе́.",
+   "opts": [
+    "виси́т",
+    "стои́т",
+    "лежи́т"
+   ],
+   "a": 2,
+   "why": "Gazeta yotiq: лежи́т.",
+   "rule": 1
+  },
+  {
+   "q": "В ку́хне ___ но́вый холоди́льник.",
+   "opts": [
+    "стои́т",
+    "лежи́т",
+    "виси́т"
+   ],
+   "a": 0,
+   "why": "Muzlatgich tik turadi: стои́т.",
+   "rule": 1
+  },
+  {
+   "q": "Де́ти игра́ют за ___.",
+   "opts": [
+    "шко́лы",
+    "шко́лой",
+    "шко́ла"
+   ],
+   "a": 1,
+   "why": "за + “bilan” shakli: шко́лой.",
+   "rule": 2
+  },
+  {
+   "q": "“Karavotning tepasida” qanday bo'ladi?",
+   "opts": [
+    "под крова́тью",
+    "пе́ред крова́тью",
+    "над крова́тью"
+   ],
+   "a": 2,
+   "why": "Tepasida = над, tagida = под.",
+   "rule": 2
+  },
+  {
+   "q": "Мой дом стои́т ме́жду реко́й и ___.",
+   "opts": [
+    "па́рком",
+    "па́рка",
+    "парк"
+   ],
+   "a": 0,
+   "why": "Ikkinchi so'z ham “bilan” shaklida: па́рком.",
+   "rule": 3
+  },
+  {
+   "q": "Остано́вка ря́дом ___.",
+   "opts": [
+    "но́вого магази́на",
+    "с но́вым магази́ном",
+    "от но́вого магази́на"
+   ],
+   "a": 1,
+   "why": "ря́дом с + -ым, -ом.",
+   "rule": 3
+  },
+  {
+   "q": "Встре́тимся напро́тив ___.",
+   "opts": [
+    "ста́рой апте́ки",
+    "ста́рой апте́кой",
+    "ста́рую апте́ку"
+   ],
+   "a": 0,
+   "why": "напро́тив + “-ning” shakli: ста́рой апте́ки.",
+   "rule": 4
+  },
+  {
+   "q": "Гости́ница недалеко́ ___.",
+   "opts": [
+    "с вокза́лом",
+    "вокза́лом",
+    "от вокза́ла"
+   ],
+   "a": 2,
+   "why": "недалеко́ от + -а.",
+   "rule": 4
+  },
+  {
+   "q": "Твоя́ руба́шка виси́т в ___.",
+   "opts": [
+    "шка́фом",
+    "шкафу́",
+    "шка́фе"
+   ],
+   "a": 1,
+   "why": "шкаф → в шкафу́.",
+   "rule": 5
+  },
+  {
+   "q": "“Polda” qanday bo'ladi?",
+   "opts": [
+    "на полу́",
+    "на по́ле",
+    "под по́лом"
+   ],
+   "a": 0,
+   "why": "пол → на полу́. На по́ле “dalada” degani.",
+   "rule": 5
+  }
+ ]
+}

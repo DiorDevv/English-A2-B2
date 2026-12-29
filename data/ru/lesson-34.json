@@ -1,0 +1,1684 @@
+{
+ "id": 34,
+ "level": "A2",
+ "title": "Вошёл, вы́шел, перешёл",
+ "uz": "Kirdi, chiqdi, o'tdi",
+ "minutes": 45,
+ "goals": [
+  "Yo'lni bosqichma-bosqich tushuntirasiz: chiqasiz, borasiz, burilasiz, kirasiz",
+  "Metro va idorada yo'l so'raysiz va javobni tushunasiz",
+  "Qayerdan chiqib, qayerga kirib o'tganingizni aytib berasiz"
+ ],
+ "intro": {
+  "scene": "Alida hujjat ishi bor: davlat xizmatlari markaziga borishi kerak. U metrodan chiqib, bir ayoldan yo'l so'rayapti.",
+  "lines": [
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Извини́те, как {до}йти́ [до] э́того а́дреса?",
+    "uz": "Kechirasiz, bu manzilga qanday borsa bo'ladi?"
+   },
+   {
+    "who": "A",
+    "name": "Же́нщина",
+    "ru": "Э́то недалеко́. {До}йдёте [до] светофо́ра и повернёте напра́во.",
+    "uz": "Bu uzoq emas. Svetoforgacha borasiz va o'ngga burilasiz."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А у́лицу на́до {пере}ходи́ть?",
+    "uz": "Ko'chani kesib o'tish kerakmi?"
+   },
+   {
+    "who": "A",
+    "name": "Же́нщина",
+    "ru": "Да, на перекрёстке. Пото́м {про}йдёте [ми́мо] ба́нка и уви́дите воро́та.",
+    "uz": "Ha, chorrahada. Keyin bankning yonidan o'tasiz va darvozani ko'rasiz."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Поня́тно. Мо́жно сра́зу {во}йти́?",
+    "uz": "Tushunarli. Darrov kirsa bo'ladimi?"
+   },
+   {
+    "who": "A",
+    "name": "Же́нщина",
+    "ru": "Нет, снача́ла {подо}йди́те [к] охра́ннику и покажи́те па́спорт.",
+    "uz": "Yo'q, avval qorovulning yoniga boring va pasportni ko'rsating."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Большо́е спаси́бо! Вы мне о́чень помогли́!",
+    "uz": "Katta rahmat! Menga juda yordam berdingiz!"
+   }
+  ],
+  "find": [
+   {
+    "q": "дойдёте, пройдёте, подойди́те: hammasida qaysi bir xil bo'lak bor?",
+    "opts": [
+     "-йд-",
+     "-ход-"
+    ],
+    "a": 0,
+    "why": "-йд- = идти́ (yurmoq). Boshidagi до-, про-, подо- esa yo'nalishni aytadi."
+   },
+   {
+    "q": "“Дойдёте до светофо́ра” = svetoforgacha borasiz. Fe'l boshidagi до- nimani bildiradi?",
+    "opts": [
+     "Qachon borishni",
+     "Qayergacha borishni"
+    ],
+    "a": 1,
+    "why": "до- = oxirigacha, yetib. Undan keyin yana до keladi: до светофо́ра."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Bitta qolip: yo'nalish + -йти́ yoki -ходи́ть",
+   "uzbek": {
+    "uz": "{kir}moq, {chiq}moq, {o't}moq",
+    "ru": "{во}йти́, {вы́}йти, {пере}йти́",
+    "note": "32-darsdagi прийти́ va уйти́ ham shu qolipda. Ulovda oxiri boshqa: дое́хать, доезжа́ть."
+   },
+   "text": "Bu darsda fe'l ko'pga o'xshaydi, aslida bitta: идти́ ning boshiga yo'nalish qo'shiladi. Bir marta bo'lsa oxiri -йти́, har doim yoki hozir bo'lsa -ходи́ть. Boshidagi bo'lak esa qayoqqa ekanini aytadi. Hozir to'rttasini ko'ring, qolganlari keyingi kartalarda.",
+   "table": {
+    "head": [
+     "Yo'nalish",
+     "Bir marta",
+     "Har doim, hozir"
+    ],
+    "rows": [
+     [
+      "в- (во-): ichkariga",
+      "{во}йти́",
+      "{в}ходи́ть"
+     ],
+     [
+      "вы-: tashqariga",
+      "{вы́}йти",
+      "{вы}ходи́ть"
+     ],
+     [
+      "пере-: narigi tomonga",
+      "{пере}йти́",
+      "{пере}ходи́ть"
+     ],
+     [
+      "до-: oxirigacha",
+      "{до}йти́",
+      "{до}ходи́ть"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он {вы́}шел в шесть часо́в.",
+     "uz": "U soat oltida chiqdi."
+    },
+    {
+     "ru": "Он всегда́ {вы}хо́дит в шесть часо́в.",
+     "uz": "U doim soat oltida chiqadi."
+    }
+   ],
+   "warn": "Вы- bir martalik fe'lda doim urg'uli: вы́йти, вы́шел, вы́йду. Takror fe'lda esa urg'u keyinda: выходи́ть, выхожу́.",
+   "checks": [
+    {
+     "q": "Fe'l boshidagi пере- nimani bildiradi?",
+     "opts": [
+      "ichkariga",
+      "narigi tomonga",
+      "oxirigacha"
+     ],
+     "a": 1,
+     "why": "пере- = bir tomondan narigi tomonga: перейти́ у́лицу."
+    },
+    {
+     "q": "Мы всегда́ ___ у́лицу здесь.",
+     "opts": [
+      "перехо́дим",
+      "перейдём",
+      "перешли́"
+     ],
+     "a": 0,
+     "why": "всегда́ = har doim, demak -ходи́ть: перехо́дим."
+    }
+   ],
+   "say": {
+    "uz": "Men har kuni ofisdan soat oltida chiqaman.",
+    "a": "Я ка́ждый день выхожу́ из о́фиса в шесть часо́в.",
+    "alt": [
+     "Ка́ждый день я выхожу́ из о́фиса в шесть часо́в.",
+     "Я выхожу́ из о́фиса ка́ждый день в шесть часо́в.",
+     "Я ка́ждый день выхожу́ из о́фиса в шесть.",
+     "Ка́ждый день я выхожу́ из о́фиса в шесть.",
+     "Я ка́ждый день в шесть часо́в выхожу́ из о́фиса.",
+     "Ка́ждый день в шесть часо́в я выхожу́ из о́фиса.",
+     "Я выхожу́ из о́фиса в шесть часо́в ка́ждый день."
+    ],
+    "why": "Har kuni: -ходи́ть, хожу́ → выхожу́."
+   }
+  },
+  {
+   "title": "Kirdi, chiqdi: вошёл в, вы́шел из",
+   "uzbek": {
+    "uz": "bank{ka} kirdi, bank{dan} chiqdi",
+    "ru": "{во}шёл [в] банк, {вы́}шел [из] ба́нка",
+    "note": "Fe'l boshi ham, predlog ham в: ikkalasi ichkarini ko'rsatadi. Войти́ dagi о faqat aytish oson bo'lishi uchun."
+   },
+   "text": "O'zbekchada kirmoq “-ga”, chiqmoq “-dan” oladi, ruschada ham shunday: в va 13-darsdagi shakl, из va 15-darsdagi shakl. O'tgan zamon 32-darsdagi пришёл, пришла́ kabi. Kelasi zamon esa приду́ kabi: войду́, вы́йду.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Kirmoq",
+     "Chiqmoq"
+    ],
+    "rows": [
+     [
+      "он (o'tgan)",
+      "{во}шёл",
+      "{вы́}шел"
+     ],
+     [
+      "она́ (o'tgan)",
+      "{во}шла́",
+      "{вы́}шла"
+     ],
+     [
+      "они́ (o'tgan)",
+      "{во}шли́",
+      "{вы́}шли"
+     ],
+     [
+      "я (kelasi)",
+      "{во}йду́",
+      "{вы́}йду"
+     ],
+     [
+      "вы (kelasi)",
+      "{во}йдёте",
+      "{вы́}йдете"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы {во}шли́ [в] ваго́н.",
+     "uz": "Biz vagonga kirdik."
+    },
+    {
+     "ru": "О́льга {вы́}шла [из] апте́ки.",
+     "uz": "Olga dorixonadan chiqdi."
+    },
+    {
+     "ru": "Вы {вы}хо́дите на сле́дующей?",
+     "uz": "Keyingi bekatda tushasizmi? (metroda)"
+    }
+   ],
+   "warn": "“Вошёл дом” xato: вошёл в дом. “Вы́шел с до́ма” ham xato: из до́ма. На bilan aytiladigan joyda esa с to'g'ri: вы́шел с рабо́ты (15-dars).",
+   "checks": [
+    {
+     "q": "Мы ___ в лифт и пое́хали на пя́тый эта́ж.",
+     "opts": [
+      "вы́шли",
+      "вошли́",
+      "дошли́"
+     ],
+     "a": 1,
+     "why": "Ichkariga, keyin в: вошли́."
+    },
+    {
+     "q": "Мы вы́шли ___ в семь часо́в.",
+     "opts": [
+      "из рестора́на",
+      "с рестора́на",
+      "рестора́н"
+     ],
+     "a": 0,
+     "why": "Ichkaridan: из рестора́на."
+    }
+   ],
+   "say": {
+    "uz": "Kotib qabulxonadan chiqdi, men esa kabinetga kirdim.",
+    "a": "Секрета́рь вы́шел из приёмной, а я вошёл в кабине́т.",
+    "alt": [
+     "Секрета́рь вы́шел из приёмной, а я вошла́ в кабине́т.",
+     "Секрета́рь вы́шла из приёмной, а я вошёл в кабине́т.",
+     "Секрета́рь вы́шла из приёмной, а я вошла́ в кабине́т.",
+     "Секрета́рь вы́шел из приёмной, и я вошёл в кабине́т.",
+     "Секрета́рь вы́шел из приёмной, и я вошла́ в кабине́т.",
+     "Секрета́рь вы́шел из приёмной, а я зашёл в кабине́т.",
+     "Секрета́рь вы́шел из приёмной, а я зашла́ в кабине́т."
+    ],
+    "why": "Chiqdi: вы́шел из. Kirdi: вошёл в. Ayol aytsa: вошла́."
+   }
+  },
+  {
+   "title": "Narigi tomonga: пере-",
+   "uzbek": {
+    "uz": "ko'cha{ni kesib o'tdi}, yangi uy{ga ko'chdi}",
+    "ru": "{пере}шёл у́лицу, {пере}е́хал [в] но́вый дом",
+    "note": "Перешёл че́рез у́лицу ham to'g'ri, ma'nosi bir xil. 14-darsdagi перехо́д ham shu fe'ldan."
+   },
+   "text": "Пере- bir tomondan narigi tomonga o'tishni bildiradi. Ko'cha, yo'l yoki ko'prikni kesib o'tsangiz, перейти́ va “-ni” shakli, predlogsiz. Uy yoki shahar almashtirsangiz, narsalar ulovda ketadi: перее́хать в va “qayerga?” shakli.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ko'chani kesib o'tdi",
+      "{пере}шёл у́лицу"
+     ],
+     [
+      "ko'prikdan o'tdi",
+      "{пере}шёл мост"
+     ],
+     [
+      "yangi kvartiraga ko'chdi",
+      "{пере}е́хал [в] но́вую кварти́ру"
+     ],
+     [
+      "boshqa shaharga ko'chdi",
+      "{пере}е́хал [в] друго́й го́род"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Здесь нельзя́ {пере}ходи́ть доро́гу.",
+     "uz": "Bu yerda yo'lni kesib o'tish mumkin emas."
+    },
+    {
+     "ru": "Тиму́р {пере}е́хал [в] но́вую кварти́ру.",
+     "uz": "Timur yangi kvartiraga ko'chdi."
+    }
+   ],
+   "warn": "“Перешёл в но́вый дом” demang, u uy almashtirish emas. Ko'chishda faqat перее́хал.",
+   "checks": [
+    {
+     "q": "Мои́ роди́тели ___ в друго́й го́род.",
+     "opts": [
+      "дое́хали",
+      "перешли́",
+      "перее́хали"
+     ],
+     "a": 2,
+     "why": "Shahar almashtirish: перее́хали в."
+    },
+    {
+     "q": "Посмотри́те нале́во и ___ у́лицу.",
+     "opts": [
+      "перейди́те",
+      "перее́дете",
+      "войди́те"
+     ],
+     "a": 0,
+     "why": "Ko'chani piyoda kesib o'tish: перейди́те."
+    }
+   ],
+   "say": {
+    "uz": "O'tgan yili biz tinch mahallaga ko'chdik.",
+    "a": "В про́шлом году́ мы перее́хали в ти́хий райо́н.",
+    "alt": [
+     "Мы перее́хали в ти́хий райо́н в про́шлом году́.",
+     "Мы в про́шлом году́ перее́хали в ти́хий райо́н.",
+     "В про́шлом году́ перее́хали в ти́хий райо́н."
+    ],
+    "why": "Uy almashtirish: перее́хали в. Qayerga? в ти́хий райо́н."
+   }
+  },
+  {
+   "title": "Yetib bordi, yoniga bordi, nari ketdi",
+   "uzbek": {
+    "uz": "svetofor{gacha}, qorovul{ning yoniga}",
+    "ru": "{до}шёл [до] светофо́ра, {подо}шёл [к] охра́ннику",
+    "note": "14-darsda yodlagan как дойти́ до ... mana shu qoida."
+   },
+   "text": "Fe'l boshi predlogni aytib turadi: до- bilan до, от- bilan от. Ikkalasidan keyin 27-darsdagi “-ning” shakli keladi. Faqat под- boshqacha: yoniga borishda к va 29-darsdagi “-ga” shakli. Под- va от- bir-biriga teskari.",
+   "table": {
+    "head": [
+     "Ma'nosi",
+     "Piyoda",
+     "Qolip"
+    ],
+    "rows": [
+     [
+      "yetib bormoq",
+      "{до}йти́",
+      "[до] светофо́р{а}"
+     ],
+     [
+      "yetib bormoq (ulovda)",
+      "{до}е́хать",
+      "[до] вокза́л{а}"
+     ],
+     [
+      "yoniga bormoq",
+      "{подо}йти́",
+      "[к] окн{у́}"
+     ],
+     [
+      "nari ketmoq",
+      "{ото}йти́",
+      "[от] окн{а́}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы бы́стро {до}е́хали [до] це́нтр{а}.",
+     "uz": "Biz markazga tez yetib bordik."
+    },
+    {
+     "ru": "{Подо}йди́те [к] секретар{ю́}, пожа́луйста.",
+     "uz": "Kotibning yoniga boring, iltimos."
+    },
+    {
+     "ru": "{Ото}йди́те [от] две́р{и}!",
+     "uz": "Eshikdan nari turing!"
+    }
+   ],
+   "warn": "“Дошёл в шко́лу” xato: дошёл до шко́лы. “Подошёл до охра́нника” ham xato: подошёл к охра́ннику.",
+   "checks": [
+    {
+     "q": "Мы дошли́ ___ и уви́дели банк.",
+     "opts": [
+      "до перекрёстка",
+      "к перекрёстку",
+      "в перекрёсток"
+     ],
+     "a": 0,
+     "why": "до- dan keyin до: до перекрёстка."
+    },
+    {
+     "q": "Ма́льчик подошёл ___.",
+     "opts": [
+      "до ма́мы",
+      "к ма́ме",
+      "от ма́мы"
+     ],
+     "a": 1,
+     "why": "Yoniga: подошёл к + “-ga” shakli."
+    }
+   ],
+   "say": {
+    "uz": "Men qorovulning yoniga bordim va ruxsatnomani ko'rsatdim.",
+    "a": "Я подошёл к охра́ннику и показа́л ему́ про́пуск.",
+    "alt": [
+     "Я подошла́ к охра́ннику и показа́ла ему́ про́пуск.",
+     "Я подошёл к охра́ннику и показа́л про́пуск.",
+     "Я подошла́ к охра́ннику и показа́ла про́пуск.",
+     "Я подошёл к охра́ннику и показа́л мой про́пуск.",
+     "Я подошла́ к охра́ннику и показа́ла мой про́пуск."
+    ],
+    "why": "Yoniga: подошёл к охра́ннику. Ayol aytsa: подошла́, показа́ла."
+   }
+  },
+  {
+   "title": "Kirib o'tdi, yonidan o'tdi: за-, про-",
+   "uzbek": {
+    "uz": "do'kon{ga kirib o'tdim}",
+    "ru": "{за}шёл [в] магази́н",
+    "note": "Eshikda ko'p eshitasiz: Заходи́те! = Kiring! Проходи́те! = Ichkariga o'ting!"
+   },
+   "text": "За- yo'l-yo'lakay, qisqa kirib chiqishni bildiradi. Joyga в yoki на, odamga 29-darsdagi к: зашёл в магази́н, зашёл к дру́гу. Про- esa kirmasdan yonidan o'tib ketish: пройти́ ми́мо va “-ning” shakli.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "dorixonaga kirib o'tdi",
+      "{за}шёл [в] апте́ку"
+     ],
+     [
+      "do'stinikiga kirib o'tdi",
+      "{за}шёл [к] дру́гу"
+     ],
+     [
+      "bankning yonidan o'tdi",
+      "{про}шёл [ми́мо] ба́нк{а}"
+     ],
+     [
+      "maktabning yonidan o'tdi",
+      "{про}шёл [ми́мо] шко́л{ы}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "{За}йди́ [в] апте́ку, пожа́луйста.",
+     "uz": "Dorixonaga kirib o't, iltimos."
+    },
+    {
+     "ru": "Мы {про}шли́ [ми́мо] па́мятник{а}.",
+     "uz": "Biz haykalning yonidan o'tdik."
+    }
+   ],
+   "warn": "O'zbekcha “o'tdi” uch xil, hammasiga прошёл demang: ko'chani kesib перешёл, kirib chiqib зашёл, yonidan прошёл ми́мо.",
+   "checks": [
+    {
+     "q": "По́сле рабо́ты я ___ в магази́н и купи́л хлеб.",
+     "opts": [
+      "прошёл",
+      "перешёл",
+      "зашёл"
+     ],
+     "a": 2,
+     "why": "Yo'l-yo'lakay kirib chiqdi: зашёл в."
+    },
+    {
+     "q": "Вы пройдёте ми́мо ___.",
+     "opts": [
+      "больни́ца",
+      "больни́цы",
+      "больни́цу"
+     ],
+     "a": 1,
+     "why": "ми́мо + “-ning” shakli: больни́цы."
+    }
+   ],
+   "say": {
+    "uz": "Bugun ishdan keyin men onamnikiga kirib o'taman.",
+    "a": "Сего́дня по́сле рабо́ты я зайду́ к мое́й ма́ме.",
+    "alt": [
+     "Сего́дня по́сле рабо́ты я зайду́ к ма́ме.",
+     "По́сле рабо́ты я сего́дня зайду́ к мое́й ма́ме.",
+     "Сего́дня я зайду́ к мое́й ма́ме по́сле рабо́ты.",
+     "Сего́дня я зайду́ к ма́ме по́сле рабо́ты.",
+     "Я сего́дня по́сле рабо́ты зайду́ к мое́й ма́ме.",
+     "Я сего́дня по́сле рабо́ты зайду́ к ма́ме.",
+     "Сего́дня по́сле рабо́ты зайду́ к ма́ме."
+    ],
+    "why": "Odamning uyiga: зайду́ к мое́й ма́ме."
+   }
+  },
+  {
+   "title": "Yo'lni tushuntiramiz: дойдёте, повернёте",
+   "uzbek": {
+    "uz": "Svetoforgacha bor{asiz}, o'ngga buril{asiz}.",
+    "ru": "Дойд{ёте} до светофо́ра, поверн{ёте} напра́во.",
+    "note": "Buyruq shakli ham to'g'ri: Дойди́те до светофо́ра, поверни́те напра́во."
+   },
+   "text": "O'zbekchada yo'lni “borasiz, burilasiz” deb aytamiz, ruschada ham xuddi shunday: kelasi zamon, вы shakli. Qadamlarni снача́ла, пото́м bilan ulang. Har qadamda bitta belgi ayting: svetofor, bank, ko'prik. Shunda odam adashmaydi.",
+   "table": {
+    "head": [
+     "Qadam",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "metrodan chiqasiz",
+      "вы́йд{ете} из метро́"
+     ],
+     [
+      "svetoforgacha borasiz",
+      "дойд{ёте} до светофо́ра"
+     ],
+     [
+      "ko'chani kesib o'tasiz",
+      "перейд{ёте} у́лицу"
+     ],
+     [
+      "o'ngga burilasiz",
+      "поверн{ёте} напра́во"
+     ],
+     [
+      "darvozaga kirasiz",
+      "войд{ёте} в воро́та"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Снача́ла вы́йд{ете} из метро́.",
+     "uz": "Avval metrodan chiqasiz."
+    },
+    {
+     "ru": "Пото́м поверн{ёте} нале́во и уви́д{ите} банк.",
+     "uz": "Keyin chapga burilasiz va bankni ko'rasiz."
+    }
+   ],
+   "warn": "Ikki shaklni aralashtirmang: “дойдёте и повора́чиваете” demang. Ruslar yo'lni “дохо́дите, повора́чиваете” deb ham tushuntiradi, eshitsangiz ma'nosi o'sha.",
+   "checks": [
+    {
+     "q": "Вы ___ до ба́нка и уви́дите апте́ку.",
+     "opts": [
+      "дойдёте",
+      "дойти́",
+      "дошли́"
+     ],
+     "a": 0,
+     "why": "Kelasi zamon, вы shakli: дойдёте. Уви́дите ham shunday."
+    },
+    {
+     "q": "На перекрёстке ___ нале́во.",
+     "opts": [
+      "перейдёте",
+      "войдёте",
+      "повернёте"
+     ],
+     "a": 2,
+     "why": "Burilmoq = поверну́ть: повернёте нале́во."
+    }
+   ],
+   "say": {
+    "uz": "Metrodan chiqasiz, ko'chani kesib o'tasiz va chapga burilasiz.",
+    "a": "Вы́йдете из метро́, перейдёте у́лицу и повернёте нале́во.",
+    "alt": [
+     "Вы вы́йдете из метро́, перейдёте у́лицу и повернёте нале́во.",
+     "Вы́йдите из метро́, перейди́те у́лицу и поверни́те нале́во.",
+     "Снача́ла вы́йдете из метро́, пото́м перейдёте у́лицу и повернёте нале́во.",
+     "Вы́йдете из метро́, пото́м перейдёте у́лицу и повернёте нале́во.",
+     "Когда́ вы́йдете из метро́, перейдёте у́лицу и повернёте нале́во.",
+     "Вы́йдете из метро́, перейдёте че́рез у́лицу и повернёте нале́во.",
+     "Вы́йдете из метро́, перейдёте доро́гу и повернёте нале́во.",
+     "Выхо́дите из метро́, перехо́дите у́лицу и повора́чиваете нале́во."
+    ],
+    "why": "Uch qadam, uchalasi вы shaklida: вы́йдете, перейдёте, повернёте."
+   }
+  }
+ ],
+ "sets": [
+  "Kirdi, chiqdi, o'tdi",
+  "Yaqinlashdi, burildi",
+  "Ko'cha va metro",
+  "Binoga kirish"
+ ],
+ "words": [
+  {
+   "ru": "войти́",
+   "uz": "kirmoq",
+   "g": "v",
+   "form": "я войду́, он вошёл; jufti входи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Мо́жно {во}йти́?",
+    "uz": "Kirsam mumkinmi?"
+   }
+  },
+  {
+   "ru": "вы́йти",
+   "uz": "chiqmoq",
+   "g": "v",
+   "form": "я вы́йду, он вы́шел; jufti выходи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Нача́льник {вы́}шел на мину́ту.",
+    "uz": "Boshliq bir daqiqaga chiqdi."
+   }
+  },
+  {
+   "ru": "перейти́",
+   "uz": "kesib o'tmoq",
+   "g": "v",
+   "form": "я перейду́, он перешёл; jufti переходи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Где мо́жно {пере}йти́ у́лицу?",
+    "uz": "Ko'chani qayerda kesib o'tsa bo'ladi?"
+   }
+  },
+  {
+   "ru": "перее́хать",
+   "uz": "ko'chib o'tmoq (uy, shahar)",
+   "g": "v",
+   "form": "я перее́ду, он перее́хал; jufti переезжа́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Мы ско́ро {пере}е́дем.",
+    "uz": "Biz tez orada ko'chamiz."
+   }
+  },
+  {
+   "ru": "дойти́",
+   "uz": "yetib bormoq (piyoda)",
+   "g": "v",
+   "form": "я дойду́, он дошёл; jufti доходи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Я {до}шёл [до] па́рк{а}.",
+    "uz": "Men parkkacha yetib bordim."
+   }
+  },
+  {
+   "ru": "дое́хать",
+   "uz": "yetib bormoq (ulovda)",
+   "g": "v",
+   "form": "я дое́ду, он дое́хал; jufti доезжа́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Как {до}е́хать [до] аэропо́рт{а}?",
+    "uz": "Aeroportga qanday borsa bo'ladi?"
+   }
+  },
+  {
+   "ru": "подойти́",
+   "uz": "yaqinlashmoq, yoniga bormoq",
+   "g": "v",
+   "form": "я подойду́, он подошёл; jufti подходи́ть",
+   "set": 2,
+   "ex": {
+    "ru": "{Подо}йди́те [к] ка́рт{е}.",
+    "uz": "Xaritaning yoniga keling."
+   }
+  },
+  {
+   "ru": "отойти́",
+   "uz": "nari ketmoq",
+   "g": "v",
+   "form": "я отойду́, он отошёл; jufti отходи́ть",
+   "set": 2,
+   "ex": {
+    "ru": "{Ото}йди́те [от] окн{а́}.",
+    "uz": "Derazadan nari turing."
+   }
+  },
+  {
+   "ru": "зайти́",
+   "uz": "kirib o'tmoq",
+   "g": "v",
+   "form": "я зайду́, он зашёл; jufti заходи́ть",
+   "set": 2,
+   "ex": {
+    "ru": "Я {за}йду́ [к] тебе́ ве́чером.",
+    "uz": "Kechqurun senikiga kirib o'taman."
+   }
+  },
+  {
+   "ru": "пройти́",
+   "uz": "o'tib ketmoq, o'tmoq",
+   "g": "v",
+   "form": "я пройду́, он прошёл; jufti проходи́ть",
+   "set": 2,
+   "ex": {
+    "ru": "Мы {про}шли́ [ми́мо] теа́тр{а}.",
+    "uz": "Biz teatrning yonidan o'tdik."
+   }
+  },
+  {
+   "ru": "вы́ехать",
+   "uz": "yo'lga chiqmoq (ulovda)",
+   "g": "v",
+   "form": "я вы́еду, он вы́ехал; jufti выезжа́ть",
+   "set": 2,
+   "ex": {
+    "ru": "Мы {вы́}ехали ра́но у́тром.",
+    "uz": "Biz erta tongda yo'lga chiqdik."
+   }
+  },
+  {
+   "ru": "поверну́ть",
+   "uz": "burilmoq (bir marta)",
+   "g": "v",
+   "form": "я поверну́, вы повернёте; jufti повора́чивать",
+   "set": 2,
+   "ex": {
+    "ru": "На светофо́ре поверни́те нале́во.",
+    "uz": "Svetoforda chapga buriling."
+   }
+  },
+  {
+   "ru": "останови́ться",
+   "uz": "to'xtamoq (bir marta)",
+   "g": "v",
+   "form": "он остано́вится; jufti остана́вливаться",
+   "set": 2,
+   "ex": {
+    "ru": "Останови́тесь здесь, пожа́луйста.",
+    "uz": "Shu yerda to'xtang, iltimos."
+   }
+  },
+  {
+   "ru": "светофо́р",
+   "uz": "svetofor",
+   "g": "m",
+   "form": "до светофо́ра",
+   "set": 3,
+   "ex": {
+    "ru": "Маши́ны стоя́т пе́ред светофо́ром.",
+    "uz": "Mashinalar svetofor oldida turibdi."
+   }
+  },
+  {
+   "ru": "перекрёсток",
+   "uz": "chorraha",
+   "g": "m",
+   "form": "на перекрёстке",
+   "set": 3,
+   "ex": {
+    "ru": "На перекрёстке есть апте́ка.",
+    "uz": "Chorrahada dorixona bor."
+   }
+  },
+  {
+   "ru": "поворо́т",
+   "uz": "burilish",
+   "g": "m",
+   "form": "по́сле поворо́та",
+   "set": 3,
+   "ex": {
+    "ru": "По́сле поворо́та уви́дите шко́лу.",
+    "uz": "Burilishdan keyin maktabni ko'rasiz."
+   }
+  },
+  {
+   "ru": "тротуа́р",
+   "uz": "yo'lka, trotuar",
+   "g": "m",
+   "form": "на тротуа́ре",
+   "set": 3,
+   "ex": {
+    "ru": "Маши́на стои́т на тротуа́ре!",
+    "uz": "Mashina yo'lkada turibdi!"
+   }
+  },
+  {
+   "ru": "платфо́рма",
+   "uz": "platforma",
+   "g": "f",
+   "form": "на платфо́рме",
+   "set": 3,
+   "ex": {
+    "ru": "По́езд стои́т на второ́й платфо́рме.",
+    "uz": "Poyezd ikkinchi platformada turibdi."
+   }
+  },
+  {
+   "ru": "ваго́н",
+   "uz": "vagon",
+   "g": "m",
+   "form": "в пя́том ваго́не",
+   "set": 3,
+   "ex": {
+    "ru": "У нас пя́тый ваго́н.",
+    "uz": "Bizniki beshinchi vagon."
+   }
+  },
+  {
+   "ru": "эскала́тор",
+   "uz": "eskalator",
+   "g": "m",
+   "form": "на эскала́торе",
+   "set": 3,
+   "ex": {
+    "ru": "Эскала́тор не рабо́тает.",
+    "uz": "Eskalator ishlamayapti."
+   }
+  },
+  {
+   "ru": "воро́та",
+   "uz": "darvoza (doim ko'plikda)",
+   "g": "pl",
+   "form": "о́коло воро́т",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то больши́е зелёные воро́та.",
+    "uz": "Bu katta yashil darvoza."
+   }
+  },
+  {
+   "ru": "охра́нник",
+   "uz": "qorovul",
+   "g": "m",
+   "form": "[к] охра́нник{у}",
+   "set": 4,
+   "ex": {
+    "ru": "Спроси́те охра́нника.",
+    "uz": "Qorovuldan so'rang."
+   }
+  },
+  {
+   "ru": "про́пуск",
+   "uz": "ruxsatnoma",
+   "g": "m",
+   "form": "пропуска́ (ko'p)",
+   "set": 4,
+   "ex": {
+    "ru": "Покажи́те, пожа́луйста, про́пуск.",
+    "uz": "Ruxsatnomani ko'rsating, iltimos."
+   }
+  },
+  {
+   "ru": "приёмная",
+   "uz": "qabulxona",
+   "g": "f",
+   "form": "в приёмной",
+   "set": 4,
+   "ex": {
+    "ru": "Подожди́те в приёмной.",
+    "uz": "Qabulxonada kutib turing."
+   }
+  },
+  {
+   "ru": "маршру́т",
+   "uz": "yo'nalish",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Како́й маршру́т удо́бнее?",
+    "uz": "Qaysi yo'nalish qulayroq?"
+   }
+  },
+  {
+   "ru": "ми́мо",
+   "uz": "yonidan (o'tib)",
+   "g": "-",
+   "form": "[ми́мо] ба́нк{а}",
+   "set": 4,
+   "ex": {
+    "ru": "Он {про}шёл [ми́мо] на́ш{его} до́м{а}.",
+    "uz": "U uyimizning yonidan o'tib ketdi."
+   }
+  },
+  {
+   "ru": "вокру́г",
+   "uz": "atrofida",
+   "g": "-",
+   "form": "[вокру́г] до́м{а}",
+   "set": 4,
+   "ex": {
+    "ru": "[Вокру́г] шко́л{ы} большо́й сад.",
+    "uz": "Maktabning atrofida katta bog' bor."
+   }
+  },
+  {
+   "ru": "навига́тор",
+   "uz": "navigator",
+   "g": "m",
+   "form": "в навига́торе",
+   "set": 4,
+   "ex": {
+    "ru": "У вас есть навига́тор?",
+    "uz": "Sizda navigator bormi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Yo'nalishni toping",
+   "desc": "Avval ko'z oldingizga keltiring: ichkarigami, tashqarigami, narigi tomongami?",
+   "items": [
+    {
+     "q": "Мы ___ из ваго́на и уви́дели эскала́тор.",
+     "opts": [
+      "вошли́",
+      "вы́шли",
+      "дошли́"
+     ],
+     "a": 1,
+     "why": "из = ichkaridan tashqariga: вы́шли."
+    },
+    {
+     "q": "Ско́ро мы ___ в другу́ю кварти́ру.",
+     "opts": [
+      "перее́дем",
+      "перейдём",
+      "дое́дем"
+     ],
+     "a": 0,
+     "why": "Kvartira almashtirish: перее́дем."
+    },
+    {
+     "q": "___ от окна́, пожа́луйста!",
+     "opts": [
+      "Подойди́те",
+      "Дойди́те",
+      "Отойди́те"
+     ],
+     "a": 2,
+     "why": "от = nari: отойди́те."
+    },
+    {
+     "q": "Извини́те, как дое́хать ___ вокза́ла?",
+     "opts": [
+      "к",
+      "до",
+      "в"
+     ],
+     "a": 1,
+     "why": "до- dan keyin до."
+    },
+    {
+     "q": "Я ча́сто ___ к ба́бушке по́сле рабо́ты.",
+     "opts": [
+      "зайду́",
+      "зашёл",
+      "захожу́"
+     ],
+     "a": 2,
+     "why": "ча́сто = har doim, demak -ходи́ть: захожу́."
+    },
+    {
+     "q": "Мы прошли́ ___ поликли́ники.",
+     "opts": [
+      "ми́мо",
+      "в",
+      "к"
+     ],
+     "a": 0,
+     "why": "Yonidan o'tdik: ми́мо поликли́ники."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мы дошли́ до перекрёстк___.",
+     "a": "а",
+     "full": "Мы дошли́ до перекрёстка.",
+     "why": "до + “-ning” shakli: перекрёстка."
+    },
+    {
+     "q": "Она́ вы́ш___ из приёмной.",
+     "a": "ла",
+     "full": "Она́ вы́шла из приёмной.",
+     "why": "Ayol: вы́шла. Erkak bo'lsa: вы́шел."
+    },
+    {
+     "q": "Подойди́те к охра́нник___.",
+     "a": "у",
+     "full": "Подойди́те к охра́ннику.",
+     "why": "к + “-ga” shakli: охра́ннику."
+    },
+    {
+     "q": "Вы перейдёте у́лиц___ и уви́дите банк.",
+     "a": "у",
+     "full": "Вы перейдёте у́лицу и уви́дите банк.",
+     "why": "Nimani kesib o'tasiz? у́лицу."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Yangi boshlanishga moslab, gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Он вошёл в магази́н. → Он вы́шел ...",
+     "uz": "U do'kondan chiqdi.",
+     "a": "Он вы́шел из магази́на.",
+     "alt": [
+      "Он вы́шел из э́того магази́на."
+     ],
+     "why": "Kirdi в, chiqdi из."
+    },
+    {
+     "q": "Она́ ка́ждый день перехо́дит э́ту у́лицу. → Вчера́ она́ ...",
+     "uz": "Kecha u bu ko'chani kesib o'tdi.",
+     "a": "Вчера́ она́ перешла́ э́ту у́лицу.",
+     "alt": [
+      "Вчера́ она́ перешла́ че́рез э́ту у́лицу."
+     ],
+     "why": "Bir marta, o'tgan zamon: перешла́."
+    },
+    {
+     "q": "Я подошёл к две́ри. → Я отошёл ...",
+     "uz": "Men eshikdan nari ketdim.",
+     "a": "Я отошёл от две́ри.",
+     "alt": [
+      "Я отошла́ от две́ри."
+     ],
+     "why": "Yoniga к, nari от. Ayol aytsa: отошла́."
+    },
+    {
+     "q": "Я дойду́ до светофо́ра. → Вы ...",
+     "uz": "Siz svetoforgacha borasiz.",
+     "a": "Вы дойдёте до светофо́ра.",
+     "alt": [],
+     "why": "Yo'l tushuntirganda вы shakli: дойдёте."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz ko'prikdan o'tasiz va o'ngga burilasiz.",
+     "a": "Вы перейдёте мост и повернёте напра́во.",
+     "alt": [
+      "Вы перейдёте мост и напра́во повернёте."
+     ],
+     "extra": [
+      "вы́йдете"
+     ],
+     "why": "Ko'prikni kesib o'tish: перейдёте мост."
+    },
+    {
+     "uz": "Bu avtobusda stadiongacha borsam bo'ladimi?",
+     "a": "На э́том авто́бусе мо́жно дое́хать до стадио́на?",
+     "alt": [
+      "Мо́жно дое́хать до стадио́на на э́том авто́бусе?",
+      "До стадио́на мо́жно дое́хать на э́том авто́бусе?",
+      "Мо́жно на э́том авто́бусе дое́хать до стадио́на?"
+     ],
+     "extra": [
+      "дойти́"
+     ],
+     "why": "Ulovda: дое́хать до стадио́на."
+    },
+    {
+     "uz": "Kecha biz yaqin do'stimiznikiga kirib o'tdik.",
+     "a": "Вчера́ мы зашли́ к на́шему бли́зкому дру́гу.",
+     "alt": [
+      "Мы вчера́ зашли́ к на́шему бли́зкому дру́гу.",
+      "Мы зашли́ вчера́ к на́шему бли́зкому дру́гу.",
+      "Мы зашли́ к на́шему бли́зкому дру́гу вчера́."
+     ],
+     "extra": [
+      "в"
+     ],
+     "why": "Odamnikiga: зашли́ к."
+    },
+    {
+     "uz": "Haydovchi svetofor oldida to'xtadi.",
+     "a": "Води́тель останови́лся пе́ред светофо́ром.",
+     "alt": [
+      "Пе́ред светофо́ром останови́лся води́тель.",
+      "Пе́ред светофо́ром води́тель останови́лся."
+     ],
+     "extra": [
+      "светофо́ра"
+     ],
+     "why": "33-dars: пе́ред светофо́ром. Fe'l 30-darsdagi -ся bilan."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Bu gaplarni metro va idorada har kuni eshitasiz.",
+   "items": [
+    {
+     "a": "Вы выхо́дите на сле́дующей?",
+     "uz": "Keyingi bekatda tushasizmi?",
+     "alt": []
+    },
+    {
+     "a": "Покажи́те про́пуск и проходи́те.",
+     "uz": "Ruxsatnomani ko'rsating va o'ting.",
+     "alt": []
+    },
+    {
+     "a": "Заходи́те, дире́ктор вас ждёт.",
+     "uz": "Kiring, direktor sizni kutyapti.",
+     "alt": []
+    },
+    {
+     "a": "Мы вы́ехали в пять часо́в утра́.",
+     "uz": "Biz ertalab soat beshda yo'lga chiqdik.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Kechirasiz, bu yerda ko'chani qayerda kesib o'tsa bo'ladi?",
+     "a": "Извини́те, где здесь мо́жно перейти́ у́лицу?",
+     "alt": [
+      "Извини́те, где мо́жно здесь перейти́ у́лицу?",
+      "Извини́те, где тут мо́жно перейти́ у́лицу?",
+      "Извини́те, где здесь мо́жно перейти́ доро́гу?",
+      "Извини́те, где мо́жно перейти́ у́лицу?",
+      "Извини́те, где здесь перейти́ у́лицу?",
+      "Извини́те, где здесь мо́жно перейти́ че́рез у́лицу?",
+      "Извини́те, где здесь мо́жно перейти́ че́рез доро́гу?",
+      "Извини́те, где мо́жно перейти́ че́рез у́лицу?",
+      "Извини́те, где мо́жно перейти́ доро́гу?",
+      "Извини́те, где мо́жно перейти́ че́рез доро́гу?"
+     ],
+     "why": "Kesib o'tmoq: перейти́ у́лицу, predlogsiz."
+    },
+    {
+     "uz": "Biz yangi kvartiraga ko'chdik.",
+     "a": "Мы перее́хали в но́вую кварти́ру.",
+     "alt": [
+      "Мы уже́ перее́хали в но́вую кварти́ру."
+     ],
+     "why": "Ko'chish: перее́хали в + qayerga."
+    },
+    {
+     "uz": "U xonadan chiqdi. (ayol)",
+     "a": "Она́ вы́шла из ко́мнаты.",
+     "alt": [],
+     "why": "Ayol: вы́шла. Ichkaridan: из ко́мнаты."
+    },
+    {
+     "uz": "Eskalatorgacha borasiz va chapga burilasiz.",
+     "a": "Дойдёте до эскала́тора и повернёте нале́во.",
+     "alt": [
+      "Вы дойдёте до эскала́тора и повернёте нале́во.",
+      "Дойди́те до эскала́тора и поверни́те нале́во.",
+      "Дойдёте до эскала́тора, пото́м повернёте нале́во.",
+      "Иди́те до эскала́тора и поверни́те нале́во.",
+      "Дохо́дите до эскала́тора и повора́чиваете нале́во."
+     ],
+     "why": "Ikki qadam: дойдёте до, повернёте. Buyruq shakli ham to'g'ri."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-33-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Qorovul kirishning yonida turibdi.",
+     "a": "Охра́нник стои́т о́коло вхо́да.",
+     "alt": [
+      "Охра́нник стои́т у вхо́да.",
+      "Охра́нник стои́т ря́дом со вхо́дом.",
+      "Охра́нник стои́т ря́дом с вхо́дом.",
+      "О́коло вхо́да стои́т охра́нник.",
+      "У вхо́да стои́т охра́нник."
+     ],
+     "why": "33-dars: стои́т va о́коло вхо́да."
+    },
+    {
+     "uz": "Menda navigator yo'q.",
+     "a": "У меня́ нет навига́тора.",
+     "alt": [
+      "Навига́тора у меня́ нет.",
+      "Нет у меня́ навига́тора."
+     ],
+     "why": "9-dars: нет + -а."
+    },
+    {
+     "uz": "Timur allaqachon keldi, u qabulxonada.",
+     "a": "Тиму́р уже́ пришёл, он в приёмной.",
+     "alt": [
+      "Тиму́р уже́ прие́хал, он в приёмной.",
+      "Тиму́р уже́ пришёл, он сейча́с в приёмной.",
+      "Тиму́р уже́ здесь, он в приёмной."
+     ],
+     "why": "32-dars: пришёл = keldi va shu yerda. 25-dars: в приёмной."
+    },
+    {
+     "uz": "Bu yo'nalish qulayroq.",
+     "a": "Э́тот маршру́т удо́бнее.",
+     "alt": [
+      "Э́тот маршру́т бо́лее удо́бный."
+     ],
+     "why": "26-dars: -roq = -ее."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я {вы́}шел [из] до́ма.",
+     "uz": "Men uydan chiqdim.",
+     "add": "qayerdan chiqdingiz?",
+     "alt": [
+      "Я вы́шла из до́ма."
+     ]
+    },
+    {
+     "ru": "У́тром я {вы́}шел [из] до́ма.",
+     "uz": "Ertalab men uydan chiqdim.",
+     "add": "qachon?",
+     "alt": [
+      "У́тром я вы́шла из до́ма.",
+      "Я вы́шел из до́ма у́тром.",
+      "Я вы́шла из до́ма у́тром.",
+      "Я у́тром вы́шел из до́ма.",
+      "Я у́тром вы́шла из до́ма."
+     ]
+    },
+    {
+     "ru": "У́тром я {вы́}шел [из] до́ма и {за}шёл [в] апте́ку.",
+     "uz": "Ertalab men uydan chiqdim va dorixonaga kirib o'tdim.",
+     "add": "keyin qayerga kirib o'tdingiz? (dorixona)",
+     "alt": [
+      "У́тром я вы́шла из до́ма и зашла́ в апте́ку.",
+      "Я у́тром вы́шел из до́ма и зашёл в апте́ку.",
+      "Я у́тром вы́шла из до́ма и зашла́ в апте́ку."
+     ]
+    },
+    {
+     "ru": "У́тром я {вы́}шел [из] до́ма и {за}шёл [в] апте́ку на перекрёстке.",
+     "uz": "Ertalab uydan chiqdim va chorrahadagi dorixonaga kirib o'tdim.",
+     "add": "qaysi dorixona? (chorrahadagi)",
+     "alt": [
+      "У́тром я вы́шла из до́ма и зашла́ в апте́ку на перекрёстке.",
+      "Я у́тром вы́шел из до́ма и зашёл в апте́ку на перекрёстке.",
+      "Я у́тром вы́шла из до́ма и зашла́ в апте́ку на перекрёстке."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "{До}йдёте [до] светофо́ра.",
+     "uz": "Svetoforgacha borasiz.",
+     "add": "qayergacha borasiz?",
+     "alt": [
+      "Вы дойдёте до светофо́ра.",
+      "Дойди́те до светофо́ра."
+     ]
+    },
+    {
+     "ru": "{До}йдёте [до] светофо́ра и повернёте напра́во.",
+     "uz": "Svetoforgacha borasiz va o'ngga burilasiz.",
+     "add": "keyin qayoqqa burilasiz? (o'ngga)",
+     "alt": [
+      "Вы дойдёте до светофо́ра и повернёте напра́во.",
+      "Дойди́те до светофо́ра и поверни́те напра́во."
+     ]
+    },
+    {
+     "ru": "Снача́ла {до}йдёте [до] светофо́ра и повернёте напра́во.",
+     "uz": "Avval svetoforgacha borasiz va o'ngga burilasiz.",
+     "add": "boshiga “avval” ni qo'shing",
+     "alt": [
+      "Снача́ла вы дойдёте до светофо́ра и повернёте напра́во.",
+      "Снача́ла дойди́те до светофо́ра и поверни́те напра́во."
+     ]
+    },
+    {
+     "ru": "Снача́ла {до}йдёте [до] светофо́ра и повернёте напра́во, пото́м {пере}йдёте мост.",
+     "uz": "Avval svetoforgacha borasiz va o'ngga burilasiz, keyin ko'prikdan o'tasiz.",
+     "add": "keyin nima? (ko'prikdan o'tasiz)",
+     "alt": [
+      "Снача́ла вы дойдёте до светофо́ра и повернёте напра́во, пото́м перейдёте мост.",
+      "Снача́ла дойди́те до светофо́ра и поверни́те напра́во, пото́м перейди́те мост.",
+      "Снача́ла дойдёте до светофо́ра и повернёте напра́во, а пото́м перейдёте мост.",
+      "Снача́ла дойдёте до светофо́ра и повернёте напра́во, пото́м перейдёте че́рез мост."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы {пере}е́хали.",
+     "uz": "Biz ko'chdik.",
+     "add": "nima qildingiz? (uy almashtirdingiz)",
+     "alt": []
+    },
+    {
+     "ru": "Мы {пере}е́хали сюда́.",
+     "uz": "Biz bu yerga ko'chdik.",
+     "add": "qayerga? (bu yerga)",
+     "alt": [
+      "Мы сюда́ перее́хали."
+     ]
+    },
+    {
+     "ru": "В про́шлом году́ мы {пере}е́хали сюда́.",
+     "uz": "O'tgan yili biz bu yerga ko'chdik.",
+     "add": "qachon? (o'tgan yili)",
+     "alt": [
+      "Мы перее́хали сюда́ в про́шлом году́.",
+      "Мы в про́шлом году́ перее́хали сюда́."
+     ]
+    },
+    {
+     "ru": "В про́шлом году́ мы {пере}е́хали сюда́, потому́ что здесь ти́хо.",
+     "uz": "O'tgan yili biz bu yerga ko'chdik, chunki bu yer tinch.",
+     "add": "nega? (bu yer tinch)",
+     "alt": [
+      "Мы перее́хали сюда́ в про́шлом году́, потому́ что здесь ти́хо.",
+      "Мы в про́шлом году́ перее́хали сюда́, потому́ что здесь ти́хо.",
+      "В про́шлом году́ мы перее́хали сюда́, потому́ что тут ти́хо."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как дойти́ до ва́шего до́ма?",
+   "uz": "Uyingizga qanday borsa bo'ladi?",
+   "frame": "Когда́ вы́йдете из авто́буса, ___.",
+   "hints": [
+    "дойдёте до светофо́ра и повернёте напра́во",
+    "перейдёте у́лицу и дойдёте до шко́лы",
+    "пройдёте ми́мо магази́на и повернёте нале́во"
+   ],
+   "must": [
+    "когда"
+   ]
+  },
+  {
+   "ask": "Когда́ вы выхо́дите из до́ма?",
+   "uz": "Uydan qachon chiqasiz?",
+   "frame": "Обы́чно я выхожу́ из до́ма ___.",
+   "hints": [
+    "в семь часо́в, потому́ что рабо́та далеко́",
+    "в во́семь часо́в, потому́ что о́фис ря́дом",
+    "по́здно, потому́ что рабо́таю ве́чером"
+   ],
+   "must": [
+    "выхожу"
+   ]
+  },
+  {
+   "ask": "Куда́ вы захо́дите, когда́ идёте домо́й?",
+   "uz": "Uyga ketayotganda qayerga kirib o'tasiz?",
+   "frame": "Когда́ я иду́ домо́й, я ча́сто захожу́ ___.",
+   "hints": [
+    "в магази́н о́коло до́ма",
+    "к мое́й сестре́",
+    "в апте́ку и́ли на ры́нок",
+    "в спортза́л"
+   ],
+   "must": [
+    "захожу"
+   ]
+  },
+  {
+   "ask": "Куда́ вы хоти́те перее́хать и почему́?",
+   "uz": "Qayerga ko'chmoqchisiz va nega?",
+   "frame": "Я хочу́ перее́хать ___.",
+   "hints": [
+    "в большо́й го́род, потому́ что там есть рабо́та",
+    "в ти́хий райо́н, потому́ что здесь шу́мно",
+    "в но́вую кварти́ру, кото́рая нахо́дится в це́нтре"
+   ],
+   "must": [
+    "перее"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, е́сли не зна́ете доро́гу?",
+   "uz": "Yo'lni bilmasangiz nima qilasiz?",
+   "frame": "Е́сли я не зна́ю доро́гу, я ___.",
+   "hints": [
+    "смотрю́ маршру́т в навига́торе",
+    "подхожу́ к охра́ннику и спра́шиваю",
+    "звоню́ дру́гу"
+   ],
+   "must": [
+    "если"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Metro chiqishi. Irina shaharga yangi kelgan, hujjat uchun idorani qidiryapti. Siz kecha u yerda bo'lgansiz.",
+  "you": "Siz: yo'lni bilasiz va bosqichma-bosqich tushuntirasiz.",
+  "bot": "Ири́на, shaharga yangi kelgan",
+  "turns": [
+   {
+    "bot": "Извини́те! Вы не зна́ете, где э́тот а́дрес?",
+    "botUz": "Kechirasiz! Bu manzil qayerdaligini bilmaysizmi?",
+    "task": "Ha deng va tushuntiring: avval svetoforgacha boradi va o'ngga buriladi.",
+    "a": "Да, снача́ла дойдёте до светофо́ра и повернёте напра́во.",
+    "alt": [
+     "Да, дойдёте до светофо́ра и повернёте напра́во.",
+     "Снача́ла дойдёте до светофо́ра и повернёте напра́во.",
+     "Дойдёте до светофо́ра и повернёте напра́во.",
+     "Зна́ю, снача́ла дойдёте до светофо́ра и повернёте напра́во.",
+     "Да, зна́ю. Дойдёте до светофо́ра и повернёте напра́во.",
+     "Да, снача́ла дойди́те до светофо́ра и поверни́те напра́во.",
+     "Дойди́те до светофо́ра и поверни́те напра́во.",
+     "Да, иди́те до светофо́ра и поверни́те напра́во.",
+     "Да, снача́ла вы дойдёте до светофо́ра и повернёте напра́во.",
+     "Да, снача́ла иди́те пря́мо до светофо́ра, пото́м напра́во.",
+     "Да, вам на́до дойти́ до светофо́ра и поверну́ть напра́во."
+    ],
+    "keys": [
+     "светофор",
+     "направо"
+    ]
+   },
+   {
+    "bot": "Поня́тно. А пото́м на́до переходи́ть у́лицу?",
+    "botUz": "Tushunarli. Keyin ko'chani kesib o'tish kerakmi?",
+    "task": "Ha, chorrahada ko'chani kesib o'tadi va bankning yonidan o'tadi.",
+    "a": "Да, перейдёте у́лицу на перекрёстке и пройдёте ми́мо ба́нка.",
+    "alt": [
+     "Да, на перекрёстке перейдёте у́лицу и пройдёте ми́мо ба́нка.",
+     "Да, вы перейдёте у́лицу на перекрёстке и пройдёте ми́мо ба́нка.",
+     "Да, перейди́те у́лицу на перекрёстке и пройди́те ми́мо ба́нка.",
+     "Да, перейдёте у́лицу и пройдёте ми́мо ба́нка.",
+     "Да, на перекрёстке. Пото́м пройдёте ми́мо ба́нка.",
+     "Да, на перекрёстке, и пройдёте ми́мо ба́нка.",
+     "Да, на́до перейти́ у́лицу на перекрёстке и пройти́ ми́мо ба́нка.",
+     "Да, перейдёте че́рез у́лицу на перекрёстке и пройдёте ми́мо ба́нка.",
+     "Да, на́до перейти́ у́лицу на перекрёстке.",
+     "Да, на́до перейти́ у́лицу.",
+     "Да, на перекрёстке."
+    ],
+    "keys": [
+     "мимо|улиц|перекрёстк"
+    ]
+   },
+   {
+    "bot": "Хорошо́! А где вход?",
+    "botUz": "Yaxshi! Kirish qayerda?",
+    "task": "Katta darvozaga kiradi va qorovulning yoniga boradi.",
+    "a": "Войдёте в больши́е воро́та и подойдёте к охра́ннику.",
+    "alt": [
+     "Вы войдёте в больши́е воро́та и подойдёте к охра́ннику.",
+     "Войди́те в больши́е воро́та и подойди́те к охра́ннику.",
+     "Войдёте в воро́та и подойдёте к охра́ннику.",
+     "Войди́те в воро́та и подойди́те к охра́ннику.",
+     "Зайдёте в больши́е воро́та и подойдёте к охра́ннику.",
+     "Снача́ла войдёте в больши́е воро́та и подойдёте к охра́ннику.",
+     "На́до войти́ в больши́е воро́та и подойти́ к охра́ннику."
+    ],
+    "keys": [
+     "ворота",
+     "охранник"
+    ]
+   },
+   {
+    "bot": "А про́пуск мне ну́жен?",
+    "botUz": "Menga ruxsatnoma kerakmi?",
+    "task": "Yo'q, qorovulga faqat pasport ko'rsatish kerakligini ayting.",
+    "a": "Нет, на́до то́лько показа́ть охра́ннику па́спорт.",
+    "alt": [
+     "Нет, ну́жно то́лько показа́ть охра́ннику па́спорт.",
+     "Нет, вам на́до то́лько показа́ть охра́ннику па́спорт.",
+     "Нет, вам ну́жно то́лько показа́ть охра́ннику па́спорт.",
+     "Нет, то́лько покажи́те охра́ннику па́спорт.",
+     "Нет, покажи́те охра́ннику па́спорт.",
+     "Нет, на́до показа́ть охра́ннику па́спорт.",
+     "Нет, на́до то́лько показа́ть па́спорт охра́ннику.",
+     "Нет, на́до то́лько показа́ть па́спорт.",
+     "Нет, то́лько па́спорт.",
+     "Нет, не ну́жен. Покажи́те охра́ннику па́спорт."
+    ],
+    "keys": [
+     "паспорт"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! А на авто́бусе туда́ мо́жно дое́хать?",
+    "botUz": "Rahmat! U yerga avtobusda borsa bo'ladimi?",
+    "task": "Ha, lekin piyoda tezroq, chunki hozir tirbandlik.",
+    "a": "Да, но пешко́м быстре́е, потому́ что сейча́с про́бки.",
+    "alt": [
+     "Да, но пешко́м быстре́е, потому́ что сейча́с про́бка.",
+     "Да, мо́жно, но пешко́м быстре́е, потому́ что сейча́с про́бки.",
+     "Мо́жно, но пешко́м быстре́е, потому́ что сейча́с про́бки.",
+     "Да, но пешко́м быстре́е, сейча́с про́бки.",
+     "Да, но лу́чше пешко́м, потому́ что сейча́с про́бки.",
+     "Мо́жно, но лу́чше пешко́м, потому́ что сейча́с про́бки.",
+     "Да, но пешко́м быстре́е.",
+     "Да, но лу́чше идти́ пешко́м, потому́ что сейча́с про́бки."
+    ],
+    "keys": [
+     "пешком"
+    ]
+   },
+   {
+    "bot": "Вы пра́вы! А вы то́же туда́ идёте?",
+    "botUz": "Haqsiz! Siz ham o'sha yerga ketyapsizmi?",
+    "task": "Yo'q, u yerda kecha bo'lgansiz. Hozir kafega kirib o'tasiz.",
+    "a": "Нет, я был там вчера́, а сейча́с зайду́ в кафе́.",
+    "alt": [
+     "Нет, я была́ там вчера́, а сейча́с зайду́ в кафе́.",
+     "Нет, вчера́ я там был, а сейча́с зайду́ в кафе́.",
+     "Нет, вчера́ я там была́, а сейча́с зайду́ в кафе́.",
+     "Нет, я там был вчера́, а сейча́с зайду́ в кафе́.",
+     "Нет, я там была́ вчера́, а сейча́с зайду́ в кафе́.",
+     "Нет, я был там вчера́. Сейча́с я зайду́ в кафе́.",
+     "Нет, я была́ там вчера́. Сейча́с я зайду́ в кафе́.",
+     "Нет, я сейча́с зайду́ в кафе́.",
+     "Нет, сейча́с я зайду́ в кафе́.",
+     "Нет, я ходи́л туда́ вчера́, а сейча́с зайду́ в кафе́.",
+     "Нет, я ходи́ла туда́ вчера́, а сейча́с зайду́ в кафе́."
+    ],
+    "keys": [
+     "кафе"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Kecha biror joyga qanday borganingizni ayting va yo'lni tushuntiring. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Nega va qachon uydan chiqdingiz",
+   "Nimada va qayergacha bordingiz",
+   "Kimning yoniga borib, yo'l so'radingiz",
+   "Yo'lni bosqichma-bosqich ayting: дойдёте, перейдёте, повернёте",
+   "Keyin qayerga kirib o'tdingiz"
+  ],
+  "model": "Вчера́ мне нужна́ была́ спра́вка. Я {вы́}шел [из] до́ма в во́семь часо́в и {до}е́хал [до] це́нтра на метро́. Я {вы́}шел [из] ваго́на, но не знал доро́гу. Я {подо}шёл [к] одно́й же́нщине и спроси́л: “Как {до}йти́ [до] э́того а́дреса?” Она́ сказа́ла: “{До}йдёте [до] светофо́ра, {пере}йдёте у́лицу и повернёте напра́во”. Я {про}шёл [ми́мо] ба́нка и уви́дел воро́та. Че́рез час я взял спра́вку и {вы́}шел. Пото́м я {за}шёл [в] кафе́, потому́ что о́чень хоте́л ко́фе. А как {до}йти́ [до] ва́шего до́ма?",
+  "modelUz": "Kecha menga ma'lumotnoma kerak edi. Soat sakkizda uydan chiqdim va metroda markazgacha bordim. Vagondan chiqdim, lekin yo'lni bilmasdim. Bir ayolning yoniga bordim va so'radim: “Bu manzilga qanday borsa bo'ladi?” U aytdi: “Svetoforgacha borasiz, ko'chani kesib o'tasiz va o'ngga burilasiz”. Bankning yonidan o'tdim va darvozani ko'rdim. Bir soatdan keyin ma'lumotnomani oldim va chiqdim. Keyin kafega kirib o'tdim, chunki juda qahva ichgim keldi. Sizning uyingizga qanday borsa bo'ladi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Predlog bormi? Вошёл в, вы́шел из, дошёл до, подошёл к.",
+   "Hamma “o'tdi” ga прошёл demadingizmi? Ko'chani перешёл, do'konga зашёл.",
+   "Yo'l tushuntirganda вы shakli: дойдёте, повернёте."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men har kuni bu do'konga kirib o'taman” qanday bo'ladi?",
+   "opts": [
+    "Я ка́ждый день захожу́ в э́тот магази́н.",
+    "Я ка́ждый день зайду́ в э́тот магази́н.",
+    "Я ка́ждый день вы́йду в э́тот магази́н."
+   ],
+   "a": 0,
+   "why": "Har kuni: -ходи́ть, захожу́.",
+   "rule": 1
+  },
+  {
+   "q": "“Tashqariga” ma'nosini qaysi bo'lak beradi?",
+   "opts": [
+    "до-",
+    "вы-",
+    "за-"
+   ],
+   "a": 1,
+   "why": "вы-: вы́йти, вы́ехать.",
+   "rule": 1
+  },
+  {
+   "q": "Ма́ма вы́шла ___.",
+   "opts": [
+    "с апте́ки",
+    "апте́ку",
+    "из апте́ки"
+   ],
+   "a": 2,
+   "why": "Ichkaridan: из апте́ки.",
+   "rule": 2
+  },
+  {
+   "q": "Он ___ в кабине́т и закры́л дверь.",
+   "opts": [
+    "вошёл",
+    "вы́шел",
+    "отошёл"
+   ],
+   "a": 0,
+   "why": "Ichkariga: вошёл в.",
+   "rule": 2
+  },
+  {
+   "q": "Здесь нет светофо́ра. Где мо́жно ___ у́лицу?",
+   "opts": [
+    "дойти́",
+    "перейти́",
+    "подойти́"
+   ],
+   "a": 1,
+   "why": "Piyoda kesib o'tish: перейти́ у́лицу.",
+   "rule": 3
+  },
+  {
+   "q": "Наш друг перее́хал ___.",
+   "opts": [
+    "к Бухаре́",
+    "в Бухаре́",
+    "в Бухару́"
+   ],
+   "a": 2,
+   "why": "Qayerga? в Бухару́.",
+   "rule": 3
+  },
+  {
+   "q": "Подойди́те, пожа́луйста, ___.",
+   "opts": [
+    "к ка́ссе",
+    "до ка́ссы",
+    "с ка́ссой"
+   ],
+   "a": 0,
+   "why": "Yoniga: подойти́ к.",
+   "rule": 4
+  },
+  {
+   "q": "Как бы́стро мы дое́хали ___!",
+   "opts": [
+    "к аэропо́рту",
+    "до аэропо́рта",
+    "в аэропо́рт"
+   ],
+   "a": 1,
+   "why": "до- dan keyin до: до аэропо́рта.",
+   "rule": 4
+  },
+  {
+   "q": "Kirmasdan, yonidan o'tib ketdingiz. Nima deysiz?",
+   "opts": [
+    "Я зашёл в банк.",
+    "Я вошёл в банк.",
+    "Я прошёл ми́мо ба́нка."
+   ],
+   "a": 2,
+   "why": "Yonidan: прошёл ми́мо + -а.",
+   "rule": 5
+  },
+  {
+   "q": "Снача́ла ___ до па́рка, пото́м повернёте нале́во.",
+   "opts": [
+    "дойдёте",
+    "дойти́",
+    "дошли́"
+   ],
+   "a": 0,
+   "why": "Yo'l tushuntirish: kelasi zamon, вы shakli.",
+   "rule": 6
+  }
+ ]
+}

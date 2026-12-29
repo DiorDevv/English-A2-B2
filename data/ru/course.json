@@ -338,7 +338,7 @@
      "uz": "Stol tagida turibdi",
      "rule": "стои́т, лежи́т, виси́т; под, над, за",
      "can": "Narsa va joy qayerda ekanini aniq aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 34,
@@ -346,7 +346,7 @@
      "uz": "Kirdi, chiqdi, o'tdi",
      "rule": "Yo'l fe'llari: в-, вы-, пере-, до-",
      "can": "Yo'lni bosqichma-bosqich tushuntirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 35,
@@ -354,7 +354,7 @@
      "uz": "Olib keldi",
      "rule": "нести́, везти́, вести́",
      "can": "Olib kelish, eltib berish haqida gaplashasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 36,
@@ -362,7 +362,7 @@
      "uz": "Gapirish sinovi: safar va kvartira",
      "rule": "25-35-darslar takrori",
      "can": "Vokzal, mehmonxona va uy ijarasida gaplashasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 37,
