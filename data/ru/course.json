@@ -1,0 +1,205 @@
+{
+ "stages": [
+  {
+   "id": "A1",
+   "title": "Oddiy suhbat",
+   "count": 24,
+   "lessons": [
+    {
+     "id": "0a",
+     "title": "Алфави́т",
+     "uz": "Harflar va tovushlar",
+     "rule": "33 harf, o'zbekchada yo'q tovushlar",
+     "ready": false
+    },
+    {
+     "id": "0b",
+     "title": "Чита́ем слова́",
+     "uz": "Bo'g'in va urg'u",
+     "rule": "Urg'u, urg'usiz о, yumshoq undosh",
+     "ready": false
+    },
+    {
+     "id": 1,
+     "title": "Э́то Али́",
+     "uz": "Bu Ali. Men talabaman",
+     "rule": "“Bo'lmoq” fe'lisiz gap",
+     "ready": false
+    },
+    {
+     "id": 2,
+     "title": "Моя́ кни́га",
+     "uz": "Mening kitobim",
+     "rule": "Rod: мой, моя́, моё",
+     "ready": false
+    },
+    {
+     "id": 3,
+     "title": "Но́вые дома́",
+     "uz": "Yangi uylar",
+     "rule": "Sifat va ko'plik",
+     "ready": false
+    },
+    {
+     "id": 4,
+     "title": "Я рабо́таю",
+     "uz": "Men ishlayman",
+     "rule": "Hozirgi zamon: -аю, -аешь",
+     "ready": false
+    },
+    {
+     "id": 5,
+     "title": "Я говорю́ по-ру́сски",
+     "uz": "Men ruscha gapiraman",
+     "rule": "Hozirgi zamon: -ю, -ишь",
+     "ready": false
+    },
+    {
+     "id": 6,
+     "title": "Я живу́ в Ташке́нте",
+     "uz": "Qayerda? -da qo'shimchasi",
+     "rule": "в/на + -е, -и; жить",
+     "ready": true
+    },
+    {
+     "id": 7,
+     "title": "Я чита́ю кни́гу",
+     "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
+     "rule": "Tushum kelishigi",
+     "ready": false
+    },
+    {
+     "id": 8,
+     "title": "Я хочу́ купи́ть",
+     "uz": "Sotib olmoqchiman",
+     "rule": "хочу́, могу́ + fe'l",
+     "ready": false
+    },
+    {
+     "id": 9,
+     "title": "У меня́ есть",
+     "uz": "Menda bor, menda yo'q",
+     "rule": "у меня́ есть / нет",
+     "ready": false
+    },
+    {
+     "id": 10,
+     "title": "Два часа́, пять рубле́й",
+     "uz": "Son, narx va vaqt",
+     "rule": "Sondan keyingi shakl",
+     "ready": false
+    },
+    {
+     "id": 11,
+     "title": "Вчера́ я рабо́тал",
+     "uz": "Kecha ishladim",
+     "rule": "O'tgan zamon: -л, -ла, -ли",
+     "ready": false
+    },
+    {
+     "id": 12,
+     "title": "Говори́м са́ми",
+     "uz": "Gapirish sinovi",
+     "rule": "1-11-darslar birga",
+     "ready": false
+    },
+    {
+     "id": 13,
+     "title": "Я иду́ в банк",
+     "uz": "Qayerga? -ga qo'shimchasi",
+     "rule": "в/на + tushum; иду́",
+     "ready": false
+    },
+    {
+     "id": 14,
+     "title": "Я е́зжу на авто́бусе",
+     "uz": "Avtobusda qatnayman",
+     "rule": "идти́, ходи́ть, е́хать, е́здить",
+     "ready": false
+    },
+    {
+     "id": 15,
+     "title": "Из Ташке́нта, кни́га бра́та",
+     "uz": "-dan va -ning qo'shimchalari",
+     "rule": "Qaratqich kelishigi",
+     "ready": false
+    },
+    {
+     "id": 16,
+     "title": "За́втра я бу́ду рабо́тать",
+     "uz": "Ertaga ishlayman",
+     "rule": "Kelasi zamon: бу́ду + fe'l",
+     "ready": false
+    },
+    {
+     "id": 17,
+     "title": "Де́лал и сде́лал",
+     "uz": "Qilardim va qilib bo'ldim",
+     "rule": "Fe'lning ikki turi",
+     "ready": false
+    },
+    {
+     "id": 18,
+     "title": "Я сде́лаю",
+     "uz": "Qilib qo'yaman",
+     "rule": "Tugallangan kelasi zamon",
+     "ready": false
+    },
+    {
+     "id": 19,
+     "title": "Да́йте, скажи́те",
+     "uz": "Bering, ayting",
+     "rule": "Buyruq va iltimos",
+     "ready": false
+    },
+    {
+     "id": 20,
+     "title": "Мне ну́жно, звоню́ бра́ту",
+     "uz": "Menga kerak, akamga qo'ng'iroq qilaman",
+     "rule": "Jo'nalish kelishigi",
+     "ready": false
+    },
+    {
+     "id": 21,
+     "title": "С дру́гом, врачо́м",
+     "uz": "Do'stim bilan, shifokor bo'lib",
+     "rule": "Vosita kelishigi",
+     "ready": false
+    },
+    {
+     "id": 22,
+     "title": "О рабо́те, потому́ что",
+     "uz": "Ish haqida, chunki",
+     "rule": "о + -е; sabab aytish",
+     "ready": false
+    },
+    {
+     "id": 23,
+     "title": "Что, кото́рый",
+     "uz": "Uzun gap tuzish",
+     "rule": "Ikki gapni bog'lash",
+     "ready": false
+    },
+    {
+     "id": 24,
+     "title": "Разгово́р",
+     "uz": "Yakuniy suhbat",
+     "rule": "A1 ning hamma qoidalari",
+     "ready": false
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Kundalik hayot",
+   "count": 24,
+   "lessons": []
+  },
+  {
+   "id": "B1",
+   "title": "Erkin gaplashish",
+   "count": 32,
+   "lessons": []
+  }
+ ]
+}
