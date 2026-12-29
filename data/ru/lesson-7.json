@@ -638,8 +638,8 @@
   }
  ],
  "sets": [
-  "Ovqat va ichimlik",
-  "Yangi fe'llar",
+  "Ovqat",
+  "Ichimlik va yangi fe'llar",
   "O'qiymiz, ko'ramiz, tinglaymiz",
   "Odamlar va hayvonlar"
  ],
@@ -711,10 +711,21 @@
    }
   },
   {
+   "ru": "вку́сный",
+   "uz": "mazali (О́чень вку́сно! = Juda mazali!)",
+   "g": "-",
+   "set": 1,
+   "form": "вку́сный плов, вку́сная ры́ба",
+   "ex": {
+    "ru": "Ба́бушка гото́вит вку́сный плов.",
+    "uz": "Buvim mazali palov pishiradi."
+   }
+  },
+  {
    "ru": "ко́фе",
    "uz": "qahva (o'zgarmaydi)",
    "g": "m",
-   "set": 1,
+   "set": 2,
    "form": "пью ко́фе",
    "ex": {
     "ru": "У́тром я пью ко́фе.",
@@ -725,7 +736,7 @@
    "ru": "сок",
    "uz": "sharbat",
    "g": "m",
-   "set": 1,
+   "set": 2,
    "form": "пью сок",
    "ex": {
     "ru": "Мой сын пьёт сок.",
@@ -1266,14 +1277,12 @@
    "desc": "Eski qoidalar va bugungi so'zlar birga.",
    "items": [
     {
-     "uz": "Itim katta.",
-     "a": "Моя́ соба́ка больша́я.",
+     "uz": "Palov juda mazali.",
+     "a": "Плов о́чень вку́сный.",
      "alt": [
-      "Соба́ка у меня́ больша́я.",
-      "У меня́ больша́я соба́ка.",
-      "Мой пёс большо́й."
+      "О́чень вку́сный плов."
      ],
-     "why": "Bu yerda “kimni?” yo'q, shuning uchun соба́ка o'zgarmaydi. соба́ка = она́: моя́, больша́я."
+     "why": "плов = он: вку́сный. Ovqatni maqtab, qisqa ham aytiladi: О́чень вку́сно!"
     },
     {
      "uz": "Boshliq ofisda.",
@@ -1523,8 +1532,8 @@
     ]
    },
    {
-    "bot": "А я ем ры́бу. Вы лю́бите ры́бу?",
-    "botUz": "Men esa baliq yeyapman. Baliqni yaxshi ko'rasizmi?",
+    "bot": "А я ем ры́бу. Она́ о́чень вку́сная! Вы лю́бите ры́бу?",
+    "botUz": "Men esa baliq yeyapman. U juda mazali! Baliqni yaxshi ko'rasizmi?",
     "task": "“Yo'q” deng va go'shtni yaxshi ko'rishingizni ayting.",
     "a": "Нет, я люблю́ мя́со.",
     "alt": [

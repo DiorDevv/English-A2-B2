@@ -123,7 +123,7 @@
      "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
      "rule": "Tushum kelishigi",
      "can": "Nima o'qishingiz, yeyishingiz va kimni ko'rishingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 8,
@@ -131,7 +131,7 @@
      "uz": "Sotib olmoqchiman",
      "rule": "хочу́, могу́ + fe'l",
      "can": "Xohishingizni aytasiz, ruxsat so'raysiz va buyurtma berasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 9,
@@ -139,7 +139,7 @@
      "uz": "Menda bor, menda yo'q",
      "rule": "у меня́ есть / нет",
      "can": "Nimangiz bor va nimangiz yo'qligini aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 10,
@@ -147,7 +147,7 @@
      "uz": "Son, narx va vaqt",
      "rule": "Sondan keyingi shakl",
      "can": "Narx, vaqt va yoshni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 11,
@@ -155,7 +155,7 @@
      "uz": "Kecha ishladim",
      "rule": "O'tgan zamon: -л, -ла, -ли",
      "can": "Kecha nima bo'lganini aytib berasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 12,
@@ -163,7 +163,7 @@
      "uz": "Gapirish sinovi",
      "rule": "1-11-darslar birga",
      "can": "Uchta hayotiy suhbatni o'zingiz olib borasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 13,
