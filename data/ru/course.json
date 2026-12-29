@@ -386,7 +386,7 @@
      "uz": "Stolga qo'ydi",
      "rule": "положи́ть, поста́вить, пове́сить",
      "can": "Narsani qayerga qo'yishni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 40,
@@ -394,7 +394,7 @@
      "uz": "Yoping, yopmang",
      "rule": "Buyruqda fe'l tanlash",
      "can": "Yo'riqnoma berasiz, ogohlantirasiz, mehmon taklif qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 41,
@@ -402,7 +402,7 @@
      "uz": "Sen ...ishingni xohlayman",
      "rule": "что́бы + -л",
      "can": "Boshqadan nima istashingiz va maqsadingizni aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 42,
@@ -410,7 +410,7 @@
      "uz": "O'zining, o'zini, bir-birini",
      "rule": "свой, себя́, сам",
      "can": "Ahvolingizni aytasiz, kim kimniki ekanini chalkashtirmaysiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 43,
@@ -418,7 +418,7 @@
      "uz": "Hech narsa bilmayman",
      "rule": "Ikki inkor: ничего́ не",
      "can": "\"Hech kim, hech narsa, hech qayer\"li gap tuzasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 44,
@@ -426,7 +426,7 @@
      "uz": "Kimdir, biror narsa",
      "rule": "-то va -нибудь; ли",
      "can": "Noma'lum odam va narsa haqida gapirasiz, taxmin qilasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 45,

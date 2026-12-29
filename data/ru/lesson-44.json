@@ -1,0 +1,1677 @@
+{
+ "id": 44,
+ "level": "A2",
+ "title": "Кто́-то, что́-нибудь",
+ "uz": "Kimdir, biror narsa",
+ "minutes": 45,
+ "goals": [
+  "Noma'lum odam va narsa haqida gapirasiz: kimdir, nimadir, biror kishi",
+  "“Kelarmikan, bilmayman” degan gaplarni tuzasiz",
+  "Taxmin qilasiz va yo'qolgan narsangizni tasvirlaysiz"
+ ],
+ "intro": {
+  "scene": "Fevral. Ali tuzalib, ishga qaytdi. Timur unga g'alati qo'ng'iroq haqida aytyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Тиму́р",
+    "ru": "Али́, вам [кто́]{-то} звони́л из Москвы́!",
+    "uz": "Ali, sizga Moskvadan kimdir qo'ng'iroq qildi!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Из Москвы́? Он [что́]{-нибудь} сказа́л?",
+    "uz": "Moskvadanmi? U biror narsa dedimi?"
+   },
+   {
+    "who": "A",
+    "name": "Тиму́р",
+    "ru": "Нет. [Како́й]{-то} мужчи́на. Вот запи́ска, здесь его́ но́мер.",
+    "uz": "Yo'q. Qandaydir erkak kishi. Mana xat, bu yerda uning raqami."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Стра́нно. Я не зна́ю, перезвони́т {ли} он.",
+    "uz": "G'alati. U qayta qo'ng'iroq qilarmikan, bilmayman."
+   },
+   {
+    "who": "A",
+    "name": "Тиму́р",
+    "ru": "Наве́рное, перезвони́т. {Ка́жется}, э́то ва́жно.",
+    "uz": "Qayta qo'ng'iroq qilsa kerak. Bu muhim shekilli."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Подожди́те... А где моя́ су́мка?",
+    "uz": "Shoshmang... Sumkam qani?"
+   },
+   {
+    "who": "A",
+    "name": "Тиму́р",
+    "ru": "Вы её [где́]{-то} забы́ли?",
+    "uz": "Uni qayerdadir unutdingizmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "{Ка́жется}, в авто́бусе! Там па́спорт и ключи́!",
+    "uz": "Avtobusda shekilli! U yerda pasport va kalitlar!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Timur “кто́-то звони́л” dedi. Qo'ng'iroq aniq bo'lganmi?",
+    "opts": [
+     "Ha, lekin kimligi noma'lum",
+     "Yo'q, bo'lmagan"
+    ],
+    "a": 0,
+    "why": "-то: aniq odam bor, faqat kimligini bilmaymiz."
+   },
+   {
+    "q": "Ali “что́-нибудь сказа́л?” deb so'radi. U biror gap aytilganini biladimi?",
+    "opts": [
+     "Ha, aniq biladi",
+     "Yo'q, umuman aytdimi, so'rayapti"
+    ],
+    "a": 1,
+    "why": "-нибудь: bor-yo'qligi ham noma'lum, shuni so'rayapti."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Kimdir, nimadir: aniq bor, -то",
+   "uzbek": {
+    "uz": "kim{dir} qo'ng'iroq qildi",
+    "ru": "кто́{-то} звони́л",
+    "note": "O'zbekcha “-dir” ko'pincha -то ga to'g'ri keladi."
+   },
+   "text": "Savol so'ziga -то qo'shsangiz, “aniq bor, lekin kim yoki nima ekani noma'lum” degan ma'no chiqadi. Odatda ish bo'lib o'tgan yoki hozir bo'lyapti: eshik taqilladi, demak kimdir bor. Bilsangiz-u, aytishni istamasangiz ham -то bo'ladi.",
+   "table": {
+    "head": [
+     "Savol",
+     "Aniq bor, noma'lum"
+    ],
+    "rows": [
+     [
+      "кто?",
+      "[кто́]{-то} стучи́т"
+     ],
+     [
+      "что?",
+      "[что́]{-то} случи́лось"
+     ],
+     [
+      "како́й?",
+      "[како́й]{-то} шум"
+     ],
+     [
+      "где?",
+      "[где́]{-то} здесь"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Кто́]{-то} взял мой зонт.",
+     "uz": "Kimdir zontimni olibdi."
+    },
+    {
+     "ru": "Она́ [что́]{-то} и́щет в су́мке.",
+     "uz": "U sumkasidan nimadir qidiryapti."
+    }
+   ],
+   "warn": "“Кто звони́л” deb qoldirmang, u “kim qo'ng'iroq qildi?” bo'lib qoladi. Kimdir = кто́-то.",
+   "checks": [
+    {
+     "q": "Слы́шишь? На ку́хне ___ поёт. (ovoz aniq eshitilyapti)",
+     "opts": [
+      "кто́-нибудь",
+      "никто́",
+      "кто́-то"
+     ],
+     "a": 2,
+     "why": "Ovoz bor, demak aniq odam bor: кто́-то."
+    },
+    {
+     "q": "Он ___ сказа́л, но я не по́нял.",
+     "opts": [
+      "что́-то",
+      "что́-нибудь",
+      "ничего́"
+     ],
+     "a": 0,
+     "why": "Gap aniq aytilgan, faqat men tushunmadim: что́-то."
+    }
+   ],
+   "say": {
+    "uz": "Kimdir derazani ochdi.",
+    "a": "Кто́-то откры́л окно́.",
+    "alt": [
+     "Окно́ кто́-то откры́л.",
+     "Окно́ откры́л кто́-то."
+    ],
+    "why": "Deraza ochiq, demak aniq odam ochgan: кто́-то."
+   }
+  },
+  {
+   "title": "Biror kishi, biror narsa: farqi yo'q, -нибудь",
+   "uzbek": {
+    "uz": "{biror} kishi",
+    "ru": "[кто́]{-нибудь}",
+    "note": "O'zbekcha “biror” ko'pincha -нибудь ga to'g'ri keladi."
+   },
+   "text": "-нибудь: kim yoki nima bo'lishining farqi yo'q yoki umuman bormi, bilmaysiz. Shu sabab u ko'proq savol, buyruq va kelasi zamonda keladi. Lekin zamon emas, ma'no hal qiladi: savolda ham aniq odamni nazarda tutsangiz, -то bo'ladi. Sifat -ое oladi: что́-нибудь но́вое (lekin ничего́ но́вого).",
+   "table": {
+    "head": [
+     "Qachon?",
+     "Gapda"
+    ],
+    "rows": [
+     [
+      "savol",
+      "[кто́]{-нибудь} звони́л?"
+     ],
+     [
+      "buyruq, iltimos",
+      "купи́ [что́]{-нибудь}"
+     ],
+     [
+      "kelasi zamon",
+      "[кто́]{-нибудь} помо́жет"
+     ],
+     [
+      "solishtiring",
+      "[кто́]{-то} помо́г"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Расскажи́те [что́]{-нибудь} интере́сное.",
+     "uz": "Biror qiziq narsa aytib bering."
+    },
+    {
+     "ru": "[Кто́]{-нибудь} хо́чет чай?",
+     "uz": "Biror kishi choy xohlaydimi?"
+    }
+   ],
+   "warn": "“Вчера́ кто́-нибудь взял мою́ ру́чку” xato: ruchka yo'q, aniq odam olgan, кто́-то взял.",
+   "checks": [
+    {
+     "q": "Я го́лоден. Дай мне ___ вку́сное! (nima bo'lsa ham mayli)",
+     "opts": [
+      "что́-нибудь",
+      "что́-то",
+      "ничего́"
+     ],
+     "a": 0,
+     "why": "Iltimos, nima bo'lsa ham mayli: что́-нибудь. Og'zaki nutqda “Дай что́-то вку́сное” ham uchraydi, lekin odatdagisi shu."
+    },
+    {
+     "q": "Меня́ не́ было. Мне ___ звони́л? (bilmaysiz, so'rayapsiz)",
+     "opts": [
+      "никто́",
+      "кому́-нибудь",
+      "кто́-нибудь"
+     ],
+     "a": 2,
+     "why": "Umuman qo'ng'iroq bo'lganmi, noma'lum: кто́-нибудь."
+    }
+   ],
+   "say": {
+    "uz": "Do'kondan biror narsa sotib ol. (farqi yo'q)",
+    "a": "Купи́ что́-нибудь в магази́не.",
+    "alt": [
+     "Купи́ в магази́не что́-нибудь.",
+     "В магази́не купи́ что́-нибудь.",
+     "Купи́те что́-нибудь в магази́не."
+    ],
+    "why": "Iltimos, farqi yo'q: что́-нибудь."
+   }
+  },
+  {
+   "title": "Qayerdadir, qachondir: joy va vaqt",
+   "uzbek": {
+    "uz": "biror joy{ga}",
+    "ru": "[куда́]{-нибудь}",
+    "note": "Farq o'sha: -то aniq bor, -нибудь farqi yo'q."
+   },
+   "text": "Где, куда́, когда́, почему́ so'zlari ham shu ikki bo'lakni oladi. где́-то va куда́-то ni 43-darsdagidek ajrating, joymi yoki yo'nalishmi. Когда́-то o'tmishda bir payt, когда́-нибудь kelajakda bir kun. Savolda esa “biror marta”: Ты когда́-нибудь был там?",
+   "table": {
+    "head": [
+     "Aniq bor (-то)",
+     "Farqi yo'q (-нибудь)"
+    ],
+    "rows": [
+     [
+      "[где́]{-то} в це́нтре",
+      "[где́]{-нибудь} в це́нтре"
+     ],
+     [
+      "он [куда́]{-то} ушёл",
+      "пойдём [куда́]{-нибудь}"
+     ],
+     [
+      "[когда́]{-то} я там жил",
+      "[когда́]{-нибудь} пое́ду туда́"
+     ],
+     [
+      "[почему́]{-то} молчи́т",
+      "-"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мой па́спорт [где́]{-то} до́ма.",
+     "uz": "Pasportim uyda qayerdadir."
+    },
+    {
+     "ru": "Дава́й пойдём [куда́]{-нибудь} ве́чером!",
+     "uz": "Kel, kechqurun biror joyga boramiz!"
+    }
+   ],
+   "warn": "“Когда́-то я пое́ду в Москву́” xato: kelajakdagi bir kun = когда́-нибудь.",
+   "checks": [
+    {
+     "q": "Али́ нет на ме́сте, он ___ ушёл.",
+     "opts": [
+      "куда́-нибудь",
+      "куда́-то",
+      "где́-то"
+     ],
+     "a": 1,
+     "why": "Aniq ketgan, qayerga ekani noma'lum: куда́-то."
+    },
+    {
+     "q": "Я наде́юсь, что ___ уви́жу мо́ре.",
+     "opts": [
+      "когда́-то",
+      "никогда́",
+      "когда́-нибудь"
+     ],
+     "a": 2,
+     "why": "Kelajakda bir kun: когда́-нибудь."
+    }
+   ],
+   "say": {
+    "uz": "Biz qayerdadir uchrashganmiz.",
+    "a": "Мы где́-то встреча́лись.",
+    "alt": [
+     "Мы где́-то встре́тились.",
+     "Мы уже́ где́-то встреча́лись.",
+     "Где́-то мы встреча́лись.",
+     "Мы где́-то уже́ встреча́лись."
+    ],
+    "why": "Uchrashuv aniq bo'lgan, joyi esimda yo'q: где́-то."
+   }
+  },
+  {
+   "title": "Kimgadir: oldi o'zgaradi, -то turaveradi",
+   "uzbek": {
+    "uz": "kim{ga}dir",
+    "ru": "[кому́]{-то}",
+    "note": "O'zbekchada ham “-dir” joyida qoladi, oldi o'zgaradi."
+   },
+   "text": "Faqat savol so'zi o'zgaradi: кого́, кому́, с кем. -То va -нибудь hech qachon o'zgarmaydi. Како́й ham ot bilan moslashadi: каку́ю-то су́мку. Predlog bu yerda oldinda qoladi, o'rtaga tushmaydi: с ке́м-то, lekin 43-darsda ни с кем edi.",
+   "table": {
+    "head": [
+     "Savol",
+     "-то",
+     "-нибудь"
+    ],
+    "rows": [
+     [
+      "кого́?",
+      "[кого́]{-то}",
+      "[кого́]{-нибудь}"
+     ],
+     [
+      "кому́?",
+      "[кому́]{-то}",
+      "[кому́]{-нибудь}"
+     ],
+     [
+      "с кем?",
+      "с [ке́м]{-то}",
+      "с [ке́м]{-нибудь}"
+     ],
+     [
+      "о чём?",
+      "о [чём]{-то}",
+      "о [чём]{-нибудь}"
+     ],
+     [
+      "каку́ю?",
+      "[каку́ю]{-то}",
+      "[каку́ю]{-нибудь}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он с [ке́м]{-то} разгова́ривает.",
+     "uz": "U kimdir bilan gaplashyapti."
+    },
+    {
+     "ru": "Дай мне [каку́ю]{-нибудь} кни́гу.",
+     "uz": "Menga biror kitob ber."
+    }
+   ],
+   "warn": "“кто́-тому”, “с кто́-то” xato: oldi o'zgaradi, кому́-то, с ке́м-то.",
+   "checks": [
+    {
+     "q": "Она́ ка́ждый ве́чер ___ звони́т. (kimligini bilmayman)",
+     "opts": [
+      "кто́-то",
+      "кому́-то",
+      "кого́-то"
+     ],
+     "a": 1,
+     "why": "Kimga? кому́-то."
+    },
+    {
+     "q": "Спроси́ ___ на остано́вке.",
+     "opts": [
+      "кого́-нибудь",
+      "кому́-нибудь",
+      "кто́-нибудь"
+     ],
+     "a": 0,
+     "why": "Kimni so'ra? спроси́ть кого́? → кого́-нибудь."
+    }
+   ],
+   "say": {
+    "uz": "U (erkak) nimadir haqida o'ylayapti.",
+    "a": "Он о чём-то ду́мает.",
+    "alt": [
+     "Он ду́мает о чём-то."
+    ],
+    "why": "О чём? → о чём-то. O'ylayotgani aniq: -то."
+   }
+  },
+  {
+   "title": "Kelarmikan, bilmayman: придёт ли он",
+   "uzbek": {
+    "uz": "kelar{mikan}",
+    "ru": "придёт {ли}",
+    "note": "O'zbekchada -mi so'zga yopishadi, ruschada ли o'sha so'zdan keyin alohida."
+   },
+   "text": "“-mi” li savolni gap ichiga olsangiz, so'ralayotgan so'z (ko'pincha fe'l) oldinga chiqadi, undan keyin ли turadi: Он придёт? → Не зна́ю, придёт ли он. Oldida vergul bor. Savol so'zi (когда́, где) bo'lsa, ли kerak emas: Не зна́ю, когда́ он придёт.",
+   "table": {
+    "head": [
+     "Savol",
+     "Gap ichida"
+    ],
+    "rows": [
+     [
+      "Он до́ма?",
+      "Не зна́ю, до́ма {ли} он."
+     ],
+     [
+      "Она́ позвони́т?",
+      "Не зна́ю, позвони́т {ли} она́."
+     ],
+     [
+      "Биле́ты есть?",
+      "Узна́й, есть {ли} биле́ты."
+     ],
+     [
+      "Где он?",
+      "Не зна́ю, где он."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Спроси́, рабо́тает {ли} магази́н.",
+     "uz": "So'ra-chi, do'kon ishlayaptimikan."
+    },
+    {
+     "ru": "Я не по́мню, закры́л {ли} я дверь.",
+     "uz": "Eshikni yopdimmikan, eslolmayman."
+    }
+   ],
+   "warn": "“Не зна́ю, е́сли он придёт” xato: е́сли “agar” degani. “-mikan” = ли: придёт ли он.",
+   "checks": [
+    {
+     "q": "Я не зна́ю, ___ сего́дня дождь.",
+     "opts": [
+      "е́сли бу́дет",
+      "ли бу́дет",
+      "бу́дет ли"
+     ],
+     "a": 2,
+     "why": "Bo'larmikan = бу́дет ли."
+    },
+    {
+     "q": "Вы не зна́ете, ___ апте́ка?",
+     "opts": [
+      "откры́та ли",
+      "е́сли откры́та",
+      "ли откры́та"
+     ],
+     "a": 0,
+     "why": "Asosiy so'z oldinda, ли undan keyin: откры́та ли."
+    }
+   ],
+   "say": {
+    "uz": "U (ayol) ruscha tushunarmikan, bilmayman.",
+    "a": "Я не зна́ю, понима́ет ли она́ по-ру́сски.",
+    "alt": [
+     "Не зна́ю, понима́ет ли она́ по-ру́сски.",
+     "Я не зна́ю, понима́ет ли она́ ру́сский.",
+     "Я не зна́ю, понима́ет ли она́ ру́сский язы́к.",
+     "Не зна́ю, понима́ет ли она́ ру́сский.",
+     "Не зна́ю, понима́ет ли она́ ру́сский язы́к.",
+     "Я не зна́ю, она́ понима́ет по-ру́сски и́ли нет."
+    ],
+    "why": "Fe'l oldinda + ли: понима́ет ли она́."
+   }
+  },
+  {
+   "title": "Shekilli, balki, dargumon: taxmin",
+   "uzbek": {
+    "uz": "keldi {shekilli}",
+    "ru": "{ка́жется}, пришёл",
+    "note": "O'zbekchada bu so'z oxirida, ruschada ko'pincha boshida."
+   },
+   "text": "Taxmin so'zi gapni o'zgartirmaydi, faqat vergul bilan ajraladi. Ка́жется ko'rgan-eshitganingizga suyanadi, наве́рное o'z xulosangiz, возмо́жно va мо́жет быть shunchaki ehtimol. Вряд ли “dargumon” degani, u bilan vergul ham, не ham kerak emas.",
+   "table": {
+    "head": [
+     "Qanchalik ishonasiz?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "shekilli",
+      "{Ка́жется}, дождь идёт."
+     ],
+     [
+      "-sa kerak, chamasi",
+      "Он, {наве́рное}, спит."
+     ],
+     [
+      "ehtimol, balki",
+      "{Возмо́жно}, она́ права́."
+     ],
+     [
+      "dargumon",
+      "{Вряд ли} он придёт."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "{Ка́жется}, я оши́бся.",
+     "uz": "Men adashdim shekilli."
+    },
+    {
+     "ru": "{Вряд ли} мы успе́ем.",
+     "uz": "Ulgurishimiz dargumon."
+    }
+   ],
+   "warn": "“Вряд ли он не придёт” teskari ma'no beradi (kelsa kerak): вряд ли ning o'zida inkor bor. Kelishi dargumon = Вряд ли он придёт.",
+   "checks": [
+    {
+     "q": "Уже́ по́здно, все спят. ___ он позвони́т сего́дня.",
+     "opts": [
+      "Вряд ли",
+      "Ли",
+      "Е́сли"
+     ],
+     "a": 0,
+     "why": "Dargumon = вряд ли, fe'l inkorsiz."
+    },
+    {
+     "q": "Све́та в окне́ нет. Они́, ___, спят.",
+     "opts": [
+      "ра́зве",
+      "наве́рное",
+      "ли"
+     ],
+     "a": 1,
+     "why": "Xulosa: chiroq o'chiq, uxlashsa kerak = наве́рное."
+    }
+   ],
+   "say": {
+    "uz": "Sumkamni avtobusda unutdim shekilli.",
+    "a": "Ка́жется, я забы́л су́мку в авто́бусе.",
+    "alt": [
+     "Ка́жется, я забы́ла су́мку в авто́бусе.",
+     "Я, ка́жется, забы́л су́мку в авто́бусе.",
+     "Я, ка́жется, забы́ла су́мку в авто́бусе.",
+     "Ка́жется, я оста́вил су́мку в авто́бусе.",
+     "Ка́жется, я оста́вила су́мку в авто́бусе.",
+     "Я забы́л су́мку в авто́бусе, ка́жется.",
+     "Я забы́ла су́мку в авто́бусе, ка́жется.",
+     "Ка́жется, я забы́л в авто́бусе су́мку.",
+     "Ка́жется, я забы́ла в авто́бусе су́мку.",
+     "Ка́жется, я забы́л свою́ су́мку в авто́бусе.",
+     "Ка́жется, я забы́ла свою́ су́мку в авто́бусе."
+    ],
+    "why": "Shekilli = ка́жется, gap o'zgarmaydi."
+   }
+  }
+ ],
+ "sets": [
+  "Kimdir, biror",
+  "Aniq bilmayman",
+  "Yo'qolgan narsa",
+  "Kim keldi, kim qo'ng'iroq qildi?"
+ ],
+ "words": [
+  {
+   "ru": "кто́-то",
+   "uz": "kimdir",
+   "g": "-",
+   "form": "[кого́]{-то}, [кому́]{-то}, с [ке́м]{-то}",
+   "set": 1,
+   "ex": {
+    "ru": "Кто́-то пришёл.",
+    "uz": "Kimdir keldi."
+   }
+  },
+  {
+   "ru": "что́-то",
+   "uz": "nimadir",
+   "g": "-",
+   "form": "о [чём]{-то}",
+   "set": 1,
+   "ex": {
+    "ru": "Здесь что́-то лежи́т.",
+    "uz": "Bu yerda nimadir yotibdi."
+   }
+  },
+  {
+   "ru": "где́-то",
+   "uz": "qayerdadir",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Ключи́ где́-то здесь.",
+    "uz": "Kalitlar shu yerda qayerdadir."
+   }
+  },
+  {
+   "ru": "како́й-то",
+   "uz": "qandaydir",
+   "g": "-",
+   "form": "[кака́я]{-то}, [како́го]{-то}, [каки́е]{-то}",
+   "set": 1,
+   "ex": {
+    "ru": "Вас ждёт како́й-то челове́к.",
+    "uz": "Sizni qandaydir odam kutyapti."
+   }
+  },
+  {
+   "ru": "кто́-нибудь",
+   "uz": "biror kishi",
+   "g": "-",
+   "form": "[кого́]{-нибудь}, [кому́]{-нибудь}",
+   "set": 1,
+   "ex": {
+    "ru": "Кто́-нибудь говори́т по-узбе́кски?",
+    "uz": "Biror kishi o'zbekcha gapiradimi?"
+   }
+  },
+  {
+   "ru": "что́-нибудь",
+   "uz": "biror narsa",
+   "g": "-",
+   "form": "о [чём]{-нибудь}",
+   "set": 1,
+   "ex": {
+    "ru": "Вы хоти́те что́-нибудь?",
+    "uz": "Biror narsa xohlaysizmi?"
+   }
+  },
+  {
+   "ru": "куда́-нибудь",
+   "uz": "biror joyga",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Пое́дем куда́-нибудь ле́том!",
+    "uz": "Yozda biror joyga boraylik!"
+   }
+  },
+  {
+   "ru": "когда́-нибудь",
+   "uz": "biror kun, biror marta",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Вы когда́-нибудь бы́ли в Росси́и?",
+    "uz": "Siz biror marta Rossiyada bo'lganmisiz?"
+   }
+  },
+  {
+   "ru": "ли",
+   "uz": "-mi, -mikan (gap ichida)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Узна́й, до́ма {ли} он.",
+    "uz": "Bilib ber, u uydamikan."
+   }
+  },
+  {
+   "ru": "возмо́жно",
+   "uz": "ehtimol",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Возмо́жно, за́втра бу́дет снег.",
+    "uz": "Ehtimol, ertaga qor yog'adi."
+   }
+  },
+  {
+   "ru": "наве́рное",
+   "uz": "chamasi, -sa kerak",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Он, наве́рное, на рабо́те.",
+    "uz": "U ishda bo'lsa kerak."
+   }
+  },
+  {
+   "ru": "ка́жется",
+   "uz": "shekilli",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Ка́жется, я вас зна́ю.",
+    "uz": "Men sizni taniyman shekilli."
+   }
+  },
+  {
+   "ru": "вряд ли",
+   "uz": "dargumon",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вряд ли э́то пра́вда.",
+    "uz": "Bu rost bo'lishi dargumon."
+   }
+  },
+  {
+   "ru": "неуже́ли",
+   "uz": "nahotki",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Неуже́ли ты забы́л?",
+    "uz": "Nahotki unutgan bo'lsang?"
+   }
+  },
+  {
+   "ru": "ра́зве",
+   "uz": "axir ...-mi?",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Ра́зве сего́дня не суббо́та?",
+    "uz": "Axir bugun shanba emasmi?"
+   }
+  },
+  {
+   "ru": "пропа́сть",
+   "uz": "yo'qolmoq (bir marta)",
+   "g": "v",
+   "form": "он пропа́л, она́ пропа́ла; har safar: пропада́ть",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ пропа́л телефо́н.",
+    "uz": "Telefonim yo'qoldi."
+   }
+  },
+  {
+   "ru": "укра́сть",
+   "uz": "o'g'irlab ketmoq (bir marta)",
+   "g": "v",
+   "form": "он укра́л; у меня́ укра́ли",
+   "set": 3,
+   "ex": {
+    "ru": "У неё укра́ли кошелёк.",
+    "uz": "Uning hamyonini o'g'irlashdi."
+   }
+  },
+  {
+   "ru": "вор",
+   "uz": "o'g'ri",
+   "g": "m",
+   "form": "нет во́р{а}, мно́го вор{о́в}",
+   "set": 3,
+   "ex": {
+    "ru": "Поли́ция нашла́ во́ра.",
+    "uz": "Politsiya o'g'rini topdi."
+   }
+  },
+  {
+   "ru": "полице́йский",
+   "uz": "politsiyachi",
+   "g": "m",
+   "form": "с полице́йск{им}",
+   "set": 3,
+   "ex": {
+    "ru": "Полице́йский всё записа́л.",
+    "uz": "Politsiyachi hammasini yozib oldi."
+   }
+  },
+  {
+   "ru": "описа́ть",
+   "uz": "tasvirlamoq (bir marta)",
+   "g": "v",
+   "form": "он описа́л, я опишу́; har safar: опи́сывать",
+   "set": 3,
+   "ex": {
+    "ru": "Опиши́те ва́шу су́мку.",
+    "uz": "Sumkangizni tasvirlab bering."
+   }
+  },
+  {
+   "ru": "бюро́ нахо́док",
+   "uz": "topilmalar byurosi",
+   "g": "n",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Где здесь бюро́ нахо́док?",
+    "uz": "Bu yerda topilmalar byurosi qayerda?"
+   }
+  },
+  {
+   "ru": "стуча́ть",
+   "uz": "taqillatmoq",
+   "g": "v",
+   "form": "я стучу́, он стучи́т; bir marta: постуча́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Почему́ вы стучи́те?",
+    "uz": "Nega taqillatyapsiz?"
+   }
+  },
+  {
+   "ru": "шум",
+   "uz": "shovqin",
+   "g": "m",
+   "form": "без шу́ма",
+   "set": 4,
+   "ex": {
+    "ru": "На у́лице си́льный шум.",
+    "uz": "Ko'chada kuchli shovqin bor."
+   }
+  },
+  {
+   "ru": "запи́ска",
+   "uz": "yozib qoldirilgan xat",
+   "g": "f",
+   "form": "мно́го запи́сок",
+   "set": 4,
+   "ex": {
+    "ru": "На столе́ лежи́т запи́ска.",
+    "uz": "Stolda xat yotibdi."
+   }
+  },
+  {
+   "ru": "незнако́мый",
+   "uz": "notanish",
+   "g": "-",
+   "form": "незнако́м{ая}, с незнако́м{ым}",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то незнако́мый но́мер.",
+    "uz": "Bu notanish raqam."
+   }
+  },
+  {
+   "ru": "перезвони́ть",
+   "uz": "qayta qo'ng'iroq qilmoq",
+   "g": "v",
+   "form": "я перезвоню́, он перезвони́т",
+   "set": 4,
+   "ex": {
+    "ru": "Я вам перезвоню́ ве́чером.",
+    "uz": "Sizga kechqurun qayta qo'ng'iroq qilaman."
+   }
+  },
+  {
+   "ru": "дозвони́ться",
+   "uz": "telefonda bog'lana olmoq",
+   "g": "v",
+   "form": "он дозвони́лся, я дозвоню́сь",
+   "set": 4,
+   "ex": {
+    "ru": "Я не могу́ дозвони́ться до вас.",
+    "uz": "Sizga qo'ng'iroq qilib tusha olmayapman."
+   }
+  },
+  {
+   "ru": "ошиби́ться",
+   "uz": "adashmoq (bir marta)",
+   "g": "v",
+   "form": "он оши́бся, она́ оши́блась; har safar: ошиба́ться",
+   "set": 4,
+   "ex": {
+    "ru": "Вы оши́блись но́мером.",
+    "uz": "Siz raqamda adashdingiz."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "-то yoki -нибудь?",
+   "desc": "O'ylang: aniq kimdir yoki nimadir bormi, yoki farqi yo'qmi?",
+   "items": [
+    {
+     "q": "Откро́й! ___ стучи́т в дверь.",
+     "opts": [
+      "Кто́-нибудь",
+      "Кто́-то",
+      "Никто́"
+     ],
+     "a": 1,
+     "why": "Taqillash aniq eshitilyapti: кто́-то."
+    },
+    {
+     "q": "Мне ску́чно. Расскажи́ ___ весёлое! (farqi yo'q)",
+     "opts": [
+      "что́-нибудь",
+      "что́-то",
+      "ничего́"
+     ],
+     "a": 0,
+     "why": "Iltimos, nima bo'lsa ham mayli: что́-нибудь."
+    },
+    {
+     "q": "Он с ___ говори́т по телефо́ну. (ovozini eshityapsiz)",
+     "opts": [
+      "кто́-то",
+      "ке́м-нибудь",
+      "ке́м-то"
+     ],
+     "a": 2,
+     "why": "с кем? + aniq suhbatdosh bor: с ке́м-то."
+    },
+    {
+     "q": "Ты ___ был в Самарка́нде? (umuman bo'lganmisan)",
+     "opts": [
+      "когда́-нибудь",
+      "куда́-нибудь",
+      "никуда́"
+     ],
+     "a": 0,
+     "why": "Tajribani so'rash: когда́-нибудь."
+    },
+    {
+     "q": "Мы не зна́ем, ___ она́ за́втра.",
+     "opts": [
+      "е́сли придёт",
+      "придёт ли",
+      "ли придёт"
+     ],
+     "a": 1,
+     "why": "Kelarmikan = придёт ли."
+    },
+    {
+     "q": "Мой кошелёк пропа́л! ___ его́ укра́л.",
+     "opts": [
+      "Кого́-то",
+      "Кто́-нибудь",
+      "Кто́-то"
+     ],
+     "a": 2,
+     "why": "Hamyon yo'q, aniq odam olgan: кто́-то."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing. -то va -нибудь o'zgarmaydi, oldi o'zgaradi.",
+   "items": [
+    {
+     "q": "Секрета́рь к___-то помога́ет.",
+     "a": "ому",
+     "full": "Секрета́рь кому́-то помога́ет.",
+     "why": "Kimga? кому́-то."
+    },
+    {
+     "q": "Она́ потеря́ла как___-то ва́жную запи́ску.",
+     "a": "ую",
+     "full": "Она́ потеря́ла каку́ю-то ва́жную запи́ску.",
+     "why": "запи́ску → каку́ю."
+    },
+    {
+     "q": "Попроси́ к___-нибудь из сосе́дей помо́чь.",
+     "a": "ого",
+     "full": "Попроси́ кого́-нибудь из сосе́дей помо́чь.",
+     "why": "Kimni? кого́-нибудь."
+    },
+    {
+     "q": "Они́ о ч___-то спо́рят.",
+     "a": "ём",
+     "full": "Они́ о чём-то спо́рят.",
+     "why": "О чём? → о чём-то."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Savolni “Не зна́ю, ... ли ...” bilan gap ichiga oling yoki noma'lum so'zni qo'ying.",
+   "items": [
+    {
+     "q": "Он перезвони́т? → Не зна́ю, ...",
+     "uz": "Qayta qo'ng'iroq qilarmikan, bilmayman.",
+     "a": "Не зна́ю, перезвони́т ли он.",
+     "alt": [
+      "Я не зна́ю, перезвони́т ли он."
+     ],
+     "why": "Fe'l oldinga, keyin ли."
+    },
+    {
+     "q": "Магази́н откры́т? → Не зна́ю, ...",
+     "uz": "Do'kon ochiqmikan, bilmayman.",
+     "a": "Не зна́ю, откры́т ли магази́н.",
+     "alt": [
+      "Я не зна́ю, откры́т ли магази́н."
+     ],
+     "why": "откры́т oldinga, keyin ли."
+    },
+    {
+     "q": "Тиму́р звони́л. → (kimligini bilmaysiz)",
+     "uz": "Kimdir qo'ng'iroq qildi.",
+     "a": "Кто́-то звони́л.",
+     "alt": [
+      "Кто́-то позвони́л."
+     ],
+     "why": "Aniq qo'ng'iroq bo'lgan: кто́-то."
+    },
+    {
+     "q": "Дай мне ру́чку. → (qaysi bo'lsa ham mayli)",
+     "uz": "Menga biror ruchka ber.",
+     "a": "Дай мне каку́ю-нибудь ру́чку.",
+     "alt": [
+      "Дай каку́ю-нибудь ру́чку.",
+      "Да́йте мне каку́ю-нибудь ру́чку."
+     ],
+     "why": "ру́чку → каку́ю-нибудь."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kecha sizga qandaydir ayol qo'ng'iroq qildi.",
+     "a": "Вчера́ вам звони́ла кака́я-то же́нщина.",
+     "alt": [
+      "Вам вчера́ звони́ла кака́я-то же́нщина.",
+      "Кака́я-то же́нщина вам вчера́ звони́ла.",
+      "Кака́я-то же́нщина звони́ла вам вчера́.",
+      "Вчера́ кака́я-то же́нщина звони́ла вам.",
+      "Вчера́ вам кака́я-то же́нщина звони́ла."
+     ],
+     "extra": [
+      "како́й-то"
+     ],
+     "why": "же́нщина → кака́я-то."
+    },
+    {
+     "uz": "Chipta bormikan, bilib bering.",
+     "a": "Узна́йте, есть ли биле́ты.",
+     "alt": [],
+     "extra": [
+      "е́сли"
+     ],
+     "why": "Bormikan = есть ли."
+    },
+    {
+     "uz": "Politsiyachi o'g'rini topishi dargumon.",
+     "a": "Вряд ли полице́йский найдёт во́ра.",
+     "alt": [
+      "Полице́йский вряд ли найдёт во́ра."
+     ],
+     "extra": [
+      "не"
+     ],
+     "why": "вряд ли ning o'zida inkor bor, не kerak emas."
+    },
+    {
+     "uz": "Kechqurun biror joyga boraylik.",
+     "a": "Дава́й пойдём куда́-нибудь ве́чером.",
+     "alt": [
+      "Дава́й ве́чером пойдём куда́-нибудь.",
+      "Ве́чером дава́й пойдём куда́-нибудь.",
+      "Дава́й ве́чером куда́-нибудь пойдём.",
+      "Дава́й куда́-нибудь пойдём ве́чером."
+     ],
+     "extra": [
+      "где́-нибудь"
+     ],
+     "why": "Qayerga? куда́-нибудь."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. -то yoki -нибудь ekaniga quloq soling.",
+   "items": [
+    {
+     "a": "Кто́-то оста́вил на столе́ запи́ску.",
+     "uz": "Kimdir stolda xat qoldiribdi.",
+     "alt": []
+    },
+    {
+     "a": "Неуже́ли вы ничего́ не слы́шали?",
+     "uz": "Nahotki siz hech narsa eshitmagan bo'lsangiz?",
+     "alt": []
+    },
+    {
+     "a": "Спроси́те кого́-нибудь, пожа́луйста.",
+     "uz": "Biror kishidan so'rang, iltimos.",
+     "alt": []
+    },
+    {
+     "a": "Извини́те, ка́жется, я оши́блась но́мером.",
+     "uz": "Kechirasiz, men raqamda adashdim shekilli. (ayol)",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Nimadir bo'ldi. (voqea)",
+     "a": "Что́-то случи́лось.",
+     "alt": [
+      "Что́-то произошло́."
+     ],
+     "why": "Aniq voqea bor: что́-то."
+    },
+    {
+     "uz": "Biror kishi menga yordam bera oladimi?",
+     "a": "Кто́-нибудь мо́жет мне помо́чь?",
+     "alt": [
+      "Кто́-нибудь мо́жет помо́чь мне?",
+      "Мне кто́-нибудь мо́жет помо́чь?",
+      "Кто́-нибудь смо́жет мне помо́чь?",
+      "Мо́жет кто́-нибудь мне помо́чь?"
+     ],
+     "why": "Savol, kim bo'lsa ham mayli: кто́-нибудь."
+    },
+    {
+     "uz": "Olga uydamikan, bilmayman.",
+     "a": "Я не зна́ю, до́ма ли О́льга.",
+     "alt": [
+      "Не зна́ю, до́ма ли О́льга.",
+      "Я не зна́ю, О́льга до́ма и́ли нет."
+     ],
+     "why": "Uydamikan = до́ма ли."
+    },
+    {
+     "uz": "U (erkak) kimnidir kutyapti.",
+     "a": "Он кого́-то ждёт.",
+     "alt": [
+      "Он ждёт кого́-то."
+     ],
+     "why": "Kimni? кого́-то."
+    },
+    {
+     "uz": "Ular uxlashsa kerak.",
+     "a": "Они́, наве́рное, спят.",
+     "alt": [
+      "Наве́рное, они́ спят.",
+      "Они́ спят, наве́рное.",
+      "Они́, наве́рное, уже́ спят.",
+      "Они́, наве́рно, спят.",
+      "Наве́рно, они́ спят."
+     ],
+     "why": "-sa kerak = наве́рное."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Men o'g'rini ko'rmadim.",
+     "a": "Я не ви́дел во́ра.",
+     "alt": [
+      "Я не ви́дела во́ра.",
+      "Я во́ра не ви́дел.",
+      "Я во́ра не ви́дела.",
+      "Я не уви́дел во́ра.",
+      "Я не уви́дела во́ра."
+     ],
+     "why": "9-dars: odam “-ni” da o'zgaradi, во́ра."
+    },
+    {
+     "uz": "Bu haqda hech kim hech narsa bilmaydi.",
+     "a": "Никто́ ничего́ не зна́ет об э́том.",
+     "alt": [
+      "Об э́том никто́ ничего́ не зна́ет.",
+      "Никто́ об э́том ничего́ не зна́ет."
+     ],
+     "why": "43-dars: никто́ ничего́ не; 22-dars: об э́том."
+    },
+    {
+     "uz": "Men sizga qayta qo'ng'iroq qilishni unutdim.",
+     "a": "Я забы́л вам перезвони́ть.",
+     "alt": [
+      "Я забы́ла вам перезвони́ть.",
+      "Я забы́л перезвони́ть вам.",
+      "Я забы́ла перезвони́ть вам.",
+      "Забы́л вам перезвони́ть.",
+      "Забы́ла вам перезвони́ть.",
+      "Я забы́л тебе́ перезвони́ть.",
+      "Я забы́ла тебе́ перезвони́ть."
+     ],
+     "why": "38-dars: забы́л + natija: перезвони́ть."
+    },
+    {
+     "uz": "Siz telefoningizni yo'qotdingizmi?",
+     "a": "Вы потеря́ли свой телефо́н?",
+     "alt": [
+      "Вы потеря́ли телефо́н?",
+      "Вы потеря́ли ваш телефо́н?",
+      "Ты потеря́л свой телефо́н?",
+      "Ты потеря́ла свой телефо́н?",
+      "Вы свой телефо́н потеря́ли?"
+     ],
+     "why": "42-dars: свой. 23-dars: потеря́ть."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "[Кто́]{-то} звони́л.",
+     "uz": "Kimdir qo'ng'iroq qildi.",
+     "add": "kim? (kimdir)",
+     "alt": [
+      "Кто́-то позвони́л."
+     ]
+    },
+    {
+     "ru": "Мне [кто́]{-то} звони́л.",
+     "uz": "Menga kimdir qo'ng'iroq qildi.",
+     "add": "kimga?",
+     "alt": [
+      "Кто́-то мне звони́л.",
+      "Мне кто́-то позвони́л.",
+      "Кто́-то звони́л мне."
+     ]
+    },
+    {
+     "ru": "Но́чью мне [кто́]{-то} звони́л.",
+     "uz": "Tunda menga kimdir qo'ng'iroq qildi.",
+     "add": "qachon? (tunda)",
+     "alt": [
+      "Мне но́чью кто́-то звони́л.",
+      "Но́чью мне кто́-то позвони́л.",
+      "Но́чью кто́-то мне звони́л.",
+      "Мне кто́-то звони́л но́чью."
+     ]
+    },
+    {
+     "ru": "Но́чью мне [кто́]{-то} звони́л, но я спал и [не] отве́тил.",
+     "uz": "Tunda menga kimdir qo'ng'iroq qildi, lekin uxlab yotib javob bermadim.",
+     "add": "siz-chi? (uxladim va javob bermadim)",
+     "alt": [
+      "Но́чью мне кто́-то звони́л, но я спала́ и не отве́тила.",
+      "Мне но́чью кто́-то звони́л, но я спал и не отве́тил.",
+      "Мне но́чью кто́-то звони́л, но я спала́ и не отве́тила.",
+      "Но́чью мне кто́-то позвони́л, но я спал и не отве́тил.",
+      "Но́чью мне кто́-то позвони́л, но я спала́ и не отве́тила.",
+      "Но́чью мне кто́-то звони́л, а я спал и не отве́тил.",
+      "Но́чью мне кто́-то звони́л, а я спала́ и не отве́тила."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я не зна́ю.",
+     "uz": "Men bilmayman.",
+     "add": "kim? nima qilmaydi?",
+     "alt": [
+      "Не зна́ю."
+     ]
+    },
+    {
+     "ru": "Я не зна́ю, придёт {ли} он.",
+     "uz": "U kelarmikan, bilmayman.",
+     "add": "nimani? (u kelarmikan)",
+     "alt": [
+      "Не зна́ю, придёт ли он."
+     ]
+    },
+    {
+     "ru": "Я не зна́ю, придёт {ли} он на рабо́ту.",
+     "uz": "U ishga kelarmikan, bilmayman.",
+     "add": "qayerga?",
+     "alt": [
+      "Не зна́ю, придёт ли он на рабо́ту."
+     ]
+    },
+    {
+     "ru": "Я не зна́ю, придёт {ли} он на рабо́ту, потому́ что он заболе́л.",
+     "uz": "U ishga kelarmikan, bilmayman, chunki u kasal bo'lib qoldi.",
+     "add": "nega? (kasal bo'lib qoldi)",
+     "alt": [
+      "Не зна́ю, придёт ли он на рабо́ту, потому́ что он заболе́л.",
+      "Я не зна́ю, придёт ли он на рабо́ту, потому́ что он боле́ет.",
+      "Я не зна́ю, придёт ли он на рабо́ту, он заболе́л."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "{Ка́жется}, я потеря́л су́мку.",
+     "uz": "Sumkamni yo'qotdim shekilli.",
+     "add": "nima bo'ldi? (yo'qotdim shekilli)",
+     "alt": [
+      "Ка́жется, я потеря́ла су́мку.",
+      "Я, ка́жется, потеря́л су́мку.",
+      "Я, ка́жется, потеря́ла су́мку."
+     ]
+    },
+    {
+     "ru": "{Ка́жется}, я [где́]{-то} потеря́л су́мку.",
+     "uz": "Sumkamni qayerdadir yo'qotdim shekilli.",
+     "add": "qayerda? (qayerdadir)",
+     "alt": [
+      "Ка́жется, я где́-то потеря́ла су́мку.",
+      "Я, ка́жется, где́-то потеря́л су́мку.",
+      "Я, ка́жется, где́-то потеря́ла су́мку.",
+      "Ка́жется, я потеря́л где́-то су́мку.",
+      "Ка́жется, я потеря́ла где́-то су́мку."
+     ]
+    },
+    {
+     "ru": "{Ка́жется}, я [где́]{-то} потеря́л чёрную су́мку.",
+     "uz": "Qora sumkamni qayerdadir yo'qotdim shekilli.",
+     "add": "qanaqa sumka? (qora)",
+     "alt": [
+      "Ка́жется, я где́-то потеря́ла чёрную су́мку.",
+      "Я, ка́жется, где́-то потеря́л чёрную су́мку.",
+      "Я, ка́жется, где́-то потеря́ла чёрную су́мку.",
+      "Ка́жется, я где́-то потеря́л свою́ чёрную су́мку.",
+      "Ка́жется, я где́-то потеря́ла свою́ чёрную су́мку."
+     ]
+    },
+    {
+     "ru": "{Ка́жется}, я [где́]{-то} потеря́л чёрную су́мку, а там был мой па́спорт.",
+     "uz": "Qora sumkamni qayerdadir yo'qotdim shekilli, unda esa pasportim bor edi.",
+     "add": "ichida nima bor edi? (pasportim)",
+     "alt": [
+      "Ка́жется, я где́-то потеря́ла чёрную су́мку, а там был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́л чёрную су́мку, и там был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́ла чёрную су́мку, и там был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́л чёрную су́мку, там был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́ла чёрную су́мку, там был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́л чёрную су́мку, а в ней был мой па́спорт.",
+      "Ка́жется, я где́-то потеря́ла чёрную су́мку, а в ней был мой па́спорт."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Вы когда́-нибудь забыва́ли что́-нибудь ва́жное?",
+   "uz": "Biror marta muhim narsani unutib qoldirganmisiz?",
+   "frame": "Когда́-то я ___.",
+   "hints": [
+    "забы́л в авто́бусе телефо́н, но мне его́ верну́ли",
+    "забы́ла до́ма па́спорт, когда́ е́хала в аэропо́рт"
+   ],
+   "must": [
+    "забы"
+   ]
+  },
+  {
+   "ask": "Куда́ вы хоти́те когда́-нибудь пое́хать?",
+   "uz": "Bir kun kelib qayerga borishni xohlaysiz?",
+   "frame": "Когда́-нибудь я хочу́ пое́хать ___.",
+   "hints": [
+    "в Москву́, потому́ что я учу́ ру́сский язы́к",
+    "на мо́ре с семьёй"
+   ],
+   "must": [
+    "поехать"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, когда́ кто́-то звони́т с незнако́мого но́мера?",
+   "uz": "Notanish raqamdan kimdir qo'ng'iroq qilsa, nima qilasiz?",
+   "frame": "Когда́ мне звони́т кто́-то незнако́мый, ___.",
+   "hints": [
+    "я не отвеча́ю",
+    "я отвеча́ю и спра́шиваю, кто э́то"
+   ],
+   "must": [
+    "звонит"
+   ]
+  },
+  {
+   "ask": "Что вы, наве́рное, бу́дете де́лать за́втра?",
+   "uz": "Ertaga nima qilsangiz kerak?",
+   "frame": "За́втра я, наве́рное, ___.",
+   "hints": [
+    "бу́ду до́ма, е́сли бу́дет дождь",
+    "пойду́ куда́-нибудь с друзья́ми"
+   ],
+   "must": [
+    "завтра"
+   ]
+  },
+  {
+   "ask": "Что вы ещё не зна́ете о своём о́тпуске?",
+   "uz": "Ta'tilingiz haqida hali nimani bilmaysiz?",
+   "frame": "Я ещё не зна́ю, ___.",
+   "hints": [
+    "пое́ду ли я куда́-нибудь",
+    "бу́дет ли у меня́ о́тпуск ле́том, потому́ что рабо́ты мно́го"
+   ],
+   "must": [
+    "знаю"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz sumkangizni avtobusda qoldirdingiz. Topilmalar byurosiga keldingiz.",
+  "you": "Siz: sumkangizni yo'qotgan odamsiz.",
+  "bot": "Сотру́дник, byuro xodimi",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Что у вас случи́лось?",
+    "botUz": "Assalomu alaykum! Sizga nima bo'ldi?",
+    "task": "Salomlashing. Sumkangizni avtobusda unutdingiz shekilli.",
+    "a": "Здра́вствуйте! Ка́жется, я забы́л су́мку в авто́бусе.",
+    "alt": [
+     "Здра́вствуйте! Ка́жется, я забы́ла су́мку в авто́бусе.",
+     "Здра́вствуйте! Я, ка́жется, забы́л су́мку в авто́бусе.",
+     "Здра́вствуйте! Я, ка́жется, забы́ла су́мку в авто́бусе.",
+     "Здра́вствуйте! Я забы́л су́мку в авто́бусе.",
+     "Здра́вствуйте! Я забы́ла су́мку в авто́бусе.",
+     "Здра́вствуйте! Ка́жется, я оста́вил су́мку в авто́бусе.",
+     "Здра́вствуйте! Ка́жется, я оста́вила су́мку в авто́бусе.",
+     "Ка́жется, я забы́л су́мку в авто́бусе.",
+     "Ка́жется, я забы́ла су́мку в авто́бусе.",
+     "Здра́вствуйте! Я потеря́л су́мку в авто́бусе.",
+     "Здра́вствуйте! Я потеря́ла су́мку в авто́бусе.",
+     "Я потеря́л су́мку.",
+     "Я потеря́ла су́мку."
+    ],
+    "keys": [
+     "сумк"
+    ]
+   },
+   {
+    "bot": "Поня́тно. Опиши́те, пожа́луйста, ва́шу су́мку.",
+    "botUz": "Tushunarli. Sumkangizni tasvirlab bering, iltimos.",
+    "task": "Sumka qora va katta ekanini ayting.",
+    "a": "Она́ чёрная и больша́я.",
+    "alt": [
+     "Она́ больша́я и чёрная.",
+     "Су́мка чёрная и больша́я.",
+     "Э́то больша́я чёрная су́мка.",
+     "Чёрная и больша́я.",
+     "Больша́я чёрная су́мка.",
+     "Моя́ су́мка чёрная и больша́я.",
+     "Чёрная, больша́я.",
+     "Она́ чёрная."
+    ],
+    "keys": [
+     "черн|больш"
+    ]
+   },
+   {
+    "bot": "В ней бы́ло что́-нибудь ва́жное?",
+    "botUz": "Unda biror muhim narsa bormidi?",
+    "task": "“Ha” deng: pasport va yana qandaydir hujjatlar bor edi (qaysilari, aniq esingizda yo'q).",
+    "a": "Да, там был па́спорт и ещё каки́е-то докуме́нты.",
+    "alt": [
+     "Да, там бы́ли па́спорт и каки́е-то докуме́нты.",
+     "Да, па́спорт и каки́е-то докуме́нты.",
+     "Да, мой па́спорт и каки́е-то докуме́нты.",
+     "Да, там был мой па́спорт и каки́е-то докуме́нты.",
+     "Да, в ней был па́спорт и каки́е-то докуме́нты.",
+     "Да, там был па́спорт и докуме́нты.",
+     "Да, там был па́спорт и каки́е-то докуме́нты.",
+     "Да, там бы́ли па́спорт и ва́жные докуме́нты.",
+     "Да, па́спорт.",
+     "Да, мой па́спорт.",
+     "Да, докуме́нты.",
+     "Да, па́спорт и ключи́."
+    ],
+    "keys": [
+     "паспорт|документ"
+    ]
+   },
+   {
+    "bot": "Сего́дня нам принесли́ каку́ю-то су́мку. Э́то она́?",
+    "botUz": "Bugun bizga qandaydir sumka olib kelishdi. Shumi?",
+    "task": "“Ha, bu mening sumkam” deng va uni kim topganini so'rang.",
+    "a": "Да, э́то моя́ су́мка! Кто её нашёл?",
+    "alt": [
+     "Да, э́то моя́ су́мка! А кто её нашёл?",
+     "Да, э́то она́! Кто её нашёл?",
+     "Да, э́то она́! А кто её нашёл?",
+     "Да, моя́! Кто её нашёл?",
+     "Да, э́то моя́ су́мка! Кто нашёл её?",
+     "Да, э́то моя́ су́мка! Кто её принёс?",
+     "Да, моя́. Кто нашёл?",
+     "Да, она́. А кто принёс?"
+    ],
+    "keys": [
+     "кто"
+    ]
+   },
+   {
+    "bot": "Како́й-то молодо́й челове́к. Он оста́вил свой но́мер.",
+    "botUz": "Qandaydir yigit. U raqamini qoldirdi.",
+    "task": "Unga albatta qo'ng'iroq qilib, rahmat aytishingizni ayting.",
+    "a": "Я обяза́тельно позвоню́ ему́ и скажу́ спаси́бо.",
+    "alt": [
+     "Обяза́тельно позвоню́ ему́ и скажу́ спаси́бо.",
+     "Я ему́ обяза́тельно позвоню́ и скажу́ спаси́бо.",
+     "Хорошо́, я обяза́тельно позвоню́ ему́ и скажу́ спаси́бо.",
+     "Я обяза́тельно ему́ позвоню́ и скажу́ спаси́бо.",
+     "Обяза́тельно позвоню́.",
+     "Я ему́ позвоню́.",
+     "Я обяза́тельно ему́ перезвоню́ и скажу́ спаси́бо."
+    ],
+    "keys": [
+     "позвоню|перезвоню"
+    ]
+   },
+   {
+    "bot": "Пра́вильно! Прове́рьте, пожа́луйста, всё ли на ме́сте.",
+    "botUz": "To'g'ri! Tekshirib ko'ring, hammasi joyidami?",
+    "task": "Hammasi joyida ekanini ayting va rahmat ayting.",
+    "a": "Да, всё на ме́сте. Большо́е спаси́бо!",
+    "alt": [
+     "Всё на ме́сте. Большо́е спаси́бо!",
+     "Да, всё на ме́сте. Спаси́бо!",
+     "Всё на ме́сте, спаси́бо!",
+     "Да, всё на ме́сте. Спаси́бо вам большо́е!",
+     "Да, всё здесь. Большо́е спаси́бо!",
+     "Спаси́бо, всё на ме́сте!"
+    ],
+    "keys": [
+     "все",
+     "спасибо"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "G'alati bir kun haqida aytib bering: kimdir qo'ng'iroq qildi yoki biror narsangiz yo'qoldi. Nima deb o'yladingiz va oxirida nima ma'lum bo'ldi? Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Kimdir nima qildi (кто́-то, како́й-то)",
+   "Nimangiz yo'qoldi, qayerda bo'lsa kerak",
+   "Nima deb o'yladingiz (ка́жется, наве́рное)",
+   "Kimdan yordam so'radingiz (кого́-нибудь)",
+   "Oxirida nima ma'lum bo'ldi"
+  ],
+  "model": "Вчера́ был стра́нный день. У́тром мне [кто́]{-то} звони́л из Москвы́, но меня́ не́ было на ме́сте. Он оста́вил то́лько свой но́мер. Пото́м я заме́тил, что моя́ су́мка пропа́ла. Я ду́мал, что её [кто́]{-то} укра́л. Но, {ка́жется}, я про́сто забы́л её в авто́бусе. Я не знал, найду́ {ли} я её. В бюро́ нахо́док мне сказа́ли, что су́мку принёс [како́й]{-то} студе́нт. Все докуме́нты бы́ли на ме́сте! Ве́чером я перезвони́л в Москву́. Меня́ пригласи́ли на разгово́р о но́вой рабо́те! А у вас [когда́]{-нибудь} был тако́й день?",
+  "modelUz": "Kecha g'alati kun bo'ldi. Ertalab menga Moskvadan kimdir qo'ng'iroq qilibdi, lekin men joyimda yo'q edim. U faqat raqamini qoldiribdi. Keyin sumkam yo'qolganini payqadim. Uni kimdir o'g'irladi deb o'yladim. Lekin uni shunchaki avtobusda unutibman shekilli. Uni toparmikanman, bilmasdim. Topilmalar byurosida sumkani qandaydir talaba olib kelganini aytishdi. Hamma hujjatlar joyida edi! Kechqurun Moskvaga qayta qo'ng'iroq qildim. Meni yangi ish haqida suhbatga taklif qilishdi! Sizda ham biror marta shunday kun bo'lganmi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Aniq bo'lgan ishda -то dedingizmi? Кто́-то звони́л.",
+   "Oldi o'zgarib, -то joyida qoldimi? кому́-то, каку́ю-то.",
+   "“-mikan” deganda ли ishlatdingizmi, е́сли emasmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Тут ___ был: на столе́ ещё горя́чий чай.",
+   "opts": [
+    "кто́-нибудь",
+    "кто́-то",
+    "никто́"
+   ],
+   "a": 1,
+   "why": "Issiq choy bor, demak aniq odam bo'lgan: кто́-то.",
+   "rule": 1
+  },
+  {
+   "q": "___ случи́лось: все крича́т!",
+   "opts": [
+    "Что́-то",
+    "Что́-нибудь",
+    "Ничего́"
+   ],
+   "a": 0,
+   "why": "Voqea aniq bo'lgan: что́-то.",
+   "rule": 1
+  },
+  {
+   "q": "Я хочу́ пить. Да́йте мне ___ холо́дное! (nima bo'lsa ham mayli)",
+   "opts": [
+    "что́-то",
+    "ничего́",
+    "что́-нибудь"
+   ],
+   "a": 2,
+   "why": "Farqi yo'q: что́-нибудь.",
+   "rule": 2
+  },
+  {
+   "q": "Ты у́мный. ___ ты ста́нешь дире́ктором!",
+   "opts": [
+    "Когда́-нибудь",
+    "Когда́-то",
+    "Куда́-нибудь"
+   ],
+   "a": 0,
+   "why": "Kelajakda bir kun: когда́-нибудь.",
+   "rule": 3
+  },
+  {
+   "q": "Маши́ны нет. Па́па ___ уе́хал.",
+   "opts": [
+    "где́-то",
+    "куда́-то",
+    "куда́-нибудь"
+   ],
+   "a": 1,
+   "why": "Aniq ketgan, yo'nalish: куда́-то.",
+   "rule": 3
+  },
+  {
+   "q": "Мади́на пи́шет ___ письмо́. (kimgaligi noma'lum)",
+   "opts": [
+    "кого́-то",
+    "кто́-то",
+    "кому́-то"
+   ],
+   "a": 2,
+   "why": "Kimga? кому́-то.",
+   "rule": 4
+  },
+  {
+   "q": "Qaysi biri to'g'ri: “kimdir bilan”?",
+   "opts": [
+    "с ке́м-то",
+    "с кто́-то",
+    "ни с кем"
+   ],
+   "a": 0,
+   "why": "Oldi o'zgaradi, -то emas: с ке́м-то.",
+   "rule": 4
+  },
+  {
+   "q": "Спроси́ его́, ___ он на обе́д.",
+   "opts": [
+    "е́сли пойдёт",
+    "пойдёт ли",
+    "ли пойдёт"
+   ],
+   "a": 1,
+   "why": "-mikan = fe'l + ли.",
+   "rule": 5
+  },
+  {
+   "q": "Я не зна́ю, ___ начина́ется фильм.",
+   "opts": [
+    "когда́ ли",
+    "е́сли когда́",
+    "когда́"
+   ],
+   "a": 2,
+   "why": "Savol so'zi bor, ли kerak emas.",
+   "rule": 5
+  },
+  {
+   "q": "___ он придёт: он живёт о́чень далеко́ и боле́ет.",
+   "opts": [
+    "Вряд ли",
+    "Е́сли",
+    "Ли"
+   ],
+   "a": 0,
+   "why": "Dargumon = вряд ли.",
+   "rule": 6
+  }
+ ]
+}

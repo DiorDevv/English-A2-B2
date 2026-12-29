@@ -1,0 +1,1695 @@
+{
+ "id": 40,
+ "level": "A2",
+ "title": "Закро́йте, не закрыва́йте",
+ "uz": "Yoping, yopmang",
+ "minutes": 45,
+ "goals": [
+  "Yo'riqnoma berasiz: nima qilish kerak va nima mumkin emas",
+  "Odamni xavfdan ogohlantirasiz: yiqilmang, unutmang",
+  "Mehmonni xushmuomala kutib olasiz va yordam taklif qilasiz"
+ ],
+ "intro": {
+  "scene": "Annaning yangi kvartirasida dush buzildi. Usta keldi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Ма́стер",
+    "ru": "До́брый день! Я ма́стер. Что случи́лось?",
+    "uz": "Xayrli kun! Men ustaman. Nima bo'ldi?"
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Здра́вствуйте! {Проходи́те}, пожа́луйста! У меня́ слома́лся душ.",
+    "uz": "Assalomu alaykum! O'ting, marhamat! Dushim buzilib qoldi."
+   },
+   {
+    "who": "A",
+    "name": "Ма́стер",
+    "ru": "Поня́тно. {Вы́ключите}, пожа́луйста, стира́льную маши́ну.",
+    "uz": "Tushunarli. Iltimos, kir yuvish mashinasini o'chiring."
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Хорошо́. Осторо́жно, [не] {упади́те}! На полу́ вода́.",
+    "uz": "Xo'p. Ehtiyot bo'ling, yiqilib tushmang! Polda suv bor."
+   },
+   {
+    "who": "A",
+    "name": "Ма́стер",
+    "ru": "[Не] {беспоко́йтесь}, я ви́жу. Всё, гото́во! Но сего́дня [не] {включа́йте} душ.",
+    "uz": "Xavotir olmang, ko'ryapman. Bo'ldi, tayyor! Lekin bugun dushni yoqmang."
+   },
+   {
+    "who": "B",
+    "name": "А́нна",
+    "ru": "Большо́е спаси́бо! {Сади́тесь} с на́ми, мы пьём чай.",
+    "uz": "Katta rahmat! Biz bilan o'tiring, choy ichyapmiz."
+   },
+   {
+    "who": "A",
+    "name": "Ма́стер",
+    "ru": "Спаси́бо, но меня́ ждут. {Пусть} ваш душ хорошо́ рабо́тает!",
+    "uz": "Rahmat, lekin meni kutishyapti. Dushingiz yaxshi ishlasin!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Вы́ключите маши́ну”, lekin “не включа́йте душ”. Fe'l qachon almashdi?",
+    "opts": [
+     "“siz” deganda",
+     "“qilmang” deganda"
+    ],
+    "a": 1,
+    "why": "Qiling: natija fe'li (вы́ключите). Qilmang: jarayon fe'li (не включа́йте)."
+   },
+   {
+    "q": "“Не упади́те!” Anna nimani aytyapti?",
+    "opts": [
+     "Ehtiyot qilyapti",
+     "Taqiqlayapti"
+    ],
+    "a": 0,
+    "why": "Hech kim ataylab yiqilmaydi. Bu taqiq emas, ogohlantirish, shuning uchun fe'l boshqacha."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Yoping, yopmang: закро́йте, не закрыва́йте",
+   "uzbek": {
+    "uz": "yop{ing}, yop{mang}",
+    "ru": "{закро́йте}, [не] {закрыва́йте}",
+    "note": "Har doim qilinadigan ish so'ralsa, “qiling” ham jarayon fe'li bilan: Звони́те мне ка́ждый день."
+   },
+   "text": "19-darsda откро́йте va не открыва́йте ni ko'rgansiz, endi butun qoida. Bir marta “qiling” desangiz, sizga natija kerak: natija fe'li. “Qilmang” desangiz, ishning o'zi boshlanmasin: не + jarayon fe'li. Shuning uchun fe'lni jufti bilan yodlang.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Qiling",
+     "Qilmang"
+    ],
+    "rows": [
+     [
+      "yopmoq",
+      "{закро́йте}",
+      "[не] {закрыва́йте}"
+     ],
+     [
+      "bosmoq",
+      "{нажми́те}",
+      "[не] {нажима́йте}"
+     ],
+     [
+      "o'chirmoq",
+      "{вы́ключите}",
+      "[не] {выключа́йте}"
+     ],
+     [
+      "kiritmoq",
+      "{введи́те}",
+      "[не] {вводи́те}"
+     ],
+     [
+      "imzolamoq",
+      "{подпиши́те}",
+      "[не] {подпи́сывайте}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "{Нажми́те} на э́ту кно́пку.",
+     "uz": "Shu tugmani bosing."
+    },
+    {
+     "ru": "[Не] {нажима́йте} на кра́сную кно́пку!",
+     "uz": "Qizil tugmani bosmang!"
+    },
+    {
+     "ru": "[Не] {выключа́й} телеви́зор, я смотрю́.",
+     "uz": "Televizorni o'chirma, ko'ryapman."
+    }
+   ],
+   "warn": "“Не закро́йте окно́” xato. Не bor joyda закрыва́ть kerak: не закрыва́йте окно́.",
+   "checks": [
+    {
+     "q": "В ко́мнате хо́лодно. ___, пожа́луйста, окно́.",
+     "opts": [
+      "Закрыва́ть",
+      "Закро́йте",
+      "Закры́л"
+     ],
+     "a": 1,
+     "why": "Bir marta qiling: закро́йте."
+    },
+    {
+     "q": "Э́то плохо́й сайт. Не ___ там паро́ль.",
+     "opts": [
+      "вводи́те",
+      "введи́те",
+      "ввести́"
+     ],
+     "a": 0,
+     "why": "Не + jarayon fe'li: не вводи́те."
+    }
+   ],
+   "say": {
+    "uz": "Anketani to'ldiring, lekin uni hozir imzolamang.",
+    "a": "Запо́лните анке́ту, но не подпи́сывайте её сейча́с.",
+    "alt": [
+     "Запо́лните анке́ту, но сейча́с её не подпи́сывайте.",
+     "Запо́лните анке́ту, но сейча́с не подпи́сывайте её.",
+     "Запо́лните анке́ту, но не подпи́сывайте.",
+     "Запо́лни анке́ту, но не подпи́сывай её сейча́с.",
+     "Запо́лни анке́ту, но сейча́с её не подпи́сывай.",
+     "Запо́лните, пожа́луйста, анке́ту, но не подпи́сывайте её сейча́с."
+    ],
+    "why": "Qiling: запо́лните. Qilmang: не подпи́сывайте."
+   }
+  },
+  {
+   "title": "Ehtiyot bo'ling: не забу́дьте, не упади́те",
+   "uzbek": {
+    "uz": "unut{ib qo'yma}ng, yiqil{ib tushma}ng",
+    "ru": "[не] {забу́дьте}, [не] {упади́те}",
+    "note": "Do'stga: не забу́дь, не упади́, не потеря́й, не опозда́й, не слома́й."
+   },
+   "text": "Oldingi qoidaning bitta istisnosi bor. Odam ataylab qilmaydigan, bexosdan bo'ladigan ish haqida ogohlantirsangiz, не dan keyin ham natija fe'li qoladi. O'zbekchada bunda ko'pincha “-ib qo'ymang” deymiz. Kundalik gapga jadvaldagi beshtasi yetadi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "unutib qo'ymang",
+      "[не] {забу́дьте}"
+     ],
+     [
+      "yiqilib tushmang",
+      "[не] {упади́те}"
+     ],
+     [
+      "yo'qotib qo'ymang",
+      "[не] {потеря́йте}"
+     ],
+     [
+      "kechikib qolmang",
+      "[не] {опозда́йте}"
+     ],
+     [
+      "sindirib qo'ymang",
+      "[не] {слома́йте}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Не] {забу́дьте} докуме́нты!",
+     "uz": "Hujjatlarni unutib qo'ymang!"
+    },
+    {
+     "ru": "[Не] {упади́}, на полу́ вода́!",
+     "uz": "Yiqilib tushma, polda suv bor!"
+    },
+    {
+     "ru": "[Не] {потеря́йте} ключ.",
+     "uz": "Kalitni yo'qotib qo'ymang."
+    }
+   ],
+   "warn": "Ogohlantirishda “не па́дайте” demang: odam ataylab yiqilayotgandek eshitiladi. To'g'risi: не упади́те!",
+   "checks": [
+    {
+     "q": "Чемода́н стои́т на ле́стнице. Осторо́жно, не ___!",
+     "opts": [
+      "упади́те",
+      "па́дайте",
+      "упа́ли"
+     ],
+     "a": 0,
+     "why": "Bexosdan bo'ladigan ish: не упади́те."
+    },
+    {
+     "q": "“Bu tugmani bosmang.” Bu ogohlantirishmi yoki taqiq?",
+     "opts": [
+      "Ogohlantirish: не нажми́те",
+      "Taqiq: не нажима́йте"
+     ],
+     "a": 1,
+     "why": "Mezon: ataylab qilinadimi? Tugmani odam ataylab bosadi, demak taqiq: не нажима́йте."
+    }
+   ],
+   "say": {
+    "uz": "Ruxsatnomangizni unutib qo'ymang va uchrashuvga kechikib qolmang!",
+    "a": "Не забу́дьте ваш про́пуск и не опозда́йте на встре́чу!",
+    "alt": [
+     "Не забу́дьте про́пуск и не опозда́йте на встре́чу!",
+     "Не забу́дь свой про́пуск и не опозда́й на встре́чу!",
+     "Не забу́дь про́пуск и не опозда́й на встре́чу!",
+     "Не забу́дьте взять про́пуск и не опозда́йте на встре́чу!",
+     "Не забу́дь взять про́пуск и не опозда́й на встре́чу!",
+     "Не забу́дьте свой про́пуск и не опозда́йте на встре́чу!"
+    ],
+    "why": "Ikkalasi ham bexosdan bo'ladi: не забу́дьте, не опозда́йте."
+   }
+  },
+  {
+   "title": "Mehmonga: сади́тесь, бери́те",
+   "uzbek": {
+    "uz": "Marhamat, {o'tiring}!",
+    "ru": "{Сади́тесь}, пожа́луйста!",
+    "note": "Hammasini bitta gap bilan ham aytish mumkin: Бу́дьте как до́ма! = O'z uyingizdagidek bo'ling!"
+   },
+   "text": "Mehmonga aytganda natija talab qilmaymiz, “bemalol, boshlayvering” deymiz. Shuning uchun taklifda jarayon fe'li keladi. 19-darsda yodlagan бери́те mana shu qoida. Shifokor yoki idora xodimi esa aniq ish so'raydi: Да́йте па́спорт, покажи́те го́рло.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Mehmonga"
+    ],
+    "rows": [
+     [
+      "o'ting, kiring",
+      "{проходи́те}, {заходи́те}"
+     ],
+     [
+      "yechining (ustki kiyim)",
+      "{раздева́йтесь}"
+     ],
+     [
+      "o'tiring",
+      "{сади́тесь}"
+     ],
+     [
+      "oling (dasturxondan)",
+      "{бери́те}, {угоща́йтесь}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "{Проходи́те}, {раздева́йтесь}!",
+     "uz": "O'ting, yechining!"
+    },
+    {
+     "ru": "{Бери́те} пиро́г, он о́чень вку́сный.",
+     "uz": "Pirogdan oling, u juda mazali."
+    },
+    {
+     "ru": "{Заходи́} к нам ве́чером!",
+     "uz": "Kechqurun biznikiga kir!"
+    }
+   ],
+   "warn": "Mehmonga “Ся́дьте!” demang. Bu shifokor yoki o'qituvchining buyrug'idek eshitiladi. Mehmonga: сади́тесь!",
+   "checks": [
+    {
+     "q": "Mehmon eshik oldida turibdi. Nima deysiz?",
+     "opts": [
+      "Пройди́те и ся́дьте!",
+      "Вы прохо́дите?",
+      "Проходи́те, пожа́луйста!"
+     ],
+     "a": 2,
+     "why": "Muloyim taklif, jarayon fe'li: проходи́те."
+    },
+    {
+     "q": "___ фру́кты, пожа́луйста, э́то из на́шего са́да!",
+     "opts": [
+      "Бери́те",
+      "Взять",
+      "Берёте"
+     ],
+     "a": 0,
+     "why": "Dasturxonga taklif: бери́те."
+    }
+   ],
+   "say": {
+    "uz": "Assalomu alaykum! O'ting, divanga o'tiring, mevalardan oling!",
+    "a": "Здра́вствуйте! Проходи́те, сади́тесь на дива́н, бери́те фру́кты!",
+    "alt": [
+     "Здра́вствуйте! Проходи́те, сади́тесь на дива́н и бери́те фру́кты!",
+     "Здра́вствуйте! Заходи́те, сади́тесь на дива́н, бери́те фру́кты!",
+     "Здра́вствуйте! Проходи́те, сади́тесь на дива́н, угоща́йтесь фру́ктами!",
+     "Здра́вствуйте! Заходи́те, сади́тесь на дива́н и бери́те фру́кты!",
+     "Проходи́те, сади́тесь на дива́н, бери́те фру́кты!"
+    ],
+    "why": "Uchala taklif jarayon fe'li bilan: проходи́те, сади́тесь, бери́те."
+   }
+  },
+  {
+   "title": "-ся li buyruq: не волну́йся, не волну́йтесь",
+   "uzbek": {
+    "uz": "xavotir olma{ng}",
+    "ru": "не волну́й{тесь}",
+    "note": "Знако́мьтесь = Tanishing! Ikki odamni tanishtirganda ham shuni aytasiz."
+   },
+   "text": "30-darsdagi -ся buyruqda ham oxirida qoladi. “Siz” ga doim -тесь qo'shiladi. “Sen” ga й yoki ь dan keyin -ся, unlidan keyin -сь. Не беспоко́йтесь va не стесня́йтесь ni tayyor iboradek ayting, ular har kuni kerak bo'ladi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Senga",
+     "Sizga"
+    ],
+    "rows": [
+     [
+      "xavotir olma(ng)",
+      "не волну́й{ся}",
+      "не волну́й{тесь}"
+     ],
+     [
+      "harakat qil(ing)",
+      "стара́й{ся}",
+      "стара́й{тесь}"
+     ],
+     [
+      "shoshilma(ng)",
+      "не торопи́{сь}",
+      "не торопи́{тесь}"
+     ],
+     [
+      "tanish(ing)",
+      "познако́мь{ся}",
+      "познако́мь{тесь}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Не беспоко́й{тесь}, всё гото́во.",
+     "uz": "Xavotir olmang, hammasi tayyor."
+    },
+    {
+     "ru": "Не торопи́{сь}, у нас есть вре́мя.",
+     "uz": "Shoshilma, vaqtimiz bor."
+    },
+    {
+     "ru": "Познако́мь{тесь}, э́то мой сын.",
+     "uz": "Tanishing, bu mening o'g'lim."
+    }
+   ],
+   "warn": "“Не волну́йтеся” xato: “siz” da oxiri -тесь. “Не торопи́ся” ham xato: и unli, demak -сь.",
+   "checks": [
+    {
+     "q": "Не ___, до́ктор уже́ идёт! (sizga)",
+     "opts": [
+      "беспоко́йся",
+      "беспоко́йтеся",
+      "беспоко́йтесь"
+     ],
+     "a": 2,
+     "why": "Siz: -тесь."
+    },
+    {
+     "q": "Али́, не ___, мы не опа́здываем! (senga)",
+     "opts": [
+      "торопи́ся",
+      "торопи́сь",
+      "торопи́тесь"
+     ],
+     "a": 1,
+     "why": "Sen, и unlidan keyin: торопи́сь."
+    }
+   ],
+   "say": {
+    "uz": "Xavotir olmang va shoshilmang, bizda hali vaqt bor.",
+    "a": "Не волну́йтесь и не торопи́тесь, у нас ещё есть вре́мя.",
+    "alt": [
+     "Не беспоко́йтесь и не торопи́тесь, у нас ещё есть вре́мя.",
+     "Не волну́йся и не торопи́сь, у нас ещё есть вре́мя.",
+     "Не беспоко́йся и не торопи́сь, у нас ещё есть вре́мя.",
+     "Не волну́йтесь и не спеши́те, у нас ещё есть вре́мя.",
+     "Не беспоко́йтесь и не спеши́те, у нас ещё есть вре́мя.",
+     "Не волну́йтесь, не торопи́тесь, у нас ещё есть вре́мя.",
+     "Не волну́йся и не спеши́, у нас ещё есть вре́мя.",
+     "Не волну́йтесь и не торопи́тесь, у нас есть ещё вре́мя.",
+     "Не волну́йтесь и не торопи́тесь, у нас есть вре́мя.",
+     "Не беспоко́йтесь и не торопи́тесь, у нас есть вре́мя."
+    ],
+    "why": "Siz: волну́йтесь, торопи́тесь. Do'stga: волну́йся, торопи́сь."
+   }
+  },
+  {
+   "title": "Mayli, u qilsin: пусть",
+   "uzbek": {
+    "uz": "Ali qo'ng'iroq qil{sin}.",
+    "ru": "[Пусть] Али́ {позвони́т}.",
+    "note": "Tilak ham shunday: Пусть всё бу́дет хорошо́! = Hammasi yaxshi bo'lsin!"
+   },
+   "text": "Buyruq siz bilan gaplashayotgan odamga. Boshqa odam qilsin desangiz, gap boshiga пусть qo'ying va fe'lni oddiy “u” yoki “ular” shaklida ayting. Пусть o'zi hech o'zgarmaydi. Bir marta bo'lsa сде́лает, davom etsin desangiz спит, игра́ют.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "u kelsin",
+      "[пусть] он {придёт}"
+     ],
+     [
+      "Olga imzolasin",
+      "[пусть] О́льга {подпи́шет}"
+     ],
+     [
+      "bolalar o'ynasin",
+      "[пусть] де́ти {игра́ют}"
+     ],
+     [
+      "u xavotir olmasin",
+      "[пусть] он [не] {волну́ется}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Пусть] ма́стер {почи́нит} душ.",
+     "uz": "Usta dushni tuzatsin."
+    },
+    {
+     "ru": "Ти́хо, [пусть] ма́ма {спит}.",
+     "uz": "Jim, onam uxlasin."
+    }
+   ],
+   "warn": "“Пусть он сде́лал” va “пусть он сде́лай” xato. Kerakligi oddiy “u” shakli: пусть он сде́лает.",
+   "checks": [
+    {
+     "q": "У меня́ сейча́с встре́ча. Пусть Тиму́р ___ клие́нту.",
+     "opts": [
+      "позвони́",
+      "позвони́т",
+      "позвони́л"
+     ],
+     "a": 1,
+     "why": "Пусть + “u” shakli: позвони́т."
+    },
+    {
+     "q": "Нам не на́до помога́ть, пусть де́ти ___.",
+     "opts": [
+      "отдыха́ют",
+      "отдыха́й",
+      "отдыха́ть"
+     ],
+     "a": 0,
+     "why": "Ular shakli: отдыха́ют."
+    }
+   ],
+   "say": {
+    "uz": "Timur ishdan keyin menga qo'ng'iroq qilsin, men uyda bo'laman.",
+    "a": "Пусть Тиму́р позвони́т мне по́сле рабо́ты, я бу́ду до́ма.",
+    "alt": [
+     "Пусть Тиму́р по́сле рабо́ты позвони́т мне, я бу́ду до́ма.",
+     "Пусть Тиму́р мне позвони́т по́сле рабо́ты, я бу́ду до́ма.",
+     "По́сле рабо́ты пусть Тиму́р позвони́т мне, я бу́ду до́ма.",
+     "Пусть Тиму́р по́сле рабо́ты мне позвони́т, я бу́ду до́ма."
+    ],
+    "why": "Boshqa odam qilsin: пусть + позвони́т."
+   }
+  },
+  {
+   "title": "Keling: дава́йте не бу́дем, дава́йте я помогу́",
+   "uzbek": {
+    "uz": "keling, qil{maylik}; keling, men qil{ay}",
+    "ru": "[дава́йте не бу́дем] + -ть; [дава́йте я] {помогу́}",
+    "note": "Do'stga дава́й: Дава́й не бу́дем спо́рить. Дава́й я куплю́ хлеб."
+   },
+   "text": "19-darsda “keling, qilaylik” ni o'rgandingiz: дава́йте ку́пим. “Qilmaylik” deganda esa не бу́дем va jarayon fe'lining -ть shakli keladi. Yordam taklif qilsangiz, дава́йте я deng va fe'lni “men” shaklida, bir martalik qilib ayting.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "keling, qilaylik",
+      "дава́йте {сде́лаем}"
+     ],
+     [
+      "keling, qilmaylik",
+      "[дава́йте не бу́дем] {де́лать}"
+     ],
+     [
+      "keling, men qilay",
+      "[дава́йте я] {сде́лаю}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Дава́йте не бу́дем] {спо́рить}.",
+     "uz": "Keling, bahslashmaylik."
+    },
+    {
+     "ru": "[Дава́йте я] {помогу́} вам!",
+     "uz": "Keling, sizga yordam beraman!"
+    }
+   ],
+   "warn": "“Дава́йте не сде́лаем” demang. Qilmaylik = дава́йте не бу́дем де́лать.",
+   "checks": [
+    {
+     "q": "Уже́ по́здно. Дава́йте не бу́дем ___.",
+     "opts": [
+      "шуми́м",
+      "шуми́те",
+      "шуме́ть"
+     ],
+     "a": 2,
+     "why": "Не бу́дем dan keyin -ть shakli: шуме́ть."
+    },
+    {
+     "q": "Су́мка тяжёлая! Дава́йте я ___ её.",
+     "opts": [
+      "отнесу́",
+      "отнести́",
+      "отнеси́те"
+     ],
+     "a": 0,
+     "why": "Дава́йте я + “men” shakli: отнесу́."
+    }
+   ],
+   "say": {
+    "uz": "Keling, bahslashmaylik, keling, men hammasini tushuntiraman.",
+    "a": "Дава́йте не бу́дем спо́рить, дава́йте я всё объясню́.",
+    "alt": [
+     "Дава́йте не бу́дем спо́рить, я всё объясню́.",
+     "Дава́йте не бу́дем спо́рить, дава́йте я объясню́ всё.",
+     "Дава́й не бу́дем спо́рить, дава́й я всё объясню́.",
+     "Дава́й не бу́дем спо́рить, я всё объясню́.",
+     "Дава́йте не бу́дем спо́рить. Дава́йте я вам всё объясню́.",
+     "Дава́й не бу́дем спо́рить. Дава́й я тебе́ всё объясню́."
+    ],
+    "why": "Qilmaylik: не бу́дем спо́рить. Men qilay: дава́йте я объясню́."
+   }
+  }
+ ],
+ "sets": [
+  "Yo'riqnoma",
+  "Telefon va bank",
+  "Mehmonga aytamiz",
+  "Ehtiyot va tartib"
+ ],
+ "words": [
+  {
+   "ru": "нажа́ть",
+   "uz": "bosmoq",
+   "g": "v",
+   "form": "я нажму́; {нажми́те}; jufti нажима́ть",
+   "set": 1,
+   "ex": {
+    "ru": "{Нажми́} сюда́ ещё раз.",
+    "uz": "Shu yerni yana bir marta bos."
+   }
+  },
+  {
+   "ru": "вы́ключить",
+   "uz": "o'chirmoq (chiroq, qurilma)",
+   "g": "v",
+   "form": "я вы́ключу; {вы́ключите}; jufti выключа́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Не забу́дь вы́ключить утю́г.",
+    "uz": "Dazmolni o'chirishni unutma."
+   }
+  },
+  {
+   "ru": "ввести́",
+   "uz": "kiritmoq (kod)",
+   "g": "v",
+   "form": "я введу́; {введи́те}; jufti вводи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "{Введи́те} ваш но́мер телефо́на.",
+    "uz": "Telefon raqamingizni kiriting."
+   }
+  },
+  {
+   "ru": "запо́лнить",
+   "uz": "to'ldirmoq (anketa)",
+   "g": "v",
+   "form": "я запо́лню; {запо́лните}; jufti заполня́ть",
+   "set": 1,
+   "ex": {
+    "ru": "Мне на́до запо́лнить э́то заявле́ние.",
+    "uz": "Men bu arizani to'ldirishim kerak."
+   }
+  },
+  {
+   "ru": "подписа́ть",
+   "uz": "imzolamoq",
+   "g": "v",
+   "form": "я подпишу́; {подпиши́те}; jufti подпи́сывать",
+   "set": 1,
+   "ex": {
+    "ru": "Дире́ктор уже́ подписа́л догово́р.",
+    "uz": "Direktor shartnomani imzoladi."
+   }
+  },
+  {
+   "ru": "скача́ть",
+   "uz": "yuklab olmoq",
+   "g": "v",
+   "form": "я скача́ю; {скача́йте}; jufti ска́чивать",
+   "set": 1,
+   "ex": {
+    "ru": "Я скача́л э́тот файл.",
+    "uz": "Men bu faylni yuklab oldim."
+   }
+  },
+  {
+   "ru": "перевести́",
+   "uz": "o'tkazmoq (pul); tarjima qilmoq",
+   "g": "v",
+   "form": "я переведу́, он перевёл; jufti переводи́ть",
+   "set": 1,
+   "ex": {
+    "ru": "{Переведи́те} э́то письмо́, пожа́луйста.",
+    "uz": "Bu xatni tarjima qiling, iltimos."
+   }
+  },
+  {
+   "ru": "кно́пка",
+   "uz": "tugma",
+   "g": "f",
+   "form": "на кно́пку",
+   "set": 2,
+   "ex": {
+    "ru": "Кака́я кно́пка включа́ет телеви́зор?",
+    "uz": "Televizorni qaysi tugma yoqadi?"
+   }
+  },
+  {
+   "ru": "паро́ль",
+   "uz": "parol",
+   "g": "m",
+   "form": "без паро́ля",
+   "set": 2,
+   "ex": {
+    "ru": "Я забы́л паро́ль.",
+    "uz": "Men parolni unutdim."
+   }
+  },
+  {
+   "ru": "код",
+   "uz": "kod",
+   "g": "m",
+   "form": "ко́ды (ko'p)",
+   "set": 2,
+   "ex": {
+    "ru": "Вам пришёл код?",
+    "uz": "Sizga kod keldimi?"
+   }
+  },
+  {
+   "ru": "приложе́ние",
+   "uz": "ilova",
+   "g": "n",
+   "form": "в приложе́нии",
+   "set": 2,
+   "ex": {
+    "ru": "У ба́нка удо́бное приложе́ние.",
+    "uz": "Bankning ilovasi qulay."
+   }
+  },
+  {
+   "ru": "сайт",
+   "uz": "sayt",
+   "g": "m",
+   "form": "на са́йте",
+   "set": 2,
+   "ex": {
+    "ru": "Расписа́ние есть на са́йте.",
+    "uz": "Jadval saytda bor."
+   }
+  },
+  {
+   "ru": "ссы́лка",
+   "uz": "havola",
+   "g": "f",
+   "form": "по ссы́лке",
+   "set": 2,
+   "ex": {
+    "ru": "Отпра́вь мне ссы́лку.",
+    "uz": "Menga havolani yubor."
+   }
+  },
+  {
+   "ru": "перево́д",
+   "uz": "pul o'tkazmasi; tarjima",
+   "g": "m",
+   "form": "перево́ды (ko'p)",
+   "set": 2,
+   "ex": {
+    "ru": "Перево́д пришёл сего́дня у́тром.",
+    "uz": "Pul o'tkazmasi bugun ertalab keldi."
+   }
+  },
+  {
+   "ru": "пусть",
+   "uz": "mayli ... -sin",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "[Пусть] он {подождёт} в коридо́ре.",
+    "uz": "U koridorda kutib tursin."
+   }
+  },
+  {
+   "ru": "раздева́ться",
+   "uz": "yechinmoq",
+   "g": "v",
+   "form": "я раздева́юсь; bir marta разде́ться",
+   "set": 3,
+   "ex": {
+    "ru": "Де́ти раздева́ются в коридо́ре.",
+    "uz": "Bolalar koridorda yechinyapti."
+   }
+  },
+  {
+   "ru": "угоща́йтесь",
+   "uz": "oling, yeng",
+   "g": "-",
+   "form": "угоща́й{ся} (senga)",
+   "set": 3,
+   "ex": {
+    "ru": "Вот торт, {угоща́йтесь}!",
+    "uz": "Mana tort, oling!"
+   }
+  },
+  {
+   "ru": "не стесня́йтесь",
+   "uz": "tortinmang",
+   "g": "-",
+   "form": "не стесня́й{ся} (senga)",
+   "set": 3,
+   "ex": {
+    "ru": "Не стесня́й{тесь}, спра́шивайте!",
+    "uz": "Tortinmang, so'rayvering!"
+   }
+  },
+  {
+   "ru": "не беспоко́йтесь",
+   "uz": "xavotir olmang",
+   "g": "-",
+   "form": "не беспоко́й{ся} (senga)",
+   "set": 3,
+   "ex": {
+    "ru": "Не беспоко́й{тесь}, я всё по́мню.",
+    "uz": "Xavotir olmang, hammasi esimda."
+   }
+  },
+  {
+   "ru": "бу́дьте добры́",
+   "uz": "marhamat qilib, iltimos",
+   "g": "-",
+   "form": "будь добр / добра́ (senga)",
+   "set": 3,
+   "ex": {
+    "ru": "Бу́дьте добры́, счёт!",
+    "uz": "Marhamat qilib, hisobni bering!"
+   }
+  },
+  {
+   "ru": "бу́дьте здоро́вы",
+   "uz": "sog' bo'ling (aksirganda ham)",
+   "g": "-",
+   "form": "будь здоро́в / здоро́ва (senga)",
+   "set": 3,
+   "ex": {
+    "ru": "До свида́ния, бу́дьте здоро́вы!",
+    "uz": "Xayr, sog' bo'ling!"
+   }
+  },
+  {
+   "ru": "упа́сть",
+   "uz": "yiqilmoq",
+   "g": "v",
+   "form": "я упаду́, он упа́л; jufti па́дать",
+   "set": 4,
+   "ex": {
+    "ru": "Ма́льчик упа́л с велосипе́да.",
+    "uz": "Bola velosipeddan yiqildi."
+   }
+  },
+  {
+   "ru": "слома́ть",
+   "uz": "sindirmoq, buzmoq",
+   "g": "v",
+   "form": "я слома́ю, он слома́л; jufti лома́ть; слома́лся = buzildi",
+   "set": 4,
+   "ex": {
+    "ru": "Кто слома́л мой телефо́н?",
+    "uz": "Telefonimni kim buzdi?"
+   }
+  },
+  {
+   "ru": "почини́ть",
+   "uz": "tuzatmoq",
+   "g": "v",
+   "form": "я починю́, он почи́нит; jufti чини́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Оте́ц почини́л ста́рый велосипе́д.",
+    "uz": "Otam eski velosipedni tuzatdi."
+   }
+  },
+  {
+   "ru": "шуме́ть",
+   "uz": "shovqin qilmoq",
+   "g": "v",
+   "form": "я шумлю́, он шуми́т; не шуми́те",
+   "set": 4,
+   "ex": {
+    "ru": "Сосе́ди опя́ть шумя́т.",
+    "uz": "Qo'shnilar yana shovqin qilyapti."
+   }
+  },
+  {
+   "ru": "пра́вило",
+   "uz": "qoida",
+   "g": "n",
+   "form": "по пра́вилам",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то гла́вное пра́вило на́шего до́ма.",
+    "uz": "Bu uyimizning asosiy qoidasi."
+   }
+  },
+  {
+   "ru": "штраф",
+   "uz": "jarima",
+   "g": "m",
+   "form": "штра́фы (ko'p)",
+   "set": 4,
+   "ex": {
+    "ru": "Он заплати́л большо́й штраф.",
+    "uz": "U katta jarima to'ladi."
+   }
+  },
+  {
+   "ru": "запрещено́",
+   "uz": "taqiqlangan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Здесь запрещено́ пла́вать.",
+    "uz": "Bu yerda suzish taqiqlangan."
+   }
+  },
+  {
+   "ru": "разрешено́",
+   "uz": "ruxsat etilgan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Здесь разрешено́ гуля́ть с соба́кой.",
+    "uz": "Bu yerda it bilan sayr qilish mumkin."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qaysi fe'l to'g'ri?",
+   "desc": "O'ylab ko'ring: qiling, qilmang, ehtiyot bo'ling yoki mehmonga taklifmi?",
+   "items": [
+    {
+     "q": "___ э́тот докуме́нт, пожа́луйста, и отда́йте мне.",
+     "opts": [
+      "Подпиши́те",
+      "Подпи́сывайте",
+      "Подписа́ть"
+     ],
+     "a": 0,
+     "why": "Bir marta, natija kerak: подпиши́те."
+    },
+    {
+     "q": "В ко́мнате жа́рко, не ___ окно́.",
+     "opts": [
+      "закро́йте",
+      "закры́ть",
+      "закрыва́йте"
+     ],
+     "a": 2,
+     "why": "Не + jarayon fe'li: не закрыва́йте."
+    },
+    {
+     "q": "Го́сти пришли́! ___, пожа́луйста, вот ва́ше ме́сто.",
+     "opts": [
+      "Ся́дьте",
+      "Сади́тесь",
+      "Сиде́ли"
+     ],
+     "a": 1,
+     "why": "Mehmonga muloyim taklif: сади́тесь."
+    },
+    {
+     "q": "По́езд в семь часо́в. Не ___!",
+     "opts": [
+      "опозда́йте",
+      "опозда́ли",
+      "опа́здываете"
+     ],
+     "a": 0,
+     "why": "Ogohlantirish, bexosdan bo'ladigan ish: не опозда́йте."
+    },
+    {
+     "q": "Пусть Али́ ___ му́сор.",
+     "opts": [
+      "вы́броси",
+      "вы́бросит",
+      "вы́бросил"
+     ],
+     "a": 1,
+     "why": "Пусть + “u” shakli: вы́бросит."
+    },
+    {
+     "q": "Дава́йте не бу́дем ___ э́ту ме́бель.",
+     "opts": [
+      "ку́пим",
+      "купи́те",
+      "покупа́ть"
+     ],
+     "a": 2,
+     "why": "Не бу́дем dan keyin jarayon fe'li: покупа́ть."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Не волну́й___, я вам помогу́!",
+     "a": "тесь",
+     "full": "Не волну́йтесь, я вам помогу́!",
+     "why": "вам = siz, demak -тесь."
+    },
+    {
+     "q": "Мади́на, не торопи́___, я тебя́ жду!",
+     "a": "сь",
+     "full": "Мади́на, не торопи́сь, я тебя́ жду!",
+     "why": "тебя́ = sen, unlidan keyin -сь."
+    },
+    {
+     "q": "Пусть де́ти игра́___ во дворе́.",
+     "a": "ют",
+     "full": "Пусть де́ти игра́ют во дворе́.",
+     "why": "Ular shakli: игра́ют."
+    },
+    {
+     "q": "Дава́йте не бу́д___ спо́рить.",
+     "a": "ем",
+     "full": "Дава́йте не бу́дем спо́рить.",
+     "why": "Keling, biz: не бу́дем."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Yangi boshlanishga moslab, gapni to'liq yozing. “Siz” deb gapiring.",
+   "items": [
+    {
+     "q": "Откро́йте э́ту ссы́лку. → Не ...",
+     "uz": "Bu havolani ochmang.",
+     "a": "Не открыва́йте э́ту ссы́лку.",
+     "alt": [
+      "Э́ту ссы́лку не открыва́йте."
+     ],
+     "why": "Ochmang: не + jarayon fe'li, открыва́йте."
+    },
+    {
+     "q": "Не выключа́йте компью́тер. → Пожа́луйста, ...",
+     "uz": "Iltimos, kompyuterni o'chiring.",
+     "a": "Пожа́луйста, вы́ключите компью́тер.",
+     "alt": [
+      "Вы́ключите, пожа́луйста, компью́тер.",
+      "Вы́ключите компью́тер, пожа́луйста."
+     ],
+     "why": "O'chiring, bir marta: вы́ключите."
+    },
+    {
+     "q": "Ма́стер почи́нит холоди́льник. → Пусть ...",
+     "uz": "Usta muzlatgichni tuzatsin.",
+     "a": "Пусть ма́стер почи́нит холоди́льник.",
+     "alt": [
+      "Пусть холоди́льник почи́нит ма́стер."
+     ],
+     "why": "Fe'l o'zgarmaydi, boshiga пусть qo'shiladi."
+    },
+    {
+     "q": "Дава́йте вы́бросим э́ти ве́щи. → Дава́йте не бу́дем ...",
+     "uz": "Keling, bu narsalarni tashlamaylik.",
+     "a": "Дава́йте не бу́дем выбра́сывать э́ти ве́щи.",
+     "alt": [
+      "Дава́йте не бу́дем э́ти ве́щи выбра́сывать."
+     ],
+     "why": "Не бу́дем + jarayon fe'li: выбра́сывать."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bizning ilovani yuklab oling va parolni kiriting.",
+     "a": "Скача́йте на́ше приложе́ние и введи́те паро́ль.",
+     "alt": [
+      "Скача́йте на́ше приложе́ние и паро́ль введи́те."
+     ],
+     "extra": [
+      "ввести́"
+     ],
+     "why": "Ikki buyruq: скача́йте, введи́те."
+    },
+    {
+     "uz": "Yangi kvartiraning kalitini yo'qotib qo'ymang!",
+     "a": "Не потеря́йте ключ от но́вой кварти́ры!",
+     "alt": [
+      "Ключ от но́вой кварти́ры не потеря́йте!"
+     ],
+     "extra": [
+      "но́вую"
+     ],
+     "why": "Ogohlantirish: не потеря́йте. Ключ от + “-ning” shakli."
+    },
+    {
+     "uz": "Keling, sizga ko'chishda yordam beraman.",
+     "a": "Дава́йте я помогу́ вам с перее́здом.",
+     "alt": [
+      "Дава́йте я вам помогу́ с перее́здом.",
+      "Дава́йте я вам с перее́здом помогу́."
+     ],
+     "extra": [
+      "помо́чь"
+     ],
+     "why": "Дава́йте я + “men” shakli: помогу́."
+    },
+    {
+     "uz": "Bu yerda chekish taqiqlangan, chunki bu shifoxona.",
+     "a": "Здесь запрещено́ кури́ть, потому́ что э́то больни́ца.",
+     "alt": [
+      "Кури́ть здесь запрещено́, потому́ что э́то больни́ца.",
+      "Здесь кури́ть запрещено́, потому́ что э́то больни́ца."
+     ],
+     "extra": [
+      "ку́рят"
+     ],
+     "why": "запрещено́ + -ть shakli."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Bu gaplarni bank, idora va mehmonda eshitasiz.",
+   "items": [
+    {
+     "a": "Введи́те код и нажми́те на зелёную кно́пку.",
+     "uz": "Kodni kiriting va yashil tugmani bosing.",
+     "alt": []
+    },
+    {
+     "a": "Не забу́дьте вы́ключить телефо́н.",
+     "uz": "Telefonni o'chirishni unutmang.",
+     "alt": []
+    },
+    {
+     "a": "Раздева́йтесь и проходи́те в гости́ную.",
+     "uz": "Yechining va mehmonxonaga o'ting.",
+     "alt": []
+    },
+    {
+     "a": "Не шуми́те, пожа́луйста, ребёнок спит.",
+     "uz": "Shovqin qilmang, iltimos, bola uxlayapti.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Xavotir olmang, usta tez orada keladi.",
+     "a": "Не беспоко́йтесь, ма́стер ско́ро придёт.",
+     "alt": [
+      "Не волну́йтесь, ма́стер ско́ро придёт.",
+      "Не беспоко́йтесь, ма́стер ско́ро прие́дет.",
+      "Не волну́йтесь, ма́стер ско́ро прие́дет.",
+      "Не беспоко́йтесь, ско́ро придёт ма́стер.",
+      "Не волну́йтесь, ско́ро придёт ма́стер.",
+      "Не беспоко́йтесь, ско́ро прие́дет ма́стер.",
+      "Не волну́йтесь, ско́ро прие́дет ма́стер.",
+      "Не беспоко́йтесь, ма́стер придёт ско́ро.",
+      "Не волну́йтесь, ма́стер придёт ско́ро."
+     ],
+     "why": "Siz: беспоко́йтесь, -тесь bilan."
+    },
+    {
+     "uz": "Telefonimni sindirib qo'yma!",
+     "a": "Не слома́й мой телефо́н!",
+     "alt": [
+      "Мой телефо́н не слома́й!",
+      "Не слома́й телефо́н!",
+      "Не слома́йте мой телефо́н!"
+     ],
+     "why": "Ogohlantirish, bexosdan: не слома́й."
+    },
+    {
+     "uz": "Olga bu hujjatni imzolasin.",
+     "a": "Пусть О́льга подпи́шет э́тот докуме́нт.",
+     "alt": [
+      "Пусть э́тот докуме́нт подпи́шет О́льга.",
+      "Пусть О́льга э́тот докуме́нт подпи́шет."
+     ],
+     "why": "Boshqa odam qilsin: пусть + подпи́шет."
+    },
+    {
+     "uz": "Bu saytda parolni kiritmang.",
+     "a": "Не вводи́те паро́ль на э́том са́йте.",
+     "alt": [
+      "На э́том са́йте не вводи́те паро́ль.",
+      "Не вводи́ паро́ль на э́том са́йте.",
+      "На э́том са́йте паро́ль не вводи́те.",
+      "Не вводи́те на э́том са́йте паро́ль."
+     ],
+     "why": "Kiritmang: не вводи́те. 25-dars: на э́том са́йте."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-39-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Menda bu ilova yo'q.",
+     "a": "У меня́ нет э́того приложе́ния.",
+     "alt": [
+      "Э́того приложе́ния у меня́ нет.",
+      "Нет у меня́ э́того приложе́ния."
+     ],
+     "why": "9- va 27-dars: нет + э́того приложе́ния."
+    },
+    {
+     "uz": "Men changyutgichni o'chirdim va burchakka qo'ydim.",
+     "a": "Я вы́ключил пылесо́с и поста́вил его́ в у́гол.",
+     "alt": [
+      "Я вы́ключила пылесо́с и поста́вила его́ в у́гол.",
+      "Я вы́ключил пылесо́с и поста́вил в у́гол.",
+      "Я вы́ключила пылесо́с и поста́вила в у́гол."
+     ],
+     "why": "39-dars: поста́вил, qayerga? в у́гол. Ayol aytsa: вы́ключила, поста́вила."
+    },
+    {
+     "uz": "Men anketani to'ldirishni unutdim.",
+     "a": "Я забы́л запо́лнить анке́ту.",
+     "alt": [
+      "Я забы́ла запо́лнить анке́ту.",
+      "Анке́ту я забы́л запо́лнить.",
+      "Анке́ту я забы́ла запо́лнить."
+     ],
+     "why": "38-dars: забы́л dan keyin natija fe'li. Ayol aytsa: забы́ла."
+    },
+    {
+     "uz": "Biz do'stlarga havola yubordik.",
+     "a": "Мы отпра́вили друзья́м ссы́лку.",
+     "alt": [
+      "Мы отпра́вили ссы́лку друзья́м.",
+      "Мы друзья́м отпра́вили ссы́лку."
+     ],
+     "why": "37-dars: do'stlarga = друзья́м."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "{Закро́йте} окно́.",
+     "uz": "Derazani yoping.",
+     "add": "nimani yopish kerak?",
+     "alt": [
+      "Закро́й окно́."
+     ]
+    },
+    {
+     "ru": "{Закро́йте} окно́ в спа́льне.",
+     "uz": "Yotoqxonadagi derazani yoping.",
+     "add": "qayerdagi deraza? (yotoqxonadagi)",
+     "alt": [
+      "Закро́й окно́ в спа́льне.",
+      "Закро́йте в спа́льне окно́.",
+      "Закро́й в спа́льне окно́."
+     ]
+    },
+    {
+     "ru": "{Закро́йте}, пожа́луйста, окно́ в спа́льне.",
+     "uz": "Iltimos, yotoqxonadagi derazani yoping.",
+     "add": "xushmuomala qiling (iltimos)",
+     "alt": [
+      "Закро́йте окно́ в спа́льне, пожа́луйста.",
+      "Пожа́луйста, закро́йте окно́ в спа́льне.",
+      "Закро́й, пожа́луйста, окно́ в спа́льне.",
+      "Закро́й окно́ в спа́льне, пожа́луйста.",
+      "Пожа́луйста, закро́й окно́ в спа́льне."
+     ]
+    },
+    {
+     "ru": "{Закро́йте}, пожа́луйста, окно́ в спа́льне, потому́ что там хо́лодно.",
+     "uz": "Iltimos, yotoqxonadagi derazani yoping, chunki u yer sovuq.",
+     "add": "nega? (u yer sovuq)",
+     "alt": [
+      "Пожа́луйста, закро́йте окно́ в спа́льне, потому́ что там хо́лодно.",
+      "Закро́йте окно́ в спа́льне, пожа́луйста, потому́ что там хо́лодно.",
+      "Закро́й, пожа́луйста, окно́ в спа́льне, потому́ что там хо́лодно.",
+      "Пожа́луйста, закро́й окно́ в спа́льне, потому́ что там хо́лодно."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "[Не] {открыва́йте} ссы́лку.",
+     "uz": "Havolani ochmang.",
+     "add": "nimani ochmaslik kerak?",
+     "alt": [
+      "Не открыва́й ссы́лку."
+     ]
+    },
+    {
+     "ru": "[Не] {открыва́йте} э́ту ссы́лку.",
+     "uz": "Bu havolani ochmang.",
+     "add": "qaysi havola? (bu)",
+     "alt": [
+      "Не открыва́й э́ту ссы́лку.",
+      "Э́ту ссы́лку не открыва́йте."
+     ]
+    },
+    {
+     "ru": "[Не] {открыва́йте} э́ту ссы́лку и [не] {вводи́те} код.",
+     "uz": "Bu havolani ochmang va kodni kiritmang.",
+     "add": "yana nima qilmaslik kerak? (kod)",
+     "alt": [
+      "Не открыва́й э́ту ссы́лку и не вводи́ код.",
+      "Не открыва́йте э́ту ссы́лку, не вводи́те код."
+     ]
+    },
+    {
+     "ru": "[Не] {открыва́йте} э́ту ссы́лку и [не] {вводи́те} код, потому́ что э́то опа́сно.",
+     "uz": "Bu havolani ochmang va kodni kiritmang, chunki bu xavfli.",
+     "add": "nega? (bu xavfli)",
+     "alt": [
+      "Не открыва́й э́ту ссы́лку и не вводи́ код, потому́ что э́то опа́сно.",
+      "Не открыва́йте э́ту ссы́лку и не вводи́те код, э́то опа́сно."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "[Пусть] Али́ {позвони́т}.",
+     "uz": "Ali qo'ng'iroq qilsin.",
+     "add": "kim nima qilsin?",
+     "alt": []
+    },
+    {
+     "ru": "[Пусть] Али́ {позвони́т} ма́стеру.",
+     "uz": "Ali ustaga qo'ng'iroq qilsin.",
+     "add": "kimga? (ustaga)",
+     "alt": [
+      "Пусть Али́ ма́стеру позвони́т."
+     ]
+    },
+    {
+     "ru": "[Пусть] Али́ сего́дня {позвони́т} ма́стеру.",
+     "uz": "Ali bugun ustaga qo'ng'iroq qilsin.",
+     "add": "qachon? (bugun)",
+     "alt": [
+      "Пусть сего́дня Али́ позвони́т ма́стеру.",
+      "Пусть Али́ позвони́т ма́стеру сего́дня.",
+      "Сего́дня пусть Али́ позвони́т ма́стеру."
+     ]
+    },
+    {
+     "ru": "[Пусть] Али́ сего́дня {позвони́т} ма́стеру, кото́рый чини́л душ.",
+     "uz": "Ali bugun dushni tuzatgan ustaga qo'ng'iroq qilsin.",
+     "add": "qaysi ustaga? (dushni tuzatgan)",
+     "alt": [
+      "Пусть Али́ сего́дня позвони́т ма́стеру, кото́рый почини́л душ.",
+      "Пусть Али́ позвони́т сего́дня ма́стеру, кото́рый чини́л душ.",
+      "Пусть сего́дня Али́ позвони́т ма́стеру, кото́рый чини́л душ."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы говори́те, когда́ к вам прихо́дит гость?",
+   "uz": "Uyingizga mehmon kelganda nima deysiz?",
+   "frame": "Когда́ к нам прихо́дит гость, я говорю́: ___!",
+   "hints": [
+    "проходи́те, сади́тесь, угоща́йтесь",
+    "заходи́те, бу́дьте как до́ма",
+    "раздева́йтесь, не стесня́йтесь"
+   ],
+   "must": [
+    "когда"
+   ]
+  },
+  {
+   "ask": "Како́е пра́вило есть в ва́шем до́ме?",
+   "uz": "Uyingizda qanday qoida bor?",
+   "frame": "В на́шем до́ме ___.",
+   "hints": [
+    "нельзя́ шуме́ть но́чью",
+    "запрещено́ кури́ть",
+    "на́до всегда́ выключа́ть телеви́зор"
+   ],
+   "must": [
+    "доме"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, е́сли не рабо́тает приложе́ние ба́нка?",
+   "uz": "Bank ilovasi ishlamasa, nima qilasiz?",
+   "frame": "Е́сли приложе́ние не рабо́тает, я ___.",
+   "hints": [
+    "ввожу́ паро́ль ещё раз",
+    "звоню́ в банк",
+    "иду́ в банк с па́спортом"
+   ],
+   "must": [
+    "если"
+   ]
+  },
+  {
+   "ask": "Како́й сове́т вы дади́те тури́сту?",
+   "uz": "Sayyohga qanday maslahat berasiz?",
+   "frame": "Е́сли вы прие́дете в наш го́род, ___!",
+   "hints": [
+    "не забу́дьте попро́бовать плов",
+    "не потеря́йте па́спорт",
+    "посмотри́те ста́рую кре́пость"
+   ],
+   "must": [
+    "если"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, е́сли до́ма не рабо́тает холоди́льник?",
+   "uz": "Uyda muzlatgich ishlamasa, nima qilasiz?",
+   "frame": "Е́сли холоди́льник не рабо́тает, ___.",
+   "hints": [
+    "я звоню́ ма́стеру",
+    "его́ чи́нит мой оте́ц",
+    "я говорю́: пусть придёт ма́стер"
+   ],
+   "must": [
+    "холодильник"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Uyingizga hamkasbingiz Natasha mehmon bo'lib keldi. Tashqarida yomg'ir yog'yapti.",
+  "you": "Siz: mezbonsiz, Natasha bilan “siz”lashasiz.",
+  "bot": "Ната́ша",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Мо́жно войти́?",
+    "botUz": "Assalomu alaykum! Kirsam mumkinmi?",
+    "task": "Albatta deng: o'tsin, yechinsin va divanga o'tirsin.",
+    "a": "Коне́чно, проходи́те, раздева́йтесь и сади́тесь на дива́н!",
+    "alt": [
+     "Коне́чно, заходи́те, раздева́йтесь и сади́тесь на дива́н!",
+     "Коне́чно, проходи́те, раздева́йтесь, сади́тесь на дива́н!",
+     "Здра́вствуйте! Проходи́те, раздева́йтесь и сади́тесь на дива́н!",
+     "Здра́вствуйте! Заходи́те, раздева́йтесь и сади́тесь на дива́н!",
+     "Да, проходи́те, раздева́йтесь и сади́тесь на дива́н!",
+     "Да, заходи́те, раздева́йтесь и сади́тесь на дива́н!",
+     "Коне́чно, проходи́те, сади́тесь на дива́н!",
+     "Коне́чно, заходи́те, сади́тесь на дива́н!",
+     "Коне́чно, проходи́те!",
+     "Коне́чно, заходи́те!",
+     "Да, коне́чно, проходи́те, пожа́луйста!"
+    ],
+    "keys": [
+     "проход|заход|вход|раздев|сади"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! Како́й краси́вый торт!",
+    "botUz": "Rahmat! Qanday chiroyli tort!",
+    "task": "Olishini va tortinmasligini ayting, choymi yoki qahva deb so'rang.",
+    "a": "Угоща́йтесь, не стесня́йтесь! Вам чай и́ли ко́фе?",
+    "alt": [
+     "Угоща́йтесь, пожа́луйста, не стесня́йтесь! Вам чай и́ли ко́фе?",
+     "Бери́те, не стесня́йтесь! Вам чай и́ли ко́фе?",
+     "Бери́те, пожа́луйста, не стесня́йтесь! Вам чай и́ли ко́фе?",
+     "Угоща́йтесь, не стесня́йтесь! Чай и́ли ко́фе?",
+     "Бери́те, не стесня́йтесь! Чай и́ли ко́фе?",
+     "Угоща́йтесь, не стесня́йтесь! Вы хоти́те чай и́ли ко́фе?",
+     "Угоща́йтесь, не стесня́йтесь! Что вы хоти́те, чай и́ли ко́фе?",
+     "Бери́те, пожа́луйста! Вы хоти́те чай и́ли ко́фе?",
+     "Угоща́йтесь, пожа́луйста! Вам чай и́ли ко́фе?"
+    ],
+    "keys": [
+     "чай"
+    ]
+   },
+   {
+    "bot": "Чай, пожа́луйста. Дава́йте я вам помогу́!",
+    "botUz": "Choy, iltimos. Keling, sizga yordam beraman!",
+    "task": "Xavotir olmasin deng, hammasini allaqachon tayyorlagansiz.",
+    "a": "Не беспоко́йтесь, пожа́луйста, я уже́ всё пригото́вил.",
+    "alt": [
+     "Не беспоко́йтесь, пожа́луйста, я уже́ всё пригото́вила.",
+     "Не беспоко́йтесь, я уже́ всё пригото́вил.",
+     "Не беспоко́йтесь, я уже́ всё пригото́вила.",
+     "Спаси́бо, не беспоко́йтесь, я уже́ всё пригото́вил.",
+     "Спаси́бо, не беспоко́йтесь, я уже́ всё пригото́вила.",
+     "Не волну́йтесь, я уже́ всё пригото́вил.",
+     "Не волну́йтесь, я уже́ всё пригото́вила.",
+     "Спаси́бо, не на́до, я уже́ всё пригото́вил.",
+     "Спаси́бо, не на́до, я уже́ всё пригото́вила.",
+     "Не беспоко́йтесь, всё уже́ гото́во.",
+     "Не беспоко́йтесь, я всё сде́лаю.",
+     "Не на́до, спаси́бо, всё гото́во."
+    ],
+    "keys": [
+     "всё|не надо|не нужно|сам|готов"
+    ]
+   },
+   {
+    "bot": "Спаси́бо! Зна́ете, я не могу́ откры́ть приложе́ние ба́нка. Что де́лать?",
+    "botUz": "Rahmat! Bilasizmi, bank ilovasini ocholmayapman. Nima qilay?",
+    "task": "Kodni kiritsin va yashil tugmani bossin.",
+    "a": "Введи́те код и нажми́те на зелёную кно́пку.",
+    "alt": [
+     "Введи́те код и нажми́те зелёную кно́пку.",
+     "Снача́ла введи́те код и нажми́те на зелёную кно́пку.",
+     "Снача́ла введи́те код, пото́м нажми́те на зелёную кно́пку.",
+     "Введи́те код, пото́м нажми́те на зелёную кно́пку.",
+     "Введи́те, пожа́луйста, код и нажми́те на зелёную кно́пку.",
+     "Вам на́до ввести́ код и нажа́ть на зелёную кно́пку.",
+     "На́до ввести́ код и нажа́ть на зелёную кно́пку.",
+     "Ну́жно ввести́ код и нажа́ть на зелёную кно́пку."
+    ],
+    "keys": [
+     "код",
+     "кнопк"
+    ]
+   },
+   {
+    "bot": "Рабо́тает! А ещё мне пришла́ э́та ссы́лка. Откры́ть её?",
+    "botUz": "Ishladi! Menga yana shu havola keldi. Ochaymi?",
+    "task": "Yo'q, bu havolani ochmasin, bu juda xavfli.",
+    "a": "Нет, не открыва́йте э́ту ссы́лку, э́то о́чень опа́сно!",
+    "alt": [
+     "Нет, не открыва́йте её, э́то о́чень опа́сно!",
+     "Нет, не открыва́йте ссы́лку, э́то о́чень опа́сно!",
+     "Нет, не открыва́йте э́ту ссы́лку, э́то опа́сно!",
+     "Нет, не открыва́йте её, э́то опа́сно!",
+     "Нет, не на́до, э́то о́чень опа́сно!",
+     "Нет, не на́до открыва́ть э́ту ссы́лку, э́то о́чень опа́сно!",
+     "Не открыва́йте э́ту ссы́лку, э́то о́чень опа́сно!",
+     "Нет, не открыва́йте!",
+     "Нет, э́то о́чень опа́сно!",
+     "Нет, э́то опа́сно!",
+     "Нет, нельзя́, э́то о́чень опа́сно!",
+     "Нет, нельзя́!"
+    ],
+    "keys": [
+     "не открывай|не надо|не нужно|нельзя|опасно"
+    ]
+   },
+   {
+    "bot": "Хорошо́, не бу́ду. Ой, уже́ де́вять, мне пора́!",
+    "botUz": "Xo'p, ochmayman. Voy, soat to'qqiz bo'libdi, ketishim kerak!",
+    "task": "Soyabonini unutib qo'ymasin, ko'chada yomg'ir yog'yapti.",
+    "a": "Не забу́дьте ваш зонт, на у́лице идёт дождь!",
+    "alt": [
+     "Не забу́дьте зонт, на у́лице идёт дождь!",
+     "Не забу́дьте взять зонт, на у́лице идёт дождь!",
+     "Не забу́дьте зонт, потому́ что на у́лице идёт дождь!",
+     "Не забу́дьте ваш зонт, потому́ что на у́лице идёт дождь!",
+     "Не забу́дьте ваш зонт, на у́лице дождь!",
+     "Не забу́дьте зонт, на у́лице дождь!",
+     "Не забу́дьте ваш зонт, идёт дождь!",
+     "Возьми́те зонт, на у́лице идёт дождь!",
+     "Не забу́дьте зонт!"
+    ],
+    "keys": [
+     "зонт"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Uyingizda bir hafta turadigan mehmonga yo'riqnoma bering. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Mehmonni kutib oling: проходи́те, сади́тесь",
+   "Nima qilish kerak: закро́йте, вы́ключите",
+   "Nima mumkin emas va nega: не шуми́те",
+   "Ehtiyot qiling: не забу́дьте, не потеря́йте",
+   "Muammo bo'lsa, nima qilsin"
+  ],
+  "model": "Здра́вствуйте! {Проходи́те}, {раздева́йтесь} и {сади́тесь}! {Угоща́йтесь}, [не] {стесня́йтесь}. Э́то ва́ша ко́мната, {бу́дьте} как до́ма. У нас есть не́сколько пра́вил. Когда́ бу́дете уходи́ть, {вы́ключите} телеви́зор и {закро́йте} о́кна. [Не] {забу́дьте} взять ключ и [не] {потеря́йте} его́! Но́чью [не] {шуми́те}, потому́ что у нас стро́гий сосе́д. Е́сли бу́дет пробле́ма, [не] {волну́йтесь} и {позвони́те} мне. [Пусть] ва́ши друзья́ то́же {прихо́дят} к нам! А каки́е пра́вила у вас до́ма?",
+  "modelUz": "Assalomu alaykum! O'ting, yechining va o'tiring! Oling, tortinmang. Bu sizning xonangiz, o'z uyingizdagidek bo'ling. Bizda bir necha qoida bor. Ketayotganda televizorni o'chiring va derazalarni yoping. Kalitni olishni unutmang va uni yo'qotib qo'ymang! Kechasi shovqin qilmang, chunki qo'shnimiz qattiqqo'l. Muammo bo'lsa, xavotir olmang va menga qo'ng'iroq qiling. Do'stlaringiz ham biznikiga kelsin! Sizning uyingizda qanday qoidalar bor?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Qiling: вы́ключите, закро́йте. Qilmang: не шуми́те, не открыва́йте.",
+   "Ogohlantirishda natija fe'li: не забу́дьте, не потеря́йте.",
+   "Mehmonga ся́дьте emas, сади́тесь dedingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Не ___ на э́ту кно́пку, она́ не рабо́тает.",
+   "opts": [
+    "нажми́те",
+    "нажима́йте",
+    "нажа́ть"
+   ],
+   "a": 1,
+   "why": "Oddiy “qilmang”: не + jarayon fe'li, не нажима́йте.",
+   "rule": 1
+  },
+  {
+   "q": "___ анке́ту и подпиши́те её.",
+   "opts": [
+    "Запо́лните",
+    "Заполня́ли",
+    "Запо́лнить"
+   ],
+   "a": 0,
+   "why": "Bir marta, natija: запо́лните.",
+   "rule": 1
+  },
+  {
+   "q": "“Pasportingizni yo'qotib qo'ymang!” qanday bo'ladi?",
+   "opts": [
+    "Вы не потеря́ли па́спорт!",
+    "Нет па́спорта!",
+    "Не потеря́йте па́спорт!"
+   ],
+   "a": 2,
+   "why": "Ogohlantirish: не потеря́йте.",
+   "rule": 2
+  },
+  {
+   "q": "Qaysi biri ogohlantirish (bexosdan bo'ladigan ish)?",
+   "opts": [
+    "Не слома́йте ла́мпу!",
+    "Не покупа́йте ла́мпу!",
+    "Не включа́йте ла́мпу!"
+   ],
+   "a": 0,
+   "why": "Lampani bexosdan sindirib qo'yish mumkin: не слома́йте. Qolgani oddiy taqiq.",
+   "rule": 2
+  },
+  {
+   "q": "Mehmonga dasturxon yonida nima deysiz?",
+   "opts": [
+    "Возьмёте торт!",
+    "Бери́те торт, пожа́луйста!",
+    "Вы берёте торт?"
+   ],
+   "a": 1,
+   "why": "Muloyim taklif: бери́те.",
+   "rule": 3
+  },
+  {
+   "q": "Qaysi biri mehmonga qo'pol eshitiladi?",
+   "opts": [
+    "Сади́тесь, пожа́луйста!",
+    "Проходи́те, раздева́йтесь!",
+    "Ся́дьте!"
+   ],
+   "a": 2,
+   "why": "Ся́дьте! buyruqdek eshitiladi.",
+   "rule": 3
+  },
+  {
+   "q": "Здра́вствуйте! ___, э́то мой колле́га.",
+   "opts": [
+    "Познако́мьтесь",
+    "Познако́мтеся",
+    "Познако́мишься"
+   ],
+   "a": 0,
+   "why": "Siz: -тесь, ь saqlanadi.",
+   "rule": 4
+  },
+  {
+   "q": "Пусть О́льга ___ суп.",
+   "opts": [
+    "пригото́вь",
+    "пригото́вит",
+    "пригото́вила"
+   ],
+   "a": 1,
+   "why": "Пусть + “u” shakli.",
+   "rule": 5
+  },
+  {
+   "q": "“Keling, kutmaylik” qanday bo'ladi?",
+   "opts": [
+    "Дава́йте не подождём.",
+    "Дава́йте не жди́те.",
+    "Дава́йте не бу́дем ждать."
+   ],
+   "a": 2,
+   "why": "Дава́йте не бу́дем + -ть.",
+   "rule": 6
+  },
+  {
+   "q": "Дава́йте я ___ ваш компью́тер.",
+   "opts": [
+    "починю́",
+    "почини́ть",
+    "почини́те"
+   ],
+   "a": 0,
+   "why": "Дава́йте я + “men” shakli: починю́.",
+   "rule": 6
+  }
+ ]
+}

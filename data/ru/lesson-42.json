@@ -1,0 +1,1715 @@
+{
+ "id": 42,
+ "level": "A2",
+ "title": "Свой, себя́, друг дру́га",
+ "uz": "O'zining, o'zini, bir-birini",
+ "minutes": 45,
+ "goals": [
+  "Kimning narsasi ekanini chalkashtirmay aytasiz: Он взял свой телефо́н yoki его́ телефо́н",
+  "O'zingizni qanday his qilayotganingizni aytasiz: Я чу́вствую себя́ пло́хо",
+  "Shifokor bilan gaplashasiz: nima og'riyapti, qanday dori ichdingiz"
+ ],
+ "intro": {
+  "scene": "Fevral. Ali shamollab qoldi va ishga bormadi. Anna unga telefon qildi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Али́, приве́т! Как ты чу́вствуешь {себя́}?",
+    "uz": "Ali, salom! O'zingni qanday his qilyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Пло́хо. Я простуди́лся. У меня́ ка́шель и температу́ра.",
+    "uz": "Yomon. Shamollab qoldim. Yo'talim va isitmam bor."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А кто купи́л тебе́ лека́рство?",
+    "uz": "Dorini senga kim olib berdi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Я {сам} ходи́л в апте́ку. Но я ещё о́чень сла́бый.",
+    "uz": "Dorixonaga o'zim bordim. Lekin hali juda holsizman."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Я прие́ду ве́чером. Возьму́ с {собо́й} табле́тки и фру́кты.",
+    "uz": "Kechqurun boraman. O'zim bilan tabletka va meva olib boraman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Не на́до! Ты и так весь день ле́чишь {свои́х} пацие́нтов.",
+    "uz": "Kerak emas! Shusiz ham kun bo'yi o'z bemorlaringni davolaysan."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Ничего́! Друзья́ должны́ помога́ть {друг дру́гу}.",
+    "uz": "Hechqisi yo'q! Do'stlar bir-biriga yordam berishi kerak."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Спаси́бо! Ты и врач, и настоя́щий друг.",
+    "uz": "Rahmat! Sen ham shifokorsan, ham haqiqiy do'stsan."
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali “Я сам ходи́л в апте́ку” dedi. Dorixonaga kim bordi?",
+    "opts": [
+     "Anna",
+     "Alining o'zi",
+     "Hech kim"
+    ],
+    "a": 1,
+    "why": "сам = o'zim, boshqa odam emas."
+   },
+   {
+    "q": "Anna “возьму́ с собо́й” dedi. Tabletkani kim olib keladi?",
+    "opts": [
+     "Annaning o'zi",
+     "Ali"
+    ],
+    "a": 0,
+    "why": "с собо́й = o'zim bilan. Gap egasi Anna, demak u o'zi bilan olib keladi."
+   }
+  ]
+ },
+ "sets": [
+  "O'zi va bir-biri",
+  "Kasallik",
+  "Davolanish",
+  "Kuch va dam"
+ ],
+ "rules": [
+  {
+   "title": "O'zining telefoni: свой",
+   "uzbek": {
+    "uz": "{o'zining} telefonini oldi",
+    "ru": "взял {свой} телефо́н",
+    "note": "O'zbekchada ham farq bor: “o'zining” va “uning”."
+   },
+   "text": "свой = o'zining. U gapning egasiga qaraydi: ishni kim qilgan bo'lsa, narsa ham o'shaniki. Он взял свой телефо́н: o'zinikini oldi. Он взял его́ телефо́н: boshqa odamnikini oldi. он, она́, они́ bilan bu farq juda muhim, noto'g'ri so'z ma'noni o'zgartiradi.",
+   "table": {
+    "head": [
+     "Ruscha",
+     "Kimniki?"
+    ],
+    "rows": [
+     [
+      "Али́ взял {свой} телефо́н.",
+      "Alining o'ziniki"
+     ],
+     [
+      "Али́ взял {его́} телефо́н.",
+      "boshqa erkakniki"
+     ],
+     [
+      "А́нна лю́бит {свою́} рабо́ту.",
+      "Annaning o'ziniki"
+     ],
+     [
+      "А́нна зна́ет {её} сестру́.",
+      "boshqa ayolniki"
+     ],
+     [
+      "Они́ про́дали {свой} дом.",
+      "o'zlariniki"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он забы́л {свой} зонт в о́фисе.",
+     "uz": "U o'zining soyabonini ofisda unutdi."
+    },
+    {
+     "ru": "Она́ ча́сто звони́т {свое́й} ма́ме.",
+     "uz": "U o'zining onasiga tez-tez qo'ng'iroq qiladi."
+    }
+   ],
+   "warn": "“Тиму́р потеря́л его́ ключ” desangiz, Timur boshqa odamning kalitini yo'qotgan bo'lib chiqadi.",
+   "checks": [
+    {
+     "q": "“Timur o'zining mashinasini sotdi”: Тиму́р про́дал ___ маши́ну.",
+     "opts": [
+      "его́",
+      "свою́",
+      "её"
+     ],
+     "a": 1,
+     "why": "O'ziniki: свою́. его́ bo'lsa, birovniki."
+    },
+    {
+     "q": "Э́то су́мка О́льги. Али́ принёс ___ су́мку домо́й.",
+     "opts": [
+      "её",
+      "свою́"
+     ],
+     "a": 0,
+     "why": "Sumka Aliniki emas, Olganiki: её су́мку."
+    }
+   ],
+   "say": {
+    "uz": "U o'zining do'stini kutyapti. (erkak)",
+    "a": "Он ждёт своего́ дру́га.",
+    "alt": [
+     "Он ждёт дру́га.",
+     "Он ждёт свою́ подру́гу.",
+     "Он сейча́с ждёт своего́ дру́га."
+    ],
+    "why": "Do'st uning o'ziniki, odam haqida “-ni”: своего́ дру́га."
+   }
+  },
+  {
+   "title": "свой shakllari va u turmaydigan joy",
+   "uzbek": {
+    "uz": "{o'zimning} uyimda",
+    "ru": "в {своём} до́ме",
+    "note": "Shakli мой kabi. Istisno: “у меня́ …” gapida свой mumkin: У меня́ своя́ маши́на = o'z mashinam bor."
+   },
+   "text": "свой bitta so'z: o'zimning, o'zingning, o'zining, o'zimizning. Я va ты bilan ikkalasi ham to'g'ri: я взял мой yoki свой зонт, lekin свой tabiiyroq. Muhim chegara: свой gapning egasi oldida turmaydi, chunki u egaga qaraydi. Egada мой, его́, её ishlating.",
+   "table": {
+    "head": [
+     "Shakli",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "-ni (ayol rodi)",
+      "Я люблю́ сво{ю́} рабо́ту."
+     ],
+     [
+      "-ning",
+      "Он живёт у сво{его́} бра́та."
+     ],
+     [
+      "-ga",
+      "Ты позвони́л сво{е́й} сестре́?"
+     ],
+     [
+      "-da",
+      "Мы живём в сво{ём} до́ме."
+     ],
+     [
+      "bilan",
+      "Она́ прие́хала со сво{и́м} му́жем."
+     ],
+     [
+      "ko'plik, -ni (narsa)",
+      "Возьми́те сво{и́} ве́щи."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Расскажи́ о {свое́й} семье́.",
+     "uz": "O'z oilang haqida gapirib ber."
+    },
+    {
+     "ru": "{Его́} брат живёт в Москве́.",
+     "uz": "Uning akasi Moskvada yashaydi. (ega: его́)"
+    }
+   ],
+   "warn": "“Свой брат живёт в Москве́” xato: брат gapning egasi. Kerakligi: Мой брат yoki Его́ брат.",
+   "checks": [
+    {
+     "q": "___ сестра́ рабо́тает в ба́нке.",
+     "opts": [
+      "Своя́",
+      "Его́",
+      "Свою́"
+     ],
+     "a": 1,
+     "why": "сестра́ gapning egasi, свой bu yerda turmaydi: Его́ сестра́."
+    },
+    {
+     "q": "Мы ча́сто ду́маем о ___ де́тях.",
+     "opts": [
+      "свои́",
+      "свои́ми",
+      "свои́х"
+     ],
+     "a": 2,
+     "why": "о + ko'plik: о свои́х де́тях."
+    }
+   ],
+   "say": {
+    "uz": "Men o'z xonamda ishlayapman.",
+    "a": "Я рабо́таю в свое́й ко́мнате.",
+    "alt": [
+     "Я рабо́таю в мое́й ко́мнате.",
+     "Рабо́таю в свое́й ко́мнате.",
+     "Я сейча́с рабо́таю в свое́й ко́мнате."
+    ],
+    "why": "-da, ayol rodi: в свое́й ко́мнате. в мое́й ham to'g'ri."
+   }
+  },
+  {
+   "title": "O'zini, o'ziga, o'zi bilan: себя́",
+   "uzbek": {
+    "uz": "{o'ziga} oldi",
+    "ru": "купи́л {себе́}",
+    "note": "Bitta so'z hamma uchun: я, ты, он, мы."
+   },
+   "text": "Ish o'ziga qaytsa, меня́ yoki его́ emas, себя́ keladi: я купи́л себе́, ты купи́л себе́. U odamga ham, songa ham qarab o'zgarmaydi, faqat savolga qarab o'zgaradi. “O'zim bilan oldim” esa tayyor ibora: взял с собо́й.",
+   "table": {
+    "head": [
+     "Savol",
+     "Shakli",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "kimni?",
+      "{себя́}",
+      "Он ви́дит {себя́} в зе́ркале."
+     ],
+     [
+      "kim uchun?",
+      "[для] {себя́}",
+      "Она́ гото́вит [для] {себя́}."
+     ],
+     [
+      "kimga?",
+      "{себе́}",
+      "Я купи́л {себе́} шарф."
+     ],
+     [
+      "kim bilan?",
+      "[с] {собо́й}",
+      "Возьми́ зонт [с] {собо́й}."
+     ],
+     [
+      "kim haqida?",
+      "[о] {себе́}",
+      "Он расска́зывает [о] {себе́}."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы заказа́ли {себе́} пи́ццу.",
+     "uz": "O'zimizga pitsa buyurtma qildik."
+    },
+    {
+     "ru": "Ты взяла́ [с] {собо́й} па́спорт?",
+     "uz": "Pasportni o'zing bilan oldingmi?"
+    }
+   ],
+   "warn": "“Он купи́л ему́ маши́ну” desangiz, mashina boshqa odamga olingan. O'ziga: купи́л себе́.",
+   "checks": [
+    {
+     "q": "Я пригото́вил ___ ко́фе и сел рабо́тать.",
+     "opts": [
+      "себя́",
+      "себе́",
+      "собо́й"
+     ],
+     "a": 1,
+     "why": "kimga? → себе́."
+    },
+    {
+     "q": "Когда́ идёт дождь, она́ берёт зонт с ___.",
+     "opts": [
+      "собо́й",
+      "себе́",
+      "себя́"
+     ],
+     "a": 0,
+     "why": "“O'zi bilan”: с собо́й."
+    }
+   ],
+   "say": {
+    "uz": "O'zimga yangi telefon sotib oldim.",
+    "a": "Я купи́л себе́ но́вый телефо́н.",
+    "alt": [
+     "Я купи́ла себе́ но́вый телефо́н.",
+     "Я себе́ купи́л но́вый телефо́н.",
+     "Я себе́ купи́ла но́вый телефо́н.",
+     "Купи́л себе́ но́вый телефо́н.",
+     "Купи́ла себе́ но́вый телефо́н.",
+     "Я купи́л но́вый телефо́н себе́.",
+     "Я купи́ла но́вый телефо́н себе́.",
+     "Я купи́л но́вый телефо́н для себя́.",
+     "Я купи́ла но́вый телефо́н для себя́."
+    ],
+    "why": "kimga? → себе́, “мне” emas."
+   }
+  },
+  {
+   "title": "Qalaysiz? чу́вствую себя́ хорошо́",
+   "uzbek": {
+    "uz": "{o'zimni} yaxshi his qilyapman",
+    "ru": "чу́вствую {себя́} хорошо́",
+    "note": "Shifokorning birinchi savoli: Как вы себя́ чу́вствуете?"
+   },
+   "text": "O'zbekchada ham “o'zimni yaxshi his qilyapman” deymiz: себя́ aynan shu “o'zimni”. Fe'l o'zgaradi, себя́ o'zgarmaydi. Qanday? savoliga хорошо́, пло́хо, лу́чше, ху́же javob beradi. вести́ себя́ ham shunday: o'zini tutmoq, ребёнок ведёт себя́ ти́хо.",
+   "table": {
+    "head": [
+     "Kim?",
+     "his qilmoq",
+     "o'zini tutmoq"
+    ],
+    "rows": [
+     [
+      "я",
+      "чу́вству{ю} {себя́}",
+      "вед{у́} {себя́}"
+     ],
+     [
+      "ты",
+      "чу́вству{ешь} {себя́}",
+      "вед{ёшь} {себя́}"
+     ],
+     [
+      "он, она́",
+      "чу́вству{ет} {себя́}",
+      "вед{ёт} {себя́}"
+     ],
+     [
+      "вы",
+      "чу́вству{ете} {себя́}",
+      "вед{ёте} {себя́}"
+     ],
+     [
+      "они́",
+      "чу́вству{ют} {себя́}",
+      "вед{у́т} {себя́}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вчера́ я чу́вствовал {себя́} ху́же.",
+     "uz": "Kecha o'zimni yomonroq his qilgandim."
+    },
+    {
+     "ru": "Де́ти сего́дня хорошо́ веду́т {себя́}.",
+     "uz": "Bolalar bugun o'zini yaxshi tutyapti."
+    }
+   ],
+   "warn": "“Я чу́вствую хорошо́” chala gap: ruslar себя́ ni albatta aytadi. “Чу́вствую себя́ хоро́ший” ham xato, хорошо́ kerak.",
+   "checks": [
+    {
+     "q": "Ба́бушка вы́спалась и чу́вствует ___.",
+     "opts": [
+      "хорошо́",
+      "себе́ хорошо́",
+      "себя́ хорошо́"
+     ],
+     "a": 2,
+     "why": "чу́вствует kimni? → себя́ хорошо́."
+    },
+    {
+     "q": "Ваш сын ___ себя́ о́чень споко́йно.",
+     "opts": [
+      "ведёт",
+      "во́дит",
+      "идёт"
+     ],
+     "a": 0,
+     "why": "O'zini tutmoq: вести́ себя́, он ведёт себя́."
+    }
+   ],
+   "say": {
+    "uz": "Bugun o'zimni yaxshiroq his qilyapman.",
+    "a": "Сего́дня я чу́вствую себя́ лу́чше.",
+    "alt": [
+     "Я сего́дня чу́вствую себя́ лу́чше.",
+     "Я чу́вствую себя́ сего́дня лу́чше.",
+     "Сего́дня чу́вствую себя́ лу́чше.",
+     "Я чу́вствую себя́ лу́чше сего́дня.",
+     "Сего́дня я себя́ чу́вствую лу́чше.",
+     "Я сего́дня себя́ чу́вствую лу́чше."
+    ],
+    "why": "себя́ tushib qolmasin, yaxshiroq = лу́чше."
+   }
+  },
+  {
+   "title": "O'zim qildim: сам, сама́, са́ми",
+   "uzbek": {
+    "uz": "{o'zim} pishirdim",
+    "ru": "я {сам} пригото́вил",
+    "note": "сам = boshqa odam emas, yordamsiz."
+   },
+   "text": "сам ishni kim bajarganini ta'kidlaydi: yordamsiz, o'z qo'li bilan. U odamga qarab o'zgaradi: он сам, она́ сама́, они́ са́ми. Urg'uga qarang: сама́ da oxirida, са́ми da boshida. себя́ bilan adashtirmang: сам = kim qildi, себя́ = ish kimga qaytdi. Birga ham keladi: Он сам себе́ гото́вит.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "erkak",
+      "Я {сам} почини́л дверь."
+     ],
+     [
+      "ayol",
+      "Она́ {сама́} во́дит маши́ну."
+     ],
+     [
+      "ko'p odam",
+      "Де́ти {са́ми} убра́ли ко́мнату."
+     ],
+     [
+      "siz",
+      "Вы {са́ми} пригото́вили плов?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Не помога́й, я {сам} сде́лаю.",
+     "uz": "Yordam berma, o'zim qilaman."
+    },
+    {
+     "ru": "Моя́ дочь уже́ {сама́} одева́ется.",
+     "uz": "Qizim endi o'zi kiyinadi."
+    }
+   ],
+   "warn": "“Я себя́ пригото́вил у́жин” xato: kim qilganini себя́ emas, сам aytadi.",
+   "checks": [
+    {
+     "q": "А́нна ___ нашла́ э́ту кварти́ру.",
+     "opts": [
+      "сам",
+      "сама́",
+      "себя́"
+     ],
+     "a": 1,
+     "why": "Kim qildi? А́нна = она́: сама́."
+    },
+    {
+     "q": "Не волну́йтесь, мы ___ всё сде́лаем.",
+     "opts": [
+      "са́ми",
+      "себя́",
+      "свои́"
+     ],
+     "a": 0,
+     "why": "мы, yordamsiz: са́ми."
+    }
+   ],
+   "say": {
+    "uz": "O'g'lim o'zi maktabga boradi.",
+    "a": "Мой сын сам хо́дит в шко́лу.",
+    "alt": [
+     "Сын сам хо́дит в шко́лу.",
+     "Мой сын хо́дит в шко́лу сам.",
+     "Сын хо́дит в шко́лу сам.",
+     "Мой сын сам идёт в шко́лу.",
+     "Сын сам идёт в шко́лу.",
+     "Мой сын сам в шко́лу хо́дит."
+    ],
+    "why": "сын = он, yordamsiz: сам."
+   }
+  },
+  {
+   "title": "Bir-birini, bir-biriga: друг дру́га",
+   "uzbek": {
+    "uz": "{bir-biriga} yordam beramiz",
+    "ru": "помога́ем друг {дру́гу}",
+    "note": "Birinchi друг qotib turadi, ikkinchisi o'zgaradi."
+   },
+   "text": "O'zbekcha “bir-bir” dagi kabi so'z takrorlanadi. Birinchi друг hech o'zgarmaydi. Ikkinchisi savolga qaraydi: kimni? дру́га, kimga? дру́гу. Predlog esa ikkalasining o'rtasiga tushadi: друг с дру́гом, друг о дру́ге. Ayollar haqida ham shu shakl.",
+   "table": {
+    "head": [
+     "Savol",
+     "Ruscha",
+     "O'zbekcha"
+    ],
+    "rows": [
+     [
+      "kimni?",
+      "друг {дру́га}",
+      "bir-birini"
+     ],
+     [
+      "kimga?",
+      "друг {дру́гу}",
+      "bir-biriga"
+     ],
+     [
+      "kim bilan?",
+      "друг [с] {дру́гом}",
+      "bir-biri bilan"
+     ],
+     [
+      "kim haqida?",
+      "друг [о] {дру́ге}",
+      "bir-biri haqida"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы хорошо́ зна́ем друг {дру́га}.",
+     "uz": "Biz bir-birimizni yaxshi bilamiz."
+    },
+    {
+     "ru": "Сёстры ча́сто звоня́т друг {дру́гу}.",
+     "uz": "Opa-singil bir-biriga tez-tez qo'ng'iroq qiladi."
+    }
+   ],
+   "warn": "“С друг дру́гом” xato: predlog o'rtada, друг с дру́гом.",
+   "checks": [
+    {
+     "q": "Они́ живу́т ря́дом и помога́ют друг ___.",
+     "opts": [
+      "дру́га",
+      "дру́гу",
+      "с дру́гом"
+     ],
+     "a": 1,
+     "why": "помога́ть kimga? → друг дру́гу."
+    },
+    {
+     "q": "Как хорошо́ вы понима́ете ___!",
+     "opts": [
+      "друг дру́гу",
+      "дру́га друг",
+      "друг дру́га"
+     ],
+     "a": 2,
+     "why": "понима́ть kimni? → друг дру́га."
+    }
+   ],
+   "say": {
+    "uz": "Biz bir-birimiz bilan ruscha gaplashamiz.",
+    "a": "Мы говори́м друг с дру́гом по-ру́сски.",
+    "alt": [
+     "Мы друг с дру́гом говори́м по-ру́сски.",
+     "Мы разгова́риваем друг с дру́гом по-ру́сски.",
+     "Мы говори́м по-ру́сски друг с дру́гом.",
+     "Мы разгова́риваем по-ру́сски друг с дру́гом.",
+     "Мы друг с дру́гом разгова́риваем по-ру́сски."
+    ],
+    "why": "kim bilan? → друг с дру́гом, с o'rtada."
+   }
+  }
+ ],
+ "words": [
+  {
+   "ru": "свой",
+   "uz": "o'zining",
+   "g": "m",
+   "form": "своя́, своё, свои́; -ni: сво{ю́}, сво{его́}",
+   "set": 1,
+   "ex": {
+    "ru": "Он лю́бит {свой} го́род.",
+    "uz": "U o'z shahrini yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "себя́",
+   "uz": "o'zini",
+   "g": "-",
+   "form": "kimga: {себе́}; bilan: с {собо́й}",
+   "set": 1,
+   "ex": {
+    "ru": "Я ви́жу {себя́} на фо́то.",
+    "uz": "Suratda o'zimni ko'ryapman."
+   }
+  },
+  {
+   "ru": "сам",
+   "uz": "o'zi, yordamsiz",
+   "g": "m",
+   "form": "сама́, само́, са́ми",
+   "set": 1,
+   "ex": {
+    "ru": "Он {сам} испра́вил оши́бку.",
+    "uz": "U xatoni o'zi to'g'riladi."
+   }
+  },
+  {
+   "ru": "друг дру́га",
+   "uz": "bir-birini",
+   "g": "-",
+   "form": "kimga: друг дру́гу; bilan: друг с дру́гом",
+   "set": 1,
+   "ex": {
+    "ru": "Они́ лю́бят друг {дру́га}.",
+    "uz": "Ular bir-birini sevadi."
+   }
+  },
+  {
+   "ru": "чу́вствовать себя́",
+   "uz": "o'zini his qilmoq",
+   "g": "v",
+   "form": "я чу́вствую, он чу́вствует",
+   "set": 1,
+   "ex": {
+    "ru": "Как вы {себя́} чу́вствуете?",
+    "uz": "O'zingizni qanday his qilyapsiz?"
+   }
+  },
+  {
+   "ru": "вести́ себя́",
+   "uz": "o'zini tutmoq",
+   "g": "v",
+   "form": "я веду́, он ведёт; o'tgan: вёл, вела́",
+   "set": 1,
+   "ex": {
+    "ru": "Он пло́хо ведёт {себя́}.",
+    "uz": "U o'zini yomon tutyapti."
+   }
+  },
+  {
+   "ru": "забо́титься",
+   "uz": "g'amxo'rlik qilmoq",
+   "g": "v",
+   "form": "я забо́чусь, он забо́тится; о ком?",
+   "set": 1,
+   "ex": {
+    "ru": "Дочь {забо́тится} о ма́ме.",
+    "uz": "Qizi onasiga g'amxo'rlik qiladi."
+   }
+  },
+  {
+   "ru": "просту́да",
+   "uz": "shamollash",
+   "g": "f",
+   "form": "от просту́ды",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то не грипп, а просту́да.",
+    "uz": "Bu gripp emas, shamollash."
+   }
+  },
+  {
+   "ru": "простуди́ться",
+   "uz": "shamollab qolmoq",
+   "g": "v",
+   "form": "я простужу́сь; o'tgan: простуди́лся, простуди́лась",
+   "set": 2,
+   "ex": {
+    "ru": "Я вчера́ {простуди́лся}.",
+    "uz": "Kecha shamollab qoldim."
+   }
+  },
+  {
+   "ru": "грипп",
+   "uz": "gripp",
+   "g": "m",
+   "form": "faqat birlikda",
+   "set": 2,
+   "ex": {
+    "ru": "У сестры́ грипп.",
+    "uz": "Singlim gripp bo'lgan."
+   }
+  },
+  {
+   "ru": "ка́шель",
+   "uz": "yo'tal",
+   "g": "m",
+   "form": "от ка́шля",
+   "set": 2,
+   "ex": {
+    "ru": "У меня́ си́льный ка́шель.",
+    "uz": "Qattiq yo'talyapman."
+   }
+  },
+  {
+   "ru": "на́сморк",
+   "uz": "tumov",
+   "g": "m",
+   "form": "без на́сморка",
+   "set": 2,
+   "ex": {
+    "ru": "У ребёнка на́сморк.",
+    "uz": "Bola tumov bo'lgan."
+   }
+  },
+  {
+   "ru": "давле́ние",
+   "uz": "bosim",
+   "g": "n",
+   "form": "высо́кое, ни́зкое",
+   "set": 2,
+   "ex": {
+    "ru": "У ба́бушки высо́кое давле́ние.",
+    "uz": "Buvimning bosimi baland."
+   }
+  },
+  {
+   "ru": "се́рдце",
+   "uz": "yurak",
+   "g": "n",
+   "form": "ko'pligi: сердца́",
+   "set": 2,
+   "ex": {
+    "ru": "У де́душки боли́т се́рдце.",
+    "uz": "Bobomning yuragi og'riyapti."
+   }
+  },
+  {
+   "ru": "ско́рая по́мощь",
+   "uz": "tez yordam",
+   "g": "f",
+   "form": "вы́звать ско́рую по́мощь",
+   "set": 3,
+   "ex": {
+    "ru": "Ско́рая по́мощь уже́ прие́хала.",
+    "uz": "Tez yordam yetib keldi."
+   }
+  },
+  {
+   "ru": "пацие́нт",
+   "uz": "bemor (shifokorning)",
+   "g": "m",
+   "form": "ayol: пацие́нтка",
+   "set": 3,
+   "ex": {
+    "ru": "Врача́ ждут пацие́нты.",
+    "uz": "Shifokorni bemorlar kutyapti."
+   }
+  },
+  {
+   "ru": "табле́тка",
+   "uz": "tabletka",
+   "g": "f",
+   "form": "ko'pligi: табле́тки",
+   "set": 3,
+   "ex": {
+    "ru": "Э́та табле́тка от ка́шля.",
+    "uz": "Bu yo'tal tabletkasi."
+   }
+  },
+  {
+   "ru": "уко́л",
+   "uz": "ukol",
+   "g": "m",
+   "form": "ko'pligi: уко́лы",
+   "set": 3,
+   "ex": {
+    "ru": "Ребёнок бои́тся уко́лов.",
+    "uz": "Bola ukoldan qo'rqadi."
+   }
+  },
+  {
+   "ru": "ана́лиз",
+   "uz": "tahlil",
+   "g": "m",
+   "form": "ko'pligi: ана́лизы",
+   "set": 3,
+   "ex": {
+    "ru": "Вам на́до сде́лать ана́лиз.",
+    "uz": "Tahlil qildirishingiz kerak."
+   }
+  },
+  {
+   "ru": "лечи́ть",
+   "uz": "davolamoq",
+   "g": "v",
+   "form": "я лечу́, он ле́чит; bir marta: вы́лечить",
+   "set": 3,
+   "ex": {
+    "ru": "Э́тот врач {ле́чит} дете́й.",
+    "uz": "Bu shifokor bolalarni davolaydi."
+   }
+  },
+  {
+   "ru": "вы́здороветь",
+   "uz": "tuzalib ketmoq",
+   "g": "v",
+   "form": "я вы́здоровею; jufti выздора́вливать",
+   "set": 3,
+   "ex": {
+    "ru": "Он уже́ {вы́здоровел}.",
+    "uz": "U tuzalib ketdi."
+   }
+  },
+  {
+   "ru": "принима́ть",
+   "uz": "ichmoq (dori); qabul qilmoq",
+   "g": "v",
+   "form": "я принима́ю; bir marta приня́ть: я приму́, он при́нял",
+   "set": 3,
+   "ex": {
+    "ru": "Я {принима́ю} табле́тки у́тром.",
+    "uz": "Tabletkani ertalab ichaman."
+   }
+  },
+  {
+   "ru": "больно́й",
+   "uz": "kasal",
+   "g": "m",
+   "form": "больна́я, больны́е",
+   "set": 4,
+   "ex": {
+    "ru": "Больно́й ребёнок спит.",
+    "uz": "Kasal bola uxlayapti."
+   }
+  },
+  {
+   "ru": "здоро́вый",
+   "uz": "sog'lom",
+   "g": "m",
+   "form": "здоро́вая, здоро́вые",
+   "set": 4,
+   "ex": {
+    "ru": "У них здоро́вые де́ти.",
+    "uz": "Ularning bolalari sog'lom."
+   }
+  },
+  {
+   "ru": "си́льный",
+   "uz": "kuchli",
+   "g": "m",
+   "form": "си́льная, си́льные",
+   "set": 4,
+   "ex": {
+    "ru": "Мой оте́ц о́чень си́льный.",
+    "uz": "Otam juda kuchli."
+   }
+  },
+  {
+   "ru": "сла́бый",
+   "uz": "kuchsiz",
+   "g": "m",
+   "form": "сла́бая, сла́бые",
+   "set": 4,
+   "ex": {
+    "ru": "Она́ ещё сла́бая.",
+    "uz": "U hali kuchsiz."
+   }
+  },
+  {
+   "ru": "дыша́ть",
+   "uz": "nafas olmoq",
+   "g": "v",
+   "form": "я дышу́, он ды́шит",
+   "set": 4,
+   "ex": {
+    "ru": "{Дыши́те} споко́йно.",
+    "uz": "Tinch nafas oling."
+   }
+  },
+  {
+   "ru": "бере́чь",
+   "uz": "asramoq",
+   "g": "v",
+   "form": "я берегу́, он бережёт; Береги́ себя́!",
+   "set": 4,
+   "ex": {
+    "ru": "На́до {бере́чь} здоро́вье.",
+    "uz": "Sog'liqni asrash kerak."
+   }
+  },
+  {
+   "ru": "вы́спаться",
+   "uz": "uyquga to'ymoq",
+   "g": "v",
+   "form": "я вы́сплюсь; o'tgan: вы́спался, вы́спалась",
+   "set": 4,
+   "ex": {
+    "ru": "Я сего́дня не {вы́спался}.",
+    "uz": "Bugun uyquga to'ymadim."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Kimniki, kimga, kim?",
+   "desc": "свой, себя́, сам yoki друг дру́га: ma'nosiga qarab tanlang.",
+   "items": [
+    {
+     "q": "“U (ayol) o'zining erini kutyapti”: Она́ ждёт ___ му́жа.",
+     "opts": [
+      "своего́",
+      "её",
+      "свой"
+     ],
+     "a": 0,
+     "why": "O'ziniki, odam haqida “-ni”: своего́ му́жа."
+    },
+    {
+     "q": "Я заказа́л ___ чай, а сестре́ ко́фе.",
+     "opts": [
+      "себя́",
+      "себе́",
+      "собо́й"
+     ],
+     "a": 1,
+     "why": "kimga? → себе́."
+    },
+    {
+     "q": "___ мла́дший брат у́чится в шко́ле.",
+     "opts": [
+      "Свой",
+      "Своего́",
+      "Мой"
+     ],
+     "a": 2,
+     "why": "брат gapning egasi: Мой брат."
+    },
+    {
+     "q": "Ма́ма ___ пригото́вила весь у́жин.",
+     "opts": [
+      "сама́",
+      "себя́",
+      "своя́"
+     ],
+     "a": 0,
+     "why": "Yordamsiz, она́: сама́."
+    },
+    {
+     "q": "Мы ча́сто пи́шем ___.",
+     "opts": [
+      "друг дру́га",
+      "друг с дру́гом",
+      "друг дру́гу"
+     ],
+     "a": 2,
+     "why": "писа́ть kimga? → друг дру́гу."
+    },
+    {
+     "q": "Больно́й уже́ чу́вствует ___ лу́чше.",
+     "opts": [
+      "себе́",
+      "себя́",
+      "его́"
+     ],
+     "a": 1,
+     "why": "чу́вствовать себя́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "свой ham мой kabi o'zgaradi. Yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "А́нна о́чень лю́бит сво___ рабо́ту.",
+     "a": "ю",
+     "full": "А́нна о́чень лю́бит свою́ рабо́ту.",
+     "why": "Ayol rodi, “-ni”: свою́."
+    },
+    {
+     "q": "Он рассказа́л о сво___ бра́те.",
+     "a": "ём",
+     "full": "Он рассказа́л о своём бра́те.",
+     "why": "о + erkak rodi: о своём бра́те."
+    },
+    {
+     "q": "Вы взя́ли с соб___ докуме́нты?",
+     "a": "ой",
+     "full": "Вы взя́ли с собо́й докуме́нты?",
+     "why": "O'zingiz bilan: с собо́й."
+    },
+    {
+     "q": "Де́ти сам___ сде́лали уро́ки.",
+     "a": "и",
+     "full": "Де́ти са́ми сде́лали уро́ки.",
+     "why": "они́: са́ми."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Yangi egasi yoki qavsdagi so'z bilan to'liq gap yozing.",
+   "items": [
+    {
+     "q": "Я чу́вствую себя́ пло́хо. → Она́ …",
+     "uz": "U o'zini yomon his qilyapti.",
+     "a": "Она́ чу́вствует себя́ пло́хо.",
+     "alt": [
+      "Она́ пло́хо себя́ чу́вствует.",
+      "Она́ себя́ пло́хо чу́вствует.",
+      "Она́ себя́ чу́вствует пло́хо."
+     ],
+     "why": "Fe'l o'zgaradi, себя́ o'zgarmaydi."
+    },
+    {
+     "q": "Он сам купи́л биле́т. → Она́ …",
+     "uz": "U (ayol) chiptani o'zi sotib oldi.",
+     "a": "Она́ сама́ купи́ла биле́т.",
+     "alt": [
+      "Она́ купи́ла биле́т сама́.",
+      "Биле́т она́ купи́ла сама́.",
+      "Она́ биле́т купи́ла сама́."
+     ],
+     "why": "она́: сама́ купи́ла."
+    },
+    {
+     "q": "Я помога́ю бра́ту, а он мне. (друг дру́гу) → Мы …",
+     "uz": "Biz bir-birimizga yordam beramiz.",
+     "a": "Мы помога́ем друг дру́гу.",
+     "alt": [
+      "Мы друг дру́гу помога́ем."
+     ],
+     "why": "kimga? → друг дру́гу."
+    },
+    {
+     "q": "Тиму́р купи́л маши́ну для себя́. (себе́) → Тиму́р …",
+     "uz": "Timur o'ziga mashina sotib oldi.",
+     "a": "Тиму́р купи́л себе́ маши́ну.",
+     "alt": [
+      "Тиму́р купи́л маши́ну себе́.",
+      "Тиму́р себе́ купи́л маши́ну."
+     ],
+     "why": "для себя́ = себе́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "U o'z pasportini uyda unutdi.",
+     "a": "Он забы́л свой па́спорт до́ма.",
+     "alt": [
+      "Свой па́спорт он забы́л до́ма.",
+      "Он до́ма забы́л свой па́спорт."
+     ],
+     "why": "па́спорт erkak rodida: свой.",
+     "extra": [
+      "своя́"
+     ]
+    },
+    {
+     "uz": "Men o'zim bilan suv va tabletka oldim.",
+     "a": "Я взял с собо́й во́ду и табле́тки.",
+     "alt": [
+      "Я взял во́ду и табле́тки с собо́й.",
+      "Я взял с собо́й табле́тки и во́ду.",
+      "Я взял табле́тки и во́ду с собо́й."
+     ],
+     "why": "O'zim bilan: с собо́й.",
+     "extra": [
+      "себе́"
+     ]
+    },
+    {
+     "uz": "Ular bir-biri haqida ko'p gapirishadi.",
+     "a": "Они́ мно́го говоря́т друг о дру́ге.",
+     "alt": [
+      "Они́ друг о дру́ге мно́го говоря́т."
+     ],
+     "why": "Predlog o'rtada: друг о дру́ге.",
+     "extra": [
+      "дру́га"
+     ]
+    },
+    {
+     "uz": "Kasal o'zi tez yordam chaqirdi.",
+     "a": "Больно́й сам вы́звал ско́рую по́мощь.",
+     "alt": [
+      "Больно́й вы́звал ско́рую по́мощь сам.",
+      "Сам больно́й вы́звал ско́рую по́мощь."
+     ],
+     "why": "Kim qildi? сам, себя́ emas.",
+     "extra": [
+      "себя́"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Shifokor va do'st gaplari. Tinglang va yozing.",
+   "items": [
+    {
+     "a": "Как вы себя́ чу́вствуете сего́дня?",
+     "uz": "Bugun o'zingizni qanday his qilyapsiz?",
+     "alt": []
+    },
+    {
+     "a": "Принима́йте табле́тки три ра́за в день.",
+     "uz": "Tabletkani kuniga uch mahal iching.",
+     "alt": []
+    },
+    {
+     "a": "Береги́те себя́ и своё здоро́вье!",
+     "uz": "O'zingizni va sog'lig'ingizni asrang!",
+     "alt": []
+    },
+    {
+     "a": "Мы забо́тимся друг о дру́ге.",
+     "uz": "Biz bir-birimizga g'amxo'rlik qilamiz.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Shifokorda va uyda aytiladigan gaplar.",
+   "items": [
+    {
+     "uz": "Shifokor menga retsept berdi.",
+     "a": "Врач дал мне реце́пт.",
+     "alt": [
+      "Врач мне дал реце́пт.",
+      "Врач дала́ мне реце́пт.",
+      "До́ктор дал мне реце́пт.",
+      "Мне врач дал реце́пт.",
+      "Врач вы́писал мне реце́пт."
+     ],
+     "why": "31-darsda реце́пт osh retsepti edi. Shifokorda esa dori yozilgan qog'oz, so'z bitta."
+    },
+    {
+     "uz": "O'zimni yomon his qilyapman, yo'talim bor.",
+     "a": "Я чу́вствую себя́ пло́хо, у меня́ ка́шель.",
+     "alt": [
+      "Я пло́хо себя́ чу́вствую, у меня́ ка́шель.",
+      "Чу́вствую себя́ пло́хо, у меня́ ка́шель.",
+      "Я себя́ пло́хо чу́вствую, у меня́ ка́шель.",
+      "Я чу́вствую себя́ пло́хо, у меня́ есть ка́шель.",
+      "Я себя́ чу́вствую пло́хо, у меня́ ка́шель.",
+      "Я чу́вствую себя́ пло́хо, и у меня́ ка́шель."
+     ],
+     "why": "чу́вствую себя́ + пло́хо."
+    },
+    {
+     "uz": "Bolalar o'zini yaxshi tutishdi.",
+     "a": "Де́ти хорошо́ вели́ себя́.",
+     "alt": [
+      "Де́ти вели́ себя́ хорошо́.",
+      "Де́ти хорошо́ себя́ вели́.",
+      "Де́ти себя́ хорошо́ вели́."
+     ],
+     "why": "вести́ себя́, o'tgan zamon: вели́ себя́."
+    },
+    {
+     "uz": "U o'z do'stlari bilan keldi. (erkak)",
+     "a": "Он пришёл со свои́ми друзья́ми.",
+     "alt": [
+      "Он прие́хал со свои́ми друзья́ми.",
+      "Он пришёл с друзья́ми.",
+      "Он прие́хал с друзья́ми."
+     ],
+     "why": "bilan, ko'plik: со свои́ми друзья́ми."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Bobomning yuragi og'riyapti.",
+     "a": "У де́душки боли́т се́рдце.",
+     "alt": [
+      "У моего́ де́душки боли́т се́рдце.",
+      "Се́рдце боли́т у де́душки.",
+      "У де́душки се́рдце боли́т."
+     ],
+     "why": "9-dars: У меня́ боли́т … qolipi."
+    },
+    {
+     "uz": "Tabletkalar stolda yotibdi.",
+     "a": "Табле́тки лежа́т на столе́.",
+     "alt": [
+      "На столе́ лежа́т табле́тки.",
+      "Табле́тки на столе́."
+     ],
+     "why": "33-dars: yotibdi, ko'plik: лежа́т."
+    },
+    {
+     "uz": "Shifokor uyda yotishimni xohlayapti.",
+     "a": "Врач хо́чет, что́бы я лежа́л до́ма.",
+     "alt": [
+      "Врач хо́чет, что́бы я лежа́ла до́ма.",
+      "До́ктор хо́чет, что́бы я лежа́л до́ма.",
+      "До́ктор хо́чет, что́бы я лежа́ла до́ма."
+     ],
+     "why": "41-dars: что́бы я + лежа́л, ayol лежа́ла."
+    },
+    {
+     "uz": "Biz bemorlarga yordam beramiz.",
+     "a": "Мы помога́ем пацие́нтам.",
+     "alt": [
+      "Мы помога́ем больны́м.",
+      "Мы пацие́нтам помога́ем.",
+      "Помога́ем пацие́нтам."
+     ],
+     "why": "37-dars: -larga = -ам."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я чу́вствую {себя́} пло́хо.",
+     "uz": "O'zimni yomon his qilyapman.",
+     "add": "ahvolingiz qalay?",
+     "alt": [
+      "Я пло́хо себя́ чу́вствую.",
+      "Чу́вствую себя́ пло́хо."
+     ]
+    },
+    {
+     "ru": "Сего́дня я чу́вствую {себя́} пло́хо.",
+     "uz": "Bugun o'zimni yomon his qilyapman.",
+     "add": "qachon?",
+     "alt": [
+      "Я сего́дня чу́вствую себя́ пло́хо.",
+      "Сего́дня я пло́хо себя́ чу́вствую.",
+      "Я сего́дня пло́хо себя́ чу́вствую."
+     ]
+    },
+    {
+     "ru": "Сего́дня я чу́вствую {себя́} пло́хо, потому́ что простуди́лся.",
+     "uz": "Bugun o'zimni yomon his qilyapman, chunki shamollab qoldim.",
+     "add": "nega? (shamollab qoldingiz)",
+     "alt": [
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что простуди́лась.",
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что я простуди́лся.",
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что я простуди́лась.",
+      "Сего́дня я пло́хо себя́ чу́вствую, потому́ что простуди́лся.",
+      "Сего́дня я пло́хо себя́ чу́вствую, потому́ что простуди́лась."
+     ]
+    },
+    {
+     "ru": "Сего́дня я чу́вствую {себя́} пло́хо, потому́ что простуди́лся и не вы́спался.",
+     "uz": "Bugun o'zimni yomon his qilyapman, chunki shamollab qoldim va uyquga to'ymadim.",
+     "add": "yana nega? (uyquga to'ymadingiz)",
+     "alt": [
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что простуди́лась и не вы́спалась.",
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что я простуди́лся и не вы́спался.",
+      "Сего́дня я чу́вствую себя́ пло́хо, потому́ что я простуди́лась и не вы́спалась.",
+      "Сего́дня я пло́хо себя́ чу́вствую, потому́ что простуди́лся и не вы́спался.",
+      "Сего́дня я пло́хо себя́ чу́вствую, потому́ что простуди́лась и не вы́спалась."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Он позвони́л врачу́.",
+     "uz": "U shifokorga qo'ng'iroq qildi.",
+     "add": "kimga?",
+     "alt": [
+      "Он врачу́ позвони́л."
+     ]
+    },
+    {
+     "ru": "Он позвони́л {своему́} врачу́.",
+     "uz": "U o'zining shifokoriga qo'ng'iroq qildi.",
+     "add": "kimning shifokoriga? (o'zining)",
+     "alt": [
+      "Он своему́ врачу́ позвони́л."
+     ]
+    },
+    {
+     "ru": "Он {сам} позвони́л {своему́} врачу́.",
+     "uz": "U o'zining shifokoriga o'zi qo'ng'iroq qildi.",
+     "add": "kim qildi? (yordamsiz, o'zi)",
+     "alt": [
+      "Он позвони́л своему́ врачу́ сам."
+     ]
+    },
+    {
+     "ru": "Он {сам} позвони́л {своему́} врачу́ и рассказа́л о {себе́}.",
+     "uz": "U o'zining shifokoriga o'zi qo'ng'iroq qilib, o'zi haqida gapirib berdi.",
+     "add": "keyin-chi? (o'zi haqida gapirib berdi)",
+     "alt": [
+      "Он сам позвони́л своему́ врачу́ и рассказа́л ему́ о себе́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы помога́ем друг {дру́гу}.",
+     "uz": "Biz bir-birimizga yordam beramiz.",
+     "add": "kimga?",
+     "alt": [
+      "Мы друг дру́гу помога́ем."
+     ]
+    },
+    {
+     "ru": "Мы всегда́ помога́ем друг {дру́гу}.",
+     "uz": "Biz doim bir-birimizga yordam beramiz.",
+     "add": "qachon? (doim)",
+     "alt": [
+      "Мы всегда́ друг дру́гу помога́ем."
+     ]
+    },
+    {
+     "ru": "Мы с сестро́й всегда́ помога́ем друг {дру́гу}.",
+     "uz": "Opam bilan doim bir-birimizga yordam beramiz.",
+     "add": "siz kim bilan? (opangiz bilan)",
+     "alt": [
+      "Мы с сестро́й всегда́ друг дру́гу помога́ем.",
+      "Мы всегда́ с сестро́й помога́ем друг дру́гу."
+     ]
+    },
+    {
+     "ru": "Мы с сестро́й всегда́ помога́ем друг {дру́гу}, е́сли есть пробле́мы.",
+     "uz": "Muammo bo'lsa, opam bilan doim bir-birimizga yordam beramiz.",
+     "add": "qaysi holatda? (muammo bo'lsa)",
+     "alt": [
+      "Мы с сестро́й всегда́ помога́ем друг дру́гу, е́сли у нас пробле́мы.",
+      "Мы с сестро́й всегда́ помога́ем друг дру́гу, когда́ есть пробле́мы.",
+      "Мы с сестро́й всегда́ помога́ем друг дру́гу, е́сли есть пробле́ма.",
+      "Е́сли есть пробле́мы, мы с сестро́й всегда́ помога́ем друг дру́гу."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как вы себя́ чу́вствуете сего́дня?",
+   "uz": "Bugun o'zingizni qanday his qilyapsiz? Sababini ham ayting.",
+   "frame": "Сего́дня я чу́вствую себя́ ___.",
+   "hints": [
+    "хорошо́, потому́ что вы́спался",
+    "хорошо́, потому́ что вы́спалась",
+    "пло́хо, потому́ что у меня́ на́сморк"
+   ],
+   "must": [
+    "чувству",
+    "себя"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, когда́ у вас просту́да?",
+   "uz": "Shamollaganda nima qilasiz?",
+   "frame": "Когда́ у меня́ просту́да, я ___.",
+   "hints": [
+    "пью чай с лимо́ном и лежу́ до́ма",
+    "принима́ю табле́тки и мно́го сплю",
+    "звоню́ своему́ врачу́"
+   ],
+   "must": [
+    "простуд"
+   ]
+  },
+  {
+   "ask": "Что вы уме́ете де́лать са́ми?",
+   "uz": "Yordamsiz, o'zingiz nima qila olasiz?",
+   "frame": "Я ___.",
+   "hints": [
+    "сам гото́влю плов, потому́ что люблю́ вку́сно есть",
+    "сама́ вожу́ маши́ну, потому́ что рабо́таю далеко́",
+    "сам чиню́ маши́ну, е́сли она́ не рабо́тает"
+   ],
+   "must": [
+    "сам"
+   ]
+  },
+  {
+   "ask": "Что вы берёте с собо́й на рабо́ту?",
+   "uz": "Ishga o'zingiz bilan nima olib borasiz?",
+   "frame": "Я всегда́ беру́ с собо́й ___.",
+   "hints": [
+    "обе́д, потому́ что кафе́ далеко́",
+    "зонт, е́сли идёт дождь",
+    "во́ду и свой рюкза́к, потому́ что там докуме́нты"
+   ],
+   "must": [
+    "собой"
+   ]
+  },
+  {
+   "ask": "Как вы с дру́гом помога́ете друг дру́гу?",
+   "uz": "Do'stingiz bilan bir-biringizga qanday yordam berasiz?",
+   "frame": "Мы ___.",
+   "hints": [
+    "звони́м друг дру́гу, когда́ нам гру́стно",
+    "помога́ем друг дру́гу, потому́ что живём ря́дом",
+    "хорошо́ зна́ем друг дру́га, потому́ что вме́сте учи́лись"
+   ],
+   "must": [
+    "друг"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz kasal bo'lib qoldingiz. Uyingizga shifokor keldi.",
+  "you": "Siz: kecha shamollab qolgansiz. Tomog'ingiz og'riyapti, isitmangiz 38. Dorixonaga o'zingiz borib, tabletka olgansiz va ichyapsiz. Ishga qachon chiqishni bilmoqchisiz.",
+  "bot": "Shifokor",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Как вы себя́ чу́вствуете?",
+    "botUz": "Assalomu alaykum! O'zingizni qanday his qilyapsiz?",
+    "task": "O'zingizni yomon his qilayotganingizni ayting.",
+    "a": "Здра́вствуйте! Я чу́вствую себя́ пло́хо.",
+    "alt": [
+     "Я чу́вствую себя́ пло́хо.",
+     "Пло́хо.",
+     "О́чень пло́хо.",
+     "Я пло́хо себя́ чу́вствую.",
+     "Здра́вствуйте! Пло́хо, я простуди́лся.",
+     "Здра́вствуйте! Пло́хо, я простуди́лась.",
+     "Я простуди́лся.",
+     "Я простуди́лась.",
+     "Не о́чень.",
+     "Не о́чень хорошо́.",
+     "У меня́ температу́ра.",
+     "Я заболе́л.",
+     "Я заболе́ла."
+    ],
+    "keys": [
+     "плохо|простуд|заболе|очень|температур"
+    ]
+   },
+   {
+    "bot": "Поня́тно. Что у вас боли́т?",
+    "botUz": "Tushunarli. Nimangiz og'riyapti?",
+    "task": "Tomog'ingiz og'riyotganini va yo'talingiz borligini ayting.",
+    "a": "У меня́ боли́т го́рло, и ещё у меня́ ка́шель.",
+    "alt": [
+     "У меня́ боли́т го́рло.",
+     "Го́рло.",
+     "Го́рло и голова́.",
+     "У меня́ боли́т го́рло и голова́.",
+     "У меня́ боли́т голова́ и го́рло.",
+     "Го́рло, и у меня́ ка́шель.",
+     "У меня́ боли́т голова́.",
+     "У меня́ ка́шель.",
+     "Го́рло, и ещё ка́шель."
+    ],
+    "keys": [
+     "горло|голов|кашель"
+    ]
+   },
+   {
+    "bot": "А температу́ра есть?",
+    "botUz": "Isitma-chi, bormi?",
+    "task": "“Ha” deng va isitmangiz 38 ekanini ayting.",
+    "a": "Да, три́дцать во́семь.",
+    "alt": [
+     "Да, температу́ра три́дцать во́семь.",
+     "Да, у меня́ температу́ра три́дцать во́семь.",
+     "Три́дцать во́семь.",
+     "Да, высо́кая.",
+     "Да, у меня́ высо́кая температу́ра.",
+     "Да, есть.",
+     "Да, есть, три́дцать во́семь.",
+     "Да, три́дцать во́семь и пять."
+    ],
+    "keys": [
+     "да|тридцать|38|высок"
+    ]
+   },
+   {
+    "bot": "Вы уже́ принима́ете лека́рство?",
+    "botUz": "Dori ichyapsizmi?",
+    "task": "“Ha” deng va dorixonadan tabletkani o'zingiz sotib olganingizni ayting.",
+    "a": "Да, я сам купи́л табле́тки в апте́ке.",
+    "alt": [
+     "Да, я сама́ купи́ла табле́тки в апте́ке.",
+     "Да, я сам ходи́л в апте́ку и купи́л табле́тки.",
+     "Да, я сама́ ходи́ла в апте́ку и купи́ла табле́тки.",
+     "Да, я сам купи́л табле́тки.",
+     "Да, я сама́ купи́ла табле́тки.",
+     "Я сам купи́л табле́тки в апте́ке.",
+     "Я сама́ купи́ла табле́тки в апте́ке.",
+     "Да, табле́тки от ка́шля.",
+     "Да, принима́ю.",
+     "Да, я принима́ю табле́тки.",
+     "Да, я пью табле́тки.",
+     "Табле́тки.",
+     "Нет, то́лько чай с лимо́ном.",
+     "Нет, я пью чай с лимо́ном.",
+     "Нет ещё."
+    ],
+    "keys": [
+     "да|нет|таблетк|аптек|чай"
+    ]
+   },
+   {
+    "bot": "Хорошо́. Э́то просту́да, не грипп. Вот реце́пт. Лежи́те до́ма и пе́йте чай.",
+    "botUz": "Yaxshi. Bu shamollash, gripp emas. Mana retsept (dori uchun). Uyda yoting, choy iching.",
+    "task": "Rahmat ayting va ishga qachon chiqish mumkinligini so'rang.",
+    "a": "Спаси́бо! А когда́ мне мо́жно идти́ на рабо́ту?",
+    "alt": [
+     "Спаси́бо! А когда́ мо́жно идти́ на рабо́ту?",
+     "Спаси́бо! Когда́ я смогу́ идти́ на рабо́ту?",
+     "Когда́ мо́жно идти́ на рабо́ту?",
+     "Спаси́бо! А когда́ мо́жно на рабо́ту?",
+     "А когда́ мне мо́жно вы́йти на рабо́ту?",
+     "Спаси́бо! А когда́ я смогу́ вы́йти на рабо́ту?",
+     "Когда́ на рабо́ту?"
+    ],
+    "keys": [
+     "когда"
+    ]
+   },
+   {
+    "bot": "Че́рез неде́лю. А кто о вас забо́тится?",
+    "botUz": "Bir haftadan keyin. Sizga kim g'amxo'rlik qilyapti?",
+    "task": "Opangiz (yoki boshqa yaqiningiz) deng va shifokorga rahmat ayting.",
+    "a": "Моя́ сестра́. Спаси́бо, до́ктор!",
+    "alt": [
+     "Моя́ сестра́.",
+     "Сестра́.",
+     "Сестра́. Спаси́бо, до́ктор!",
+     "Мне помога́ет сестра́.",
+     "Мне помога́ет сестра́. Спаси́бо, до́ктор!",
+     "Обо мне забо́тится сестра́.",
+     "Мне помога́ет ма́ма.",
+     "Ма́ма.",
+     "Моя́ жена́.",
+     "Мой муж.",
+     "Мой друг.",
+     "Моя́ семья́.",
+     "Никто́, я сам.",
+     "Никто́, я сама́.",
+     "Никто́."
+    ],
+    "keys": [
+     "сестр|брат|мам|пап|жена|муж|друг|подруг|семья|дочь|сын|никто|сам"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Kasal bo'lgan kuningiz haqida aytib bering: o'zingizni qanday his qildingiz, kim yordam berdi. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "O'zingizni qanday his qildingiz va nega (чу́вствовал себя́)",
+   "Nimani o'zingiz qildingiz (сам, сама́)",
+   "Kim yordam berdi va o'zi bilan nima olib keldi (с собо́й)",
+   "Do'stlar bir-biriga qanday yordam beradi (друг дру́гу)",
+   "Suhbatdoshga savol"
+  ],
+  "model": "На про́шлой неде́ле я простуди́лся. Я чу́вствовал {себя́} о́чень пло́хо, потому́ что у меня́ бы́ли ка́шель и температу́ра. У́тром я {сам} пошёл в апте́ку и купи́л {себе́} табле́тки. Ве́чером ко мне прие́хала А́нна. Она́ взяла́ с {собо́й} фру́кты и лека́рства. А́нна всегда́ забо́тится о {свои́х} друзья́х. Мы хорошо́ зна́ем друг {дру́га}. Е́сли у нас пробле́мы, мы помога́ем друг {дру́гу}. Сейча́с я чу́вствую {себя́} лу́чше. А что вы де́лаете, когда́ у вас просту́да?",
+  "modelUz": "O'tgan hafta shamollab qoldim. O'zimni juda yomon his qildim, chunki yo'talim va isitmam bor edi. Ertalab dorixonaga o'zim borib, o'zimga tabletka oldim. Kechqurun menikiga Anna keldi. U o'zi bilan meva va dorilar olib keldi. Anna doim o'z do'stlariga g'amxo'rlik qiladi. Biz bir-birimizni yaxshi bilamiz. Muammo bo'lsa, bir-birimizga yordam beramiz. Hozir o'zimni yaxshiroq his qilyapman. Siz shamollaganda nima qilasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "чу́вствую dan keyin себя́ tushib qolmadimi?",
+   "O'zi haqida свой, birov haqida его́, её dedingizmi?",
+   "Yordamsiz qilgan ishda сам yoki сама́ keldimi? Bir-biriga: друг дру́гу"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Olga o'zining kalitini topdi”: О́льга нашла́ ___ ключ.",
+   "opts": [
+    "её",
+    "своя́",
+    "свой"
+   ],
+   "a": 2,
+   "why": "O'ziniki, ключ erkak rodida: свой.",
+   "rule": 1
+  },
+  {
+   "q": "Э́то телефо́н Тиму́ра. Али́ принёс ___ телефо́н в о́фис.",
+   "opts": [
+    "его́",
+    "свой"
+   ],
+   "a": 0,
+   "why": "Telefon Aliniki emas, Timurniki: его́.",
+   "rule": 1
+  },
+  {
+   "q": "___ друг живёт в Самарка́нде.",
+   "opts": [
+    "Свой",
+    "Мой",
+    "Своего́"
+   ],
+   "a": 1,
+   "why": "друг gapning egasi, свой turmaydi: Мой друг.",
+   "rule": 2
+  },
+  {
+   "q": "Ты ча́сто звони́шь ___ роди́телям?",
+   "opts": [
+    "свои́х",
+    "свои́ми",
+    "свои́м"
+   ],
+   "a": 2,
+   "why": "kimga? ko'plik: свои́м роди́телям.",
+   "rule": 2
+  },
+  {
+   "q": "Он взял ___ зонт.",
+   "opts": [
+    "с собо́й",
+    "себя́",
+    "о себе́"
+   ],
+   "a": 0,
+   "why": "O'zi bilan oldi: с собо́й.",
+   "rule": 3
+  },
+  {
+   "q": "Она́ купи́ла ___ но́вую ю́бку.",
+   "opts": [
+    "себя́",
+    "себе́",
+    "собо́й"
+   ],
+   "a": 1,
+   "why": "kimga? → себе́.",
+   "rule": 3
+  },
+  {
+   "q": "По́сле уко́ла больно́й чу́вствовал ___.",
+   "opts": [
+    "себя́ хорошо́",
+    "хорошо́ себе́",
+    "себя́ хоро́ший"
+   ],
+   "a": 0,
+   "why": "чу́вствовать себя́ + хорошо́.",
+   "rule": 4
+  },
+  {
+   "q": "Я ___ пригото́вил обе́д, без ма́мы.",
+   "opts": [
+    "себя́",
+    "свой",
+    "сам"
+   ],
+   "a": 2,
+   "why": "Yordamsiz: сам.",
+   "rule": 5
+  },
+  {
+   "q": "Мы ка́ждый день ви́дим ___ на рабо́те.",
+   "opts": [
+    "друг дру́гу",
+    "друг дру́га",
+    "друг с дру́гом"
+   ],
+   "a": 1,
+   "why": "ви́деть kimni? → друг дру́га.",
+   "rule": 6
+  },
+  {
+   "q": "Они́ познако́мились ___ на ку́рсах.",
+   "opts": [
+    "с друг дру́гом",
+    "друг дру́гом",
+    "друг с дру́гом"
+   ],
+   "a": 2,
+   "why": "Predlog o'rtada: друг с дру́гом.",
+   "rule": 6
+  }
+ ]
+}

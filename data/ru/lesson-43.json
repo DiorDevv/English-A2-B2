@@ -1,0 +1,1650 @@
+{
+ "id": 43,
+ "level": "A2",
+ "title": "Ничего́ не зна́ю",
+ "uz": "Hech narsa bilmayman",
+ "minutes": 45,
+ "goals": [
+  "“Hech kim, hech narsa, hech qayer” bilan gap tuzasiz",
+  "Hech kim bilan gaplashmaganingizni, hech qayerga bormaganingizni aytasiz",
+  "Hayotingizda nima o'zgarganini yoki o'zgarmaganini aytib berasiz"
+ ],
+ "intro": {
+  "scene": "Fevral. Ali shamollab, bir haftadan beri uyda. Eshikni qo'shnisi Olga taqillatdi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Али́, приве́т! Почему́ ты {никому́} [не] звони́шь?",
+    "uz": "Ali, salom! Nega hech kimga qo'ng'iroq qilmaysan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т! Я боле́ю. Уже́ неде́лю {никуда́} [не] хожу́.",
+    "uz": "Salom! Kasalman. Bir haftadan beri hech qayerga bormayman."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А что ты сего́дня ел?",
+    "uz": "Bugun nima yeding?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "{Ничего́}. Холоди́льник пусто́й, там {ничего́} [нет].",
+    "uz": "Hech narsa. Muzlatgich bo'sh, u yerda hech narsa yo'q."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А друзья́? {Никто́} [не] приходи́л?",
+    "uz": "Do'stlaring-chi? Hech kim kelmadimi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Сего́дня {никто́}. Я весь день {ни с кем} [не] разгова́ривал.",
+    "uz": "Bugun hech kim. Kun bo'yi hech kim bilan gaplashmadim."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А́нна мне всё рассказа́ла. Вот, я принесла́ тебе́ плов!",
+    "uz": "Anna menga hammasini aytib berdi. Mana, senga osh olib keldim!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "О́льга, спаси́бо! Я так хочу́ есть!",
+    "uz": "Olga, rahmat! Qornim juda och!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Никуда́ не хожу́”. O'zbekchada “hech qayerga bormayman”. Inkor nechta?",
+    "opts": [
+     "Ikkala tilda ham ikkita",
+     "Ruschada bitta"
+    ],
+    "a": 0,
+    "why": "hech + -ma = ни + не. Xuddi o'zbekchadek."
+   },
+   {
+    "q": "“Ни с кем не разгова́ривал”. “Bilan” (с) qayerda turibdi?",
+    "opts": [
+     "Eng boshida",
+     "ни va кем orasida",
+     "Gap oxirida"
+    ],
+    "a": 1,
+    "why": "Predlog o'rtaga tushadi: ни с кем."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Hech narsa bilmayman: ikki inkor",
+   "uzbek": {
+    "uz": "{hech} narsa bil{ma}yman",
+    "ru": "{ничего́} [не] зна́ю",
+    "note": "17-darsdagi никто́ не, никогда́ не mana shu qoida."
+   },
+   "text": "Bu yerda o'zbekcha sizga yordam beradi: “hech” desangiz, fe'l ham inkorda bo'ladi. Ruschada ham shunday: ни- li so'z va fe'l oldida не. Fe'l o'rnida “yo'q” bo'lsa, нет keladi. Faqat qisqa javobda ни- li so'zning o'zi yetadi: Кто звони́л? Никто́.",
+   "table": {
+    "head": [
+     "Hech ...",
+     "Gapda"
+    ],
+    "rows": [
+     [
+      "hech kim",
+      "{никто́} [не] зна́ет"
+     ],
+     [
+      "hech narsa",
+      "{ничего́} [не] ви́жу"
+     ],
+     [
+      "hech qachon",
+      "{никогда́} [не] опа́здываю"
+     ],
+     [
+      "hech narsa yo'q",
+      "{ничего́} [нет]"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Она́ {ничего́} [не] сказа́ла.",
+     "uz": "U hech narsa demadi."
+    },
+    {
+     "ru": "Нас {никто́} [не] слы́шит.",
+     "uz": "Bizni hech kim eshitmayapti."
+    }
+   ],
+   "warn": "“Я ничего́ зна́ю” xato: не tushib qolmasin, Я ничего́ не зна́ю.",
+   "checks": [
+    {
+     "q": "Я ничего́ ___.",
+     "opts": [
+      "понима́ю",
+      "не понима́ю",
+      "нет понима́ю"
+     ],
+     "a": 1,
+     "why": "ничего́ bilan fe'l oldida не turadi."
+    },
+    {
+     "q": "В су́мке ничего́ ___.",
+     "opts": [
+      "нет",
+      "есть",
+      "не"
+     ],
+     "a": 0,
+     "why": "“Hech narsa yo'q” = ничего́ нет."
+    }
+   ],
+   "say": {
+    "uz": "Bugun u (erkak) hech narsa yemadi.",
+    "a": "Сего́дня он ничего́ не ел.",
+    "alt": [
+     "Он сего́дня ничего́ не ел.",
+     "Он ничего́ не ел сего́дня.",
+     "Сего́дня он ничего́ не съел."
+    ],
+    "why": "ничего́ + не ел: ikki inkor."
+   }
+  },
+  {
+   "title": "Hech kimni, hech kimga: никого́, никому́",
+   "uzbek": {
+    "uz": "hech kim{ga}",
+    "ru": "{никому́}",
+    "note": "Кто so'zi qanday o'zgarsa, никто́ ham shunday o'zgaradi."
+   },
+   "text": "Savolni eslang va oldiga ни- qo'ying: кого́? → никого́, кому́? → никому́. Никого́ ham “hech kimni”, ham “hech kim yo'q” ma'nosida keladi: никого́ нет. Ничего́ esa “nima?” va “nimani?” ga bitta shakl. Hammasida не yoki нет qoladi.",
+   "table": {
+    "head": [
+     "Savol",
+     "Javob"
+    ],
+    "rows": [
+     [
+      "кто?",
+      "{никто́} [не] пришёл"
+     ],
+     [
+      "кого́?",
+      "{никого́} [не] зна́ю"
+     ],
+     [
+      "кого́ нет?",
+      "{никого́} [нет]"
+     ],
+     [
+      "кому́?",
+      "{никому́} [не] ве́рю"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "До́ма {никого́} [нет].",
+     "uz": "Uyda hech kim yo'q."
+    },
+    {
+     "ru": "Он {никому́} [не] помога́ет.",
+     "uz": "U hech kimga yordam bermaydi."
+    }
+   ],
+   "warn": "“Никто́ нет до́ма” xato: “yo'q” dan oldin кого́? shakli kerak, никого́ нет.",
+   "checks": [
+    {
+     "q": "Я здесь ___ не зна́ю.",
+     "opts": [
+      "никто́",
+      "никому́",
+      "никого́"
+     ],
+     "a": 2,
+     "why": "Kimni? никого́."
+    },
+    {
+     "q": "Она́ ___ не сказа́ла об э́том.",
+     "opts": [
+      "никому́",
+      "никого́",
+      "никто́"
+     ],
+     "a": 0,
+     "why": "Kimga aytmadi? никому́."
+    }
+   ],
+   "say": {
+    "uz": "Men hech kimni kutmayapman.",
+    "a": "Я никого́ не жду.",
+    "alt": [
+     "Никого́ не жду.",
+     "Я сейча́с никого́ не жду."
+    ],
+    "why": "Kimni? никого́ + не жду."
+   }
+  },
+  {
+   "title": "Hech qayerda, hech qayerga: нигде́, никуда́",
+   "uzbek": {
+    "uz": "hech qayer{ga}",
+    "ru": "{никуда́}",
+    "note": "Farq 13-darsdagidek: где? joy, куда́? yo'nalish."
+   },
+   "text": "O'zbekchada “-da” va “-ga” farq qiladi, ruschada ham ikkita alohida so'z. Turgan, ishlagan, ko'rgan joyingiz: нигде́. Borish, ketish, kelish bilan: никуда́. Vaqt haqida bo'lsa, tanish никогда́. Uchalasi ham o'zgarmaydi va не yoki нет talab qiladi.",
+   "table": {
+    "head": [
+     "Savol",
+     "Javob"
+    ],
+    "rows": [
+     [
+      "где?",
+      "{нигде́} [не] рабо́таю"
+     ],
+     [
+      "куда́?",
+      "{никуда́} [не] иду́"
+     ],
+     [
+      "когда́?",
+      "{никогда́} [не] кури́л"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {нигде́} [не] ви́жу свой телефо́н.",
+     "uz": "Telefonimni hech qayerda ko'rmayapman."
+    },
+    {
+     "ru": "За́втра мы {никуда́} [не] е́дем.",
+     "uz": "Ertaga biz hech qayerga bormaymiz."
+    }
+   ],
+   "warn": "“Я нигде́ не иду́” xato: bormoq bilan куда́? so'raladi, Я никуда́ не иду́.",
+   "checks": [
+    {
+     "q": "В воскресе́нье я ___ не ходи́л.",
+     "opts": [
+      "нигде́",
+      "никуда́"
+     ],
+     "a": 1,
+     "why": "Ходи́ть bilan куда́? → никуда́."
+    },
+    {
+     "q": "Таки́х цвето́в ___ нет.",
+     "opts": [
+      "нигде́",
+      "никуда́",
+      "никому́"
+     ],
+     "a": 0,
+     "why": "Qayerda yo'q? нигде́."
+    }
+   ],
+   "say": {
+    "uz": "Yozda biz hech qayerga bormadik. (ulovda)",
+    "a": "Ле́том мы никуда́ не е́здили.",
+    "alt": [
+     "Мы ле́том никуда́ не е́здили.",
+     "Мы никуда́ не е́здили ле́том.",
+     "Ле́том мы никуда́ не пое́хали."
+    ],
+    "why": "Qayerga? никуда́ + не е́здили."
+   }
+  },
+  {
+   "title": "Hech kim bilan: ни с кем",
+   "uzbek": {
+    "uz": "hech kim {bilan}",
+    "ru": "ни {с} кем",
+    "note": "Savolda с кем? turadi, siz faqat boshiga ни qo'yasiz."
+   },
+   "text": "Predlog bo'lsa, ни- so'zdan ajraladi va predlog o'rtaga tushadi. Uch bo'lak alohida yoziladi: ни + с + кем. Savolni to'liq oling (у кого́? о чём? к кому́?) va oldiga ни qo'ying. Predlog bo'lmasa, birga yoziladi: никого́, никому́.",
+   "table": {
+    "head": [
+     "Savol",
+     "Hech ..."
+    ],
+    "rows": [
+     [
+      "с кем?",
+      "ни {с} кем [не] говорю́"
+     ],
+     [
+      "у кого́?",
+      "ни {у} кого́ [нет]"
+     ],
+     [
+      "о чём?",
+      "ни {о} чём [не] ду́маю"
+     ],
+     [
+      "о ком?",
+      "ни {о} ком [не] спра́шивал"
+     ],
+     [
+      "к кому́?",
+      "ни {к} кому́ [не] хожу́"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он ни {с} кем [не] спо́рит.",
+     "uz": "U hech kim bilan bahslashmaydi."
+    },
+    {
+     "ru": "Ни {у} кого́ [нет] вопро́сов.",
+     "uz": "Hech kimda savol yo'q."
+    }
+   ],
+   "warn": "“с нике́м”, “у никого́” xato: predlog o'rtada turadi, ни с кем, ни у кого́.",
+   "checks": [
+    {
+     "q": "А́нна ___ не ссо́рится.",
+     "opts": [
+      "с нике́м",
+      "ни с кем",
+      "нике́м"
+     ],
+     "a": 1,
+     "why": "Predlog o'rtada: ни с кем."
+    },
+    {
+     "q": "Не беспоко́йся ___!",
+     "opts": [
+      "ни о чём",
+      "о ничём",
+      "ничего́"
+     ],
+     "a": 0,
+     "why": "О чём? → ни о чём."
+    }
+   ],
+   "say": {
+    "uz": "Hech kimda qalam yo'q.",
+    "a": "Ни у кого́ нет карандаша́.",
+    "alt": [
+     "Карандаша́ нет ни у кого́.",
+     "Ни у кого́ нет ру́чки.",
+     "Карандаша́ ни у кого́ нет.",
+     "Ни у кого́ нет карандаше́й."
+    ],
+    "why": "У кого́? → ни у кого́ + нет."
+   }
+  },
+  {
+   "title": "Hech qanday reja, hech qanday yangilik",
+   "uzbek": {
+    "uz": "hech {qanday}",
+    "ru": "{никако́й}, {никаки́х}",
+    "note": "Никако́й ham како́й kabi o'zgaradi."
+   },
+   "text": "Никако́й o'zidan keyingi otga moslashadi. Ko'pincha нет bilan “-ning” shaklida keladi: нет никако́го секре́та, нет никаки́х новосте́й. Ничего́ va что dan keyin sifat -ого oladi: ничего́ но́вого, что но́вого? Qisqa xabarda нет tushib qolishi ham mumkin: У меня́ ничего́ но́вого.",
+   "table": {
+    "head": [
+     "Ma'nosi",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "hech qanday reja (erkak rodi)",
+      "нет {никако́го} пла́на"
+     ],
+     [
+      "hech qanday muammo (ayol)",
+      "нет {никако́й} пробле́мы"
+     ],
+     [
+      "hech qanday savol (ko'p)",
+      "нет {никаки́х} вопро́сов"
+     ],
+     [
+      "hech qanday yangilik",
+      "{ничего́} но́в{ого}"
+     ],
+     [
+      "nima yangilik?",
+      "что но́в{ого}?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "У меня́ [нет] {никаки́х} пробле́м.",
+     "uz": "Menda hech qanday muammo yo'q."
+    },
+    {
+     "ru": "В газе́те [нет] {ничего́} интере́сн{ого}.",
+     "uz": "Gazetada qiziq hech narsa yo'q."
+    }
+   ],
+   "warn": "“ничего́ но́вое” xato: ничего́ dan keyin sifat -ого oladi, ничего́ но́вого.",
+   "checks": [
+    {
+     "q": "У нас нет ___ секре́тов.",
+     "opts": [
+      "никаки́е",
+      "никаки́х",
+      "никако́й"
+     ],
+     "a": 1,
+     "why": "секре́тов → никаки́х."
+    },
+    {
+     "q": "Врач не сказа́л ничего́ ___.",
+     "opts": [
+      "стра́шного",
+      "стра́шный",
+      "стра́шное"
+     ],
+     "a": 0,
+     "why": "ничего́ + -ого: стра́шного."
+    }
+   ],
+   "say": {
+    "uz": "Do'konda arzon hech narsa yo'q.",
+    "a": "В магази́не нет ничего́ дешёвого.",
+    "alt": [
+     "В магази́не ничего́ дешёвого нет.",
+     "В магази́не ничего́ дешёвого.",
+     "В э́том магази́не нет ничего́ дешёвого."
+    ],
+    "why": "ничего́ + -ого: дешёвого."
+   }
+  },
+  {
+   "title": "Biror marta ham, na... na...",
+   "uzbek": {
+    "uz": "{na} non, {na} sut",
+    "ru": "{ни} хле́ба, {ни} молока́",
+    "note": "O'zbekcha “na... na...” o'rnida ruscha ни... ни... turadi."
+   },
+   "text": "Ни alohida so'z bo'lib ham inkorni kuchaytiradi: ни ра́зу не ви́дел, ни оте́ц, ни мать не зна́ют. Совсе́м va вообще́ ham kuchaytiradi, lekin ular ни- li emas, shuning uchun inkorsiz ham keladi: совсе́м но́вый (butunlay yangi).",
+   "table": {
+    "head": [
+     "Ma'nosi",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "biror marta ham",
+      "{ни ра́зу} [не́] был"
+     ],
+     [
+      "na u, na bu",
+      "нет {ни} ча́я, {ни} ко́фе"
+     ],
+     [
+      "umuman",
+      "{вообще́} [не] ем мя́со"
+     ],
+     [
+      "mutlaqo",
+      "{совсе́м} [не] бои́тся"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {ни ра́зу} [не] опозда́л.",
+     "uz": "Men biror marta ham kechikmadim."
+    },
+    {
+     "ru": "Он [не] пьёт {ни} чай, {ни} ко́фе.",
+     "uz": "U na choy, na qahva ichadi."
+    }
+   ],
+   "warn": "“Он пьёт ни чай, ни ко́фе” xato: o'zbekchada “na... na...” bilan fe'l odatda inkorsiz, ruschada не kerak.",
+   "checks": [
+    {
+     "q": "Мы ___ не ви́дели мо́ре.",
+     "opts": [
+      "ни ра́зу",
+      "оди́н раз",
+      "раз"
+     ],
+     "a": 0,
+     "why": "Biror marta ham = ни ра́зу + не."
+    },
+    {
+     "q": "У меня́ нет ни бра́та, ___ сестры́.",
+     "opts": [
+      "и",
+      "не",
+      "ни"
+     ],
+     "a": 2,
+     "why": "Na..., na... = ни..., ни..."
+    }
+   ],
+   "say": {
+    "uz": "Uning (ayol) na mushugi, na iti bor.",
+    "a": "У неё нет ни ко́шки, ни соба́ки.",
+    "alt": [
+     "У неё нет ни соба́ки, ни ко́шки.",
+     "Ни ко́шки, ни соба́ки у неё нет.",
+     "У неё нет ни кота́, ни соба́ки."
+    ],
+    "why": "нет + ни ко́шки, ни соба́ки."
+   }
+  }
+ ],
+ "sets": [
+  "Hech ...",
+  "Uyda hech narsa yo'q",
+  "Ko'ngil",
+  "Nima bo'ldi?"
+ ],
+ "words": [
+  {
+   "ru": "ничего́",
+   "uz": "hech narsa",
+   "g": "-",
+   "form": "{ни} о чём, {ни} с чем",
+   "set": 1,
+   "ex": {
+    "ru": "Я ничего́ не слы́шу.",
+    "uz": "Men hech narsa eshitmayapman."
+   }
+  },
+  {
+   "ru": "нигде́",
+   "uz": "hech qayerda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Он нигде́ не рабо́тает.",
+    "uz": "U hech qayerda ishlamaydi."
+   }
+  },
+  {
+   "ru": "никуда́",
+   "uz": "hech qayerga",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мы никуда́ не спеши́м.",
+    "uz": "Biz hech qayerga shoshmayapmiz."
+   }
+  },
+  {
+   "ru": "никако́й",
+   "uz": "hech qanday",
+   "g": "-",
+   "form": "никака́я, никако́го, никаки́х; predlog bilan: ни {в} како́м",
+   "set": 1,
+   "ex": {
+    "ru": "Нет никако́й оши́бки.",
+    "uz": "Hech qanday xato yo'q."
+   }
+  },
+  {
+   "ru": "ни ра́зу",
+   "uz": "biror marta ham",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Она́ ни ра́зу не позвони́ла.",
+    "uz": "U biror marta ham qo'ng'iroq qilmadi."
+   }
+  },
+  {
+   "ru": "совсе́м",
+   "uz": "butunlay, mutlaqo",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я совсе́м забы́л о встре́че.",
+    "uz": "Uchrashuvni butunlay unutibman."
+   }
+  },
+  {
+   "ru": "вообще́",
+   "uz": "umuman",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Он вообще́ не отдыха́ет.",
+    "uz": "U umuman dam olmaydi."
+   }
+  },
+  {
+   "ru": "го́лоден",
+   "uz": "och, qorni och",
+   "g": "-",
+   "form": "она́ голодна́; yana: я хочу́ есть",
+   "set": 2,
+   "ex": {
+    "ru": "Ты го́лоден? Вот суп.",
+    "uz": "Qorning ochmi? Mana sho'rva."
+   }
+  },
+  {
+   "ru": "пусто́й",
+   "uz": "bo'sh",
+   "g": "-",
+   "form": "пуст{а́я}, пуст{о́е}",
+   "set": 2,
+   "ex": {
+    "ru": "Кварти́ра совсе́м пуста́я.",
+    "uz": "Kvartira butunlay bo'sh."
+   }
+  },
+  {
+   "ru": "по́лный",
+   "uz": "to'la",
+   "g": "-",
+   "form": "по́лн{ая}, по́лн{ое}",
+   "set": 2,
+   "ex": {
+    "ru": "Вот по́лный стака́н воды́.",
+    "uz": "Mana bir stakan to'la suv."
+   }
+  },
+  {
+   "ru": "свет",
+   "uz": "chiroq, yorug'lik",
+   "g": "m",
+   "form": "без све́та",
+   "set": 2,
+   "ex": {
+    "ru": "В ко́мнате нет све́та.",
+    "uz": "Xonada chiroq yo'q."
+   }
+  },
+  {
+   "ru": "тишина́",
+   "uz": "jimjitlik",
+   "g": "f",
+   "form": "в тишине́",
+   "set": 2,
+   "ex": {
+    "ru": "Я люблю́ тишину́.",
+    "uz": "Men jimjitlikni yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "зако́нчиться",
+   "uz": "tugamoq (bir marta)",
+   "g": "v",
+   "form": "он зако́нчился, она́ зако́нчилась; har safar: зака́нчиваться",
+   "set": 2,
+   "ex": {
+    "ru": "У нас зако́нчился хлеб.",
+    "uz": "Nonimiz tugadi."
+   }
+  },
+  {
+   "ru": "оста́ться",
+   "uz": "qolmoq (bir marta)",
+   "g": "v",
+   "form": "он оста́лся, она́ оста́лась; har safar: остава́ться",
+   "set": 2,
+   "ex": {
+    "ru": "Мы оста́лись до́ма.",
+    "uz": "Biz uyda qoldik."
+   }
+  },
+  {
+   "ru": "одино́кий",
+   "uz": "yolg'iz",
+   "g": "-",
+   "form": "одино́к{ая}, одино́к{ие}",
+   "set": 3,
+   "ex": {
+    "ru": "Он одино́кий челове́к.",
+    "uz": "U yolg'iz odam."
+   }
+  },
+  {
+   "ru": "стра́нный",
+   "uz": "g'alati",
+   "g": "-",
+   "form": "стра́нн{ая}, стра́нн{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Како́й стра́нный вопро́с!",
+    "uz": "Qanday g'alati savol!"
+   }
+  },
+  {
+   "ru": "винова́т",
+   "uz": "aybdor",
+   "g": "-",
+   "form": "она́ винова́та, они́ винова́ты",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, я винова́т.",
+    "uz": "Kechirasiz, men aybdorman."
+   }
+  },
+  {
+   "ru": "молча́ть",
+   "uz": "jim turmoq",
+   "g": "v",
+   "form": "я молчу́, он молчи́т",
+   "set": 3,
+   "ex": {
+    "ru": "Почему́ вы молчи́те?",
+    "uz": "Nega jim turibsiz?"
+   }
+  },
+  {
+   "ru": "беспоко́иться",
+   "uz": "xavotir olmoq",
+   "g": "v",
+   "form": "я беспоко́юсь, он беспоко́ится",
+   "set": 3,
+   "ex": {
+    "ru": "Ма́ма беспоко́ится о сы́не.",
+    "uz": "Ona o'g'lidan xavotir olyapti."
+   }
+  },
+  {
+   "ru": "оби́деться",
+   "uz": "xafa bo'lmoq (bir marta)",
+   "g": "v",
+   "form": "он оби́делся, она́ оби́делась; har safar: обижа́ться",
+   "set": 3,
+   "ex": {
+    "ru": "Друг оби́делся на меня́.",
+    "uz": "Do'stim mendan xafa bo'ldi."
+   }
+  },
+  {
+   "ru": "жа́ловаться",
+   "uz": "shikoyat qilmoq",
+   "g": "v",
+   "form": "я жа́луюсь; bir marta: пожа́ловаться",
+   "set": 3,
+   "ex": {
+    "ru": "Она́ никогда́ не жа́луется.",
+    "uz": "U hech qachon shikoyat qilmaydi."
+   }
+  },
+  {
+   "ru": "произойти́",
+   "uz": "sodir bo'lmoq (bir marta)",
+   "g": "v",
+   "form": "произошло́; har safar: происходи́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Что здесь произошло́?",
+    "uz": "Bu yerda nima bo'ldi?"
+   }
+  },
+  {
+   "ru": "измени́ться",
+   "uz": "o'zgarmoq (bir marta)",
+   "g": "v",
+   "form": "он измени́лся, она́ измени́лась; har safar: изменя́ться",
+   "set": 4,
+   "ex": {
+    "ru": "Го́род о́чень измени́лся.",
+    "uz": "Shahar juda o'zgardi."
+   }
+  },
+  {
+   "ru": "заме́тить",
+   "uz": "payqamoq (bir marta)",
+   "g": "v",
+   "form": "он заме́тил, я заме́чу; har safar: замеча́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Я не заме́тил оши́бку.",
+    "uz": "Men xatoni payqamadim."
+   }
+  },
+  {
+   "ru": "обману́ть",
+   "uz": "aldamoq (bir marta)",
+   "g": "v",
+   "form": "он обману́л; har safar: обма́нывать",
+   "set": 4,
+   "ex": {
+    "ru": "Продаве́ц нас обману́л.",
+    "uz": "Sotuvchi bizni aldadi."
+   }
+  },
+  {
+   "ru": "секре́т",
+   "uz": "sir",
+   "g": "m",
+   "form": "без секре́тов",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то наш секре́т.",
+    "uz": "Bu bizning sirimiz."
+   }
+  },
+  {
+   "ru": "случа́йно",
+   "uz": "tasodifan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Мы встре́тились случа́йно.",
+    "uz": "Biz tasodifan uchrashdik."
+   }
+  },
+  {
+   "ru": "слу́хи",
+   "uz": "mish-mishlar",
+   "g": "pl",
+   "form": "не ве́рю слу́х{ам}",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то то́лько слу́хи.",
+    "uz": "Bular faqat mish-mish."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "Avval savol bering: kimni? kimga? qayerga? kim bilan?",
+   "items": [
+    {
+     "q": "Он ___ не ве́рит.",
+     "opts": [
+      "никого́",
+      "никому́",
+      "никто́"
+     ],
+     "a": 1,
+     "why": "Kimga ishonmaydi? никому́."
+    },
+    {
+     "q": "По́сле рабо́ты я ___ не пойду́.",
+     "opts": [
+      "никуда́",
+      "нигде́",
+      "никого́"
+     ],
+     "a": 0,
+     "why": "Qayerga? никуда́."
+    },
+    {
+     "q": "Мы ___ не говори́ли о тебе́.",
+     "opts": [
+      "с нике́м",
+      "нике́м",
+      "ни с кем"
+     ],
+     "a": 2,
+     "why": "Predlog o'rtada: ни с кем."
+    },
+    {
+     "q": "Сосе́дка живёт одна́: у неё нет ___.",
+     "opts": [
+      "никто́",
+      "никого́",
+      "никому́"
+     ],
+     "a": 1,
+     "why": "“Hech kimi yo'q”: нет никого́."
+    },
+    {
+     "q": "Вчера́ не произошло́ ничего́ ___.",
+     "opts": [
+      "ва́жный",
+      "ва́жное",
+      "ва́жного"
+     ],
+     "a": 2,
+     "why": "ничего́ + -ого: ва́жного."
+    },
+    {
+     "q": "Я иска́л ключи́, но их ___ нет.",
+     "opts": [
+      "нигде́",
+      "никуда́",
+      "никако́й"
+     ],
+     "a": 0,
+     "why": "Qayerda yo'q? нигде́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Он не ве́рит ник___ из друзе́й.",
+     "a": "ому",
+     "full": "Он не ве́рит никому́ из друзе́й.",
+     "why": "Kimga? никому́."
+    },
+    {
+     "q": "В го́роде ничего́ но́в___.",
+     "a": "ого",
+     "full": "В го́роде ничего́ но́вого.",
+     "why": "ничего́ dan keyin sifat -ого."
+    },
+    {
+     "q": "У него́ нет никак___ друзе́й.",
+     "a": "их",
+     "full": "У него́ нет никаки́х друзе́й.",
+     "why": "друзе́й → никаки́х."
+    },
+    {
+     "q": "Де́вушка ни с к___ не танцева́ла.",
+     "a": "ем",
+     "full": "Де́вушка ни с кем не танцева́ла.",
+     "why": "С кем? → ни с кем."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Aksini ayting",
+   "desc": "Gapni “hech ...” bilan inkorga aylantirib, to'liq yozing.",
+   "items": [
+    {
+     "q": "Все зна́ют э́тот секре́т. → ...",
+     "uz": "Bu sirni hech kim bilmaydi.",
+     "a": "Никто́ не зна́ет э́тот секре́т.",
+     "alt": [
+      "Э́тот секре́т никто́ не зна́ет.",
+      "Никто́ не зна́ет э́того секре́та."
+     ],
+     "why": "Все → никто́ не; fe'l birlikda: зна́ет."
+    },
+    {
+     "q": "Я всё по́мню. → ...",
+     "uz": "Men hech narsa eslamayman.",
+     "a": "Я ничего́ не по́мню.",
+     "alt": [
+      "Ничего́ не по́мню."
+     ],
+     "why": "Всё → ничего́ не."
+    },
+    {
+     "q": "Она́ всегда́ обижа́ется. → ...",
+     "uz": "U hech qachon xafa bo'lmaydi.",
+     "a": "Она́ никогда́ не обижа́ется.",
+     "alt": [
+      "Никогда́ она́ не обижа́ется."
+     ],
+     "why": "Всегда́ → никогда́ не."
+    },
+    {
+     "q": "Он ду́мает о рабо́те. → ...",
+     "uz": "U hech narsa haqida o'ylamaydi.",
+     "a": "Он ни о чём не ду́мает.",
+     "alt": [
+      "Ни о чём он не ду́мает."
+     ],
+     "why": "О чём? → ни о чём не."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men hech kimni aldamaganman. (erkak)",
+     "a": "Я никого́ не обману́л.",
+     "alt": [
+      "Никого́ я не обману́л."
+     ],
+     "extra": [
+      "никому́"
+     ],
+     "why": "Kimni? никого́. Ayol aytsa обману́ла."
+    },
+    {
+     "uz": "Bizda na chiroq, na suv bor.",
+     "a": "У нас нет ни све́та, ни воды́.",
+     "alt": [
+      "У нас нет ни воды́, ни све́та."
+     ],
+     "extra": [
+      "не"
+     ],
+     "why": "нет + ни све́та, ни воды́."
+    },
+    {
+     "uz": "Men Moskvada biror marta ham bo'lmaganman. (erkak)",
+     "a": "Я ни ра́зу не́ был в Москве́.",
+     "alt": [
+      "В Москве́ я ни ра́зу не́ был.",
+      "Я в Москве́ ни ра́зу не́ был."
+     ],
+     "extra": [
+      "никуда́"
+     ],
+     "why": "ни ра́зу + не́ был. Ayol aytsa не была́."
+    },
+    {
+     "uz": "U hech kimnikiga mehmonga bormaydi.",
+     "a": "Он ни к кому́ не хо́дит в го́сти.",
+     "alt": [
+      "Он не хо́дит в го́сти ни к кому́.",
+      "Он в го́сти ни к кому́ не хо́дит."
+     ],
+     "extra": [
+      "никому́"
+     ],
+     "why": "К кому́? → ни к кому́."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. Не ni eshitdingizmi?",
+   "items": [
+    {
+     "a": "Меня́ никто́ не заме́тил.",
+     "uz": "Meni hech kim payqamadi.",
+     "alt": []
+    },
+    {
+     "a": "В ко́мнате никого́ не́ было.",
+     "uz": "Xonada hech kim yo'q edi.",
+     "alt": []
+    },
+    {
+     "a": "Мы ничего́ не бои́мся.",
+     "uz": "Biz hech narsadan qo'rqmaymiz.",
+     "alt": []
+    },
+    {
+     "a": "Что но́вого? Ничего́ не измени́лось?",
+     "uz": "Nima yangilik? Hech narsa o'zgarmadimi?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu yerda hech kim yashamaydi.",
+     "a": "Здесь никто́ не живёт.",
+     "alt": [
+      "Никто́ здесь не живёт.",
+      "Тут никто́ не живёт.",
+      "Никто́ тут не живёт."
+     ],
+     "why": "никто́ + не живёт."
+    },
+    {
+     "uz": "U (ayol) hech kimga shikoyat qilmadi.",
+     "a": "Она́ никому́ не жа́ловалась.",
+     "alt": [
+      "Она́ никому́ не пожа́ловалась."
+     ],
+     "why": "Kimga? никому́ + не."
+    },
+    {
+     "uz": "Dam olish kunlari men hech qayerga bormayman.",
+     "a": "По выходны́м я никуда́ не хожу́.",
+     "alt": [
+      "В выходны́е я никуда́ не хожу́.",
+      "Я никуда́ не хожу́ по выходны́м.",
+      "По выходны́м я никуда́ не е́зжу.",
+      "Я по выходны́м никуда́ не хожу́.",
+      "В выходны́е я никуда́ не иду́.",
+      "По выходны́м я никуда́ не выхожу́.",
+      "На выходны́х я никуда́ не хожу́."
+     ],
+     "why": "Qayerga? никуда́ + не хожу́."
+    },
+    {
+     "uz": "Menda hech qanday reja yo'q.",
+     "a": "У меня́ нет никаки́х пла́нов.",
+     "alt": [
+      "У меня́ нет никако́го пла́на.",
+      "У меня́ никаки́х пла́нов нет.",
+      "Никаки́х пла́нов у меня́ нет."
+     ],
+     "why": "нет + никаки́х пла́нов yoki никако́го пла́на."
+    },
+    {
+     "uz": "Men hech kim bilan gaplashmadim.",
+     "a": "Я ни с кем не разгова́ривал.",
+     "alt": [
+      "Я ни с кем не разгова́ривала.",
+      "Я ни с кем не говори́л.",
+      "Я ни с кем не говори́ла.",
+      "Ни с кем не разгова́ривал.",
+      "Ни с кем не разгова́ривала.",
+      "Я ни с кем не поговори́л.",
+      "Я ни с кем не поговори́ла."
+     ],
+     "why": "С кем? → ни с кем."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Eski qoidalar, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Kecha biz tasodifan ko'chada uchrashdik.",
+     "a": "Вчера́ мы случа́йно встре́тились на у́лице.",
+     "alt": [
+      "Мы вчера́ случа́йно встре́тились на у́лице.",
+      "Вчера́ мы встре́тились случа́йно на у́лице.",
+      "Вчера́ мы встре́тились на у́лице случа́йно.",
+      "Мы случа́йно встре́тились на у́лице вчера́."
+     ],
+     "why": "30-dars: встре́тились (birga qilingan ish). 6-dars: на у́лице."
+    },
+    {
+     "uz": "Bo'sh stakan stolda turibdi.",
+     "a": "Пусто́й стака́н стои́т на столе́.",
+     "alt": [
+      "На столе́ стои́т пусто́й стака́н.",
+      "Пусто́й стака́н на столе́."
+     ],
+     "why": "3-dars: пусто́й стака́н. 33-dars: стои́т."
+    },
+    {
+     "uz": "Onam mendan xavotir olmasligini xohlayman.",
+     "a": "Я хочу́, что́бы ма́ма не беспоко́илась.",
+     "alt": [
+      "Я хочу́, что́бы ма́ма обо мне не беспоко́илась.",
+      "Я хочу́, что́бы ма́ма не беспоко́илась обо мне.",
+      "Я хочу́, что́бы моя́ ма́ма не беспоко́илась.",
+      "Я хочу́, что́бы ма́ма за меня́ не беспоко́илась.",
+      "Я хочу́, что́бы ма́ма не беспоко́илась за меня́."
+     ],
+     "why": "41-dars: хочу́, что́бы + o'tgan zamon shakli."
+    },
+    {
+     "uz": "Men o'z do'stimdan xafa bo'ldim.",
+     "a": "Я оби́делся на своего́ дру́га.",
+     "alt": [
+      "Я оби́делась на своего́ дру́га.",
+      "Я оби́делся на моего́ дру́га.",
+      "Я оби́делась на моего́ дру́га.",
+      "Я оби́делся на свою́ подру́гу.",
+      "Я оби́делась на свою́ подру́гу.",
+      "Я оби́делся на дру́га.",
+      "Я оби́делась на дру́га."
+     ],
+     "why": "42-dars: своего́. Xafa bo'lmoq + на: на дру́га."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я [не] разгова́риваю.",
+     "uz": "Men gaplashmayapman.",
+     "add": "kim? nima qilmayapti?",
+     "alt": [
+      "Не разгова́риваю."
+     ]
+    },
+    {
+     "ru": "Я ни {с} кем [не] разгова́риваю.",
+     "uz": "Men hech kim bilan gaplashmayapman.",
+     "add": "kim bilan? (hech kim bilan)",
+     "alt": [
+      "Ни с кем не разгова́риваю.",
+      "Я не разгова́риваю ни с кем."
+     ]
+    },
+    {
+     "ru": "Сего́дня я ни {с} кем [не] разгова́риваю.",
+     "uz": "Bugun men hech kim bilan gaplashmayapman.",
+     "add": "qachon?",
+     "alt": [
+      "Я сего́дня ни с кем не разгова́риваю.",
+      "Сего́дня я не разгова́риваю ни с кем."
+     ]
+    },
+    {
+     "ru": "Сего́дня я ни {с} кем [не] разгова́риваю, потому́ что боли́т го́рло.",
+     "uz": "Bugun men hech kim bilan gaplashmayapman, chunki tomog'im og'riyapti.",
+     "add": "nega? (tomog'im og'riyapti)",
+     "alt": [
+      "Сего́дня я ни с кем не разгова́риваю, потому́ что у меня́ боли́т го́рло.",
+      "Я сего́дня ни с кем не разгова́риваю, потому́ что у меня́ боли́т го́рло.",
+      "Я сего́дня ни с кем не разгова́риваю, потому́ что боли́т го́рло."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Холоди́льник пусто́й.",
+     "uz": "Muzlatgich bo'sh.",
+     "add": "nima? qanaqa?",
+     "alt": [
+      "Холоди́льник сейча́с пусто́й."
+     ]
+    },
+    {
+     "ru": "Холоди́льник пусто́й, там [нет] хле́ба.",
+     "uz": "Muzlatgich bo'sh, u yerda non yo'q.",
+     "add": "u yerda nima yo'q? (non)",
+     "alt": [
+      "Холоди́льник пусто́й, там хле́ба нет."
+     ]
+    },
+    {
+     "ru": "Холоди́льник пусто́й, там [нет] {ни} хле́ба, {ни} молока́.",
+     "uz": "Muzlatgich bo'sh, u yerda na non, na sut bor.",
+     "add": "yana nima yo'q? (na non, na sut)",
+     "alt": [
+      "Холоди́льник пусто́й, там нет ни молока́, ни хле́ба."
+     ]
+    },
+    {
+     "ru": "Холоди́льник пусто́й, там [нет] {ни} хле́ба, {ни} молока́, поэ́тому я иду́ в магази́н.",
+     "uz": "Muzlatgich bo'sh, u yerda na non, na sut bor, shuning uchun do'konga ketyapman.",
+     "add": "natija-chi? (do'konga ketyapman, shuning uchun = поэ́тому)",
+     "alt": [
+      "Холоди́льник пусто́й, там нет ни молока́, ни хле́ба, поэ́тому я иду́ в магази́н.",
+      "Холоди́льник пусто́й, там нет ни хле́ба, ни молока́, поэ́тому иду́ в магази́н.",
+      "Холоди́льник пусто́й, там нет ни хле́ба, ни молока́, поэ́тому я пойду́ в магази́н."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "{Ничего́} [не] измени́лось.",
+     "uz": "Hech narsa o'zgarmadi.",
+     "add": "nima o'zgardi? (hech narsa)",
+     "alt": [
+      "Не измени́лось ничего́."
+     ]
+    },
+    {
+     "ru": "[В] дере́вне {ничего́} [не] измени́лось.",
+     "uz": "Qishloqda hech narsa o'zgarmadi.",
+     "add": "qayerda?",
+     "alt": [
+      "В селе́ ничего́ не измени́лось.",
+      "Ничего́ не измени́лось в дере́вне."
+     ]
+    },
+    {
+     "ru": "[В] на́шей дере́вне {ничего́} [не] измени́лось.",
+     "uz": "Qishlog'imizda hech narsa o'zgarmadi.",
+     "add": "kimning qishlog'ida? (bizning)",
+     "alt": [
+      "В на́шем селе́ ничего́ не измени́лось.",
+      "Ничего́ не измени́лось в на́шей дере́вне."
+     ]
+    },
+    {
+     "ru": "[В] на́шей дере́вне {ничего́} [не] измени́лось, но я {никого́} там [не] зна́ю.",
+     "uz": "Qishlog'imizda hech narsa o'zgarmadi, lekin men u yerda hech kimni tanimayman.",
+     "add": "lekin nima? (u yerda hech kimni tanimayman)",
+     "alt": [
+      "В на́шей дере́вне ничего́ не измени́лось, но я там никого́ не зна́ю.",
+      "В на́шем селе́ ничего́ не измени́лось, но я никого́ там не зна́ю.",
+      "В на́шем селе́ ничего́ не измени́лось, но я там никого́ не зна́ю.",
+      "В на́шей дере́вне ничего́ не измени́лось, но там я никого́ не зна́ю."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы никогда́ не де́лаете?",
+   "uz": "Nimani hech qachon qilmaysiz?",
+   "frame": "Я никогда́ не ___.",
+   "hints": [
+    "курю́, потому́ что э́то пло́хо для здоро́вья",
+    "опа́здываю на рабо́ту"
+   ],
+   "must": [
+    "никогда"
+   ]
+  },
+  {
+   "ask": "Где вы ещё ни ра́зу не́ были?",
+   "uz": "Qayerda hali biror marta ham bo'lmagansiz?",
+   "frame": "Я ещё ни ра́зу ___.",
+   "hints": [
+    "не́ был в Москве́, но о́чень хочу́ пое́хать",
+    "не была́ на мо́ре, потому́ что оно́ далеко́"
+   ],
+   "must": [
+    "раз"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, когда́ никуда́ не идёте?",
+   "uz": "Hech qayerga bormaganingizda nima qilasiz?",
+   "frame": "Когда́ я никуда́ не иду́, ___.",
+   "hints": [
+    "я чита́ю кни́ги и гото́влю обе́д",
+    "я отдыха́ю до́ма и смотрю́ фи́льмы"
+   ],
+   "must": [
+    "никуда"
+   ]
+  },
+  {
+   "ask": "С кем вы никогда́ не спо́рите?",
+   "uz": "Kim bilan hech qachon bahslashmaysiz?",
+   "frame": "Я никогда́ не спо́рю ___.",
+   "hints": [
+    "с ма́мой, потому́ что она́ всегда́ права́",
+    "с мои́м нача́льником"
+   ],
+   "must": [
+    "спор"
+   ]
+  },
+  {
+   "ask": "Что но́вого в ва́шей жи́зни?",
+   "uz": "Hayotingizda nima yangilik?",
+   "frame": "В мое́й жи́зни ___.",
+   "hints": [
+    "ничего́ не измени́лось, но я учу́ ру́сский язы́к",
+    "мно́го но́вого, потому́ что я перее́хал в го́род"
+   ],
+   "must": [
+    "жизн"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz bir haftadan beri kasalsiz va uydasiz. Qo'shningiz Olga eshikni taqillatib, holingizni so'rayapti.",
+  "you": "Siz: Olganing qo'shnisi, uyda yolg'izsiz.",
+  "bot": "О́льга, qo'shningiz",
+  "turns": [
+   {
+    "bot": "Приве́т! Я не ви́дела тебя́ всю неде́лю. Что но́вого?",
+    "botUz": "Salom! Seni butun hafta ko'rmadim. Nima yangilik?",
+    "task": "Salomlashing, hech qanday yangilik yo'qligini va kasalligingizni ayting.",
+    "a": "Приве́т! Ничего́ но́вого, я боле́ю.",
+    "alt": [
+     "Приве́т! Ничего́ но́вого. Я заболе́л.",
+     "Приве́т! Ничего́ но́вого. Я заболе́ла.",
+     "Приве́т! Ничего́ но́вого, про́сто я боле́ю.",
+     "Ничего́ но́вого, я боле́ю.",
+     "Здра́вствуй! Ничего́ но́вого, я боле́ю.",
+     "Ничего́ но́вого."
+    ],
+    "keys": [
+     "ничего|болею|заболел|заболела|болен|больна"
+    ]
+   },
+   {
+    "bot": "Как жаль! А кто тебе́ помога́ет?",
+    "botUz": "Afsus! Senga kim yordam beryapti?",
+    "task": "Bugun hech kim yordam bermayotganini, yolg'iz yashashingizni ayting.",
+    "a": "Сего́дня никто́ не помога́ет, я живу́ оди́н.",
+    "alt": [
+     "Сего́дня никто́ не помога́ет, я живу́ одна́.",
+     "Никто́ не помога́ет, я живу́ одна́.",
+     "Мне никто́ не помога́ет, я живу́ оди́н.",
+     "Мне никто́ не помога́ет, я живу́ одна́.",
+     "Никто́ мне не помога́ет. Я живу́ оди́н.",
+     "Никто́ мне не помога́ет. Я живу́ одна́.",
+     "Никто́, я живу́ оди́н.",
+     "Никто́, я живу́ одна́.",
+     "Никто́ не помога́ет, я живу́ оди́н.",
+     "Сего́дня никто́.",
+     "Никто́.",
+     "Никто́ не помога́ет."
+    ],
+    "keys": [
+     "никто"
+    ]
+   },
+   {
+    "bot": "Я тебе́ помогу́. Что у тебя́ есть в холоди́льнике?",
+    "botUz": "Men senga yordam beraman. Muzlatgichingda nima bor?",
+    "task": "Muzlatgich bo'sh ekanini, na non, na sut borligini ayting.",
+    "a": "Холоди́льник пусто́й: нет ни хле́ба, ни молока́.",
+    "alt": [
+     "Он пусто́й: нет ни хле́ба, ни молока́.",
+     "Холоди́льник пусто́й. Нет ни хле́ба, ни молока́.",
+     "Холоди́льник пусто́й, там нет ни хле́ба, ни молока́.",
+     "Ничего́. Нет ни хле́ба, ни молока́.",
+     "Нет ни хле́ба, ни молока́.",
+     "Он пусто́й, там нет ни хле́ба, ни молока́.",
+     "Ничего́ нет.",
+     "Он пусто́й.",
+     "Холоди́льник пусто́й.",
+     "Ничего́, холоди́льник пусто́й."
+    ],
+    "keys": [
+     "хлеба|молока|нет|пуст"
+    ]
+   },
+   {
+    "bot": "Ой! Ты хо́чешь есть? У меня́ есть плов.",
+    "botUz": "Voy! Qorning ochmi? Menda osh bor.",
+    "task": "“Ha” deng: qorningiz juda och, bugun hech narsa yemagansiz.",
+    "a": "Да, о́чень хочу́! Я сего́дня ничего́ не ел.",
+    "alt": [
+     "Да, о́чень хочу́! Я сего́дня ничего́ не е́ла.",
+     "Да, я о́чень хочу́ есть! Я сего́дня ничего́ не ел.",
+     "Да, я о́чень хочу́ есть! Я сего́дня ничего́ не е́ла.",
+     "Да, о́чень! Я сего́дня ничего́ не ел.",
+     "Да, о́чень! Я сего́дня ничего́ не е́ла.",
+     "Да, я го́лоден. Я сего́дня ничего́ не ел.",
+     "Да, я голодна́. Я сего́дня ничего́ не е́ла.",
+     "Да, о́чень.",
+     "Да, о́чень хочу́.",
+     "Да, о́чень хочу́ есть.",
+     "Да, хочу́.",
+     "Да, я о́чень го́лоден.",
+     "Да, я о́чень голодна́."
+    ],
+    "keys": [
+     "да|очень|хочу|ел|ела|голод"
+    ]
+   },
+   {
+    "bot": "Сейча́с принесу́! А за́втра ты до́ма?",
+    "botUz": "Hozir olib kelaman! Ertaga uydamisan?",
+    "task": "“Ha” deng, hech qayerga bormasligingizni ayting.",
+    "a": "Да, я никуда́ не пойду́.",
+    "alt": [
+     "Да, за́втра я никуда́ не пойду́.",
+     "Да, я никуда́ не иду́.",
+     "Да, за́втра я никуда́ не иду́.",
+     "Да, я до́ма, никуда́ не пойду́.",
+     "Да, до́ма. Я никуда́ не пойду́.",
+     "Да, я за́втра никуда́ не иду́.",
+     "Да, до́ма.",
+     "Да, я до́ма.",
+     "Да, я бу́ду до́ма.",
+     "Я никуда́ не пойду́."
+    ],
+    "keys": [
+     "никуда|дома"
+    ]
+   },
+   {
+    "bot": "Хорошо́, я приду́ у́тром. И не беспоко́йся ни о чём!",
+    "botUz": "Yaxshi, ertalab kelaman. Va hech narsadan xavotir olma!",
+    "task": "Rahmat ayting va hech narsadan xavotir olmayotganingizni ayting.",
+    "a": "Спаси́бо! Я ни о чём не беспоко́юсь.",
+    "alt": [
+     "Спаси́бо, О́льга! Я ни о чём не беспоко́юсь.",
+     "Большо́е спаси́бо! Я ни о чём не беспоко́юсь.",
+     "Хорошо́, спаси́бо! Я не беспоко́юсь.",
+     "Спаси́бо! Я не бу́ду беспоко́иться.",
+     "Спаси́бо!",
+     "Большо́е спаси́бо!",
+     "Спаси́бо, О́льга!"
+    ],
+    "keys": [
+     "спасибо"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Hech narsa bo'lmagan zerikarli kuningiz haqida aytib bering: qayerga bormadingiz, kim bilan gaplashmadingiz, uyda nima yo'q edi. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qayerda edingiz va nega hech qayerga bormadingiz",
+   "Kim keldi yoki hech kim kelmadimi",
+   "Uyda nima yo'q edi (ни... ни...)",
+   "Nima o'yladingiz, nima his qildingiz",
+   "Oxirida nima o'zgardi"
+  ],
+  "model": "На э́той неде́ле я боле́л и {никуда́} [не] ходи́л. Вчера́ весь день в кварти́ре была́ тишина́. Мне {никто́} [не] звони́л, и я то́же {никому́} [не] звони́л. Я ни {с} кем [не] разгова́ривал. Холоди́льник был пусто́й: там [не́ было] {ни} хле́ба, {ни} молока́. Я ду́мал, что я совсе́м одино́кий. Но ве́чером пришла́ моя́ сосе́дка О́льга. Она́ принесла́ горя́чий плов. Я был о́чень рад! Я по́нял, что друзья́ {никогда́} [не] забыва́ют обо мне. А что но́в{ого} у вас?",
+  "modelUz": "Bu hafta men kasal bo'lib, hech qayerga bormadim. Kecha kun bo'yi kvartirada jimjitlik edi. Menga hech kim qo'ng'iroq qilmadi, men ham hech kimga qo'ng'iroq qilmadim. Hech kim bilan gaplashmadim. Muzlatgich bo'sh edi: na non, na sut bor edi. Men butunlay yolg'izman deb o'yladim. Lekin kechqurun qo'shnim Olga keldi. U issiq osh olib keldi. Men juda xursand bo'ldim! Do'stlarim meni hech qachon unutmasligini tushundim. Sizda nima yangilik?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Har “hech” bilan не aytdingizmi? ничего́ не зна́ю.",
+   "Predlog o'rtada turdimi? ни с кем, ни о чём.",
+   "Bormadim bilan никуда́ dedingizmi, нигде́ emas?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Qaysi gap to'g'ri?",
+   "opts": [
+    "Никто́ зна́ет.",
+    "Никто́ не зна́ет.",
+    "Не никто́ зна́ет."
+   ],
+   "a": 1,
+   "why": "Ikki inkor: никто́ + не.",
+   "rule": 1
+  },
+  {
+   "q": "В холоди́льнике ничего́ ___.",
+   "opts": [
+    "нет",
+    "не",
+    "есть"
+   ],
+   "a": 0,
+   "why": "“Hech narsa yo'q” = ничего́ нет.",
+   "rule": 1
+  },
+  {
+   "q": "В о́фисе ___ нет, все ушли́.",
+   "opts": [
+    "никто́",
+    "никому́",
+    "никого́"
+   ],
+   "a": 2,
+   "why": "Kim yo'q? никого́ нет.",
+   "rule": 2
+  },
+  {
+   "q": "Я ___ не расскажу́ твой секре́т.",
+   "opts": [
+    "никому́",
+    "никого́",
+    "никто́"
+   ],
+   "a": 0,
+   "why": "Kimga? никому́.",
+   "rule": 2
+  },
+  {
+   "q": "Они́ ___ не е́здят, у них нет маши́ны.",
+   "opts": [
+    "нигде́",
+    "никуда́"
+   ],
+   "a": 1,
+   "why": "Qayerga? никуда́.",
+   "rule": 3
+  },
+  {
+   "q": "Он челове́к споко́йный и ___ не ссо́рится.",
+   "opts": [
+    "с нике́м",
+    "ни кем с",
+    "ни с кем"
+   ],
+   "a": 2,
+   "why": "Predlog o'rtada: ни с кем.",
+   "rule": 4
+  },
+  {
+   "q": "___ нет зонта́, а на у́лице дождь.",
+   "opts": [
+    "Ни у кого́",
+    "У никого́",
+    "Никого́"
+   ],
+   "a": 0,
+   "why": "У кого́? → ни у кого́.",
+   "rule": 4
+  },
+  {
+   "q": "Дире́ктор не сказа́л ничего́ ___.",
+   "opts": [
+    "но́вое",
+    "но́вого",
+    "но́вый"
+   ],
+   "a": 1,
+   "why": "ничего́ + -ого.",
+   "rule": 5
+  },
+  {
+   "q": "Не беспоко́йтесь, нет ___ пробле́м.",
+   "opts": [
+    "никако́й",
+    "никаки́е",
+    "никаки́х"
+   ],
+   "a": 2,
+   "why": "пробле́м → никаки́х.",
+   "rule": 5
+  },
+  {
+   "q": "Он не ест ___ мя́со, ___ ры́бу.",
+   "opts": [
+    "и / не",
+    "ни / ни",
+    "не / и"
+   ],
+   "a": 1,
+   "why": "Na..., na... = ни..., ни...",
+   "rule": 6
+  }
+ ]
+}
