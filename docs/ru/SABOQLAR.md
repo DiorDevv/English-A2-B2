@@ -42,3 +42,5 @@
 
 40. **B1 faktlari (49-58):** 49: Ali yozda dengizga bormoqchi; 50: may oxiri, Sergey kasal, Ali uning o'rniga ishlaydi; 51: Turkiya, plyajgacha piyoda 20 daqiqa; 52: Igor Petrovich bilan uchrashuv jumadan seshanbaga, soat 10 ga ko'chdi (juma kuni ta'til boshlanadi); 53: reys bo'ron tufayli 5 soat kechikdi; 54: dengizda bir hafta, Farrux 5 yildan beri muhandis; 57: sentabr, Farrux daryoni suzib o'tdi, Ali yomon suzadi; 58: Ali va Sergey "вы", ro'yxat juma kuniga.
 41. **Erkin javob:** `keys` yetmaydi, `heard` biror `alt` ga 50% o'xshashlikni ham so'raydi: `alt` ga qisqa javoblar ham kirsin ("Не бо́йся, поезжа́й!").
+
+42. **B1 faktlari (59-60):** 59: to'y mayda, ota-onalar biladi; Farruxning ikki akasi, har birida 3 bola; ikki zal ko'rilgan (tanlovi aytilmagan); to'y 18:00-23:00; Alining ikki do'sti qo'shiq aytadi. 60: bank krediti qimmat, Ali OLMAYDI; noyabrda Moskvaga bir oyga boradi. Suhbatda alt da yo'q son rad etiladi: son erkin bo'lsa vazifada aniq bering.
