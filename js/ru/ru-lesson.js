@@ -496,7 +496,7 @@ suhbat(d){
   /* Avval xatoning sababi. Tushib qolgan so'z faqat ekrandagi to'g'ri gapda bo'lsa aytiladi (heard boshqa variantga ham qaraydi) */
   const soft=()=>{const has=RuCheck.norm(x.a).split(' '),m=(cur.missed||[]).filter(w=>has.includes(RuCheck.norm(w)));return{ok:false,near:true,diff:cur.res.diff,tip:cur.res.tip||(m.length?`${m.map(w=>`«${w}»`).join(', ')} tushib qolgan.`:'')}};
   const more=()=>{d.cur=null;d.help=0;if(i===n-1)RuState.talk?.(L.id,pct(good.filter(Boolean).length,n));to(i+1)};
-  return{at:at(many>1?`${here.t+1}-suhbat, jami ${many}`:'Suhbat',i,n,(i+ok)/n),html:split(`${h1('Ruscha javob bering',ok)}${first?'<div class="ru-q"></div>':`<p class="ru-scene">${mix(T.scene)} ${mix(T.you)}</p>`}
+  return{at:at(many>1?`${here.t+1}-suhbat, gap`:'Suhbat',first,T.turns.length,(i+ok)/n),html:split(`${h1('Ruscha javob bering',ok)}${first?'<div class="ru-q"></div>':`<p class="ru-scene">${mix(T.scene)} ${mix(T.you)}</p>`}
     <ol class="ru-dlg">${past}${bot(x,ok?'':'is-now')}${ok?me(cur.given):''}</ol>
     ${ok?'':field('t'+i,{label:'Javobingiz. '+RuCheck.plain(x.task),ph:RuSpeech.canListen()?'Gapiring yoki yozing':'Ruscha yozing'})}`,
     ok?feedback(cur.full?{ok:true}:soft(),{given:cur.given,right:cur.full?cur.given:x.a,head:cur.full?'':"Tushunarli. To'liq gap:"})

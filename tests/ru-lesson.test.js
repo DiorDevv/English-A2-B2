@@ -506,7 +506,7 @@ describe('sabab va keyingi dars', () => {
   it("bir nechta suhbat: oxirgi javobdan keyin keyingi suhbat, o'z sahnasi bilan", async () => {
     const app = await open('suhbat');
     for (const t of L.talk[0].turns) { type(app, plain(t.a)); main(app); if (t === L.talk[0].turns[1]) expect($(app, '.ru-next').textContent).toBe('Keyingi suhbat'); main(app); }
-    expect($(app, '.ru-line-t').textContent).toContain('2-suhbat, jami 2');
+    expect($(app, '.ru-line-t').textContent).toContain('2-suhbat, gap 1 / ' + L.talk[1].turns.length);
     expect($(app, '.ru-scene').textContent).toContain('Bozor.');
     expect($$(app, '.ru-dlg li')).toHaveLength(1);
   });
