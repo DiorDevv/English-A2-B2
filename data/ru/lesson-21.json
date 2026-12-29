@@ -1,0 +1,1824 @@
+{
+ "id": 21,
+ "level": "A1",
+ "title": "С дру́гом, врачо́м",
+ "uz": "Do'stim bilan, shifokor bo'lib",
+ "minutes": 45,
+ "goals": [
+  "Kim bilan yashashingiz, ishlashingiz va dam olishingizni aytasiz",
+  "Choy va ovqatni nima bilan xohlashingizni aytasiz: с мёдом, без са́хара",
+  "Kim bo'lib ishlashingizni va kim bo'lmoqchi ekaningizni aytasiz"
+ ],
+ "intro": {
+  "scene": "Anna Aliga qo'ng'iroq qildi. Alining uyida mehmon bor.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Приве́т, Али́! Что ты де́лаешь?",
+    "uz": "Salom, Ali! Nima qilyapsan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т, А́нна! Я до́ма [с] дру́г{ом}. Мы пьём чай [с] мёд{ом}.",
+    "uz": "Salom, Anna! Uyda do'stim bilanman. Asal bilan choy ichyapmiz."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А кем рабо́тает твой друг?",
+    "uz": "Do'sting kim bo'lib ishlaydi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Он рабо́тает по́вар{ом}. А ра́ньше он был води́тел{ем}.",
+    "uz": "U oshpaz bo'lib ishlaydi. Oldin esa haydovchi bo'lgan."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Как интере́сно! А Мади́на то́же [с] ва́ми?",
+    "uz": "Qanday qiziq! Madina ham siz bilanmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет, она́ гуля́ет [с] подру́г{ой}.",
+    "uz": "Yo'q, u dugonasi bilan sayr qilyapti."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А ты не хо́чешь быть по́вар{ом}?",
+    "uz": "O'zing oshpaz bo'lishni xohlamaysanmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет! Я не могу́ да́же ре́зать лук нож{о́м}!",
+    "uz": "Yo'q! Men hatto piyozni ham pichoq bilan kesa olmayman!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Solishtiring: друг → с дру́гом, подру́га → с подру́гой. “Bilan” deganda nima o'zgardi?",
+    "opts": [
+     "Faqat oldiga с qo'yildi",
+     "Oldiga с qo'yildi va so'z oxiri ham o'zgardi",
+     "Faqat so'z oxiri o'zgardi"
+    ],
+    "a": 1,
+    "why": "O'zgarish ikki joyda: oldinda с, oxirida -ом yoki -ой."
+   },
+   {
+    "q": "Ali “с дру́гом” deydi, lekin “ре́зать ножо́м” da с yo'q. Nega?",
+    "opts": [
+     "Pichoq asbob, u sherik emas",
+     "Pichoq kichkina narsa",
+     "Pichoq uyda turadi"
+    ],
+    "a": 0,
+    "why": "Do'st sherik, shuning uchun с. Pichoq esa asbob: с qo'yilmaydi, faqat so'z oxiri o'zgaradi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Bilan = с + -ом",
+   "uzbek": {
+    "uz": "do'stim {bilan}",
+    "ru": "[с] дру́г{ом}",
+    "note": "O'zbekchada “bilan” so'zdan keyin turadi. Ruschada с so'zdan oldin turadi, so'z oxiri ham o'zgaradi."
+   },
+   "text": "Erkak va o'rta jinsdagi so'z -ом oladi: брат → с бра́том, молоко́ → с молоко́м. So'z -ь yoki -й bilan tugasa, -ем bo'ladi: учи́тель → с учи́телем. ж, ш, ч, щ, ц dan keyin ham urg'usiz bo'lsa -ем: муж → с му́жем. Savol: С кем? (kim bilan?) yoki С чем? (nima bilan?).",
+   "table": {
+    "head": [
+     "Lug'atda",
+     "Bilan"
+    ],
+    "rows": [
+     [
+      "брат",
+      "[с] бра́т{ом}"
+     ],
+     [
+      "сыр",
+      "[с] сы́р{ом}"
+     ],
+     [
+      "молоко́",
+      "[с] молок{о́м}"
+     ],
+     [
+      "учи́тель",
+      "[с] учи́тел{ем}"
+     ],
+     [
+      "муж",
+      "[с] му́ж{ем}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я живу́ [с] бра́т{ом}.",
+     "uz": "Men akam bilan yashayman."
+    },
+    {
+     "ru": "О́льга разгова́ривает [с] сосе́д{ом}.",
+     "uz": "Olga qo'shnisi bilan gaplashyapti."
+    },
+    {
+     "ru": "[С] кем ты рабо́таешь?",
+     "uz": "Sen kim bilan ishlaysan?"
+    }
+   ],
+   "warn": "“с друг” xato: с ning o'zi yetmaydi, so'z oxiri ham o'zgaradi: с дру́гом. “Akam bilan” deganda мой ni qo'shish shart emas: с бра́том.",
+   "checks": [
+    {
+     "q": "Али́ гуля́ет с ___.",
+     "opts": [
+      "дру́гом",
+      "друг",
+      "дру́га"
+     ],
+     "a": 0,
+     "why": "“Bilan” ikki belgi talab qiladi: с va -ом."
+    },
+    {
+     "q": "Мой сын говори́т с ___.",
+     "opts": [
+      "учи́телом",
+      "учи́телем"
+     ],
+     "a": 1,
+     "why": "учи́тель -ь bilan tugaydi, shuning uchun -ем."
+    }
+   ],
+   "say": {
+    "uz": "Men akam bilan ishlayman.",
+    "a": "Я рабо́таю с бра́том.",
+    "alt": [
+     "Рабо́таю с бра́том.",
+     "Я с бра́том рабо́таю.",
+     "С бра́том рабо́таю.",
+     "Я рабо́таю с мои́м бра́том.",
+     "Я рабо́таю со свои́м бра́том.",
+     "Я рабо́таю со ста́ршим бра́том."
+    ],
+    "why": "брат → с бра́том. Мой aytilmasa ham tushunarli."
+   }
+  },
+  {
+   "title": "Ayol jinsidagi so'zlar: с + -ой",
+   "uzbek": {
+    "uz": "opam {bilan}",
+    "ru": "[с] сестр{о́й}",
+    "note": "-а o'rniga -ой keladi. Ismlar ham shunday: с Мади́ной. Али́ ismi esa o'zgarmaydi: с Али́."
+   },
+   "text": "Oxirgi -а ni olib, o'rniga -ой qo'ying: ма́ма → с ма́мой. -я bo'lsa -ей: тётя → с тётей. Urg'u oxirida bo'lsa -ёй: семья́ → с семьёй. Па́па erkak kishi, lekin -а bilan tugaydi, shuning uchun с па́пой.",
+   "table": {
+    "head": [
+     "Lug'atda",
+     "Bilan"
+    ],
+    "rows": [
+     [
+      "ма́ма",
+      "[с] ма́м{ой}"
+     ],
+     [
+      "жена́",
+      "[с] жен{о́й}"
+     ],
+     [
+      "тётя",
+      "[с] тёт{ей}"
+     ],
+     [
+      "семья́",
+      "[с] семь{ёй}"
+     ],
+     [
+      "соль",
+      "[с] со́л{ью}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мади́на живёт [с] семь{ёй}.",
+     "uz": "Madina oilasi bilan yashaydi."
+    },
+    {
+     "ru": "Вчера́ я разгова́ривал [с] ма́м{ой}.",
+     "uz": "Kecha onam bilan gaplashdim."
+    },
+    {
+     "ru": "Он был в теа́тре [с] жен{о́й}.",
+     "uz": "U xotini bilan teatrda edi."
+    }
+   ],
+   "warn": "“с сестра́” yoki “с сестро́м” deyilmaydi: с сестро́й. -ь bilan tugagan ayol jinsidagi so'zlar esa -ью oladi: соль → с со́лью, дочь → с до́черью.",
+   "checks": [
+    {
+     "q": "А́нна обе́дает с ___.",
+     "opts": [
+      "подру́гом",
+      "подру́гой",
+      "подру́га"
+     ],
+     "a": 1,
+     "why": "подру́га -а bilan tugaydi: с подру́гой."
+    },
+    {
+     "q": "“Dadam bilan” qanday bo'ladi?",
+     "opts": [
+      "с па́пой",
+      "с па́пом"
+     ],
+     "a": 0,
+     "why": "Oxirgi harfga qaraymiz: па́па -а bilan tugaydi, shuning uchun -ой."
+    }
+   ],
+   "say": {
+    "uz": "Men oilam bilan dam olaman.",
+    "a": "Я отдыха́ю с семьёй.",
+    "alt": [
+     "Отдыха́ю с семьёй.",
+     "Я с семьёй отдыха́ю.",
+     "С семьёй отдыха́ю.",
+     "Я отдыха́ю с мое́й семьёй.",
+     "Я отдыха́ю со свое́й семьёй."
+    ],
+    "why": "семья́ → с семьёй: urg'u oxirida, ё eshitiladi."
+   }
+  },
+  {
+   "title": "Men bilan, sen bilan",
+   "uzbek": {
+    "uz": "men {bilan}",
+    "ru": "[со] мн{ой}",
+    "note": "Мной oldida с emas, со: shunda aytish oson."
+   },
+   "text": "Я, ты, он so'zlari “bilan” dan keyin butunlay boshqa ko'rinishga o'tadi, ularni jadvaldan juft-juft yodlang. он, она́, они́ da oldiga н qo'shiladi: с ним, с ней, с ни́ми. 9-darsdagi у него́, у неё ham shunday edi.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Bilan"
+    ],
+    "rows": [
+     [
+      "я",
+      "[со] мн{ой}"
+     ],
+     [
+      "ты",
+      "[с] тоб{о́й}"
+     ],
+     [
+      "он / она́",
+      "[с] н{им} / [с] н{ей}"
+     ],
+     [
+      "мы",
+      "[с] н{а́ми}"
+     ],
+     [
+      "вы",
+      "[с] в{а́ми}"
+     ],
+     [
+      "они́",
+      "[с] н{и́ми}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ты живёшь [с] н{и́ми}?",
+     "uz": "Sen ular bilan yashaysanmi?"
+    },
+    {
+     "ru": "Мо́жно [с] в{а́ми}?",
+     "uz": "Siz bilan mumkinmi?"
+    },
+    {
+     "ru": "Али́ разгова́ривает [с] н{ей}.",
+     "uz": "Ali u bilan gaplashyapti. (ayol)"
+    }
+   ],
+   "warn": "“с я”, “с меня́” deyilmaydi: со мной. “с он” ham xato: с ним.",
+   "checks": [
+    {
+     "q": "Э́то А́нна. Я рабо́таю с ___.",
+     "opts": [
+      "ним",
+      "она́",
+      "ней"
+     ],
+     "a": 2,
+     "why": "А́нна = она́: с ней. С ним erkak kishi haqida."
+    },
+    {
+     "q": "Ты идёшь в кино́? Я иду́ с ___!",
+     "opts": [
+      "тобо́й",
+      "тебя́"
+     ],
+     "a": 0,
+     "why": "ты → с тобо́й."
+    }
+   ],
+   "say": {
+    "uz": "Anna men bilan ishlaydi.",
+    "a": "А́нна рабо́тает со мной.",
+    "alt": [
+     "А́нна со мной рабо́тает.",
+     "Со мной рабо́тает А́нна."
+    ],
+    "why": "я → со мной. С o'rniga со aytiladi."
+   }
+  },
+  {
+   "title": "Do'stim ikkimiz = мы с дру́гом",
+   "uzbek": {
+    "uz": "do'stim {ikkimiz}",
+    "ru": "мы [с] дру́г{ом}",
+    "note": "So'zma-so'z “biz do'st bilan”, lekin gap faqat ikki kishi haqida."
+   },
+   "text": "“Do'stim ikkimiz” ruschada я dan emas, мы dan boshlanadi: мы с дру́гом. Ikki kishi bo'lgani uchun fe'l ham “biz” shaklida: мы с дру́гом игра́ем. O'tgan zamonda -ли: мы с дру́гом бы́ли. “Siz ikkovingiz” ham shunday: вы с бра́том.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "akam ikkimiz",
+      "мы [с] бра́т{ом}"
+     ],
+     [
+      "xotinim ikkimiz",
+      "мы [с] жен{о́й}"
+     ],
+     [
+      "Anna ikkimiz",
+      "мы [с] А́нн{ой}"
+     ],
+     [
+      "akang ikkovingiz",
+      "вы [с] бра́т{ом}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы [с] дру́г{ом} игра́ем в футбо́л.",
+     "uz": "Do'stim ikkimiz futbol o'ynaymiz."
+    },
+    {
+     "ru": "Мы [с] жен{о́й} живём в Самарка́нде.",
+     "uz": "Xotinim ikkimiz Samarqandda yashaymiz."
+    }
+   ],
+   "warn": "“Мы с бра́том рабо́таю” xato: ikki kishi, demak рабо́таем. “Я и брат” ham tushunarli, lekin ruslar odatda мы с бра́том deydi.",
+   "checks": [
+    {
+     "q": "“Мы с бра́том бы́ли до́ма” nimani bildiradi?",
+     "opts": [
+      "Akam ikkimiz uyda edik",
+      "Biz hammamiz akamni uyda kutdik"
+     ],
+     "a": 0,
+     "why": "Мы с бра́том = akam ikkimiz."
+    },
+    {
+     "q": "Мы с сестро́й ___ в па́рке.",
+     "opts": [
+      "гуля́ю",
+      "гуля́ем"
+     ],
+     "a": 1,
+     "why": "Opam ikkimiz = biz: гуля́ем."
+    }
+   ],
+   "say": {
+    "uz": "Akam ikkimiz Toshkentda yashaymiz.",
+    "a": "Мы с бра́том живём в Ташке́нте.",
+    "alt": [
+     "Мы живём с бра́том в Ташке́нте.",
+     "Мы с бра́том в Ташке́нте живём.",
+     "В Ташке́нте мы с бра́том живём.",
+     "Мы со ста́ршим бра́том живём в Ташке́нте.",
+     "Я живу́ с бра́том в Ташке́нте.",
+     "Я и брат живём в Ташке́нте."
+    ],
+    "why": "Ikkimiz = мы с бра́том, fe'l “biz” shaklida: живём."
+   }
+  },
+  {
+   "title": "Shakar bilan yoki shakarsiz",
+   "uzbek": {
+    "uz": "shakar {bilan}, shakar{siz}",
+    "ru": "[с] са́хар{ом}, [без] са́хар{а}",
+    "note": "“-siz” = без. Undan keyin 15-darsdagi -а/-ы shakli keladi."
+   },
+   "text": "Ovqat yoki ichimlikka nima qo'shilganini ham с aytadi: чай с молоко́м. Qo'shilmagan bo'lsa без: чай без молока́. Diqqat: с va без dan keyin so'z oxiri har xil. Смета́на oldida aytish oson bo'lsin deb со qo'yiladi: борщ со смета́ной.",
+   "table": {
+    "head": [
+     "Bilan",
+     "-siz"
+    ],
+    "rows": [
+     [
+      "[с] са́хар{ом}",
+      "[без] са́хар{а}"
+     ],
+     [
+      "[с] мя́с{ом}",
+      "[без] мя́с{а}"
+     ],
+     [
+      "[с] колбас{о́й}",
+      "[без] колбас{ы́}"
+     ],
+     [
+      "[со] смета́н{ой}",
+      "[без] смета́н{ы}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ко́фе [с] молок{о́м}, пожа́луйста.",
+     "uz": "Sutli qahva, iltimos."
+    },
+    {
+     "ru": "Я пью чай [без] са́хар{а}.",
+     "uz": "Men choyni shakarsiz ichaman."
+    },
+    {
+     "ru": "Мо́жно борщ [без] мя́с{а}?",
+     "uz": "Go'shtsiz borsh mumkinmi?"
+    }
+   ],
+   "warn": "“без са́харом” xato. Без yo'qlikni bildiradi va -а/-ы oladi: без са́хара, без колбасы́.",
+   "checks": [
+    {
+     "q": "Я пью ко́фе без ___.",
+     "opts": [
+      "молоко́м",
+      "молока́"
+     ],
+     "a": 1,
+     "why": "без dan keyin -а: без молока́. С bilan esa с молоко́м."
+    },
+    {
+     "q": "Мо́жно бутербро́д ___?",
+     "opts": [
+      "с сы́ра",
+      "с сы́ром",
+      "без сы́ром"
+     ],
+     "a": 1,
+     "why": "с + -ом: с сы́ром."
+    }
+   ],
+   "say": {
+    "uz": "Shakarsiz choy, iltimos.",
+    "a": "Чай без са́хара, пожа́луйста.",
+    "alt": [
+     "Мне чай без са́хара, пожа́луйста.",
+     "Чай, пожа́луйста, без са́хара.",
+     "Мне, пожа́луйста, чай без са́хара.",
+     "Пожа́луйста, чай без са́хара.",
+     "Мо́жно чай без са́хара?",
+     "Да́йте, пожа́луйста, чай без са́хара.",
+     "Мо́жно чай без са́хара, пожа́луйста?"
+    ],
+    "why": "“-siz” = без, so'z oxiri -а: без са́хара."
+   }
+  },
+  {
+   "title": "Asbob bilan: с yo'q",
+   "uzbek": {
+    "uz": "ruchka {bilan} yozaman",
+    "ru": "пишу́ ру́чк{ой}",
+    "note": "O'zbekchada bu ham “bilan”. Ruschada с yo'q, faqat so'z oxiri o'zgaradi. Ba'zi so'zlarda urg'u oxiriga ko'chadi: нож → ножо́м, каранда́ш → карандашо́м."
+   },
+   "text": "O'zingizdan so'rang: bu sherikmi yoki asbobmi? Sherik yoki qo'shimcha bo'lsa с bor: с дру́гом, с са́харом. Ish shu narsa yordamida qilinsa, с yo'q: пишу́ ру́чкой. Ulov uchun esa 14-darsdagi на: на авто́бусе. Savol: Чем? (nima bilan?).",
+   "table": {
+    "head": [
+     "Bilan",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "sherik: do'stim bilan",
+      "[с] дру́г{ом}"
+     ],
+     [
+      "qo'shimcha: shakar bilan",
+      "[с] са́хар{ом}"
+     ],
+     [
+      "asbob: ruchka bilan",
+      "ру́чк{ой}"
+     ],
+     [
+      "ulov: avtobus bilan",
+      "на авто́бусе"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Па́па ре́жет мя́со нож{о́м}.",
+     "uz": "Dadam go'shtni pichoq bilan kesyapti."
+    },
+    {
+     "ru": "Я ем плов ло́жк{ой}.",
+     "uz": "Men palovni qoshiq bilan yeyman."
+    },
+    {
+     "ru": "Мо́жно заплати́ть ка́рт{ой}?",
+     "uz": "Karta bilan to'lasa bo'ladimi?"
+    }
+   ],
+   "warn": "“Пишу́ с ру́чкой” xato: go'yo ruchka sizning sherigingiz. To'g'risi пишу́ ру́чкой.",
+   "checks": [
+    {
+     "q": "Де́ти рису́ют ___.",
+     "opts": [
+      "с карандашо́м",
+      "на карандаше́",
+      "карандашо́м"
+     ],
+     "a": 2,
+     "why": "Qalam asbob: с yo'q, faqat -ом."
+    },
+    {
+     "q": "Я е́зжу на рабо́ту ___.",
+     "opts": [
+      "с авто́бусом",
+      "на авто́бусе"
+     ],
+     "a": 1,
+     "why": "Ulov sherik ham, asbob ham emas: на авто́бусе."
+    }
+   ],
+   "say": {
+    "uz": "Men qalam bilan yozaman.",
+    "a": "Я пишу́ карандашо́м.",
+    "alt": [
+     "Пишу́ карандашо́м.",
+     "Я карандашо́м пишу́."
+    ],
+    "why": "Qalam asbob, с kerak emas: карандашо́м, urg'u oxirida."
+   }
+  },
+  {
+   "title": "Kim bo'lib ishlaysiz?",
+   "uzbek": {
+    "uz": "shifokor {bo'lib} ishlayman",
+    "ru": "рабо́таю врач{о́м}",
+    "note": "“Bo'lib” alohida so'z emas, u -ом yoki -ой ichida. продаве́ц da oxirgi е tushib qoladi: продавцо́м."
+   },
+   "text": "рабо́тать, быть, стать (bo'lmoq) dan keyin kasb shu shaklda, с siz: рабо́таю врачо́м, хочу́ стать врачо́м. O'tgan va kelasi zamonda ham: был води́телем, бу́ду врачо́м. Oddiy tanishtirishda esa fe'l yo'q, so'z o'zgarmaydi: Я врач. Savol: Кем вы рабо́таете?",
+   "table": {
+    "head": [
+     "Kasb",
+     "Bo'lib"
+    ],
+    "rows": [
+     [
+      "врач",
+      "врач{о́м}"
+     ],
+     [
+      "учи́тель",
+      "учи́тел{ем}"
+     ],
+     [
+      "продаве́ц",
+      "продавц{о́м}"
+     ],
+     [
+      "медсестра́",
+      "медсестр{о́й}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "О́льга рабо́тает врач{о́м}.",
+     "uz": "Olga shifokor bo'lib ishlaydi."
+    },
+    {
+     "ru": "Ра́ньше Али́ был продавц{о́м}.",
+     "uz": "Oldin Ali sotuvchi bo'lgan."
+    },
+    {
+     "ru": "Мой брат хо́чет стать юри́ст{ом}.",
+     "uz": "Akam yurist bo'lmoqchi."
+    }
+   ],
+   "warn": "“Рабо́таю врач” xato, “рабо́таю с врачо́м” esa boshqa ma'no: shifokor bilan birga ishlayman.",
+   "checks": [
+    {
+     "q": "“Men oshpaz bo'lib ishlayman” gapini toping.",
+     "opts": [
+      "Я рабо́таю с по́варом.",
+      "Я рабо́таю по́варом.",
+      "Я рабо́таю по́вар."
+     ],
+     "a": 1,
+     "why": "Kasb с siz: по́варом. “С по́варом” desangiz, oshpaz bilan birga ishlaysiz."
+    },
+    {
+     "q": "Здра́вствуйте! Я ___.",
+     "opts": [
+      "врач",
+      "врачо́м"
+     ],
+     "a": 0,
+     "why": "Tanishtirganda fe'l yo'q, so'z o'zgarmaydi: Я врач."
+    }
+   ],
+   "say": {
+    "uz": "Men shifokor bo'lmoqchiman.",
+    "a": "Я хочу́ стать врачо́м.",
+    "alt": [
+     "Я хочу́ быть врачо́м.",
+     "Хочу́ стать врачо́м.",
+     "Хочу́ быть врачо́м.",
+     "Я врачо́м хочу́ стать.",
+     "Я врачо́м хочу́ быть."
+    ],
+    "why": "хочу́ стать yoki хочу́ быть, ikkalasi ham to'g'ri. Keyin врачо́м."
+   }
+  }
+ ],
+ "sets": [
+  "Kasblar",
+  "Asbob va mashg'ulot (с siz)",
+  "Nima bilan yeymiz?",
+  "Kim bilan?"
+ ],
+ "words": [
+  {
+   "ru": "профе́ссия",
+   "uz": "kasb",
+   "g": "f",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Врач — хоро́шая профе́ссия.",
+    "uz": "Shifokor yaxshi kasb."
+   }
+  },
+  {
+   "ru": "стать",
+   "uz": "bo'lmoq (biror kasb egasi)",
+   "g": "v",
+   "form": "хочу́ стать",
+   "set": 1,
+   "ex": {
+    "ru": "Я хочу́ стать врач{о́м}.",
+    "uz": "Men shifokor bo'lmoqchiman."
+   }
+  },
+  {
+   "ru": "по́вар",
+   "uz": "oshpaz",
+   "g": "m",
+   "form": "рабо́таю по́вар{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Он рабо́тает по́вар{ом} в рестора́не.",
+    "uz": "U restoranda oshpaz bo'lib ishlaydi."
+   }
+  },
+  {
+   "ru": "медсестра́",
+   "uz": "hamshira",
+   "g": "f",
+   "form": "рабо́таю медсестр{о́й}",
+   "set": 1,
+   "ex": {
+    "ru": "Она́ рабо́тает медсестр{о́й}.",
+    "uz": "U hamshira bo'lib ishlaydi."
+   }
+  },
+  {
+   "ru": "юри́ст",
+   "uz": "yurist",
+   "g": "m",
+   "form": "рабо́таю юри́ст{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Мой брат хо́чет быть юри́ст{ом}.",
+    "uz": "Akam yurist bo'lmoqchi."
+   }
+  },
+  {
+   "ru": "программи́ст",
+   "uz": "dasturchi",
+   "g": "m",
+   "form": "рабо́таю программи́ст{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Мой друг рабо́тает программи́ст{ом}.",
+    "uz": "Do'stim dasturchi bo'lib ishlaydi."
+   }
+  },
+  {
+   "ru": "журнали́ст",
+   "uz": "jurnalist",
+   "g": "m",
+   "form": "рабо́таю журнали́ст{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Ра́ньше он был журнали́ст{ом}.",
+    "uz": "Oldin u jurnalist bo'lgan."
+   }
+  },
+  {
+   "ru": "парикма́хер",
+   "uz": "sartarosh",
+   "g": "m",
+   "form": "рабо́таю парикма́хер{ом}",
+   "set": 1,
+   "ex": {
+    "ru": "Моя́ сосе́дка рабо́тает парикма́хер{ом}.",
+    "uz": "Qo'shnim sartarosh bo'lib ishlaydi. (Ayol haqida ham shu so'z)"
+   }
+  },
+  {
+   "ru": "каранда́ш",
+   "uz": "qalam",
+   "g": "m",
+   "form": "карандаш{о́м}",
+   "set": 2,
+   "ex": {
+    "ru": "Де́ти рису́ют карандаш{о́м}.",
+    "uz": "Bolalar qalam bilan rasm chizyapti."
+   }
+  },
+  {
+   "ru": "ви́лка",
+   "uz": "vilka, sanchqi",
+   "g": "f",
+   "form": "ви́лк{ой}",
+   "set": 2,
+   "ex": {
+    "ru": "Я ем ры́бу ви́лк{ой}.",
+    "uz": "Men baliqni vilka bilan yeyman."
+   }
+  },
+  {
+   "ru": "мы́ло",
+   "uz": "sovun",
+   "g": "n",
+   "form": "мы́л{ом}",
+   "set": 2,
+   "ex": {
+    "ru": "Где мы́ло? Вот оно́.",
+    "uz": "Sovun qani? Mana u."
+   }
+  },
+  {
+   "ru": "ре́зать",
+   "uz": "kesmoq",
+   "g": "v",
+   "form": "я ре́жу, он ре́жет",
+   "set": 2,
+   "ex": {
+    "ru": "Ма́ма ре́жет хлеб нож{о́м}.",
+    "uz": "Onam nonni pichoq bilan kesyapti."
+   }
+  },
+  {
+   "ru": "нали́чные",
+   "uz": "naqd pul (“naqd pul bilan” = нали́чными, tayyor yodlang)",
+   "g": "pl",
+   "form": "нали́чн{ыми}",
+   "set": 2,
+   "ex": {
+    "ru": "Мо́жно заплати́ть нали́чн{ыми}?",
+    "uz": "Naqd pul bilan to'lasa bo'ladimi?"
+   }
+  },
+  {
+   "ru": "занима́ться",
+   "uz": "shug'ullanmoq (shakllarini tayyor yodlang)",
+   "g": "v",
+   "form": "я занима́юсь, он занима́ется",
+   "set": 2,
+   "ex": {
+    "ru": "Я занима́юсь спо́рт{ом}.",
+    "uz": "Men sport bilan shug'ullanaman."
+   }
+  },
+  {
+   "ru": "спорт",
+   "uz": "sport",
+   "g": "m",
+   "form": "спо́рт{ом}",
+   "set": 2,
+   "ex": {
+    "ru": "Брат лю́бит спорт.",
+    "uz": "Akam sportni yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "мёд",
+   "uz": "asal",
+   "g": "m",
+   "form": "[с] мёд{ом}",
+   "set": 3,
+   "ex": {
+    "ru": "У́тром я пью чай [с] мёд{ом}.",
+    "uz": "Ertalab men asal bilan choy ichaman."
+   }
+  },
+  {
+   "ru": "варе́нье",
+   "uz": "murabbo",
+   "g": "n",
+   "form": "[с] варе́нь{ем}",
+   "set": 3,
+   "ex": {
+    "ru": "Де́ти едя́т хлеб [с] варе́нь{ем}.",
+    "uz": "Bolalar murabbo bilan non yeyapti."
+   }
+  },
+  {
+   "ru": "смета́на",
+   "uz": "smetana",
+   "g": "f",
+   "form": "[со] смета́н{ой}",
+   "set": 3,
+   "ex": {
+    "ru": "Я люблю́ борщ [со] смета́н{ой}.",
+    "uz": "Men smetanali borshni yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "лук",
+   "uz": "piyoz",
+   "g": "m",
+   "form": "[с] лу́к{ом}",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно шашлы́к [с] лу́к{ом}?",
+    "uz": "Piyozli kabob mumkinmi?"
+   }
+  },
+  {
+   "ru": "колбаса́",
+   "uz": "kolbasa",
+   "g": "f",
+   "form": "[с] колбас{о́й}",
+   "set": 3,
+   "ex": {
+    "ru": "Я ем хлеб [с] колбас{о́й}.",
+    "uz": "Men kolbasa bilan non yeyapman."
+   }
+  },
+  {
+   "ru": "бутербро́д",
+   "uz": "buterbrod",
+   "g": "m",
+   "form": "бутербро́д [с] сы́р{ом}",
+   "set": 3,
+   "ex": {
+    "ru": "У́тром я ем бутербро́д [с] сы́р{ом}.",
+    "uz": "Ertalab men pishloqli buterbrod yeyman."
+   }
+  },
+  {
+   "ru": "пиро́г",
+   "uz": "pirog",
+   "g": "m",
+   "form": "пиро́г [с] мя́с{ом}",
+   "set": 3,
+   "ex": {
+    "ru": "Ба́бушка гото́вит пиро́г [с] мя́с{ом}.",
+    "uz": "Buvim go'shtli pirog pishiryapti."
+   }
+  },
+  {
+   "ru": "дружи́ть",
+   "uz": "do'st bo'lmoq",
+   "g": "v",
+   "form": "я дружу́, он дру́жит",
+   "set": 4,
+   "ex": {
+    "ru": "Мой сын дру́жит [с] однокла́ссник{ом}.",
+    "uz": "O'g'lim sinfdoshi bilan do'st."
+   }
+  },
+  {
+   "ru": "обща́ться",
+   "uz": "muloqot qilmoq (shakllarini tayyor yodlang)",
+   "g": "v",
+   "form": "я обща́юсь, он обща́ется",
+   "set": 4,
+   "ex": {
+    "ru": "Я ча́сто обща́юсь [с] бра́т{ом}.",
+    "uz": "Men akam bilan tez-tez muloqot qilaman."
+   }
+  },
+  {
+   "ru": "с друзья́ми",
+   "uz": "do'stlar bilan (tayyor ibora)",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Ве́чером мы гуля́ем [с] друзь{я́ми}.",
+    "uz": "Kechqurun do'stlarimiz bilan sayr qilamiz."
+   }
+  },
+  {
+   "ru": "однокла́ссник",
+   "uz": "sinfdosh",
+   "g": "m",
+   "form": "[с] однокла́ссник{ом}",
+   "set": 4,
+   "ex": {
+    "ru": "Вчера́ я разгова́ривал [с] однокла́ссник{ом}.",
+    "uz": "Kecha men sinfdoshim bilan gaplashdim."
+   }
+  },
+  {
+   "ru": "шути́ть",
+   "uz": "hazillashmoq",
+   "g": "v",
+   "form": "я шучу́, он шу́тит",
+   "set": 4,
+   "ex": {
+    "ru": "Он ча́сто шу́тит [с] колле́г{ой}.",
+    "uz": "U hamkasbi bilan tez-tez hazillashadi."
+   }
+  },
+  {
+   "ru": "кома́нда",
+   "uz": "jamoa",
+   "g": "f",
+   "form": "[с] кома́нд{ой}",
+   "set": 4,
+   "ex": {
+    "ru": "Наш тре́нер сейча́с [с] кома́нд{ой}.",
+    "uz": "Murabbiyimiz hozir jamoa bilan."
+   }
+  },
+  {
+   "ru": "тре́нер",
+   "uz": "murabbiy",
+   "g": "m",
+   "form": "[с] тре́нер{ом}",
+   "set": 4,
+   "ex": {
+    "ru": "Она́ бе́гает [с] тре́нер{ом}.",
+    "uz": "U murabbiy bilan yuguradi."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qaysi shakl to'g'ri?",
+   "desc": "So'zning lug'atdagi oxirgi harfini va “bilan” ning ma'nosini o'ylang.",
+   "items": [
+    {
+     "q": "Я живу́ с ___.",
+     "opts": [
+      "жена́",
+      "жено́й",
+      "жено́м"
+     ],
+     "a": 1,
+     "why": "жена́ -а bilan tugaydi: с жено́й."
+    },
+    {
+     "q": "Он ка́ждый день обща́ется с ___.",
+     "opts": [
+      "дире́ктор",
+      "дире́ктора",
+      "дире́ктором"
+     ],
+     "a": 2,
+     "why": "Undosh bilan tugagan: с дире́ктором."
+    },
+    {
+     "q": "Я ем сала́т ___.",
+     "opts": [
+      "ви́лкой",
+      "с ви́лкой"
+     ],
+     "a": 0,
+     "why": "Vilka asbob: с yo'q."
+    },
+    {
+     "q": "А́нна пьёт ко́фе ___ молока́.",
+     "opts": [
+      "с",
+      "без"
+     ],
+     "a": 1,
+     "why": "молока́ shakli без bilan keladi. С bo'lsa молоко́м bo'lardi."
+    },
+    {
+     "q": "Мой друг хо́чет стать ___.",
+     "opts": [
+      "журнали́стом",
+      "журнали́ст",
+      "с журнали́стом"
+     ],
+     "a": 0,
+     "why": "стать dan keyin kasb -ом oladi, с siz."
+    },
+    {
+     "q": "Али́, мо́жно мне ___?",
+     "opts": [
+      "с ты",
+      "с тебя́",
+      "с тобо́й"
+     ],
+     "a": 2,
+     "why": "ты → с тобо́й."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "О́льга гуля́ет с му́ж___.",
+     "a": "ем",
+     "full": "О́льга гуля́ет с му́жем.",
+     "why": "ж dan keyin urg'usiz -ем yoziladi: с му́жем."
+    },
+    {
+     "q": "Я люблю́ пиро́г с ры́б___.",
+     "a": "ой",
+     "full": "Я люблю́ пиро́г с ры́бой.",
+     "why": "ры́ба → с ры́бой."
+    },
+    {
+     "q": "Мой брат рабо́тает парикма́хер___.",
+     "a": "ом",
+     "full": "Мой брат рабо́тает парикма́хером.",
+     "why": "Kim bo'lib ishlaydi? Kasb + -ом, с siz."
+    },
+    {
+     "q": "Мо́жно сала́т без лу́к___?",
+     "a": "а",
+     "full": "Мо́жно сала́т без лу́ка?",
+     "why": "без dan keyin -а: без лу́ка."
+    },
+    {
+     "q": "Она́ рабо́тает медсестр___.",
+     "a": "о́й",
+     "full": "Она́ рабо́тает медсестро́й.",
+     "why": "медсестра́ -а bilan tugaydi: медсестро́й, urg'u oxirida."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Qavsdagi so'zni to'g'ri shaklga qo'yib, gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Я гуля́ю. (соба́ка) → Я гуля́ю ...",
+     "uz": "Men itim bilan sayr qilaman.",
+     "a": "Я гуля́ю с соба́кой.",
+     "alt": [
+      "Гуля́ю с соба́кой.",
+      "Я с соба́кой гуля́ю.",
+      "Я гуля́ю со свое́й соба́кой."
+     ],
+     "why": "It sherik: с + -ой."
+    },
+    {
+     "q": "Я врач. → Я рабо́таю ...",
+     "uz": "Men shifokor bo'lib ishlayman.",
+     "a": "Я рабо́таю врачо́м.",
+     "alt": [
+      "Рабо́таю врачо́м.",
+      "Я врачо́м рабо́таю."
+     ],
+     "why": "рабо́таю qo'shilsa, врач → врачо́м."
+    },
+    {
+     "q": "Чай с мёдом. → Чай без ...",
+     "uz": "Asalsiz choy.",
+     "a": "Чай без мёда.",
+     "alt": [
+      "Без мёда.",
+      "Чай без мёда, пожа́луйста."
+     ],
+     "why": "с мёдом, lekin без мёда."
+    },
+    {
+     "q": "Он рабо́тает води́телем. → Ра́ньше он был ...",
+     "uz": "Oldin u haydovchi bo'lgan.",
+     "a": "Ра́ньше он был води́телем.",
+     "alt": [
+      "Он ра́ньше был води́телем.",
+      "Он был води́телем ра́ньше.",
+      "Ра́ньше он рабо́тал води́телем.",
+      "Он ра́ньше рабо́тал води́телем.",
+      "Ра́ньше был води́телем."
+     ],
+     "why": "был dan keyin ham -ем: води́телем."
+    },
+    {
+     "q": "Мы говори́м с А́нной. → Мы говори́м с ...",
+     "uz": "Biz u (ayol) bilan gaplashyapmiz.",
+     "a": "Мы говори́м с ней.",
+     "alt": [
+      "Мы с ней говори́м.",
+      "Говори́м с ней.",
+      "Мы разгова́риваем с ней.",
+      "С ней говори́м."
+     ],
+     "why": "А́нна = она́ → с ней."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz kim bo'lib ishlaysiz?",
+     "a": "Кем вы рабо́таете?",
+     "alt": [
+      "Вы кем рабо́таете?",
+      "А кем вы рабо́таете?"
+     ],
+     "why": "“Kim bo'lib?” = кем? С kerak emas.",
+     "extra": [
+      "с"
+     ]
+    },
+    {
+     "uz": "Men ular bilan uydaman.",
+     "a": "Я до́ма с ни́ми.",
+     "alt": [
+      "Я с ни́ми до́ма.",
+      "До́ма я с ни́ми.",
+      "С ни́ми я до́ма."
+     ],
+     "why": "они́ → с ни́ми.",
+     "extra": [
+      "они́"
+     ]
+    },
+    {
+     "uz": "Karta bilan to'lasa bo'ladimi?",
+     "a": "Мо́жно заплати́ть ка́ртой?",
+     "alt": [
+      "Ка́ртой мо́жно заплати́ть?",
+      "Мо́жно ка́ртой заплати́ть?",
+      "Заплати́ть ка́ртой мо́жно?",
+      "Заплати́ть мо́жно ка́ртой?"
+     ],
+     "why": "Karta asbob: ка́ртой, с siz.",
+     "extra": [
+      "ка́рта"
+     ]
+    },
+    {
+     "uz": "Do'stim ikkimiz muzeyda edik.",
+     "a": "Мы с дру́гом бы́ли в музе́е.",
+     "alt": [
+      "Мы бы́ли в музе́е с дру́гом.",
+      "Мы бы́ли с дру́гом в музе́е.",
+      "В музе́е мы бы́ли с дру́гом.",
+      "Мы с дру́гом в музе́е бы́ли.",
+      "С дру́гом мы бы́ли в музе́е."
+     ],
+     "why": "Ikkimiz = мы с дру́гом, shuning uchun fe'l ko'plikda: бы́ли.",
+     "extra": [
+      "был"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing. So'z oxirini diqqat bilan eshiting.",
+   "items": [
+    {
+     "a": "Она́ живёт с сестро́й.",
+     "uz": "U opasi bilan yashaydi.",
+     "alt": []
+    },
+    {
+     "a": "Бутербро́д с колбасо́й, пожа́луйста.",
+     "uz": "Kolbasali buterbrod, iltimos.",
+     "alt": []
+    },
+    {
+     "a": "Он рабо́тает со мной.",
+     "uz": "U men bilan ishlaydi.",
+     "alt": []
+    },
+    {
+     "a": "Вы пла́тите нали́чными?",
+     "uz": "Naqd pul bilan to'laysizmi?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men onam bilan yashayman.",
+     "a": "Я живу́ с ма́мой.",
+     "alt": [
+      "Живу́ с ма́мой.",
+      "Я с ма́мой живу́.",
+      "Я живу́ с мое́й ма́мой.",
+      "Я живу́ со свое́й ма́мой."
+     ],
+     "why": "ма́ма → с ма́мой."
+    },
+    {
+     "uz": "Sutli qahva, iltimos.",
+     "a": "Ко́фе с молоко́м, пожа́луйста.",
+     "alt": [
+      "Мне ко́фе с молоко́м, пожа́луйста.",
+      "Ко́фе, пожа́луйста, с молоко́м.",
+      "Мне, пожа́луйста, ко́фе с молоко́м.",
+      "Пожа́луйста, ко́фе с молоко́м.",
+      "Мо́жно ко́фе с молоко́м?",
+      "Да́йте, пожа́луйста, ко́фе с молоко́м.",
+      "Мо́жно ко́фе с молоко́м, пожа́луйста?"
+     ],
+     "why": "молоко́ → с молоко́м, urg'u oxirida."
+    },
+    {
+     "uz": "Men sport bilan shug'ullanaman.",
+     "a": "Я занима́юсь спо́ртом.",
+     "alt": [
+      "Занима́юсь спо́ртом.",
+      "Я спо́ртом занима́юсь."
+     ],
+     "why": "занима́ться dan keyin с qo'yilmaydi: спо́ртом."
+    },
+    {
+     "uz": "Sen kim bilan gaplashding?",
+     "a": "С кем ты разгова́ривал?",
+     "alt": [
+      "С кем ты разгова́ривала?",
+      "С кем ты говори́л?",
+      "С кем ты говори́ла?",
+      "Ты с кем разгова́ривал?",
+      "Ты с кем разгова́ривала?",
+      "Ты с кем говори́л?",
+      "Ты с кем говори́ла?",
+      "С кем разгова́ривал?",
+      "С кем разгова́ривала?",
+      "С кем говори́л?",
+      "С кем говори́ла?",
+      "А с кем ты разгова́ривал?",
+      "А с кем ты разгова́ривала?"
+     ],
+     "why": "“Kim bilan?” = с кем? С savol so'zi oldida turadi. Erkakdan so'rasangiz -л, ayoldan so'rasangiz -ла."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-20-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Menda qalam bor.",
+     "a": "У меня́ есть каранда́ш.",
+     "alt": [
+      "Есть у меня́ каранда́ш.",
+      "Каранда́ш у меня́ есть."
+     ],
+     "why": "9-dars: у меня́ есть. Bor narsa o'zgarmaydi: каранда́ш."
+    },
+    {
+     "uz": "Men murabboni yaxshi ko'raman.",
+     "a": "Я люблю́ варе́нье.",
+     "alt": [
+      "Люблю́ варе́нье.",
+      "Я варе́нье люблю́.",
+      "Я о́чень люблю́ варе́нье."
+     ],
+     "why": "7-dars: варе́нье o'rta jinsda, “-ni” ma'nosida o'zgarmaydi."
+    },
+    {
+     "uz": "Bizning murabbiy Samarqandda yashaydi.",
+     "a": "Наш тре́нер живёт в Самарка́нде.",
+     "alt": [
+      "Наш тре́нер в Самарка́нде живёт.",
+      "В Самарка́нде живёт наш тре́нер."
+     ],
+     "why": "6-dars: в Самарка́нде."
+    },
+    {
+     "uz": "Menga vilka kerak.",
+     "a": "Мне нужна́ ви́лка.",
+     "alt": [
+      "Нужна́ ви́лка.",
+      "Ви́лка мне нужна́.",
+      "Мне ви́лка нужна́."
+     ],
+     "why": "20-dars: мне нужна́. ви́лка = она́, shuning uchun нужна́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я гуля́ю.",
+     "uz": "Men sayr qilaman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я гуля́ю [с] сестр{о́й}.",
+     "uz": "Men opam bilan sayr qilaman.",
+     "add": "kim bilan?",
+     "alt": [
+      "Я с сестро́й гуля́ю.",
+      "Гуля́ю с сестро́й."
+     ]
+    },
+    {
+     "ru": "Ве́чером я гуля́ю [с] сестр{о́й}.",
+     "uz": "Kechqurun men opam bilan sayr qilaman.",
+     "add": "qachon?",
+     "alt": [
+      "Я ве́чером гуля́ю с сестро́й.",
+      "Я гуля́ю с сестро́й ве́чером.",
+      "Я гуля́ю ве́чером с сестро́й.",
+      "Ве́чером я с сестро́й гуля́ю.",
+      "Ве́чером гуля́ю с сестро́й."
+     ]
+    },
+    {
+     "ru": "Ве́чером я гуля́ю [с] сестр{о́й} в па́рке.",
+     "uz": "Kechqurun men opam bilan parkda sayr qilaman.",
+     "add": "qayerda?",
+     "alt": [
+      "Ве́чером я гуля́ю в па́рке с сестро́й.",
+      "Я ве́чером гуля́ю с сестро́й в па́рке.",
+      "Я ве́чером гуля́ю в па́рке с сестро́й.",
+      "Я гуля́ю с сестро́й в па́рке ве́чером.",
+      "Я гуля́ю в па́рке с сестро́й ве́чером.",
+      "Ве́чером я с сестро́й гуля́ю в па́рке.",
+      "Ве́чером гуля́ю с сестро́й в па́рке.",
+      "Ве́чером гуля́ю в па́рке с сестро́й."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Он рабо́тает.",
+     "uz": "U ishlaydi.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Он рабо́тает по́вар{ом}.",
+     "uz": "U oshpaz bo'lib ishlaydi.",
+     "add": "kim bo'lib?",
+     "alt": [
+      "Он по́варом рабо́тает.",
+      "Рабо́тает по́варом."
+     ]
+    },
+    {
+     "ru": "Он рабо́тает по́вар{ом} в рестора́не.",
+     "uz": "U restoranda oshpaz bo'lib ishlaydi.",
+     "add": "qayerda?",
+     "alt": [
+      "Он рабо́тает в рестора́не по́варом.",
+      "Он в рестора́не рабо́тает по́варом.",
+      "В рестора́не он рабо́тает по́варом.",
+      "Рабо́тает по́варом в рестора́не."
+     ]
+    },
+    {
+     "ru": "Он рабо́тает по́вар{ом} в рестора́не, а ра́ньше был води́тел{ем}.",
+     "uz": "U restoranda oshpaz bo'lib ishlaydi, oldin esa haydovchi bo'lgan.",
+     "add": "oldin-chi? (oldin esa = а ра́ньше)",
+     "alt": [
+      "Он рабо́тает по́варом в рестора́не, а ра́ньше он был води́телем.",
+      "Он рабо́тает по́варом в рестора́не, а ра́ньше рабо́тал води́телем.",
+      "Он рабо́тает по́варом в рестора́не, а ра́ньше он рабо́тал води́телем.",
+      "Он рабо́тает в рестора́не по́варом, а ра́ньше был води́телем.",
+      "Он рабо́тает в рестора́не по́варом, а ра́ньше он был води́телем.",
+      "Он рабо́тает в рестора́не по́варом, а ра́ньше рабо́тал води́телем.",
+      "Он рабо́тает в рестора́не по́варом, а ра́ньше он рабо́тал води́телем."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я пью чай.",
+     "uz": "Men choy ichaman.",
+     "add": "kim? nima ichadi?",
+     "alt": [
+      "Пью чай.",
+      "Я чай пью."
+     ]
+    },
+    {
+     "ru": "Я пью чай [с] мёд{ом}.",
+     "uz": "Men asal bilan choy ichaman.",
+     "add": "nima bilan?",
+     "alt": [
+      "Пью чай с мёдом.",
+      "Я чай пью с мёдом.",
+      "Я чай с мёдом пью."
+     ]
+    },
+    {
+     "ru": "Я пью чай [с] мёд{ом}, но [без] са́хар{а}.",
+     "uz": "Men choyni asal bilan, lekin shakarsiz ichaman.",
+     "add": "nimasiz? (lekin = но)",
+     "alt": [
+      "Я пью чай с мёдом, без са́хара.",
+      "Пью чай с мёдом, но без са́хара.",
+      "Я пью чай без са́хара, но с мёдом.",
+      "Я пью чай с мёдом и без са́хара."
+     ]
+    },
+    {
+     "ru": "У́тром я пью чай [с] мёд{ом}, но [без] са́хар{а}.",
+     "uz": "Ertalab men choyni asal bilan, lekin shakarsiz ichaman.",
+     "add": "qachon?",
+     "alt": [
+      "Я у́тром пью чай с мёдом, но без са́хара.",
+      "У́тром я пью чай без са́хара, но с мёдом.",
+      "У́тром пью чай с мёдом, но без са́хара.",
+      "У́тром я пью чай с мёдом, без са́хара.",
+      "У́тром я пью чай с мёдом и без са́хара.",
+      "Я пью чай у́тром с мёдом, но без са́хара."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "С кем вы живёте?",
+   "uz": "Siz kim bilan yashaysiz?",
+   "frame": "Я живу́ с ___.",
+   "hints": [
+    "семьёй",
+    "жено́й",
+    "му́жем",
+    "ма́мой"
+   ],
+   "must": [
+    "жив"
+   ]
+  },
+  {
+   "ask": "Кем вы рабо́таете?",
+   "uz": "Siz kim bo'lib ishlaysiz?",
+   "frame": "Я рабо́таю ___.",
+   "hints": [
+    "по́варом",
+    "учи́телем",
+    "программи́стом",
+    "врачо́м"
+   ],
+   "must": [
+    "работ"
+   ]
+  },
+  {
+   "ask": "Кем вы хоте́ли стать в де́тстве?",
+   "uz": "Bolalikda kim bo'lmoqchi edingiz?",
+   "frame": "В де́тстве я ___.",
+   "hints": [
+    "хоте́л стать врачо́м",
+    "хоте́ла стать врачо́м",
+    "хоте́л стать журнали́стом",
+    "хоте́ла стать журнали́стом"
+   ],
+   "must": [
+    "хотел"
+   ]
+  },
+  {
+   "ask": "Вы пьёте чай с са́харом?",
+   "uz": "Choyni shakar bilan ichasizmi?",
+   "frame": "Я пью чай ___.",
+   "hints": [
+    "с са́харом",
+    "без са́хара",
+    "с мёдом",
+    "с лимо́ном"
+   ],
+   "must": [
+    "пью"
+   ]
+  },
+  {
+   "ask": "С кем вы обы́чно отдыха́ете?",
+   "uz": "Odatda kim bilan dam olasiz?",
+   "frame": "Обы́чно я отдыха́ю с ___.",
+   "hints": [
+    "друзья́ми",
+    "сестро́й",
+    "дру́гом",
+    "подру́гой"
+   ],
+   "must": [
+    "отдыха"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Kafeda eski sinfdoshingiz Rustamni uchratdingiz. Rustam xotini bilan kelgan.",
+  "you": "Siz: do'stingiz bilan keldingiz, dasturchi bo'lib ishlaysiz.",
+  "bot": "Руста́м, sinfdoshingiz",
+  "turns": [
+   {
+    "bot": "Приве́т! Как дела́? Ты с кем?",
+    "botUz": "Salom! Ishlar qalay? Kim bilansan?",
+    "task": "Salomlashing va do'stingiz bilan ekaningizni ayting.",
+    "a": "Приве́т! Я с дру́гом.",
+    "alt": [
+     "Приве́т! Я здесь с дру́гом.",
+     "Я здесь с дру́гом.",
+     "Я с дру́гом.",
+     "С дру́гом.",
+     "Приве́т! С дру́гом.",
+     "Приве́т! Хорошо́! Я с дру́гом.",
+     "Приве́т! Хорошо́! Я здесь с дру́гом.",
+     "Приве́т! Я с подру́гой.",
+     "Я с подру́гой.",
+     "Приве́т! Хорошо́, спаси́бо! Я с дру́гом."
+    ],
+    "keys": [
+     "друг|подруг"
+    ]
+   },
+   {
+    "bot": "А я здесь с жено́й. Кем ты сейча́с рабо́таешь?",
+    "botUz": "Men esa xotinim bilanman. Hozir kim bo'lib ishlaysan?",
+    "task": "Dasturchi bo'lib ishlashingizni ayting.",
+    "a": "Я рабо́таю программи́стом.",
+    "alt": [
+     "Программи́стом.",
+     "Рабо́таю программи́стом.",
+     "Сейча́с я рабо́таю программи́стом.",
+     "Я сейча́с рабо́таю программи́стом.",
+     "Я программи́ст."
+    ],
+    "keys": [
+     "программист"
+    ]
+   },
+   {
+    "bot": "Как интере́сно! А я рабо́таю по́варом.",
+    "botUz": "Qanday qiziq! Men esa oshpaz bo'lib ishlayman.",
+    "task": "Rustamdan oldin kim bo'lib ishlaganini so'rang.",
+    "a": "А кем ты рабо́тал ра́ньше?",
+    "alt": [
+     "А кем ты ра́ньше рабо́тал?",
+     "Кем ты ра́ньше рабо́тал?",
+     "Кем ты рабо́тал ра́ньше?",
+     "А кем ты был ра́ньше?",
+     "Кем ты был ра́ньше?",
+     "А ра́ньше кем ты рабо́тал?",
+     "Ра́ньше кем ты рабо́тал?",
+     "А ра́ньше ты кем рабо́тал?",
+     "А кем ра́ньше рабо́тал?",
+     "Кем ра́ньше рабо́тал?"
+    ],
+    "keys": [
+     "кем",
+     "раньше"
+    ]
+   },
+   {
+    "bot": "Ра́ньше я был води́телем. А вот и чай! Ты пьёшь с са́харом?",
+    "botUz": "Oldin haydovchi bo'lganman. Mana choy! Shakar bilan ichasanmi?",
+    "task": "“Yo'q” deng va shakarsiz ichishingizni ayting.",
+    "a": "Нет, я пью без са́хара.",
+    "alt": [
+     "Нет, без са́хара.",
+     "Нет, я пью чай без са́хара.",
+     "Без са́хара.",
+     "Без са́хара, пожа́луйста.",
+     "Нет, пью без са́хара.",
+     "Нет, спаси́бо, без са́хара.",
+     "Нет, без са́хара, пожа́луйста.",
+     "Нет, спаси́бо, я пью без са́хара."
+    ],
+    "keys": [
+     "без",
+     "сахар"
+    ]
+   },
+   {
+    "bot": "А я люблю́ с мёдом. А твой друг то́же программи́ст?",
+    "botUz": "Men asal bilan yaxshi ko'raman. Do'sting ham dasturchimi?",
+    "task": "“Ha” deng va u siz bilan ishlashini ayting.",
+    "a": "Да, он рабо́тает со мной.",
+    "alt": [
+     "Он то́же рабо́тает со мной.",
+     "Да, он то́же рабо́тает со мной.",
+     "Да, мой друг рабо́тает со мной.",
+     "Да, он со мной рабо́тает.",
+     "Да, рабо́тает со мной.",
+     "Да, он рабо́тает со мной в о́фисе.",
+     "Да, он программи́ст, он рабо́тает со мной."
+    ],
+    "keys": [
+     "мной"
+    ]
+   },
+   {
+    "bot": "Хорошо́! Ве́чером мы с жено́й идём в теа́тр. Ты идёшь с на́ми?",
+    "botUz": "Yaxshi! Kechqurun xotinim ikkimiz teatrga boramiz. Biz bilan borasanmi?",
+    "task": "Xursand bo'lib rozi bo'ling: ular bilan borasiz.",
+    "a": "Да, я иду́ с ва́ми!",
+    "alt": [
+     "Да, с удово́льствием!",
+     "С удово́льствием!",
+     "Да, иду́ с ва́ми!",
+     "Да, коне́чно, я иду́ с ва́ми!",
+     "Коне́чно, я иду́ с ва́ми!",
+     "Да, я иду́ с ва́ми, с удово́льствием!",
+     "Я иду́ с ва́ми!",
+     "Да, я с ва́ми!",
+     "Я с ва́ми!",
+     "Да, мы идём с ва́ми!",
+     "Да, коне́чно, мы идём с ва́ми!"
+    ],
+    "keys": [
+     "вами|удовольств"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "O'zingiz haqingizda gapiring: kim bilan yashaysiz, kim bo'lib ishlaysiz, kim bilan dam olasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz va kim bilan yashashingiz",
+   "Kim bo'lib ishlaysiz, oldin kim edingiz yoki kim bo'lmoqchisiz",
+   "Ertalab nima yeysiz va ichasiz, nima bilan",
+   "Kim bilan dam olasiz, nima qilasiz",
+   "Suhbatdoshdan ham so'rang"
+  ],
+  "model": "Меня́ зову́т Руста́м. Я живу́ [с] жен{о́й} и [с] сы́н{ом}. Я рабо́таю по́вар{ом} в рестора́не. А ра́ньше я был води́тел{ем}. У́тром я пью чай [с] мёд{ом}, но [без] са́хар{а}, и ем бутербро́д [с] сы́р{ом}. Ве́чером я занима́юсь спо́рт{ом}. В суббо́ту мы [с] жен{о́й} гуля́ем в па́рке. Мой сын хо́чет стать врач{о́м}. А кем вы рабо́таете?",
+  "modelUz": "Ismim Rustam. Men xotinim va o'g'lim bilan yashayman. Restoranda oshpaz bo'lib ishlayman. Oldin esa haydovchi bo'lganman. Ertalab choyni asal bilan, lekin shakarsiz ichaman va pishloqli buterbrod yeyman. Kechqurun sport bilan shug'ullanaman. Shanba kuni xotinim ikkimiz parkda sayr qilamiz. O'g'lim shifokor bo'lmoqchi. Siz-chi, kim bo'lib ishlaysiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "“Bilan” deganda so'z oxiri ham o'zgardimi? “с жена́” emas, с жено́й.",
+   "Kasb va asbob oldida с qo'shilib ketmadimi? рабо́таю по́варом, пишу́ ру́чкой.",
+   "без dan keyin -а/-ы aytdingizmi? без са́хара."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Али́ разгова́ривает с ___.",
+   "opts": [
+    "нача́льник",
+    "нача́льником",
+    "нача́льника"
+   ],
+   "a": 1,
+   "why": "с + -ом: с нача́льником.",
+   "rule": 1
+  },
+  {
+   "q": "“Kim bilan?” ruscha qanday?",
+   "opts": [
+    "Кем?",
+    "Кто?",
+    "С кем?"
+   ],
+   "a": 2,
+   "why": "С кем? = kim bilan. Кем? esa “kim bo'lib?”.",
+   "rule": 1
+  },
+  {
+   "q": "Мади́на отдыха́ет с ___.",
+   "opts": [
+    "ба́бушкой",
+    "ба́бушком",
+    "ба́бушка"
+   ],
+   "a": 0,
+   "why": "ба́бушка → с ба́бушкой.",
+   "rule": 2
+  },
+  {
+   "q": "Э́то мой брат. Я живу́ с ___.",
+   "opts": [
+    "он",
+    "его́",
+    "ним"
+   ],
+   "a": 2,
+   "why": "он → с ним.",
+   "rule": 3
+  },
+  {
+   "q": "“Мы с А́нной рабо́таем здесь” nimani bildiradi?",
+   "opts": [
+    "Anna ikkimiz shu yerda ishlaymiz",
+    "Biz shu yerda Annani kutamiz",
+    "Anna shu yerda ishlamaydi"
+   ],
+   "a": 0,
+   "why": "Мы с А́нной = Anna ikkimiz.",
+   "rule": 4
+  },
+  {
+   "q": "Мне, пожа́луйста, пиро́г без ___.",
+   "opts": [
+    "мя́сом",
+    "мя́са",
+    "мя́со"
+   ],
+   "a": 1,
+   "why": "без + -а: без мя́са.",
+   "rule": 5
+  },
+  {
+   "q": "Qaysi gap to'g'ri?",
+   "opts": [
+    "Я ре́жу хлеб с ножо́м.",
+    "Я ре́жу хлеб нож.",
+    "Я ре́жу хлеб ножо́м."
+   ],
+   "a": 2,
+   "why": "Pichoq asbob: с yo'q, -ом bor.",
+   "rule": 6
+  },
+  {
+   "q": "“Men metroda boraman” qanday bo'ladi?",
+   "opts": [
+    "Я е́ду на метро́.",
+    "Я е́ду с метро́.",
+    "Я е́ду метро́м."
+   ],
+   "a": 0,
+   "why": "Ulov bilan на. Метро́ hech qachon o'zgarmaydi.",
+   "rule": 6
+  },
+  {
+   "q": "“Xolam hamshira bo'lib ishlaydi”: Моя́ тётя рабо́тает ___.",
+   "opts": [
+    "с медсестро́й",
+    "медсестро́й",
+    "медсестра́"
+   ],
+   "a": 1,
+   "why": "Kim bo'lib? С siz: медсестро́й.",
+   "rule": 7
+  },
+  {
+   "q": "Qaysi gap to'g'ri?",
+   "opts": [
+    "Я программи́стом.",
+    "Я рабо́таю программи́ст.",
+    "Я хочу́ стать программи́стом."
+   ],
+   "a": 2,
+   "why": "хочу́ стать + -ом. Fe'lsiz esa Я программи́ст bo'ladi.",
+   "rule": 7
+  }
+ ]
+}

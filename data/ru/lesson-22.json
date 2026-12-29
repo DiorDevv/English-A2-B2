@@ -1,0 +1,1797 @@
+{
+ "id": 22,
+ "level": "A1",
+ "title": "О рабо́те, потому́ что",
+ "uz": "Ish haqida, chunki",
+ "minutes": 45,
+ "goals": [
+  "Nima haqida o'ylayotganingizni va gaplashayotganingizni aytasiz",
+  "Fikringizni aytasiz va sababini tushuntirasiz: потому́ что, поэ́тому",
+  "Bahsda rozi bo'lasiz yoki muloyim e'tiroz bildirasiz"
+ ],
+ "intro": {
+  "scene": "Anna va Ali telefonda bahslashyapti: qayerda yashagan yaxshi, shahardami yoki qishloqdami?",
+  "lines": [
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А́нна, [о] чём ты ду́маешь?",
+    "uz": "Anna, nima haqida o'ylayapsan?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "[О] рабо́т{е}. А ещё в Москве́ о́чень шу́мно, и я пло́хо сплю.",
+    "uz": "Ish haqida. Yana Moskva juda shovqin, yomon uxlayapman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "[По-мо́ему], лу́чше жить в селе́. Там ти́хо!",
+    "uz": "Menimcha, qishloqda yashagan yaxshiroq. U yer tinch!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Я не согла́сна. В селе́ тру́дно жить, [потому́ что] там ма́ло рабо́ты.",
+    "uz": "Men rozi emasman. Qishloqda yashash qiyin, chunki u yerda ish kam."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Но там чи́стый во́здух, а э́то ва́жно!",
+    "uz": "Lekin u yerda havo toza, bu esa muhim!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Да, ты прав. [Когда́] я отдыха́ю в селе́, я хорошо́ сплю.",
+    "uz": "Ha, haqsan. Qishloqda dam olganimda yaxshi uxlayman."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Вот! А в го́роде про́бки. [Поэ́тому] я мечта́ю [о] до́м{е} в селе́.",
+    "uz": "Ana! Shaharda esa tirbandlik. Shuning uchun men qishloqdagi uy haqida orzu qilaman."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А я мечта́ю [об] о́тпуск{е}!",
+    "uz": "Men esa ta'til haqida orzu qilaman!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“О рабо́те”, “о до́ме”. “Haqida” deganda so'z oxirida nima turibdi?",
+    "opts": [
+     "-у",
+     "-ом",
+     "-е"
+    ],
+    "a": 2,
+    "why": "О dan keyin -е: о рабо́те, о до́ме. Bu 6-darsdagi на рабо́те, в до́ме bilan bir xil shakl."
+   },
+   {
+    "q": "Anna: “В селе́ тру́дно жить, потому́ что там ма́ло рабо́ты”. Sabab qaysi qismda aytildi?",
+    "opts": [
+     "потому́ что dan keyin",
+     "потому́ что dan oldin"
+    ],
+    "a": 0,
+    "why": "Avval fikr, keyin потому́ что va sabab. O'zbekcha “chunki” ham xuddi shunday ishlaydi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Haqida = о + -е",
+   "uzbek": {
+    "uz": "ish {haqida}",
+    "ru": "[о] рабо́т{е}",
+    "note": "“Haqida” so'zdan keyin turadi, о esa so'zdan oldin. Росси́я va жизнь kabi so'zlar bu yerda ham -и oladi: о Росси́и, о жи́зни."
+   },
+   "text": "Yangi shakl yodlash shart emas: bu 6-darsdagi “-da” shaklining o'zi, faqat в o'rniga о. В шко́ле maktabda, о шко́ле maktab haqida. Keyingi so'z а, о, у, э, и bilan boshlansa, aytish oson bo'lishi uchun об: об о́тпуске, об А́нне. Savol: О чём? (nima haqida?), О ком? (kim haqida?).",
+   "table": {
+    "head": [
+     "Lug'atda",
+     "Haqida"
+    ],
+    "rows": [
+     [
+      "брат",
+      "[о] бра́т{е}"
+     ],
+     [
+      "семья́",
+      "[о] семь{е́}"
+     ],
+     [
+      "о́тпуск",
+      "[об] о́тпуск{е}"
+     ],
+     [
+      "жизнь",
+      "[о] жи́зн{и}"
+     ],
+     [
+      "Росси́я",
+      "[о] Росси́{и}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я ду́маю [о] рабо́т{е}.",
+     "uz": "Men ish haqida o'ylayapman."
+    },
+    {
+     "ru": "Они́ говоря́т [о] поли́тик{е}.",
+     "uz": "Ular siyosat haqida gaplashyapti."
+    },
+    {
+     "ru": "[О] чём вы разгова́риваете?",
+     "uz": "Nima haqida suhbatlashyapsizlar?"
+    }
+   ],
+   "warn": "“о рабо́та” xato, so'z oxiri ham o'zgaradi: о рабо́те. “Я ду́маю рабо́ту” ham bo'lmaydi: o'ylamoq va gapirmoqdan keyin о kerak.",
+   "checks": [
+    {
+     "q": "Мы говори́м о ___.",
+     "opts": [
+      "пого́ду",
+      "пого́де",
+      "пого́да"
+     ],
+     "a": 1,
+     "why": "о + -е: о пого́де."
+    },
+    {
+     "q": "“Ta'til haqida” qanday bo'ladi?",
+     "opts": [
+      "об о́тпуске",
+      "о о́тпуске"
+     ],
+     "a": 0,
+     "why": "о́тпуск о bilan boshlanadi, shuning uchun об."
+    }
+   ],
+   "say": {
+    "uz": "Men oila haqida o'ylayapman.",
+    "a": "Я ду́маю о семье́.",
+    "alt": [
+     "Ду́маю о семье́.",
+     "Я о семье́ ду́маю.",
+     "О семье́ ду́маю.",
+     "Я сейча́с ду́маю о семье́.",
+     "Я ду́маю о мое́й семье́.",
+     "Я ду́маю о свое́й семье́."
+    ],
+    "why": "семья́ → о семье́."
+   }
+  },
+  {
+   "title": "Men haqimda, u haqida",
+   "uzbek": {
+    "uz": "men {haqimda}",
+    "ru": "[обо] мн{е}",
+    "note": "Faqat мне oldida обо aytiladi. Ikkalasi bitta so'zdek o'qiladi, urg'u oxirida, мне da."
+   },
+   "text": "Я, ты, он so'zlari “haqida” ma'nosida ham o'zgaradi, jadvaldan yodlang. Narsa haqida ham shunday: рабо́та = она́, demak о ней. “Bu haqda” esa об э́том.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Haqida"
+    ],
+    "rows": [
+     [
+      "я",
+      "[обо] мн{е}"
+     ],
+     [
+      "ты",
+      "[о] теб{е́}"
+     ],
+     [
+      "он / она́",
+      "[о] н{ём} / [о] н{ей}"
+     ],
+     [
+      "мы / вы",
+      "[о] н{ас} / [о] в{ас}"
+     ],
+     [
+      "они́",
+      "[о] н{их}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ты ду́маешь [обо] мн{е}?",
+     "uz": "Sen men haqimda o'ylaysanmi?"
+    },
+    {
+     "ru": "Мы говори́м [о] н{ём}.",
+     "uz": "Biz u haqida gaplashyapmiz. (erkak)"
+    },
+    {
+     "ru": "Я не хочу́ говори́ть [об] э́том.",
+     "uz": "Men bu haqda gapirishni xohlamayman."
+    }
+   ],
+   "warn": "“о я”, “о он” deyilmaydi: обо мне, о нём.",
+   "checks": [
+    {
+     "q": "Э́то моя́ сестра́. Я ча́сто ду́маю о ___.",
+     "opts": [
+      "нём",
+      "она́",
+      "ней"
+     ],
+     "a": 2,
+     "why": "сестра́ = она́: о ней."
+    },
+    {
+     "q": "Он расска́зывал ___.",
+     "opts": [
+      "обо мне",
+      "о мне"
+     ],
+     "a": 0,
+     "why": "мне oldida обо: обо мне."
+    }
+   ],
+   "say": {
+    "uz": "Men sen haqingda o'ylayapman.",
+    "a": "Я ду́маю о тебе́.",
+    "alt": [
+     "Ду́маю о тебе́.",
+     "Я о тебе́ ду́маю.",
+     "О тебе́ ду́маю.",
+     "Я сейча́с ду́маю о тебе́."
+    ],
+    "why": "ты → о тебе́."
+   }
+  },
+  {
+   "title": "Nega? Chunki...",
+   "uzbek": {
+    "uz": "..., {chunki} men ishdaman",
+    "ru": "..., [потому́ что] я на рабо́те",
+    "note": "“Chunki” va потому́ что bir joyda turadi: fikr bilan sabab orasida. Tez aytganda “patamushta” eshitiladi."
+   },
+   "text": "Avval nima bo'lganini aytasiz, keyin vergul, потому́ что va sabab. Gap tartibi o'zgarmaydi, xuddi o'zbekchadek. Sababni so'rash uchun Почему́? deysiz. Qisqa javobni to'g'ridan-to'g'ri Потому́ что... bilan boshlasa bo'ladi.",
+   "table": {
+    "head": [
+     "Nima?",
+     "Sabab"
+    ],
+    "rows": [
+     [
+      "Я до́ма,",
+      "[потому́ что] сего́дня выходно́й."
+     ],
+     [
+      "Она́ не идёт в кино́,",
+      "[потому́ что] у неё экза́мен."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я не пью ко́фе, [потому́ что] пло́хо сплю.",
+     "uz": "Men qahva ichmayman, chunki yomon uxlayman."
+    },
+    {
+     "ru": "Почему́ ты до́ма? — [Потому́ что] у меня́ боли́т голова́.",
+     "uz": "Nega uydasan? — Chunki boshim og'riyapti."
+    }
+   ],
+   "warn": "потому́ что ni gap oxiriga qo'ymang. “Bugun dam olish kuni bo'lgani uchun uydaman” desangiz ham ruschada avval natija: Я до́ма, потому́ что сего́дня выходно́й.",
+   "checks": [
+    {
+     "q": "Qaysi gap to'g'ri?",
+     "opts": [
+      "Я до́ма, у меня́ температу́ра потому́ что.",
+      "Я до́ма, потому́ что у меня́ температу́ра."
+     ],
+     "a": 1,
+     "why": "потому́ что sababdan oldin turadi."
+    },
+    {
+     "q": "___ ты не ешь? — Потому́ что не хочу́.",
+     "opts": [
+      "Почему́",
+      "Когда́",
+      "О чём"
+     ],
+     "a": 0,
+     "why": "Javob sabab haqida, demak savol Почему́?"
+    }
+   ],
+   "say": {
+    "uz": "Men uydaman, chunki bugun yakshanba.",
+    "a": "Я до́ма, потому́ что сего́дня воскресе́нье.",
+    "alt": [
+     "Я до́ма, потому́ что воскресе́нье сего́дня.",
+     "Я сего́дня до́ма, потому́ что воскресе́нье.",
+     "До́ма, потому́ что сего́дня воскресе́нье."
+    ],
+    "why": "Avval natija, keyin потому́ что va sabab."
+   }
+  },
+  {
+   "title": "Shuning uchun = поэ́тому",
+   "uzbek": {
+    "uz": "Bugun yakshanba, {shuning uchun} uydaman.",
+    "ru": "Сего́дня воскресе́нье, [поэ́тому] я до́ма.",
+    "note": "Tartib teskari: avval sabab, keyin natija."
+   },
+   "text": "Bitta fikrni ikki xil aytish mumkin. Natijadan boshlasangiz потому́ что (chunki), sababdan boshlasangiz поэ́тому (shuning uchun). O'zingizni tekshiring: поэ́тому dan keyin natija keladi.",
+   "table": {
+    "head": [
+     "Boshlanishi",
+     "Davomi"
+    ],
+    "rows": [
+     [
+      "Я не гуля́ю,",
+      "[потому́ что] на у́лице хо́лодно."
+     ],
+     [
+      "На у́лице хо́лодно,",
+      "[поэ́тому] я не гуля́ю."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "В го́роде про́бки, [поэ́тому] я е́зжу на метро́.",
+     "uz": "Shaharda tirbandlik, shuning uchun metroda yuraman."
+    },
+    {
+     "ru": "Она́ врач, [поэ́тому] мно́го зна́ет о здоро́вье.",
+     "uz": "U shifokor, shuning uchun sog'liq haqida ko'p biladi."
+    }
+   ],
+   "warn": "Ikkalasini almashtirmang: “Идёт дождь, потому́ что я до́ма” desangiz, siz uydaligingiz uchun yomg'ir yog'ayotgan bo'lib chiqadi.",
+   "checks": [
+    {
+     "q": "У меня́ за́втра экза́мен, ___ я сего́дня учу́ слова́.",
+     "opts": [
+      "потому́ что",
+      "поэ́тому"
+     ],
+     "a": 1,
+     "why": "Avval sabab (imtihon), keyin natija: поэ́тому."
+    },
+    {
+     "q": "Мы идём в парк, ___ там чи́стый во́здух.",
+     "opts": [
+      "потому́ что",
+      "поэ́тому",
+      "почему́"
+     ],
+     "a": 0,
+     "why": "Toza havo sabab, shuning uchun потому́ что."
+    }
+   ],
+   "say": {
+    "uz": "Mening mashinam yo'q, shuning uchun men avtobusda yuraman.",
+    "a": "У меня́ нет маши́ны, поэ́тому я е́зжу на авто́бусе.",
+    "alt": [
+     "У меня́ нет маши́ны, поэ́тому е́зжу на авто́бусе.",
+     "У меня́ нет маши́ны, поэ́тому я на авто́бусе е́зжу.",
+     "Маши́ны у меня́ нет, поэ́тому я е́зжу на авто́бусе."
+    ],
+    "why": "Avval sabab, keyin поэ́тому va natija. Doim qatnaysiz, shuning uchun е́зжу."
+   }
+  },
+  {
+   "title": "-ganda = когда́",
+   "uzbek": {
+    "uz": "Dam ol{ganimda}, kitob o'qiyman.",
+    "ru": "[Когда́] я отдыха́ю, я чита́ю.",
+    "note": "O'zbekchada -ganda fe'l ichida. Ruschada когда́ gap boshida, fe'l odatdagidek."
+   },
+   "text": "Когда́ faqat “qachon?” emas, u ikki gapni ham bog'laydi. Har ikki qism to'liq gap, orada vergul. Odatda ikkalasi bir zamonda: Когда́ я был студе́нтом, я жил в общежи́тии. Qismlar o'rnini almashtirsa ham bo'ladi: Я чита́ю, когда́ отдыха́ю.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ishlaganimda",
+      "[когда́] я рабо́таю"
+     ],
+     [
+      "ovqat pishirganingda",
+      "[когда́] ты гото́вишь"
+     ],
+     [
+      "Anna uyda bo'lganda",
+      "[когда́] А́нна до́ма"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Когда́] я гото́влю, я слу́шаю му́зыку.",
+     "uz": "Ovqat pishirganimda musiqa tinglayman."
+    },
+    {
+     "ru": "[Когда́] А́нна была́ студе́нткой, она́ мно́го чита́ла.",
+     "uz": "Anna talaba bo'lganda ko'p o'qigan."
+    },
+    {
+     "ru": "Я не люблю́, [когда́] шу́мно.",
+     "uz": "Shovqin bo'lganda yoqtirmayman."
+    }
+   ],
+   "warn": "“Когда́ я отдыха́ть” deyilmaydi. Fe'l odamga mos shaklda turadi: когда́ я отдыха́ю.",
+   "checks": [
+    {
+     "q": "Когда́ я ___, я не говорю́.",
+     "opts": [
+      "ем",
+      "есть"
+     ],
+     "a": 0,
+     "why": "Когда́ dan keyin fe'l odamga mos: я ем."
+    },
+    {
+     "q": "Когда́ мы жи́ли в селе́, мы мно́го ___.",
+     "opts": [
+      "гуля́ем",
+      "гуля́ть",
+      "гуля́ли"
+     ],
+     "a": 2,
+     "why": "Ikkala qism ham o'tgan zamonda: жи́ли, гуля́ли."
+    }
+   ],
+   "say": {
+    "uz": "Dam olganimda musiqa tinglayman.",
+    "a": "Когда́ я отдыха́ю, я слу́шаю му́зыку.",
+    "alt": [
+     "Когда́ я отдыха́ю, слу́шаю му́зыку.",
+     "Я слу́шаю му́зыку, когда́ отдыха́ю.",
+     "Я слу́шаю му́зыку, когда́ я отдыха́ю.",
+     "Когда́ отдыха́ю, я слу́шаю му́зыку.",
+     "Когда́ отдыха́ю, слу́шаю му́зыку."
+    ],
+    "why": "Ikkala qismda ham fe'l to'liq: отдыха́ю, слу́шаю."
+   }
+  },
+  {
+   "title": "Menimcha...: fikr aytamiz",
+   "uzbek": {
+    "uz": "Menimcha, bu qimmat. Bu qimmat {deb o'ylayman}.",
+    "ru": "[По-мо́ему], э́то до́рого. [Я ду́маю, что] э́то до́рого.",
+    "note": "O'zbekchada “deb o'ylayman” oxirida, ruschada Я ду́маю, что boshida."
+   },
+   "text": "По-мо́ему = menimcha, undan keyin oddiy gap keladi. Я ду́маю, что... ham shu ma'noda. Bu yerda что “nima” emas, u ikki gapni bog'laydi. Suhbatdoshdan fikrini so'rash uchun: Как вы ду́маете?",
+   "table": {
+    "head": [
+     "Vazifa",
+     "Ibora"
+    ],
+    "rows": [
+     [
+      "fikr aytish",
+      "[По-мо́ему], ..."
+     ],
+     [
+      "fikr aytish",
+      "[Я ду́маю, что] ..."
+     ],
+     [
+      "fikr so'rash",
+      "Как вы ду́маете?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[По-мо́ему], он прав.",
+     "uz": "Menimcha, u haq."
+    },
+    {
+     "ru": "[Я ду́маю, что] здоро́вье — э́то гла́вное.",
+     "uz": "Men sog'liq eng asosiysi deb o'ylayman."
+    },
+    {
+     "ru": "Как вы ду́маете, э́то до́рого?",
+     "uz": "Sizningcha, bu qimmatmi?"
+    }
+   ],
+   "warn": "“Я ду́маю” ni gap oxiriga olib bormang va “deb” ni alohida tarjima qilmang: uning o'rnida что turadi.",
+   "checks": [
+    {
+     "q": "“Menimcha, bu qiyin” qanday bo'ladi?",
+     "opts": [
+      "По-мо́ему, э́то тру́дно.",
+      "Мой, э́то тру́дно.",
+      "О мне э́то тру́дно."
+     ],
+     "a": 0,
+     "why": "Menimcha = по-мо́ему."
+    },
+    {
+     "q": "Suhbatdoshning fikrini qanday so'raysiz?",
+     "opts": [
+      "Что вы де́лаете?",
+      "Как вы ду́маете?"
+     ],
+     "a": 1,
+     "why": "Как вы ду́маете? = Siz qanday o'ylaysiz?"
+    }
+   ],
+   "say": {
+    "uz": "Menimcha, bu muhim.",
+    "a": "По-мо́ему, э́то ва́жно.",
+    "alt": [
+     "Я ду́маю, что э́то ва́жно.",
+     "Я ду́маю, э́то ва́жно.",
+     "Э́то, по-мо́ему, ва́жно.",
+     "Э́то ва́жно, по-мо́ему.",
+     "По-мо́ему, э́то о́чень ва́жно.",
+     "Ду́маю, что э́то ва́жно.",
+     "Ду́маю, э́то ва́жно."
+    ],
+    "why": "По-мо́ему yoki Я ду́маю, что: ikkalasi ham to'g'ri."
+   }
+  },
+  {
+   "title": "Roziman, haqsiz, lekin...",
+   "uzbek": {
+    "uz": "Men roziman. Siz haqsiz.",
+    "ru": "Я [согла́сен] / Я [согла́сна]. Вы [пра́вы].",
+    "note": "“Rozi” va “haq” so'zlari odamga qarab o'zgaradi, fe'l kerak emas."
+   },
+   "text": "Erkak Я согла́сен deydi, ayol Я согла́сна. “Haq” ham shunday: он прав, она́ права́. Вы bilan, bir kishi bo'lsa ham, doim согла́сны va пра́вы. Rozi bo'lmasangiz, не qo'shing. Muloyim e'tiroz Мо́жет быть, но... bilan boshlanadi.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Rozi",
+     "Haq"
+    ],
+    "rows": [
+     [
+      "он",
+      "согла́сен",
+      "прав"
+     ],
+     [
+      "она́",
+      "согла́сна",
+      "права́"
+     ],
+     [
+      "вы, они́",
+      "согла́сны",
+      "пра́вы"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я не [согла́сен], потому́ что э́то до́рого.",
+     "uz": "Men rozi emasman, chunki bu qimmat. (erkak)"
+    },
+    {
+     "ru": "Да, вы [пра́вы].",
+     "uz": "Ha, siz haqsiz."
+    },
+    {
+     "ru": "Мо́жет быть, но там ма́ло рабо́ты.",
+     "uz": "Balki, lekin u yerda ish kam."
+    }
+   ],
+   "warn": "“Я нет согла́сен” xato: Я не согла́сен. Bir kishiga “вы прав” ham deyilmaydi: вы пра́вы.",
+   "checks": [
+    {
+     "q": "Madina rozi. U nima deydi?",
+     "opts": [
+      "Я согла́сна.",
+      "Я согла́сен."
+     ],
+     "a": 0,
+     "why": "Ayol: согла́сна."
+    },
+    {
+     "q": "О́льга, вы ___!",
+     "opts": [
+      "права́",
+      "пра́вы",
+      "прав"
+     ],
+     "a": 1,
+     "why": "Вы bilan doim пра́вы, bir kishi bo'lsa ham."
+    }
+   ],
+   "say": {
+    "uz": "Siz haqsiz, lekin bu qimmat.",
+    "a": "Вы пра́вы, но э́то до́рого.",
+    "alt": [
+     "Да, вы пра́вы, но э́то до́рого.",
+     "Вы пра́вы, но э́то о́чень до́рого.",
+     "Вы пра́вы, но до́рого."
+    ],
+    "why": "Вы → пра́вы. Avval rozi bo'lasiz, keyin но bilan e'tiroz."
+   }
+  }
+ ],
+ "sets": [
+  "Fikr va bahs",
+  "Sabab va baho",
+  "Nima haqida?",
+  "Shahar va qishloq"
+ ],
+ "words": [
+  {
+   "ru": "по-мо́ему",
+   "uz": "menimcha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "[По-мо́ему], э́то хоро́ший план.",
+    "uz": "Menimcha, bu yaxshi reja."
+   }
+  },
+  {
+   "ru": "мне́ние",
+   "uz": "fikr",
+   "g": "n",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то моё мне́ние.",
+    "uz": "Bu mening fikrim."
+   }
+  },
+  {
+   "ru": "согла́сен",
+   "uz": "rozi (erkak)",
+   "g": "-",
+   "form": "она́ согла́сна, вы согла́сны",
+   "set": 1,
+   "ex": {
+    "ru": "Вы согла́сны?",
+    "uz": "Rozimisiz?"
+   }
+  },
+  {
+   "ru": "уве́рен",
+   "uz": "ishonchi komil (erkak)",
+   "g": "-",
+   "form": "она́ уве́рена, вы уве́рены",
+   "set": 1,
+   "ex": {
+    "ru": "Ты уве́рен?",
+    "uz": "Ishonching komilmi?"
+   }
+  },
+  {
+   "ru": "прав",
+   "uz": "haq (erkak)",
+   "g": "-",
+   "form": "она́ права́, вы пра́вы",
+   "set": 1,
+   "ex": {
+    "ru": "Вы пра́вы, э́то до́рого.",
+    "uz": "Siz haqsiz, bu qimmat."
+   }
+  },
+  {
+   "ru": "спо́рить",
+   "uz": "bahslashmoq",
+   "g": "v",
+   "form": "я спо́рю, он спо́рит",
+   "set": 1,
+   "ex": {
+    "ru": "Они́ ча́сто спо́рят [о] футбо́л{е}.",
+    "uz": "Ular futbol haqida tez-tez bahslashadi."
+   }
+  },
+  {
+   "ru": "гла́вное",
+   "uz": "eng asosiysi",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Гла́вное — здоро́вье!",
+    "uz": "Eng asosiysi sog'liq!"
+   }
+  },
+  {
+   "ru": "почему́",
+   "uz": "nega, nima uchun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Почему́ ты не спишь?",
+    "uz": "Nega uxlamayapsan?"
+   }
+  },
+  {
+   "ru": "потому́ что",
+   "uz": "chunki",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я не сплю, [потому́ что] шу́мно.",
+    "uz": "Uxlamayapman, chunki shovqin."
+   }
+  },
+  {
+   "ru": "поэ́тому",
+   "uz": "shuning uchun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня дождь, [поэ́тому] мы до́ма.",
+    "uz": "Bugun yomg'ir, shuning uchun uydamiz."
+   }
+  },
+  {
+   "ru": "ва́жно",
+   "uz": "muhim",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то о́чень ва́жно.",
+    "uz": "Bu juda muhim."
+   }
+  },
+  {
+   "ru": "опа́сно",
+   "uz": "xavfli",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Гуля́ть там но́чью опа́сно.",
+    "uz": "U yerda tunda sayr qilish xavfli."
+   }
+  },
+  {
+   "ru": "причи́на",
+   "uz": "sabab",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Кака́я причи́на?",
+    "uz": "Sababi nima?"
+   }
+  },
+  {
+   "ru": "поле́зно",
+   "uz": "foydali",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Гуля́ть поле́зно.",
+    "uz": "Sayr qilish foydali."
+   }
+  },
+  {
+   "ru": "мечта́ть",
+   "uz": "orzu qilmoq",
+   "g": "v",
+   "form": "мечта́ю [о] мо́р{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Он мечта́ет [о] маши́н{е}.",
+    "uz": "U mashina haqida orzu qiladi."
+   }
+  },
+  {
+   "ru": "расска́зывать",
+   "uz": "aytib bermoq, hikoya qilmoq",
+   "g": "v",
+   "form": "я расска́зываю, он расска́зывает",
+   "set": 3,
+   "ex": {
+    "ru": "Ба́бушка расска́зывает [о] де́тств{е}.",
+    "uz": "Buvim bolaligi haqida aytib beryapti."
+   }
+  },
+  {
+   "ru": "жизнь",
+   "uz": "hayot",
+   "g": "f",
+   "form": "[о] жи́зн{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Мы говори́м [о] жи́зн{и}.",
+    "uz": "Biz hayot haqida gaplashyapmiz."
+   }
+  },
+  {
+   "ru": "здоро́вье",
+   "uz": "sog'liq",
+   "g": "n",
+   "form": "[о] здоро́вь{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Врач говори́т [о] здоро́вь{е}.",
+    "uz": "Shifokor sog'liq haqida gapiryapti."
+   }
+  },
+  {
+   "ru": "поли́тика",
+   "uz": "siyosat",
+   "g": "f",
+   "form": "[о] поли́тик{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Я не люблю́ спо́рить [о] поли́тик{е}.",
+    "uz": "Men siyosat haqida bahslashishni yoqtirmayman."
+   }
+  },
+  {
+   "ru": "о́тдых",
+   "uz": "dam olish",
+   "g": "m",
+   "form": "[об] о́тдых{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Я ду́маю [об] о́тдых{е}.",
+    "uz": "Men dam olish haqida o'ylayapman."
+   }
+  },
+  {
+   "ru": "пра́здник",
+   "uz": "bayram",
+   "g": "m",
+   "form": "[о] пра́здник{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Де́ти говоря́т [о] пра́здник{е}.",
+    "uz": "Bolalar bayram haqida gaplashyapti."
+   }
+  },
+  {
+   "ru": "лу́чше",
+   "uz": "yaxshiroq (tayyor so'z, o'zgarmaydi)",
+   "g": "-",
+   "form": "лу́чше жить здесь",
+   "set": 4,
+   "ex": {
+    "ru": "[По-мо́ему], лу́чше е́хать на метро́.",
+    "uz": "Menimcha, metroda borgan yaxshiroq."
+   }
+  },
+  {
+   "ru": "шу́мно",
+   "uz": "shovqin",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "На у́лице о́чень шу́мно.",
+    "uz": "Ko'chada juda shovqin."
+   }
+  },
+  {
+   "ru": "споко́йно",
+   "uz": "xotirjam, osoyishta",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "В селе́ ти́хо и споко́йно.",
+    "uz": "Qishloqda tinch va osoyishta."
+   }
+  },
+  {
+   "ru": "во́здух",
+   "uz": "havo (nafas oladigan)",
+   "g": "m",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Здесь хоро́ший во́здух.",
+    "uz": "Bu yerning havosi yaxshi."
+   }
+  },
+  {
+   "ru": "чи́стый",
+   "uz": "toza",
+   "g": "-",
+   "form": "чи́стая, чи́стое, чи́стые",
+   "set": 4,
+   "ex": {
+    "ru": "Вода́ чи́стая?",
+    "uz": "Suv tozami?"
+   }
+  },
+  {
+   "ru": "дере́вня",
+   "uz": "qishloq (село́ bilan deyarli bir xil)",
+   "g": "f",
+   "form": "в дере́вне",
+   "set": 4,
+   "ex": {
+    "ru": "Ба́бушка живёт в дере́вне.",
+    "uz": "Buvim qishloqda yashaydi."
+   }
+  },
+  {
+   "ru": "приро́да",
+   "uz": "tabiat",
+   "g": "f",
+   "form": "[о] приро́д{е}",
+   "set": 4,
+   "ex": {
+    "ru": "Там краси́вая приро́да.",
+    "uz": "U yerning tabiati chiroyli."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "Avval o'zbekcha ma'nosini o'ylang: haqida, chunki, shuning uchun, -ganda.",
+   "items": [
+    {
+     "q": "Мой сын мечта́ет о ___.",
+     "opts": [
+      "соба́ку",
+      "соба́ка",
+      "соба́ке"
+     ],
+     "a": 2,
+     "why": "о + -е: о соба́ке."
+    },
+    {
+     "q": "Я не пью э́тот сок, ___ он о́чень холо́дный.",
+     "opts": [
+      "потому́ что",
+      "поэ́тому"
+     ],
+     "a": 0,
+     "why": "Sharbat sovuq: bu sabab."
+    },
+    {
+     "q": "Она́ весь день рабо́тала, ___ она́ сейча́с спит.",
+     "opts": [
+      "потому́ что",
+      "поэ́тому"
+     ],
+     "a": 1,
+     "why": "Avval sabab (kun bo'yi ishladi), keyin natija (uxlayapti)."
+    },
+    {
+     "q": "Вы говори́те ___ А́нне?",
+     "opts": [
+      "об",
+      "о",
+      "обо"
+     ],
+     "a": 0,
+     "why": "А́нна а bilan boshlanadi: об А́нне."
+    },
+    {
+     "q": "Э́то мой друг. Я вчера́ расска́зывал о ___.",
+     "opts": [
+      "ней",
+      "нём",
+      "он"
+     ],
+     "a": 1,
+     "why": "друг = он: о нём."
+    },
+    {
+     "q": "Я ду́маю, ___ э́то поле́зно.",
+     "opts": [
+      "о",
+      "почему́",
+      "что"
+     ],
+     "a": 2,
+     "why": "“Deb o'ylayman” da ikki gapni что bog'laydi."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Роди́тели ча́сто говоря́т о до́чер___.",
+     "a": "и",
+     "full": "Роди́тели ча́сто говоря́т о до́чери.",
+     "why": "дочь: o'rtada -ер- chiqadi va -ь li so'z -и oladi: о до́чери."
+    },
+    {
+     "q": "Учи́тель расска́зывает об Узбекиста́н___.",
+     "a": "е",
+     "full": "Учи́тель расска́зывает об Узбекиста́не.",
+     "why": "о + -е. Узбекиста́н у bilan boshlanadi, shuning uchun об."
+    },
+    {
+     "q": "Мы спо́рим о му́зык___.",
+     "a": "е",
+     "full": "Мы спо́рим о му́зыке.",
+     "why": "му́зыка → о му́зыке."
+    },
+    {
+     "q": "Мади́на не согла́с___.",
+     "a": "на",
+     "full": "Мади́на не согла́сна.",
+     "why": "Ayol: согла́сна, erkak: согла́сен."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Ikki gapni bog'lang",
+   "desc": "Qavsdagi so'z bilan bitta gap tuzing va to'liq yozing.",
+   "items": [
+    {
+     "q": "Я иду́ пешко́м. Там про́бка. (потому́ что)",
+     "uz": "Men piyoda ketyapman, chunki u yerda tirbandlik.",
+     "a": "Я иду́ пешко́м, потому́ что там про́бка.",
+     "alt": [
+      "Иду́ пешко́м, потому́ что там про́бка.",
+      "Я пешко́м иду́, потому́ что там про́бка."
+     ],
+     "why": "Tirbandlik sabab, undan oldin потому́ что."
+    },
+    {
+     "q": "Сего́дня хо́лодно. Мы до́ма. (поэ́тому)",
+     "uz": "Bugun sovuq, shuning uchun biz uydamiz.",
+     "a": "Сего́дня хо́лодно, поэ́тому мы до́ма.",
+     "alt": [
+      "Хо́лодно сего́дня, поэ́тому мы до́ма."
+     ],
+     "why": "Sovuq sabab, uydamiz natija: orada поэ́тому."
+    },
+    {
+     "q": "Я обе́даю. Я смотрю́ но́вости. (когда́)",
+     "uz": "Tushlik qilganimda yangiliklarni ko'raman.",
+     "a": "Когда́ я обе́даю, я смотрю́ но́вости.",
+     "alt": [
+      "Когда́ я обе́даю, смотрю́ но́вости.",
+      "Я смотрю́ но́вости, когда́ обе́даю.",
+      "Я смотрю́ но́вости, когда́ я обе́даю.",
+      "Когда́ обе́даю, я смотрю́ но́вости."
+     ],
+     "why": "Когда́ boshida, keyin ikkita to'liq gap."
+    },
+    {
+     "q": "Э́то до́рого. (Я ду́маю, что)",
+     "uz": "Men bu qimmat deb o'ylayman.",
+     "a": "Я ду́маю, что э́то до́рого.",
+     "alt": [
+      "Ду́маю, что э́то до́рого.",
+      "Я ду́маю, э́то до́рого."
+     ],
+     "why": "Fikr boshida: Я ду́маю, что..."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz nima haqida o'ylayapsiz?",
+     "a": "О чём вы ду́маете?",
+     "alt": [
+      "Вы о чём ду́маете?",
+      "О чём ду́маете вы?"
+     ],
+     "why": "О savol so'zi oldida turadi: О чём?",
+     "extra": [
+      "что"
+     ]
+    },
+    {
+     "uz": "Men rozi emasman, chunki bu qiyin. (erkak)",
+     "a": "Я не согла́сен, потому́ что э́то тру́дно.",
+     "alt": [],
+     "why": "Avval fikr, keyin потому́ что va sabab. Ayol aytsa согла́сна.",
+     "extra": [
+      "поэ́тому"
+     ]
+    },
+    {
+     "uz": "Menimcha, uyda ishlagan yaxshiroq.",
+     "a": "По-мо́ему, лу́чше рабо́тать до́ма.",
+     "alt": [
+      "По-мо́ему, до́ма рабо́тать лу́чше.",
+      "По-мо́ему, рабо́тать до́ма лу́чше.",
+      "По-мо́ему, до́ма лу́чше рабо́тать.",
+      "Рабо́тать до́ма, по-мо́ему, лу́чше.",
+      "До́ма рабо́тать, по-мо́ему, лу́чше.",
+      "Лу́чше, по-мо́ему, рабо́тать до́ма.",
+      "До́ма, по-мо́ему, лу́чше рабо́тать.",
+      "Лу́чше рабо́тать до́ма, по-мо́ему."
+     ],
+     "why": "По-мо́ему, keyin лу́чше va fe'lning -ть shakli.",
+     "extra": [
+      "рабо́таю"
+     ]
+    },
+    {
+     "uz": "Nega sen men haqimda gapiryapsan?",
+     "a": "Почему́ ты говори́шь обо мне?",
+     "alt": [
+      "Почему́ ты обо мне говори́шь?",
+      "Ты почему́ говори́шь обо мне?",
+      "Ты почему́ обо мне говори́шь?"
+     ],
+     "why": "я → обо мне.",
+     "extra": [
+      "меня́"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing. Qisqa о ni o'tkazib yubormang.",
+   "items": [
+    {
+     "a": "Он расска́зывает о Москве́.",
+     "uz": "U Moskva haqida aytib beryapti.",
+     "alt": []
+    },
+    {
+     "a": "Вы пра́вы, здесь шу́мно.",
+     "uz": "Siz haqsiz, bu yer shovqin.",
+     "alt": []
+    },
+    {
+     "a": "Я рабо́таю, поэ́тому не могу́ говори́ть.",
+     "uz": "Ishlayapman, shuning uchun gaplasha olmayman.",
+     "alt": []
+    },
+    {
+     "a": "Почему́ вы спо́рите?",
+     "uz": "Nega bahslashyapsizlar?",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men dengiz haqida orzu qilaman.",
+     "a": "Я мечта́ю о мо́ре.",
+     "alt": [
+      "Мечта́ю о мо́ре.",
+      "Я о мо́ре мечта́ю."
+     ],
+     "why": "мо́ре → о мо́ре: oxiri allaqachon -е, ko'rinishi o'zgarmaydi."
+    },
+    {
+     "uz": "Nega siz ishlamaysiz?",
+     "a": "Почему́ вы не рабо́таете?",
+     "alt": [
+      "А почему́ вы не рабо́таете?",
+      "Вы почему́ не рабо́таете?"
+     ],
+     "why": "Nega = почему́, inkor не."
+    },
+    {
+     "uz": "Men rus tilini o'rganyapman, chunki bu foydali.",
+     "a": "Я изуча́ю ру́сский язы́к, потому́ что э́то поле́зно.",
+     "alt": [
+      "Я учу́ ру́сский язы́к, потому́ что э́то поле́зно.",
+      "Изуча́ю ру́сский язы́к, потому́ что э́то поле́зно.",
+      "Учу́ ру́сский язы́к, потому́ что э́то поле́зно.",
+      "Я изуча́ю ру́сский, потому́ что э́то поле́зно.",
+      "Я учу́ ру́сский, потому́ что э́то поле́зно."
+     ],
+     "why": "Avval nima qilyapsiz, keyin потому́ что va sabab."
+    },
+    {
+     "uz": "Talaba bo'lganimda ko'p o'qiganman.",
+     "a": "Когда́ я был студе́нтом, я мно́го чита́л.",
+     "alt": [
+      "Когда́ я был студе́нтом, мно́го чита́л.",
+      "Я мно́го чита́л, когда́ был студе́нтом.",
+      "Я мно́го чита́л, когда́ я был студе́нтом.",
+      "Когда́ я была́ студе́нткой, я мно́го чита́ла.",
+      "Когда́ я была́ студе́нткой, мно́го чита́ла.",
+      "Я мно́го чита́ла, когда́ была́ студе́нткой.",
+      "Я мно́го чита́ла, когда́ я была́ студе́нткой.",
+      "Когда́ я была́ студе́нтом, я мно́го чита́ла.",
+      "Когда́ я была́ студе́нтом, мно́го чита́ла.",
+      "Я мно́го чита́ла, когда́ была́ студе́нтом.",
+      "Я мно́го чита́ла, когда́ я была́ студе́нтом."
+     ],
+     "why": "-ganda = когда́. Erkak: был студе́нтом, чита́л. Ayol: была́ студе́нткой, чита́ла."
+    },
+    {
+     "uz": "Menimcha, siz haqsiz.",
+     "a": "По-мо́ему, вы пра́вы.",
+     "alt": [
+      "Я ду́маю, что вы пра́вы.",
+      "Я ду́маю, вы пра́вы.",
+      "Вы, по-мо́ему, пра́вы.",
+      "Вы пра́вы, по-мо́ему.",
+      "Ду́маю, вы пра́вы.",
+      "Ду́маю, что вы пра́вы."
+     ],
+     "why": "Вы bilan doim пра́вы."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-21-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Bu yerda toza suv bormi?",
+     "a": "Здесь есть чи́стая вода́?",
+     "alt": [
+      "Есть здесь чи́стая вода́?",
+      "Чи́стая вода́ здесь есть?",
+      "Тут есть чи́стая вода́?",
+      "Есть тут чи́стая вода́?",
+      "Здесь чи́стая вода́ есть?"
+     ],
+     "why": "есть savolda ham qoladi. вода́ = она́: чи́стая."
+    },
+    {
+     "uz": "Men otam bilan bahslashmayman.",
+     "a": "Я не спо́рю с отцо́м.",
+     "alt": [
+      "Я не спо́рю с па́пой.",
+      "Не спо́рю с отцо́м.",
+      "Не спо́рю с па́пой.",
+      "Я с отцо́м не спо́рю.",
+      "Я с па́пой не спо́рю."
+     ],
+     "why": "21-dars: с + -ом. оте́ц da е tushadi: с отцо́м. С па́пой ham to'g'ri."
+    },
+    {
+     "uz": "Kechasi bu yer tinch edi.",
+     "a": "Но́чью здесь бы́ло ти́хо.",
+     "alt": [
+      "Здесь но́чью бы́ло ти́хо.",
+      "Но́чью тут бы́ло ти́хо.",
+      "Здесь бы́ло ти́хо но́чью.",
+      "Тут но́чью бы́ло ти́хо.",
+      "Но́чью бы́ло здесь ти́хо."
+     ],
+     "why": "11-dars: umumiy holat uchun бы́ло: бы́ло ти́хо."
+    },
+    {
+     "uz": "Menga bu bayram yoqadi.",
+     "a": "Мне нра́вится э́тот пра́здник.",
+     "alt": [
+      "Э́тот пра́здник мне нра́вится.",
+      "Нра́вится мне э́тот пра́здник."
+     ],
+     "why": "20-dars: мне нра́вится. пра́здник = он: э́тот."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я ду́маю.",
+     "uz": "Men o'ylayapman.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Я ду́маю [о] рабо́т{е}.",
+     "uz": "Men ish haqida o'ylayapman.",
+     "add": "nima haqida?",
+     "alt": [
+      "Я о рабо́те ду́маю.",
+      "Ду́маю о рабо́те."
+     ]
+    },
+    {
+     "ru": "Я ча́сто ду́маю [о] рабо́т{е}.",
+     "uz": "Men tez-tez ish haqida o'ylayman.",
+     "add": "qanchalik tez-tez?",
+     "alt": [
+      "Я ду́маю о рабо́те ча́сто.",
+      "Ча́сто ду́маю о рабо́те.",
+      "Я ча́сто о рабо́те ду́маю.",
+      "Я о рабо́те ча́сто ду́маю.",
+      "Ча́сто я ду́маю о рабо́те."
+     ]
+    },
+    {
+     "ru": "Я ча́сто ду́маю [о] рабо́т{е}, [потому́ что] у меня́ но́вый нача́льник.",
+     "uz": "Men tez-tez ish haqida o'ylayman, chunki boshlig'im yangi.",
+     "add": "nega? (boshlig'im yangi = у меня́ но́вый нача́льник)",
+     "alt": [
+      "Я ча́сто ду́маю о рабо́те, потому́ что мой нача́льник но́вый.",
+      "Я ча́сто ду́маю о рабо́те, потому́ что нача́льник но́вый.",
+      "Я ча́сто о рабо́те ду́маю, потому́ что у меня́ но́вый нача́льник.",
+      "Я ча́сто о рабо́те ду́маю, потому́ что мой нача́льник но́вый.",
+      "Я ча́сто о рабо́те ду́маю, потому́ что нача́льник но́вый.",
+      "Ча́сто ду́маю о рабо́те, потому́ что у меня́ но́вый нача́льник."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ боли́т голова́.",
+     "uz": "Boshim og'riyapti.",
+     "add": "nima bo'ldi?",
+     "alt": [
+      "Голова́ боли́т.",
+      "У меня́ голова́ боли́т.",
+      "Боли́т голова́."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ боли́т голова́.",
+     "uz": "Bugun boshim og'riyapti.",
+     "add": "qachon?",
+     "alt": [
+      "У меня́ сего́дня боли́т голова́.",
+      "Сего́дня у меня́ голова́ боли́т.",
+      "У меня́ боли́т голова́ сего́дня.",
+      "У меня́ сего́дня голова́ боли́т.",
+      "Сего́дня боли́т голова́."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ боли́т голова́, [поэ́тому] я до́ма.",
+     "uz": "Bugun boshim og'riyapti, shuning uchun uydaman.",
+     "add": "natija nima? (shuning uchun)",
+     "alt": [
+      "Сего́дня у меня́ голова́ боли́т, поэ́тому я до́ма.",
+      "У меня́ сего́дня боли́т голова́, поэ́тому я до́ма.",
+      "У меня́ сего́дня голова́ боли́т, поэ́тому я до́ма.",
+      "Сего́дня боли́т голова́, поэ́тому я до́ма."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ боли́т голова́, [поэ́тому] я до́ма и не рабо́таю.",
+     "uz": "Bugun boshim og'riyapti, shuning uchun uydaman va ishlamayapman.",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Сего́дня у меня́ голова́ боли́т, поэ́тому я до́ма и не рабо́таю.",
+      "У меня́ сего́дня боли́т голова́, поэ́тому я до́ма и не рабо́таю.",
+      "У меня́ сего́дня голова́ боли́т, поэ́тому я до́ма и не рабо́таю.",
+      "Сего́дня у меня́ боли́т голова́, поэ́тому я до́ма, не рабо́таю.",
+      "Сего́дня у меня́ боли́т голова́, поэ́тому я не рабо́таю, я до́ма."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Лу́чше жить в селе́.",
+     "uz": "Qishloqda yashagan yaxshiroq.",
+     "add": "qanday yaxshiroq?",
+     "alt": [
+      "Лу́чше жить в дере́вне.",
+      "В селе́ жить лу́чше.",
+      "Жить в селе́ лу́чше.",
+      "Жить в дере́вне лу́чше.",
+      "В селе́ лу́чше жить."
+     ]
+    },
+    {
+     "ru": "[По-мо́ему], лу́чше жить в селе́.",
+     "uz": "Menimcha, qishloqda yashagan yaxshiroq.",
+     "add": "kimning fikri?",
+     "alt": [
+      "По-мо́ему, лу́чше жить в дере́вне.",
+      "По-мо́ему, в селе́ жить лу́чше.",
+      "По-мо́ему, жить в селе́ лу́чше.",
+      "По-мо́ему, в селе́ лу́чше жить.",
+      "По-мо́ему, в дере́вне лу́чше жить.",
+      "По-мо́ему, жить в дере́вне лу́чше.",
+      "По-мо́ему, в дере́вне жить лу́чше.",
+      "Я ду́маю, что лу́чше жить в селе́.",
+      "Я ду́маю, что лу́чше жить в дере́вне.",
+      "Я ду́маю, что в селе́ лу́чше жить.",
+      "Я ду́маю, лу́чше жить в селе́.",
+      "Я ду́маю, лу́чше жить в дере́вне.",
+      "Лу́чше жить в селе́, по-мо́ему.",
+      "Лу́чше жить в дере́вне, по-мо́ему."
+     ]
+    },
+    {
+     "ru": "[По-мо́ему], лу́чше жить в селе́, [потому́ что] там ти́хо.",
+     "uz": "Menimcha, qishloqda yashagan yaxshiroq, chunki u yer tinch.",
+     "add": "nega?",
+     "alt": [
+      "По-мо́ему, лу́чше жить в дере́вне, потому́ что там ти́хо.",
+      "По-мо́ему, в селе́ жить лу́чше, потому́ что там ти́хо.",
+      "По-мо́ему, жить в селе́ лу́чше, потому́ что там ти́хо.",
+      "По-мо́ему, в селе́ лу́чше жить, потому́ что там ти́хо.",
+      "По-мо́ему, в дере́вне лу́чше жить, потому́ что там ти́хо.",
+      "По-мо́ему, жить в дере́вне лу́чше, потому́ что там ти́хо.",
+      "По-мо́ему, в дере́вне жить лу́чше, потому́ что там ти́хо.",
+      "Я ду́маю, что лу́чше жить в селе́, потому́ что там ти́хо.",
+      "Я ду́маю, что лу́чше жить в дере́вне, потому́ что там ти́хо.",
+      "По-мо́ему, лу́чше жить в селе́, потому́ что там споко́йно.",
+      "По-мо́ему, лу́чше жить в дере́вне, потому́ что там споко́йно."
+     ]
+    },
+    {
+     "ru": "[По-мо́ему], лу́чше жить в селе́, [потому́ что] там ти́хо и чи́стый во́здух.",
+     "uz": "Menimcha, qishloqda yashagan yaxshiroq, chunki u yer tinch va havosi toza.",
+     "add": "yana qanday sabab?",
+     "alt": [
+      "По-мо́ему, лу́чше жить в дере́вне, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, в селе́ жить лу́чше, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, жить в селе́ лу́чше, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, в селе́ лу́чше жить, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, в дере́вне лу́чше жить, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, жить в дере́вне лу́чше, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, в дере́вне жить лу́чше, потому́ что там ти́хо и чи́стый во́здух.",
+      "Я ду́маю, что лу́чше жить в селе́, потому́ что там ти́хо и чи́стый во́здух.",
+      "Я ду́маю, что лу́чше жить в дере́вне, потому́ что там ти́хо и чи́стый во́здух.",
+      "По-мо́ему, лу́чше жить в селе́, потому́ что там чи́стый во́здух и ти́хо.",
+      "По-мо́ему, лу́чше жить в дере́вне, потому́ что там чи́стый во́здух и ти́хо.",
+      "По-мо́ему, лу́чше жить в селе́, потому́ что там ти́хо и во́здух чи́стый.",
+      "По-мо́ему, лу́чше жить в дере́вне, потому́ что там ти́хо и во́здух чи́стый."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "О чём вы ча́сто ду́маете?",
+   "uz": "Siz ko'pincha nima haqida o'ylaysiz?",
+   "frame": "Я ча́сто ду́маю о ___.",
+   "hints": [
+    "рабо́те",
+    "семье́",
+    "здоро́вье",
+    "бра́те"
+   ],
+   "must": [
+    "дума"
+   ]
+  },
+  {
+   "ask": "О чём вы мечта́ете?",
+   "uz": "Siz nima haqida orzu qilasiz?",
+   "frame": "Я мечта́ю о ___.",
+   "hints": [
+    "мо́ре",
+    "до́ме в селе́",
+    "маши́не"
+   ],
+   "must": [
+    "мечта"
+   ]
+  },
+  {
+   "ask": "Почему́ вы изуча́ете ру́сский язы́к?",
+   "uz": "Nega rus tilini o'rganyapsiz?",
+   "frame": "Я изуча́ю ру́сский язы́к, потому́ что ___.",
+   "hints": [
+    "хочу́ рабо́тать в Росси́и",
+    "люблю́ языки́",
+    "э́то ва́жно",
+    "мой нача́льник говори́т по-ру́сски"
+   ],
+   "must": [
+    "потому"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете, когда́ отдыха́ете?",
+   "uz": "Dam olganingizda nima qilasiz?",
+   "frame": "Когда́ я отдыха́ю, я ___.",
+   "hints": [
+    "чита́ю кни́ги",
+    "смотрю́ фи́льмы",
+    "гуля́ю с друзья́ми",
+    "мно́го сплю"
+   ],
+   "must": [
+    "когда"
+   ]
+  },
+  {
+   "ask": "Как вы ду́маете, где лу́чше жить: в го́роде и́ли в селе́?",
+   "uz": "Sizningcha, qayerda yashagan yaxshiroq: shahardami yoki qishloqdami?",
+   "frame": "По-мо́ему, лу́чше жить ___.",
+   "hints": [
+    "в го́роде, потому́ что там есть рабо́та",
+    "в селе́, потому́ что там ти́хо"
+   ],
+   "must": [
+    "лучше"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Hovlida qo'shningiz Olga bilan bahslashyapsiz: shahar yaxshimi yoki qishloq?",
+  "you": "Siz: shaharni yaxshi ko'rasiz, lekin Olganing fikrini ham eshitasiz.",
+  "bot": "О́льга, qo'shningiz, shifokor",
+  "turns": [
+   {
+    "bot": "По-мо́ему, лу́чше жить в селе́. А как вы ду́маете?",
+    "botUz": "Menimcha, qishloqda yashagan yaxshiroq. Siz qanday o'ylaysiz?",
+    "task": "Fikringizni ayting: menimcha, shaharda yashagan yaxshiroq.",
+    "a": "По-мо́ему, лу́чше жить в го́роде.",
+    "alt": [
+     "А по-мо́ему, лу́чше жить в го́роде.",
+     "А по-мо́ему, в го́роде лу́чше.",
+     "А по-мо́ему, в го́роде жить лу́чше.",
+     "А по-мо́ему, лу́чше в го́роде.",
+     "По-мо́ему, в го́роде лу́чше.",
+     "По-мо́ему, в го́роде жить лу́чше.",
+     "По-мо́ему, лу́чше в го́роде.",
+     "Я ду́маю, что лу́чше жить в го́роде.",
+     "Я ду́маю, что в го́роде лу́чше.",
+     "Я ду́маю, лу́чше жить в го́роде.",
+     "Я не согла́сен, лу́чше жить в го́роде.",
+     "Я не согла́сна, лу́чше жить в го́роде."
+    ],
+    "keys": [
+     "лучше",
+     "городе"
+    ]
+   },
+   {
+    "bot": "Почему́? Здесь о́чень шу́мно!",
+    "botUz": "Nega? Bu yer juda shovqin-ku!",
+    "task": "Sababini ayting: chunki shaharda ish bor.",
+    "a": "Потому́ что в го́роде есть рабо́та.",
+    "alt": [
+     "Потому́ что здесь есть рабо́та.",
+     "Потому́ что тут есть рабо́та.",
+     "Потому́ что там есть рабо́та.",
+     "Потому́ что есть рабо́та.",
+     "Да, но в го́роде есть рабо́та.",
+     "Да, но здесь есть рабо́та.",
+     "Потому́ что в го́роде мно́го рабо́ты.",
+     "Потому́ что здесь мно́го рабо́ты.",
+     "Шу́мно, но здесь есть рабо́та."
+    ],
+    "keys": [
+     "работ"
+    ]
+   },
+   {
+    "bot": "В селе́ то́же рабо́тают. И во́здух там чи́стый! Вы согла́сны?",
+    "botUz": "Qishloqda ham ishlashadi. Havosi ham toza! Rozimisiz?",
+    "task": "Rozi bo'ling, lekin u yerda shifoxona yo'qligini ayting.",
+    "a": "Да, я согла́сен, но там нет больни́цы.",
+    "alt": [
+     "Да, я согла́сна, но там нет больни́цы.",
+     "Да, согла́сен, но там нет больни́цы.",
+     "Да, согла́сна, но там нет больни́цы.",
+     "Согла́сен, но там нет больни́цы.",
+     "Согла́сна, но там нет больни́цы.",
+     "Я согла́сен, но там нет больни́цы.",
+     "Я согла́сна, но там нет больни́цы.",
+     "Да, но там нет больни́цы.",
+     "Да, но в селе́ нет больни́цы.",
+     "Да, но в дере́вне нет больни́цы.",
+     "Да, я согла́сен, но в селе́ нет больни́цы.",
+     "Да, я согла́сен, но в дере́вне нет больни́цы.",
+     "Да, я согла́сна, но в селе́ нет больни́цы.",
+     "Да, я согла́сна, но в дере́вне нет больни́цы."
+    ],
+    "keys": [
+     "соглас|да",
+     "больниц"
+    ]
+   },
+   {
+    "bot": "Да, э́то пробле́ма. Я врач, я зна́ю. А вы не мечта́ете о до́ме в селе́?",
+    "botUz": "Ha, bu muammo. Men shifokorman, bilaman. Qishloqdagi uy haqida orzu qilmaysizmi?",
+    "task": "“Yo'q” deng va dengiz bo'yidagi uy haqida orzu qilishingizni ayting. (dengiz bo'yida = на мо́ре)",
+    "a": "Нет, я мечта́ю о до́ме на мо́ре.",
+    "alt": [
+     "Нет, о до́ме на мо́ре.",
+     "Нет, мечта́ю о до́ме на мо́ре.",
+     "Я мечта́ю о до́ме на мо́ре.",
+     "О до́ме на мо́ре.",
+     "Нет, я о до́ме на мо́ре мечта́ю."
+    ],
+    "keys": [
+     "море"
+    ]
+   },
+   {
+    "bot": "Как хорошо́! А что вы де́лаете, когда́ у вас выходно́й?",
+    "botUz": "Qanday yaxshi! Dam olish kuningizda nima qilasiz?",
+    "task": "Dam olganingizda parkda sayr qilishingizni ayting.",
+    "a": "Когда́ я отдыха́ю, я гуля́ю в па́рке.",
+    "alt": [
+     "Когда́ у меня́ выходно́й, я гуля́ю в па́рке.",
+     "Я гуля́ю в па́рке.",
+     "Гуля́ю в па́рке.",
+     "Когда́ отдыха́ю, гуля́ю в па́рке.",
+     "Когда́ я отдыха́ю, гуля́ю в па́рке.",
+     "Я гуля́ю в па́рке, когда́ отдыха́ю.",
+     "В выходно́й я гуля́ю в па́рке."
+    ],
+    "keys": [
+     "гуля",
+     "парке"
+    ]
+   },
+   {
+    "bot": "Вот! Вы то́же лю́бите приро́ду. Зна́чит, я права́!",
+    "botUz": "Ana! Siz ham tabiatni yaxshi ko'rasiz. Demak, men haqman!",
+    "task": "Olga haq ekanini tan oling, lekin shaharni yaxshi ko'rishingizni ayting.",
+    "a": "Да, вы пра́вы, но я люблю́ го́род.",
+    "alt": [
+     "Вы пра́вы, но я люблю́ го́род.",
+     "Да, вы пра́вы, но я о́чень люблю́ го́род.",
+     "Мо́жет быть, вы пра́вы, но я люблю́ го́род.",
+     "Вы пра́вы, но го́род я то́же люблю́.",
+     "Да, вы пра́вы, но я люблю́ и го́род."
+    ],
+    "keys": [
+     "прав",
+     "город"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Fikringizni himoya qiling: qayerda yashagan yaxshiroq, shahardami yoki qishloqdami? Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qayerda yashaysiz va u yer qanday",
+   "Fikringiz: По-мо́ему, лу́чше...",
+   "Kamida ikkita sabab: потому́ что, поэ́тому",
+   "Boshqa tomonning ham yaxshi joyi: но...",
+   "Suhbatdoshning fikrini so'rang"
+  ],
+  "model": "Я живу́ в го́роде. Здесь шу́мно, и на доро́ге ча́сто про́бки. [Когда́] я иду́ на рабо́ту, я мечта́ю [о] приро́д{е}. [По-мо́ему], лу́чше жить в селе́, [потому́ что] там ти́хо и чи́стый во́здух. [Я ду́маю, что] э́то ва́жно. Но в селе́ ма́ло рабо́ты, [поэ́тому] я живу́ в Ташке́нте. А как вы ду́маете? Вы согла́сны?",
+  "modelUz": "Men shaharda yashayman. Bu yer shovqin va yo'lda tez-tez tirbandlik bo'ladi. Ishga ketayotganimda tabiat haqida orzu qilaman. Menimcha, qishloqda yashagan yaxshiroq, chunki u yer tinch va havosi toza. Men bu muhim deb o'ylayman. Lekin qishloqda ish kam, shuning uchun Toshkentda yashayman. Siz qanday o'ylaysiz? Rozimisiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "потому́ что dan keyin sabab, поэ́тому dan keyin natija aytdingizmi?",
+   "“Haqida” deganda so'z oxiri o'zgardimi? “о рабо́та” emas, о рабо́те.",
+   "Fikrni boshida aytdingizmi? По-мо́ему, ... yoki Я ду́маю, что ..."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мой брат мечта́ет о ___.",
+   "opts": [
+    "маши́не",
+    "маши́ну",
+    "маши́на"
+   ],
+   "a": 0,
+   "why": "о + -е: о маши́не.",
+   "rule": 1
+  },
+  {
+   "q": "“Kim haqida gaplashyapsizlar?” qanday bo'ladi?",
+   "opts": [
+    "О чём вы говори́те?",
+    "Кто вы говори́те?",
+    "О ком вы говори́те?"
+   ],
+   "a": 2,
+   "why": "Kim haqida = О ком? О чём? esa nima haqida.",
+   "rule": 1
+  },
+  {
+   "q": "Она́ ча́сто говори́т ___.",
+   "opts": [
+    "о я",
+    "обо мне",
+    "о меня́"
+   ],
+   "a": 1,
+   "why": "я → обо мне.",
+   "rule": 2
+  },
+  {
+   "q": "Э́то мой сын. Я всегда́ ду́маю о ___.",
+   "opts": [
+    "нём",
+    "ней",
+    "его́"
+   ],
+   "a": 0,
+   "why": "сын = он: о нём.",
+   "rule": 2
+  },
+  {
+   "q": "“Yomon uxlayapman, chunki shovqin” qanday bo'ladi?",
+   "opts": [
+    "Я пло́хо сплю, поэ́тому шу́мно.",
+    "Потому́ что я пло́хо сплю, шу́мно.",
+    "Я пло́хо сплю, потому́ что шу́мно."
+   ],
+   "a": 2,
+   "why": "Avval natija, keyin потому́ что va sabab.",
+   "rule": 3
+  },
+  {
+   "q": "Мой о́фис далеко́, ___ я е́зжу на метро́.",
+   "opts": [
+    "почему́",
+    "поэ́тому",
+    "потому́ что"
+   ],
+   "a": 1,
+   "why": "Uzoqligi sabab, metroda yurish natija: поэ́тому.",
+   "rule": 4
+  },
+  {
+   "q": "“Поэ́тому” dan keyin nima aytiladi?",
+   "opts": [
+    "Natija",
+    "Sabab",
+    "Savol"
+   ],
+   "a": 0,
+   "why": "Поэ́тому = shuning uchun, undan keyin natija.",
+   "rule": 4
+  },
+  {
+   "q": "Когда́ я ___, я слу́шаю му́зыку.",
+   "opts": [
+    "убира́ть",
+    "убира́л",
+    "убира́ю"
+   ],
+   "a": 2,
+   "why": "Ikkinchi qism hozirgi zamonda (слу́шаю), birinchisi ham: убира́ю.",
+   "rule": 5
+  },
+  {
+   "q": "“Bu foydali deb o'ylayman” qanday bo'ladi?",
+   "opts": [
+    "Э́то поле́зно что я ду́маю.",
+    "Я ду́маю, что э́то поле́зно.",
+    "Я ду́маю о э́то поле́зно."
+   ],
+   "a": 1,
+   "why": "Я ду́маю, что... boshida turadi.",
+   "rule": 6
+  },
+  {
+   "q": "Ali (erkak) rozi emas. U nima deydi?",
+   "opts": [
+    "Я не согла́сна.",
+    "Я нет согла́сен.",
+    "Я не согла́сен."
+   ],
+   "a": 2,
+   "why": "Erkak согла́сен, ayol согла́сна deydi.",
+   "rule": 7
+  }
+ ]
+}
