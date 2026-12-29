@@ -60,3 +60,5 @@
 49. **B1 muharriridan (53-58):** (a) har navbatga 2-3 so'zli 4-6 ta alt ("Не зна́ю.", "До среды́."), lekin alt bot gapining bo'lagi bo'lmasin; (b) "faqat", "doim" degan qoidani shu darsning nutq modeli va so'z misollarida ham sinang; (c) har kartaning qoidasi majburiy savollarda kamida bir marta bo'lsin; (d) "predlog" (в, на, за) va "bo'lak" (fe'l boshi) atamalari aralashmasin; (e) Ali yomon suzadi, sho'ng'ishni o'rgangan (54, 57).
 
 50. **B1 faktlari (67-68):** 67: mart; Natashaning bobosi vafot etgan, Ali hamdardlik bildiradi, keyin uni to'yga chaqiradi. 68: may, to'y; Ali Moskvaga ko'chmadi, Toshkentda bo'lim boshlig'i, Anna ham qoladi; yakuniy nutq alifbodan to'ygacha.
+
+51. **B1 muharriridan (65-66):** (a) "bunday demang" izohida daraja aytilsin: xato, og'zaki yoki me'yor; (b) ikki tomonli bahsda bot gapi tomon nomini aytmasin ("наоборо́т"); (c) ha/yo'q savoliga oraliq javoblar ham o'tsin ("Ре́дко", "Не о́чень", "Зави́сит от...").
