@@ -1,0 +1,1796 @@
+{
+ "id": 16,
+ "level": "A1",
+ "title": "За́втра я бу́ду рабо́тать",
+ "uz": "Ertaga ishlayman",
+ "minutes": 45,
+ "goals": [
+  "Ertaga, dam olish kuni va yozda nima qilishingizni aytasiz",
+  "Qayerda bo'lishingizni va havo qanday bo'lishini aytasiz",
+  "“Agar ... bo'lsa” deb shart qo'yasiz: agar yomg'ir yog'sa, uyda bo'laman"
+ ],
+ "intro": {
+  "scene": "Anna Aliga qo'ng'iroq qildi. Ular ertangi kun va yozgi reja haqida gaplashyapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Приве́т, Али́! Что ты {бу́дешь} де́лать за́втра?",
+    "uz": "Salom, Ali! Ertaga nima qilasan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т! За́втра я {бу́ду} рабо́тать. А ты?",
+    "uz": "Salom! Ertaga men ishlayman. Sen-chi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А я {бу́ду} отдыха́ть до́ма. За́втра {бу́дет} хо́лодно.",
+    "uz": "Men esa uyda dam olaman. Ertaga sovuq bo'ladi."
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "А ле́том ты {бу́дешь} в Москве́?",
+    "uz": "Yozda-chi, Moskvada bo'lasanmi?"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Нет, ле́том у меня́ {бу́дет} о́тпуск. Я {бу́ду} в Ташке́нте!",
+    "uz": "Yo'q, yozda ta'tilim bo'ladi. Men Toshkentda bo'laman!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Как хорошо́! Мы {бу́дем} гуля́ть вме́сте!",
+    "uz": "Qanday yaxshi! Birga sayr qilamiz!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А е́сли {бу́дет} жа́рко?",
+    "uz": "Agar issiq bo'lsa-chi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Е́сли {бу́дет} жа́рко, мы {бу́дем} пла́вать!",
+    "uz": "Agar issiq bo'lsa, suzamiz!"
+   }
+  ],
+  "find": [
+   {
+    "q": "Ali “ertaga ishlayman” dedi: За́втра я бу́ду рабо́тать. бу́ду dan keyin fe'l qaysi shaklda turibdi?",
+    "opts": [
+     "рабо́таю",
+     "рабо́тал",
+     "рабо́тать"
+    ],
+    "a": 2,
+    "why": "бу́ду dan keyin fe'l lug'atdagi -ть shaklida: рабо́тать."
+   },
+   {
+    "q": "“За́втра бу́дет хо́лодно” gapida бу́дет nima ma'noni beradi?",
+    "opts": [
+     "bo'ladi",
+     "bo'ldi"
+    ],
+    "a": 0,
+    "why": "бу́дет = bo'ladi. Kecha haqida esa бы́ло хо́лодно deyilar edi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Ertaga ishlayman = бу́ду + -ть",
+   "uzbek": {
+    "uz": "Ertaga ishlay{man}.",
+    "ru": "За́втра я {бу́ду} рабо́тать.",
+    "note": "O'zbekchada “ishlayman” har kuni ham, ertaga ham bo'ladi. Ruschada kelasi zamon uchun бу́ду qo'shiladi."
+   },
+   "text": "Kelasi zamon ikki so'zdan iborat: бу́ду va fe'lning -ть shakli. Odamga qarab faqat бу́ду o'zgaradi, qo'shimchalari 4-darsdan tanish: -ешь, -ет, -ем. Ikkinchi so'z hech qachon o'zgarmaydi: рабо́тать, отдыха́ть, чита́ть. Reja aniq bo'lsa, hozirgi shakl ham to'g'ri: За́втра я рабо́таю, За́втра я иду́ в банк (13-dars).",
+   "table": {
+    "head": [
+     "Kim?",
+     "бу́ду",
+     "+ -ть"
+    ],
+    "rows": [
+     [
+      "я",
+      "{бу́ду}",
+      "рабо́тать"
+     ],
+     [
+      "ты",
+      "{бу́дешь}",
+      "рабо́тать"
+     ],
+     [
+      "он, она́",
+      "{бу́дет}",
+      "рабо́тать"
+     ],
+     [
+      "мы",
+      "{бу́дем}",
+      "рабо́тать"
+     ],
+     [
+      "вы",
+      "{бу́дете}",
+      "рабо́тать"
+     ],
+     [
+      "они́",
+      "{бу́дут}",
+      "рабо́тать"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "За́втра я {бу́ду} отдыха́ть.",
+     "uz": "Ertaga men dam olaman."
+    },
+    {
+     "ru": "Ве́чером мы {бу́дем} смотре́ть фильм.",
+     "uz": "Kechqurun film ko'ramiz."
+    },
+    {
+     "ru": "Они́ {бу́дут} жить в це́нтре.",
+     "uz": "Ular markazda yashaydi."
+    }
+   ],
+   "warn": "“Я бу́ду рабо́таю” eng ko'p uchraydigan xato: ikkala fe'l ham o'zgarib ketgan. To'g'risi: я бу́ду рабо́тать. Yana biri: купи́ть, взять, заказа́ть kabi bir martalik ish fe'llari бу́ду bilan aytilmaydi, ularni 18-darsda o'rganasiz.",
+   "checks": [
+    {
+     "q": "Мы ___ отдыха́ть.",
+     "opts": [
+      "бу́дут",
+      "бу́дем",
+      "бу́ду"
+     ],
+     "a": 1,
+     "why": "мы bilan -ем: мы бу́дем."
+    },
+    {
+     "q": "“Ertaga u o'qiydi” gapini toping.",
+     "opts": [
+      "За́втра он бу́дет чита́ет.",
+      "За́втра он бу́дет чита́ть."
+     ],
+     "a": 1,
+     "why": "бу́дет dan keyin fe'l -ть shaklida qoladi: чита́ть."
+    }
+   ],
+   "say": {
+    "uz": "Ertaga men ishlayman. (бу́ду bilan)",
+    "a": "За́втра я бу́ду рабо́тать.",
+    "alt": [
+     "Я за́втра бу́ду рабо́тать.",
+     "Я бу́ду рабо́тать за́втра.",
+     "За́втра бу́ду рабо́тать.",
+     "За́втра я рабо́таю.",
+     "Я за́втра рабо́таю."
+    ],
+    "why": "я bilan бу́ду, keyin -ть shakli: рабо́тать."
+   }
+  },
+  {
+   "title": "Bo'laman = бу́ду ning o'zi",
+   "uzbek": {
+    "uz": "Ertaga uyda bo'la{man}.",
+    "ru": "За́втра я {бу́ду} до́ма.",
+    "note": "Bu yerda ikkinchi fe'l kerak emas: бу́ду ning o'zi “bo'laman”."
+   },
+   "text": "Hozir haqida Я до́ма deymiz, fe'l yo'q. Kecha haqida Я был до́ма. Ertaga haqida esa Я бу́ду до́ма. бу́дет bilan “menda bo'ladi” ham aytiladi: За́втра у меня́ бу́дет экза́мен. Bu yerda бу́дет, chunki u menga emas, экза́мен ga tegishli. Ko'plik bo'lsa: бу́дут.",
+   "table": {
+    "head": [
+     "Qachon?",
+     "Ali",
+     "Dars"
+    ],
+    "rows": [
+     [
+      "вчера́",
+      "Он был до́ма.",
+      "У меня́ был уро́к."
+     ],
+     [
+      "сейча́с",
+      "Он до́ма.",
+      "У меня́ уро́к."
+     ],
+     [
+      "за́втра",
+      "Он {бу́дет} до́ма.",
+      "У меня́ {бу́дет} уро́к."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ве́чером я {бу́ду} до́ма.",
+     "uz": "Kechqurun uyda bo'laman."
+    },
+    {
+     "ru": "Где вы {бу́дете} за́втра?",
+     "uz": "Ertaga qayerda bo'lasiz?"
+    },
+    {
+     "ru": "Ле́том у нас {бу́дет} о́тпуск.",
+     "uz": "Yozda ta'tilimiz bo'ladi."
+    }
+   ],
+   "warn": "“За́втра я до́ма быть” yoki “я бу́ду быть до́ма” deyilmaydi. бу́ду ning o'zi yetarli. “У меня́ бу́ду экза́мен” ham xato: у меня́ бу́дет экза́мен.",
+   "checks": [
+    {
+     "q": "За́втра у меня́ ___ экза́мен.",
+     "opts": [
+      "бу́дет",
+      "бу́ду"
+     ],
+     "a": 0,
+     "why": "“Bo'ladigan” narsa экза́мен (он), shuning uchun бу́дет."
+    },
+    {
+     "q": "“Kechqurun ishda bo'laman” gapini toping.",
+     "opts": [
+      "Ве́чером я на рабо́те был.",
+      "Ве́чером я бу́ду быть на рабо́те.",
+      "Ве́чером я бу́ду на рабо́те."
+     ],
+     "a": 2,
+     "why": "бу́ду ning o'zi “bo'laman”, быть qo'shilmaydi."
+    }
+   ],
+   "say": {
+    "uz": "Ertaga men uyda bo'laman.",
+    "a": "За́втра я бу́ду до́ма.",
+    "alt": [
+     "Я за́втра бу́ду до́ма.",
+     "Я бу́ду до́ма за́втра.",
+     "За́втра бу́ду до́ма.",
+     "Я бу́ду за́втра до́ма.",
+     "За́втра я до́ма."
+    ],
+    "why": "Bo'laman = бу́ду, uyda = до́ма."
+   }
+  },
+  {
+   "title": "Inkor va savol",
+   "uzbek": {
+    "uz": "Ertaga ishla{may}man.",
+    "ru": "За́втра я [не] {бу́ду} рабо́тать.",
+    "note": "“-may” o'rnida не, u бу́ду dan oldin turadi."
+   },
+   "text": "Inkorda не doim бу́ду ning oldida: я не бу́ду рабо́тать. Savolda so'zlar o'zgarmaydi, faqat ohang ko'tariladi: Вы бу́дете обе́дать? Qisqa javobda bitta so'z yetadi: Да, бу́ду yoki Нет, не бу́ду. “Vaqtim bo'lmaydi” esa нет вре́мени kabi yasaladi: у меня́ не бу́дет вре́мени.",
+   "table": {
+    "head": [
+     "Ha",
+     "Yo'q"
+    ],
+    "rows": [
+     [
+      "Я {бу́ду} гуля́ть.",
+      "Я [не] {бу́ду} гуля́ть."
+     ],
+     [
+      "Она́ {бу́дет} до́ма.",
+      "Она́ [не] {бу́дет} до́ма."
+     ],
+     [
+      "Да, {бу́ду}.",
+      "Нет, [не] {бу́ду}."
+     ],
+     [
+      "У меня́ {бу́дет} вре́мя.",
+      "У меня́ [не] {бу́дет} вре́мени."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Вы {бу́дете} у́жинать?",
+     "uz": "Kechki ovqat qilasizmi?"
+    },
+    {
+     "ru": "Мы [не] {бу́дем} опа́здывать.",
+     "uz": "Biz kechikmaymiz."
+    },
+    {
+     "ru": "За́втра у меня́ [не] {бу́дет} уро́ка.",
+     "uz": "Ertaga darsim bo'lmaydi."
+    }
+   ],
+   "warn": "“Я бу́ду не рабо́тать” odatda aytilmaydi: не ning joyi бу́ду dan oldin. “Нет бу́ду” ham xato: Нет, не бу́ду.",
+   "checks": [
+    {
+     "q": "“Men ertaga dam olmayman” gapini toping.",
+     "opts": [
+      "Я за́втра не бу́ду отдыха́ть.",
+      "Я за́втра нет бу́ду отдыха́ть."
+     ],
+     "a": 0,
+     "why": "Fe'l oldidagi inkor doim не."
+    },
+    {
+     "q": "Вы бу́дете у́жинать? Qisqa “yo'q” javobi qaysi?",
+     "opts": [
+      "Нет, не у́жинать.",
+      "Нет, бу́ду.",
+      "Нет, не бу́ду."
+     ],
+     "a": 2,
+     "why": "Qisqa javob: Нет, не бу́ду."
+    }
+   ],
+   "say": {
+    "uz": "Ertaga men ishlamayman. (бу́ду bilan)",
+    "a": "За́втра я не бу́ду рабо́тать.",
+    "alt": [
+     "Я за́втра не бу́ду рабо́тать.",
+     "Я не бу́ду рабо́тать за́втра.",
+     "За́втра не бу́ду рабо́тать.",
+     "За́втра я не рабо́таю.",
+     "Я за́втра не рабо́таю."
+    ],
+    "why": "не бу́ду dan oldin turadi."
+   }
+  },
+  {
+   "title": "Havo: бу́дет хо́лодно, бу́дет дождь",
+   "uzbek": {
+    "uz": "Ertaga sovuq bo'la{di}.",
+    "ru": "За́втра {бу́дет} хо́лодно.",
+    "note": "“Kim?” yo'q, shuning uchun doim бу́дет."
+   },
+   "text": "Havo haqida gapda egasi yo'q: hech kim hech narsa qilmayapti. Shuning uchun бу́дет doim bir xil. “Qanday?” desangiz, oxiri -о: хо́лодно, тепло́, жа́рко. Yomg'ir va qor uchun esa ot aytiladi: бу́дет дождь, бу́дет снег. O'zbekcha “yog'adi” ni alohida tarjima qilish shart emas.",
+   "table": {
+    "head": [
+     "Hozir",
+     "Ertaga"
+    ],
+    "rows": [
+     [
+      "Хо́лодно.",
+      "{Бу́дет} хо́лодно."
+     ],
+     [
+      "Тепло́.",
+      "{Бу́дет} тепло́."
+     ],
+     [
+      "Жа́рко.",
+      "{Бу́дет} жа́рко."
+     ],
+     [
+      "Сейча́с дождь.",
+      "{Бу́дет} дождь."
+     ],
+     [
+      "Сейча́с снег.",
+      "{Бу́дет} снег."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Кака́я за́втра {бу́дет} пого́да?",
+     "uz": "Ertaga havo qanday bo'ladi?"
+    },
+    {
+     "ru": "Ле́том {бу́дет} о́чень жа́рко.",
+     "uz": "Yozda juda issiq bo'ladi."
+    },
+    {
+     "ru": "Ве́чером {бу́дет} дождь.",
+     "uz": "Kechqurun yomg'ir yog'adi."
+    }
+   ],
+   "warn": "горя́чий va жа́рко ni almashtirmang: ikkalasi o'zbekchada “issiq”. Choy горя́чий, havo esa жа́рко. Shuningdek “Пого́да бу́дет хо́лодно” emas: За́втра бу́дет хо́лодно.",
+   "checks": [
+    {
+     "q": "Ertaga issiq bo'ladi. (havo)",
+     "opts": [
+      "За́втра бу́дет горя́чий.",
+      "За́втра бу́дет жа́рко."
+     ],
+     "a": 1,
+     "why": "Havo haqida: жа́рко. горя́чий esa choy yoki ovqat."
+    },
+    {
+     "q": "За́втра ___ снег.",
+     "opts": [
+      "бу́дут",
+      "бу́дет",
+      "бу́ду"
+     ],
+     "a": 1,
+     "why": "снег = он, shuning uchun бу́дет."
+    }
+   ],
+   "say": {
+    "uz": "Ertaga sovuq bo'ladi.",
+    "a": "За́втра бу́дет хо́лодно.",
+    "alt": [
+     "Бу́дет хо́лодно за́втра.",
+     "Хо́лодно бу́дет за́втра.",
+     "За́втра хо́лодно бу́дет.",
+     "За́втра хо́лодно."
+    ],
+    "why": "Havo haqida egasiz gap: бу́дет + хо́лодно."
+   }
+  },
+  {
+   "title": "Yozda, qishda: ле́том, зимо́й",
+   "uzbek": {
+    "uz": "yoz{da}, qish{da}",
+    "ru": "ле́т{ом}, зим{о́й}",
+    "note": "O'zbekchada -da. Ruschada в qo'yilmaydi, so'zning o'zi o'zgaradi."
+   },
+   "text": "Faslni “qachon?” savoliga aytganda oldiga hech narsa qo'yilmaydi. To'rtta tayyor shakl bor: ле́том, зимо́й, весно́й, о́сенью. Ular у́тром va ве́чером kabi ishlaydi, bularni 4-darsdan bilasiz. Vaqt so'zi odatda gap boshida turadi: Ле́том мы бу́дем жить на да́че.",
+   "table": {
+    "head": [
+     "Fasl",
+     "Qachon?"
+    ],
+    "rows": [
+     [
+      "ле́то",
+      "ле́т{ом}"
+     ],
+     [
+      "зима́",
+      "зим{о́й}"
+     ],
+     [
+      "весна́",
+      "весн{о́й}"
+     ],
+     [
+      "о́сень",
+      "о́сен{ью}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Ле́том мы {бу́дем} жить на да́че.",
+     "uz": "Yozda dala hovlida yashaymiz."
+    },
+    {
+     "ru": "Что вы {бу́дете} де́лать о́сенью?",
+     "uz": "Kuzda nima qilasiz?"
+    }
+   ],
+   "warn": "“В ле́том”, “в зимо́й” deyilmaydi: ле́том ning o'zi “yozda”. Hafta kuni oldida esa в kerak: в суббо́ту.",
+   "checks": [
+    {
+     "q": "___ бу́дет хо́лодно. (qishda)",
+     "opts": [
+      "В зимо́й",
+      "Зимо́й"
+     ],
+     "a": 1,
+     "why": "зимо́й ning o'zi “qishda”, в kerak emas."
+    },
+    {
+     "q": "“Yozda dam olamiz” gapini toping.",
+     "opts": [
+      "Ле́то мы бу́дем отдыха́ть.",
+      "В ле́том мы бу́дем отдыха́ть.",
+      "Ле́том мы бу́дем отдыха́ть."
+     ],
+     "a": 2,
+     "why": "Yozda = ле́том, oldida в yo'q."
+    }
+   ],
+   "say": {
+    "uz": "Qishda men ko'p ishlayman. (бу́ду bilan)",
+    "a": "Зимо́й я бу́ду мно́го рабо́тать.",
+    "alt": [
+     "Я зимо́й бу́ду мно́го рабо́тать.",
+     "Я бу́ду мно́го рабо́тать зимо́й.",
+     "Зимо́й бу́ду мно́го рабо́тать.",
+     "Зимо́й я мно́го рабо́таю.",
+     "Зимо́й я бу́ду рабо́тать мно́го."
+    ],
+    "why": "Qishda = зимо́й, oldida в yo'q. Keyin бу́ду + рабо́тать."
+   }
+  },
+  {
+   "title": "-dan keyin: че́рез час, по́сле рабо́ты",
+   "uzbek": {
+    "uz": "bir soat{dan keyin}, ish{dan keyin}",
+    "ru": "[че́рез] час, [по́сле] рабо́ты",
+    "note": "O'zbekchada ikkalasi ham “-dan keyin”. Ruschada ikki xil so'z, ular oldinda turadi."
+   },
+   "text": "Vaqt o'lchovi bo'lsa (soat, kun, hafta), че́рез aytiladi: че́рез час. “Bir” so'zi kerak emas. неде́ля bu yerda -ю oladi: че́рез неде́лю. Ish yoki voqea bo'lsa, по́сле aytiladi. Undan keyin so'z без dan keyingidek o'zgaradi: по́сле рабо́ты, по́сле уро́ка.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "bir soatdan keyin",
+      "[че́рез] час"
+     ],
+     [
+      "ikki soatdan keyin",
+      "[че́рез] два часа́"
+     ],
+     [
+      "bir haftadan keyin",
+      "[че́рез] неде́лю"
+     ],
+     [
+      "bir oydan keyin",
+      "[че́рез] ме́сяц"
+     ],
+     [
+      "ishdan keyin",
+      "[по́сле] рабо́ты"
+     ],
+     [
+      "darsdan keyin",
+      "[по́сле] уро́ка"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Че́рез] час я {бу́ду} до́ма.",
+     "uz": "Bir soatdan keyin uyda bo'laman."
+    },
+    {
+     "ru": "[По́сле] рабо́ты я {бу́ду} отдыха́ть.",
+     "uz": "Ishdan keyin dam olaman."
+    }
+   ],
+   "warn": "“По́сле час” xato: soat vaqt o'lchovi, demak че́рез час. “Час че́рез” esa o'zbekcha tartib: че́рез oldinda turadi.",
+   "checks": [
+    {
+     "q": "“Bir haftadan keyin” qanday bo'ladi?",
+     "opts": [
+      "че́рез неде́лю",
+      "неде́лю че́рез",
+      "по́сле неде́ля"
+     ],
+     "a": 0,
+     "why": "че́рез oldin turadi: че́рез неде́лю."
+    },
+    {
+     "q": "“Darsdan keyin” qanday bo'ladi?",
+     "opts": [
+      "че́рез уро́к",
+      "по́сле уро́ка",
+      "по́сле уро́к"
+     ],
+     "a": 1,
+     "why": "Dars vaqt o'lchovi emas, voqea: по́сле + уро́ка."
+    }
+   ],
+   "say": {
+    "uz": "Bir soatdan keyin uyda bo'laman.",
+    "a": "Че́рез час я бу́ду до́ма.",
+    "alt": [
+     "Я бу́ду до́ма че́рез час.",
+     "Я че́рез час бу́ду до́ма.",
+     "Че́рез час бу́ду до́ма.",
+     "Бу́ду до́ма че́рез час.",
+     "Я бу́ду че́рез час до́ма."
+    ],
+    "why": "че́рез vaqtdan oldin: че́рез час."
+   }
+  },
+  {
+   "title": "Agar ... bo'lsa: е́сли + бу́дет",
+   "uzbek": {
+    "uz": "Agar sovuq bo'l{sa}, uyda bo'laman.",
+    "ru": "[Е́сли] {бу́дет} хо́лодно, я {бу́ду} до́ма.",
+    "note": "O'zbekchada “-sa”. Ruschada е́сли va oddiy kelasi zamon."
+   },
+   "text": "O'zbekchada “agar” tushib qolishi mumkin, chunki “-sa” bor. Ruschada bunday qo'shimcha yo'q, shuning uchun е́сли aytilishi shart. Gap ertaga haqida bo'lsa, ikkala qismda ham kelasi zamon turadi: Е́сли бу́дет дождь, я бу́ду до́ма. Ikki qism orasiga vergul qo'yiladi. Joyini almashtirsa ham bo'ladi: Я бу́ду до́ма, е́сли бу́дет дождь.",
+   "table": {
+    "head": [
+     "Agar ...",
+     "unda ..."
+    ],
+    "rows": [
+     [
+      "[Е́сли] {бу́дет} дождь,",
+      "я {бу́ду} до́ма."
+     ],
+     [
+      "[Е́сли] {бу́дет} тепло́,",
+      "мы {бу́дем} гуля́ть."
+     ],
+     [
+      "[Е́сли] у меня́ {бу́дет} вре́мя,",
+      "я {бу́ду} чита́ть."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Е́сли] {бу́дет} тепло́, мы {бу́дем} гуля́ть.",
+     "uz": "Agar iliq bo'lsa, sayr qilamiz."
+    },
+    {
+     "ru": "[Е́сли] у меня́ {бу́дет} о́тпуск, я {бу́ду} путеше́ствовать.",
+     "uz": "Agar ta'tilim bo'lsa, sayohat qilaman."
+    },
+    {
+     "ru": "Что вы {бу́дете} де́лать, [е́сли] {бу́дет} снег?",
+     "uz": "Agar qor yog'sa, nima qilasiz?"
+    }
+   ],
+   "warn": "“Е́сли за́втра дождь был” xato: “bo'lsa” o'tgan zamonga o'xshaydi, lekin gap ertaga haqida. To'g'risi: Е́сли за́втра бу́дет дождь.",
+   "checks": [
+    {
+     "q": "___ бу́дет жа́рко, мы бу́дем пла́вать.",
+     "opts": [
+      "И́ли",
+      "Е́сли"
+     ],
+     "a": 1,
+     "why": "“Agar” = е́сли."
+    },
+    {
+     "q": "Е́сли бу́дет снег, я ___ до́ма.",
+     "opts": [
+      "бу́ду",
+      "был"
+     ],
+     "a": 0,
+     "why": "Ikkala qism ham kelasi zamonda: бу́дет, бу́ду."
+    }
+   ],
+   "say": {
+    "uz": "Agar yomg'ir yog'sa, uyda bo'laman.",
+    "a": "Е́сли бу́дет дождь, я бу́ду до́ма.",
+    "alt": [
+     "Я бу́ду до́ма, е́сли бу́дет дождь.",
+     "Е́сли бу́дет дождь, бу́ду до́ма.",
+     "Е́сли дождь бу́дет, я бу́ду до́ма.",
+     "Бу́ду до́ма, е́сли бу́дет дождь.",
+     "Е́сли бу́дет дождь, то я бу́ду до́ма.",
+     "Е́сли пойдёт дождь, я бу́ду до́ма.",
+     "Е́сли за́втра бу́дет дождь, я бу́ду до́ма."
+    ],
+    "why": "е́сли bilan boshlanadi, ikki qismda ham kelasi zamon."
+   }
+  }
+ ],
+ "sets": [
+  "Qachon?",
+  "Fasl va havo",
+  "Havo qanday?",
+  "Reja"
+ ],
+ "words": [
+  {
+   "ru": "послеза́втра",
+   "uz": "indinga",
+   "g": "-",
+   "form": "послеза́втра",
+   "set": 1,
+   "ex": {
+    "ru": "Послеза́втра у меня́ {бу́дет} уро́к.",
+    "uz": "Indinga darsim bo'ladi."
+   }
+  },
+  {
+   "ru": "ско́ро",
+   "uz": "tez orada, yaqinda (kelasi zamon)",
+   "g": "-",
+   "form": "ско́ро",
+   "set": 1,
+   "ex": {
+    "ru": "Ско́ро {бу́дет} ле́то.",
+    "uz": "Tez orada yoz keladi."
+   }
+  },
+  {
+   "ru": "че́рез",
+   "uz": "-dan keyin (vaqt: soat, kun, hafta)",
+   "g": "-",
+   "form": "[че́рез] час",
+   "set": 1,
+   "ex": {
+    "ru": "[Че́рез] два дня {бу́дет} экза́мен.",
+    "uz": "Ikki kundan keyin imtihon bo'ladi."
+   }
+  },
+  {
+   "ru": "по́сле",
+   "uz": "-dan keyin (ish, dars, voqea)",
+   "g": "-",
+   "form": "[по́сле] рабо́ты",
+   "set": 1,
+   "ex": {
+    "ru": "[По́сле] уро́ка мы {бу́дем} обе́дать.",
+    "uz": "Darsdan keyin tushlik qilamiz."
+   }
+  },
+  {
+   "ru": "в выходны́е",
+   "uz": "dam olish kunlari",
+   "g": "-",
+   "form": "в выходны́е",
+   "set": 1,
+   "ex": {
+    "ru": "В выходны́е я не {бу́ду} рабо́тать.",
+    "uz": "Dam olish kunlari ishlamayman."
+   }
+  },
+  {
+   "ru": "е́сли",
+   "uz": "agar",
+   "g": "-",
+   "form": "[е́сли] {бу́дет} дождь",
+   "set": 1,
+   "ex": {
+    "ru": "[Е́сли] {бу́дет} хо́лодно, я {бу́ду} до́ма.",
+    "uz": "Agar sovuq bo'lsa, uyda bo'laman."
+   }
+  },
+  {
+   "ru": "ле́то",
+   "uz": "yoz",
+   "g": "n",
+   "form": "ле́том (yozda)",
+   "set": 2,
+   "ex": {
+    "ru": "Ле́том мы {бу́дем} отдыха́ть.",
+    "uz": "Yozda dam olamiz."
+   }
+  },
+  {
+   "ru": "зима́",
+   "uz": "qish",
+   "g": "f",
+   "form": "зимо́й (qishda)",
+   "set": 2,
+   "ex": {
+    "ru": "Зимо́й {бу́дет} хо́лодно.",
+    "uz": "Qishda sovuq bo'ladi."
+   }
+  },
+  {
+   "ru": "весна́",
+   "uz": "bahor",
+   "g": "f",
+   "form": "весно́й (bahorda)",
+   "set": 2,
+   "ex": {
+    "ru": "Весно́й {бу́дет} тепло́.",
+    "uz": "Bahorda iliq bo'ladi."
+   }
+  },
+  {
+   "ru": "о́сень",
+   "uz": "kuz",
+   "g": "f",
+   "form": "о́сенью (kuzda)",
+   "set": 2,
+   "ex": {
+    "ru": "О́сенью я {бу́ду} учи́ть англи́йский язы́к.",
+    "uz": "Kuzda ingliz tilini o'rganaman."
+   }
+  },
+  {
+   "ru": "дождь",
+   "uz": "yomg'ir (hozir yog'yapti: идёт дождь)",
+   "g": "m",
+   "form": "{бу́дет} дождь",
+   "set": 2,
+   "ex": {
+    "ru": "Ве́чером {бу́дет} дождь.",
+    "uz": "Kechqurun yomg'ir yog'adi."
+   }
+  },
+  {
+   "ru": "снег",
+   "uz": "qor",
+   "g": "m",
+   "form": "{бу́дет} снег",
+   "set": 2,
+   "ex": {
+    "ru": "За́втра {бу́дет} снег.",
+    "uz": "Ertaga qor yog'adi."
+   }
+  },
+  {
+   "ru": "ве́тер",
+   "uz": "shamol",
+   "g": "m",
+   "form": "{бу́дет} ве́тер",
+   "set": 2,
+   "ex": {
+    "ru": "На мо́ре {бу́дет} ве́тер.",
+    "uz": "Dengizda shamol bo'ladi."
+   }
+  },
+  {
+   "ru": "со́лнце",
+   "uz": "quyosh (л o'qilmaydi: “sontse”)",
+   "g": "n",
+   "form": "{бу́дет} со́лнце",
+   "set": 2,
+   "ex": {
+    "ru": "За́втра {бу́дет} со́лнце.",
+    "uz": "Ertaga quyosh chiqadi."
+   }
+  },
+  {
+   "ru": "хо́лодно",
+   "uz": "sovuq (havo)",
+   "g": "-",
+   "form": "{бу́дет} хо́лодно",
+   "set": 3,
+   "ex": {
+    "ru": "Сего́дня о́чень хо́лодно.",
+    "uz": "Bugun juda sovuq."
+   }
+  },
+  {
+   "ru": "тепло́",
+   "uz": "iliq (havo)",
+   "g": "-",
+   "form": "{бу́дет} тепло́",
+   "set": 3,
+   "ex": {
+    "ru": "[Е́сли] {бу́дет} тепло́, мы {бу́дем} гуля́ть.",
+    "uz": "Agar iliq bo'lsa, sayr qilamiz."
+   }
+  },
+  {
+   "ru": "жа́рко",
+   "uz": "issiq (havo)",
+   "g": "-",
+   "form": "{бу́дет} жа́рко",
+   "set": 3,
+   "ex": {
+    "ru": "Ле́том в Ташке́нте жа́рко.",
+    "uz": "Yozda Toshkentda issiq."
+   }
+  },
+  {
+   "ru": "гра́дус",
+   "uz": "daraja (issiq-sovuq)",
+   "g": "m",
+   "form": "два гра́дуса, пять гра́дусов",
+   "set": 3,
+   "ex": {
+    "ru": "За́втра {бу́дет} два́дцать гра́дусов.",
+    "uz": "Ertaga yigirma daraja bo'ladi."
+   }
+  },
+  {
+   "ru": "тёплый",
+   "uz": "iliq (narsa, kun)",
+   "g": "-",
+   "form": "тёплый день",
+   "set": 3,
+   "ex": {
+    "ru": "За́втра {бу́дет} тёплый день.",
+    "uz": "Ertaga iliq kun bo'ladi."
+   }
+  },
+  {
+   "ru": "прогно́з",
+   "uz": "prognoz, taxmin",
+   "g": "m",
+   "form": "прогно́з пого́ды",
+   "set": 3,
+   "ex": {
+    "ru": "Како́й прогно́з на за́втра?",
+    "uz": "Ertaga uchun prognoz qanday?"
+   }
+  },
+  {
+   "ru": "о́тпуск",
+   "uz": "ta'til (ishdan)",
+   "g": "m",
+   "form": "в о́тпуске",
+   "set": 4,
+   "ex": {
+    "ru": "[Че́рез] неде́лю у меня́ {бу́дет} о́тпуск.",
+    "uz": "Bir haftadan keyin ta'tilim bo'ladi."
+   }
+  },
+  {
+   "ru": "да́ча",
+   "uz": "dala hovli",
+   "g": "f",
+   "form": "на да́че",
+   "set": 4,
+   "ex": {
+    "ru": "В выходны́е мы {бу́дем} на да́че.",
+    "uz": "Dam olish kunlari dala hovlida bo'lamiz."
+   }
+  },
+  {
+   "ru": "ремо́нт",
+   "uz": "ta'mirlash, remont",
+   "g": "m",
+   "form": "де́лать ремо́нт",
+   "set": 4,
+   "ex": {
+    "ru": "Весно́й мы {бу́дем} де́лать ремо́нт.",
+    "uz": "Bahorda remont qilamiz."
+   }
+  },
+  {
+   "ru": "отмеча́ть",
+   "uz": "nishonlamoq",
+   "g": "v",
+   "form": "{бу́ду} отмеча́ть",
+   "set": 4,
+   "ex": {
+    "ru": "Мы {бу́дем} отмеча́ть день рожде́ния до́ма.",
+    "uz": "Tug'ilgan kunni uyda nishonlaymiz."
+   }
+  },
+  {
+   "ru": "путеше́ствовать",
+   "uz": "sayohat qilmoq",
+   "g": "v",
+   "form": "{бу́ду} путеше́ствовать",
+   "set": 4,
+   "ex": {
+    "ru": "Ле́том они́ {бу́дут} путеше́ствовать.",
+    "uz": "Yozda ular sayohat qiladi."
+   }
+  },
+  {
+   "ru": "загора́ть",
+   "uz": "oftobda toblanmoq",
+   "g": "v",
+   "form": "{бу́ду} загора́ть",
+   "set": 4,
+   "ex": {
+    "ru": "На мо́ре я {бу́ду} загора́ть.",
+    "uz": "Dengizda oftobda toblanaman."
+   }
+  },
+  {
+   "ru": "стро́ить",
+   "uz": "qurmoq",
+   "g": "v",
+   "form": "{бу́ду} стро́ить",
+   "set": 4,
+   "ex": {
+    "ru": "Мой брат {бу́дет} стро́ить дом.",
+    "uz": "Akam uy quradi."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "бу́ду, бу́дешь, бу́дет...",
+   "desc": "Mos so'zni tanlang.",
+   "items": [
+    {
+     "q": "За́втра я ___ рабо́тать.",
+     "opts": [
+      "бу́ду",
+      "бу́дет"
+     ],
+     "a": 0,
+     "why": "я bilan бу́ду."
+    },
+    {
+     "q": "Что вы ___ де́лать ве́чером?",
+     "opts": [
+      "бу́дешь",
+      "бу́дете"
+     ],
+     "a": 1,
+     "why": "вы bilan бу́дете."
+    },
+    {
+     "q": "За́втра ___ хо́лодно.",
+     "opts": [
+      "бу́дут",
+      "бу́дет"
+     ],
+     "a": 1,
+     "why": "Havo haqida doim бу́дет."
+    },
+    {
+     "q": "Они́ бу́дут ___ дом.",
+     "opts": [
+      "стро́ить",
+      "стро́ят"
+     ],
+     "a": 0,
+     "why": "бу́дут dan keyin -ть shakli."
+    },
+    {
+     "q": "___ неде́лю у меня́ бу́дет о́тпуск.",
+     "opts": [
+      "По́сле",
+      "Че́рез"
+     ],
+     "a": 1,
+     "why": "Vaqt o'lchovi bilan (soat, kun, hafta): че́рез."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мы бу́д___ отдыха́ть.",
+     "a": "ем",
+     "full": "Мы бу́дем отдыха́ть.",
+     "why": "мы bilan -ем."
+    },
+    {
+     "q": "Ты бу́д___ до́ма?",
+     "a": "ешь",
+     "full": "Ты бу́дешь до́ма?",
+     "why": "ты bilan -ешь."
+    },
+    {
+     "q": "Де́ти бу́д___ гуля́ть.",
+     "a": "ут",
+     "full": "Де́ти бу́дут гуля́ть.",
+     "why": "де́ти = они́, shuning uchun -ут."
+    },
+    {
+     "q": "Я бу́ду чита́___.",
+     "a": "ть",
+     "full": "Я бу́ду чита́ть.",
+     "why": "бу́ду dan keyin fe'l -ть bilan tugaydi."
+    },
+    {
+     "q": "По́сле рабо́т___ я бу́ду до́ма.",
+     "a": "ы",
+     "full": "По́сле рабо́ты я бу́ду до́ма.",
+     "why": "по́сле dan keyin без va нет dagi shakl: рабо́ты."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Kelasi zamonga o'tkazing",
+   "desc": "Gapni ertaga haqida qilib, бу́ду bilan to'liq yozing.",
+   "items": [
+    {
+     "q": "Я чита́ю кни́гу. → За́втра ...",
+     "uz": "Ertaga men kitob o'qiyman.",
+     "a": "За́втра я бу́ду чита́ть кни́гу.",
+     "alt": [
+      "Я за́втра бу́ду чита́ть кни́гу.",
+      "За́втра бу́ду чита́ть кни́гу.",
+      "Я бу́ду чита́ть кни́гу за́втра.",
+      "За́втра я кни́гу бу́ду чита́ть."
+     ],
+     "why": "чита́ю → бу́ду чита́ть. кни́гу o'zgarmaydi."
+    },
+    {
+     "q": "О́льга до́ма. → Ве́чером ...",
+     "uz": "Kechqurun Olga uyda bo'ladi.",
+     "a": "Ве́чером О́льга бу́дет до́ма.",
+     "alt": [
+      "О́льга ве́чером бу́дет до́ма.",
+      "О́льга бу́дет до́ма ве́чером.",
+      "Ве́чером О́льга до́ма бу́дет.",
+      "О́льга бу́дет ве́чером до́ма."
+     ],
+     "why": "“Bo'ladi” = бу́дет, boshqa fe'l kerak emas."
+    },
+    {
+     "q": "У нас уро́к. → Послеза́втра ...",
+     "uz": "Indinga darsimiz bo'ladi.",
+     "a": "Послеза́втра у нас бу́дет уро́к.",
+     "alt": [
+      "У нас послеза́втра бу́дет уро́к.",
+      "У нас бу́дет уро́к послеза́втра.",
+      "Послеза́втра бу́дет у нас уро́к.",
+      "Послеза́втра у нас уро́к бу́дет."
+     ],
+     "why": "уро́к = он, shuning uchun бу́дет."
+    },
+    {
+     "q": "Я бу́ду гуля́ть. → не",
+     "uz": "Men sayr qilmayman.",
+     "a": "Я не бу́ду гуля́ть.",
+     "alt": [
+      "Не бу́ду гуля́ть.",
+      "Не бу́ду я гуля́ть.",
+      "Я гуля́ть не бу́ду.",
+      "Гуля́ть я не бу́ду."
+     ],
+     "why": "не doim бу́ду dan oldin."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Kechqurun nima qilasiz?",
+     "a": "Что вы бу́дете де́лать ве́чером?",
+     "alt": [
+      "Что вы ве́чером бу́дете де́лать?",
+      "Ве́чером что вы бу́дете де́лать?",
+      "Вы что бу́дете де́лать ве́чером?",
+      "Что ве́чером вы бу́дете де́лать?"
+     ],
+     "extra": [
+      "де́лаете"
+     ],
+     "why": "вы бу́дете + де́лать. де́лаете bu yerda ortiqcha."
+    },
+    {
+     "uz": "Ertaga havo qanday bo'ladi?",
+     "a": "Кака́я за́втра бу́дет пого́да?",
+     "alt": [
+      "Кака́я пого́да бу́дет за́втра?",
+      "Кака́я бу́дет пого́да за́втра?",
+      "За́втра кака́я бу́дет пого́да?",
+      "Кака́я бу́дет за́втра пого́да?",
+      "Кака́я за́втра пого́да бу́дет?",
+      "Кака́я пого́да за́втра бу́дет?"
+     ],
+     "extra": [
+      "бу́дут"
+     ],
+     "why": "пого́да = она́: кака́я, бу́дет."
+    },
+    {
+     "uz": "Yozda biz dengizda dam olamiz.",
+     "a": "Ле́том мы бу́дем отдыха́ть на мо́ре.",
+     "alt": [
+      "Мы ле́том бу́дем отдыха́ть на мо́ре.",
+      "Мы бу́дем отдыха́ть на мо́ре ле́том.",
+      "Ле́том на мо́ре мы бу́дем отдыха́ть.",
+      "Ле́том мы на мо́ре бу́дем отдыха́ть.",
+      "Мы бу́дем ле́том отдыха́ть на мо́ре.",
+      "На мо́ре мы бу́дем отдыха́ть ле́том.",
+      "Мы бу́дем отдыха́ть ле́том на мо́ре."
+     ],
+     "extra": [
+      "в"
+     ],
+     "why": "ле́том oldida в yo'q. Dengizda = на мо́ре."
+    },
+    {
+     "uz": "Agar iliq bo'lsa, biz sayr qilamiz.",
+     "a": "Е́сли бу́дет тепло́, мы бу́дем гуля́ть.",
+     "alt": [
+      "Мы бу́дем гуля́ть, е́сли бу́дет тепло́.",
+      "Е́сли тепло́ бу́дет, мы бу́дем гуля́ть."
+     ],
+     "extra": [],
+     "why": "е́сли dan keyin ham, asosiy qismda ham kelasi zamon."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Где вы бу́дете за́втра?",
+     "uz": "Ertaga qayerda bo'lasiz?",
+     "alt": []
+    },
+    {
+     "a": "Ве́чером бу́дет дождь.",
+     "uz": "Kechqurun yomg'ir yog'adi.",
+     "alt": []
+    },
+    {
+     "a": "Я не бу́ду опа́здывать.",
+     "uz": "Men kechikmayman.",
+     "alt": []
+    },
+    {
+     "a": "Че́рез час он бу́дет до́ма.",
+     "uz": "Bir soatdan keyin u uyda bo'ladi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Gapni бу́ду, бу́дет, бу́дем bilan tuzing.",
+   "items": [
+    {
+     "uz": "Bugun kechqurun men uyda dam olaman.",
+     "a": "Сего́дня ве́чером я бу́ду отдыха́ть до́ма.",
+     "alt": [
+      "Я сего́дня ве́чером бу́ду отдыха́ть до́ма.",
+      "Сего́дня ве́чером бу́ду отдыха́ть до́ма.",
+      "Я бу́ду отдыха́ть до́ма сего́дня ве́чером.",
+      "Сего́дня ве́чером я бу́ду до́ма отдыха́ть.",
+      "Сего́дня я ве́чером бу́ду отдыха́ть до́ма.",
+      "Сего́дня я бу́ду отдыха́ть до́ма ве́чером."
+     ],
+     "why": "бу́ду + отдыха́ть. Uyda = до́ма."
+    },
+    {
+     "uz": "Ertaga menda imtihon bo'ladi.",
+     "a": "За́втра у меня́ бу́дет экза́мен.",
+     "alt": [
+      "У меня́ за́втра бу́дет экза́мен.",
+      "У меня́ бу́дет экза́мен за́втра.",
+      "За́втра бу́дет у меня́ экза́мен.",
+      "За́втра у меня́ экза́мен.",
+      "У меня́ за́втра экза́мен.",
+      "За́втра у меня́ экза́мен бу́дет."
+     ],
+     "why": "экза́мен = он: бу́дет, бу́ду emas."
+    },
+    {
+     "uz": "Ertaga qor yog'adi.",
+     "a": "За́втра бу́дет снег.",
+     "alt": [
+      "Бу́дет снег за́втра.",
+      "За́втра снег бу́дет.",
+      "Снег бу́дет за́втра.",
+      "За́втра бу́дет идти́ снег.",
+      "За́втра пойдёт снег."
+     ],
+     "why": "Qor yog'adi = бу́дет снег."
+    },
+    {
+     "uz": "Bir haftadan keyin biz ta'tilda bo'lamiz.",
+     "a": "Че́рез неде́лю мы бу́дем в о́тпуске.",
+     "alt": [
+      "Мы че́рез неде́лю бу́дем в о́тпуске.",
+      "Мы бу́дем в о́тпуске че́рез неде́лю.",
+      "Че́рез неде́лю бу́дем в о́тпуске.",
+      "Че́рез неде́лю у нас бу́дет о́тпуск.",
+      "У нас че́рез неде́лю бу́дет о́тпуск.",
+      "У нас бу́дет о́тпуск че́рез неде́лю."
+     ],
+     "why": "-dan keyin = че́рез, неде́ля → неде́лю."
+    },
+    {
+     "uz": "Agar issiq bo'lsa, uyda bo'laman.",
+     "a": "Е́сли бу́дет жа́рко, я бу́ду до́ма.",
+     "alt": [
+      "Я бу́ду до́ма, е́сли бу́дет жа́рко.",
+      "Е́сли бу́дет жа́рко, бу́ду до́ма.",
+      "Е́сли жа́рко бу́дет, я бу́ду до́ма.",
+      "Бу́ду до́ма, е́сли бу́дет жа́рко.",
+      "Е́сли бу́дет жа́рко, то я бу́ду до́ма."
+     ],
+     "why": "Havo issiq: жа́рко. Ikki qismda ham kelasi zamon."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-15-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Kecha sovuq edi.",
+     "a": "Вчера́ бы́ло хо́лодно.",
+     "alt": [
+      "Вчера́ хо́лодно бы́ло.",
+      "Бы́ло хо́лодно вчера́.",
+      "Хо́лодно бы́ло вчера́."
+     ],
+     "why": "Havo haqida o'tgan zamon: бы́ло + хо́лодно."
+    },
+    {
+     "uz": "Ular uy quryapti.",
+     "a": "Они́ стро́ят дом.",
+     "alt": [
+      "Они́ сейча́с стро́ят дом.",
+      "Они́ дом стро́ят.",
+      "Сейча́с они́ стро́ят дом.",
+      "Стро́ят дом."
+     ],
+     "why": "стро́ить 2-tur fe'l: они́ стро́ят. Hozir bo'layotgani uchun бу́дут kerak emas."
+    },
+    {
+     "uz": "Akamning dala hovlisi katta.",
+     "a": "Да́ча бра́та больша́я.",
+     "alt": [
+      "У бра́та больша́я да́ча.",
+      "Да́ча моего́ бра́та больша́я.",
+      "У моего́ бра́та больша́я да́ча.",
+      "Да́ча у бра́та больша́я.",
+      "Да́ча ста́ршего бра́та больша́я.",
+      "У бра́та да́ча больша́я."
+     ],
+     "why": "-ning: narsa oldin, egasi keyin: да́ча бра́та. да́ча ayol rodida: больша́я."
+    },
+    {
+     "uz": "Menda ta'til yo'q.",
+     "a": "У меня́ нет о́тпуска.",
+     "alt": [
+      "У меня́ о́тпуска нет.",
+      "Нет у меня́ о́тпуска.",
+      "О́тпуска у меня́ нет.",
+      "У меня́ сейча́с нет о́тпуска."
+     ],
+     "why": "нет dan keyin -а: о́тпуска."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я {бу́ду} рабо́тать.",
+     "uz": "Men ishlayman.",
+     "add": "kim? nima qiladi? (kelasi zamon)",
+     "alt": []
+    },
+    {
+     "ru": "За́втра я {бу́ду} рабо́тать.",
+     "uz": "Ertaga men ishlayman.",
+     "add": "qachon?",
+     "alt": [
+      "Я за́втра бу́ду рабо́тать.",
+      "Я бу́ду рабо́тать за́втра.",
+      "За́втра бу́ду рабо́тать."
+     ]
+    },
+    {
+     "ru": "За́втра я {бу́ду} рабо́тать до́ма.",
+     "uz": "Ertaga men uyda ishlayman.",
+     "add": "qayerda?",
+     "alt": [
+      "Я за́втра бу́ду рабо́тать до́ма.",
+      "Я бу́ду рабо́тать до́ма за́втра.",
+      "За́втра бу́ду рабо́тать до́ма.",
+      "За́втра я бу́ду до́ма рабо́тать.",
+      "За́втра я до́ма бу́ду рабо́тать."
+     ]
+    },
+    {
+     "ru": "За́втра я {бу́ду} рабо́тать до́ма, а ве́чером {бу́ду} гуля́ть.",
+     "uz": "Ertaga men uyda ishlayman, kechqurun esa sayr qilaman.",
+     "add": "kechqurun-chi? (esa = а)",
+     "alt": [
+      "За́втра я бу́ду рабо́тать до́ма, а ве́чером я бу́ду гуля́ть.",
+      "Я за́втра бу́ду рабо́тать до́ма, а ве́чером бу́ду гуля́ть.",
+      "Я за́втра бу́ду рабо́тать до́ма, а ве́чером я бу́ду гуля́ть.",
+      "За́втра бу́ду рабо́тать до́ма, а ве́чером бу́ду гуля́ть.",
+      "За́втра я бу́ду рабо́тать до́ма, а ве́чером гуля́ть.",
+      "За́втра я бу́ду до́ма рабо́тать, а ве́чером бу́ду гуля́ть."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "{Бу́дет} хо́лодно.",
+     "uz": "Sovuq bo'ladi.",
+     "add": "havo qanday bo'ladi?",
+     "alt": [
+      "Хо́лодно бу́дет."
+     ]
+    },
+    {
+     "ru": "За́втра {бу́дет} хо́лодно.",
+     "uz": "Ertaga sovuq bo'ladi.",
+     "add": "qachon?",
+     "alt": [
+      "Бу́дет хо́лодно за́втра.",
+      "За́втра хо́лодно бу́дет."
+     ]
+    },
+    {
+     "ru": "За́втра {бу́дет} хо́лодно, {бу́дет} снег.",
+     "uz": "Ertaga sovuq bo'ladi, qor yog'adi.",
+     "add": "yana nima bo'ladi?",
+     "alt": [
+      "За́втра бу́дет хо́лодно и бу́дет снег.",
+      "За́втра бу́дет хо́лодно, и бу́дет снег.",
+      "За́втра бу́дет снег, бу́дет хо́лодно."
+     ]
+    },
+    {
+     "ru": "За́втра {бу́дет} хо́лодно, {бу́дет} снег, и мы {бу́дем} до́ма.",
+     "uz": "Ertaga sovuq bo'ladi, qor yog'adi va biz uyda bo'lamiz.",
+     "add": "siz-chi, qayerda bo'lasiz?",
+     "alt": [
+      "За́втра бу́дет хо́лодно и бу́дет снег, мы бу́дем до́ма.",
+      "За́втра бу́дет хо́лодно и бу́дет снег, и мы бу́дем до́ма.",
+      "За́втра бу́дет хо́лодно, бу́дет снег, мы бу́дем до́ма.",
+      "За́втра бу́дет снег, бу́дет хо́лодно, и мы бу́дем до́ма."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мы {бу́дем} отдыха́ть.",
+     "uz": "Biz dam olamiz.",
+     "add": "kim? nima qiladi?",
+     "alt": []
+    },
+    {
+     "ru": "Мы {бу́дем} отдыха́ть на да́че.",
+     "uz": "Biz dala hovlida dam olamiz.",
+     "add": "qayerda?",
+     "alt": [
+      "Мы на да́че бу́дем отдыха́ть.",
+      "На да́че мы бу́дем отдыха́ть."
+     ]
+    },
+    {
+     "ru": "В выходны́е мы {бу́дем} отдыха́ть на да́че.",
+     "uz": "Dam olish kunlari biz dala hovlida dam olamiz.",
+     "add": "qachon?",
+     "alt": [
+      "Мы в выходны́е бу́дем отдыха́ть на да́че.",
+      "Мы бу́дем отдыха́ть на да́че в выходны́е.",
+      "В выходны́е мы на да́че бу́дем отдыха́ть.",
+      "Мы бу́дем в выходны́е отдыха́ть на да́че.",
+      "В выходны́е бу́дем отдыха́ть на да́че."
+     ]
+    },
+    {
+     "ru": "[Е́сли] {бу́дет} тепло́, в выходны́е мы {бу́дем} отдыха́ть на да́че.",
+     "uz": "Agar iliq bo'lsa, dam olish kunlari biz dala hovlida dam olamiz.",
+     "add": "qaysi shart bilan? (agar)",
+     "alt": [
+      "В выходны́е мы бу́дем отдыха́ть на да́че, е́сли бу́дет тепло́.",
+      "Е́сли бу́дет тепло́, мы бу́дем отдыха́ть на да́че в выходны́е.",
+      "Е́сли бу́дет тепло́, мы в выходны́е бу́дем отдыха́ть на да́че.",
+      "Мы бу́дем отдыха́ть на да́че в выходны́е, е́сли бу́дет тепло́.",
+      "Мы в выходны́е бу́дем отдыха́ть на да́че, е́сли бу́дет тепло́.",
+      "Е́сли в выходны́е бу́дет тепло́, мы бу́дем отдыха́ть на да́че."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы бу́дете де́лать за́втра?",
+   "uz": "Ertaga nima qilasiz?",
+   "frame": "За́втра я бу́ду ___.",
+   "hints": [
+    "рабо́тать",
+    "отдыха́ть до́ма",
+    "гото́вить плов"
+   ],
+   "must": [
+    "буд"
+   ]
+  },
+  {
+   "ask": "Где вы бу́дете в воскресе́нье?",
+   "uz": "Yakshanba kuni qayerda bo'lasiz?",
+   "frame": "В воскресе́нье я бу́ду ___.",
+   "hints": [
+    "до́ма",
+    "на рабо́те",
+    "на да́че"
+   ],
+   "must": [
+    "буд"
+   ]
+  },
+  {
+   "ask": "Кака́я за́втра бу́дет пого́да?",
+   "uz": "Ertaga havo qanday bo'ladi?",
+   "frame": "За́втра бу́дет ___.",
+   "hints": [
+    "тепло́",
+    "хо́лодно",
+    "дождь",
+    "два́дцать гра́дусов"
+   ],
+   "must": [
+    "буд"
+   ]
+  },
+  {
+   "ask": "Что вы бу́дете де́лать ле́том?",
+   "uz": "Yozda nima qilasiz?",
+   "frame": "Ле́том я бу́ду ___.",
+   "hints": [
+    "отдыха́ть на мо́ре",
+    "путеше́ствовать",
+    "де́лать ремо́нт"
+   ],
+   "must": [
+    "буд"
+   ]
+  },
+  {
+   "ask": "Что вы бу́дете де́лать, е́сли бу́дет дождь?",
+   "uz": "Agar yomg'ir yog'sa, nima qilasiz?",
+   "frame": "Е́сли бу́дет дождь, я бу́ду ___.",
+   "hints": [
+    "до́ма",
+    "смотре́ть фильм",
+    "чита́ть кни́гу"
+   ],
+   "must": [
+    "если",
+    "буд"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Juma kechqurun. Hovlida qo'shningiz Olga bilan uchrashdingiz, u dam olish kunlari rejangizni so'rayapti.",
+  "you": "Siz: ertaga ishlaysiz, yakshanba kuni parkda sayr qilasiz, bir oydan keyin ta'tilingiz bor.",
+  "bot": "О́льга, qo'shningiz",
+  "turns": [
+   {
+    "bot": "До́брый ве́чер! За́втра суббо́та. Вы бу́дете отдыха́ть?",
+    "botUz": "Xayrli kech! Ertaga shanba. Dam olasizmi?",
+    "task": "“Yo'q” deng va ertaga ishlashingizni ayting.",
+    "a": "Нет, за́втра я бу́ду рабо́тать.",
+    "alt": [
+     "Нет, я бу́ду рабо́тать.",
+     "Нет, бу́ду рабо́тать.",
+     "Нет, за́втра бу́ду рабо́тать.",
+     "Нет, я за́втра бу́ду рабо́тать.",
+     "Нет, за́втра я рабо́таю.",
+     "Нет, я за́втра рабо́таю.",
+     "Нет, я рабо́таю.",
+     "До́брый ве́чер! Нет, за́втра я бу́ду рабо́тать.",
+     "Нет, не бу́ду. За́втра я бу́ду рабо́тать.",
+     "Нет, за́втра я бу́ду на рабо́те."
+    ],
+    "keys": [
+     "нет",
+     "работ"
+    ]
+   },
+   {
+    "bot": "В суббо́ту? А что вы бу́дете де́лать в воскресе́нье?",
+    "botUz": "Shanba kuni-ya? Yakshanba kuni nima qilasiz?",
+    "task": "Parkda sayr qilishingizni ayting.",
+    "a": "Я бу́ду гуля́ть в па́рке.",
+    "alt": [
+     "Бу́ду гуля́ть в па́рке.",
+     "В воскресе́нье я бу́ду гуля́ть в па́рке.",
+     "Я в воскресе́нье бу́ду гуля́ть в па́рке.",
+     "В воскресе́нье бу́ду гуля́ть в па́рке.",
+     "Мы бу́дем гуля́ть в па́рке.",
+     "В воскресе́нье мы бу́дем гуля́ть в па́рке.",
+     "Гуля́ть в па́рке.",
+     "Я бу́ду в па́рке гуля́ть."
+    ],
+    "keys": [
+     "гуля",
+     "парке"
+    ]
+   },
+   {
+    "bot": "В па́рке? Но прогно́з плохо́й!",
+    "botUz": "Parkda? Lekin prognoz yomon-ku!",
+    "task": "Havo qanday bo'lishini so'rang.",
+    "a": "А кака́я бу́дет пого́да?",
+    "alt": [
+     "Кака́я бу́дет пого́да?",
+     "А кака́я пого́да бу́дет?",
+     "Кака́я пого́да бу́дет?",
+     "А кака́я пого́да бу́дет в воскресе́нье?",
+     "А кака́я бу́дет пого́да в воскресе́нье?",
+     "Кака́я бу́дет пого́да в воскресе́нье?",
+     "Кака́я в воскресе́нье бу́дет пого́да?",
+     "А кака́я в воскресе́нье бу́дет пого́да?"
+    ],
+    "keys": [
+     "какая",
+     "погод"
+    ]
+   },
+   {
+    "bot": "Бу́дет хо́лодно. Что вы бу́дете де́лать, е́сли бу́дет дождь?",
+    "botUz": "Sovuq bo'ladi. Agar yomg'ir yog'sa, nima qilasiz?",
+    "task": "Agar yomg'ir yog'sa, uyda bo'lishingizni ayting.",
+    "a": "Е́сли бу́дет дождь, я бу́ду до́ма.",
+    "alt": [
+     "Я бу́ду до́ма.",
+     "Бу́ду до́ма.",
+     "Е́сли бу́дет дождь, бу́ду до́ма.",
+     "Я бу́ду до́ма, е́сли бу́дет дождь.",
+     "Я бу́ду отдыха́ть до́ма.",
+     "Е́сли бу́дет дождь, я бу́ду отдыха́ть до́ма.",
+     "Е́сли пойдёт дождь, я бу́ду до́ма."
+    ],
+    "keys": [
+     "буду",
+     "дома"
+    ]
+   },
+   {
+    "bot": "Понима́ю. А когда́ у вас бу́дет о́тпуск?",
+    "botUz": "Tushunaman. Ta'tilingiz qachon bo'ladi?",
+    "task": "Bir oydan keyin bo'lishini ayting.",
+    "a": "О́тпуск бу́дет че́рез ме́сяц.",
+    "alt": [
+     "Че́рез ме́сяц.",
+     "Че́рез ме́сяц у меня́ бу́дет о́тпуск.",
+     "У меня́ бу́дет о́тпуск че́рез ме́сяц.",
+     "Он бу́дет че́рез ме́сяц.",
+     "О́тпуск че́рез ме́сяц.",
+     "О́тпуск у меня́ бу́дет че́рез ме́сяц.",
+     "У меня́ о́тпуск че́рез ме́сяц."
+    ],
+    "keys": [
+     "через",
+     "месяц"
+    ]
+   },
+   {
+    "bot": "Как хорошо́! И где вы бу́дете отдыха́ть?",
+    "botUz": "Qanday yaxshi! Qayerda dam olasiz?",
+    "task": "Dengizda dam olishingizni ayting.",
+    "a": "Я бу́ду отдыха́ть на мо́ре.",
+    "alt": [
+     "Бу́ду отдыха́ть на мо́ре.",
+     "На мо́ре.",
+     "Я бу́ду на мо́ре.",
+     "Мы бу́дем отдыха́ть на мо́ре.",
+     "Мы бу́дем на мо́ре.",
+     "Бу́ду на мо́ре.",
+     "Я на мо́ре бу́ду отдыха́ть."
+    ],
+    "keys": [
+     "море"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Rejangiz haqida gapiring: ertaga, dam olish kunlari va yozda nima qilasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ertaga nima qilasiz?",
+   "Kechqurun qayerda bo'lasiz?",
+   "Dam olish kunlari-chi? Agar havo yomon bo'lsa-chi?",
+   "Yozda yoki ta'tilda nima qilasiz?",
+   "Suhbatdoshingizdan rejasini so'rang"
+  ],
+  "model": "Приве́т! За́втра я {бу́ду} рабо́тать в о́фисе. [По́сле] рабо́ты я {бу́ду} до́ма. Ве́чером мы {бу́дем} смотре́ть футбо́л. В выходны́е я не {бу́ду} рабо́тать. [Е́сли] {бу́дет} тепло́, мы {бу́дем} гуля́ть в па́рке. [Е́сли] {бу́дет} дождь, я {бу́ду} отдыха́ть до́ма. [Че́рез] ме́сяц у меня́ {бу́дет} о́тпуск. Ле́том мы {бу́дем} отдыха́ть на мо́ре. А что вы {бу́дете} де́лать ле́том?",
+  "modelUz": "Salom! Ertaga men ofisda ishlayman. Ishdan keyin uyda bo'laman. Kechqurun futbol ko'ramiz. Dam olish kunlari ishlamayman. Agar iliq bo'lsa, parkda sayr qilamiz. Agar yomg'ir yog'sa, uyda dam olaman. Bir oydan keyin ta'tilim bo'ladi. Yozda dengizda dam olamiz. Siz yozda nima qilasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "бу́ду dan keyin fe'l -ть bilan tugadimi? бу́ду рабо́таю emas, бу́ду рабо́тать.",
+   "бу́ду odamga mosmi? я бу́ду, мы бу́дем; havo va voqea haqida бу́дет.",
+   "“Agar” dan keyin ham kelasi zamon bormi? Е́сли бу́дет дождь, я бу́ду до́ма."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Ertaga men ishlayman” qanday bo'ladi?",
+   "opts": [
+    "За́втра я бу́ду рабо́таю.",
+    "За́втра я бу́ду рабо́тать.",
+    "За́втра я бу́дет рабо́тать."
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "я bilan бу́ду, keyin -ть shakli."
+  },
+  {
+   "q": "Они́ ___ путеше́ствовать.",
+   "opts": [
+    "бу́дут",
+    "бу́дет",
+    "бу́дем"
+   ],
+   "a": 0,
+   "rule": 1,
+   "why": "они́ bilan -ут: бу́дут."
+  },
+  {
+   "q": "За́втра у меня́ ___ экза́мен.",
+   "opts": [
+    "бу́ду",
+    "бу́дут",
+    "бу́дет"
+   ],
+   "a": 2,
+   "rule": 2,
+   "why": "экза́мен = он, shuning uchun бу́дет."
+  },
+  {
+   "q": "“Kechqurun uyda bo'laman” gapini toping.",
+   "opts": [
+    "Ве́чером я бу́ду до́ма.",
+    "Ве́чером я бу́ду быть до́ма.",
+    "Ве́чером я был до́ма."
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "бу́ду ning o'zi “bo'laman”."
+  },
+  {
+   "q": "“Men dam olmayman” qanday bo'ladi?",
+   "opts": [
+    "Я нет бу́ду отдыха́ть.",
+    "Я не отдыха́ть бу́дет.",
+    "Я не бу́ду отдыха́ть."
+   ],
+   "a": 2,
+   "rule": 3,
+   "why": "Inkor не, u бу́ду dan oldin."
+  },
+  {
+   "q": "Ertaga havo issiq bo'ladi.",
+   "opts": [
+    "За́втра бу́дет горя́чий.",
+    "За́втра бу́дет жа́рко.",
+    "За́втра бу́ду жа́рко."
+   ],
+   "a": 1,
+   "rule": 4,
+   "why": "Havo haqida: бу́дет жа́рко."
+  },
+  {
+   "q": "“Ikki soatdan keyin” qanday bo'ladi?",
+   "opts": [
+    "че́рез два часа́",
+    "два часа́ че́рез",
+    "в два часа́"
+   ],
+   "a": 0,
+   "rule": 6,
+   "why": "че́рез vaqtdan oldin. в два часа́ esa “soat ikkida” degani."
+  },
+  {
+   "q": "___ в Москве́ бу́дет снег. (qishda)",
+   "opts": [
+    "В зимо́й",
+    "Зима́",
+    "Зимо́й"
+   ],
+   "a": 2,
+   "rule": 5,
+   "why": "зимо́й ning o'zi “qishda”."
+  },
+  {
+   "q": "Е́сли бу́дет дождь, ___.",
+   "opts": [
+    "я был до́ма",
+    "я бу́ду до́ма",
+    "я бу́ду быть до́ма"
+   ],
+   "a": 1,
+   "rule": 7,
+   "why": "Ikkala qism ham kelasi zamonda. бу́ду ning o'zi “bo'laman”, быть kerak emas."
+  },
+  {
+   "q": "“Agar vaqtim bo'lsa, o'qiyman” gapini toping.",
+   "opts": [
+    "У меня́ бу́дет вре́мя, е́сли я бу́ду чита́ть.",
+    "Е́сли у меня́ бы́ло вре́мя, я бу́ду чита́ть.",
+    "Е́сли у меня́ бу́дет вре́мя, я бу́ду чита́ть."
+   ],
+   "a": 2,
+   "rule": 7,
+   "why": "“Agar vaqtim bo'lsa” = Е́сли у меня́ бу́дет вре́мя. Ikkala qismda ham kelasi zamon."
+  }
+ ]
+}

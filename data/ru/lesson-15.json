@@ -1,0 +1,1727 @@
+{
+ "id": 15,
+ "level": "A1",
+ "title": "Из Ташке́нта, кни́га бра́та",
+ "uz": "-dan va -ning qo'shimchalari",
+ "minutes": 45,
+ "goals": [
+  "Qayerdanligingizni va qayerdan kelayotganingizni aytasiz",
+  "Narsa kimniki ekanini aytasiz: akamning kitobi, uning uyi",
+  "“Ko'p”, “kam” va “-siz” bilan gap tuzasiz: ishim ko'p, shakarsiz choy"
+ ],
+ "intro": {
+  "scene": "Ali Annaga telefonda surat yubordi. Anna suratni ko'rib, savol beryapti.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Приве́т, Али́! Где ты сейча́с?",
+    "uz": "Salom, Ali! Hozir qayerdasan?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Приве́т, А́нна! Я иду́ [с] рабо́т{ы}.",
+    "uz": "Salom, Anna! Men ishdan kelyapman."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А кто э́то на фо́то?",
+    "uz": "Suratdagi kim?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Э́то мой колле́га Тиму́р. Он [из] Самарка́нд{а}.",
+    "uz": "Bu hamkasbim Temur. U Samarqanddan."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "А э́то твоя́ но́вая маши́на?",
+    "uz": "Bu esa sening yangi mashinangmi?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Нет, э́то маши́на дире́ктор{а}.",
+    "uz": "Yo'q, bu direktorning mashinasi."
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Краси́вая! А как рабо́та?",
+    "uz": "Chiroyli ekan! Ishlar qalay?"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Хорошо́, но у меня́ мно́го рабо́т{ы} и ма́ло вре́м{ени}.",
+    "uz": "Yaxshi, lekin ishim ko'p, vaqtim kam."
+   }
+  ],
+  "find": [
+   {
+    "q": "Solishtiring: Самарка́нд, lekin Он из Самарка́нда. “Samarqanddan” deganda so'z oxiriga nima qo'shildi?",
+    "opts": [
+     "-е",
+     "-а",
+     "hech narsa"
+    ],
+    "a": 1,
+    "why": "“-dan” deganda oldida из, oxirida -а: из Самарка́нда."
+   },
+   {
+    "q": "“Direktorning mashinasi” = маши́на дире́ктора. Ruschada qaysi so'z birinchi turibdi?",
+    "opts": [
+     "mashina (narsa)",
+     "direktor (egasi)"
+    ],
+    "a": 0,
+    "why": "Ruschada avval narsa, keyin egasi aytiladi. O'zbekchaning teskarisi."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "-dan = из + so'z oxirida -а yoki -ы",
+   "uzbek": {
+    "uz": "Men Toshkent{dan}man.",
+    "ru": "Я [из] Ташке́нт{а}.",
+    "note": "O'zbekchada bitta qo'shimcha: -dan. Ruschada oldida из, oxirida -а."
+   },
+   "text": "“Qayerdan?” = Отку́да? Javobda oldiga из qo'yiladi va so'z oxiri o'zgaradi (qaratqich kelishigi). Bu shakl sizga tanish: 9-darsda нет dan keyin ishlatgansiz (нет бра́та, нет маши́ны). Undosh bilan tugasa -а qo'shiladi: из Ташке́нта. -а bilan tugasa, o'rniga -ы keladi: из Москвы́. Qolganlari jadvalda: -я va ayol rodidagi -ь o'rniga -и, -й o'rniga -я.",
+   "table": {
+    "head": [
+     "Nima?",
+     "Qayerdan?"
+    ],
+    "rows": [
+     [
+      "Ташке́нт",
+      "[из] Ташке́нт{а}"
+     ],
+     [
+      "село́",
+      "[из] сел{а́}"
+     ],
+     [
+      "Москва́",
+      "[из] Москв{ы́}"
+     ],
+     [
+      "шко́ла",
+      "[из] шко́л{ы}"
+     ],
+     [
+      "Росси́я",
+      "[из] Росси́{и}"
+     ],
+     [
+      "Каза́нь",
+      "[из] Каза́н{и}"
+     ],
+     [
+      "музе́й",
+      "[из] музе́{я}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Отку́да вы?",
+     "uz": "Siz qayerdansiz?"
+    },
+    {
+     "ru": "Мы [из] Узбекиста́н{а}.",
+     "uz": "Biz O'zbekistondanmiz."
+    },
+    {
+     "ru": "Де́ти иду́т [из] шко́л{ы}.",
+     "uz": "Bolalar maktabdan kelyapti."
+    }
+   ],
+   "warn": "“Я из Ташке́нт” yarim yo'lda qolgan gap: oxiriga -а kerak. “Я из Ташке́нте” ham xato: -е “-da” uchun edi. To'g'risi: Я из Ташке́нта.",
+   "checks": [
+    {
+     "q": "Бухара́. “Buxorodan” qanday bo'ladi?",
+     "opts": [
+      "из Бухаре́",
+      "из Бухара́",
+      "из Бухары́"
+     ],
+     "a": 2,
+     "why": "-а bilan tugagan so'zda -а o'rniga -ы: из Бухары́."
+    },
+    {
+     "q": "“Do'stim Rossiyadan” gapini toping.",
+     "opts": [
+      "Мой друг из Росси́и.",
+      "Мой друг в Росси́и."
+     ],
+     "a": 0,
+     "why": "-dan = из. в Росси́и esa “Rossiyada” degani."
+    }
+   ],
+   "say": {
+    "uz": "Men Toshkentdanman.",
+    "a": "Я из Ташке́нта.",
+    "alt": [
+     "Я ро́дом из Ташке́нта.",
+     "Я сам из Ташке́нта.",
+     "Я сама́ из Ташке́нта.",
+     "Из Ташке́нта."
+    ],
+    "why": "Oldida из, oxirida -а. “-man” alohida aytilmaydi."
+   }
+  },
+  {
+   "title": "из yoki с? в bo'lsa из, на bo'lsa с",
+   "uzbek": {
+    "uz": "ish{dan}, bank{dan}",
+    "ru": "[с] рабо́т{ы}, [из] ба́нк{а}",
+    "note": "O'zbekchada ikkalasi ham -dan. Ruschada ikki xil so'z: из va с."
+   },
+   "text": "6-darsni eslang: ba'zi joylar в bilan, ba'zilari на bilan aytiladi. Qaytishda ham shu juftlik saqlanadi: в → из, на → с. Я в ба́нке bo'lsa, из ба́нка. Я на рабо́те bo'lsa, с рабо́ты. So'z oxiri ikkalasida bir xil o'zgaradi. ры́нок so'zida о bu yerda ham tushib qoladi: с ры́нка.",
+   "table": {
+    "head": [
+     "Qayerda?",
+     "Qayerdan?"
+    ],
+    "rows": [
+     [
+      "[в] ба́нк{е}",
+      "[из] ба́нк{а}"
+     ],
+     [
+      "[в] больни́ц{е}",
+      "[из] больни́ц{ы}"
+     ],
+     [
+      "[в] магази́н{е}",
+      "[из] магази́н{а}"
+     ],
+     [
+      "[на] рабо́т{е}",
+      "[с] рабо́т{ы}"
+     ],
+     [
+      "[на] ры́нк{е}",
+      "[с] ры́нк{а}"
+     ],
+     [
+      "[на] вокза́л{е}",
+      "[с] вокза́л{а}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я иду́ [с] рабо́т{ы}.",
+     "uz": "Men ishdan kelyapman."
+    },
+    {
+     "ru": "О́льга идёт [из] магази́н{а}.",
+     "uz": "Olga do'kondan kelyapti."
+    },
+    {
+     "ru": "Мы е́дем [с] вокза́л{а}.",
+     "uz": "Biz vokzaldan kelyapmiz (transportda)."
+    }
+   ],
+   "warn": "Eng ko'p uchraydigan xato: “из рабо́ты”, “из ры́нка”. Avval “-da” qanday aytilishini eslang: на рабо́те, demak с рабо́ты.",
+   "checks": [
+    {
+     "q": "Siz bozordasiz: Я на ры́нке. Endi “bozordan” qanday bo'ladi?",
+     "opts": [
+      "с ры́нка",
+      "из ры́нка"
+     ],
+     "a": 0,
+     "why": "на → с: на ры́нке, с ры́нка."
+    },
+    {
+     "q": "“Anna shifoxonadan kelyapti” gapini toping.",
+     "opts": [
+      "А́нна идёт с больни́цы.",
+      "А́нна идёт из больни́цы.",
+      "А́нна идёт в больни́цу."
+     ],
+     "a": 1,
+     "why": "в больни́це bo'lgani uchun из больни́цы. в больни́цу esa “shifoxonaga” degani."
+    }
+   ],
+   "say": {
+    "uz": "Men ishdan kelyapman. (piyoda)",
+    "a": "Я иду́ с рабо́ты.",
+    "alt": [
+     "Я сейча́с иду́ с рабо́ты.",
+     "Иду́ с рабо́ты.",
+     "Я с рабо́ты иду́.",
+     "Я с рабо́ты."
+    ],
+    "why": "на рабо́те bo'lgani uchun с: с рабо́ты."
+   }
+  },
+  {
+   "title": "Odamdan = от",
+   "uzbek": {
+    "uz": "Bu akam{dan} sovg'a.",
+    "ru": "Э́то пода́рок [от] бра́т{а}.",
+    "note": "O'zbekchada odamga ham, joyga ham -dan. Ruschada odam uchun alohida so'z: от."
+   },
+   "text": "Odam joy emas, uning “ichidan” chiqib bo'lmaydi. Shuning uchun из ham, с ham emas, от aytiladi. Xat, xabar, sovg'a kimdan bo'lsa yoki siz kimningdir oldidan kelayotgan bo'lsangiz, от ishlating. So'z oxiri yana o'sha: брат → от бра́та, А́нна → от А́нны. Али́ ismi o'zgarmaydi: от Али́.",
+   "table": {
+    "head": [
+     "Kim?",
+     "Kimdan?"
+    ],
+    "rows": [
+     [
+      "брат",
+      "[от] бра́т{а}"
+     ],
+     [
+      "врач",
+      "[от] врач{а́}"
+     ],
+     [
+      "оте́ц",
+      "[от] отц{а́}"
+     ],
+     [
+      "сестра́",
+      "[от] сестр{ы́}"
+     ],
+     [
+      "О́льга",
+      "[от] О́льг{и}"
+     ],
+     [
+      "Али́",
+      "[от] Али́"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то сообще́ние [от] дире́ктор{а}.",
+     "uz": "Bu direktordan xabar."
+    },
+    {
+     "ru": "Я иду́ [от] врач{а́}.",
+     "uz": "Men shifokordan kelyapman."
+    },
+    {
+     "ru": "У меня́ пода́рок [от] ма́м{ы}.",
+     "uz": "Menda onamdan sovg'a bor."
+    }
+   ],
+   "warn": "“Письмо́ из бра́та” deyilmaydi. Joydan: письмо́ из Москвы́. Odamdan: письмо́ от бра́та.",
+   "checks": [
+    {
+     "q": "Э́то сообще́ние ___ А́нны.",
+     "opts": [
+      "из",
+      "от"
+     ],
+     "a": 1,
+     "why": "А́нна odam, shuning uchun от А́нны."
+    },
+    {
+     "q": "Э́то письмо́ ___ Росси́и.",
+     "opts": [
+      "из",
+      "от"
+     ],
+     "a": 0,
+     "why": "Росси́я joy: из Росси́и."
+    }
+   ],
+   "say": {
+    "uz": "Bu Annadan sovg'a.",
+    "a": "Э́то пода́рок от А́нны.",
+    "alt": [
+     "Э́то от А́нны.",
+     "Вот пода́рок от А́нны."
+    ],
+    "why": "Odamdan: от. А́нна → от А́нны."
+   }
+  },
+  {
+   "title": "-ning: yangi shakl yo'q, tartib teskari",
+   "uzbek": {
+    "uz": "akam{ning} kitobi",
+    "ru": "кни́га бра́т{а}",
+    "note": "O'zbekchada: egasi, keyin narsa. Ruschada: narsa, keyin egasi."
+   },
+   "text": "Yaxshi xabar: “-dan” va “-ning” uchun ruschada shakl bitta: из Ташке́нта, кни́га бра́та. Oldiga hech narsa qo'yilmaydi, faqat tartib teskari: avval narsa, keyin egasi. Narsaning o'zi o'zgarmaydi, egasi o'zgaradi. “Kimning?” = Чей? (чей дом, чья кни́га).",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "akam{ning} kitobi",
+      "кни́га бра́т{а}"
+     ],
+     [
+      "opam{ning} eri",
+      "муж сестр{ы́}"
+     ],
+     [
+      "qo'shni{ning} mashinasi",
+      "маши́на сосе́д{а}"
+     ],
+     [
+      "Olga{ning} uyi",
+      "дом О́льг{и}"
+     ],
+     [
+      "shahar markazi",
+      "центр го́род{а}"
+     ],
+     [
+      "telefon raqami",
+      "но́мер телефо́н{а}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Чья э́то кни́га? Э́то кни́га бра́т{а}.",
+     "uz": "Bu kimning kitobi? Bu akamning kitobi."
+    },
+    {
+     "ru": "Он сын сосе́д{а}.",
+     "uz": "U qo'shnimning o'g'li."
+    },
+    {
+     "ru": "Ташке́нт — столи́ца Узбекиста́н{а}.",
+     "uz": "Toshkent O'zbekistonning poytaxti."
+    }
+   ],
+   "warn": "“Бра́та кни́га” o'zbekcha tartib, ruscha gapda odatda bunday aytilmaydi. “Кни́га брат” ham xato: egasi o'zgarishi shart. “Akamning” deganda моего́ qo'shish shart emas: кни́га бра́та yetarli.",
+   "checks": [
+    {
+     "q": "“Annaning telefoni” qanday bo'ladi?",
+     "opts": [
+      "А́нны телефо́н",
+      "телефо́н А́нны",
+      "телефо́н А́нна"
+     ],
+     "a": 1,
+     "why": "Avval narsa: телефо́н. Keyin egasi, oxiri o'zgargan: А́нны."
+    },
+    {
+     "q": "“Друг бра́та” nima degani?",
+     "opts": [
+      "do'stimning akasi",
+      "akamning do'sti"
+     ],
+     "a": 1,
+     "why": "Oxiri o'zgargan so'z egasi: бра́та = akamning."
+    }
+   ],
+   "say": {
+    "uz": "Bu akamning mashinasi.",
+    "a": "Э́то маши́на бра́та.",
+    "alt": [
+     "Э́то маши́на моего́ бра́та.",
+     "Э́то маши́на ста́ршего бра́та.",
+     "Э́то маши́на моего́ ста́ршего бра́та.",
+     "Маши́на бра́та."
+    ],
+    "why": "Avval narsa (маши́на), keyin egasi (бра́та)."
+   }
+  },
+  {
+   "title": "Uning, ularning: его́, её, их",
+   "uzbek": {
+    "uz": "u{ning} uyi, ular{ning} uyi",
+    "ru": "{его́} дом, {её} дом, {их} дом",
+    "note": "O'zbekchada “uning” bitta. Ruschada erkak uchun его́, ayol uchun её."
+   },
+   "text": "Bu uchta so'z juda qulay: ular hech qachon o'zgarmaydi. мой, моя́, моё narsaning rodiga moslashadi, его́, её, их esa doim bir xil. Muhimi, egasi kim: erkak bo'lsa его́, ayol bo'lsa её, bir necha kishi bo'lsa их. Bular narsadan OLDIN turadi: его́ маши́на. его́ “yivo” deb o'qiladi.",
+   "table": {
+    "head": [
+     "Egasi",
+     "дом",
+     "маши́на"
+    ],
+    "rows": [
+     [
+      "он",
+      "{его́} дом",
+      "{его́} маши́на"
+     ],
+     [
+      "она́",
+      "{её} дом",
+      "{её} маши́на"
+     ],
+     [
+      "они́",
+      "{их} дом",
+      "{их} маши́на"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то Тиму́р, а э́то {его́} жена́.",
+     "uz": "Bu Temur, bu esa uning xotini."
+    },
+    {
+     "ru": "{Её} ребёнок в шко́ле.",
+     "uz": "Uning (ayol) farzandi maktabda."
+    },
+    {
+     "ru": "Э́то {их} кварти́ра.",
+     "uz": "Bu ularning kvartirasi."
+    }
+   ],
+   "warn": "н harfi bu yerda qo'shilmaydi: “него́ маши́на” xato. Farqlang: у него́ маши́на = uning mashinasi bor, его́ маши́на = uning mashinasi.",
+   "checks": [
+    {
+     "q": "Bu Olga. Э́то ___ су́мка.",
+     "opts": [
+      "её",
+      "его́",
+      "она́"
+     ],
+     "a": 0,
+     "why": "Egasi ayol: её су́мка."
+    },
+    {
+     "q": "“Uning (erkak) kitobi” qanday bo'ladi?",
+     "opts": [
+      "него́ кни́га",
+      "его́ кни́га"
+     ],
+     "a": 1,
+     "why": "у yo'q joyda н ham yo'q: его́ кни́га."
+    }
+   ],
+   "say": {
+    "uz": "Bu uning (ayol) mashinasi.",
+    "a": "Э́то её маши́на.",
+    "alt": [
+     "Э́то её авто́.",
+     "Её маши́на."
+    ],
+    "why": "Egasi ayol: её. Narsaning rodi muhim emas."
+   }
+  },
+  {
+   "title": "Ko'p, kam, -siz: мно́го, ма́ло, без",
+   "uzbek": {
+    "uz": "ko'p ish, shakar{siz} choy",
+    "ru": "[мно́го] рабо́т{ы}, чай [без] са́хар{а}",
+    "note": "“-siz” so'z oxirida turadi, без esa so'zdan oldin."
+   },
+   "text": "Yana o'sha shakl kerak. мно́го (ko'p), ма́ло (kam) va без (-siz) dan keyin so'z нет dan keyingidek o'zgaradi: нет вре́мени, ма́ло вре́мени, без вре́мени. “Ishim ko'p” deyish uchun: У меня́ мно́го рабо́ты. есть aytilmaydi. Fe'l bilan esa мно́го hech narsani o'zgartirmaydi: Я мно́го рабо́таю.",
+   "table": {
+    "head": [
+     "Nima?",
+     "Ko'p, kam, -siz"
+    ],
+    "rows": [
+     [
+      "рабо́та",
+      "[мно́го] рабо́т{ы}"
+     ],
+     [
+      "вре́мя",
+      "[ма́ло] вре́м{ени}"
+     ],
+     [
+      "де́ньги",
+      "[ма́ло] {де́нег}"
+     ],
+     [
+      "са́хар",
+      "[без] са́хар{а}"
+     ],
+     [
+      "молоко́",
+      "[без] молок{а́}"
+     ],
+     [
+      "соль",
+      "[без] со́л{и}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "У меня́ [мно́го] рабо́т{ы}.",
+     "uz": "Ishim ko'p."
+    },
+    {
+     "ru": "Я пью чай [без] са́хар{а}.",
+     "uz": "Men choyni shakarsiz ichaman."
+    },
+    {
+     "ru": "Сего́дня у нас [ма́ло] вре́м{ени}.",
+     "uz": "Bugun vaqtimiz kam."
+    }
+   ],
+   "warn": "“Мно́го рабо́та”, “без са́хар” xato: so'z oxiri o'zgarishi shart. Sanaladigan narsalar ko'pligi (ko'p kitob, ko'p mashina) uchun boshqa shakl bor, unga hozir shoshilmaymiz.",
+   "checks": [
+    {
+     "q": "“Pulim kam” gapini toping.",
+     "opts": [
+      "У меня́ ма́ло де́ньги.",
+      "У меня́ ма́ло де́нег."
+     ],
+     "a": 1,
+     "why": "ма́ло dan keyin нет dagi shakl: нет де́нег, ма́ло де́нег."
+    },
+    {
+     "q": "Ко́фе ___, пожа́луйста. (sutsiz)",
+     "opts": [
+      "без молока́",
+      "без молоко́",
+      "нет молока́"
+     ],
+     "a": 0,
+     "why": "без + молока́: -о o'rniga -а."
+    }
+   ],
+   "say": {
+    "uz": "Ishim ko'p.",
+    "a": "У меня́ мно́го рабо́ты.",
+    "alt": [
+     "У меня́ рабо́ты мно́го.",
+     "Мно́го рабо́ты.",
+     "Рабо́ты у меня́ мно́го.",
+     "Рабо́ты мно́го.",
+     "У меня́ о́чень мно́го рабо́ты.",
+     "У меня́ сейча́с мно́го рабо́ты."
+    ],
+    "why": "мно́го dan keyin: рабо́та → рабо́ты."
+   }
+  }
+ ],
+ "sets": [
+  "Qayerdan?",
+  "Oila va odamlar",
+  "Ish va hujjat",
+  "-dan, -ning, -siz bilan"
+ ],
+ "words": [
+  {
+   "ru": "отку́да",
+   "uz": "qayerdan",
+   "g": "-",
+   "form": "отку́да вы?",
+   "set": 1,
+   "ex": {
+    "ru": "Отку́да ваш друг?",
+    "uz": "Do'stingiz qayerdan?"
+   }
+  },
+  {
+   "ru": "страна́",
+   "uz": "mamlakat, davlat",
+   "g": "f",
+   "form": "[из] стран{ы́}",
+   "set": 1,
+   "ex": {
+    "ru": "Узбекиста́н — краси́вая страна́.",
+    "uz": "O'zbekiston chiroyli mamlakat."
+   }
+  },
+  {
+   "ru": "столи́ца",
+   "uz": "poytaxt",
+   "g": "f",
+   "form": "[из] столи́ц{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Москва́ — столи́ца Росси́{и}.",
+    "uz": "Moskva Rossiyaning poytaxti."
+   }
+  },
+  {
+   "ru": "Казахста́н",
+   "uz": "Qozog'iston",
+   "g": "m",
+   "form": "[из] Казахста́н{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Мой колле́га [из] Казахста́н{а}.",
+    "uz": "Hamkasbim Qozog'istondan."
+   }
+  },
+  {
+   "ru": "Ту́рция",
+   "uz": "Turkiya",
+   "g": "f",
+   "form": "[из] Ту́рци{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Э́ти фру́кты [из] Ту́рци{и}.",
+    "uz": "Bu mevalar Turkiyadan."
+   }
+  },
+  {
+   "ru": "Герма́ния",
+   "uz": "Germaniya",
+   "g": "f",
+   "form": "[из] Герма́ни{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Э́та маши́на [из] Герма́ни{и}.",
+    "uz": "Bu mashina Germaniyadan."
+   }
+  },
+  {
+   "ru": "иностра́нец",
+   "uz": "chet ellik, xorijlik",
+   "g": "m",
+   "form": "па́спорт иностра́нц{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Он иностра́нец, он [из] Герма́ни{и}.",
+    "uz": "U chet ellik, u Germaniyadan."
+   }
+  },
+  {
+   "ru": "и́мя",
+   "uz": "ism (o'rta rod, вре́мя kabi)",
+   "g": "n",
+   "form": "и́мя бра́т{а}",
+   "set": 2,
+   "ex": {
+    "ru": "И́мя сестр{ы́} — Мади́на.",
+    "uz": "Opamning ismi Madina."
+   }
+  },
+  {
+   "ru": "фами́лия",
+   "uz": "familiya",
+   "g": "f",
+   "form": "фами́лия врач{а́}",
+   "set": 2,
+   "ex": {
+    "ru": "Как фами́лия дире́ктор{а}?",
+    "uz": "Direktorning familiyasi nima?"
+   }
+  },
+  {
+   "ru": "ребёнок",
+   "uz": "bola, farzand (ko'pligi: де́ти)",
+   "g": "m",
+   "form": "и́мя ребёнк{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то ребёнок сосе́дк{и}.",
+    "uz": "Bu qo'shnimning bolasi."
+   }
+  },
+  {
+   "ru": "племя́нник",
+   "uz": "jiyan (o'g'il bola: aka-uka yoki opa-singilning o'g'li)",
+   "g": "m",
+   "form": "шко́ла племя́нник{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой племя́нник — сын сестр{ы́}.",
+    "uz": "Jiyanim opamning o'g'li."
+   }
+  },
+  {
+   "ru": "племя́нница",
+   "uz": "jiyan (qiz bola)",
+   "g": "f",
+   "form": "кни́га племя́нниц{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Дочь бра́т{а} — моя́ племя́нница.",
+    "uz": "Akamning qizi mening jiyanim."
+   }
+  },
+  {
+   "ru": "хозя́ин",
+   "uz": "uy egasi, xo'jayin",
+   "g": "m",
+   "form": "но́мер хозя́ин{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Хозя́ин кварти́р{ы} живёт в це́нтре.",
+    "uz": "Kvartiraning egasi markazda yashaydi."
+   }
+  },
+  {
+   "ru": "день рожде́ния",
+   "uz": "tug'ilgan kun",
+   "g": "m",
+   "form": "день рожде́ния бра́т{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня день рожде́ния ма́м{ы}.",
+    "uz": "Bugun onamning tug'ilgan kuni."
+   }
+  },
+  {
+   "ru": "дире́ктор",
+   "uz": "direktor",
+   "g": "m",
+   "form": "кабине́т дире́ктор{а}",
+   "set": 3,
+   "ex": {
+    "ru": "Где кабине́т дире́ктор{а}?",
+    "uz": "Direktorning kabineti qayerda?"
+   }
+  },
+  {
+   "ru": "фи́рма",
+   "uz": "firma, kompaniya",
+   "g": "f",
+   "form": "дире́ктор фи́рм{ы}",
+   "set": 3,
+   "ex": {
+    "ru": "Он дире́ктор фи́рм{ы}.",
+    "uz": "U firma direktori."
+   }
+  },
+  {
+   "ru": "отде́л",
+   "uz": "bo'lim",
+   "g": "m",
+   "form": "нача́льник отде́л{а}",
+   "set": 3,
+   "ex": {
+    "ru": "Её муж — нача́льник отде́л{а}.",
+    "uz": "Uning eri bo'lim boshlig'i."
+   }
+  },
+  {
+   "ru": "клие́нт",
+   "uz": "mijoz",
+   "g": "m",
+   "form": "а́дрес клие́нт{а}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то а́дрес клие́нт{а}.",
+    "uz": "Bu mijozning manzili."
+   }
+  },
+  {
+   "ru": "догово́р",
+   "uz": "shartnoma",
+   "g": "m",
+   "form": "но́мер догово́р{а}",
+   "set": 3,
+   "ex": {
+    "ru": "Где догово́р клие́нт{а}?",
+    "uz": "Mijozning shartnomasi qayerda?"
+   }
+  },
+  {
+   "ru": "по́дпись",
+   "uz": "imzo (ayol rodida)",
+   "g": "f",
+   "form": "[без] по́дпис{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то по́дпись дире́ктор{а}.",
+    "uz": "Bu direktorning imzosi."
+   }
+  },
+  {
+   "ru": "зарпла́та",
+   "uz": "oylik, maosh",
+   "g": "f",
+   "form": "[без] зарпла́т{ы}",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ хоро́шая зарпла́та.",
+    "uz": "Oyligim yaxshi."
+   }
+  },
+  {
+   "ru": "из",
+   "uz": "-dan (в bilan aytiladigan joydan)",
+   "g": "-",
+   "form": "[из] го́род{а}",
+   "set": 4,
+   "ex": {
+    "ru": "Мы [из] Бухар{ы́}.",
+    "uz": "Biz Buxorodanmiz."
+   }
+  },
+  {
+   "ru": "с",
+   "uz": "-dan (на bilan aytiladigan joydan)",
+   "g": "-",
+   "form": "[с] рабо́т{ы}",
+   "set": 4,
+   "ex": {
+    "ru": "Они́ иду́т [с] конце́рт{а}.",
+    "uz": "Ular konsertdan kelyapti."
+   }
+  },
+  {
+   "ru": "от",
+   "uz": "-dan (odamdan)",
+   "g": "-",
+   "form": "[от] врач{а́}",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то письмо́ [от] бра́т{а}.",
+    "uz": "Bu akamdan xat."
+   }
+  },
+  {
+   "ru": "без",
+   "uz": "-siz",
+   "g": "-",
+   "form": "[без] са́хар{а}",
+   "set": 4,
+   "ex": {
+    "ru": "Я пью ко́фе [без] молок{а́}.",
+    "uz": "Men qahvani sutsiz ichaman."
+   }
+  },
+  {
+   "ru": "ма́ло",
+   "uz": "kam, oz",
+   "g": "-",
+   "form": "[ма́ло] вре́м{ени}",
+   "set": 4,
+   "ex": {
+    "ru": "У нас [ма́ло] де́нег.",
+    "uz": "Pulimiz kam."
+   }
+  },
+  {
+   "ru": "чей",
+   "uz": "kimning? kimniki? (чей дом, чья кни́га, чьё ме́сто, чьи де́ти)",
+   "g": "-",
+   "form": "чей дом, чья кни́га",
+   "set": 4,
+   "ex": {
+    "ru": "Чей э́то телефо́н?",
+    "uz": "Bu kimning telefoni?"
+   }
+  },
+  {
+   "ru": "цвет",
+   "uz": "rang",
+   "g": "m",
+   "form": "цвет маши́н{ы}",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то о́чень краси́вый цвет.",
+    "uz": "Bu juda chiroyli rang."
+   }
+  },
+  {
+   "ru": "пода́рок",
+   "uz": "sovg'a",
+   "g": "m",
+   "form": "пода́рок [от] ма́м{ы}",
+   "set": 4,
+   "ex": {
+    "ru": "Э́то пода́рок [от] сестр{ы́}.",
+    "uz": "Bu opamdan sovg'a."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "из, с, от yoki без?",
+   "desc": "Mos so'zni tanlang.",
+   "items": [
+    {
+     "q": "Я ___ Самарка́нда.",
+     "opts": [
+      "из",
+      "с"
+     ],
+     "a": 0,
+     "why": "Samarqandda = в Самарка́нде, demak из."
+    },
+    {
+     "q": "Мы идём ___ рабо́ты.",
+     "opts": [
+      "из",
+      "с"
+     ],
+     "a": 1,
+     "why": "на рабо́те, demak с рабо́ты."
+    },
+    {
+     "q": "Э́то пода́рок ___ бра́та.",
+     "opts": [
+      "от",
+      "из"
+     ],
+     "a": 0,
+     "why": "Odamdan: от бра́та."
+    },
+    {
+     "q": "Я иду́ домо́й ___ шко́лы.",
+     "opts": [
+      "с",
+      "из"
+     ],
+     "a": 1,
+     "why": "в шко́ле, demak из шко́лы."
+    },
+    {
+     "q": "Я пью чай ___ са́хара.",
+     "opts": [
+      "из",
+      "без"
+     ],
+     "a": 1,
+     "why": "Shakarsiz = без са́хара."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мы из Ташке́нт___.",
+     "a": "а",
+     "full": "Мы из Ташке́нта.",
+     "why": "Undosh bilan tugagan so'zga -а qo'shiladi."
+    },
+    {
+     "q": "Моя́ колле́га из Москв___.",
+     "a": "ы́",
+     "full": "Моя́ колле́га из Москвы́.",
+     "why": "Москва́: -а o'rniga -ы."
+    },
+    {
+     "q": "Он идёт с ры́нк___.",
+     "a": "а",
+     "full": "Он идёт с ры́нка.",
+     "why": "ры́нок: о tushib qoladi, oxiriga -а: с ры́нка."
+    },
+    {
+     "q": "Э́то кварти́ра О́льг___.",
+     "a": "и",
+     "full": "Э́то кварти́ра О́льги.",
+     "why": "г dan keyin ы yozilmaydi, shuning uchun -и."
+    },
+    {
+     "q": "У нас ма́ло вре́м___.",
+     "a": "ени",
+     "full": "У нас ма́ло вре́мени.",
+     "why": "вре́мя → ма́ло вре́мени, xuddi нет вре́мени kabi."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "Berilgan so'zni kerakli shaklga qo'yib, to'liq gap yozing.",
+   "items": [
+    {
+     "q": "дире́ктор → Э́то кабине́т ...",
+     "uz": "Bu direktorning kabineti.",
+     "a": "Э́то кабине́т дире́ктора.",
+     "alt": [
+      "Э́то кабине́т на́шего дире́ктора."
+     ],
+     "why": "Narsa oldin, egasi keyin: кабине́т дире́ктора."
+    },
+    {
+     "q": "Де́ти в шко́ле. → Де́ти иду́т ...",
+     "uz": "Bolalar maktabdan kelyapti.",
+     "a": "Де́ти иду́т из шко́лы.",
+     "alt": [
+      "Из шко́лы иду́т де́ти.",
+      "Де́ти из шко́лы иду́т."
+     ],
+     "why": "в шко́ле → из шко́лы."
+    },
+    {
+     "q": "Э́то телефо́н А́нны. → её",
+     "uz": "Bu uning telefoni.",
+     "a": "Э́то её телефо́н.",
+     "alt": [
+      "Её телефо́н."
+     ],
+     "why": "её narsadan oldin turadi va o'zgarmaydi."
+    },
+    {
+     "q": "У меня́ есть вре́мя. → ма́ло",
+     "uz": "Vaqtim kam.",
+     "a": "У меня́ ма́ло вре́мени.",
+     "alt": [
+      "У меня́ вре́мени ма́ло.",
+      "Вре́мени у меня́ ма́ло.",
+      "Вре́мени ма́ло.",
+      "Ма́ло вре́мени."
+     ],
+     "why": "ма́ло dan keyin вре́мени. есть kerak emas."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Ba'zi so'zlar ortiqcha.",
+   "items": [
+    {
+     "uz": "Do'stim Samarqanddan.",
+     "a": "Мой друг из Самарка́нда.",
+     "alt": [
+      "Из Самарка́нда мой друг."
+     ],
+     "extra": [
+      "с"
+     ],
+     "why": "Shahardan: из. “-dan” dan keyin “-dir” kabi so'z kerak emas."
+    },
+    {
+     "uz": "Bu opamning kvartirasi.",
+     "a": "Э́то кварти́ра сестры́.",
+     "alt": [],
+     "extra": [
+      "сестра́"
+     ],
+     "why": "Avval narsa, keyin egasi: кварти́ра сестры́."
+    },
+    {
+     "uz": "Men qahvani shakarsiz ichaman.",
+     "a": "Я пью ко́фе без са́хара.",
+     "alt": [
+      "Ко́фе я пью без са́хара.",
+      "Я ко́фе пью без са́хара.",
+      "Без са́хара я пью ко́фе.",
+      "Я пью без са́хара ко́фе."
+     ],
+     "extra": [
+      "из"
+     ],
+     "why": "-siz = без, u са́хара dan oldin turadi."
+    },
+    {
+     "uz": "Ishimiz ko'p, lekin vaqtimiz kam.",
+     "a": "У нас мно́го рабо́ты, но ма́ло вре́мени.",
+     "alt": [
+      "Мно́го рабо́ты у нас, но ма́ло вре́мени.",
+      "У нас рабо́ты мно́го, но вре́мени ма́ло.",
+      "Рабо́ты у нас мно́го, но вре́мени ма́ло.",
+      "У нас мно́го рабо́ты, но вре́мени ма́ло.",
+      "Рабо́ты мно́го, но у нас ма́ло вре́мени.",
+      "Мно́го рабо́ты, но у нас ма́ло вре́мени.",
+      "Мно́го рабо́ты, но вре́мени у нас ма́ло."
+     ],
+     "extra": [],
+     "why": "мно́го рабо́ты, ма́ло вре́мени: ikkalasida ham so'z oxiri o'zgaradi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Отку́да вы?",
+     "uz": "Siz qayerdansiz?",
+     "alt": []
+    },
+    {
+     "a": "Он идёт с рабо́ты.",
+     "uz": "U ishdan kelyapti.",
+     "alt": []
+    },
+    {
+     "a": "Э́то сын сосе́да.",
+     "uz": "Bu qo'shnimning o'g'li.",
+     "alt": []
+    },
+    {
+     "a": "У меня́ ма́ло де́нег.",
+     "uz": "Pulim kam.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Biz O'zbekistondanmiz.",
+     "a": "Мы из Узбекиста́на.",
+     "alt": [
+      "Из Узбекиста́на.",
+      "Мы ро́дом из Узбекиста́на.",
+      "Мы са́ми из Узбекиста́на."
+     ],
+     "why": "-dan = из, oxirida -а."
+    },
+    {
+     "uz": "Bu do'stimning mashinasi.",
+     "a": "Э́то маши́на дру́га.",
+     "alt": [
+      "Э́то маши́на моего́ дру́га.",
+      "Э́то маши́на подру́ги.",
+      "Э́то маши́на мое́й подру́ги."
+     ],
+     "why": "Avval narsa, keyin egasi: маши́на дру́га."
+    },
+    {
+     "uz": "Olga bozordan kelyapti.",
+     "a": "О́льга идёт с ры́нка.",
+     "alt": [
+      "О́льга идёт с база́ра.",
+      "О́льга е́дет с ры́нка.",
+      "О́льга е́дет с база́ра.",
+      "С ры́нка идёт О́льга.",
+      "О́льга с ры́нка идёт.",
+      "О́льга сейча́с идёт с ры́нка.",
+      "О́льга идёт домо́й с ры́нка.",
+      "О́льга идёт с ры́нка домо́й."
+     ],
+     "why": "на ры́нке → с ры́нка."
+    },
+    {
+     "uz": "Bu shifokordan xabar.",
+     "a": "Э́то сообще́ние от врача́.",
+     "alt": [
+      "Э́то сообще́ние от до́ктора.",
+      "Э́то смс от врача́."
+     ],
+     "why": "Odamdan: от. Urg'u oxiriga ko'chadi: врача́."
+    },
+    {
+     "uz": "Uning (ayol) farzandi uyda.",
+     "a": "Её ребёнок до́ма.",
+     "alt": [
+      "До́ма её ребёнок.",
+      "У неё ребёнок до́ма."
+     ],
+     "why": "Egasi ayol: её. U hech qachon o'zgarmaydi."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-14-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Men yangi shartnomani o'qiyapman.",
+     "a": "Я чита́ю но́вый догово́р.",
+     "alt": [
+      "Чита́ю но́вый догово́р.",
+      "Я сейча́с чита́ю но́вый догово́р.",
+      "Сейча́с я чита́ю но́вый догово́р.",
+      "Я но́вый догово́р чита́ю.",
+      "Но́вый догово́р я чита́ю."
+     ],
+     "why": "догово́р jonsiz va erkak rodida, -ni ma'nosida o'zgarmaydi."
+    },
+    {
+     "uz": "Direktor kecha ofisda edi.",
+     "a": "Вчера́ дире́ктор был в о́фисе.",
+     "alt": [
+      "Дире́ктор вчера́ был в о́фисе.",
+      "Дире́ктор был вчера́ в о́фисе.",
+      "Дире́ктор был в о́фисе вчера́.",
+      "Вчера́ в о́фисе был дире́ктор.",
+      "Вчера́ дире́ктор была́ в о́фисе.",
+      "Дире́ктор вчера́ была́ в о́фисе.",
+      "Дире́ктор была́ вчера́ в о́фисе.",
+      "Дире́ктор была́ в о́фисе вчера́."
+     ],
+     "why": "“Edi” = был. Direktor ayol bo'lsa, была́ ham to'g'ri."
+    },
+    {
+     "uz": "Men poytaxtda yashamoqchiman.",
+     "a": "Я хочу́ жить в столи́це.",
+     "alt": [
+      "Хочу́ жить в столи́це.",
+      "Я в столи́це хочу́ жить.",
+      "В столи́це я хочу́ жить.",
+      "Я хочу́ в столи́це жить.",
+      "В столи́це хочу́ жить."
+     ],
+     "why": "хочу́ + жить, joy: в столи́це."
+    },
+    {
+     "uz": "Familiyangiz nima? (Siz)",
+     "a": "Как ва́ша фами́лия?",
+     "alt": [
+      "Кака́я у вас фами́лия?",
+      "Ва́ша фами́лия?",
+      "Как у вас фами́лия?",
+      "А как ва́ша фами́лия?"
+     ],
+     "why": "фами́лия ayol rodida: ва́ша. Ism va familiya Как? bilan so'raladi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я иду́.",
+     "uz": "Men kelyapman.",
+     "add": "kim? nima qilyapti?",
+     "alt": []
+    },
+    {
+     "ru": "Я иду́ [с] рабо́т{ы}.",
+     "uz": "Men ishdan kelyapman.",
+     "add": "qayerdan?",
+     "alt": [
+      "Я с рабо́ты иду́.",
+      "Иду́ с рабо́ты.",
+      "С рабо́ты я иду́."
+     ]
+    },
+    {
+     "ru": "Я иду́ [с] рабо́т{ы} домо́й.",
+     "uz": "Men ishdan uyga ketyapman.",
+     "add": "qayerga?",
+     "alt": [
+      "Я иду́ домо́й с рабо́ты.",
+      "Иду́ с рабо́ты домо́й.",
+      "Иду́ домо́й с рабо́ты.",
+      "Я с рабо́ты иду́ домо́й.",
+      "С рабо́ты я иду́ домо́й."
+     ]
+    },
+    {
+     "ru": "Сейча́с я иду́ [с] рабо́т{ы} домо́й.",
+     "uz": "Hozir men ishdan uyga ketyapman.",
+     "add": "qachon?",
+     "alt": [
+      "Я сейча́с иду́ с рабо́ты домо́й.",
+      "Я иду́ сейча́с с рабо́ты домо́й.",
+      "Сейча́с я иду́ домо́й с рабо́ты.",
+      "Я сейча́с иду́ домо́й с рабо́ты.",
+      "Я иду́ с рабо́ты домо́й сейча́с.",
+      "Сейча́с иду́ с рабо́ты домо́й.",
+      "Сейча́с иду́ домо́й с рабо́ты."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то маши́на.",
+     "uz": "Bu mashina.",
+     "add": "bu nima?",
+     "alt": []
+    },
+    {
+     "ru": "Э́то маши́на бра́т{а}.",
+     "uz": "Bu akamning mashinasi.",
+     "add": "kimning?",
+     "alt": [
+      "Э́то маши́на моего́ бра́та."
+     ]
+    },
+    {
+     "ru": "Э́то но́вая маши́на бра́т{а}.",
+     "uz": "Bu akamning yangi mashinasi.",
+     "add": "qanaqa?",
+     "alt": [
+      "Э́то но́вая маши́на моего́ бра́та."
+     ]
+    },
+    {
+     "ru": "Э́то но́вая маши́на бра́т{а}, она́ [из] Герма́ни{и}.",
+     "uz": "Bu akamning yangi mashinasi, u Germaniyadan.",
+     "add": "qayerdan?",
+     "alt": [
+      "Э́то но́вая маши́на моего́ бра́та, она́ из Герма́нии.",
+      "Э́то но́вая маши́на бра́та из Герма́нии.",
+      "Э́то но́вая маши́на бра́та, из Герма́нии."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ [мно́го] рабо́т{ы}.",
+     "uz": "Ishim ko'p.",
+     "add": "menda nima ko'p?",
+     "alt": [
+      "У меня́ рабо́ты мно́го.",
+      "Рабо́ты у меня́ мно́го."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ [мно́го] рабо́т{ы}.",
+     "uz": "Bugun ishim ko'p.",
+     "add": "qachon?",
+     "alt": [
+      "У меня́ сего́дня мно́го рабо́ты.",
+      "У меня́ мно́го рабо́ты сего́дня.",
+      "Сего́дня у меня́ рабо́ты мно́го."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ [мно́го] рабо́т{ы} и [ма́ло] вре́м{ени}.",
+     "uz": "Bugun ishim ko'p va vaqtim kam.",
+     "add": "yana nima? (kam)",
+     "alt": [
+      "У меня́ сего́дня мно́го рабо́ты и ма́ло вре́мени.",
+      "У меня́ мно́го рабо́ты и ма́ло вре́мени сего́дня.",
+      "Сего́дня у меня́ ма́ло вре́мени и мно́го рабо́ты.",
+      "У меня́ сего́дня ма́ло вре́мени и мно́го рабо́ты.",
+      "Сего́дня у меня́ мно́го рабо́ты и вре́мени ма́ло."
+     ]
+    },
+    {
+     "ru": "Сего́дня у меня́ [мно́го] рабо́т{ы} и [ма́ло] вре́м{ени}, но ве́чером я до́ма.",
+     "uz": "Bugun ishim ko'p va vaqtim kam, lekin kechqurun uydaman.",
+     "add": "kechqurun-chi? (lekin = но)",
+     "alt": [
+      "У меня́ сего́дня мно́го рабо́ты и ма́ло вре́мени, но ве́чером я до́ма.",
+      "Сего́дня у меня́ мно́го рабо́ты и ма́ло вре́мени, но я ве́чером до́ма.",
+      "Сего́дня у меня́ мно́го рабо́ты и ма́ло вре́мени, но я до́ма ве́чером.",
+      "Сего́дня у меня́ ма́ло вре́мени и мно́го рабо́ты, но ве́чером я до́ма.",
+      "У меня́ сего́дня ма́ло вре́мени и мно́го рабо́ты, но ве́чером я до́ма."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Отку́да вы?",
+   "uz": "Siz qayerdansiz?",
+   "frame": "Я из ___.",
+   "hints": [
+    "Ташке́нта",
+    "Самарка́нда",
+    "Бухары́",
+    "Узбекиста́на"
+   ],
+   "must": [
+    "из"
+   ]
+  },
+  {
+   "ask": "Отку́да ва́ши роди́тели?",
+   "uz": "Ota-onangiz qayerdan?",
+   "frame": "Мои́ роди́тели из ___.",
+   "hints": [
+    "Самарка́нда",
+    "Ферганы́",
+    "села́"
+   ],
+   "must": [
+    "из"
+   ]
+  },
+  {
+   "ask": "Кто э́то на фо́то?",
+   "uz": "Suratdagi kim? (Telefoningizdagi bitta suratni oling)",
+   "frame": "Э́то ___.",
+   "hints": [
+    "муж сестры́",
+    "сын бра́та",
+    "подру́га жены́",
+    "ребёнок сосе́да"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "У вас мно́го рабо́ты и́ли ма́ло?",
+   "uz": "Ishingiz ko'pmi yoki kammi?",
+   "frame": "У меня́ ___.",
+   "hints": [
+    "мно́го рабо́ты",
+    "ма́ло рабо́ты",
+    "мно́го рабо́ты и ма́ло вре́мени"
+   ],
+   "must": [
+    "меня"
+   ]
+  },
+  {
+   "ask": "Что вы пьёте у́тром?",
+   "uz": "Ertalab nima ichasiz?",
+   "frame": "У́тром я пью ___.",
+   "hints": [
+    "чай без са́хара",
+    "ко́фе без молока́",
+    "чай без молока́"
+   ],
+   "must": [
+    "пью"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz yangi ishdasiz, ofisda. Hamkasbingiz siz bilan tanishmoqchi. Stolingizda oilaviy surat turibdi.",
+  "you": "Siz: Samarqanddansiz. Suratda opangizning eri va uning mashinasi bor.",
+  "bot": "Мари́на, hamkasbingiz",
+  "turns": [
+   {
+    "bot": "Здра́вствуйте! Я Мари́на. А вы отку́да?",
+    "botUz": "Assalomu alaykum! Men Marinaman. Siz qayerdansiz?",
+    "task": "Samarqanddan ekaningizni ayting.",
+    "a": "Я из Самарка́нда.",
+    "alt": [
+     "Из Самарка́нда.",
+     "Здра́вствуйте! Я из Самарка́нда.",
+     "О́чень прия́тно! Я из Самарка́нда.",
+     "Я ро́дом из Самарка́нда.",
+     "Я из Узбекиста́на, из Самарка́нда."
+    ],
+    "keys": [
+     "из",
+     "Самарканда"
+    ]
+   },
+   {
+    "bot": "О́чень прия́тно! А кто э́то на фо́то?",
+    "botUz": "Tanishganimdan xursandman! Suratdagi kim?",
+    "task": "Bu opangizning eri ekanini ayting.",
+    "a": "Э́то муж сестры́.",
+    "alt": [
+     "Муж сестры́.",
+     "Э́то муж мое́й сестры́.",
+     "Муж мое́й сестры́.",
+     "На фо́то муж сестры́.",
+     "На фо́то муж мое́й сестры́.",
+     "Э́то муж ста́ршей сестры́."
+    ],
+    "keys": [
+     "муж",
+     "сестр"
+    ]
+   },
+   {
+    "bot": "Кака́я хоро́шая маши́на! Она́ ва́ша?",
+    "botUz": "Qanday yaxshi mashina! U siznikimi?",
+    "task": "“Yo'q” deng va bu uning (opangiz erining) mashinasi ekanini ayting.",
+    "a": "Нет, э́то его́ маши́на.",
+    "alt": [
+     "Нет, его́.",
+     "Нет, его́ маши́на.",
+     "Нет, э́то маши́на му́жа сестры́.",
+     "Нет, она́ его́.",
+     "Нет, не моя́, э́то его́ маши́на.",
+     "Нет, э́то не моя́ маши́на, э́то его́ маши́на."
+    ],
+    "keys": [
+     "нет",
+     "его|мужа"
+    ]
+   },
+   {
+    "bot": "Поня́тно. Вы хоти́те чай и́ли ко́фе?",
+    "botUz": "Tushunarli. Choy ichasizmi yoki qahva?",
+    "task": "Shakarsiz choy so'rang, “iltimos” deng.",
+    "a": "Чай без са́хара, пожа́луйста.",
+    "alt": [
+     "Чай, пожа́луйста, без са́хара.",
+     "Пожа́луйста, чай без са́хара.",
+     "Чай без са́хара.",
+     "Я хочу́ чай без са́хара.",
+     "Я хочу́ чай без са́хара, пожа́луйста.",
+     "Мо́жно чай без са́хара?",
+     "Мо́жно чай без са́хара, пожа́луйста?",
+     "Мне чай без са́хара, пожа́луйста."
+    ],
+    "keys": [
+     "чай",
+     "без",
+     "сахара"
+    ]
+   },
+   {
+    "bot": "Вот ваш чай. Мно́го рабо́ты сего́дня?",
+    "botUz": "Mana choyingiz. Bugun ish ko'pmi?",
+    "task": "“Ha” deng: ishingiz ko'p, vaqtingiz kam.",
+    "a": "Да, у меня́ мно́го рабо́ты и ма́ло вре́мени.",
+    "alt": [
+     "Да, мно́го рабо́ты и ма́ло вре́мени.",
+     "Да, рабо́ты мно́го, вре́мени ма́ло.",
+     "Да, рабо́ты мно́го, а вре́мени ма́ло.",
+     "Да, у меня́ мно́го рабо́ты, но ма́ло вре́мени.",
+     "Да, сего́дня у меня́ мно́го рабо́ты и ма́ло вре́мени.",
+     "Да, сего́дня мно́го рабо́ты и ма́ло вре́мени.",
+     "Да, о́чень мно́го рабо́ты и ма́ло вре́мени."
+    ],
+    "keys": [
+     "мало",
+     "времени"
+    ]
+   },
+   {
+    "bot": "Понима́ю! А где догово́р клие́нта?",
+    "botUz": "Tushunaman! Mijozning shartnomasi qayerda?",
+    "task": "Shartnoma direktorning kabinetida ekanini ayting.",
+    "a": "Догово́р в кабине́те дире́ктора.",
+    "alt": [
+     "В кабине́те дире́ктора.",
+     "Он в кабине́те дире́ктора.",
+     "Догово́р клие́нта в кабине́те дире́ктора.",
+     "Он сейча́с в кабине́те дире́ктора.",
+     "Догово́р сейча́с в кабине́те дире́ктора.",
+     "Догово́р у дире́ктора в кабине́те.",
+     "Он у дире́ктора в кабине́те."
+    ],
+    "keys": [
+     "кабинете",
+     "директора"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "O'zingiz va yaqinlaringiz haqida gapiring: qayerdansiz, kim qayerdan, kimning nimasi bor. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz va qayerdanligingiz",
+   "Ota-onangiz yoki do'stingiz qayerdan?",
+   "Uning ishi yoki uyi qayerda? (его́, её)",
+   "Ishingiz ko'pmi, vaqtingiz-chi?",
+   "Hozir qayerdan kelyapsiz?"
+  ],
+  "model": "Здра́вствуйте! Я Али́. Я [из] Узбекиста́н{а}, [из] Ташке́нт{а}. Мой колле́га Тиму́р [из] Самарка́нд{а}. {Его́} брат — дире́ктор фи́рм{ы}. {Их} о́фис в це́нтре го́род{а}. Мы мно́го рабо́таем. У меня́ [мно́го] рабо́т{ы} и [ма́ло] вре́м{ени}. У́тром я пью ко́фе [без] са́хар{а}. Сейча́с я иду́ домо́й [с] рабо́т{ы}. А вы отку́да?",
+  "modelUz": "Assalomu alaykum! Men Aliman. Men O'zbekistondan, Toshkentdanman. Hamkasbim Temur Samarqanddan. Uning akasi firma direktori. Ularning ofisi shahar markazida. Biz ko'p ishlaymiz. Ishim ko'p, vaqtim kam. Ertalab qahvani shakarsiz ichaman. Hozir ishdan uyga ketyapman. Siz qayerdansiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "“-dan” deganda so'z oxiri o'zgardimi? из Ташке́нт emas, из Ташке́нта.",
+   "из va с to'g'rimi? из рабо́ты emas, с рабо́ты; odamdan esa от бра́та.",
+   "Narsa oldin, egasi keyin turdimi? бра́та дом emas, дом бра́та."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men Buxorodanman” qanday bo'ladi?",
+   "opts": [
+    "Я из Бухара́.",
+    "Я из Бухары́.",
+    "Я с Бухары́."
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "Shahardan: из, -а o'rniga -ы: из Бухары́."
+  },
+  {
+   "q": "“Anna ishdan kelyapti” gapini toping.",
+   "opts": [
+    "А́нна идёт с рабо́ты.",
+    "А́нна идёт из рабо́ты.",
+    "А́нна идёт на рабо́ту."
+   ],
+   "a": 0,
+   "rule": 2,
+   "why": "на рабо́те → с рабо́ты. на рабо́ту esa “ishga” degani."
+  },
+  {
+   "q": "“Akamning uyi” qanday bo'ladi?",
+   "opts": [
+    "бра́та дом",
+    "дом брат",
+    "дом бра́та"
+   ],
+   "a": 2,
+   "rule": 4,
+   "why": "Avval narsa, keyin egasi va uning oxiri o'zgaradi: дом бра́та."
+  },
+  {
+   "q": "Э́то пода́рок ___.",
+   "opts": [
+    "из дя́ди",
+    "от дя́ди",
+    "с дя́ди"
+   ],
+   "a": 1,
+   "rule": 3,
+   "why": "Odamdan: от. дя́дя → от дя́ди."
+  },
+  {
+   "q": "Э́то О́льга, а э́то ___ кварти́ра.",
+   "opts": [
+    "её",
+    "неё",
+    "она́"
+   ],
+   "a": 0,
+   "rule": 5,
+   "why": "Egasi ayol: её. у bo'lmagani uchun н ham yo'q."
+  },
+  {
+   "q": "У меня́ ма́ло ___.",
+   "opts": [
+    "вре́мя",
+    "времена́",
+    "вре́мени"
+   ],
+   "a": 2,
+   "rule": 6,
+   "why": "ма́ло dan keyin нет dagi shakl: вре́мени."
+  },
+  {
+   "q": "Мой колле́га ___ Росси́и.",
+   "opts": [
+    "с",
+    "из",
+    "от"
+   ],
+   "a": 1,
+   "rule": 1,
+   "why": "Mamlakatdan: в Росси́и, demak из Росси́и."
+  },
+  {
+   "q": "“Shakarsiz choy” qanday bo'ladi?",
+   "opts": [
+    "чай без са́хара",
+    "чай без са́хар",
+    "чай нет са́хара"
+   ],
+   "a": 0,
+   "rule": 6,
+   "why": "без + са́хара."
+  },
+  {
+   "q": "“Друг сосе́да” nima degani?",
+   "opts": [
+    "do'stimning qo'shnisi",
+    "do'stim va qo'shnim",
+    "qo'shnimning do'sti"
+   ],
+   "a": 2,
+   "rule": 4,
+   "why": "Oxiri o'zgargan so'z egasi: сосе́да = qo'shnimning."
+  },
+  {
+   "q": "Biz vokzaldan kelyapmiz: Мы е́дем ___.",
+   "opts": [
+    "из вокза́ла",
+    "с вокза́ла",
+    "от вокза́л"
+   ],
+   "a": 1,
+   "rule": 2,
+   "why": "на вокза́ле → с вокза́ла."
+  }
+ ]
+}
