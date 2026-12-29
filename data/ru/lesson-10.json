@@ -190,7 +190,7 @@
     "ru": "два́дцать пять",
     "note": "Bu yerda tartib o'zbekchadagidek: avval o'nlik, keyin birlik."
    },
-   "text": "20 va 30 oxirida -дцать: два́дцать, три́дцать. 50 dan 80 gacha -десят: пятьдеся́т (70 va 80 da urg'u boshida: се́мьдесят). 40, 90 va 100 yasalmaydi, yodlanadi: со́рок, девяно́сто, сто. Qolgan son yonma-yon aytiladi: два́дцать пять, сто три́дцать. Telefon raqami bo'laklab o'qiladi: 90 123 45 67 = девяно́сто, сто два́дцать три, со́рок пять, шестьдеся́т семь.",
+   "text": "20 va 30 oxirida -дцать, 50 dan 80 gacha -десят. 70 va 80 da urg'u boshida: се́мьдесят. 40, 90 va 100 alohida yodlanadi: со́рок, девяно́сто, сто. Son bo'laklari yonma-yon aytiladi: два́дцать пять, сто три́дцать. Telefon raqami ham shunday bo'laklab o'qiladi: jadvalning oxirgi qatoriga qarang.",
    "table": {
     "head": [
      "O'nlik",
@@ -228,6 +228,10 @@
      [
       "90 девяно́сто",
       "10 000 де́сять ты́сяч"
+     ],
+     [
+      "Telefon: 90 123 45 67",
+      "девяно́сто, сто два́дцать три, со́рок пять, шестьдеся́т семь"
      ]
     ]
    },
@@ -366,13 +370,13 @@
    }
   },
   {
-   "title": "5 va undan ko'p: рубле́й, часо́в, лет",
+   "title": "5 va undan ko'p: часо́в, рубле́й, мину́т",
    "uzbek": {
     "uz": "besh soat, besh rubl",
     "ru": "пять час{о́в}, пять рубл{е́й}",
     "note": "O'zbekchada “soat”, “rubl” o'zgarmaydi. Ruschada 5 dan boshlab so'z yana bir marta o'zgaradi."
    },
-   "text": "Ruschada 5 dan boshlab “ko'p” hisoblanadi, shuning uchun so'z yangi shakl oladi. Uni “sondan keyingi shakl” deymiz. Undoshga odatda -ов qo'shiladi: час → пять часо́в (челове́к esa o'zgarmaydi: пять челове́к). -ь o'rniga -ей: рубль → пять рубле́й. -а tushib qoladi: мину́та → пять мину́т. год butunlay almashadi: пять лет. 11, 12, 13, 14 ham shunday: двена́дцать часо́в. 21 dan boshlab oxirgi so'zga qarang: два́дцать оди́н рубль, два́дцать два рубля́, два́дцать пять рубле́й.",
+   "text": "Ruschada 5 dan boshlab “ko'p” hisoblanadi, shuning uchun so'z yangi shakl oladi. Uni “sondan keyingi shakl” deymiz. Undoshga odatda -ов qo'shiladi: пять часо́в. -ь o'rniga -ей keladi: пять рубле́й. -а esa tushib qoladi: пять мину́т.",
    "table": {
     "head": [
      "1",
@@ -386,6 +390,11 @@
       "час{о́в}"
      ],
      [
+      "уро́к",
+      "уро́к{а}",
+      "уро́к{ов}"
+     ],
+     [
       "рубль",
       "рубл{я́}",
       "рубл{е́й}"
@@ -396,24 +405,96 @@
       "мину́т"
      ],
      [
-      "день",
-      "{дня}",
-      "{дней}"
-     ],
-     [
-      "год",
-      "го́д{а}",
-      "{лет}"
-     ],
-     [
       "челове́к",
       "челове́к{а}",
       "челове́к"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Э́то сто́ит сто рубл{е́й}.",
+     "uz": "Bu yuz rubl turadi."
+    },
+    {
+     "ru": "Я рабо́таю шесть {дней}.",
+     "uz": "Men olti kun ishlayman."
+    },
+    {
+     "ru": "На уро́ке де́сять челове́к.",
+     "uz": "Darsda o'n kishi bor."
+    }
+   ],
+   "warn": "“пять рубль” ham, “пять рубля́” ham xato: пять рубле́й. челове́к so'ziga esa -ов qo'shilmaydi: пять челове́к.",
+   "checks": [
+    {
+     "q": "Сейча́с семь ___.",
+     "opts": [
+      "часо́в",
+      "часа́",
+      "час"
+     ],
+     "a": 0,
+     "why": "7 bu 5 dan ko'p, час undosh bilan tugaydi: часо́в."
+    },
+    {
+     "q": "“Besh daqiqa” qaysi?",
+     "opts": [
+      "пять мину́ты",
+      "пять мину́т"
+     ],
+     "a": 1,
+     "why": "5 dan keyin -а tushib qoladi: мину́та → пять мину́т."
+    }
+   ],
+   "say": {
+    "uz": "Bu o'n rubl turadi.",
+    "a": "Э́то сто́ит де́сять рубле́й.",
+    "alt": [
+     "Э́то де́сять рубле́й."
+    ],
+    "why": "10 dan keyin -ь o'rniga -ей: рубле́й."
+   }
+  },
+  {
+   "title": "Yosh va katta sonlar: 11-14, 21, 22, 25",
+   "uzbek": {
+    "uz": "Men yigirma besh yoshdaman.",
+    "ru": "Мне два́дцать пять {лет}.",
+    "note": "O'zbekchada “men”, ruschada мне (menga) deyiladi."
+   },
+   "text": "Yosh tayyor ibora bilan aytiladi, butunicha yodlang: Ско́лько вам лет? Мне два́дцать лет. год so'zi 5 dan keyin butunlay almashadi: пять лет. 21 dan boshlab faqat oxirgi so'zga qarang: два́дцать оди́н год, два́дцать два го́да, два́дцать пять лет. 11, 12, 13, 14 esa bitta butun so'z, shuning uchun 5 kabi: двена́дцать лет.",
+   "table": {
+    "head": [
+     "Son",
+     "Yosh",
+     "Narx"
+    ],
+    "rows": [
+     [
+      "11, 12, 13, 14",
+      "{лет}",
+      "рубл{е́й}"
      ],
      [
-      "ты́сяча",
-      "ты́сяч{и}",
-      "ты́сяч"
+      "20",
+      "{лет}",
+      "рубл{е́й}"
+     ],
+     [
+      "21",
+      "год",
+      "рубль"
+     ],
+     [
+      "22, 23, 24",
+      "го́д{а}",
+      "рубл{я́}"
+     ],
+     [
+      "25",
+      "{лет}",
+      "рубл{е́й}"
      ]
     ]
    },
@@ -423,15 +504,15 @@
      "uz": "Necha yoshdasiz? O'ttiz ikki yoshdaman."
     },
     {
-     "ru": "Э́то сто́ит сто рубл{е́й}.",
-     "uz": "Bu yuz rubl turadi."
+     "ru": "Мне со́рок оди́н год.",
+     "uz": "Qirq bir yoshdaman."
     },
     {
-     "ru": "На уро́ке де́сять челове́к.",
-     "uz": "Darsda o'n kishi bor."
+     "ru": "Э́то сто́ит два́дцать пять рубл{е́й}.",
+     "uz": "Bu yigirma besh rubl turadi."
     }
    ],
-   "warn": "“пять рубль” deyilmaydi: пять рубле́й. Yosh uchun savol ham, javob ham tayyor ibora, butunicha yodlang: Ско́лько вам лет? Мне два́дцать лет (мне = menga). “Я два́дцать лет” xato.",
+   "warn": "“Я два́дцать лет” xato: yosh Я bilan emas, Мне bilan aytiladi. “два́дцать пять го́да” ham emas: oxirgi so'z пять, demak лет.",
    "checks": [
     {
      "q": "Мне два́дцать три ___.",
@@ -450,7 +531,7 @@
       "рубля́"
      ],
      "a": 0,
-     "why": "12 da oxirgi so'z два emas. 11-14 dan keyin doim 5 dan keyingidek: рубле́й."
+     "why": "12 bitta butun so'z, ichida alohida два yo'q. 11-14 dan keyin 5 dan keyingidek: рубле́й."
     }
    ],
    "say": {
@@ -1815,7 +1896,7 @@
    ],
    "a": 2,
    "why": "Yosh qolipi: Мне ... лет.",
-   "rule": 4
+   "rule": 5
   },
   {
    "q": "Кото́рый час?",
@@ -1826,7 +1907,7 @@
    ],
    "a": 0,
    "why": "Hozirgi vaqtda в yo'q, 3 dan keyin часа́.",
-   "rule": 5
+   "rule": 6
   },
   {
    "q": "Во ско́лько уро́к?",
@@ -1837,7 +1918,7 @@
    ],
    "a": 1,
    "why": "“Soat beshda” = в пять часо́в.",
-   "rule": 5
+   "rule": 6
   },
   {
    "q": "“Chorshanba kuni” qaysi?",
@@ -1848,7 +1929,7 @@
    ],
    "a": 2,
    "why": "Kun nomida -а → -у: в сре́ду.",
-   "rule": 6
+   "rule": 7
   },
   {
    "q": "На уро́ке два́дцать два ___.",
@@ -1859,7 +1940,7 @@
    ],
    "a": 0,
    "why": "Oxirgi so'z два: челове́ка.",
-   "rule": 4
+   "rule": 5
   },
   {
    "q": "Мы отдыха́ем ___.",
@@ -1870,7 +1951,7 @@
    ],
    "a": 1,
    "why": "вто́рник oldida во: во вто́рник.",
-   "rule": 6
+   "rule": 7
   }
  ]
 }
