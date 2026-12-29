@@ -1,0 +1,1749 @@
+{
+ "id": 19,
+ "level": "A1",
+ "title": "Да́йте, скажи́те",
+ "uz": "Bering, ayting",
+ "minutes": 45,
+ "goals": [
+  "Restoranda va ko'chada xushmuomala iltimos qilasiz: да́йте, скажи́те, покажи́те",
+  "“Qilmang” va “shoshilmang” deysiz: не открыва́йте, не спеши́те",
+  "“Keling, birga qilaylik” deb taklif qilasiz: дава́йте"
+ ],
+ "intro": {
+  "scene": "Ali va Olga Toshkentdagi restoranda. Ofitsiant rus tilida gapiradi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Али́",
+    "ru": "Здра́вствуйте! Да́й{те}, пожа́луйста, меню́.",
+    "uz": "Assalomu alaykum! Menyuni bering, iltimos."
+   },
+   {
+    "who": "B",
+    "name": "Официа́нт",
+    "ru": "Вот меню́. Смотри́{те}, пожа́луйста.",
+    "uz": "Mana menyu. Marhamat, ko'ring."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Скажи́{те}, у вас есть плов?",
+    "uz": "Aytingchi, sizlarda palov bormi?"
+   },
+   {
+    "who": "B",
+    "name": "Официа́нт",
+    "ru": "Коне́чно! Плов о́чень вку́сный.",
+    "uz": "Albatta! Palov juda mazali."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "Али́, [не] спеши́! Посмотри́, здесь есть шашлы́к.",
+    "uz": "Ali, shoshilma! Qara, bu yerda shashlik bor."
+   },
+   {
+    "who": "A",
+    "name": "Али́",
+    "ru": "Хорошо́, [дава́й] возьмём плов и шашлы́к.",
+    "uz": "Yaxshi, kel, palov va shashlik olaylik."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "И принеси́{те}, пожа́луйста, салфе́тки.",
+    "uz": "Salfetka ham olib keling, iltimos."
+   },
+   {
+    "who": "B",
+    "name": "Официа́нт",
+    "ru": "Хорошо́. Подожди́{те} немно́го.",
+    "uz": "Yaxshi. Biroz kutib turing."
+   }
+  ],
+  "find": [
+   {
+    "q": "Olga ofitsiantga “принеси́те” dedi, Aliga esa “посмотри́”. Oxiridagi -те nimani bildiradi?",
+    "opts": [
+     "ish bir necha marta qilinishini",
+     "“siz” deb gapirilayotganini",
+     "ish o'tib ketganini"
+    ],
+    "a": 1,
+    "why": "-те = “siz”. Ofitsiantga siz deydi: принеси́те. Aliga sen deydi: посмотри́."
+   },
+   {
+    "q": "Olga “Али́, не спеши́!” dedi. Bu nima degani?",
+    "opts": [
+     "Ali, shoshilma!",
+     "Ali, tezroq bo'l!",
+     "Ali shoshilmayapti."
+    ],
+    "a": 0,
+    "why": "не + buyruq = “qilma”: не спеши́ — shoshilma."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "O'qing: чита́й, чита́йте",
+   "uzbek": {
+    "uz": "O'qi! O'qi{ng}!",
+    "ru": "Чита́{й}! Чита́{йте}!",
+    "note": "O'zbekchada -ng hurmat bildiradi. Ruschada bu ishni -те qiladi."
+   },
+   "text": "Fe'lning “ular” shaklini oling va oxirgi -ют ni tashlang: чита́ют → чита́-. Unli harf qoldimi, -й qo'shing: чита́й, ya'ni “o'qi”. “Siz” deb gapirsangiz, yana -те qo'shiladi: чита́йте, ya'ni “o'qing”.",
+   "table": {
+    "head": [
+     "Ular",
+     "Sen",
+     "Siz"
+    ],
+    "rows": [
+     [
+      "чита́ют",
+      "чита́{й}",
+      "чита́{йте}"
+     ],
+     [
+      "слу́шают",
+      "слу́ша{й}",
+      "слу́ша{йте}"
+     ],
+     [
+      "отдыха́ют",
+      "отдыха́{й}",
+      "отдыха́{йте}"
+     ],
+     [
+      "откро́ют",
+      "откро́{й}",
+      "откро́{йте}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Слу́ша{йте} внима́тельно!",
+     "uz": "Diqqat bilan tinglang!"
+    },
+    {
+     "ru": "Сего́дня выходно́й, отдыха́{й}!",
+     "uz": "Bugun dam olish kuni, dam ol!"
+    },
+    {
+     "ru": "Откро́{йте}, пожа́луйста, окно́.",
+     "uz": "Iltimos, derazani oching."
+    }
+   ],
+   "warn": "Notanish odamga, kattaga va mijozga -те ni tashlab ketmang: “слу́шай” — “eshit”, sen degani. Ikki fe'lni alohida yodlang: пить → пе́йте (iching), есть → е́шьте (yeng).",
+   "checks": [
+    {
+     "q": "Shifokorga “Tinglang!” demoqchisiz.",
+     "opts": [
+      "Слу́шай!",
+      "Слу́шайте!",
+      "Слу́шаете!"
+     ],
+     "a": 1,
+     "why": "“Siz” = -те: слу́шайте. Вы слу́шаете esa “siz tinglayapsiz”."
+    },
+    {
+     "q": "рабо́тают → “ishla!” (do'stingizga)",
+     "opts": [
+      "рабо́тай",
+      "рабо́тать",
+      "рабо́тайте"
+     ],
+     "a": 0,
+     "why": "рабо́та- unli bilan tugadi, -й qo'shiladi. Do'stga -те kerak emas."
+    }
+   ],
+   "say": {
+    "uz": "Baland ovozda o'qing.",
+    "a": "Чита́йте гро́мко",
+    "alt": [
+     "Гро́мко чита́йте",
+     "Чита́йте, пожа́луйста, гро́мко",
+     "Чита́йте гро́мко, пожа́луйста",
+     "Пожа́луйста, чита́йте гро́мко"
+    ],
+    "why": "чита́ют → чита́- + -йте = чита́йте."
+   }
+  },
+  {
+   "title": "Gapiring: говори́, говори́те",
+   "uzbek": {
+    "uz": "Gapir! Gapir{ing}!",
+    "ru": "Говор{и́}! Говор{и́те}!",
+    "note": "Undoshdan keyin o'zbekchada ham -ing bo'ladi: gapiring. Ruschada -и, -ите."
+   },
+   "text": "Yana “ular” shaklidan boshlang: говоря́т → говор-. Undosh qoldimi, -и qo'shiladi: говори́, говори́те. Urg'u “я” shaklidagi joyda turadi: пишу́ → пиши́те, куплю́ → купи́те. “Я” shaklida urg'u oldinroqda bo'lsa, ko'pincha -и o'rniga -ь yoziladi: гото́влю → гото́вьте.",
+   "table": {
+    "head": [
+     "Ular",
+     "Sen",
+     "Siz"
+    ],
+    "rows": [
+     [
+      "говоря́т",
+      "говор{и́}",
+      "говор{и́те}"
+     ],
+     [
+      "пи́шут",
+      "пиш{и́}",
+      "пиш{и́те}"
+     ],
+     [
+      "смо́трят",
+      "смотр{и́}",
+      "смотр{и́те}"
+     ],
+     [
+      "возьму́т",
+      "возьм{и́}",
+      "возьм{и́те}"
+     ],
+     [
+      "гото́вят",
+      "гото́в{ь}",
+      "гото́в{ьте}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Говор{и́те} ме́дленно, пожа́луйста.",
+     "uz": "Sekin gapiring, iltimos."
+    },
+    {
+     "ru": "Возьм{и́те} зонт!",
+     "uz": "Soyabonni oling!"
+    },
+    {
+     "ru": "Мади́на, смотр{и́}, како́й краси́вый дом!",
+     "uz": "Madina, qara, qanday chiroyli uy!"
+    }
+   ],
+   "warn": "Buyruqda вы aytilmaydi: “Вы говори́те” — siz gapiryapsiz, “Говори́те!” — gapiring. Ba'zan farq faqat urg'uda: вы смо́трите (qarayapsiz) — смотри́те! (qarang); вы ку́пите (sotib olasiz) — купи́те! (sotib oling).",
+   "checks": [
+    {
+     "q": "ждут → “kuting!” (siz)",
+     "opts": [
+      "жди́те",
+      "жда́йте",
+      "ждёте"
+     ],
+     "a": 0,
+     "why": "жд- undosh bilan tugaydi: -ите. Вы ждёте esa “siz kutyapsiz”."
+    },
+    {
+     "q": "Qaysi gap iltimos?",
+     "opts": [
+      "Вы хорошо́ пи́шете.",
+      "Вы пи́шете письмо́?",
+      "Пиши́те, пожа́луйста!"
+     ],
+     "a": 2,
+     "why": "Пиши́те: -ите, urg'u oxirida va вы yo'q. Qolgan ikkitasi — “yozyapsiz, yozasiz”."
+    }
+   ],
+   "say": {
+    "uz": "Shu yerda yozing.",
+    "a": "Пиши́те здесь",
+    "alt": [
+     "Напиши́те здесь",
+     "Здесь пиши́те",
+     "Здесь напиши́те",
+     "Пиши́те, пожа́луйста, здесь",
+     "Пиши́те здесь, пожа́луйста",
+     "Пожа́луйста, пиши́те здесь"
+    ],
+    "why": "пи́шут → пиш- + -ите. Urg'u пишу́ dagidek oxirida: пиши́те."
+   }
+  },
+  {
+   "title": "Har kuni kerak yettita tayyor so'z",
+   "uzbek": {
+    "uz": "Ayt{ing}, bankomat qayerda?",
+    "ru": "Скаж{и́те}, где банкома́т?",
+    "note": "“Aytingchi” ham shu so'z: скажи́те."
+   },
+   "text": "Bu yetti so'zni o'ylamasdan aytadigan bo'ling. Narsa so'rasangiz, -ni qoidasi ishlaydi: да́йте ру́чку, покажи́те ку́ртку. “Menga bering” = да́йте мне. Do'stga -те siz: дай, скажи́, покажи́, подожди́.",
+   "table": {
+    "head": [
+     "Ruscha",
+     "O'zbekcha",
+     "Qachon?"
+    ],
+    "rows": [
+     [
+      "да́й{те}",
+      "bering",
+      "narsa so'raganda"
+     ],
+     [
+      "скажи́{те}",
+      "ayting, aytingchi",
+      "savol berishdan oldin"
+     ],
+     [
+      "покажи́{те}",
+      "ko'rsating",
+      "do'konda, xaritada"
+     ],
+     [
+      "подожди́{те}",
+      "kutib turing",
+      "vaqt kerak bo'lsa"
+     ],
+     [
+      "помоги́{те}",
+      "yordam bering",
+      "qiynalganda"
+     ],
+     [
+      "повтори́{те}",
+      "takrorlang",
+      "tushunmaganda"
+     ],
+     [
+      "извини́{те}",
+      "kechirasiz",
+      "gap boshlashda"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Извини́{те}, помоги́{те}, пожа́луйста.",
+     "uz": "Kechirasiz, yordam bering, iltimos."
+    },
+    {
+     "ru": "Покажи́{те}, пожа́луйста, э́ту су́мку.",
+     "uz": "Iltimos, mana bu sumkani ko'rsating."
+    },
+    {
+     "ru": "Да́й{те} мне, пожа́луйста, счёт.",
+     "uz": "Menga hisobni bering, iltimos."
+    }
+   ],
+   "warn": "“Да́йте мне кни́га” xato. Nimani? — кни́гу: да́йте мне кни́гу.",
+   "checks": [
+    {
+     "q": "Suhbatdosh tez gapirdi, tushunmadingiz. Nima deysiz?",
+     "opts": [
+      "Подожди́те!",
+      "Повтори́те, пожа́луйста!",
+      "Покажи́те, пожа́луйста!"
+     ],
+     "a": 1,
+     "why": "Takrorlang = повтори́те."
+    },
+    {
+     "q": "Да́йте мне, пожа́луйста, ___.",
+     "opts": [
+      "ру́чка",
+      "ру́чке",
+      "ру́чку"
+     ],
+     "a": 2,
+     "why": "Nimani bering? -а → -у: ру́чку."
+    }
+   ],
+   "say": {
+    "uz": "Kutib turing, iltimos.",
+    "a": "Подожди́те, пожа́луйста",
+    "alt": [
+     "Пожа́луйста, подожди́те",
+     "Подожди́те немно́го, пожа́луйста",
+     "Подожди́те, пожа́луйста, немно́го",
+     "Жди́те, пожа́луйста"
+    ],
+    "why": "подожда́ть → подожди́те. пожа́луйста bilan muloyim chiqadi."
+   }
+  },
+  {
+   "title": "Xushmuomala iltimos",
+   "uzbek": {
+    "uz": "Takrorlab yubor{a olmaysizmi}?",
+    "ru": "[Не могли́ бы вы] повтори́ть?",
+    "note": "O'zbekchada ham “-a olmaysizmi?” buyruqdan yumshoqroq."
+   },
+   "text": "Ruschada buyruq shakli qo'pol emas: пожа́луйста qo'shilsa, bu oddiy iltimos. Yanada yumshoq qilmoqchi bo'lsangiz, tayyor ibora bor: Не могли́ бы вы + -ть. Notanish odamdan kattaroq yordam so'rasangiz, shuni ayting.",
+   "table": {
+    "head": [
+     "Qanday iltimos?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "qisqa, do'stona",
+      "Покажи́, [пожа́луйста]."
+     ],
+     [
+      "oddiy, hurmat bilan",
+      "Покажи́те, [пожа́луйста]."
+     ],
+     [
+      "juda muloyim",
+      "[Не могли́ бы вы] показа́ть?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Принеси́те, [пожа́луйста], таре́лку.",
+     "uz": "Likopcha olib keling, iltimos."
+    },
+    {
+     "ru": "[Не могли́ бы вы] закры́ть дверь?",
+     "uz": "Eshikni yopib yubora olmaysizmi?"
+    },
+    {
+     "ru": "[Не могли́ бы вы] подожда́ть?",
+     "uz": "Kutib tura olmaysizmi?"
+    }
+   ],
+   "warn": "“Не могли́ бы вы покажи́те?” xato. Bu iboradan keyin fe'l -ть shaklida: показа́ть, повтори́ть. помо́чь va принести́ ham lug'atdagidek turadi.",
+   "checks": [
+    {
+     "q": "Не могли́ бы вы ___ окно́?",
+     "opts": [
+      "откры́ть",
+      "откро́йте",
+      "откры́ли"
+     ],
+     "a": 0,
+     "why": "Не могли́ бы вы dan keyin -ть: откры́ть."
+    },
+    {
+     "q": "Qaysi biri eng muloyim?",
+     "opts": [
+      "Покажи́ ка́рту!",
+      "Не могли́ бы вы показа́ть ка́рту?",
+      "Покажи́те ка́рту."
+     ],
+     "a": 1,
+     "why": "Не могли́ бы вы — “-a olmaysizmi”: eng yumshog'i."
+    }
+   ],
+   "say": {
+    "uz": "Yordam bera olmaysizmi?",
+    "a": "Не могли́ бы вы помо́чь",
+    "alt": [
+     "Вы не могли́ бы помо́чь",
+     "Не могли́ бы вы мне помо́чь",
+     "Вы не могли́ бы мне помо́чь",
+     "Не могли́ бы вы помо́чь мне",
+     "Не могли́ бы вы помо́чь, пожа́луйста",
+     "Не могли́ бы вы, пожа́луйста, помо́чь",
+     "Извини́те, не могли́ бы вы помо́чь",
+     "Извини́те, не могли́ бы вы мне помо́чь",
+     "Вы не мо́жете помо́чь",
+     "Вы не мо́жете мне помо́чь"
+    ],
+    "why": "Tayyor ibora + помо́чь."
+   }
+  },
+  {
+   "title": "Qilmang: не + jarayon so'zi",
+   "uzbek": {
+    "uz": "Och{mang}!",
+    "ru": "[Не] открыва́й{те}!",
+    "note": "-ma ning o'rnida не turadi, u alohida so'z."
+   },
+   "text": "“Oching” deganda bitta natija kerak: откро́йте. “Ochmang” deganda esa ishning o'zi kerak emas. Shuning uchun не dan keyin jarayon so'zi keladi (17-dars): открыва́ть → не открыва́йте. ждать, спеши́ть, кури́ть o'zi jarayon so'zi, ular almashmaydi: не жди́те.",
+   "table": {
+    "head": [
+     "Qiling",
+     "Qilmang"
+    ],
+    "rows": [
+     [
+      "Откро́йте окно́.",
+      "[Не] {открыва́йте} окно́."
+     ],
+     [
+      "Закро́йте дверь.",
+      "[Не] {закрыва́йте} дверь."
+     ],
+     [
+      "Купи́те хлеб.",
+      "[Не] {покупа́йте} хлеб."
+     ],
+     [
+      "Скажи́те.",
+      "[Не] {говори́те}."
+     ],
+     [
+      "Возьми́те ключ.",
+      "[Не] {бери́те} ключ."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Не] жди́те меня́.",
+     "uz": "Meni kutmang."
+    },
+    {
+     "ru": "Здесь [не] кури́те, пожа́луйста.",
+     "uz": "Bu yerda chekmang, iltimos."
+    },
+    {
+     "ru": "[Не] волну́йтесь!",
+     "uz": "Xavotir olmang!"
+    }
+   ],
+   "warn": "“Не откро́йте”, “не купи́те” demang. “Qilmang” uchun: не открыва́йте, не покупа́йте. “Нет кури́те” ham xato, fe'l oldida faqat не.",
+   "checks": [
+    {
+     "q": "“Bu kurtkani sotib olmang.”",
+     "opts": [
+      "Не купи́те э́ту ку́ртку.",
+      "Нет покупа́йте э́ту ку́ртку.",
+      "Не покупа́йте э́ту ку́ртку."
+     ],
+     "a": 2,
+     "why": "“Olmang” — ishning o'zi kerak emas: покупа́ть → не покупа́йте."
+    },
+    {
+     "q": "Bola uxlayapti, do'stingiz esa juda baland gapiryapti. Nima deysiz?",
+     "opts": [
+      "Не закрыва́й дверь!",
+      "Не кричи́!"
+     ],
+     "a": 1,
+     "why": "крича́ть — baqirmoq: не кричи́ = baqirma."
+    }
+   ],
+   "say": {
+    "uz": "Shoshilmang.",
+    "a": "Не спеши́те",
+    "alt": [
+     "Не спеши́те, пожа́луйста",
+     "Пожа́луйста, не спеши́те",
+     "Не торопи́тесь",
+     "Не торопи́тесь, пожа́луйста"
+    ],
+    "why": "не + спеши́те. спеша́т → спеш- + -ите."
+   }
+  },
+  {
+   "title": "Keling, qilaylik: дава́йте",
+   "uzbek": {
+    "uz": "Keling, buyurtma bera{ylik}.",
+    "ru": "[Дава́йте] зака́ж{ем}.",
+    "note": "“Keling, -aylik” = дава́йте + “biz” shakli."
+   },
+   "text": "Birga ish qilishni taklif qilsangiz, дава́йте deb boshlang va fe'lni “biz” shaklida ayting (18-dars): ку́пим, возьмём, зака́жем. мы aytilmaydi, chunki “biz” fe'lning o'zida bor. Do'stingizga дава́й yetadi. Rozi bo'lsangiz ham shu so'z: Дава́йте!",
+   "table": {
+    "head": [
+     "Olamiz (biz)",
+     "Olaylik"
+    ],
+    "rows": [
+     [
+      "ку́пим",
+      "[дава́йте] ку́п{им}"
+     ],
+     [
+      "возьмём",
+      "[дава́йте] возьм{ём}"
+     ],
+     [
+      "зака́жем",
+      "[дава́йте] зака́ж{ем}"
+     ],
+     [
+      "посмо́трим",
+      "[дава́йте] посмо́тр{им}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Дава́йте] возьм{ём} десе́рт!",
+     "uz": "Keling, desert olaylik!"
+    },
+    {
+     "ru": "Али́, [дава́й] посмо́тр{им} фильм.",
+     "uz": "Ali, kel, film ko'raylik."
+    },
+    {
+     "ru": "[Дава́йте] говори́ть по-ру́сски.",
+     "uz": "Keling, ruscha gaplashaylik."
+    }
+   ],
+   "warn": "“Дава́йте купи́ть” xato: bir martalik ishda дава́йте ку́пим. Faqat davomli ishda -ть bo'ladi: дава́йте говори́ть по-ру́сски, дава́йте гуля́ть.",
+   "checks": [
+    {
+     "q": "Дава́йте ___ фильм!",
+     "opts": [
+      "посмо́трим",
+      "посмо́трите",
+      "посмотре́ть"
+     ],
+     "a": 0,
+     "why": "Birga, bir marta: “biz” shakli — посмо́трим."
+    },
+    {
+     "q": "Do'stingiz: “Дава́й ку́пим торт!” Siz rozisiz.",
+     "opts": [
+      "Да́йте!",
+      "Дава́й!"
+     ],
+     "a": 1,
+     "why": "Rozilik: Дава́й! Да́йте esa “bering” degani."
+    }
+   ],
+   "say": {
+    "uz": "Keling, palov olaylik.",
+    "a": "Дава́йте возьмём плов",
+    "alt": [
+     "Дава́йте зака́жем плов",
+     "Дава́йте ку́пим плов",
+     "Дава́йте плов возьмём",
+     "Дава́йте плов зака́жем"
+    ],
+    "why": "дава́йте + возьмём, мы aytilmaydi. “Olaylik” kafeda зака́жем ham bo'ladi."
+   }
+  }
+ ],
+ "sets": [
+  "Iltimos fe'llari",
+  "“Qilmang” fe'llari",
+  "Restoranda",
+  "Ko'chada va yordam"
+ ],
+ "words": [
+  {
+   "ru": "дать",
+   "uz": "bermoq",
+   "g": "v",
+   "form": "да́й{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Да́й{те}, пожа́луйста, счёт.",
+    "uz": "Hisobni bering, iltimos."
+   }
+  },
+  {
+   "ru": "подожда́ть",
+   "uz": "kutib turmoq",
+   "g": "v",
+   "form": "подожди́{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Подожди́{те} здесь.",
+    "uz": "Shu yerda kutib turing."
+   }
+  },
+  {
+   "ru": "повтори́ть",
+   "uz": "takrorlamoq",
+   "g": "v",
+   "form": "повтори́{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Повтори́{те} а́дрес, пожа́луйста.",
+    "uz": "Manzilni takrorlang, iltimos."
+   }
+  },
+  {
+   "ru": "откры́ть",
+   "uz": "ochmoq (bir marta)",
+   "g": "v",
+   "form": "откро́й{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Откро́й{те} дверь!",
+    "uz": "Eshikni oching!"
+   }
+  },
+  {
+   "ru": "закры́ть",
+   "uz": "yopmoq (bir marta)",
+   "g": "v",
+   "form": "закро́й{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Закро́й{те}, пожа́луйста, окно́.",
+    "uz": "Iltimos, derazani yoping."
+   }
+  },
+  {
+   "ru": "подсказа́ть",
+   "uz": "aytib yubormoq, yo'l-yo'riq bermoq",
+   "g": "v",
+   "form": "подскажи́{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Подскажи́{те}, пожа́луйста, где ка́сса?",
+    "uz": "Aytib yuboring, iltimos, kassa qayerda?"
+   }
+  },
+  {
+   "ru": "включи́ть",
+   "uz": "yoqmoq (televizor, kompyuter)",
+   "g": "v",
+   "form": "включи́{те}",
+   "set": 1,
+   "ex": {
+    "ru": "Включи́{те}, пожа́луйста, телеви́зор.",
+    "uz": "Televizorni yoqing, iltimos."
+   }
+  },
+  {
+   "ru": "крича́ть",
+   "uz": "baqirmoq",
+   "g": "v",
+   "form": "[не] кричи́те",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] кричи́те, де́ти спят.",
+    "uz": "Baqirmang, bolalar uxlayapti."
+   }
+  },
+  {
+   "ru": "тро́гать",
+   "uz": "tegmoq, qo'l tekkizmoq",
+   "g": "v",
+   "form": "[не] тро́гайте",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] тро́гай нож!",
+    "uz": "Pichoqqa tegma!"
+   }
+  },
+  {
+   "ru": "забыва́ть",
+   "uz": "unutmoq (jarayon so'zi). Bitta narsani eslatganda tayyor ibora: Не забу́дьте зонт!",
+   "g": "v",
+   "form": "[не] забыва́йте",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] забыва́йте нас!",
+    "uz": "Bizni unutmang!"
+   }
+  },
+  {
+   "ru": "открыва́ть",
+   "uz": "ochmoq (jarayon so'zi)",
+   "g": "v",
+   "form": "[не] открыва́йте",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] открыва́йте окно́.",
+    "uz": "Derazani ochmang."
+   }
+  },
+  {
+   "ru": "закрыва́ть",
+   "uz": "yopmoq (jarayon so'zi)",
+   "g": "v",
+   "form": "[не] закрыва́йте",
+   "set": 2,
+   "ex": {
+    "ru": "[Не] закрыва́й дверь.",
+    "uz": "Eshikni yopma."
+   }
+  },
+  {
+   "ru": "волнова́ться",
+   "uz": "xavotir olmoq (sen: не волну́йся, siz: не волну́йтесь)",
+   "g": "v",
+   "form": "[не] волну́йтесь",
+   "set": 2,
+   "ex": {
+    "ru": "Всё хорошо́, [не] волну́йтесь.",
+    "uz": "Hammasi yaxshi, xavotir olmang."
+   }
+  },
+  {
+   "ru": "таре́лка",
+   "uz": "likopcha, tarelka",
+   "g": "f",
+   "form": "да́йте таре́лк{у}",
+   "set": 3,
+   "ex": {
+    "ru": "Возьми́{те} э́ту таре́лку.",
+    "uz": "Mana bu likopchani oling."
+   }
+  },
+  {
+   "ru": "ча́шка",
+   "uz": "chashka, piyola",
+   "g": "f",
+   "form": "да́йте ча́шк{у}",
+   "set": 3,
+   "ex": {
+    "ru": "Осторо́жно, ча́шка горя́чая!",
+    "uz": "Ehtiyot bo'ling, chashka issiq!"
+   }
+  },
+  {
+   "ru": "стака́н",
+   "uz": "stakan",
+   "g": "m",
+   "form": "да́йте стака́н",
+   "set": 3,
+   "ex": {
+    "ru": "Принеси́{те}, пожа́луйста, стака́н.",
+    "uz": "Stakan olib keling, iltimos."
+   }
+  },
+  {
+   "ru": "салфе́тка",
+   "uz": "salfetka",
+   "g": "f",
+   "form": "да́йте салфе́тк{у}",
+   "set": 3,
+   "ex": {
+    "ru": "Дай, пожа́луйста, салфе́тку.",
+    "uz": "Salfetka ber, iltimos."
+   }
+  },
+  {
+   "ru": "десе́рт",
+   "uz": "desert, shirinlik",
+   "g": "m",
+   "form": "закажи́те десе́рт",
+   "set": 3,
+   "ex": {
+    "ru": "[Дава́йте] зака́жем десе́рт.",
+    "uz": "Keling, desert buyurtma qilaylik."
+   }
+  },
+  {
+   "ru": "блю́до",
+   "uz": "taom",
+   "g": "n",
+   "form": "како́е блю́до?",
+   "set": 3,
+   "ex": {
+    "ru": "Скажи́{те}, э́то блю́до о́строе?",
+    "uz": "Aytingchi, bu taom achchiqmi?"
+   }
+  },
+  {
+   "ru": "о́стрый",
+   "uz": "achchiq (qalampirli)",
+   "g": "-",
+   "form": "о́страя ку́рица",
+   "set": 3,
+   "ex": {
+    "ru": "Скажи́{те}, сала́т о́стрый?",
+    "uz": "Aytingchi, salat achchiqmi?"
+   }
+  },
+  {
+   "ru": "осторо́жно",
+   "uz": "ehtiyot bo'ling, ehtiyotkorlik bilan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Осторо́жно, суп горя́чий!",
+    "uz": "Ehtiyot bo'ling, sho'rva issiq!"
+   }
+  },
+  {
+   "ru": "внима́тельно",
+   "uz": "diqqat bilan",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Чита́й{те} докуме́нт внима́тельно.",
+    "uz": "Hujjatni diqqat bilan o'qing."
+   }
+  },
+  {
+   "ru": "ти́хо",
+   "uz": "past ovozda, jim",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Говори́{те} ти́хо, пожа́луйста.",
+    "uz": "Past ovozda gapiring, iltimos."
+   }
+  },
+  {
+   "ru": "банкома́т",
+   "uz": "bankomat",
+   "g": "m",
+   "form": "где банкома́т?",
+   "set": 4,
+   "ex": {
+    "ru": "Скажи́{те}, где здесь банкома́т?",
+    "uz": "Aytingchi, bu yerda bankomat qayerda?"
+   }
+  },
+  {
+   "ru": "туале́т",
+   "uz": "hojatxona",
+   "g": "m",
+   "form": "где туале́т?",
+   "set": 4,
+   "ex": {
+    "ru": "Извини́{те}, где туале́т?",
+    "uz": "Kechirasiz, hojatxona qayerda?"
+   }
+  },
+  {
+   "ru": "вход",
+   "uz": "kirish (eshigi)",
+   "g": "m",
+   "form": "где вход?",
+   "set": 4,
+   "ex": {
+    "ru": "Подскажи́{те}, где вход в музе́й?",
+    "uz": "Aytib yuboring, muzeyga kirish qayerda?"
+   }
+  },
+  {
+   "ru": "одну́ мину́ту",
+   "uz": "bir daqiqa (kutib turing)",
+   "g": "-",
+   "form": "-",
+   "set": 4,
+   "ex": {
+    "ru": "Одну́ мину́ту, пожа́луйста!",
+    "uz": "Bir daqiqa, iltimos!"
+   }
+  },
+  {
+   "ru": "вы́ход",
+   "uz": "chiqish (eshigi)",
+   "g": "m",
+   "form": "где вы́ход?",
+   "set": 4,
+   "ex": {
+    "ru": "Покажи́{те}, пожа́луйста, где вы́ход.",
+    "uz": "Iltimos, chiqish qayerdaligini ko'rsating."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Qaysi shakl?",
+   "desc": "Kimga gapirilyapti va nima so'ralyapti, shunga qarang.",
+   "items": [
+    {
+     "q": "Здра́вствуйте! ___, пожа́луйста, где банкома́т?",
+     "opts": [
+      "Скажи́",
+      "Скажи́те",
+      "Сказа́ть"
+     ],
+     "a": 1,
+     "why": "Здра́вствуйте dedingiz, demak “siz”: скажи́те."
+    },
+    {
+     "q": "Али́, ___, пожа́луйста, ти́хо!",
+     "opts": [
+      "говори́",
+      "говори́те",
+      "говори́шь"
+     ],
+     "a": 0,
+     "why": "Do'stingiz Aliga “sen” deysiz: говори́."
+    },
+    {
+     "q": "Да́йте, пожа́луйста, ___.",
+     "opts": [
+      "ло́жка",
+      "ло́жке",
+      "ло́жку"
+     ],
+     "a": 2,
+     "why": "Nimani bering? ло́жку."
+    },
+    {
+     "q": "Не ___ окно́, пожа́луйста.",
+     "opts": [
+      "откро́йте",
+      "открыва́йте"
+     ],
+     "a": 1,
+     "why": "“Ochmang”: не + jarayon so'zi — не открыва́йте."
+    },
+    {
+     "q": "Не могли́ бы вы ___?",
+     "opts": [
+      "помо́чь",
+      "помоги́те",
+      "помога́ете"
+     ],
+     "a": 0,
+     "why": "Bu iboradan keyin fe'l lug'atdagi shaklda: помо́чь."
+    },
+    {
+     "q": "Дава́йте ___ торт!",
+     "opts": [
+      "купи́ть",
+      "купи́те",
+      "ку́пим"
+     ],
+     "a": 2,
+     "why": "“Olaylik” = дава́йте + biz shakli: ку́пим."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Здра́вствуйте! Чита́___, пожа́луйста, внима́тельно.",
+     "a": "йте",
+     "full": "Здра́вствуйте! Чита́йте, пожа́луйста, внима́тельно.",
+     "why": "чита́- unli bilan tugaydi, “siz”: -йте."
+    },
+    {
+     "q": "Извини́те, покаж___, пожа́луйста, э́ту су́мку.",
+     "a": "и́те",
+     "full": "Извини́те, покажи́те, пожа́луйста, э́ту су́мку.",
+     "why": "покаж- undosh bilan tugaydi, “siz”: -ите."
+    },
+    {
+     "q": "Мади́на, подожд___ немно́го!",
+     "a": "и́",
+     "full": "Мади́на, подожди́ немно́го!",
+     "why": "Opangizga “sen” deysiz: подожди́, -те kerak emas."
+    },
+    {
+     "q": "Возьми́те э́ту таре́лк___.",
+     "a": "у",
+     "full": "Возьми́те э́ту таре́лку.",
+     "why": "Nimani oling? э́ту таре́лку."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Iltimosga aylantiring",
+   "desc": "Berilgan gapdan kerakli gapni tuzing.",
+   "items": [
+    {
+     "q": "Вы говори́те бы́стро. → “Sekin gapiring” deng.",
+     "uz": "Sekin gapiring.",
+     "a": "Говори́те ме́дленно",
+     "alt": [
+      "Говори́те ме́дленнее",
+      "Говори́те поме́дленнее",
+      "Говори́те, пожа́луйста, ме́дленно",
+      "Говори́те ме́дленно, пожа́луйста",
+      "Пожа́луйста, говори́те ме́дленно",
+      "Говори́те, пожа́луйста, ме́дленнее",
+      "Говори́те, пожа́луйста, поме́дленнее",
+      "Не говори́те бы́стро"
+     ],
+     "why": "“Siz”: говори́те. вы aytilmaydi."
+    },
+    {
+     "q": "откры́ть дверь → “Oching” deng.",
+     "uz": "Eshikni oching.",
+     "a": "Откро́йте дверь",
+     "alt": [
+      "Откро́йте, пожа́луйста, дверь",
+      "Откро́йте дверь, пожа́луйста",
+      "Пожа́луйста, откро́йте дверь",
+      "Дверь откро́йте"
+     ],
+     "why": "откро́ют → откро́- + -йте."
+    },
+    {
+     "q": "Закро́йте окно́. → “Yopmang” deng.",
+     "uz": "Derazani yopmang.",
+     "a": "Не закрыва́йте окно́",
+     "alt": [
+      "Не закрыва́йте, пожа́луйста, окно́",
+      "Не закрыва́йте окно́, пожа́луйста",
+      "Пожа́луйста, не закрыва́йте окно́",
+      "Окно́ не закрыва́йте"
+     ],
+     "why": "не dan keyin jarayon so'zi: закрыва́ть → не закрыва́йте."
+    },
+    {
+     "q": "Повтори́те! → Endi do'stingizga ayting.",
+     "uz": "Takrorla!",
+     "a": "Повтори́!",
+     "alt": [
+      "Повтори́, пожа́луйста!",
+      "Повтори́ ещё раз!",
+      "Повтори́ ещё раз, пожа́луйста!",
+      "Повтори́, пожа́луйста, ещё раз!"
+     ],
+     "why": "“Sen” bo'lsa -те tushadi: повтори́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Non olib keling, iltimos.",
+     "a": "Принеси́те, пожа́луйста, хлеб",
+     "alt": [
+      "Принеси́те хлеб, пожа́луйста",
+      "Пожа́луйста, принеси́те хлеб"
+     ],
+     "why": "принеси́те — siz; пожа́луйста gap o'rtasida ham, oxirida ham turadi.",
+     "extra": [
+      "принести́"
+     ]
+    },
+    {
+     "uz": "Derazani ochib yubora olmaysizmi?",
+     "a": "Не могли́ бы вы откры́ть окно́?",
+     "alt": [
+      "Вы не могли́ бы откры́ть окно́?",
+      "Не могли́ бы вы окно́ откры́ть?"
+     ],
+     "why": "Не могли́ бы вы + -ть: откры́ть.",
+     "extra": [
+      "откро́йте"
+     ]
+    },
+    {
+     "uz": "Bu yerda chekmang.",
+     "a": "Здесь не кури́те",
+     "alt": [
+      "Не кури́те здесь"
+     ],
+     "why": "“Chekmang” = не кури́те, нет emas.",
+     "extra": [
+      "нет"
+     ]
+    },
+    {
+     "uz": "Keling, ruscha gaplashaylik.",
+     "a": "Дава́йте говори́ть по-ру́сски",
+     "alt": [
+      "Дава́йте по-ру́сски говори́ть"
+     ],
+     "why": "Davomli ish: дава́йте + -ть.",
+     "extra": [
+      "говори́те"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Повтори́те, пожа́луйста, ещё раз.",
+     "uz": "Yana bir marta takrorlang, iltimos.",
+     "alt": []
+    },
+    {
+     "a": "Не волну́йтесь, вре́мя есть.",
+     "uz": "Xavotir olmang, vaqt bor.",
+     "alt": []
+    },
+    {
+     "a": "Осторо́жно, чай горя́чий!",
+     "uz": "Ehtiyot bo'ling, choy issiq!",
+     "alt": []
+    },
+    {
+     "a": "Покажи́те, где вы́ход.",
+     "uz": "Chiqish qayerdaligini ko'rsating.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Aytingchi, iltimos, hojatxona qayerda?",
+     "a": "Скажи́те, пожа́луйста, где туале́т?",
+     "alt": [
+      "Скажи́те, пожа́луйста, где здесь туале́т?",
+      "Подскажи́те, пожа́луйста, где туале́т?",
+      "Подскажи́те, пожа́луйста, где здесь туале́т?",
+      "Скажи́те, пожа́луйста, где нахо́дится туале́т?",
+      "Подскажи́те, пожа́луйста, где нахо́дится туале́т?",
+      "Пожа́луйста, скажи́те, где туале́т?",
+      "Извини́те, скажи́те, пожа́луйста, где туале́т?",
+      "Скажи́те, где туале́т, пожа́луйста?"
+     ],
+     "why": "Savoldan oldin скажи́те, пожа́луйста."
+    },
+    {
+     "uz": "Menga hisobni bering, iltimos.",
+     "a": "Да́йте мне, пожа́луйста, счёт",
+     "alt": [
+      "Да́йте мне счёт, пожа́луйста",
+      "Пожа́луйста, да́йте мне счёт",
+      "Да́йте, пожа́луйста, счёт",
+      "Да́йте счёт, пожа́луйста",
+      "Да́йте, пожа́луйста, мне счёт",
+      "Принеси́те мне, пожа́луйста, счёт",
+      "Принеси́те, пожа́луйста, счёт",
+      "Принеси́те счёт, пожа́луйста"
+     ],
+     "why": "да́йте мне + nimani: счёт o'zgarmaydi."
+    },
+    {
+     "uz": "Pichoqqa tegmang!",
+     "a": "Не тро́гайте нож!",
+     "alt": [
+      "Нож не тро́гайте!",
+      "Не тро́гайте нож, пожа́луйста!"
+     ],
+     "why": "не + тро́гайте. Ruschada “pichoqni”: нож."
+    },
+    {
+     "uz": "Keling, desert buyurtma qilaylik.",
+     "a": "Дава́йте зака́жем десе́рт",
+     "alt": [
+      "Дава́йте возьмём десе́рт",
+      "Дава́йте десе́рт зака́жем"
+     ],
+     "why": "дава́йте + зака́жем."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-18-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Sho'rva juda mazali edi.",
+     "a": "Суп был о́чень вку́сный",
+     "alt": [
+      "Суп был о́чень вку́сным",
+      "О́чень вку́сный был суп"
+     ],
+     "why": "суп = он: был вку́сный."
+    },
+    {
+     "uz": "Kafeda hojatxona yo'q.",
+     "a": "В кафе́ нет туале́та",
+     "alt": [
+      "В кафе́ туале́та нет",
+      "Туале́та в кафе́ нет",
+      "В э́том кафе́ нет туале́та"
+     ],
+     "why": "нет + -а: нет туале́та. кафе́ o'zgarmaydi."
+    },
+    {
+     "uz": "Stolda ikkita likopcha bor.",
+     "a": "На столе́ две таре́лки",
+     "alt": [
+      "На столе́ есть две таре́лки",
+      "Две таре́лки на столе́",
+      "На столе́ стоя́т две таре́лки",
+      "На столе́ лежа́т две таре́лки"
+     ],
+     "why": "таре́лка = она́: две таре́лки. есть shart emas."
+    },
+    {
+     "uz": "Men achchiq sho'rvani yaxshi ko'raman.",
+     "a": "Я люблю́ о́стрый суп",
+     "alt": [
+      "Люблю́ о́стрый суп",
+      "Я о́стрый суп люблю́",
+      "Я люблю́ о́стрые супы́",
+      "Мне нра́вится о́стрый суп"
+     ],
+     "why": "Nimani? суп jonsiz, erkak jinsida: о́стрый суп o'zgarmaydi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Да́й{те} меню́.",
+     "uz": "Menyuni bering.",
+     "add": "nima so'rayapsiz?",
+     "alt": [
+      "Да́йте мне меню́"
+     ]
+    },
+    {
+     "ru": "Да́й{те}, пожа́луйста, меню́.",
+     "uz": "Menyuni bering, iltimos.",
+     "add": "muloyim qiling (iltimos)",
+     "alt": [
+      "Да́йте меню́, пожа́луйста",
+      "Пожа́луйста, да́йте меню́",
+      "Да́йте мне, пожа́луйста, меню́",
+      "Да́йте мне меню́, пожа́луйста"
+     ]
+    },
+    {
+     "ru": "Извини́{те}, да́й{те}, пожа́луйста, меню́.",
+     "uz": "Kechirasiz, menyuni bering, iltimos.",
+     "add": "gapni boshlang (kechirasiz)",
+     "alt": [
+      "Извини́те, да́йте меню́, пожа́луйста",
+      "Извини́те, да́йте мне, пожа́луйста, меню́",
+      "Извини́те, да́йте мне меню́, пожа́луйста",
+      "Извини́те, пожа́луйста, да́йте меню́"
+     ]
+    },
+    {
+     "ru": "Извини́{те}, да́й{те}, пожа́луйста, меню́ и салфе́тку.",
+     "uz": "Kechirasiz, menyu va salfetka bering, iltimos.",
+     "add": "yana nima? (va = и)",
+     "alt": [
+      "Извини́те, да́йте, пожа́луйста, меню́ и салфе́тки",
+      "Извини́те, да́йте меню́ и салфе́тку, пожа́луйста",
+      "Извини́те, да́йте меню́ и салфе́тки, пожа́луйста",
+      "Извини́те, да́йте мне, пожа́луйста, меню́ и салфе́тку",
+      "Извини́те, да́йте мне, пожа́луйста, меню́ и салфе́тки",
+      "Извини́те, да́йте мне меню́ и салфе́тку, пожа́луйста",
+      "Извини́те, да́йте мне меню́ и салфе́тки, пожа́луйста",
+      "Извини́те, да́йте, пожа́луйста, салфе́тку и меню́"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Подожди́.",
+     "uz": "Kutib tur.",
+     "add": "do'stingizga nima deysiz?",
+     "alt": []
+    },
+    {
+     "ru": "Подожди́ немно́го.",
+     "uz": "Biroz kutib tur.",
+     "add": "qancha?",
+     "alt": [
+      "Немно́го подожди́"
+     ]
+    },
+    {
+     "ru": "Али́, подожди́ немно́го.",
+     "uz": "Ali, biroz kutib tur.",
+     "add": "kimga aytyapsiz?",
+     "alt": [
+      "Подожди́ немно́го, Али́",
+      "Али́, немно́го подожди́"
+     ]
+    },
+    {
+     "ru": "Али́, подожди́ немно́го и [не] спеши́.",
+     "uz": "Ali, biroz kutib tur va shoshilma.",
+     "add": "nima qilmasin? (va = и)",
+     "alt": [
+      "Али́, подожди́ немно́го, не спеши́",
+      "Подожди́ немно́го и не спеши́, Али́",
+      "Али́, немно́го подожди́ и не спеши́",
+      "Али́, подожди́ немно́го и не торопи́сь"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Помоги́{те}!",
+     "uz": "Yordam bering!",
+     "add": "nima so'rayapsiz?",
+     "alt": [
+      "Помоги́те мне!"
+     ]
+    },
+    {
+     "ru": "Помоги́{те}, пожа́луйста!",
+     "uz": "Yordam bering, iltimos!",
+     "add": "muloyim qiling (iltimos)",
+     "alt": [
+      "Пожа́луйста, помоги́те!",
+      "Помоги́те мне, пожа́луйста!"
+     ]
+    },
+    {
+     "ru": "Помоги́{те}, пожа́луйста, откры́ть дверь.",
+     "uz": "Iltimos, eshikni ochishga yordam bering.",
+     "add": "nima qilishga?",
+     "alt": [
+      "Помоги́те откры́ть дверь, пожа́луйста",
+      "Пожа́луйста, помоги́те откры́ть дверь",
+      "Помоги́те мне, пожа́луйста, откры́ть дверь",
+      "Помоги́те мне откры́ть дверь, пожа́луйста"
+     ]
+    },
+    {
+     "ru": "Извини́{те}, помоги́{те}, пожа́луйста, откры́ть дверь.",
+     "uz": "Kechirasiz, eshikni ochishga yordam bering, iltimos.",
+     "add": "gapni boshlang (kechirasiz)",
+     "alt": [
+      "Извини́те, помоги́те откры́ть дверь, пожа́луйста",
+      "Извини́те, пожа́луйста, помоги́те откры́ть дверь",
+      "Извини́те, помоги́те мне, пожа́луйста, откры́ть дверь",
+      "Извини́те, помоги́те мне откры́ть дверь, пожа́луйста"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Вы в кафе́. Что вы ска́жете?",
+   "uz": "Siz kafedasiz. Nima deysiz?",
+   "frame": "Принеси́те, пожа́луйста, ___.",
+   "hints": [
+    "чай",
+    "плов и сала́т",
+    "счёт",
+    "ло́жку"
+   ],
+   "must": [
+    "принес"
+   ]
+  },
+  {
+   "ask": "Вы на у́лице. Что вы хоти́те знать?",
+   "uz": "Siz ko'chadasiz. Nimani bilmoqchisiz?",
+   "frame": "Скажи́те, пожа́луйста, где ___?",
+   "hints": [
+    "банкома́т",
+    "апте́ка",
+    "остано́вка",
+    "туале́т"
+   ],
+   "must": [
+    "скажи"
+   ]
+  },
+  {
+   "ask": "Я говорю́ о́чень бы́стро. Что вы ска́жете?",
+   "uz": "Men juda tez gapiryapman. Nima deysiz?",
+   "frame": "___, пожа́луйста.",
+   "hints": [
+    "Говори́те ме́дленно",
+    "Повтори́те ещё раз",
+    "Не спеши́те"
+   ],
+   "must": [
+    "пожалуйста"
+   ]
+  },
+  {
+   "ask": "Друг у вас до́ма, де́ти спят. Что вы ска́жете?",
+   "uz": "Do'stingiz uyingizda, bolalar uxlayapti. Unga nima deysiz?",
+   "frame": "Не ___, пожа́луйста.",
+   "hints": [
+    "кричи́",
+    "слу́шай му́зыку",
+    "говори́ гро́мко"
+   ],
+   "must": [
+    "не"
+   ]
+  },
+  {
+   "ask": "Что мы бу́дем де́лать ве́чером?",
+   "uz": "Kechqurun nima qilamiz?",
+   "frame": "Дава́йте ___!",
+   "hints": [
+    "посмо́трим фильм",
+    "ку́пим торт",
+    "зака́жем плов",
+    "гуля́ть в па́рке"
+   ],
+   "must": [
+    "давай"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz Moskvada, ko'chada turibsiz. Dorixona qidiryapsiz, bir kishi sizga yaqinlashdi.",
+  "you": "Siz: ruschani o'rganyapsiz, tez gapni tushunish qiyin.",
+  "bot": "Прохо́жий, ko'chadagi odam",
+  "turns": [
+   {
+    "bot": "До́брый день! Могу́ помо́чь?",
+    "botUz": "Xayrli kun! Yordam bera olamanmi?",
+    "task": "“Ha” deng va dorixona qayerdaligini aytishini so'rang.",
+    "a": "Да, скажи́те, пожа́луйста, где апте́ка?",
+    "alt": [
+     "Скажи́те, пожа́луйста, где апте́ка?",
+     "Да, скажи́те, где апте́ка?",
+     "Да, скажи́те, где здесь апте́ка?",
+     "Да, подскажи́те, где апте́ка?",
+     "Да, подскажи́те, где здесь апте́ка?",
+     "Да, подскажи́те, пожа́луйста, где апте́ка?",
+     "Да, пожа́луйста. Где апте́ка?",
+     "Да, пожа́луйста. Где здесь апте́ка?",
+     "Да, скажи́те, пожа́луйста, где здесь апте́ка?",
+     "Да, скажи́те, пожа́луйста, где нахо́дится апте́ка?",
+     "До́брый день! Да, скажи́те, пожа́луйста, где апте́ка?",
+     "До́брый день! Скажи́те, пожа́луйста, где апте́ка?",
+     "Да, спаси́бо! Скажи́те, пожа́луйста, где апте́ка?",
+     "Да, пожа́луйста. Скажи́те, где апте́ка?"
+    ],
+    "keys": [
+     "где",
+     "аптек"
+    ]
+   },
+   {
+    "bot": "Апте́ка на пло́щади, дом пять, там, где больша́я гости́ница.",
+    "botUz": "Dorixona maydonda, beshinchi uy, katta mehmonxona turgan joyda.",
+    "task": "U tez gapirdi. Sekin gapirishini iltimos qiling.",
+    "a": "Говори́те, пожа́луйста, ме́дленно",
+    "alt": [
+     "Говори́те ме́дленно, пожа́луйста",
+     "Извини́те, говори́те, пожа́луйста, ме́дленно",
+     "Говори́те, пожа́луйста, ме́дленнее",
+     "Говори́те, пожа́луйста, поме́дленнее",
+     "Ме́дленнее, пожа́луйста",
+     "Поме́дленнее, пожа́луйста",
+     "Ме́дленно, пожа́луйста",
+     "Извини́те, говори́те ме́дленно, пожа́луйста",
+     "Не могли́ бы вы говори́ть ме́дленно?",
+     "Не могли́ бы вы говори́ть ме́дленнее?",
+     "Не могли́ бы вы говори́ть поме́дленнее?",
+     "Не говори́те бы́стро, пожа́луйста"
+    ],
+    "keys": [
+     "говорите|помедленнее|медленно|медленнее"
+    ]
+   },
+   {
+    "bot": "Коне́чно! Апте́ка... на пло́щади. Вы понима́ете?",
+    "botUz": "Albatta! Dorixona... maydonda. Tushunyapsizmi?",
+    "task": "Xaritada ko'rsatishini iltimos qiling.",
+    "a": "Покажи́те, пожа́луйста, на ка́рте",
+    "alt": [
+     "Покажи́те на ка́рте, пожа́луйста",
+     "Да, покажи́те, пожа́луйста, на ка́рте",
+     "Нет, покажи́те, пожа́луйста, на ка́рте",
+     "Не могли́ бы вы показа́ть на ка́рте?",
+     "Вы не могли́ бы показа́ть на ка́рте?",
+     "Покажи́те мне, пожа́луйста, на ка́рте",
+     "Покажи́те, пожа́луйста, э́то на ка́рте",
+     "Извини́те, покажи́те, пожа́луйста, на ка́рте",
+     "Немно́го. Покажи́те, пожа́луйста, на ка́рте"
+    ],
+    "keys": [
+     "карт"
+    ]
+   },
+   {
+    "bot": "Вот, смотри́те: мы здесь, а апте́ка там.",
+    "botUz": "Mana, qarang: biz shu yerdamiz, dorixona esa u yerda.",
+    "task": "U yerda bankomat bor-yo'qligini aytishini so'rang.",
+    "a": "Скажи́те, пожа́луйста, там есть банкома́т?",
+    "alt": [
+     "А банкома́т там есть?",
+     "Скажи́те, там есть банкома́т?",
+     "А там есть банкома́т?",
+     "Скажи́те, а банкома́т там есть?",
+     "Там есть банкома́т?",
+     "Скажи́те, пожа́луйста, а банкома́т там есть?",
+     "Спаси́бо! А там есть банкома́т?",
+     "Спаси́бо! А банкома́т там есть?"
+    ],
+    "keys": [
+     "банкомат"
+    ]
+   },
+   {
+    "bot": "Да, есть. Я то́же иду́ на пло́щадь. Могу́ показа́ть доро́гу.",
+    "botUz": "Ha, bor. Men ham maydonga ketyapman. Yo'lni ko'rsatishim mumkin.",
+    "task": "Rozi bo'ling: “Keling!” va “jon deb” deng.",
+    "a": "Дава́йте! С удово́льствием!",
+    "alt": [
+     "С удово́льствием! Дава́йте!",
+     "Дава́йте!",
+     "С удово́льствием!",
+     "Да, дава́йте!",
+     "Да, с удово́льствием!",
+     "Хорошо́, дава́йте!",
+     "Коне́чно, дава́йте!",
+     "Дава́йте вме́сте!",
+     "Да, дава́йте! С удово́льствием!",
+     "Спаси́бо, с удово́льствием!",
+     "Спаси́бо! Дава́йте!"
+    ],
+    "keys": [
+     "давайте|удовольствием"
+    ]
+   },
+   {
+    "bot": "Вот и апте́ка! Я могу́ подожда́ть здесь.",
+    "botUz": "Mana dorixona ham! Men shu yerda kutib turishim mumkin.",
+    "task": "Rahmat ayting va kutmasligini so'rang.",
+    "a": "Спаси́бо, не жди́те!",
+    "alt": [
+     "Нет, спаси́бо, не жди́те!",
+     "Спаси́бо, не жди́те, пожа́луйста!",
+     "Большо́е спаси́бо, не жди́те!",
+     "Не жди́те, спаси́бо!",
+     "Спаси́бо! Не жди́те, до свида́ния!",
+     "Нет, не жди́те, спаси́бо!",
+     "Спаси́бо большо́е, не жди́те!",
+     "Не жди́те, пожа́луйста, спаси́бо!",
+     "Спаси́бо, пожа́луйста, не жди́те!",
+     "Спаси́бо, не жди́те меня́!",
+     "Большо́е спаси́бо! Не жди́те меня́!",
+     "Нет, спаси́бо, не жди́те меня́!"
+    ],
+    "keys": [
+     "не",
+     "ждите"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Siz restorandasiz. Ofitsiantga va yoningizdagi do'stingizga aytadigan gaplaringizni ketma-ket ayting. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va menyuni so'rang (да́йте)",
+   "Taom haqida so'rang (скажи́те)",
+   "Do'stingizga taklif qiling (дава́й)",
+   "Buyurtma bering (принеси́те)",
+   "Hisobni so'rang va rahmat ayting"
+  ],
+  "model": "Здра́вствуйте! Да́й{те}, пожа́луйста, меню́. Извини́{те}, я пло́хо понима́ю. Повтори́{те}, пожа́луйста, ещё раз. Скажи́{те}, суп о́стрый? Хорошо́. О́льга, [дава́й] возьмём плов! Принеси́{те}, пожа́луйста, плов, сала́т и чай. И не могли́ бы вы закры́ть окно́? О́льга, [не] спеши́, чай горя́чий! Всё о́чень вку́сно. Да́й{те}, пожа́луйста, счёт. Большо́е спаси́бо!",
+  "modelUz": "Assalomu alaykum! Menyuni bering, iltimos. Kechirasiz, men yaxshi tushunmayapman. Yana bir marta takrorlang, iltimos. Aytingchi, sho'rva achchiqmi? Yaxshi. Olga, kel, palov olaylik! Palov, salat va choy olib keling, iltimos. Derazani ham yopib yubora olmaysizmi? Olga, shoshilma, choy issiq! Hammasi juda mazali. Hisobni bering, iltimos. Katta rahmat!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ofitsiantga -те bilan gapirdingizmi? дай emas, да́йте; скажи́ emas, скажи́те.",
+   "Narsani -ni shaklida aytdingizmi? да́йте ло́жка emas, да́йте ло́жку.",
+   "“Qilma” da jarayon so'zi bormi? не откро́й emas, не открыва́й."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Diqqat bilan tinglang!” (siz)",
+   "opts": [
+    "Слу́шай внима́тельно!",
+    "Слу́шайте внима́тельно!",
+    "Слу́шаете внима́тельно!"
+   ],
+   "a": 1,
+   "why": "“Siz” buyrug'i: слу́ша- + -йте.",
+   "rule": 1
+  },
+  {
+   "q": "Мади́на, ___, пожа́луйста, дверь.",
+   "opts": [
+    "откро́й",
+    "откро́йте",
+    "откры́ть"
+   ],
+   "a": 0,
+   "why": "Opangizga “sen” deysiz: откро́й.",
+   "rule": 1
+  },
+  {
+   "q": "смо́трят → “qarang!”",
+   "opts": [
+    "смотра́йте",
+    "смо́трите",
+    "смотри́те"
+   ],
+   "a": 2,
+   "why": "смотр- undosh bilan tugaydi, urg'u смотрю́ dagidek: смотри́те. Вы смо́трите esa “qarayapsiz”.",
+   "rule": 2
+  },
+  {
+   "q": "Hamkasbingiz chaqiryapti, sizga yana bir daqiqa kerak. Nima deysiz?",
+   "opts": [
+    "Подожди́те, пожа́луйста!",
+    "Повтори́те, пожа́луйста!",
+    "Помоги́те, пожа́луйста!"
+   ],
+   "a": 0,
+   "why": "Kutib turing = подожди́те.",
+   "rule": 3
+  },
+  {
+   "q": "Покажи́те, пожа́луйста, ___.",
+   "opts": [
+    "э́та руба́шка",
+    "э́ту руба́шку",
+    "э́той руба́шке"
+   ],
+   "a": 1,
+   "why": "Nimani ko'rsating? э́ту руба́шку.",
+   "rule": 3
+  },
+  {
+   "q": "“Takrorlab yubora olmaysizmi?”",
+   "opts": [
+    "Не могли́ бы вы повтори́те?",
+    "Не повтори́те?",
+    "Не могли́ бы вы повтори́ть?"
+   ],
+   "a": 2,
+   "why": "Не могли́ бы вы + -ть.",
+   "rule": 4
+  },
+  {
+   "q": "“Да́йте, пожа́луйста, стака́н” gapi qanday eshitiladi?",
+   "opts": [
+    "Oddiy, xushmuomala iltimos",
+    "Qo'pol buyruq"
+   ],
+   "a": 0,
+   "why": "-те va пожа́луйста bilan buyruq shakli muloyim iltimos bo'ladi.",
+   "rule": 4
+  },
+  {
+   "q": "“Derazani yopmang.”",
+   "opts": [
+    "Не закро́йте окно́.",
+    "Не закрыва́йте окно́.",
+    "Нет закрыва́йте окно́."
+   ],
+   "a": 1,
+   "why": "не + jarayon so'zi: закрыва́ть → не закрыва́йте.",
+   "rule": 5
+  },
+  {
+   "q": "Де́ти спят. ___!",
+   "opts": [
+    "Не крича́ли",
+    "Нет кричи́те",
+    "Не кричи́те"
+   ],
+   "a": 2,
+   "why": "“Baqirmang” = не кричи́те.",
+   "rule": 5
+  },
+  {
+   "q": "“Keling, desert olaylik.”",
+   "opts": [
+    "Дава́йте возьмём десе́рт.",
+    "Дава́йте возьми́те десе́рт.",
+    "Да́йте возьмём десе́рт."
+   ],
+   "a": 0,
+   "why": "дава́йте + biz shakli: возьмём.",
+   "rule": 6
+  }
+ ]
+}
