@@ -1,4 +1,4 @@
-# B1 rejasi (qoralama, foydalanuvchi hali tasdiqlamagan, 2026-12-29)
+# B1 rejasi (foydalanuvchi 2026-12-29 da tasdiqladi)
 Oldingi taxmin 32 dars edi, mavzular jamlanib 20 ga tushirildi. Har qator bitta dars.
 1. е́сли бы (agar bilganimda, kelgan bo'lardim)
 2. пришло́сь, хо́чется, мне везёт
