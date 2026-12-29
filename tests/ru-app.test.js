@@ -338,7 +338,7 @@ describe('sw.js: dars mazmuni', () => {
     const put = (n, k, v) => { if (!stores.has(n)) stores.set(n, new Map()); stores.get(n).set(k, v); };
     let online = true;
     const env = {
-      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {} } }, clients: {}, Response: class { constructor(b, o) { Object.assign(this, o); } },
+      self: { addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {}, clients: { claim: async () => {} } }, clients: { claim: async () => {} }, Response: class { constructor(b, o) { Object.assign(this, o); } },
       Request: class { constructor(u) { this.url = u; } },
       fetch: async () => { if (!online) throw new TypeError('x'); return { ok: true, body: 'yangi', clone() { return 'yangi'; } }; },
       caches: { open: async n => ({ add: async q => put(n, q.url, 'pre'), put: async (q, v) => put(n, q.url, v) }), keys: async () => [...stores.keys()], delete: async n => stores.delete(n),
