@@ -16,7 +16,7 @@ beforeEach(() => {
   vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
     if (!ready || !String(file).endsWith('data/ru/course.json')) return readFile(file, ...rest);
     const course = realCourse();
-    course.stages[0].lessons.forEach(l => { l.ready = ready.includes(String(l.id)); });
+    course.stages.flatMap(x => x.lessons).forEach(l => { l.ready = ready.includes(String(l.id)); });
     return JSON.stringify(course);
   });
 });
@@ -377,7 +377,7 @@ describe('haqiqiy course.json', () => {
     expect(main()).toBe('#dars-0a');
     await click(app, '[data-ru-act=skip]');
     expect(main()).toBe('#dars-1');
-    const open = realCourse().stages[0].lessons.filter(l => l.ready);
+    const open = realCourse().stages.flatMap(x => x.lessons).filter(l => l.ready);
     expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(open.map(l => `#dars-${l.id}`));
     for (const { id } of open) {
       await go(app, `#dars-${id}`);

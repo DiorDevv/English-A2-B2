@@ -274,7 +274,7 @@
      "uz": "Yangi uyimda",
      "rule": "\"-da\" sifat bilan: в но́вом, в но́вой",
      "can": "Uyingiz qanaqa va nima qayerda ekanini batafsil aytasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 26,
@@ -282,7 +282,7 @@
      "uz": "Yaxshiroq va arzonroq",
      "rule": "\"-roq\": -ее, чем, са́мый",
      "can": "Ikki narsani solishtirib, tanlovingizni tushuntirasiz",
-     "ready": false
+     "ready": true
     },
     {
      "id": 27,
