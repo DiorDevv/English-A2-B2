@@ -1,0 +1,1642 @@
+{
+ "id": 54,
+ "level": "B1",
+ "title": "За неде́лю, на неде́лю",
+ "uz": "Bir haftada va bir haftaga",
+ "minutes": 45,
+ "goals": [
+  "Ish qancha davom etgani va qancha vaqtda tugaganini aytasiz",
+  "Qancha muddatga kelganingiz va qachonga tayyor bo'lishini aytasiz",
+  "Yangi tanish bilan o'zingiz, ishingiz va ta'tilingiz haqida gaplashasiz"
+ ],
+ "intro": {
+  "scene": "Dengiz bo'yi, plyaj. Madina qum ustida chig'anoqlarini ko'ryapti. Notanish yigit gap boshlaydi.",
+  "lines": [
+   {
+    "who": "A",
+    "name": "Фарру́х",
+    "ru": "Каки́е краси́вые раку́шки! Вы са́ми их нашли́?",
+    "uz": "Qanday chiroyli chig'anoqlar! O'zingiz topdingizmi?"
+   },
+   {
+    "who": "B",
+    "name": "Мади́на",
+    "ru": "Да, я ныря́ла {два часа́}!",
+    "uz": "Ha, ikki soat sho'ng'idim!"
+   },
+   {
+    "who": "A",
+    "name": "Фарру́х",
+    "ru": "Здо́рово! А я здесь уже́ {три дня} и ничего́ не нашёл.",
+    "uz": "Zo'r! Men esa uch kundan beri shu yerdaman va hech narsa topmadim."
+   },
+   {
+    "who": "B",
+    "name": "Мади́на",
+    "ru": "А мы с бра́том прие́хали то́лько вчера́, [на] неде́л{ю}. Отку́да вы?",
+    "uz": "Biz ukam bilan kechagina keldik, bir haftaga. Siz qayerdansiz?"
+   },
+   {
+    "who": "A",
+    "name": "Фарру́х",
+    "ru": "Из Ташке́нта. Я инжене́р, рабо́таю там уже́ {пять лет}.",
+    "uz": "Toshkentdan. Men muhandisman, u yerda besh yildan beri ishlayman."
+   },
+   {
+    "who": "B",
+    "name": "Мади́на",
+    "ru": "Мы то́же из Ташке́нта! Како́е прия́тное знако́мство!",
+    "uz": "Biz ham Toshkentdanmiz! Qanday yoqimli tanishuv!"
+   },
+   {
+    "who": "A",
+    "name": "Фарру́х",
+    "ru": "Ве́чером бу́дет прогу́лка на я́хте. Вы успе́ете собра́ть ве́щи [за] час?",
+    "uz": "Kechqurun yaxtada sayr bo'ladi. Narsalaringizni bir soatda yig'ishga ulgurasizmi?"
+   },
+   {
+    "who": "B",
+    "name": "Мади́на",
+    "ru": "Коне́чно! [К] ве́чер{у} я бу́ду гото́ва.",
+    "uz": "Albatta! Kechgacha tayyor bo'laman."
+   }
+  ],
+  "find": [
+   {
+    "q": "Madina “на неде́лю” keldi. Bu nimani bildiradi?",
+    "opts": [
+     "Bir hafta oldin kelgan",
+     "Bir hafta turadi"
+    ],
+    "a": 1,
+    "why": "на + muddat = qancha vaqtga. Bir haftaga keldi, ya'ni bir hafta turadi."
+   },
+   {
+    "q": "Farrux “рабо́таю уже́ пять лет” dedi. U hozir ham ishlaydimi?",
+    "opts": [
+     "Ha, hozir ham ishlaydi",
+     "Yo'q, ishlab bo'lgan"
+    ],
+    "a": 0,
+    "why": "уже́ + muddat + hozirgi zamon: besh yildan beri ishlayapti."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Qancha davom etdi? Bo'laksiz: неде́лю",
+   "uzbek": {
+    "uz": "{bir hafta} dam oldim",
+    "ru": "отдыха́л {неде́лю}",
+    "note": "Hafta va daqiqa ayol rodida, shuning uchun неде́лю, мину́ту. Час, день, ме́сяц o'zgarmaydi."
+   },
+   "text": "Ish qancha davom etganini aytsangiz, hech qanday bo'lak kerak emas: o'zbekchadagidek “ikki soat suzdim”. Bu yerda ishning o'zi va davomi muhim, shuning uchun fe'l jarayon so'zi bo'ladi: пла́вал, чита́л, жил.",
+   "table": {
+    "head": [
+     "Qancha?",
+     "Misol"
+    ],
+    "rows": [
+     [
+      "bir hafta",
+      "жил {неде́лю}"
+     ],
+     [
+      "yarim soat",
+      "ждал {полчаса́}"
+     ],
+     [
+      "ikki kun",
+      "чита́л {два дня}"
+     ],
+     [
+      "besh yil",
+      "рабо́тал {пять лет}"
+     ],
+     [
+      "butun kun",
+      "гуля́л {весь день}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Мы пла́вали {два часа́}.",
+     "uz": "Biz ikki soat suzdik."
+    },
+    {
+     "ru": "Прогу́лка дли́лась {полчаса́}.",
+     "uz": "Sayr yarim soat davom etdi."
+    },
+    {
+     "ru": "Я жил там {полго́да}.",
+     "uz": "U yerda yarim yil yashadim."
+    }
+   ],
+   "warn": "“Я прочита́л кни́гу два часа́” xato: natija fe'li davomni aytmaydi. Davom bo'lsa: чита́л два часа́.",
+   "checks": [
+    {
+     "q": "Вчера́ мы ныря́ли ___.",
+     "opts": [
+      "за три часа́",
+      "на три часа́",
+      "три часа́"
+     ],
+     "a": 2,
+     "why": "Qancha davom etdi: bo'lak kerak emas."
+    },
+    {
+     "q": "Вчера́ я весь ве́чер ___ статью́.",
+     "opts": [
+      "чита́л",
+      "прочита́л",
+      "прочита́ть"
+     ],
+     "a": 0,
+     "why": "весь ве́чер = davom etgan ish: чита́л."
+    }
+   ],
+   "say": {
+    "uz": "Shanba kuni biz uch soat suzdik va sho'ng'idik.",
+    "a": "В суббо́ту мы пла́вали и ныря́ли три часа́.",
+    "alt": [
+     "В суббо́ту мы три часа́ пла́вали и ныря́ли.",
+     "Мы в суббо́ту пла́вали и ныря́ли три часа́.",
+     "Мы в суббо́ту три часа́ пла́вали и ныря́ли.",
+     "В суббо́ту три часа́ мы пла́вали и ныря́ли.",
+     "Мы пла́вали и ныря́ли три часа́ в суббо́ту.",
+     "В суббо́ту мы купа́лись и ныря́ли три часа́."
+    ],
+    "why": "Davom etgan ish: jarayon fe'li + три часа́, bo'laksiz."
+   }
+  },
+  {
+   "title": "Qancha vaqtda tugadi? За неде́лю",
+   "uzbek": {
+    "uz": "bir hafta{da} qildim",
+    "ru": "сде́лал [за] неде́л{ю}",
+    "note": "Har safargi ishda jarayon fe'li ham keladi: Обы́чно я дохожу́ за де́сять мину́т."
+   },
+   "text": "Ish tugadi va unga qancha vaqt ketganini aytsangiz, за qo'yiladi. O'zbekchada bu “-da”: bir haftada, bir soatda. Natija bor, shuning uchun bir martalik ishda natija fe'li keladi: сде́лал, прочита́л, дошёл.",
+   "table": {
+    "head": [
+     "Davom etdi",
+     "Shu vaqtda tugadi"
+    ],
+    "rows": [
+     [
+      "чита́л {неде́лю}",
+      "прочита́л [за] неде́л{ю}"
+     ],
+     [
+      "гото́вил {час}",
+      "пригото́вил [за] час"
+     ],
+     [
+      "шёл {де́сять мину́т}",
+      "дошёл [за] де́сять мину́т"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я сде́лал всё [за] час.",
+     "uz": "Hammasini bir soatda qildim."
+    },
+    {
+     "ru": "Ма́ма пригото́вила у́жин [за] полчаса́.",
+     "uz": "Onam kechki ovqatni yarim soatda tayyorladi."
+    },
+    {
+     "ru": "[За] ско́лько вы доезжа́ете?",
+     "uz": "Qancha vaqtda yetib borasiz?"
+    }
+   ],
+   "warn": "“-da” deb “в неде́лю” demang: bir haftada qildim = сде́лал за неде́лю.",
+   "checks": [
+    {
+     "q": "Она́ вы́учила э́ти слова́ ___.",
+     "opts": [
+      "на час",
+      "за час",
+      "к часу́"
+     ],
+     "a": 1,
+     "why": "Bir soatda tugadi: за час."
+    },
+    {
+     "q": "Мы наконе́ц ___ кварти́ру за два дня.",
+     "opts": [
+      "убира́ли",
+      "убира́ть",
+      "убра́ли"
+     ],
+     "a": 2,
+     "why": "за два дня va наконе́ц: ish tugadi, natija fe'li убра́ли."
+    }
+   ],
+   "say": {
+    "uz": "Usta bizning kir yuvish mashinamizni yarim soatda tuzatdi va ketdi.",
+    "a": "Ма́стер почини́л на́шу стира́льную маши́ну за полчаса́ и ушёл.",
+    "alt": [
+     "Ма́стер за полчаса́ почини́л на́шу стира́льную маши́ну и ушёл.",
+     "За полчаса́ ма́стер почини́л на́шу стира́льную маши́ну и ушёл.",
+     "Ма́стер почини́л за полчаса́ на́шу стира́льную маши́ну и ушёл.",
+     "Ма́стер почини́л на́шу стира́льную маши́ну за полчаса́ и уе́хал.",
+     "Ма́стер за полчаса́ почини́л на́шу стира́льную маши́ну и уе́хал.",
+     "Ма́стер почини́л стира́льную маши́ну за полчаса́ и ушёл."
+    ],
+    "why": "Yarim soatda tugadi: почини́л за полчаса́."
+   }
+  },
+  {
+   "title": "Qancha muddatga? На неде́лю",
+   "uzbek": {
+    "uz": "bir hafta{ga} keldim",
+    "ru": "прие́хал [на] неде́л{ю}",
+    "note": "Savoli: На ско́лько дней? На ско́лько вре́мени? На днях esa “shu kunlarda”."
+   },
+   "text": "Oldindan mo'ljallangan muddat на bilan aytiladi. O'zbekchada bu “-ga”: bir haftaga keldi, ikki kunga oldi. Avval keladi yoki oladi, muddat esa shundan keyin boshlanadi. Jadvalda uchalasini yonma-yon solishtiring.",
+   "table": {
+    "head": [
+     "Davom etdi",
+     "Shu vaqtda tugadi",
+     "Shu muddatga"
+    ],
+    "rows": [
+     [
+      "жил {неде́лю}",
+      "сде́лал [за] неде́л{ю}",
+      "прие́хал [на] неде́л{ю}"
+     ],
+     [
+      "чита́л {два дня}",
+      "прочита́л [за] два дня",
+      "взял [на] два дня"
+     ],
+     [
+      "ждал {час}",
+      "дошёл [за] час",
+      "вы́шел [на] час"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Он уе́хал [на] ме́сяц.",
+     "uz": "U bir oyga ketdi."
+    },
+    {
+     "ru": "Дай мне ру́чку [на] мину́т{у}.",
+     "uz": "Menga ruchkani bir daqiqaga ber."
+    }
+   ],
+   "warn": "“Я прие́хал неде́лю” xato. Keldim, ketdim, oldim + muddat = на: прие́хал на неде́лю.",
+   "checks": [
+    {
+     "q": "Мо́жно взять твой зонт ___?",
+     "opts": [
+      "за два дня",
+      "на два дня",
+      "два дня"
+     ],
+     "a": 1,
+     "why": "Ikki kunga olish: на два дня."
+    },
+    {
+     "q": "Подожди́ меня́, я вы́йду ___.",
+     "opts": [
+      "пять мину́т",
+      "за пять мину́т",
+      "на пять мину́т"
+     ],
+     "a": 2,
+     "why": "Besh daqiqaga chiqib keladi: на пять мину́т."
+    }
+   ],
+   "say": {
+    "uz": "Biz bu yerga o'n kunga keldik, chunki ta'tildamiz.",
+    "a": "Мы прие́хали сюда́ на де́сять дней, потому́ что у нас о́тпуск.",
+    "alt": [
+     "Мы прие́хали сюда́ на де́сять дней, потому́ что мы в о́тпуске.",
+     "Мы сюда́ прие́хали на де́сять дней, потому́ что у нас о́тпуск.",
+     "Мы прие́хали на де́сять дней, потому́ что у нас о́тпуск.",
+     "Мы на де́сять дней прие́хали сюда́, потому́ что у нас о́тпуск.",
+     "У нас о́тпуск, поэ́тому мы прие́хали сюда́ на де́сять дней.",
+     "Мы прилете́ли сюда́ на де́сять дней, потому́ что у нас о́тпуск."
+    ],
+    "why": "O'n kunga keldik: прие́хали на де́сять дней."
+   }
+  },
+  {
+   "title": "Qachonga tayyor? К суббо́те",
+   "uzbek": {
+    "uz": "shanba{gacha, shanbaga} tayyor",
+    "ru": "[к] суббо́т{е} гото́во",
+    "note": "Belgilangan kun esa на bilan (52-dars): встре́ча на суббо́ту = uchrashuv shanbaga."
+   },
+   "text": "Ish biror vaqtgacha tayyor bo'lishi kerak bo'lsa, к va “-ga” shakli keladi. Shanba yoki undan oldin tugaydi, kechikmaydi. Ko'pincha гото́в, сдать, подгото́вить, успе́ть bilan ishlatiladi.",
+   "table": {
+    "head": [
+     "Qachon?",
+     "Qachonga?"
+    ],
+    "rows": [
+     [
+      "суббо́та",
+      "[к] суббо́т{е}"
+     ],
+     [
+      "понеде́льник",
+      "[к] понеде́льник{у}"
+     ],
+     [
+      "ве́чер",
+      "[к] ве́чер{у}"
+     ],
+     [
+      "у́тро",
+      "[к] утр{у́}"
+     ],
+     [
+      "коне́ц неде́ли",
+      "[к] конц{у́} неде́ли"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[К] ве́чер{у} всё бу́дет гото́во.",
+     "uz": "Kechgacha hammasi tayyor bo'ladi."
+    },
+    {
+     "ru": "Сда́йте отчёт [к] пя́тниц{е}.",
+     "uz": "Hisobotni jumagacha topshiring."
+    }
+   ],
+   "warn": "“Гото́во на суббо́ту” va “к суббо́ту” demang. Shu kungacha tayyor = к суббо́те.",
+   "checks": [
+    {
+     "q": "Подгото́вьте докуме́нты ___, пожа́луйста.",
+     "opts": [
+      "к понеде́льника",
+      "к понеде́льнику",
+      "за понеде́льник"
+     ],
+     "a": 1,
+     "why": "к + “-ga” shakli: к понеде́льнику."
+    },
+    {
+     "q": "За́втра ___ я зако́нчу э́ту рабо́ту.",
+     "opts": [
+      "к ве́черу",
+      "до ве́чер",
+      "на ве́чера"
+     ],
+     "a": 0,
+     "why": "Kechgacha tugaydi: к ве́черу."
+    }
+   ],
+   "say": {
+    "uz": "Men bu hisobotni hafta oxirigacha topshirishim kerak.",
+    "a": "Мне на́до сдать э́тот отчёт к концу́ неде́ли.",
+    "alt": [
+     "Мне ну́жно сдать э́тот отчёт к концу́ неде́ли.",
+     "Я до́лжен сдать э́тот отчёт к концу́ неде́ли.",
+     "Я должна́ сдать э́тот отчёт к концу́ неде́ли.",
+     "К концу́ неде́ли мне на́до сдать э́тот отчёт.",
+     "К концу́ неде́ли мне ну́жно сдать э́тот отчёт.",
+     "Э́тот отчёт мне на́до сдать к концу́ неде́ли.",
+     "Мне на́до сдать э́тот отчёт до конца́ неде́ли.",
+     "Мне ну́жно сдать э́тот отчёт до конца́ неде́ли."
+    ],
+    "why": "коне́ц → к концу́, е tushib qoladi. До конца́ неде́ли ham to'g'ri."
+   }
+  },
+  {
+   "title": "-dan -gacha, -dan beri: с … до, уже́ …",
+   "uzbek": {
+    "uz": "ikki yil{dan beri} yashay{man}",
+    "ru": "жив{у́} уже́ {два го́да}",
+    "note": "Boshlangan payt bilan ham: пла́ваю с де́тства = bolalikdan beri suzaman."
+   },
+   "text": "Ikki chegara bo'lsa, с … до va ikkalasida “-ning” shakli: с утра́ до ве́чера. “-dan beri” esa уже́ bilan aytiladi. Diqqat: ish hali davom etyapti, shuning uchun fe'l hozirgi zamonda, xuddi o'zbekchadagidek.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "ertalabdan kechgacha",
+      "[с] утр{а́} [до] ве́чер{а}"
+     ],
+     [
+      "dushanbadan jumagacha",
+      "[с] понеде́льник{а} [до] пя́тниц{ы}"
+     ],
+     [
+      "ikki yildan beri yashayman",
+      "жив{у́} уже́ два го́да"
+     ],
+     [
+      "ikki yil yashaganman (endi yo'q)",
+      "жи{л} два го́да"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я жду уже́ {час}.",
+     "uz": "Bir soatdan beri kutyapman."
+    },
+    {
+     "ru": "Магази́н рабо́тает [с] утр{а́} [до] но́ч{и}.",
+     "uz": "Do'kon ertalabdan tungacha ishlaydi."
+    }
+   ],
+   "warn": "“Я уже́ два го́да жил здесь” demang, agar hozir ham yashasangiz. Hali davom etyapti = живу́.",
+   "checks": [
+    {
+     "q": "Я уже́ год ___ ру́сский язы́к и не хочу́ броса́ть.",
+     "opts": [
+      "изуча́л",
+      "изучи́л",
+      "изуча́ю"
+     ],
+     "a": 2,
+     "why": "Hali o'rganyapti: hozirgi zamon, изуча́ю."
+    },
+    {
+     "q": "Кафе́ на пля́же рабо́тает с утра́ ___.",
+     "opts": [
+      "до ве́чера",
+      "к ве́черу",
+      "на ве́чер"
+     ],
+     "a": 0,
+     "why": "-dan -gacha: с утра́ до ве́чера."
+    }
+   ],
+   "say": {
+    "uz": "Men bu shaharda uch yildan beri yashayman.",
+    "a": "Я живу́ в э́том го́роде уже́ три го́да.",
+    "alt": [
+     "Я уже́ три го́да живу́ в э́том го́роде.",
+     "В э́том го́роде я живу́ уже́ три го́да.",
+     "Уже́ три го́да я живу́ в э́том го́роде.",
+     "Я живу́ уже́ три го́да в э́том го́роде.",
+     "Я живу́ в э́том го́роде три го́да."
+    ],
+    "why": "Hali yashayapti: живу́ + уже́ три го́да."
+   }
+  }
+ ],
+ "sets": [
+  "Muddat",
+  "Dengizda",
+  "Tanishuv",
+  "Ish va reja"
+ ],
+ "words": [
+  {
+   "ru": "секу́нда",
+   "uz": "soniya",
+   "g": "f",
+   "form": "[на] секу́нд{у}",
+   "set": 1,
+   "ex": {
+    "ru": "Подожди́ секу́нду!",
+    "uz": "Bir soniya kut!"
+   }
+  },
+  {
+   "ru": "полчаса́",
+   "uz": "yarim soat",
+   "g": "-",
+   "form": "[за] полчаса́, [на] полчаса́",
+   "set": 1,
+   "ex": {
+    "ru": "Я вы́йду [на] полчаса́.",
+    "uz": "Yarim soatga chiqib kelaman."
+   }
+  },
+  {
+   "ru": "су́тки",
+   "uz": "bir kecha-kunduz",
+   "g": "pl",
+   "form": "ко́мната [на] су́тки",
+   "set": 1,
+   "ex": {
+    "ru": "Мы сня́ли кварти́ру [на] су́тки.",
+    "uz": "Kvartirani bir kecha-kunduzga oldik."
+   }
+  },
+  {
+   "ru": "полго́да",
+   "uz": "yarim yil",
+   "g": "-",
+   "form": "[за] полго́да, [на] полго́да",
+   "set": 1,
+   "ex": {
+    "ru": "Он рабо́тал там {полго́да}.",
+    "uz": "U yerda yarim yil ishladi."
+   }
+  },
+  {
+   "ru": "вре́менно",
+   "uz": "vaqtincha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Лифт вре́менно не рабо́тает.",
+    "uz": "Lift vaqtincha ishlamayapti."
+   }
+  },
+  {
+   "ru": "на днях",
+   "uz": "shu kunlarda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я позвоню́ вам на днях.",
+    "uz": "Shu kunlarda sizga qo'ng'iroq qilaman."
+   }
+  },
+  {
+   "ru": "впереди́",
+   "uz": "oldinda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Впереди́ ещё мно́го рабо́ты.",
+    "uz": "Oldinda hali ko'p ish bor."
+   }
+  },
+  {
+   "ru": "купа́льник",
+   "uz": "cho'milish kiyimi (ayollar)",
+   "g": "m",
+   "form": "без купа́льника",
+   "set": 2,
+   "ex": {
+    "ru": "Где мой но́вый купа́льник?",
+    "uz": "Yangi cho'milish kiyimim qani?"
+   }
+  },
+  {
+   "ru": "зага́р",
+   "uz": "oftobda qoraygan rang",
+   "g": "m",
+   "form": "без зага́ра",
+   "set": 2,
+   "ex": {
+    "ru": "У тебя́ краси́вый зага́р!",
+    "uz": "Oftobda chiroyli qorayibsan!"
+   }
+  },
+  {
+   "ru": "ныря́ть",
+   "uz": "sho'ng'imoq",
+   "g": "v",
+   "form": "я ныря́ю; bir marta нырну́ть",
+   "set": 2,
+   "ex": {
+    "ru": "Я не уме́ю ныря́ть.",
+    "uz": "Men sho'ng'ishni bilmayman."
+   }
+  },
+  {
+   "ru": "я́хта",
+   "uz": "yaxta",
+   "g": "f",
+   "form": "на я́хте",
+   "set": 2,
+   "ex": {
+    "ru": "На я́хте бы́ло о́чень ве́село.",
+    "uz": "Yaxtada juda quvnoq bo'ldi."
+   }
+  },
+  {
+   "ru": "раку́шка",
+   "uz": "chig'anoq",
+   "g": "f",
+   "form": "раку́шки; мно́го раку́шек",
+   "set": 2,
+   "ex": {
+    "ru": "Я нашла́ большу́ю раку́шку.",
+    "uz": "Men katta chig'anoq topdim."
+   }
+  },
+  {
+   "ru": "со́лнечный",
+   "uz": "quyoshli",
+   "g": "-",
+   "form": "со́лнечная, со́лнечное",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня со́лнечный день.",
+    "uz": "Bugun quyoshli kun."
+   }
+  },
+  {
+   "ru": "прогу́лка",
+   "uz": "sayr",
+   "g": "f",
+   "form": "на прогу́лке, на прогу́лку",
+   "set": 2,
+   "ex": {
+    "ru": "Пойдём на прогу́лку?",
+    "uz": "Sayrga boramizmi?"
+   }
+  },
+  {
+   "ru": "знако́мство",
+   "uz": "tanishuv",
+   "g": "n",
+   "form": "по́сле знако́мства",
+   "set": 3,
+   "ex": {
+    "ru": "Я рад на́шему знако́мству!",
+    "uz": "Tanishganimizdan xursandman!"
+   }
+  },
+  {
+   "ru": "симпати́чный",
+   "uz": "yoqimtoy, istarasi issiq",
+   "g": "-",
+   "form": "симпати́чная, симпати́чные",
+   "set": 3,
+   "ex": {
+    "ru": "Кака́я симпати́чная де́вушка!",
+    "uz": "Qanday yoqimtoy qiz!"
+   }
+  },
+  {
+   "ru": "прия́тный",
+   "uz": "yoqimli",
+   "g": "-",
+   "form": "прия́тная, прия́тное",
+   "set": 3,
+   "ex": {
+    "ru": "У неё прия́тный го́лос.",
+    "uz": "Uning ovozi yoqimli."
+   }
+  },
+  {
+   "ru": "холосто́й",
+   "uz": "bo'ydoq (erkak)",
+   "g": "-",
+   "form": "qisqasi: он хо́лост",
+   "set": 3,
+   "ex": {
+    "ru": "Мой ста́рший брат ещё холосто́й.",
+    "uz": "Akam hali bo'ydoq."
+   }
+  },
+  {
+   "ru": "понра́виться",
+   "uz": "yoqib qolmoq",
+   "g": "v",
+   "form": "он понра́вился, она́ понра́вилась; jufti нра́виться",
+   "set": 3,
+   "ex": {
+    "ru": "Мне о́чень понра́вилось мо́ре.",
+    "uz": "Menga dengiz juda yoqib qoldi."
+   }
+  },
+  {
+   "ru": "влюби́ться",
+   "uz": "sevib qolmoq",
+   "g": "v",
+   "form": "он влюби́лся, она́ влюби́лась; в + -у",
+   "set": 3,
+   "ex": {
+    "ru": "Ка́жется, он влюби́лся в неё.",
+    "uz": "U qizni sevib qolganga o'xshaydi."
+   }
+  },
+  {
+   "ru": "свида́ние",
+   "uz": "uchrashuv (oshiqlar)",
+   "g": "n",
+   "form": "на свида́нии, на свида́ние",
+   "set": 3,
+   "ex": {
+    "ru": "У него́ сего́дня свида́ние.",
+    "uz": "Bugun uning uchrashuvi bor."
+   }
+  },
+  {
+   "ru": "рассчи́тывать",
+   "uz": "mo'ljallamoq, umid qilmoq",
+   "g": "v",
+   "form": "я рассчи́тываю; на + -у",
+   "set": 4,
+   "ex": {
+    "ru": "Мы рассчи́тываем на ва́шу по́мощь.",
+    "uz": "Yordamingizga umid qilyapmiz."
+   }
+  },
+  {
+   "ru": "подгото́вить",
+   "uz": "tayyorlamoq (hujjat, reja)",
+   "g": "v",
+   "form": "я подгото́влю; jufti гото́вить",
+   "set": 4,
+   "ex": {
+    "ru": "Я подгото́влю докуме́нты [к] утр{у́}.",
+    "uz": "Hujjatlarni ertalabgacha tayyorlayman."
+   }
+  },
+  {
+   "ru": "сдать",
+   "uz": "topshirmoq",
+   "g": "v",
+   "form": "я сдам, он сдаст, они́ сдаду́т; она́ сдала́",
+   "set": 4,
+   "ex": {
+    "ru": "Он сдал тру́дный экза́мен.",
+    "uz": "U qiyin imtihonni topshirdi."
+   }
+  },
+  {
+   "ru": "провести́",
+   "uz": "o'tkazmoq (vaqt, dars)",
+   "g": "v",
+   "form": "я проведу́, он провёл, она́ провела́",
+   "set": 4,
+   "ex": {
+    "ru": "Мы провели́ на мо́ре {неде́лю}.",
+    "uz": "Biz dengizda bir hafta o'tkazdik."
+   }
+  },
+  {
+   "ru": "дли́ться",
+   "uz": "davom etmoq (muddat)",
+   "g": "v",
+   "form": "он дли́тся, дли́лся",
+   "set": 4,
+   "ex": {
+    "ru": "Фильм дли́лся {три часа́}.",
+    "uz": "Film uch soat davom etdi."
+   }
+  },
+  {
+   "ru": "заплани́ровать",
+   "uz": "rejalamoq",
+   "g": "v",
+   "form": "я заплани́рую, он заплани́ровал",
+   "set": 4,
+   "ex": {
+    "ru": "Что ты заплани́ровал на за́втра?",
+    "uz": "Ertaga nima rejalashtirding?"
+   }
+  },
+  {
+   "ru": "уложи́ться",
+   "uz": "ulgurmoq (muddatga)",
+   "g": "v",
+   "form": "я уложу́сь, он уложи́лся; [в] срок",
+   "set": 4,
+   "ex": {
+    "ru": "Мы уложи́лись [в] срок.",
+    "uz": "Biz muddatga ulgurdik."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Uch xil muddat",
+   "desc": "Avval o'zbekcha o'ylang: davom etdimi (-siz), shu vaqtda tugadimi (-da) yoki shu muddatgami (-ga)?",
+   "items": [
+    {
+     "q": "Мы прие́хали на мо́ре ___, пото́м вернёмся домо́й.",
+     "opts": [
+      "за неде́лю",
+      "на неде́лю",
+      "неде́лю"
+     ],
+     "a": 1,
+     "why": "Bir haftaga keldik: прие́хали на неде́лю."
+    },
+    {
+     "q": "Я бы́стро подгото́вил все докуме́нты, ___.",
+     "opts": [
+      "час",
+      "на час",
+      "за час"
+     ],
+     "a": 2,
+     "why": "Bir soatda tugadi: подгото́вил за час."
+    },
+    {
+     "q": "Фарру́х уже́ пять лет ___ инжене́ром, он лю́бит свою́ рабо́ту.",
+     "opts": [
+      "рабо́тает",
+      "рабо́тал",
+      "порабо́тал"
+     ],
+     "a": 0,
+     "why": "Hali ham ishlaydi: уже́ + hozirgi zamon."
+    },
+    {
+     "q": "Дире́ктор сказа́л сдать отчёт ___.",
+     "opts": [
+      "к пя́тницу",
+      "к пя́тнице",
+      "к пя́тницы"
+     ],
+     "a": 1,
+     "why": "Jumagacha: к + “-ga” shakli."
+    },
+    {
+     "q": "Наш фильм дли́лся ___.",
+     "opts": [
+      "два часа́",
+      "за два часа́",
+      "к двум"
+     ],
+     "a": 0,
+     "why": "Davom etdi: bo'lak kerak emas."
+    },
+    {
+     "q": "Я рабо́таю с понеде́льника ___.",
+     "opts": [
+      "к пя́тнице",
+      "на пя́тницу",
+      "до пя́тницы"
+     ],
+     "a": 2,
+     "why": "-dan -gacha: с … до."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "So'z oxirini yozing",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Она́ прие́хала к нам на неде́л___.",
+     "a": "ю",
+     "full": "Она́ прие́хала к нам на неде́лю.",
+     "why": "Bir haftaga: на неде́лю."
+    },
+    {
+     "q": "К суббо́т___ всё бу́дет гото́во.",
+     "a": "е",
+     "full": "К суббо́те всё бу́дет гото́во.",
+     "why": "к + “-ga” shakli: суббо́те."
+    },
+    {
+     "q": "Мы гуля́ли с утра́ до ве́чер___.",
+     "a": "а",
+     "full": "Мы гуля́ли с утра́ до ве́чера.",
+     "why": "с va до dan keyin “-ning” shakli."
+    },
+    {
+     "q": "Подгото́вьте догово́р к понеде́льник___.",
+     "a": "у",
+     "full": "Подгото́вьте догово́р к понеде́льнику.",
+     "why": "к + “-ga” shakli: понеде́льнику."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Muddatni o'zgartiring",
+   "desc": "Yangi boshlanishga moslab, gapni to'liq yozing.",
+   "items": [
+    {
+     "q": "Я чита́л э́ту кни́гу неде́лю. → Я прочита́л ...",
+     "uz": "Men bu kitobni bir haftada o'qib tugatdim.",
+     "a": "Я прочита́л э́ту кни́гу за неде́лю.",
+     "alt": [
+      "Я прочита́ла э́ту кни́гу за неде́лю.",
+      "Я прочита́л за неде́лю э́ту кни́гу.",
+      "Я прочита́ла за неде́лю э́ту кни́гу."
+     ],
+     "why": "Tugadi: natija fe'li va за неде́лю."
+    },
+    {
+     "q": "Она́ начала́ рабо́тать здесь год наза́д. → Она́ рабо́тает здесь уже́ ...",
+     "uz": "U bu yerda bir yildan beri ishlayapti.",
+     "a": "Она́ рабо́тает здесь уже́ год.",
+     "alt": [
+      "Она́ уже́ год рабо́тает здесь.",
+      "Она́ здесь рабо́тает уже́ год."
+     ],
+     "why": "Bir yildan beri: уже́ год, bo'laksiz."
+    },
+    {
+     "q": "Мы жи́ли у мо́ря ме́сяц. → Мы прие́хали к мо́рю ...",
+     "uz": "Biz dengizga bir oyga keldik.",
+     "a": "Мы прие́хали к мо́рю на ме́сяц.",
+     "alt": [
+      "Мы на ме́сяц прие́хали к мо́рю.",
+      "Мы прие́хали на ме́сяц к мо́рю."
+     ],
+     "why": "Keldik + muddat: на ме́сяц."
+    },
+    {
+     "q": "Всё бу́дет гото́во в сре́ду и́ли ра́ньше. → Всё бу́дет гото́во к ...",
+     "uz": "Hammasi chorshanbagacha tayyor bo'ladi.",
+     "a": "Всё бу́дет гото́во к среде́.",
+     "alt": [
+      "К среде́ всё бу́дет гото́во.",
+      "Всё к среде́ бу́дет гото́во."
+     ],
+     "why": "Shu kungacha: к среде́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men do'stimdan bu kitobni ikki kunga oldim.",
+     "a": "Я взял у дру́га э́ту кни́гу на два дня.",
+     "alt": [
+      "Я взял э́ту кни́гу у дру́га на два дня.",
+      "Я взял на два дня э́ту кни́гу у дру́га.",
+      "У дру́га я взял э́ту кни́гу на два дня."
+     ],
+     "extra": [
+      "за"
+     ],
+     "why": "Ikki kunga: на два дня."
+    },
+    {
+     "uz": "Biz loyihani oy oxirigacha topshirishimiz kerak.",
+     "a": "Нам на́до сдать прое́кт к концу́ ме́сяца.",
+     "alt": [
+      "К концу́ ме́сяца нам на́до сдать прое́кт.",
+      "Нам на́до к концу́ ме́сяца сдать прое́кт."
+     ],
+     "extra": [
+      "коне́ц"
+     ],
+     "why": "коне́ц → к концу́."
+    },
+    {
+     "uz": "Usta bizning dushimizni bir soatda tuzatdi.",
+     "a": "Ма́стер почини́л наш душ за час.",
+     "alt": [
+      "Ма́стер за час почини́л наш душ.",
+      "За час ма́стер почини́л наш душ."
+     ],
+     "extra": [
+      "на"
+     ],
+     "why": "Bir soatda tugadi: за час."
+    },
+    {
+     "uz": "Yaxtadagi sayr butun kun davom etdi.",
+     "a": "Прогу́лка на я́хте дли́лась весь день.",
+     "alt": [
+      "Весь день дли́лась прогу́лка на я́хте.",
+      "Прогу́лка на я́хте весь день дли́лась."
+     ],
+     "extra": [
+      "за"
+     ],
+     "why": "Davom etdi: дли́лась весь день, bo'laksiz."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Muddat qanday aytilganiga e'tibor bering.",
+   "items": [
+    {
+     "a": "Подожди́те, я вы́йду на мину́ту.",
+     "uz": "Kutib turing, bir daqiqaga chiqib kelaman.",
+     "alt": []
+    },
+    {
+     "a": "К ве́черу всё бу́дет гото́во.",
+     "uz": "Kechgacha hammasi tayyor bo'ladi.",
+     "alt": []
+    },
+    {
+     "a": "Мы рабо́таем с утра́ до ве́чера.",
+     "uz": "Biz ertalabdan kechgacha ishlaymiz.",
+     "alt": []
+    },
+    {
+     "a": "Он сде́лал э́ту рабо́ту за два дня.",
+     "uz": "U bu ishni ikki kunda qildi.",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval muddat turini toping, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men bu yerda uch yildan beri ishlayman.",
+     "a": "Я рабо́таю здесь уже́ три го́да.",
+     "alt": [
+      "Я уже́ три го́да рабо́таю здесь.",
+      "Я здесь рабо́таю уже́ три го́да.",
+      "Я уже́ три го́да здесь рабо́таю.",
+      "Уже́ три го́да я рабо́таю здесь.",
+      "Я рабо́таю здесь три го́да.",
+      "Я тут рабо́таю уже́ три го́да.",
+      "Я рабо́таю тут уже́ три го́да."
+     ],
+     "why": "Hali ishlayapti: рабо́таю уже́ три го́да."
+    },
+    {
+     "uz": "Biz Moskvaga besh kunga boramiz.",
+     "a": "Мы е́дем в Москву́ на пять дней.",
+     "alt": [
+      "Мы пое́дем в Москву́ на пять дней.",
+      "Мы лети́м в Москву́ на пять дней.",
+      "Мы на пять дней е́дем в Москву́.",
+      "Мы на пять дней пое́дем в Москву́.",
+      "Мы е́дем на пять дней в Москву́.",
+      "Мы пое́дем на пять дней в Москву́."
+     ],
+     "why": "Besh kunga: на пять дней."
+    },
+    {
+     "uz": "Sen buni bir soatda qila olasanmi?",
+     "a": "Ты смо́жешь сде́лать э́то за час?",
+     "alt": [
+      "Ты мо́жешь сде́лать э́то за час?",
+      "Ты мо́жешь э́то сде́лать за час?",
+      "Ты смо́жешь э́то сде́лать за час?",
+      "Ты сде́лаешь э́то за час?",
+      "Ты э́то сде́лаешь за час?",
+      "Смо́жешь сде́лать э́то за час?",
+      "Мо́жешь сде́лать э́то за час?",
+      "Ты успе́ешь сде́лать э́то за час?",
+      "Вы мо́жете сде́лать э́то за час?",
+      "Вы смо́жете сде́лать э́то за час?"
+     ],
+     "why": "Bir soatda, natija bilan: сде́лать за час."
+    },
+    {
+     "uz": "Hujjatlar ertaga ertalabgacha tayyor bo'ladi.",
+     "a": "Докуме́нты бу́дут гото́вы за́втра к утру́.",
+     "alt": [
+      "Докуме́нты за́втра к утру́ бу́дут гото́вы.",
+      "За́втра к утру́ докуме́нты бу́дут гото́вы.",
+      "К за́втрашнему утру́ докуме́нты бу́дут гото́вы.",
+      "Докуме́нты бу́дут гото́вы к утру́.",
+      "За́втра к утру́ бу́дут гото́вы докуме́нты."
+     ],
+     "why": "Shu vaqtgacha: к утру́. Hujjatlar ko'p: гото́вы."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "1-53-dars qoidalari, bugungi yangi so'zlar bilan.",
+   "items": [
+    {
+     "uz": "Madinaning sharofati bilan men sho'ng'ishni o'rgandim.",
+     "a": "Благодаря́ Мади́не я научи́лся ныря́ть.",
+     "alt": [
+      "Благодаря́ Мади́не я научи́лась ныря́ть.",
+      "Я научи́лся ныря́ть благодаря́ Мади́не.",
+      "Я научи́лась ныря́ть благодаря́ Мади́не."
+     ],
+     "why": "53-dars: благодаря́ + “-ga” shakli."
+    },
+    {
+     "uz": "Qancha ko'p sho'ng'isam, shuncha ko'p chig'anoq topaman.",
+     "a": "Чем бо́льше я ныря́ю, тем бо́льше раку́шек нахожу́.",
+     "alt": [
+      "Чем бо́льше ныря́ю, тем бо́льше раку́шек нахожу́.",
+      "Чем бо́льше я ныря́ю, тем бо́льше раку́шек я нахожу́.",
+      "Чем бо́льше я ныря́ю, тем бо́льше нахожу́ раку́шек.",
+      "Чем бо́льше я ныря́ю, тем бо́льше я нахожу́ раку́шек."
+     ],
+     "why": "51-dars: чем …, тем …; 31-dars: бо́льше раку́шек."
+    },
+    {
+     "uz": "Bu eng yoqimli tanishuv edi.",
+     "a": "Э́то бы́ло са́мое прия́тное знако́мство.",
+     "alt": [],
+     "why": "26-dars: eng = са́мое, знако́мство = оно́."
+    },
+    {
+     "uz": "Bir haftadan keyin biz uyga qaytamiz.",
+     "a": "Че́рез неде́лю мы вернёмся домо́й.",
+     "alt": [
+      "Мы вернёмся домо́й че́рез неде́лю.",
+      "Мы че́рез неде́лю вернёмся домо́й.",
+      "Че́рез неде́лю мы прие́дем домо́й.",
+      "Че́рез неде́лю мы возвраща́емся домо́й.",
+      "Че́рез неде́лю мы пое́дем домо́й."
+     ],
+     "why": "16-dars: -dan keyin = че́рез. За неде́лю esa “bir haftada”."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Мы прие́хали на мо́ре.",
+     "uz": "Biz dengizga keldik.",
+     "add": "qayerga keldingiz?",
+     "alt": [
+      "Мы прие́хали к мо́рю."
+     ]
+    },
+    {
+     "ru": "Мы прие́хали на мо́ре [на] неде́л{ю}.",
+     "uz": "Biz dengizga bir haftaga keldik.",
+     "add": "qancha muddatga? (bir haftaga)",
+     "alt": [
+      "Мы на неде́лю прие́хали на мо́ре.",
+      "Мы прие́хали к мо́рю на неде́лю.",
+      "Мы прие́хали на неде́лю на мо́ре."
+     ]
+    },
+    {
+     "ru": "Мы с сестро́й прие́хали на мо́ре [на] неде́л{ю}.",
+     "uz": "Opam bilan dengizga bir haftaga keldik.",
+     "add": "kim bilan? (opam bilan)",
+     "alt": [
+      "Мы с сестро́й на неде́лю прие́хали на мо́ре.",
+      "Мы с сестро́й прие́хали к мо́рю на неде́лю.",
+      "Мы с сестро́й прие́хали на неде́лю на мо́ре."
+     ]
+    },
+    {
+     "ru": "Мы с сестро́й прие́хали на мо́ре [на] неде́л{ю} и уже́ {три дня} отдыха́ем.",
+     "uz": "Opam bilan dengizga bir haftaga keldik va uch kundan beri dam olyapmiz.",
+     "add": "necha kundan beri nima qilyapsiz? (uch kun, dam)",
+     "alt": [
+      "Мы с сестро́й прие́хали на мо́ре на неде́лю и отдыха́ем уже́ три дня.",
+      "Мы с сестро́й прие́хали к мо́рю на неде́лю и уже́ три дня отдыха́ем.",
+      "Мы с сестро́й на неде́лю прие́хали на мо́ре и уже́ три дня отдыха́ем."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я сде́лал отчёт [за] два дня.",
+     "uz": "Men hisobotni ikki kunda qildim.",
+     "add": "nimani qancha vaqtda qildingiz?",
+     "alt": [
+      "Я сде́лала отчёт за два дня.",
+      "Я за два дня сде́лал отчёт.",
+      "Я за два дня сде́лала отчёт."
+     ]
+    },
+    {
+     "ru": "Я сде́лал э́тот отчёт [за] два дня.",
+     "uz": "Men bu hisobotni ikki kunda qildim.",
+     "add": "qaysi hisobot? (bu)",
+     "alt": [
+      "Я сде́лала э́тот отчёт за два дня.",
+      "Я за два дня сде́лал э́тот отчёт.",
+      "Я за два дня сде́лала э́тот отчёт."
+     ]
+    },
+    {
+     "ru": "Я сде́лал э́тот тру́дный отчёт [за] два дня.",
+     "uz": "Men bu qiyin hisobotni ikki kunda qildim.",
+     "add": "qanaqa hisobot? (qiyin)",
+     "alt": [
+      "Я сде́лала э́тот тру́дный отчёт за два дня.",
+      "Я за два дня сде́лал э́тот тру́дный отчёт.",
+      "Я за два дня сде́лала э́тот тру́дный отчёт."
+     ]
+    },
+    {
+     "ru": "Я сде́лал э́тот тру́дный отчёт [за] два дня и сдал [к] пя́тниц{е}.",
+     "uz": "Men bu qiyin hisobotni ikki kunda qildim va jumagacha topshirdim.",
+     "add": "keyin nima qildingiz? (jumagacha topshirdingiz)",
+     "alt": [
+      "Я сде́лала э́тот тру́дный отчёт за два дня и сдала́ к пя́тнице.",
+      "Я сде́лал э́тот тру́дный отчёт за два дня и сдал его́ к пя́тнице.",
+      "Я сде́лала э́тот тру́дный отчёт за два дня и сдала́ его́ к пя́тнице.",
+      "Я сде́лал э́тот тру́дный отчёт за два дня и к пя́тнице сдал.",
+      "Я сде́лала э́тот тру́дный отчёт за два дня и к пя́тнице сдала́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я живу́ здесь уже́ {пять лет}.",
+     "uz": "Men bu yerda besh yildan beri yashayman.",
+     "add": "qancha vaqtdan beri yashaysiz? (besh yil)",
+     "alt": [
+      "Я уже́ пять лет живу́ здесь.",
+      "Я здесь живу́ уже́ пять лет."
+     ]
+    },
+    {
+     "ru": "Я живу́ и рабо́таю здесь уже́ {пять лет}.",
+     "uz": "Men bu yerda besh yildan beri yashayman va ishlayman.",
+     "add": "yana nima qilasiz? (ishlayman)",
+     "alt": [
+      "Я уже́ пять лет живу́ и рабо́таю здесь.",
+      "Я здесь живу́ и рабо́таю уже́ пять лет."
+     ]
+    },
+    {
+     "ru": "Я живу́ и рабо́таю здесь уже́ {пять лет}, но ско́ро перее́ду.",
+     "uz": "Men bu yerda besh yildan beri yashayman va ishlayman, lekin tez orada ko'chaman.",
+     "add": "lekin tez orada nima bo'ladi? (ko'chasiz)",
+     "alt": [
+      "Я уже́ пять лет живу́ и рабо́таю здесь, но ско́ро перее́ду.",
+      "Я здесь живу́ и рабо́таю уже́ пять лет, но ско́ро перее́ду."
+     ]
+    },
+    {
+     "ru": "Я живу́ и рабо́таю здесь уже́ {пять лет}, но ско́ро перее́ду в Москву́ [на] год.",
+     "uz": "Men bu yerda besh yildan beri yashayman va ishlayman, lekin tez orada Moskvaga bir yilga ko'chaman.",
+     "add": "qayerga va qancha muddatga? (Moskva, bir yil)",
+     "alt": [
+      "Я уже́ пять лет живу́ и рабо́таю здесь, но ско́ро перее́ду в Москву́ на год.",
+      "Я живу́ и рабо́таю здесь уже́ пять лет, но ско́ро на год перее́ду в Москву́.",
+      "Я здесь живу́ и рабо́таю уже́ пять лет, но ско́ро перее́ду в Москву́ на год."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "За ско́лько вре́мени вы доезжа́ете до рабо́ты?",
+   "uz": "Ishga qancha vaqtda yetib borasiz?",
+   "frame": "Обы́чно я ___.",
+   "hints": [
+    "доезжа́ю до рабо́ты за со́рок мину́т, е́сли нет про́бок",
+    "дохожу́ до рабо́ты за де́сять мину́т, потому́ что живу́ ря́дом",
+    "доезжа́ю до университе́та за полчаса́ на метро́"
+   ],
+   "must": [
+    "за"
+   ]
+  },
+  {
+   "ask": "Ско́лько вре́мени вы у́чите ру́сский язы́к?",
+   "uz": "Qancha vaqtdan beri rus tilini o'rganasiz?",
+   "frame": "Я учу́ ру́сский язы́к уже́ ___.",
+   "hints": [
+    "полго́да и уже́ немно́го говорю́",
+    "год, потому́ что он ну́жен мне на рабо́те",
+    "два го́да, но занима́юсь то́лько по вечера́м"
+   ],
+   "must": [
+    "уже"
+   ]
+  },
+  {
+   "ask": "На ско́лько дней вы обы́чно е́здите отдыха́ть?",
+   "uz": "Odatda necha kunga dam olishga borasiz?",
+   "frame": "Обы́чно мы е́здим отдыха́ть ___.",
+   "hints": [
+    "на неде́лю, потому́ что у меня́ мно́го рабо́ты",
+    "на де́сять дней, что́бы хорошо́ отдохну́ть",
+    "на два дня в го́ры, когда́ пого́да хоро́шая"
+   ],
+   "must": [
+    "езд"
+   ]
+  },
+  {
+   "ask": "Что вам на́до сде́лать к концу́ неде́ли?",
+   "uz": "Hafta oxirigacha nima qilishingiz kerak?",
+   "frame": "К концу́ неде́ли мне на́до ___.",
+   "hints": [
+    "сдать отчёт, кото́рый ждёт мой нача́льник",
+    "подгото́вить дом, потому́ что прие́дут го́сти",
+    "прочита́ть кни́гу, кото́рую я взял у дру́га",
+    "прочита́ть кни́гу, кото́рую я взяла́ у подру́ги"
+   ],
+   "must": [
+    "конц"
+   ]
+  },
+  {
+   "ask": "Когда́ вы рабо́таете и когда́ отдыха́ете?",
+   "uz": "Qachon ishlaysiz va qachon dam olasiz?",
+   "frame": "Я рабо́таю ___.",
+   "hints": [
+    "с понеде́льника до пя́тницы, а в выходны́е отдыха́ю",
+    "с утра́ до ве́чера, но в воскресе́нье всегда́ отдыха́ю",
+    "с утра́ до обе́да, а пото́м забо́чусь о де́тях"
+   ],
+   "must": [
+    "работа"
+   ]
+  }
+ ],
+ "talk": {
+  "scene": "Siz dengiz bo'yida dam olyapsiz. Plyajda yoningizda o'tirgan yigit gap boshladi, u ham toshkentlik ekan.",
+  "you": "Siz: o'zingiz haqingizda gapirasiz. Bu yangi tanish, “siz”lashasiz.",
+  "bot": "Фарру́х",
+  "turns": [
+   {
+    "bot": "До́брый день! Меня́ зову́т Фарру́х. Вы неда́вно прие́хали?",
+    "botUz": "Xayrli kun! Mening ismim Farrux. Yaqinda keldingizmi?",
+    "task": "Salomlashing. Qachon va qancha muddatga kelganingizni o'zingiz tanlab ayting.",
+    "a": "Здра́вствуйте! Я прие́хал вчера́, на неде́лю.",
+    "alt": [
+     "Здра́вствуйте! Я прие́хала вчера́, на неде́лю.",
+     "Да, то́лько вчера́, на неде́лю.",
+     "Да, я прие́хал вчера́, на неде́лю.",
+     "Да, я прие́хала вчера́, на неде́лю.",
+     "До́брый день! Я здесь уже́ неде́лю.",
+     "Я прие́хал сего́дня у́тром, на не́сколько дней.",
+     "Я прие́хала сего́дня у́тром, на не́сколько дней.",
+     "Да, неда́вно. Мы прие́хали на неде́лю.",
+     "Я отдыха́ю здесь уже́ неде́лю.",
+     "Мы прие́хали с семьёй на неде́лю.",
+     "Я прие́хал в суббо́ту на ме́сяц.",
+     "Я прие́хала в суббо́ту на ме́сяц.",
+     "Я прие́хал на не́сколько дней.",
+     "Я прие́хала на не́сколько дней."
+    ],
+    "keys": [
+     "недел|день|дня|дней|вчера|сегодня|месяц|давно|недавно|позавчера"
+    ]
+   },
+   {
+    "bot": "А я здесь уже́ три дня. Вам нра́вится э́то ме́сто?",
+    "botUz": "Men esa uch kundan beri shu yerdaman. Bu joy sizga yoqyaptimi?",
+    "task": "O'z fikringizni ayting va bitta sabab qo'shing.",
+    "a": "Да, о́чень, потому́ что здесь ти́хо и мо́ре тёплое.",
+    "alt": [
+     "Да, о́чень! Мо́ре тёплое, и лю́ди прия́тные.",
+     "Да, здесь о́чень краси́во.",
+     "Да, мне о́чень нра́вится, здесь чи́стый пляж.",
+     "Не о́чень, потому́ что здесь сли́шком жа́рко.",
+     "Нет, здесь сли́шком шу́мно и до́рого.",
+     "Мо́ре хоро́шее, но оте́ль плохо́й.",
+     "Да, пого́да со́лнечная, и пляж чи́стый.",
+     "Нра́вится, потому́ что здесь споко́йно.",
+     "Да, мне нра́вится мо́ре.",
+     "Коне́чно! Здесь хоро́ший во́здух.",
+     "Не о́чень, здесь мно́го люде́й.",
+     "Нет, здесь сли́шком жа́рко.",
+     "Да, здесь хорошо́ отдыха́ть."
+    ],
+    "keys": [
+     "тих|тепл|красив|чист|жарк|шумн|дорог|дешев|хорош|плох|приятн|солнечн|спокойн|море|люд|понрав|весел"
+    ]
+   },
+   {
+    "bot": "Поня́тно. Я инжене́р, рабо́таю уже́ пять лет. А вы чем занима́етесь?",
+    "botUz": "Tushunarli. Men muhandisman, besh yildan beri ishlayman. Siz nima ish qilasiz?",
+    "task": "Kasbingiz yoki o'qishingizni va qancha vaqtdan beri shu ishdaligingizni ayting.",
+    "a": "Я врач, рабо́таю в больни́це уже́ мно́го лет.",
+    "alt": [
+     "Я учи́тель, рабо́таю в шко́ле уже́ год.",
+     "Я учи́тельница, рабо́таю в шко́ле уже́ год.",
+     "Я студе́нт.",
+     "Я студе́нтка.",
+     "Я студе́нт, учу́сь в университе́те уже́ год.",
+     "Я студе́нтка, учу́сь в университе́те уже́ год.",
+     "Я уже́ мно́го лет рабо́таю в ба́нке.",
+     "Я программи́ст, рабо́таю уже́ не́сколько лет.",
+     "Я рабо́таю в магази́не уже́ полго́да.",
+     "Я води́тель, рабо́таю уже́ мно́го лет.",
+     "Я то́же инжене́р, рабо́таю уже́ год.",
+     "Я ме́неджер, рабо́таю в фи́рме уже́ год.",
+     "Я пока́ не рабо́таю, учу́сь.",
+     "Сейча́с я не рабо́таю, я до́ма с детьми́.",
+     "Я на пе́нсии, а ра́ньше рабо́тал на заво́де."
+    ],
+    "keys": [
+     "работа|учусь|студент|врач|учител|инженер|дома|бизнес"
+    ]
+   },
+   {
+    "bot": "Интере́сно! Ве́чером бу́дет прогу́лка на я́хте. Пойдёте с на́ми?",
+    "botUz": "Qiziq! Kechqurun yaxtada sayr bo'ladi. Biz bilan borasizmi?",
+    "task": "Rozi bo'lib, bitta savol bering yoki rad etib, sababini ayting.",
+    "a": "С удово́льствием! А ско́лько вре́мени дли́тся прогу́лка?",
+    "alt": [
+     "С удово́льствием! А на ско́лько часо́в э́та прогу́лка?",
+     "С удово́льствием! А ско́лько э́то сто́ит?",
+     "Да, коне́чно! А когда́ мы встре́тимся?",
+     "Коне́чно, пойду́! Что на́до взять?",
+     "К сожале́нию, не могу́, я о́чень уста́л.",
+     "К сожале́нию, не могу́, я о́чень уста́ла.",
+     "Спаси́бо, но я бою́сь воды́.",
+     "Извини́те, ве́чером я за́нят.",
+     "Извини́те, ве́чером я занята́.",
+     "Спаси́бо, но ве́чером у меня́ свида́ние.",
+     "Мо́жно взять дете́й?",
+     "Да, я о́чень люблю́ мо́ре!",
+     "Нет, спаси́бо, мне пло́хо на я́хте.",
+     "Хорошо́, а в кото́ром часу́?"
+    ],
+    "keys": [
+     "удовольств|конечно|пойду|не могу|спасибо|извините|сожален|хорошо|можно|люблю|давайте|сколько|когда"
+    ]
+   },
+   {
+    "bot": "Поня́тно! А до како́го дня вы здесь?",
+    "botUz": "Tushunarli! Bu yerda qaysi kungacha bo'lasiz?",
+    "task": "Qaysi kungacha qolishingizni va shu vaqtda nima qilmoqchi ekaningizni ayting.",
+    "a": "До воскресе́нья, и к концу́ о́тпуска хочу́ научи́ться ныря́ть.",
+    "alt": [
+     "До суббо́ты.",
+     "Я уезжа́ю в пя́тницу.",
+     "До воскресе́нья. Хочу́ научи́ться ныря́ть.",
+     "До пя́тницы, а пото́м пое́ду домо́й.",
+     "Я здесь до суббо́ты, хочу́ мно́го пла́вать.",
+     "Я бу́ду здесь до конца́ неде́ли.",
+     "До понеде́льника. Хочу́ посмотре́ть ста́рый го́род.",
+     "До среды́, пото́м мне на́до на рабо́ту.",
+     "До четверга́, хочу́ ка́ждый день пла́вать.",
+     "До вто́рника, а пото́м лечу́ домо́й.",
+     "До за́втра, за́втра у меня́ самолёт.",
+     "Ещё не зна́ю, мо́жет быть, до воскресе́нья.",
+     "До конца́ ме́сяца, хочу́ хорошо́ отдохну́ть.",
+     "Мы уезжа́ем в воскресе́нье.",
+     "Мы уезжа́ем в суббо́ту."
+    ],
+    "keys": [
+     "воскрес|понедел|вторник|сред|четверг|пятниц|суббот|конц|завтра|месяц|недел|уезжа|уеду"
+    ]
+   },
+   {
+    "bot": "Я живу́ в Ташке́нте. Дава́йте встре́тимся там по́сле о́тпуска!",
+    "botUz": "Men Toshkentda yashayman. Ta'tildan keyin o'sha yerda uchrashaylik!",
+    "task": "Rozi bo'lib, qachon yoki qayerda ekanini taklif qiling. Xohlamasangiz, muloyim rad eting.",
+    "a": "Дава́йте! Я позвоню́ вам, когда́ верну́сь домо́й.",
+    "alt": [
+     "Дава́йте! Мо́жно встре́титься в суббо́ту.",
+     "С удово́льствием! Запиши́те мой но́мер.",
+     "Хоро́шая мысль, дава́йте в выходны́е.",
+     "Дава́йте вы́пьем ко́фе в це́нтре.",
+     "Коне́чно, вот мой но́мер телефо́на.",
+     "Хорошо́, напиши́те мне.",
+     "Коне́чно! Приходи́те к нам в го́сти.",
+     "Извини́те, но я бу́ду о́чень за́нят.",
+     "Извини́те, но я бу́ду о́чень занята́.",
+     "Спаси́бо, но у меня́ бу́дет мно́го рабо́ты.",
+     "Бы́ло прия́тно познако́миться, я вам позвоню́.",
+     "Дава́йте, я бу́ду рад!",
+     "Дава́йте, я бу́ду ра́да!",
+     "К сожале́нию, я живу́ в друго́м го́роде."
+    ],
+    "keys": [
+     "позвон|номер|суббот|выходн|кофе|напиш|гости|извините|спасибо|рад|приятно|удовольств|конечно|сожален|хорошо"
+    ]
+   }
+  ]
+ },
+ "speech": {
+  "task": "Oxirgi ta'tilingiz yoki safaringizni aytib bering: qancha muddatga bordingiz, nima qildingiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qayerga, kim bilan, qancha muddatga: на ...",
+   "Har kuni nima qildingiz: с утра́ до ве́чера, два часа́",
+   "Nimani qancha vaqtda uddaladingiz: за ...",
+   "Kim bilan tanishdingiz",
+   "Oxiri qanday bo'ldi"
+  ],
+  "model": "В ию́ле мы с Мади́ной е́здили на мо́ре [на] неде́л{ю}. Пого́да была́ со́лнечная, и мы гуля́ли [с] утр{а́} [до] ве́чер{а}. Ка́ждый день я пла́вал {два часа́}. Я бы́стро научи́лся ныря́ть, [за] два дня! На пля́же Мади́на познако́милась с Фарру́хом. Он симпати́чный и весёлый. Фарру́х уже́ {пять лет} рабо́тает инжене́ром. Интере́сно, что он то́же живёт в Ташке́нте! Одна́жды у нас была́ прогу́лка на я́хте. Она́ дли́лась {три часа́}. [К] ве́чер{у} мы уста́ли, но бы́ли о́чень дово́льны. Мне ка́жется, Мади́на ему́ понра́вилась. Неде́ля прошла́ бы́стро, и нам пришло́сь верну́ться домо́й. А на ско́лько дней вы обы́чно е́здите отдыха́ть?",
+  "modelUz": "Iyulda Madina bilan dengizga bir haftaga bordik. Ob-havo quyoshli edi, ertalabdan kechgacha sayr qildik. Har kuni ikki soat suzdim. Sho'ng'ishni tez, ikki kunda o'rgandim! Plyajda Madina Farrux bilan tanishdi. U yoqimtoy va quvnoq. Farrux besh yildan beri muhandis bo'lib ishlaydi. Qizig'i, u ham Toshkentda yashaydi! Bir kuni yaxtada sayrimiz bo'ldi. U uch soat davom etdi. Kechga borib charchadik, lekin juda mamnun edik. Menimcha, Madina unga yoqib qoldi. Hafta tez o'tdi va uyga qaytishimizga to'g'ri keldi. Siz odatda necha kunga dam olishga borasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Keldim, bordim + muddat: на неде́лю. За неде́лю emas.",
+   "Tugatdim, o'rgandim: за два дня, natija fe'li bilan.",
+   "Hali davom etyaptimi? уже́ пять лет рабо́тает, рабо́тал emas."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мы жда́ли такси́ ___.",
+   "opts": [
+    "на полчаса́",
+    "полчаса́",
+    "к полчаса́"
+   ],
+   "a": 1,
+   "why": "Davom etdi: bo'lak kerak emas.",
+   "rule": 1
+  },
+  {
+   "q": "Вчера́ Али́ весь ве́чер ___ презента́цию.",
+   "opts": [
+    "гото́вил",
+    "подгото́вил",
+    "подгото́вить"
+   ],
+   "a": 0,
+   "why": "весь ве́чер = davom etgan ish, jarayon fe'li.",
+   "rule": 1
+  },
+  {
+   "q": "Мы уложи́лись в срок: зако́нчили прое́кт ___.",
+   "opts": [
+    "ме́сяц",
+    "на ме́сяц",
+    "за ме́сяц"
+   ],
+   "a": 2,
+   "why": "Bir oyda tugadi: за ме́сяц.",
+   "rule": 2
+  },
+  {
+   "q": "“Bir soatda tayyorladim” qanday bo'ladi?",
+   "opts": [
+    "Я пригото́вил за час.",
+    "Я пригото́вил на час.",
+    "Я гото́вил час."
+   ],
+   "a": 0,
+   "why": "-da = за, natija fe'li bilan.",
+   "rule": 2
+  },
+  {
+   "q": "Дай мне, пожа́луйста, твой телефо́н ___.",
+   "opts": [
+    "за мину́ту",
+    "мину́ту",
+    "на мину́ту"
+   ],
+   "a": 2,
+   "why": "Bir daqiqaga: на мину́ту.",
+   "rule": 3
+  },
+  {
+   "q": "“U bir oyga keldi” qanday bo'ladi?",
+   "opts": [
+    "Он прие́хал за ме́сяц.",
+    "Он прие́хал на ме́сяц.",
+    "Он прие́хал ме́сяц."
+   ],
+   "a": 1,
+   "why": "-ga = на.",
+   "rule": 3
+  },
+  {
+   "q": "Купа́льник мне ну́жен ___, в воскресе́нье я уезжа́ю.",
+   "opts": [
+    "к суббо́те",
+    "к суббо́ту",
+    "за суббо́ту"
+   ],
+   "a": 0,
+   "why": "Shanbagacha: к суббо́те.",
+   "rule": 4
+  },
+  {
+   "q": "Сда́йте, пожа́луйста, докуме́нты ___ ме́сяца.",
+   "opts": [
+    "к коне́ц",
+    "к концу́",
+    "за коне́ц"
+   ],
+   "a": 1,
+   "why": "коне́ц → к концу́.",
+   "rule": 4
+  },
+  {
+   "q": "Оте́ц и сейча́с рабо́тает на заво́де. Qaysi gap to'g'ri?",
+   "opts": [
+    "Он рабо́тал там де́сять лет.",
+    "Он порабо́тал там де́сять лет.",
+    "Он рабо́тает там уже́ де́сять лет."
+   ],
+   "a": 2,
+   "why": "Hali ishlayapti: hozirgi zamon + уже́.",
+   "rule": 5
+  },
+  {
+   "q": "Вы́ставка рабо́тает ___ понеде́льника до суббо́ты.",
+   "opts": [
+    "на",
+    "с",
+    "к"
+   ],
+   "a": 1,
+   "why": "-dan -gacha: с … до.",
+   "rule": 5
+  }
+ ]
+}
