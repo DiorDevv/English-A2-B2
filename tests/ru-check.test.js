@@ -1,0 +1,184 @@
+// @vitest-environment node
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+/* Brauzerdagidek oddiy skript sifatida yuklanadi */
+const box = { window: {} };
+vm.runInNewContext(readFileSync(new URL('../js/ru/ru-check.js', import.meta.url), 'utf8'), box);
+const R = box.window.RuCheck;
+const json = v => JSON.parse(JSON.stringify(v));
+const check = (given, a, more = {}) => json(R.check(given, { a, ...more }));
+const heard = (said, a, more = {}) => json(R.heard(said, { a, ...more }));
+const LIVE = 'Я живу́ в Ташке́нте.', WORK = 'Я рабо́таю в шко́ле.';
+
+describe('plain, norm, stress', () => {
+  it('faqat urg\'u olinadi: й va ё NFD ko\'rinishda ham buzilmaydi', () => {
+    expect(R.plain('мо́й чёрный ча́й')).toBe('мой чёрный чай');
+    expect(R.plain('мой чёрный'.normalize('NFD'))).toBe('мой чёрный');
+  });
+  it('norm: registr, ё, tinish, tire va bo\'shliq farqi yo\'qoladi, й va и farqi qoladi', () => {
+    expect(R.norm('  Э́то —  Моё   кафе́! ')).toBe('это мое кафе');
+    expect(R.norm('по‑ру́сски')).toBe(R.norm('по-русски'));
+    expect(R.norm('мой')).not.toBe(R.norm('мои'));
+    expect([R.norm(null), R.norm(undefined), R.norm(' ... ')]).toEqual(['', '', '']);
+  });
+  it('stress: urg\'uli unli belgilanadi, qolgani xavfsiz', () => {
+    expect(R.stress('шко́ла')).toBe('шк<span class="ru-st">о́</span>ла');
+    expect(R.stress('моё')).toBe('мо<span class="ru-st">ё</span>');
+    expect(R.stress('<b>дом</b> & "я"')).toBe('&lt;b&gt;дом&lt;/b&gt; &amp; &quot;я&quot;');
+  });
+  it('latin', () => {
+    expect(['Ya jivu', 'papa', 'Я живу в Toshkent', 'privet'].map(R.latin)).toEqual([true, true, true, true]);
+    expect(['Я живу', 'Я живу в Tашкeнте', 'c', '', '25'].map(R.latin)).toEqual([false, false, false, false, false]);
+  });
+});
+
+describe('check: to\'g\'ri javob rad etilmaydi', () => {
+  it.each([
+    'Я живу́ в Ташке́нте.', 'я живу в ташкенте', 'Я ЖИВУ В ТАШКЕНТЕ!', '  Я  живу\u00A0в   Ташкенте  ', 'Я живу, в Ташкенте…',
+    'Я живу в Tашкeнтe', 'Я живу B Ташкенте', '\u200BЯ живу в Ташкенте', 'Я живу́ в Ташке́нте.'.normalize('NFD'),
+  ])('%s', given => {
+    expect(check(given, LIVE)).toMatchObject({ ok: true, near: false, tip: '' });
+    expect(check(given, LIVE).diff.right.every(x => !x.off)).toBe(true);
+  });
+  it('ё/е, й, tire va chiziqcha', () => {
+    expect(check('Это мое кафе', 'Э́то моё кафе́.').ok).toBe(true);
+    expect(check('Это мой чай'.normalize('NFD'), 'Э́то мой чай.').ok).toBe(true);
+    expect(check('Это Али', 'Э́то — Али́.').ok).toBe(true);
+    for (const x of ['по русски', 'по–русски', 'по - русски']) expect(check(`Я говорю ${x}`, 'Я говорю́ по-ру́сски.').ok).toBe(true);
+  });
+  it('alt va qo\'shimcha savoli', () => {
+    expect(check('В Ташкенте я живу', LIVE, { alt: ['В Ташке́нте я живу́.'] }).ok).toBe(true);
+    for (const x of ['е', '-е', 'E', 'e', 'Е.']) expect(check(x, 'е').ok).toBe(true);
+    const item = { q: 'Я рабо́таю в ба́нк___.', full: 'Я рабо́таю в ба́нке.' };
+    for (const x of ['е', 'банке', 'Я работаю в банке']) expect(check(x, 'е', item).ok).toBe(true);
+    for (const x of ['и', 'банк', 'банку', 'Я работаю на банке']) expect(check(x, 'е', item).ok).toBe(false);
+  });
+});
+
+describe('check: xato qabul qilinmaydi, sababi aytiladi', () => {
+  it.each([
+    ['Я работаю в школи', WORK, /-da ma'nosi kerak: в шко́ле/],
+    ['Я работаю в школа', WORK, /-da ma'nosi kerak: в шко́ле/],
+    ['Я работаю в школу', WORK, /-da ma'nosi kerak: в шко́ле/],
+    ['Я живу в Ташкент', LIVE, /-da ma'nosi kerak: в Ташке́нте/],
+    ['Я живу в Россие', 'Я живу́ в Росси́и.', /-ии oladi: в Росси́и/],
+    ['Я иду в школе', 'Я иду́ в шко́лу.', /-ga ma'nosi kerak.*в шко́лу/],
+    ['Я живу на Ташкенте', LIVE, /«в» kerak, «на» emas: в Ташке́нте/],
+    ['Я в работе', 'Я на рабо́те.', /«на» kerak, «в» emas: на рабо́те/],
+    ['Я живу Ташкенте', LIVE, /«в» tushib qolgan: в Ташке́нте/],
+    ['Живу в Ташкенте', LIVE, /So'z yetishmaydi: «Я»/],
+    ['Я есть живу в Ташкенте', LIVE, /ortiqcha/],
+    ['Я живу тут в Ташкенте', LIVE, /Ortiqcha so'z: «тут»/],
+    ['Я в Ташкенте живу', LIVE, /tartibi boshqacha/],
+    ['Я живёт в Ташкенте', LIVE, /«я» bilan fe'l -у\/-ю/],
+    ['Я жить в Ташкенте', 'Я живу́ в Ташке́нте.', /./],
+    ['Я работать в школе', WORK, /lug'atdagi shaklda.*рабо́таю/],
+    ['Вы жива в городе', 'Вы живёте в го́роде.', /«вы» bilan fe'l -ете\/-ите/],
+    ['Я читаю книга', 'Я чита́ю кни́гу.', /Qo'shimcha boshqacha: «кни́гу»/],
+    ['Я в саде', 'Я в саду́.', /istisno.*в саду́/],
+    ['Они говорют', 'Они́ говоря́т.', /boshqa guruhdan/],
+    ['Али работаю', 'Али́ рабо́тает.', /Bitta odam/],
+    ['Это мой книга', 'Э́то моя́ кни́га.', /ayol jinsida.*моя́/],
+    ['Это новый книга', 'Э́то но́вая кни́га.', /ayol jinsida.*но́вая/],
+    ['Ya jivu v Tashkente', LIVE, /lotincha yozilgan.*Я живу́ в Ташке́нте/],
+    ['z ;bde d nfirtynt', LIVE, /Klaviatura inglizchada/],
+    ['Men Toshkentda yashayman', LIVE, /Lotin harflari/],
+  ])('%s', (given, a, tip) => {
+    const r = check(given, a);
+    expect(r).toMatchObject({ ok: false, near: false });
+    expect(r.tip).toMatch(tip);
+    expect(r.diff.right.map(x => x.t).join(' ')).toBe(a);
+  });
+
+  it('near: faqat bitta harflik imlo xatosi', () => {
+    for (const x of ['Я жеву в Ташкенте', 'Я живу в Тошкенте', 'Я живу в Ташкнете', 'Я живу в Ташкентте']) expect(check(x, LIVE)).toMatchObject({ ok: false, near: true });
+    expect(check('Я живу в Ташкнете', LIVE).tip).toMatch(/Imlo.*Ташке́нте/);
+    expect(check('Я говорю порусски', 'Я говорю́ по-ру́сски.')).toMatchObject({ ok: false, near: true });
+    expect(check('Где ты живёш?', 'Где ты живёшь?')).toMatchObject({ ok: false, near: true });
+    expect(check('Он живёт', 'Она́ живёт.').near).toBe(false);
+    expect(check('Я живу в Самарканде', LIVE).near).toBe(false);
+  });
+
+  it('diff: faqat mos kelmagan so\'z belgilanadi, matn asl holida', () => {
+    expect(check('Я живу на Ташкенте!', LIVE).diff).toEqual({
+      given: [{ t: 'Я', off: false }, { t: 'живу', off: false }, { t: 'на', off: true }, { t: 'Ташкенте!', off: false }],
+      right: [{ t: 'Я', off: false }, { t: 'живу́', off: false }, { t: 'в', off: true }, { t: 'Ташке́нте.', off: false }],
+    });
+  });
+  it('xatoda javobga eng yaqin variant ko\'rsatiladi', () => {
+    const r = check('Мой город Ташкенте', LIVE, { alt: ['Мой го́род — Ташке́нт.'] });
+    expect(r.diff.right.map(x => x.t).join(' ')).toBe('Мой го́род — Ташке́нт.');
+  });
+  it('bo\'sh javob va qo\'shimcha savolidagi sabab', () => {
+    for (const x of ['', '  ', '...', null, undefined]) expect(check(x, LIVE)).toMatchObject({ ok: false, near: false, diff: { given: [] } });
+    const item = { q: 'Я рабо́таю в ба́нк___.', full: 'Я рабо́таю в ба́нке.' };
+    expect(check('и', 'е', item).tip).toMatch(/-da ma'nosi kerak: в ба́нке/);
+    expect(check('и', 'е').ok).toBe(false);
+  });
+});
+
+describe('order', () => {
+  it('hamma so\'z bor, tartibi qat\'iy va boshida to\'g\'ri emas', () => {
+    for (const [a, extra] of [[LIVE, []], [WORK, ['на', 'шко́ла']], ['Он здесь.', []], ['Нет, я не рабо́таю.', ['в']], ['Да, да, да, нет.', []]]) {
+      const words = json(R.order(a, extra));
+      expect(json(R.order(a, extra))).toEqual(words);
+      expect(words.map(R.norm).sort()).toEqual([...R.norm(a).split(' '), ...extra.map(R.norm)].sort());
+      expect(R.norm(words.join(' '))).not.toBe(R.norm([a, ...extra].join(' ')));
+      expect(R.norm(words.slice(0, words.length - extra.length).join(' '))).not.toBe(R.norm(a));
+      expect(words.join('')).not.toMatch(/[.,!?]/);
+    }
+  });
+  it('bosh harf birinchi so\'zni aytib qo\'ymaydi, atoqli ot o\'z holida', () => {
+    expect(json(R.order(LIVE))).toEqual(expect.arrayContaining(['я', 'Ташке́нте']));
+    expect(json(R.order('Али́ рабо́тает здесь.'))).toContain('Али́');
+  });
+  it('bitta so\'z ham yiqitmaydi', () => { expect(json(R.order('Да.'))).toEqual(['да']); });
+});
+
+describe('heard', () => {
+  it.each([
+    ['я живу в ташкенте', LIVE], ['ну э я живу в Ташкенте', LIVE], ['я живу Ташкенте', LIVE], ['живу в Ташкенте', LIVE], ['я живу в Ташкенти', LIVE],
+    ['мне 25 лет', 'Мне два́дцать пять лет.'], ['мне двадцать пять лет', 'Мне 25 лет.'], ['5 рублей', 'Пять рубле́й.'], ['2 часа', 'Два часа́.'],
+    ['сейчас 7:00', 'Сейча́с семь часо́в.'], ['это стоит 2 000 рублей', 'Э́то сто́ит две ты́сячи рубле́й.'], ['350 рублей', 'Три́ста пятьдеся́т рубле́й.'],
+    ['это мое кафе', 'Э́то моё кафе́.'], ['я говорю порусски', 'Я говорю́ по-ру́сски.'],
+  ])('qabul: %s', (said, a) => { expect(heard(said, a)).toMatchObject({ ok: true }); });
+
+  it.each([
+    ['', LIVE], ['ну э', LIVE], ['я живу в Самарканде', LIVE], ['я живу на Ташкенте', LIVE], ['я не живу в Ташкенте', LIVE], ['я живу', LIVE],
+    ['мне 26 лет', 'Мне два́дцать пять лет.'], ['привет как дела', LIVE],
+  ])('rad: %s', (said, a) => { expect(heard(said, a).ok).toBe(false); });
+
+  it('score va missed', () => {
+    expect(heard('я живу в ташкенте', LIVE)).toEqual({ ok: true, score: 1, missed: [] });
+    expect(heard('я живу', LIVE).missed).toEqual(['в', 'Ташке́нте']);
+    expect(heard('я живу на Ташкенте', LIVE).missed).toEqual(['в']);
+    expect(heard('', LIVE)).toEqual({ ok: false, score: 0, missed: ['Я', 'живу́', 'в', 'Ташке́нте'] });
+    expect(heard('я работаю в школу', WORK).missed).toEqual(['шко́ле']);
+  });
+  it('suhbatdosh savolini takrorlash javob emas', () => {
+    const he = { alt: ['Где он рабо́тает?', 'А где рабо́тает ваш брат?'], keys: [] };
+    expect(heard('где вы работаете', 'А где он рабо́тает?', he).ok).toBe(false);
+    for (const x of ['где она работает', 'где он работаешь', 'а где он работаю']) expect(heard(x, 'А где он рабо́тает?', he).ok).toBe(false);
+    for (const x of ['а где он работает', 'где работает ваш брат', 'ну а где он работаит']) expect(heard(x, 'А где он рабо́тает?', he).ok).toBe(true);
+    expect(heard('он работает', 'А где он рабо́тает?', he).ok).toBe(false);
+    expect(heard('где он работает', 'А где он рабо́тает?', he).ok).toBe(true);
+    const bot = 'Я то́же живу́ в це́нтре. Вы живёте в Ташке́нте?';
+    expect(heard('вы живете в ташкенте', 'Да, живём в Ташке́нте.', { keys: ['ташкент'], bot }).ok).toBe(false);
+    expect(heard('вы живете в ташкенте да живем в ташкенте', 'Да, живём в Ташке́нте.', { keys: ['ташкент'], bot }).ok).toBe(true);
+  });
+  it('boshqa joy aytilsa, qolgan so\'zlar mos kelsa ham o\'tmaydi', () => {
+    const more = { alt: ['Да, я живу́ здесь.'], keys: ['да'] };
+    expect(heard('да я живу в Самарканде', 'Да, я живу́ в це́нтре.', more).ok).toBe(false);
+    expect(heard('да живу здесь в центре города', 'Да, я живу́ в це́нтре.', more).ok).toBe(true);
+  });
+  it('keys o\'zak bo\'yicha, hammasi shart', () => {
+    const keys = ['жив', 'ташкент'];
+    expect(heard('да я сейчас живу в городе Ташкенте', LIVE, { keys }).ok).toBe(true);
+    expect(heard('я живу в Самарканде', LIVE, { keys }).ok).toBe(false);
+    expect(heard('в ташкенте', LIVE, { keys }).ok).toBe(false);
+    expect(heard('мне 5 лет', 'Мне пять лет.', { keys: ['пять'] }).ok).toBe(true);
+    expect(heard('я работаю в банке', LIVE, { keys: ['работ', 'банк'], alt: ['Я рабо́таю в ба́нке.'] }).ok).toBe(true);
+  });
+});
