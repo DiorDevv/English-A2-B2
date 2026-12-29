@@ -58,3 +58,5 @@
 48. **B1 faktlari (55-56):** 55: avgust; Alining beli og'riydi (dengizdan keyin og'ir chamadon), seshanbaga shifokorga yoziladi, dori kuniga 2 marta, massaj; keyin sartarosh. 56: avgust oxiri; Sergey ta'tildan qaytgan ("вы"), Ali ancha yaxshi, jumagacha hisobot.
 
 49. **B1 muharriridan (53-58):** (a) har navbatga 2-3 so'zli 4-6 ta alt ("Не зна́ю.", "До среды́."), lekin alt bot gapining bo'lagi bo'lmasin; (b) "faqat", "doim" degan qoidani shu darsning nutq modeli va so'z misollarida ham sinang; (c) har kartaning qoidasi majburiy savollarda kamida bir marta bo'lsin; (d) "predlog" (в, на, за) va "bo'lak" (fe'l boshi) atamalari aralashmasin; (e) Ali yomon suzadi, sho'ng'ishni o'rgangan (54, 57).
+
+50. **B1 faktlari (67-68):** 67: mart; Natashaning bobosi vafot etgan, Ali hamdardlik bildiradi, keyin uni to'yga chaqiradi. 68: may, to'y; Ali Moskvaga ko'chmadi, Toshkentda bo'lim boshlig'i, Anna ham qoladi; yakuniy nutq alifbodan to'ygacha.

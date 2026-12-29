@@ -1,0 +1,1793 @@
+{
+ "id": 68,
+ "level": "B1",
+ "title": "Говори́м свобо́дно",
+ "uz": "Takror (B1): erkin gapiramiz",
+ "minutes": 45,
+ "goals": [
+  "To'rt xil suhbatni tayyorgarliksiz olib borasiz: tanishuv, ish, muammo, bahs",
+  "So'z topilmasa ham to'xtab qolmaysiz: vaqt olasiz, tekshirasiz, mavzuga qaytasiz",
+  "O'zingiz haqingizda 2-3 daqiqa erkin hikoya qilasiz"
+ ],
+ "intro": {
+  "scene": "May, Madina va Farruxning to'yi. Kurs boshidagi hamma qahramonlar shu yerda. Birinchi darslarni eslang va ularning gapini endi tarjimasiz tushunishingizni his qiling.",
+  "lines": [
+   {
+    "who": "C",
+    "name": "Го́сти",
+    "ru": "[Го́рько! Го́рько!] [За молоды́х!]",
+    "uz": "Achchiq! Achchiq! Yoshlar uchun!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Мади́на, Фарру́х, [сове́т] вам [да любо́вь]!",
+    "uz": "Madina, Farrux, baxtli bo'linglar!"
+   },
+   {
+    "who": "A",
+    "name": "Мади́на",
+    "ru": "Спаси́бо! [Е́сли бы] мы не пое́хали на мо́ре, я [бы] не {встре́тила} Фарру́ха!",
+    "uz": "Rahmat! Agar dengizga bormaganimizda, Farruxni uchratmagan bo'lardim!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "Али́, [говоря́т, что] ты тепе́рь нача́льник отде́ла!",
+    "uz": "Ali, endi bo'lim boshlig'i emishsan!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "Да. Мне {предложи́ли} перее́хать в Москву́, но я реши́л оста́ться.",
+    "uz": "Ha. Menga Moskvaga ko'chishni taklif qilishdi, lekin men qolishga qaror qildim."
+   },
+   {
+    "who": "A",
+    "name": "О́льга",
+    "ru": "А когда́-то ты знал то́лько “приве́т” и “спаси́бо”!",
+    "uz": "Bir paytlar esa faqat “salom” va “rahmat”ni bilarding!"
+   },
+   {
+    "who": "B",
+    "name": "Али́",
+    "ru": "[Че́стно говоря́], я боя́лся ка́ждой оши́бки. А тепе́рь про́сто говорю́!",
+    "uz": "Ochig'ini aytganda, har bir xatodan qo'rqardim. Endi esa shunchaki gapiraman!"
+   },
+   {
+    "who": "A",
+    "name": "А́нна",
+    "ru": "И я остаю́сь с ва́ми. Друзья́, [всё впереди́]!",
+    "uz": "Men ham siz bilan qolaman. Do'stlar, hammasi hali oldinda!"
+   }
+  ],
+  "find": [
+   {
+    "q": "“Мне предложи́ли перее́хать”. Kim taklif qilgani aytildimi?",
+    "opts": [
+     "Yo'q, bu muhim emas",
+     "Ha, do'stlari"
+    ],
+    "a": 0,
+    "why": "“Ular”siz ko'plik: предложи́ли, kim ekani aytilmaydi (61-dars)."
+   },
+   {
+    "q": "Madina “Е́сли бы мы не пое́хали на мо́ре” dedi. Ular dengizga bordimi?",
+    "opts": [
+     "Bormagan",
+     "Borgan"
+    ],
+    "a": 1,
+    "why": "Е́сли бы aksini aytadi: borishgan, shuning uchun tanishishgan (49-dars)."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "title": "Birinchi xarita: gapni nima ulaydi?",
+   "uzbek": {
+    "uz": "yomg'ir {tufayli}, yomg'irga {qaramay}",
+    "ru": "[из-за] дождя́, [несмотря́ на] дождь",
+    "note": "49, 51, 53 va 58-darslar bitta jadvalda. Yangi qoida yo'q."
+   },
+   "text": "Uzun gap qisqa gaplardan tuziladi. Avval o'zbekcha qo'shimchani toping, keyin ruscha juftini oling. Ot kelsa: из-за, благодаря́, несмотря́ на. Butun gap kelsa: потому́ что, хотя́, е́сли бы. Ikkilansangiz, ikkita qisqa gap ayting va поэ́тому bilan ulang.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "tufayli (yomon sabab)",
+      "[из-за] дожд{я́}"
+     ],
+     [
+      "sharofati bilan",
+      "[благодаря́] дру́г{у}"
+     ],
+     [
+      "-ga qaramay",
+      "[несмотря́ на] дождь"
+     ],
+     [
+      "-ganda edi",
+      "[е́сли бы] я {знал}, я [бы] {пришёл}"
+     ],
+     [
+      "-ish uchun",
+      "[что́бы] {отдохну́ть}"
+     ],
+     [
+      "qancha ..., shuncha ...",
+      "[чем] бо́льше, [тем] лу́чше"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "[Благодаря́] вам я не бою́сь говори́ть.",
+     "uz": "Siz sharofatingiz bilan gapirishdan qo'rqmayman."
+    },
+    {
+     "ru": "[Чем] ча́ще говори́шь, [тем] ле́гче.",
+     "uz": "Qancha tez-tez gapirsang, shuncha oson."
+    }
+   ],
+   "warn": "“Е́сли бы я зна́ю” xato: бы bilan ikkala qismda -л, е́сли бы я знал, я бы пришёл.",
+   "checks": [
+    {
+     "q": "___ хоро́шему врачу́ он бы́стро вы́здоровел.",
+     "opts": [
+      "Из-за",
+      "Благодаря́",
+      "Несмотря́ на"
+     ],
+     "a": 1,
+     "why": "Yaxshi natija va “-ga” shakli: благодаря́ врачу́."
+    },
+    {
+     "q": "Е́сли бы ты позвони́л, я бы тебя́ ___.",
+     "opts": [
+      "встре́чу",
+      "встре́тить",
+      "встре́тил"
+     ],
+     "a": 2,
+     "why": "Ikkala qismda -л: встре́тил."
+    }
+   ],
+   "say": {
+    "uz": "Yomg'ir bo'lmaganida, biz toqqa borardik.",
+    "a": "Е́сли бы не дождь, мы бы пое́хали в го́ры.",
+    "alt": [
+     "Е́сли бы не дождь, мы бы пошли́ в го́ры.",
+     "Е́сли бы не́ было дождя́, мы бы пое́хали в го́ры.",
+     "Е́сли бы не́ было дождя́, мы бы пошли́ в го́ры.",
+     "Е́сли бы не дождь, мы пое́хали бы в го́ры.",
+     "Е́сли бы не дождь, мы пошли́ бы в го́ры.",
+     "Мы бы пое́хали в го́ры, е́сли бы не дождь.",
+     "Мы бы пошли́ в го́ры, е́сли бы не дождь.",
+     "Мы бы пое́хали в го́ры, е́сли бы не́ было дождя́.",
+     "Мы бы пошли́ в го́ры, е́сли бы не́ было дождя́."
+    ],
+    "why": "Bo'lmagan ish: е́сли бы не дождь, мы бы пое́хали."
+   }
+  },
+  {
+   "title": "Ikkinchi xarita: qaysi fe'l?",
+   "uzbek": {
+    "uz": "{oxirigacha} o'qidim, {qaytadan} yozdim",
+    "ru": "{до}чита́л, {пере}писа́л",
+    "note": "48-darsdagi “jarayonmi yoki natijami?” savoliga endi bo'lak qo'shildi."
+   },
+   "text": "Avval eski savol: jarayonmi yoki natijami? Natija bo'lsa, bo'lak ma'noni aniqlaydi: oxirigacha, qaytadan, birdan yoki biroz. Ish egasi muhim bo'lmasa, uni aytmaysiz: всё сде́лано, мне сказа́ли. Sharoit majbur qilgan bo'lsa: мне пришло́сь va -ть.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "oxirigacha",
+      "{до}чита́л кни́гу"
+     ],
+     [
+      "qaytadan",
+      "{пере}писа́л письмо́"
+     ],
+     [
+      "birdan boshladi",
+      "{за}пла́кала"
+     ],
+     [
+      "biroz",
+      "{по}сиде́ли в кафе́"
+     ],
+     [
+      "majbur bo'ldim",
+      "[мне пришло́сь] {ждать}"
+     ],
+     [
+      "kim qilgani aytilmaydi",
+      "всё {сде́лано}, мне {сказа́ли}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Я {до}чита́л рома́н за два дня.",
+     "uz": "Romanni ikki kunda o'qib bitirdim."
+    },
+    {
+     "ru": "Нам {сказа́ли}, что всё {гото́во}.",
+     "uz": "Bizga hammasi tayyor deb aytishdi."
+    }
+   ],
+   "warn": "“Я пришло́сь ждать” xato: majbur bo'lgan odam “-ga” shaklida, мне пришло́сь ждать.",
+   "checks": [
+    {
+     "q": "Кни́га была́ ску́чная, и я её не ___.",
+     "opts": [
+      "дочита́л",
+      "запла́кал",
+      "посиде́л"
+     ],
+     "a": 0,
+     "why": "Oxirigacha o'qimadim: не дочита́л."
+    },
+    {
+     "q": "Ремо́нт уже́ ___, мо́жно жить.",
+     "opts": [
+      "сде́лал",
+      "сде́лан",
+      "сде́лали"
+     ],
+     "a": 1,
+     "why": "ремо́нт o'zi qilmaydi, u qilingan: сде́лан."
+    }
+   ],
+   "say": {
+    "uz": "Hisobotni qaytadan yozishimga to'g'ri keldi.",
+    "a": "Мне пришло́сь переписа́ть отчёт.",
+    "alt": [
+     "Мне пришло́сь переде́лать отчёт.",
+     "Мне пришло́сь отчёт переписа́ть.",
+     "Мне пришло́сь отчёт переде́лать.",
+     "Отчёт мне пришло́сь переписа́ть.",
+     "Отчёт мне пришло́сь переде́лать.",
+     "Мне пришло́сь за́ново написа́ть отчёт.",
+     "Мне пришло́сь за́ново сде́лать отчёт.",
+     "Мне пришло́сь сно́ва написа́ть отчёт.",
+     "Мне пришло́сь сно́ва сде́лать отчёт."
+    ],
+    "why": "Majbur bo'ldim: мне пришло́сь + -ть. Qaytadan: пере-."
+   }
+  },
+  {
+   "title": "Uchinchi xarita: qancha, qachon, kim bilan?",
+   "uzbek": {
+    "uz": "ikki kun{da}, ikki kun{ga}",
+    "ru": "[за] два дня, [на] два дня",
+    "note": "54 va 59-darslar. O'zbekcha “-da” va “-ga” yo'l ko'rsatadi."
+   },
+   "text": "Ish shu muddatda bitsa, за: за неде́лю. Natija yoki reja shu muddatga bo'lsa, на: прие́хал на неде́лю. Muddatga ulgurish: к пя́тнице. Shunchaki davom etsa, hech narsa kerak emas: ждал час. Son va hamma so'zi ham ot bilan birga o'zgaradi.",
+   "table": {
+    "head": [
+     "O'zbekcha",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "bir haftada (bitdi)",
+      "[за] неде́лю"
+     ],
+     [
+      "bir haftaga (keldi)",
+      "[на] неде́лю"
+     ],
+     [
+      "jumaga (ulgurib)",
+      "[к] пя́тниц{е}"
+     ],
+     [
+      "to'qqizdan beshgacha",
+      "[с] девят{и́} [до] пят{и́}"
+     ],
+     [
+      "ikki do'st bilan",
+      "[с] дв{умя́} друзья́ми"
+     ],
+     [
+      "hamma bilan",
+      "[со] вс{е́ми}"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "Она́ прие́хала к нам [на] ме́сяц.",
+     "uz": "U biznikiga bir oyga keldi."
+    },
+    {
+     "ru": "Я поговори́л [со] вс{е́ми} гостя́ми.",
+     "uz": "Men hamma mehmonlar bilan gaplashdim."
+    }
+   ],
+   "warn": "“Я прие́хал за неде́лю” boshqa ma'no beradi: yo'lga bir hafta ketdi. Bir haftaga keldim: на неде́лю.",
+   "checks": [
+    {
+     "q": "Мы постро́или дом ___ год и сейча́с живём там.",
+     "opts": [
+      "на",
+      "за",
+      "к"
+     ],
+     "a": 1,
+     "why": "Ish shu muddatda bitdi: за год."
+    },
+    {
+     "q": "Приходи́ с ___ детьми́, бу́дет ве́село!",
+     "opts": [
+      "трёх",
+      "трём",
+      "тремя́"
+     ],
+     "a": 2,
+     "why": "Kim bilan? с тремя́ детьми́."
+    }
+   ],
+   "say": {
+    "uz": "Biz butun ishni ikki kunda tugatdik.",
+    "a": "Мы зако́нчили всю рабо́ту за два дня.",
+    "alt": [
+     "Мы сде́лали всю рабо́ту за два дня.",
+     "Мы за два дня зако́нчили всю рабо́ту.",
+     "Мы за два дня сде́лали всю рабо́ту.",
+     "За два дня мы зако́нчили всю рабо́ту.",
+     "За два дня мы сде́лали всю рабо́ту.",
+     "Всю рабо́ту мы зако́нчили за два дня.",
+     "Всю рабо́ту мы сде́лали за два дня."
+    ],
+    "why": "Shu muddatda bitdi: за два дня. рабо́та ayol rodida: всю рабо́ту."
+   }
+  },
+  {
+   "title": "To'rtinchi xarita: to'xtamay gapirish",
+   "uzbek": {
+    "uz": "{o'ylab olay} ... {bilishimcha} ...",
+    "ru": "{да́йте поду́мать} ... {наско́лько я зна́ю} ...",
+    "note": "48-darsdagi xaritaning davomi: endi suhbatni o'zingiz boshqarasiz."
+   },
+   "text": "Ravon gapirish xatosiz gapirish emas, to'xtab qolmaslikdir. So'z topilmasa, vaqt oling. Tushunganingizga ishonmasangiz, aytib tekshiring. Aniq bilmasangiz, buni ochiq ayting. Suhbat chetga ketsa, qaytaring. Bu gaplarni ruslar ham har kuni ishlatadi.",
+   "table": {
+    "head": [
+     "Nima kerak?",
+     "Ruscha"
+    ],
+    "rows": [
+     [
+      "vaqt olish",
+      "{Хоро́ший вопро́с}! {Да́йте поду́мать}."
+     ],
+     [
+      "tekshirish",
+      "{Е́сли я пра́вильно по́нял}, сва́дьба в суббо́ту."
+     ],
+     [
+      "ehtiyot bo'lish",
+      "{Наско́лько я зна́ю}, он врач."
+     ],
+     [
+      "ochiq aytish",
+      "{Че́стно говоря́}, я не согла́сен."
+     ],
+     [
+      "mavzuga qaytish",
+      "{Вернёмся к те́ме}: кто пое́дет?"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "ru": "{Наско́лько я зна́ю}, банк сего́дня закры́т.",
+     "uz": "Bilishimcha, bugun bank yopiq."
+    },
+    {
+     "ru": "{Че́стно говоря́}, мне бо́льше нра́вится чай.",
+     "uz": "Ochig'ini aytganda, menga choy ko'proq yoqadi."
+    }
+   ],
+   "warn": "Tushunmasdan “да, да” demang: Е́сли я пра́вильно по́нял, … deb tekshiring. Ayol gapirsa: поняла́.",
+   "checks": [
+    {
+     "q": "Savol qiyin, sizga vaqt kerak. Nima deysiz?",
+     "opts": [
+      "Да́йте поду́мать.",
+      "До но́вых встреч!",
+      "За молоды́х!"
+     ],
+     "a": 0,
+     "why": "Vaqt yutish: Да́йте поду́мать."
+    },
+    {
+     "q": "___, вы прие́дете в сре́ду. Да?",
+     "opts": [
+      "Как говори́тся",
+      "Вернёмся к те́ме",
+      "Е́сли я пра́вильно по́нял"
+     ],
+     "a": 2,
+     "why": "Tushunganini tekshiryapti: Е́сли я пра́вильно по́нял."
+    }
+   ],
+   "say": {
+    "uz": "To'g'ri tushungan bo'lsam, majlis ertaga.",
+    "a": "Е́сли я пра́вильно по́нял, совеща́ние за́втра.",
+    "alt": [
+     "Е́сли я пра́вильно по́нял, встре́ча за́втра.",
+     "Е́сли я пра́вильно поняла́, совеща́ние за́втра.",
+     "Е́сли я пра́вильно поняла́, встре́ча за́втра.",
+     "Е́сли я пра́вильно по́нял, совеща́ние бу́дет за́втра.",
+     "Е́сли я пра́вильно поняла́, совеща́ние бу́дет за́втра.",
+     "Е́сли я пра́вильно по́нял, за́втра совеща́ние.",
+     "Е́сли я пра́вильно по́нял, за́втра бу́дет совеща́ние.",
+     "Е́сли я пра́вильно поняла́, за́втра совеща́ние.",
+     "Е́сли я пра́вильно поняла́, за́втра бу́дет совеща́ние."
+    ],
+    "why": "Tekshirish: е́сли я пра́вильно по́нял. Ayol: поняла́."
+   }
+  }
+ ],
+ "sets": [
+  "To'xtamay gapirish",
+  "To'y va xayrlashuv"
+ ],
+ "words": [
+  {
+   "ru": "че́стно говоря́",
+   "uz": "ochig'ini aytganda",
+   "g": "-",
+   "form": "48-darsdagi е́сли че́стно bilan bir ma'no",
+   "set": 1,
+   "ex": {
+    "ru": "Че́стно говоря́, я уста́л.",
+    "uz": "Ochig'ini aytganda, charchadim."
+   }
+  },
+  {
+   "ru": "наско́лько я зна́ю",
+   "uz": "bilishimcha",
+   "g": "-",
+   "form": "наско́лько я по́мню = eslashimcha",
+   "set": 1,
+   "ex": {
+    "ru": "Наско́лько я зна́ю, она́ за́мужем.",
+    "uz": "Bilishimcha, u turmushga chiqqan."
+   }
+  },
+  {
+   "ru": "да́йте поду́мать",
+   "uz": "o'ylab olay",
+   "g": "-",
+   "form": "“sen” ga: дай поду́мать",
+   "set": 1,
+   "ex": {
+    "ru": "Да́йте поду́мать одну́ мину́ту.",
+    "uz": "Bir daqiqa o'ylab olay."
+   }
+  },
+  {
+   "ru": "хоро́ший вопро́с",
+   "uz": "yaxshi savol",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Хоро́ший вопро́с, я не зна́ю!",
+    "uz": "Yaxshi savol, bilmayman!"
+   }
+  },
+  {
+   "ru": "как говори́тся",
+   "uz": "aytganlaridek",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Как говори́тся, вре́мя — де́ньги.",
+    "uz": "Aytganlaridek, vaqt bu pul."
+   }
+  },
+  {
+   "ru": "е́сли я пра́вильно по́нял",
+   "uz": "to'g'ri tushungan bo'lsam",
+   "g": "-",
+   "form": "ayol gapirsa: поняла́",
+   "set": 1,
+   "ex": {
+    "ru": "Е́сли я пра́вильно по́нял, вы про́тив.",
+    "uz": "To'g'ri tushungan bo'lsam, siz qarshisiz."
+   }
+  },
+  {
+   "ru": "вернёмся к те́ме",
+   "uz": "mavzuga qaytaylik",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Вернёмся к те́ме на́шей встре́чи.",
+    "uz": "Uchrashuvimiz mavzusiga qaytaylik."
+   }
+  },
+  {
+   "ru": "го́рько!",
+   "uz": "achchiq! (to'yda)",
+   "g": "-",
+   "form": "mehmonlar aytadi, kelin-kuyov o'pishadi",
+   "set": 2,
+   "ex": {
+    "ru": "Го́сти крича́ли: “Го́рько!”",
+    "uz": "Mehmonlar “Achchiq!” deb qichqirishdi."
+   }
+  },
+  {
+   "ru": "сове́т да любо́вь",
+   "uz": "baxtli bo'linglar",
+   "g": "-",
+   "form": "faqat kelin-kuyovga",
+   "set": 2,
+   "ex": {
+    "ru": "Дороги́е молодожёны, сове́т да любо́вь!",
+    "uz": "Aziz kelin-kuyov, baxtli bo'linglar!"
+   }
+  },
+  {
+   "ru": "за молоды́х!",
+   "uz": "yoshlar uchun!",
+   "g": "-",
+   "form": "tost: за + “-ni”",
+   "set": 2,
+   "ex": {
+    "ru": "Друзья́, за молоды́х!",
+    "uz": "Do'stlar, yoshlar uchun!"
+   }
+  },
+  {
+   "ru": "ско́лько лет, ско́лько зим!",
+   "uz": "necha zamonlar!",
+   "g": "-",
+   "form": "anchadan beri ko'rmagan odamga",
+   "set": 2,
+   "ex": {
+    "ru": "Анто́н! Ско́лько лет, ско́лько зим!",
+    "uz": "Anton! Necha zamonlar!"
+   }
+  },
+  {
+   "ru": "береги́те себя́",
+   "uz": "o'zingizni asrang",
+   "g": "-",
+   "form": "“sen” ga: береги́ себя́",
+   "set": 2,
+   "ex": {
+    "ru": "До свида́ния, береги́те себя́!",
+    "uz": "Xayr, o'zingizni asrang!"
+   }
+  },
+  {
+   "ru": "до но́вых встреч",
+   "uz": "yana ko'rishguncha",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Спаси́бо всем, до но́вых встреч!",
+    "uz": "Hammaga rahmat, yana ko'rishguncha!"
+   }
+  },
+  {
+   "ru": "всё впереди́",
+   "uz": "hammasi hali oldinda",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Не волну́йся, всё впереди́!",
+    "uz": "Xavotir olma, hammasi hali oldinda!"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "B1 ning hamma mavzusi aralash. Avval ma'noni o'ylang, keyin shaklni.",
+   "items": [
+    {
+     "q": "Е́сли бы у меня́ бы́ло вре́мя, я ___ с ва́ми.",
+     "opts": [
+      "пое́ду",
+      "пое́хал бы",
+      "пое́хать"
+     ],
+     "a": 1,
+     "why": "Bo'lmagan ish: ikkala qismda бы va -л (49-dars)."
+    },
+    {
+     "q": "Нам ___ ждать авто́бус це́лый час.",
+     "opts": [
+      "пришло́сь",
+      "пришли́",
+      "пришёл"
+     ],
+     "a": 0,
+     "why": "Majbur bo'ldik: нам пришло́сь + -ть (50-dars)."
+    },
+    {
+     "q": "Мы опозда́ли на сва́дьбу ___ про́бки.",
+     "opts": [
+      "благодаря́",
+      "несмотря́ на",
+      "из-за"
+     ],
+     "a": 2,
+     "why": "Yomon sabab va “-ning” shakli: из-за про́бки (53-dars)."
+    },
+    {
+     "q": "А́нна уе́хала к роди́телям ___ две неде́ли.",
+     "opts": [
+      "за",
+      "на",
+      "к"
+     ],
+     "a": 1,
+     "why": "Ikki haftaga ketdi: на две неде́ли (54-dars)."
+    },
+    {
+     "q": "Пода́рок уже́ ___, а биле́тов ещё нет.",
+     "opts": [
+      "купи́л",
+      "купи́ть",
+      "ку́плен"
+     ],
+     "a": 2,
+     "why": "Sovg'a o'zi olmaydi, u olingan: ку́плен (61-dars)."
+    },
+    {
+     "q": "Мы пригласи́ли на сва́дьбу ___ сосе́дей.",
+     "opts": [
+      "всех",
+      "все",
+      "всем"
+     ],
+     "a": 0,
+     "why": "Kimni? всех сосе́дей (59-dars)."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Несмотря́ на плох___ пого́ду, все пришли́.",
+     "a": "ую",
+     "full": "Несмотря́ на плоху́ю пого́ду, все пришли́.",
+     "why": "несмотря́ на + “-ni”: плоху́ю пого́ду."
+    },
+    {
+     "q": "Магази́н рабо́тает с восьм___ до десяти́.",
+     "a": "и",
+     "full": "Магази́н рабо́тает с восьми́ до десяти́.",
+     "why": "с ... до ...: ikkala son ham -и oladi."
+    },
+    {
+     "q": "Благодаря́ друзь___ я нашёл рабо́ту.",
+     "a": "ям",
+     "full": "Благодаря́ друзья́м я нашёл рабо́ту.",
+     "why": "благодаря́ + “-ga” shakli, ko'plik: друзья́м."
+    },
+    {
+     "q": "Мы поздравля́ем их со сва́дьб___!",
+     "a": "ой",
+     "full": "Мы поздравля́ем их со сва́дьбой!",
+     "why": "Nima bilan? со сва́дьбой."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapga aylantiring",
+   "desc": "Strelka yoki qavsdagi ko'rsatma bilan to'liq gap yozing.",
+   "items": [
+    {
+     "q": "Я не знал. Я не пришёл. → Е́сли бы ...",
+     "uz": "Agar bilganimda, kelardim.",
+     "a": "Е́сли бы я знал, я бы пришёл.",
+     "alt": [
+      "Е́сли бы я зна́ла, я бы пришла́.",
+      "Е́сли бы я знал, я пришёл бы.",
+      "Е́сли бы я зна́ла, я пришла́ бы.",
+      "Е́сли бы я знал, пришёл бы.",
+      "Е́сли бы я зна́ла, пришла́ бы."
+     ],
+     "why": "Aksi: е́сли бы я знал, я бы пришёл. Ayol: зна́ла, пришла́."
+    },
+    {
+     "q": "Али́: “Я остаю́сь в Ташке́нте”. → Али́ сказа́л, ...",
+     "uz": "Ali Toshkentda qolayotganini aytdi.",
+     "a": "Али́ сказа́л, что он остаётся в Ташке́нте.",
+     "alt": [
+      "Али́ сказа́л, что остаётся в Ташке́нте."
+     ],
+     "why": "Birovning gapi: что, я esa он bo'ladi."
+    },
+    {
+     "q": "Все биле́ты про́даны. → Все биле́ты ...",
+     "uz": "Hamma chiptalarni sotib bo'lishdi.",
+     "a": "Все биле́ты про́дали.",
+     "alt": [
+      "Все биле́ты уже́ про́дали.",
+      "Про́дали все биле́ты.",
+      "Уже́ про́дали все биле́ты."
+     ],
+     "why": "Kim qilgani muhim emas: “ular”siz про́дали."
+    },
+    {
+     "q": "Я чита́л письмо́. (oxirigacha)",
+     "uz": "Men xatni oxirigacha o'qidim.",
+     "a": "Я дочита́л письмо́.",
+     "alt": [
+      "Я дочита́ла письмо́.",
+      "Я дочита́л письмо́ до конца́.",
+      "Я дочита́ла письмо́ до конца́.",
+      "Я прочита́л письмо́ до конца́.",
+      "Я прочита́ла письмо́ до конца́."
+     ],
+     "why": "Oxirigacha: до-. Ayol: дочита́ла."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Qancha ko'p gapirsam, shuncha kam qo'rqaman.",
+     "a": "Чем бо́льше я говорю́, тем ме́ньше бою́сь.",
+     "alt": [
+      "Чем бо́льше говорю́ я, тем ме́ньше бою́сь."
+     ],
+     "extra": [
+      "то"
+     ],
+     "why": "Juft: чем ..., тем ..."
+    },
+    {
+     "uz": "Bilishimcha, ular dengizda tanishishgan.",
+     "a": "Наско́лько я зна́ю, они́ познако́мились на мо́ре.",
+     "alt": [
+      "Они́, наско́лько я зна́ю, познако́мились на мо́ре."
+     ],
+     "extra": [
+      "мо́рем"
+     ],
+     "why": "Qayerda? на мо́ре."
+    },
+    {
+     "uz": "Majlisni payshanbaga ko'chirishdi.",
+     "a": "Совеща́ние перенесли́ на четве́рг.",
+     "alt": [
+      "Перенесли́ совеща́ние на четве́рг.",
+      "На четве́рг перенесли́ совеща́ние."
+     ],
+     "extra": [
+      "четверга́"
+     ],
+     "why": "“Ular”siz ko'plik: перенесли́. Qaysi kunga? на четве́рг."
+    },
+    {
+     "uz": "Do'stimdan yordam berishini so'radim. (erkak)",
+     "a": "Я попроси́л дру́га, что́бы он помо́г.",
+     "alt": [
+      "Я попроси́л, что́бы друг помо́г."
+     ],
+     "extra": [
+      "помо́чь"
+     ],
+     "why": "Iltimos: попроси́л, что́бы + -л."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. Birinchi darslarda bunday gaplar juda tez tuyulardi.",
+   "items": [
+    {
+     "a": "Че́стно говоря́, я не ожида́л тако́го сюрпри́за.",
+     "uz": "Ochig'ini aytganda, bunday syurprizni kutmagan edim.",
+     "alt": []
+    },
+    {
+     "a": "Дороги́е молодожёны, сове́т вам да любо́вь!",
+     "uz": "Aziz kelin-kuyov, baxtli bo'linglar!",
+     "alt": []
+    },
+    {
+     "a": "Да́йте поду́мать, я отве́чу че́рез мину́ту.",
+     "uz": "O'ylab olay, bir daqiqadan keyin javob beraman.",
+     "alt": []
+    },
+    {
+     "a": "Береги́те себя́, до но́вых встреч!",
+     "uz": "O'zingizni asrang, yana ko'rishguncha!",
+     "alt": []
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ichingizda gapni tuzing, keyin yozing.",
+   "items": [
+    {
+     "uz": "Yomg'irga qaramay, biz sayr qildik.",
+     "a": "Несмотря́ на дождь, мы гуля́ли.",
+     "alt": [
+      "Несмотря́ на дождь, мы погуля́ли.",
+      "Мы гуля́ли, несмотря́ на дождь.",
+      "Мы погуля́ли, несмотря́ на дождь."
+     ],
+     "why": "-ga qaramay = несмотря́ на + “-ni”."
+    },
+    {
+     "uz": "To'g'ri tushungan bo'lsam, siz rozisiz.",
+     "a": "Е́сли я пра́вильно по́нял, вы согла́сны.",
+     "alt": [
+      "Е́сли я пра́вильно поняла́, вы согла́сны.",
+      "Е́сли я пра́вильно по́нял, ты согла́сен.",
+      "Е́сли я пра́вильно по́нял, ты согла́сна.",
+      "Е́сли я пра́вильно поняла́, ты согла́сен.",
+      "Е́сли я пра́вильно поняла́, ты согла́сна."
+     ],
+     "why": "Tekshirish: е́сли я пра́вильно по́нял. Ayol: поняла́."
+    },
+    {
+     "uz": "Menga yangi ish taklif qilishdi.",
+     "a": "Мне предложи́ли но́вую рабо́ту.",
+     "alt": [
+      "Мне но́вую рабо́ту предложи́ли."
+     ],
+     "why": "Kim taklif qilgani muhim emas: предложи́ли."
+    },
+    {
+     "uz": "Biz bu uyni bir yilda qurdik.",
+     "a": "Мы постро́или э́тот дом за год.",
+     "alt": [
+      "Мы за год постро́или э́тот дом.",
+      "Э́тот дом мы постро́или за год.",
+      "За год мы постро́или э́тот дом.",
+      "Мы постро́или э́тот дом за оди́н год."
+     ],
+     "why": "Shu muddatda bitdi: за год."
+    },
+    {
+     "uz": "Senga baxt tilayman, hammasi hali oldinda!",
+     "a": "Жела́ю тебе́ сча́стья, всё впереди́!",
+     "alt": [
+      "Жела́ю тебе́ сча́стья, всё ещё впереди́!",
+      "Жела́ю вам сча́стья, всё впереди́!",
+      "Жела́ю вам сча́стья, всё ещё впереди́!",
+      "Я жела́ю тебе́ сча́стья, всё впереди́!",
+      "Я жела́ю тебе́ сча́стья, всё ещё впереди́!",
+      "Я жела́ю вам сча́стья, всё впереди́!",
+      "Я жела́ю вам сча́стья, всё ещё впереди́!"
+     ],
+     "why": "жела́ю + “-ning” shakli: сча́стья."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Oldingi darslardan",
+   "desc": "Kursning boshidan oxirigacha to'rt gap. Birinchi darsdagi o'zingizni eslang: endi qanday oson!",
+   "items": [
+    {
+     "uz": "Bu mening opam, u maktabda ishlaydi.",
+     "a": "Э́то моя́ сестра́, она́ рабо́тает в шко́ле.",
+     "alt": [
+      "Э́то моя́ ста́ршая сестра́, она́ рабо́тает в шко́ле."
+     ],
+     "why": "A1: моя́ (opa ayol rodida), в шко́ле."
+    },
+    {
+     "uz": "Vaqtim bo'lsa, senga yordam beraman.",
+     "a": "Е́сли у меня́ бу́дет вре́мя, я тебе́ помогу́.",
+     "alt": [
+      "Е́сли у меня́ бу́дет вре́мя, я помогу́ тебе́.",
+      "Е́сли бу́дет вре́мя, я тебе́ помогу́.",
+      "Е́сли бу́дет вре́мя, я помогу́ тебе́.",
+      "Е́сли у меня́ бу́дет вре́мя, помогу́ тебе́.",
+      "Е́сли у меня́ бу́дет вре́мя, тебе́ помогу́.",
+      "Я тебе́ помогу́, е́сли у меня́ бу́дет вре́мя.",
+      "Я помогу́ тебе́, е́сли у меня́ бу́дет вре́мя.",
+      "Я тебе́ помогу́, е́сли бу́дет вре́мя.",
+      "Я помогу́ тебе́, е́сли бу́дет вре́мя."
+     ],
+     "why": "A2: е́сли dan keyin kelasi zamon, бу́дет."
+    },
+    {
+     "uz": "Farrux daryoni suzib o'tdi.",
+     "a": "Фарру́х переплы́л ре́ку.",
+     "alt": [
+      "Фарру́х переплы́л че́рез ре́ку."
+     ],
+     "why": "B1, 57-dars: narigi tomonga o'tish, пере-."
+    },
+    {
+     "uz": "Hammasi shundan boshlandiki, men bitta so'zni ham tushunmadim.",
+     "a": "Всё начало́сь с того́, что я не по́нял ни одного́ сло́ва.",
+     "alt": [
+      "Всё начало́сь с того́, что я не поняла́ ни одного́ сло́ва.",
+      "Всё начало́сь с того́, что я ни одного́ сло́ва не по́нял.",
+      "Всё начало́сь с того́, что я ни одного́ сло́ва не поняла́.",
+      "Всё начало́сь с того́, что я ни сло́ва не по́нял.",
+      "Всё начало́сь с того́, что я ни сло́ва не поняла́.",
+      "Всё начало́сь с того́, что я не по́нял ни сло́ва.",
+      "Всё начало́сь с того́, что я не поняла́ ни сло́ва."
+     ],
+     "why": "B1, 67-dars: hikoya kirishi. Ayol: поняла́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я {учу́} ру́сский язы́к.",
+     "uz": "Men rus tilini o'rganyapman.",
+     "add": "nima qilyapsiz?",
+     "alt": [
+      "Я изуча́ю ру́сский язы́к."
+     ]
+    },
+    {
+     "ru": "Я {учу́} ру́сский язы́к, [что́бы] свобо́дно {говори́ть}.",
+     "uz": "Men erkin gapirish uchun rus tilini o'rganyapman.",
+     "add": "nima uchun? (erkin gapirish uchun)",
+     "alt": [
+      "Я изуча́ю ру́сский язы́к, что́бы свобо́дно говори́ть.",
+      "Я учу́ ру́сский язы́к, что́бы говори́ть свобо́дно.",
+      "Я изуча́ю ру́сский язы́к, что́бы говори́ть свобо́дно."
+     ]
+    },
+    {
+     "ru": "Я {учу́} ру́сский язы́к, [что́бы] свобо́дно {говори́ть} [со] вс{е́ми}.",
+     "uz": "Men hamma bilan erkin gapirish uchun rus tilini o'rganyapman.",
+     "add": "kim bilan? (hamma bilan)",
+     "alt": [
+      "Я изуча́ю ру́сский язы́к, что́бы свобо́дно говори́ть со все́ми.",
+      "Я учу́ ру́сский язы́к, что́бы говори́ть свобо́дно со все́ми.",
+      "Я изуча́ю ру́сский язы́к, что́бы говори́ть свобо́дно со все́ми.",
+      "Я учу́ ру́сский язы́к, что́бы говори́ть со все́ми свобо́дно.",
+      "Я изуча́ю ру́сский язы́к, что́бы говори́ть со все́ми свобо́дно."
+     ]
+    },
+    {
+     "ru": "[Несмотря́ на] оши́бки, я {учу́} ру́сский язы́к, [что́бы] свобо́дно {говори́ть} [со] вс{е́ми}.",
+     "uz": "Xatolarga qaramay, men hamma bilan erkin gapirish uchun rus tilini o'rganyapman.",
+     "add": "nimaga qaramay? (xatolarga)",
+     "alt": [
+      "Несмотря́ на оши́бки, я изуча́ю ру́сский язы́к, что́бы свобо́дно говори́ть со все́ми.",
+      "Несмотря́ на оши́бки, я учу́ ру́сский язы́к, что́бы говори́ть свобо́дно со все́ми.",
+      "Несмотря́ на оши́бки, я изуча́ю ру́сский язы́к, что́бы говори́ть свобо́дно со все́ми.",
+      "Я учу́ ру́сский язы́к, несмотря́ на оши́бки, что́бы свобо́дно говори́ть со все́ми."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мне {предложи́ли} рабо́ту.",
+     "uz": "Menga ish taklif qilishdi.",
+     "add": "sizga nima qilishdi?",
+     "alt": [
+      "Мне рабо́ту предложи́ли."
+     ]
+    },
+    {
+     "ru": "Мне {предложи́ли} рабо́ту [на] год.",
+     "uz": "Menga bir yilga ish taklif qilishdi.",
+     "add": "qancha muddatga? (bir yilga)",
+     "alt": [
+      "Мне на год предложи́ли рабо́ту."
+     ]
+    },
+    {
+     "ru": "Мне {предложи́ли} рабо́ту [на] год, но я {отказа́лся}.",
+     "uz": "Menga bir yilga ish taklif qilishdi, lekin men rad etdim.",
+     "add": "siz nima qildingiz? (rad etdingiz)",
+     "alt": [
+      "Мне предложи́ли рабо́ту на год, но я отказа́лась."
+     ]
+    },
+    {
+     "ru": "Мне {предложи́ли} рабо́ту [на] год, но я {отказа́лся} [из-за] семь{и́}.",
+     "uz": "Menga bir yilga ish taklif qilishdi, lekin men oilam tufayli rad etdim.",
+     "add": "nima tufayli? (oila)",
+     "alt": [
+      "Мне предложи́ли рабо́ту на год, но я отказа́лась из-за семьи́.",
+      "Мне предложи́ли рабо́ту на год, но из-за семьи́ я отказа́лся.",
+      "Мне предложи́ли рабо́ту на год, но из-за семьи́ я отказа́лась."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "[Е́сли бы] не друзья́, я [бы] не {вы́учил} язы́к.",
+     "uz": "Do'stlarim bo'lmaganida, tilni o'rganmagan bo'lardim.",
+     "add": "do'stlar bo'lmaganida nima bo'lardi?",
+     "alt": [
+      "Е́сли бы не друзья́, я бы не вы́учила язы́к."
+     ]
+    },
+    {
+     "ru": "[Е́сли бы] не друзья́, я [бы] не {вы́учил} язы́к [за] год.",
+     "uz": "Do'stlarim bo'lmaganida, tilni bir yilda o'rganmagan bo'lardim.",
+     "add": "qancha vaqtda? (bir yilda)",
+     "alt": [
+      "Е́сли бы не друзья́, я бы не вы́учила язы́к за год.",
+      "Е́сли бы не друзья́, я бы за год не вы́учил язы́к.",
+      "Е́сли бы не друзья́, я бы за год не вы́учила язы́к."
+     ]
+    },
+    {
+     "ru": "[Е́сли бы] не друзья́, я [бы] не {вы́учил} язы́к [за] год и не {получи́л} рабо́ту.",
+     "uz": "Do'stlarim bo'lmaganida, tilni bir yilda o'rganmagan va ish olmagan bo'lardim.",
+     "add": "yana nima bo'lmasdi? (ish olmasdingiz)",
+     "alt": [
+      "Е́сли бы не друзья́, я бы не вы́учила язы́к за год и не получи́ла рабо́ту.",
+      "Е́сли бы не друзья́, я бы не вы́учил язы́к за год и не получи́л бы рабо́ту.",
+      "Е́сли бы не друзья́, я бы не вы́учила язы́к за год и не получи́ла бы рабо́ту."
+     ]
+    },
+    {
+     "ru": "[Че́стно говоря́], [е́сли бы] не друзья́, я [бы] не {вы́учил} язы́к [за] год и не {получи́л} рабо́ту.",
+     "uz": "Ochig'ini aytganda, do'stlarim bo'lmaganida, tilni bir yilda o'rganmagan va ish olmagan bo'lardim.",
+     "add": "gapni samimiy boshlang",
+     "alt": [
+      "Че́стно говоря́, е́сли бы не друзья́, я бы не вы́учила язы́к за год и не получи́ла рабо́ту.",
+      "Че́стно говоря́, е́сли бы не друзья́, я бы не вы́учил язы́к за год и не получи́л бы рабо́ту.",
+      "Че́стно говоря́, е́сли бы не друзья́, я бы не вы́учила язы́к за год и не получи́ла бы рабо́ту."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как прошёл ваш год и каки́е у вас пла́ны?",
+   "uz": "O'tgan yilingiz va rejangiz haqida 3 daqiqa gapiring: nima bo'ldi, nima qiyin edi, kim yordam berdi, endi nima qilasiz?",
+   "frame": "Э́тот год был ___.",
+   "hints": [
+    "тру́дный, но интере́сный. Зимо́й я иска́л рабо́ту, и мне пришло́сь мно́го учи́ться. Благодаря́ дру́гу я нашёл хоро́шее ме́сто. Че́стно говоря́, снача́ла я боя́лся говори́ть с клие́нтами. Но чем бо́льше я говори́л, тем ле́гче бы́ло. Ле́том я пое́ду на мо́ре на две неде́ли, а о́сенью хочу́ нача́ть учи́ть ещё оди́н язы́к",
+    "о́чень счастли́вый. Весно́й у меня́ родила́сь дочь, и вся на́ша жизнь измени́лась. Несмотря́ на волне́ние, мы всё успе́ли. С тех пор я ма́ло сплю, но мно́го смею́сь. Е́сли бы не ма́ма, мне бы́ло бы тру́дно. Че́рез год я верну́сь на рабо́ту"
+   ],
+   "must": [
+    "год"
+   ]
+  },
+  {
+   "ask": "Что бы́ло са́мым тру́дным в ру́сском языке́ и как вы э́то вы́учили?",
+   "uz": "Rus tilida nima eng qiyin edi va uni qanday o'rgandingiz?",
+   "frame": "Са́мым тру́дным для меня́ бы́ло ___.",
+   "hints": [
+    "говори́ть бы́стро. Я ка́ждый день слу́шал пе́сни и повторя́л",
+    "не боя́ться оши́бок. Мне помогло́ то, что я ча́сто разгова́ривал с сосе́дом"
+   ],
+   "must": [
+    "трудн"
+   ]
+  },
+  {
+   "ask": "Кому́ вы хоти́те сказа́ть спаси́бо за э́тот год?",
+   "uz": "Bu yil uchun kimga rahmat aytmoqchisiz va nega?",
+   "frame": "Я хочу́ сказа́ть спаси́бо ___.",
+   "hints": [
+    "мое́й жене́, потому́ что она́ всегда́ ве́рила в меня́",
+    "мои́м друзья́м. Благодаря́ им я не боя́лся тру́дностей"
+   ],
+   "must": [
+    "спасибо"
+   ]
+  },
+  {
+   "ask": "Где лу́чше жить: до́ма и́ли в друго́й стране́? Почему́?",
+   "uz": "Qayerda yashash yaxshiroq: o'z yurtingizdami yoki boshqa davlatda? Fikringizni ikki sabab bilan himoya qiling.",
+   "frame": "Я счита́ю, что лу́чше жить ___.",
+   "hints": [
+    "до́ма. Во-пе́рвых, здесь моя́ семья́. Во-вторы́х, рабо́ту мо́жно найти́ и здесь",
+    "в друго́й стране́, хотя́ бы год. Челове́к ви́дит но́вую жизнь и бо́льше понима́ет свою́"
+   ],
+   "must": [
+    "лучше"
+   ]
+  },
+  {
+   "ask": "Что вы ска́жете челове́ку, кото́рый то́лько начина́ет учи́ть ру́сский язы́к?",
+   "uz": "Rus tilini endi boshlayotgan odamga nima deysiz?",
+   "frame": "Я скажу́ ему́: ___.",
+   "hints": [
+    "“Не бо́йся оши́бок и говори́ ка́ждый день. Всё впереди́!”",
+    "“Чем бо́льше ты говори́шь, тем ле́гче. Год наза́д я знал то́лько одно́ сло́во”"
+   ],
+   "must": [
+    "скаж"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "1-suhbat: to'y mehmoni bilan tanishuv. Soat 19:00, siz stolda o'tiribsiz. Yoningizga notanish mehmon keldi.",
+   "you": "Siz: to'y mehmonisiz. Madina va Farrux dengizda, ta'tilda tanishganini bilasiz. Suhbatdosh bilan “siz”lashasiz.",
+   "bot": "Farruxning akasi",
+   "turns": [
+    {
+     "bot": "До́брый ве́чер! Дава́йте познако́мимся. Я ста́рший брат Фарру́ха, а вы?",
+     "botUz": "Xayrli kech! Keling, tanishaylik. Men Farruxning akasiman, siz-chi?",
+     "task": "Tanishing: ismingizni yoki kelin-kuyovga kim ekaningizni ayting.",
+     "a": "О́чень прия́тно! Меня́ зову́т Руста́м, я друг Али́.",
+     "alt": [
+      "О́чень прия́тно! Меня́ зову́т Ло́ла, я подру́га Мади́ны.",
+      "О́чень прия́тно!",
+      "Меня́ зову́т Руста́м.",
+      "Меня́ зову́т Ло́ла.",
+      "Я друг Али́.",
+      "Я друг Мади́ны.",
+      "Я подру́га Мади́ны.",
+      "Я их сосе́д.",
+      "Я их сосе́дка.",
+      "Мы с Али́ колле́ги.",
+      "Я рабо́таю с Али́.",
+      "Я рабо́таю с Мади́ной в шко́ле.",
+      "Я друг Фарру́ха."
+     ],
+     "keys": [
+      "меня зовут|я друг|подруг|коллег|сосед|приятно|родствен|я работаю|учи"
+     ]
+    },
+    {
+     "bot": "О́чень рад! Вы так хорошо́ говори́те по-ру́сски! Как вы его́ вы́учили?",
+     "botUz": "Juda xursandman! Ruscha shunday yaxshi gapirasiz! Uni qanday o'rgandingiz?",
+     "task": "Vaqt oling (“yaxshi savol”, “o'ylab olay”) yoki darrov aytib bering: qanday o'rgandingiz?",
+     "a": "Хоро́ший вопро́с! Я ка́ждый день учи́л слова́ и разгова́ривал с друзья́ми.",
+     "alt": [
+      "Хоро́ший вопро́с!",
+      "Хоро́ший вопро́с, да́йте поду́мать.",
+      "Да́йте поду́мать.",
+      "Спаси́бо!",
+      "Спаси́бо! Я ка́ждый день слу́шал пе́сни.",
+      "Я учи́лся ка́ждый день.",
+      "Я учи́лась ка́ждый день.",
+      "В шко́ле.",
+      "Мне помогли́ друзья́.",
+      "На рабо́те.",
+      "На ку́рсах.",
+      "Я смотре́л фи́льмы.",
+      "Я смотре́ла фи́льмы.",
+      "Я мно́го разгова́ривал с людьми́.",
+      "Я мно́го разгова́ривала с людьми́."
+     ],
+     "keys": [
+      "вопрос|подумать|каждый день|разговарива|курс|урок|школ|учил|слуша|работ|спасибо|смотр|друз|книг"
+     ]
+    },
+    {
+     "bot": "Гла́вное, что вы не бои́тесь говори́ть! А вы зна́ете, как познако́мились на́ши молодожёны?",
+     "botUz": "Muhimi, gapirishdan qo'rqmaysiz! Kelin-kuyovimiz qanday tanishganini bilasizmi?",
+     "task": "Bilganingizni ayting. Ishonchingiz komil bo'lmasa, “bilishimcha” deb boshlang.",
+     "a": "Наско́лько я зна́ю, они́ познако́мились на мо́ре.",
+     "alt": [
+      "На мо́ре.",
+      "Да, на мо́ре.",
+      "В о́тпуске.",
+      "Они́ познако́мились на мо́ре.",
+      "Они́ познако́мились в о́тпуске.",
+      "Наско́лько я зна́ю, на мо́ре.",
+      "Наско́лько я зна́ю, в о́тпуске, на пля́же.",
+      "Они́ вме́сте отдыха́ли.",
+      "Да, зна́ю.",
+      "Коне́чно!",
+      "Не зна́ю.",
+      "Нет, не зна́ю.",
+      "Нет, расскажи́те!",
+      "То́чно не зна́ю. Расскажи́те!"
+     ],
+     "keys": [
+      "море|отпуск|отдых|пляж|насколько|не знаю|расскажите|конечно|знаю"
+     ]
+    },
+    {
+     "bot": "На мо́ре, как в кино́! О, го́сти крича́т! Тепе́рь ва́ша о́чередь говори́ть тост!",
+     "botUz": "Dengizda, xuddi kinodagidek! O, mehmonlar qichqirishyapti! Endi tost aytish navbati sizniki!",
+     "task": "Kelin-kuyovga o'z tostingizni ayting: tabrik, tilak yoki to'y qichqirig'i.",
+     "a": "Дороги́е молодожёны, поздравля́ю вас! Жела́ю сча́стья и любви́!",
+     "alt": [
+      "За молоды́х!",
+      "Го́рько!",
+      "Го́рько! Го́рько!",
+      "Сове́т да любо́вь!",
+      "Сове́т вам да любо́вь!",
+      "Поздравля́ю!",
+      "Поздравля́ю вас со сва́дьбой!",
+      "Жела́ю вам сча́стья!",
+      "Жела́ю сча́стья и здоро́вья!",
+      "Сча́стья вам!",
+      "Жела́ю вам любви́ и терпе́ния!",
+      "Друзья́, за молоды́х!",
+      "Жела́ю, что́бы вы всегда́ бы́ли сча́стливы!",
+      "Жела́ю вам большо́й любви́!"
+     ],
+     "keys": [
+      "молоды|горько|совет|поздравл|желаю|счасть|любв"
+     ]
+    },
+    {
+     "bot": "Отли́чный тост! Извини́те, мне пора́ к гостя́м. Прия́тного ве́чера!",
+     "botUz": "Zo'r tost! Uzr, mehmonlar oldiga borishim kerak. Yoqimli kech!",
+     "task": "Iliq xayrlashing. So'zlarni o'zingiz tanlang.",
+     "a": "До но́вых встреч! Береги́те себя́!",
+     "alt": [
+      "Спаси́бо!",
+      "Спаси́бо, вам то́же!",
+      "И вам то́же!",
+      "До но́вых встреч!",
+      "До встре́чи!",
+      "До свида́ния!",
+      "Ещё уви́димся!",
+      "Уви́димся!",
+      "Береги́те себя́!",
+      "Бы́ло прия́тно познако́миться!",
+      "Был рад познако́миться!",
+      "Была́ ра́да познако́миться!",
+      "Спаси́бо за разгово́р!",
+      "Пока́!"
+     ],
+     "keys": [
+      "встреч|увидим|береги|свидан|было приятно|был рад|была рада|спасибо|вам тоже|вам того|пока|до скор"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "2-suhbat: ish rejasi. Dushanba, telefon. Endi siz Alining o'rnidasiz: bo'limning yangi boshlig'isiz.",
+   "you": "Siz: Toshkentdagi bo'lim boshlig'isiz. Moskvaga ko'chmay, shu yerda qoldingiz. Rahbar bilan “siz”lashasiz.",
+   "bot": "Igor Petrovich, Moskvadagi rahbar",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Поздравля́ю, тепе́рь вы нача́льник отде́ла! Как настрое́ние?",
+     "botUz": "Salom! Tabriklayman, endi siz bo'lim boshlig'isiz! Kayfiyat qalay?",
+     "task": "Javob bering: kayfiyatingizni halol ayting.",
+     "a": "Здра́вствуйте! Спаси́бо! Че́стно говоря́, немно́го волну́юсь.",
+     "alt": [
+      "Спаси́бо!",
+      "Спаси́бо, хорошо́!",
+      "Спаси́бо, отли́чно!",
+      "Отли́чно!",
+      "Хоро́шее!",
+      "Хорошо́!",
+      "Норма́льно.",
+      "Немно́го волну́юсь.",
+      "Че́стно говоря́, я волну́юсь.",
+      "Спаси́бо, настрое́ние хоро́шее.",
+      "Я о́чень рад!",
+      "Я о́чень ра́да!",
+      "Немно́го стра́шно, но я гото́в рабо́тать.",
+      "Немно́го стра́шно, но я гото́ва рабо́тать."
+     ],
+     "keys": [
+      "спасибо|хорош|отличн|волну|рад|нормальн|страшно|готов|прекрасн"
+     ]
+    },
+    {
+     "bot": "Э́то поня́тно. Тогда́ перейдём к де́лу. С чего́ вы хоти́те нача́ть?",
+     "botUz": "Bu tushunarli. Unda ishga o'taylik. Nimadan boshlamoqchisiz?",
+     "task": "Birinchi ishingizni tanlang: yangi xodimlar, yangi mijozlar yoki jamoa bilan suhbat.",
+     "a": "Во-пе́рвых, на́до найти́ но́вых клие́нтов.",
+     "alt": [
+      "С клие́нтов.",
+      "С но́вых клие́нтов.",
+      "С пла́на.",
+      "На́до найти́ сотру́дников.",
+      "Хочу́ найти́ но́вых клие́нтов.",
+      "Нам нужны́ но́вые клие́нты.",
+      "Нам нужны́ но́вые сотру́дники.",
+      "С но́вых сотру́дников.",
+      "Хочу́ взять ещё двух сотру́дников.",
+      "Хочу́ поговори́ть с колле́гами.",
+      "Снача́ла я поговорю́ со все́ми колле́гами.",
+      "С совеща́ния.",
+      "Я проведу́ совеща́ние.",
+      "Да́йте поду́мать.",
+      "Хоро́ший вопро́с! Я хочу́ снача́ла написа́ть план."
+     ],
+     "keys": [
+      "клиент|сотрудник|люд|команд|коллег|встреч|план|подумать|вопрос|собран|совещан|поговор"
+     ]
+    },
+    {
+     "bot": "Хорошо́. Мне ну́жен ваш план на год. Ско́лько вам ну́жно вре́мени?",
+     "botUz": "Yaxshi. Menga bir yillik rejangiz kerak. Sizga qancha vaqt kerak?",
+     "task": "Muddatni o'zingiz ayting: jumagacha, bir haftada yoki ikki haftada.",
+     "a": "План бу́дет гото́в за неде́лю.",
+     "alt": [
+      "Неде́ля.",
+      "Одна́ неде́ля.",
+      "Две неде́ли.",
+      "Мне нужна́ неде́ля.",
+      "Мне ну́жно две неде́ли.",
+      "За неде́лю.",
+      "За две неде́ли.",
+      "К пя́тнице.",
+      "До пя́тницы.",
+      "План бу́дет гото́в к пя́тнице.",
+      "Я сде́лаю его́ к пя́тнице.",
+      "К понеде́льнику.",
+      "Три дня.",
+      "Ме́сяц.",
+      "Я пришлю́ план че́рез неде́лю."
+     ],
+     "keys": [
+      "пятниц|недел|понедельник|день|дня|дней|месяц|завтра|четверг|сред"
+     ]
+    },
+    {
+     "bot": "Хорошо́. Но рабо́ты мно́го. Что вы бу́дете де́лать, е́сли не успе́ете?",
+     "botUz": "Yaxshi. Lekin ish ko'p. Ulgurmasangiz, nima qilasiz?",
+     "task": "Yechim toping: yordam so'raysizmi, oldindan xabar berasizmi, kechqurun ishlaysizmi?",
+     "a": "Е́сли не успе́ю, я зара́нее вам позвоню́.",
+     "alt": [
+      "Я успе́ю.",
+      "Я всё успе́ю!",
+      "Обяза́тельно успе́ю.",
+      "Позвоню́ вам.",
+      "Я вам позвоню́.",
+      "Попрошу́ по́мощи.",
+      "Я попрошу́ колле́г помо́чь.",
+      "Колле́ги помо́гут.",
+      "Мне помо́жет Тиму́р.",
+      "Бу́ду рабо́тать ве́чером.",
+      "Я бу́ду рабо́тать в выходны́е.",
+      "Я зара́нее вам скажу́.",
+      "Я напишу́ вам.",
+      "Мы разде́лим рабо́ту."
+     ],
+     "keys": [
+      "позвон|помо|попрош|вечер|выходн|скажу|предупре|напиш|работать|успею|сообщ|раздел"
+     ]
+    },
+    {
+     "bot": "Договори́лись. И ещё оди́н вопро́с, ли́чный: почему́ вы не перее́хали в Москву́?",
+     "botUz": "Kelishdik. Va yana bir savol, shaxsiy: nega Moskvaga ko'chmadingiz?",
+     "task": "Halol ayting: sizni bu yerda nima ushlab qoldi? Sababini o'zingiz tanlang.",
+     "a": "Че́стно говоря́, здесь моя́ семья́ и мои́ друзья́.",
+     "alt": [
+      "Из-за семьи́.",
+      "Из-за роди́телей.",
+      "Здесь моя́ семья́.",
+      "Здесь мои́ друзья́.",
+      "Мой дом здесь.",
+      "Я люблю́ Ташке́нт.",
+      "Я люблю́ свой го́род.",
+      "Потому́ что здесь моя́ семья́.",
+      "Потому́ что я люблю́ свой го́род.",
+      "Я бы скуча́л по семье́.",
+      "Я бы скуча́ла по семье́.",
+      "Там хо́лодно!",
+      "Здесь у меня́ хоро́шая рабо́та.",
+      "Мне здесь хорошо́."
+     ],
+     "keys": [
+      "семья|семьи|семье|друз|дом|родител|родн|люблю|ташкент|скуча|здесь|город|холодно"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "3-suhbat: xizmatdagi muammo. To'y kuni, soat 17:30. To'y torti hali kelmadi. Siz yetkazib berish xizmatiga qo'ng'iroq qilyapsiz.",
+   "you": "Siz: to'yda yordam beryapsiz. Tort soat 17:00 da kelishi kerak edi. Buyurtma raqami 35. Manzil: Navoiy ko'chasi, 12-uy.",
+   "bot": "Yetkazib berish xizmati xodimi",
+   "turns": [
+    {
+     "bot": "Слу́жба доста́вки, до́брый день! Чем могу́ помо́чь?",
+     "botUz": "Yetkazib berish xizmati, xayrli kun! Qanday yordam bera olaman?",
+     "task": "Muammoni ayting: tort hali kelmadi.",
+     "a": "До́брый день! Мы заказа́ли торт на пять часо́в, но его́ ещё не привезли́.",
+     "alt": [
+      "Где наш торт?",
+      "Где мой зака́з?",
+      "То́рта нет.",
+      "Торт не привезли́.",
+      "Наш торт ещё не привезли́.",
+      "Вы не привезли́ торт.",
+      "У нас пробле́ма: нет то́рта.",
+      "Здра́вствуйте! Торт ещё не привезли́.",
+      "Здра́вствуйте! Где наш торт?",
+      "Мой зака́з опа́здывает.",
+      "Вы опа́здываете!",
+      "Наш зака́з ещё не прие́хал.",
+      "Мы ждём торт уже́ полчаса́."
+     ],
+     "keys": [
+      "торт|не привез|не приехал|заказ|опазд|опозда"
+     ]
+    },
+    {
+     "bot": "Извини́те, пожа́луйста! Како́й у вас но́мер зака́за?",
+     "botUz": "Kechirasiz! Buyurtma raqamingiz qanday?",
+     "task": "Buyurtma raqamini ayting: 35.",
+     "a": "Но́мер три́дцать пять.",
+     "alt": [
+      "Три́дцать пять.",
+      "35.",
+      "Но́мер 35.",
+      "Но́мер зака́за три́дцать пять.",
+      "У меня́ но́мер три́дцать пять.",
+      "Наш но́мер три́дцать пять.",
+      "Мой но́мер три́дцать пять."
+     ],
+     "keys": [
+      "тридцать|35"
+     ]
+    },
+    {
+     "bot": "Да, ви́жу. Маши́на стои́т в про́бке. Она́ прие́дет то́лько че́рез три часа́.",
+     "botUz": "Ha, ko'ryapman. Mashina tirbandlikda turibdi. U faqat uch soatdan keyin keladi.",
+     "task": "Bu sizga to'g'ri kelmaydi. Muloyim, lekin qat'iy ayting: nega yoki nima talab qilasiz?",
+     "a": "Э́то сли́шком по́здно: сва́дьба уже́ че́рез полчаса́!",
+     "alt": [
+      "Э́то по́здно.",
+      "Э́то сли́шком по́здно!",
+      "Э́то о́чень до́лго.",
+      "У нас сва́дьба!",
+      "У нас сва́дьба, го́сти ждут!",
+      "Нам э́то не подхо́дит.",
+      "Меня́ э́то не устра́ивает.",
+      "А мо́жно быстре́е?",
+      "Мо́жно ра́ньше?",
+      "Торт ну́жен сейча́с!",
+      "Мы не мо́жем ждать.",
+      "Я не могу́ так до́лго ждать.",
+      "Позови́те, пожа́луйста, нача́льника."
+     ],
+     "keys": [
+      "поздно|долго|свадьб|гост|не подход|быстре|раньше|нельзя|не можем|не могу|нужен|шест|час|директор|начальник|плохо|не устраива"
+     ]
+    },
+    {
+     "bot": "Я вас понима́ю. Мы мо́жем предложи́ть друго́й вариа́нт. Что вы хоти́те?",
+     "botUz": "Sizni tushunaman. Boshqa variant taklif qila olamiz. Nima xohlaysiz?",
+     "task": "Tanlang va ayting: boshqa tort olib kelishsinmi yoki pulni qaytarishsinmi?",
+     "a": "Привези́те, пожа́луйста, друго́й торт.",
+     "alt": [
+      "Друго́й торт.",
+      "Торт.",
+      "Дава́йте друго́й торт.",
+      "Де́ньги.",
+      "Лу́чше торт.",
+      "Нам ну́жен торт.",
+      "Хорошо́, привези́те друго́й.",
+      "Хорошо́, дава́йте друго́й.",
+      "Привези́те друго́й, то́лько бы́стро!",
+      "Верни́те де́ньги.",
+      "Верни́те, пожа́луйста, де́ньги.",
+      "Лу́чше верни́те де́ньги.",
+      "Дава́йте де́ньги.",
+      "Я хочу́ верну́ть де́ньги."
+     ],
+     "keys": [
+      "привезите|торт|деньги|верните|давайте"
+     ]
+    },
+    {
+     "bot": "Хорошо́, сде́лаем. Е́сли я пра́вильно по́нял, ваш а́дрес: у́лица Навои́, дом де́сять?",
+     "botUz": "Yaxshi, bajaramiz. To'g'ri tushungan bo'lsam, manzilingiz Navoiy ko'chasi, 10-uymi?",
+     "task": "U xato qildi. To'g'rilang: 12-uy.",
+     "a": "Нет, дом двена́дцать.",
+     "alt": [
+      "Нет, двена́дцать.",
+      "Двена́дцать.",
+      "Дом двена́дцать.",
+      "Нет, не де́сять, а двена́дцать.",
+      "Нет, у́лица Навои́, дом двена́дцать.",
+      "Нет, 12.",
+      "Дом 12.",
+      "Извини́те, дом двена́дцать.",
+      "Не совсе́м, дом двена́дцать.",
+      "Нет, вы непра́вильно по́няли, дом двена́дцать."
+     ],
+     "keys": [
+      "двенадцать|12"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "4-suhbat: yaqin do'st bilan bahs. Soat 23:00, to'y tugayapti. Anna bilan hovlida o'tiribsiz. Ali Moskvaga ketmay, Toshkentda qoldi: u to'g'ri qildimi?",
+   "you": "Siz: Alining va Annaning do'stisiz. Anna bilan “sen”lashasiz. Fikringiz o'zingizniki, to'g'ri yoki noto'g'ri javob yo'q.",
+   "bot": "Anna",
+   "turns": [
+    {
+     "bot": "Ну вот, го́сти ухо́дят. Как тебе́ сва́дьба?",
+     "botUz": "Mana, mehmonlar ketishyapti. To'y senga qanday bo'ldi?",
+     "task": "Fikringizni ayting: nima yoqdi yoki nima ta'sir qildi?",
+     "a": "О́чень понра́вилось! Бы́ло ве́село и вку́сно.",
+     "alt": [
+      "О́чень понра́вилось! Я да́же пла́кал от ра́дости.",
+      "О́чень понра́вилось! Я да́же пла́кала от ра́дости.",
+      "О́чень понра́вилось!",
+      "Мне понра́вилось.",
+      "Понра́вилась!",
+      "Отли́чно!",
+      "Прекра́сно!",
+      "Здо́рово!",
+      "О́чень краси́вая сва́дьба.",
+      "Бы́ло ве́село!",
+      "О́чень тро́гательно!",
+      "Хорошо́, но я уста́л.",
+      "Хорошо́, но я уста́ла.",
+      "Хорошо́!"
+     ],
+     "keys": [
+      "понрав|красив|весел|отличн|хорош|трогат|плакал|прекрасн|супер|здорово|устал|замечат|вкусн"
+     ]
+    },
+    {
+     "bot": "А я всё ду́маю об Али́. Он не пое́хал в Москву́. Как ты ду́маешь, э́то пра́вильно?",
+     "botUz": "Men esa hali ham Ali haqida o'ylayapman. U Moskvaga bormadi. Seningcha, bu to'g'rimi?",
+     "task": "Bahsni boshlang: rozimisiz yoki qarshimisiz? Sababini qo'shing.",
+     "a": "По-мо́ему, он пра́вильно сде́лал: до́ма лу́чше.",
+     "alt": [
+      "Да.",
+      "Да, коне́чно.",
+      "Да, он прав.",
+      "Коне́чно!",
+      "По-мо́ему, да.",
+      "Я ду́маю, да.",
+      "Да, потому́ что здесь его́ семья́.",
+      "Он молоде́ц!",
+      "Нет.",
+      "Нет, он непра́в.",
+      "Не зна́ю.",
+      "По-мо́ему, нет.",
+      "По-мо́ему, он зря отказа́лся.",
+      "Хоро́ший вопро́с! Не уве́рен.",
+      "Хоро́ший вопро́с! Не уве́рена."
+     ],
+     "keys": [
+      "да|нет|правильно сделал|прав|считаю|по-моему|думаю|конечно|зря|не уверен|зависит|молодец|вопрос|не знаю"
+     ]
+    },
+    {
+     "bot": "Интере́сно! А е́сли поду́мать о деньга́х? В Москве́ зарпла́та вы́ше.",
+     "botUz": "Qiziq! Pul haqida o'ylab ko'rsak-chi? Moskvada maosh yuqoriroq.",
+     "task": "Javob qaytaring: pul muhimroqmi yoki boshqa narsami?",
+     "a": "Согла́сен, но де́ньги не гла́вное.",
+     "alt": [
+      "Согла́сна, но де́ньги не гла́вное.",
+      "Де́ньги не гла́вное.",
+      "Семья́ важне́е.",
+      "Для меня́ семья́ важне́е.",
+      "Де́ньги э́то не всё.",
+      "Да, э́то ва́жно.",
+      "Э́то ва́жно.",
+      "Ты права́.",
+      "Да, коне́чно.",
+      "Не согла́сен.",
+      "Не согла́сна.",
+      "Зато́ там всё до́рого.",
+      "Зато́ здесь друзья́.",
+      "Там всё доро́же.",
+      "Несмотря́ на де́ньги, до́ма лу́чше, там семья́."
+     ],
+     "keys": [
+      "важн|не главное|главное|семья|семьи|счасть|дорог|соглас|зато|ты прав|деньги нужны|не все|расход|конечно|друз"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А тепе́рь предста́вь: таку́ю же рабо́ту предложи́ли тебе́. Твой отве́т?",
+     "botUz": "Tushunarli. Endi tasavvur qil: xuddi shunday ishni senga taklif qilishdi. Javobing?",
+     "task": "Endi o'zingiz haqingizda: ketardingizmi yoki qolardingizmi?",
+     "a": "Че́стно говоря́, я бы оста́лся до́ма.",
+     "alt": [
+      "Че́стно говоря́, я бы оста́лась до́ма.",
+      "Я бы пое́хал.",
+      "Я бы пое́хала.",
+      "Я бы согласи́лся.",
+      "Я бы согласи́лась.",
+      "Я бы отказа́лся.",
+      "Я бы отказа́лась.",
+      "Я соглашу́сь.",
+      "Да.",
+      "Нет.",
+      "Не зна́ю.",
+      "Дай поду́мать.",
+      "Мне на́до поду́мать.",
+      "Э́то зави́сит от зарпла́ты."
+     ],
+     "keys": [
+      "поехал|поеду|соглас|соглаш|отказ|остал|останусь|не знаю|подумать|да|нет|уехал|зависит|посовет"
+     ]
+    },
+    {
+     "bot": "Понима́ю тебя́. А я, как Али́, остаю́сь в Ташке́нте! Ну что, пора́ домо́й. Что ска́жешь мне в конце́ ве́чера?",
+     "botUz": "Seni tushunaman. Men esa Ali kabi Toshkentda qolaman! Xo'sh, uyga vaqt bo'ldi. Oqshom oxirida menga nima deysan?",
+     "task": "Kursdagi oxirgi gapingiz. Xohlaganingizni ayting: quvonch, tilak, xayr.",
+     "a": "Я так рад! Береги́ себя́, всё впереди́!",
+     "alt": [
+      "Я так ра́да! Береги́ себя́, всё впереди́!",
+      "Всё впереди́!",
+      "Береги́ себя́!",
+      "До но́вых встреч!",
+      "До встре́чи!",
+      "До за́втра!",
+      "Ско́ро уви́димся!",
+      "Споко́йной но́чи!",
+      "Пока́!",
+      "До свида́ния!",
+      "Спаси́бо за всё!",
+      "Спаси́бо!",
+      "Я о́чень рад!",
+      "Я о́чень ра́да!",
+      "Здо́рово, что ты остаёшься!"
+     ],
+     "keys": [
+      "впереди|я рад|так рад|очень рад|я рада|так рада|встреч|береги|увидим|спокойной|пока|спасибо|свидан|желаю|здорово|до завтра|ура"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Kursning yakuniy nutqi. Siz alifbodan boshlagan edingiz, endi o'zingiz haqingizda erkin gapirasiz. Mavzu: “Mening hikoyam”: kim edim, nima o'zgardi, endi nima bo'ladi. Uch marta gapirasiz, har safar vaqt qisqaradi. Vaqt tugasa ham davom eting: 2-3 daqiqaga yetkazing. To'xtab qolsangiz: Да́йте поду́мать.",
+  "plan": [
+   "Kimsiz va hammasi nimadan boshlandi: всё начало́сь с того́, что ...",
+   "Yo'l: nima qiyin edi, kim yordam berdi (из-за, благодаря́, пришло́сь)",
+   "Bitta voqea: fon, burilish, natija",
+   "Fikringiz: nima muhim va nega (я счита́ю, е́сли бы, чем ..., тем ...)",
+   "Reja va tilak: че́рез год, на два ме́сяца, жела́ю ..., всё впереди́"
+  ],
+  "model": "До́брый ве́чер, друзья́! Меня́ зову́т Али́, и э́то моя́ исто́рия. {Всё начало́сь с того́, что} я вы́учил ру́сские бу́квы. Я знал то́лько “приве́т” и “спаси́бо” и боя́лся ка́ждой оши́бки. [Благодаря́] друзь{я́м} я на́чал говори́ть. Одна́жды в Москве́ я {стоя́л} на у́лице и не {знал}, куда́ идти́. {И тут} ко мне {подошёл} незнако́мый челове́к, и я {поговори́л} с ним без словаря́! [С тех пор] я не бою́сь. В э́том году́ мне {пришло́сь} мно́го рабо́тать, но я всё {успе́л}. Мне {предложи́ли} перее́хать в Москву́, и я до́лго {ду́мал}. {Че́стно говоря́}, [е́сли бы] здесь не́ было семьи́, я [бы] {согласи́лся}. Тепе́рь я нача́льник отде́ла в Ташке́нте, а моя́ сестра́ сего́дня неве́ста! Я счита́ю, что [чем] бо́льше у челове́ка друзе́й, [тем] он счастли́вее. Мади́на, Фарру́х, {сове́т} вам {да любо́вь}! А вам, друзья́, {жела́ю} не боя́ться оши́бок. [Всё впереди́]!",
+  "modelUz": "Xayrli kech, do'stlar! Mening ismim Ali, bu mening hikoyam. Hammasi men rus harflarini o'rganganimdan boshlandi. Faqat “salom” va “rahmat”ni bilardim va har bir xatodan qo'rqardim. Do'stlarim sharofati bilan gapira boshladim. Bir kuni Moskvada ko'chada turardim va qayerga borishni bilmasdim. Shu payt oldimga notanish odam keldi va men u bilan lug'atsiz gaplashdim! O'shandan beri qo'rqmayman. Bu yil ko'p ishlashimga to'g'ri keldi, lekin hammasiga ulgurdim. Menga Moskvaga ko'chishni taklif qilishdi va men uzoq o'yladim. Ochig'ini aytganda, oilam bu yerda bo'lmaganida, rozi bo'lardim. Endi men Toshkentda bo'lim boshlig'iman, opam esa bugun kelin! Menimcha, odamning do'sti qancha ko'p bo'lsa, u shuncha baxtli. Madina, Farrux, baxtli bo'linglar! Sizlarga esa, do'stlar, xatodan qo'rqmaslikni tilayman. Hammasi hali oldinda!",
+  "rounds": [
+   90,
+   75,
+   60
+  ],
+  "watch": [
+   "To'xtab qolganda jim turmadingizmi? Да́йте поду́мать, че́стно говоря́ yordam beradi.",
+   "Kamida uchta ulovchi keldimi? благодаря́, несмотря́ на, е́сли бы, что́бы.",
+   "Fonda jarayon, burilishda natija so'zi: стоя́л ... и тут подошёл."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мы не пошли́ гуля́ть ___ дождя́.",
+   "opts": [
+    "благодаря́",
+    "из-за",
+    "несмотря́ на"
+   ],
+   "a": 1,
+   "why": "Yomon sabab va “-ning” shakli: из-за дождя́.",
+   "rule": 1
+  },
+  {
+   "q": "Е́сли бы он позвони́л, мы ___ его́.",
+   "opts": [
+    "подождём",
+    "подожда́ть",
+    "подожда́ли бы"
+   ],
+   "a": 2,
+   "why": "Bo'lmagan ish: ikkala qismda бы va -л.",
+   "rule": 1
+  },
+  {
+   "q": "Чем ра́ньше мы вы́йдем, ___ быстре́е прие́дем.",
+   "opts": [
+    "тем",
+    "то",
+    "что"
+   ],
+   "a": 0,
+   "why": "Juft: чем ..., тем ...",
+   "rule": 1
+  },
+  {
+   "q": "В отчёте бы́ли оши́бки, и мне пришло́сь его́ ___.",
+   "opts": [
+    "дочита́ть",
+    "переписа́ть",
+    "посиде́ть"
+   ],
+   "a": 1,
+   "why": "Qaytadan yozish: переписа́ть.",
+   "rule": 2
+  },
+  {
+   "q": "Письмо́ уже́ ___, мо́жно отправля́ть.",
+   "opts": [
+    "написа́ло",
+    "напи́сан",
+    "напи́сано"
+   ],
+   "a": 2,
+   "why": "письмо́ o'rta rodda: напи́сано.",
+   "rule": 2
+  },
+  {
+   "q": "Он прочита́л всю кни́гу ___ оди́н ве́чер.",
+   "opts": [
+    "за",
+    "на",
+    "к"
+   ],
+   "a": 0,
+   "why": "Ish shu muddatda bitdi: за ве́чер.",
+   "rule": 3
+  },
+  {
+   "q": "Я познако́мился с ___ но́выми колле́гами.",
+   "opts": [
+    "двух",
+    "двумя́",
+    "два"
+   ],
+   "a": 1,
+   "why": "Kim bilan? с двумя́ колле́гами.",
+   "rule": 3
+  },
+  {
+   "q": "Do'stlar bahslashib, mavzudan chetga chiqishdi. Nima deysiz?",
+   "opts": [
+    "Ско́лько лет, ско́лько зим!",
+    "Береги́те себя́!",
+    "Вернёмся к те́ме."
+   ],
+   "a": 2,
+   "why": "Suhbatni qaytaramiz: Вернёмся к те́ме.",
+   "rule": 4
+  },
+  {
+   "q": "___, он рабо́тает в ба́нке, но я не уве́рена.",
+   "opts": [
+    "Наско́лько я зна́ю",
+    "Го́рько",
+    "До но́вых встреч"
+   ],
+   "a": 0,
+   "why": "Ishonch to'liq emas: наско́лько я зна́ю.",
+   "rule": 4
+  },
+  {
+   "q": "Sizga tushuntirishdi, lekin ishonchingiz komil emas. Qaysi gap yordam beradi?",
+   "opts": [
+    "Да, да, коне́чно.",
+    "Е́сли я пра́вильно по́нял, …",
+    "Как говори́тся, …"
+   ],
+   "a": 1,
+   "why": "Tushunganingizni aytib tekshirasiz: е́сли я пра́вильно по́нял.",
+   "rule": 4
+  }
+ ]
+}

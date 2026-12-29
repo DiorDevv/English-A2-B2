@@ -116,5 +116,5 @@ Jami 534 so'z. Har dars 26-28 so'z, 4 to'plam (`set` 1..4, 6-8 tadan); 56 va 68 
 4. **Hikoya** (7): всё начало́сь с того́, что (hammasi shundan boshlandiki); предста́вьте себе́ (tasavvur qiling); как раз (ayni); в тот моме́нт (o'sha payt); к моему́ удивле́нию (hayron qolarlisi); с тех пор (o'shandan beri); коро́че говоря́ (qisqasi)
 
 ## 68 Говори́м свобо́дно (14)
-1. **To'xtamay gapirish** (7): че́стно говоря́ (ochig'ini aytganda); наско́лько я зна́ю (bilishimcha); да́йте поду́мать (o'ylab olay); хоро́ший вопро́с (yaxshi savol); как говори́тся (aytganlaridek); е́сли я пра́вильно по́нял (to'g'ri tushungan bo'lsam); верне́мся к те́ме (mavzuga qaytaylik)
+1. **To'xtamay gapirish** (7): че́стно говоря́ (ochig'ini aytganda); наско́лько я зна́ю (bilishimcha); да́йте поду́мать (o'ylab olay); хоро́ший вопро́с (yaxshi savol); как говори́тся (aytganlaridek); е́сли я пра́вильно по́нял (to'g'ri tushungan bo'lsam); вернёмся к те́ме (mavzuga qaytaylik)
 2. **To'y va xayrlashuv** (7): го́рько! (achchiq! (to'yda aytiladi)); сове́т да любо́вь (baxtli bo'linglar); за молоды́х! (yoshlar uchun!); ско́лько лет, ско́лько зим! (necha zamonlar!); береги́те себя́ (o'zingizni asrang); до но́вых встреч (yana ko'rishguncha); всё впереди́ (hammasi hali oldinda)
