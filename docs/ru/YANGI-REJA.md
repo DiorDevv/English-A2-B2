@@ -1,51 +1,15 @@
-# Rus kursi: yangi reja (2026-12-30, foydalanuvchi talabi)
+# Rus kursi: yakuniy reja, 39 dars (2026-12-30, foydalanuvchi tasdiqlagan tartib)
+**Kimga:** ruscha harflarni o'qiydi, lekin gapira olmaydi. **Maqsad:** hayotda va ishda gaplashish. Keraksiz mavzu yo'q.
+Ikki chekka rad etilgan: v36 (sayoz, ekranma-ekran) va 3700 so'zli nazariya (juda uzun). O'lchov: `YANGI-DARS.md`.
+Dars raqami `bosqich.dars` (id `"1.1"`), fayl `data/ru/lesson-1.1.json`, ro'yxat `data/ru/kurs-yangi.json`. Eski 70 dars fayllari chiqarishgacha tegilmaydi.
 
-**Kimga:** ruscha o'qishni biladigan, lekin gapira olmaydigan o'zbek. **Maqsad:** hayotda bemalol gaplashish.
-**Dars tuzilishi:** 1) Nazariya: bitta uzun sahifa, mavzu TO'LIQ (hamma holat, istisno, ko'p hayotiy gap). 2) Mashq: faqat nazariyadan keyin. 3) Suhbat.
-**Tartib:** avval "Qayerda?" namunasi, foydalanuvchi tasdiqlamaguncha qolgani yozilmaydi, saytga chiqmaydi.
+**1. Birinchi so'zlar:** 1.1 Salomlashish, rahmat, tushunmadim, takrorlang · 1.2 Men kimman: Я + kasb, ты/вы, Меня зовут · 1.3 Bu kim, bu nima: Это, ha/yo'q savol, да/нет/не · 1.4 Jins, мой/моя/моё, его/её/их, чей · 1.5 Yig'ish: o'zim va oilam, 1 daqiqalik nutq
+**2. Men nima qilaman:** 2.1 Fe'l 1-guruh (-ать) · 2.2 Fe'l 2-guruh (-ить) · 2.3 Savol so'zlari va so'z tartibi · 2.4 Yig'ish: ish kunim (и, а, но, тоже)
+**3. Qayerda, qanday:** 3.1 Qayerda: в/на + -е · 3.2 У меня есть · 3.3 Sifat: какой/какая/какое · 3.4 Ko'plik: -ы/-и · 3.5 Yig'ish: ofisim va shahrim
+**4. Xohish, kerak, mumkin:** 4.1 хочу, могу + fe'l · 4.2 можно, нужно, нельзя · 4.3 Nimani, kimni: -у/-ю · 4.4 Yoqadi, yaxshi ko'raman · 4.5 Yig'ish: iltimos, ruxsat, rad etish
+**5. Raqam va narx:** 5.1 Raqamlar 0-100, yosh, telefon · 5.2 Yo'q va -dan: нет + -а/-ы, из · 5.3 Narx: 100 dan milliongacha · 5.4 Yig'ish: do'kon, kafe, taksi
+**6. Vaqt va zamonlar:** 6.1 Soat, hafta kunlari, bugun/ertaga/kecha · 6.2 O'tgan zamon: -л, -ла, -ли · 6.3 Kelasi zamon: буду + fe'l · 6.4 Fe'l turi: qilardim va qilib bo'ldim · 6.5 Yig'ish: kecha, ertaga, uchrashuv
+**7. Yo'l va odamlar:** 7.1 Qayerga: идти, ехать, в/на + -у · 7.2 ходить, ездить · 7.3 Yo'l so'rash, buyruq · 7.4 Kim bilan: с + -ом/-ой · 7.5 Kimga: мне, вам, -у/-е · 7.6 Yig'ish: yo'l, transport, uchrashuv
+**8. Ish muhiti:** 8.1 Telefon · 8.2 Fikr bildirish: что, потому что, если · 8.3 Vazifa va muddat: уже, ещё, до · 8.4 Umumiy ish so'zlari · 8.5 Yakuniy: 5 daqiqalik suhbat
 
-## Butunlay olib tashlanadi (9 dars)
-0a, 0b (alifbo, o'qish), 63 (kitobiy shakllar), 12, 24, 36, 48, 56, 68 (alohida takror darslari; takror har dars ichida).
-Qisqartiriladi: 61 (majhul) dan faqat tayyor so'zlar (закры́то, за́нято, гото́во); 58 dan faqat то есть, что́бы; 65 dan eng kerakli fe'llar.
-
-## Yangi ro'yxat (36 dars), qavsda eski darslar
-### Asos
-1. Tanishuv: men kimman, bu kim, bu nima; savol va inkor (1)
-2. Mening uyim, yangi mashina: rod, egalik, sifat, ko'plik (2, 3)
-3. Hozirgi zamon: ishlayman, gapiraman, o'qiyman, -ся (4, 5, 30)
-4. Qayerda? (6, 25, 37)
-5. Nimani? Kimni? (7, 27)
-6. Xohlayman, qila olaman, kerak, mumkin, majburman (8, 20, 50)
-7. Menda bor, menda yo'q (9)
-8. Kimning? Qayerdan? Nechta, ko'p, oz (15, 27, 31)
-9. Sonlar: narx, soat, sana, yosh (10, 28, 59)
-### Harakat va zamon
-10. O'tgan zamon (11)
-11. Kelasi zamon (16, 18)
-12. Qilayotgan edim yoki qilib bo'ldim: jarayon va natija (17, 38, 65)
-13. Qayerga? (13)
-14. Bormoq: идти́, ходи́ть, е́хать, е́здить (14)
-15. Keldi, ketdi, kirdi, chiqdi, olib keldi (32, 34, 35, 57)
-16. Kimga? Menga yoqadi, menga kerak (20, 29)
-17. Kim bilan? Kim bo'lib? (21, 29, 37)
-18. Kim haqida? Nima haqida? (22, 25)
-19. Iltimos, buyruq, taklif (19, 40, 52)
-20. Yaxshiroq, eng yaxshi, qancha ko'p shuncha yaxshi (26, 51)
-### Uzun gap
-21. Chunki, shuning uchun, lekin, garchi, -ganda (22, 46, 53)
-22. -gan odam; dedi, so'radi, aytishlaricha (23, 45, 64)
-23. Istak va maqsad: что́бы (41, 58)
-24. Agar bo'lsa, agar bo'lganida (16, 49)
-25. O'zim, o'zimning, bir-birimiz, hamma (42, 59)
-26. Hech kim, hech narsa, kimdir, biror narsa (43, 44)
-27. Turibdi, yotibdi, qo'ydim, osdim (33, 39)
-28. Vaqt va muddat: bir haftada, bir haftaga, ikki kun oldin (54)
-29. Fikr bildirish: menimcha, roziman, tayyorman, yopiq (47, 61, 66)
-### Hayotiy vaziyatlar
-30. Do'kon, bozor, kafe
-31. Taksi, avtobus, yo'l so'rash
-32. Shifokor, dorixona, sartarosh (55)
-33. Telefonda gaplashish, uchrashuv (52)
-34. Bank, hujjat, uy ijarasi (60)
-35. Ish: suhbatdan o'tish, muammoni hal qilish (62, 66)
-36. Mehmonda: tabrik, hamdardlik, hikoya aytish (67)
+Keyin, foydalanuvchi xohlasa: который, если бы, пришёл/ушёл, shifokor, bank.
