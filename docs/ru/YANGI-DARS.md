@@ -1,5 +1,5 @@
 # Yangi dars o'lchovi (NAZARIYA.md shakli ustiga; hajm shu yerdan)
-Uslub: aniq, qisqa, faqat gapirishga keraklisi. Har fikr bir marta. Jadval matndan ustun. Atama kam: "kelishik" emas, "qayerda?".
+Uslub: aniq, qisqa, faqat gapirishga keraklisi. Har fikr bir marta. Jadval matndan ustun. Dars matnida atama kam: "kelishik" emas, "qayerda?". Dars nomida (course.json `topic`) esa grammatik mavzu aniq aytiladi: "O'tgan zamon", "Tushum kelishigi (-ni)".
 O'quvchi faqat OLDINGI darslarda o'tilgan so'z va qoidani biladi; yangi shakl kerak bo'lsa tayyor ibora deb beriladi.
 Yig'ish darsida (1.5, 2.4 ...) yangi grammatika yo'q: nutq tuzilishi, namuna nutq, suhbat, xatolar.
 

@@ -493,7 +493,7 @@ describe('yangi kurs', () => {
     app.run('RuState.finish("1.5",85)');
     expect(JSON.parse(app.run('JSON.stringify(__o.next())'))).toMatchObject({ id: '2.1', label: '2.1-dars', level: '2-bosqich' });
     await go(app, '#bosh');
-    expect([text(app, '.ruh-where'), text(app, '#darslar h2'), text(app, '.ruh-stages h2')]).toEqual(['1-bosqichni tugatdingiz. Endi 2-bosqich: 2.1-dars', '2-bosqich: Men nima qilaman', 'Boshqa bosqichlar']);
+    expect([text(app, '.ruh-where'), text(app, '#darslar h2'), text(app, '.ruh-stages h2')]).toEqual(['1-bosqichni tugatdingiz. Endi 2-bosqich: 2.1-dars', '2-bosqich: Men nima qilaman (hozirgi zamon)', 'Boshqa bosqichlar']);
     app.run('RuState.finish("2.1",90)'); await app.advance(300);
     expect(text(app, '.ruh-where')).toBe('Tayyor darslar tugadi');
     const skip = await fresh('["1.1","1.2","1.3"].forEach(x=>RuState.finish(x,90));');
