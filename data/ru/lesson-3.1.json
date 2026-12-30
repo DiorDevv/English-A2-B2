@@ -1,0 +1,1585 @@
+{
+ "id": "3.1",
+ "level": "3-bosqich",
+ "title": "Где ты? Я на рабо́те",
+ "uz": "Qayerda: -da",
+ "minutes": 45,
+ "goals": [
+  "Hozir qayerda ekaningizni telefonda ham, yuzma-yuz ham aytasiz",
+  "Qayerda yashashingiz va ishlashingizni aytasiz, suhbatdoshdan ham so'raysiz",
+  "Odam yoki narsa qayerdaligini so'raysiz va tushuntirasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz hozir qayerda ekaningizni, qayerda yashashingiz va ishlashingizni aytasiz. Telefonda “qayerdasiz?” degan savolga ham, ofisda “hujjatlar qayerda?” degan savolga ham javob berasiz.",
+  "warm": [
+   {
+    "uz": "Ertalab ishlayman, keyin tushlik qilaman.",
+    "ru": "У́тром я рабо́таю, пото́м обе́даю."
+   },
+   {
+    "uz": "Men ishlayapman, Sasha esa dam olyapti.",
+    "ru": "Я рабо́таю, а Са́ша отдыха́ет."
+   },
+   {
+    "uz": "Men tushunaman, lekin yomon gapiraman.",
+    "ru": "Я понима́ю, но пло́хо говорю́."
+   },
+   {
+    "uz": "Timur ham ko'p ishlaydi.",
+    "ru": "Тиму́р то́же мно́го рабо́тает."
+   },
+   {
+    "uz": "Kechqurun dam olaman va o'qiyman. (kitob)",
+    "ru": "Ве́чером я отдыха́ю и чита́ю."
+   }
+  ],
+  "sections": [
+   {
+    "title": "“-da” ikki bo'lakdan iborat",
+    "blocks": [
+     {
+      "p": "O'zbekchada joyga bitta -da qo'shasiz: ofisda. Ruschada ikkita narsa kerak: so'z oldida в yoki на, oxirida esa ko'pincha -е. Biri tushib qolsa, gap chala eshitiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Nima? Bu ...",
+        "Qayerda?",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "о́фис",
+         "Я [в] о́фис{е}.",
+         "Men ofisdaman."
+        ],
+        [
+         "шко́ла",
+         "Сын [в] шко́л{е}.",
+         "O'g'lim maktabda."
+        ],
+        [
+         "рабо́та",
+         "О́льга [на] рабо́т{е}.",
+         "Olga ishda."
+        ],
+        [
+         "Ташке́нт",
+         "Мы [в] Ташке́нт{е}.",
+         "Biz Toshkentdamiz."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“-man, -san” uchun alohida so'z yo'q: Я в о́фисе, tamom. В va на keyingi so'zga qo'shib, to'xtamasdan aytiladi. Jarangsiz harf oldida в “f” bo'lib eshitiladi: в шко́ле → “f shkóle”."
+     },
+     {
+      "daftar": "qayerda? = [в] yoki [на] + -{е}: Я [в] о́фис{е}. Я [на] рабо́т{е}."
+     }
+    ]
+   },
+   {
+    "title": "Oxiri qanday o'zgaradi",
+    "blocks": [
+     {
+      "p": "So'zning oxirgi harfiga qarang. Deyarli hamma so'z -е oladi, faqat uch xil oxir -и bo'ladi. Shahar nomlari ham shu qoidaga bo'ysunadi: Самарка́нд → в Самарка́нде, Бухара́ → в Бухаре́, Москва́ → в Москве́."
+     },
+     {
+      "table": {
+       "head": [
+        "Oxiri",
+        "Qayerda?",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "undosh",
+         "-е qo'shiladi",
+         "банк → [в] ба́нк{е}"
+        ],
+        [
+         "-а, -я",
+         "-е bo'ladi",
+         "ко́мната → [в] ко́мнат{е}, ку́хня → [на] ку́хн{е}"
+        ],
+        [
+         "-о",
+         "-е bo'ladi",
+         "письмо́ → [в] письм{е́}"
+        ],
+        [
+         "-ия, -ие",
+         "-ии bo'ladi",
+         "Росси́я → [в] Росси́{и}, совеща́ние → [на] совеща́ни{и}"
+        ],
+        [
+         "-ь (она́)",
+         "-и bo'ladi",
+         "пло́щадь → [на] пло́щад{и}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Кафе́ va метро́ hech qachon o'zgarmaydi: в кафе́, в метро́. Ры́нок so'zida о tushib qoladi: на ры́нке. Стол va эта́ж da urg'u oxiriga o'tadi: на столе́, на этаже́."
+     },
+     {
+      "daftar": "-{е}: в ба́нк{е}, в шко́л{е} | -{и}: в Росси́{и}, на совеща́ни{и}, на пло́щад{и}"
+     }
+    ]
+   },
+   {
+    "title": "в yoki на?",
+    "blocks": [
+     {
+      "p": "В: biror narsaning ichida. На: ustida, ochiq joyda yoki ish va tadbirda. Shuning uchun bitta stol bilan ikkalasi ham bo'ladi: в столе́ (tortmasida), на столе́ (ustida). “Ichida”, “ustida” uchun boshqa so'z qidirmang, в va на ning o'zi yetadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Qachon",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "в: xona, bino",
+         "[в] ко́мнате, [в] ба́нке, [в] больни́це"
+        ],
+        [
+         "в: shahar, mamlakat",
+         "[в] го́роде, [в] Ташке́нте, [в] Узбекиста́не"
+        ],
+        [
+         "в: narsaning ichi",
+         "[в] су́мке, [в] маши́не"
+        ],
+        [
+         "на: ustida",
+         "[на] столе́"
+        ],
+        [
+         "на: ochiq joy",
+         "[на] у́лице, [на] пло́щади, [на] ры́нке"
+        ],
+        [
+         "на: ish, tadbir",
+         "[на] рабо́те, [на] встре́че, [на] совеща́нии"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ikki so'zni shundayligicha yodlang: ку́хня xona bo'lsa ham на ку́хне, парк ochiq joy bo'lsa ham в па́рке. Yangi joy nomini ham birdan в yoki на bilan yozib oling."
+     },
+     {
+      "daftar": "ichida → [в] | ustida, ochiq joy, tadbir → [на] | на рабо́те, на ку́хне, в па́рке"
+     }
+    ]
+   },
+   {
+    "title": "Uyda va yana uch ibora",
+    "blocks": [
+     {
+      "p": "“Uyda” bitta so'z: до́ма. Unga в ham, на ham kerak emas. В до́ме esa “binoning ichida” degani. Ikki so'z -е o'rniga urg'uli -у́ oladi: шкаф va сад. “Birinchi qavatda” esa hozircha tayyor ibora."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я до́ма.",
+         "Men uydaman."
+        ],
+        [
+         "Докуме́нты [в] шкаф{у́}.",
+         "Hujjatlar shkafda."
+        ],
+        [
+         "Де́душка [в] сад{у́}.",
+         "Buvam bog'da."
+        ],
+        [
+         "О́фис [на] пе́рвом этаже́.",
+         "Ofis birinchi qavatda."
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "до́ма (в va на siz) | в шкаф{у́}, в сад{у́} | на пе́рвом этаже́"
+     }
+    ]
+   },
+   {
+    "title": "Qayerdasiz? Qayerda yashaysiz?",
+    "blocks": [
+     {
+      "p": "Uchta savol yetadi: qayerdasiz, qayerda yashaysiz, qayerda ishlaysiz. Hammasi Где bilan boshlanadi. Joy javobning oxirida turadi, qisqa javobga uning o'zi ham kifoya: На рабо́те. Do'stdan so'rasangiz, fe'l oxiri almashadi: Где ты живёшь? Где ты рабо́таешь?"
+     },
+     {
+      "table": {
+       "head": [
+        "Savol",
+        "Javob"
+       ],
+       "rows": [
+        [
+         "Где вы сейча́с? (Hozir qayerdasiz?)",
+         "Я [на] рабо́т{е}."
+        ],
+        [
+         "Ты где? (Qayerdasan?)",
+         "Я до́ма."
+        ],
+        [
+         "Где вы живёте? (Qayerda yashaysiz?)",
+         "Я живу́ [в] Ташке́нт{е}."
+        ],
+        [
+         "Где вы рабо́таете? (Qayerda ishlaysiz?)",
+         "Я рабо́таю [в] ба́нк{е}."
+        ],
+        [
+         "Где ключ? (Kalit qayerda?)",
+         "Он [на] стол{е́}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Inkorda не joydan oldin turadi: Я не в о́фисе, я до́ма. Я из Ташке́нта (toshkentdanman) bilan adashtirmang: u qayerdan ekaningizni, Я живу́ в Ташке́нте esa hozir qayerda yashashingizni bildiradi."
+     },
+     {
+      "daftar": "Где вы живёте? → Я живу́ [в] Ташке́нт{е}. | Я [не] в о́фисе, я до́ма."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Ты где?",
+        "uz": "Salom! Qayerdasan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Я на рабо́те. А ты?",
+        "uz": "Salom! Ishdaman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А я в кафе́, обе́даю. Тиму́р то́же в о́фисе?",
+        "uz": "Men esa kafedaman, tushlik qilyapman. Timur ham ofisdami?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, он сейча́с на встре́че.",
+        "uz": "Yo'q, u hozir uchrashuvda."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Поня́тно. А ве́чером ты до́ма?",
+        "uz": "Tushunarli. Kechqurun uydamisan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, ве́чером я до́ма.",
+        "uz": "Ha, kechqurun uydaman."
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Извини́те, где докуме́нты?",
+        "uz": "Kechirasiz, hujjatlar qayerda?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Они́ в шкафу́.",
+        "uz": "Ular shkafda."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А ключ?",
+        "uz": "Kalit-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ключ на столе́. А где Тиму́р?",
+        "uz": "Kalit stol ustida. Timur qayerda?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Он на совеща́нии, на пе́рвом этаже́.",
+        "uz": "U majlisda, birinchi qavatda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно, спаси́бо!",
+        "uz": "Tushunarli, rahmat!"
+       }
+      ],
+      "title": "Ofisda: qayerda?"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Дми́трий",
+        "ru": "Где вы живёте?",
+        "uz": "Qayerda yashaysiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я живу́ в Ташке́нте. А вы?",
+        "uz": "Toshkentda yashayman. Siz-chi?"
+       },
+       {
+        "who": "Дми́трий",
+        "ru": "А я живу́ в Росси́и, в Москве́. Где вы рабо́таете?",
+        "uz": "Men esa Rossiyada, Moskvada yashayman. Qayerda ishlaysiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я рабо́таю в ба́нке, я анали́тик. А вы?",
+        "uz": "Bankda ishlayman, analitikman. Siz-chi?"
+       },
+       {
+        "who": "Дми́трий",
+        "ru": "Я врач, рабо́таю в больни́це.",
+        "uz": "Men shifokorman, kasalxonada ishlayman."
+       },
+       {
+        "who": "Siz",
+        "ru": "О́чень прия́тно!",
+        "uz": "Tanishganimdan xursandman!"
+       }
+      ],
+      "title": "Yangi tanish bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Aytishdan oldin ikki narsani tekshiring: oldida в yoki на bormi, oxiri o'zgardimi?"
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я в рабо́те.",
+         "Я на рабо́те.",
+         "ish joyi haqida doim на"
+        ],
+        [
+         "Я живу́ Ташке́нт.",
+         "Я живу́ в Ташке́нте.",
+         "“-da” tushib qolgan: в va -е kerak"
+        ],
+        [
+         "Сын в шко́ла.",
+         "Сын в шко́ле.",
+         "в bor, lekin oxiri o'zgarmagan"
+        ],
+        [
+         "Он на до́ме.",
+         "Он до́ма.",
+         "“uyda” bitta so'z, на до́ме esa “bino ustida”"
+        ],
+        [
+         "Брат в Росси́е.",
+         "Брат в Росси́и.",
+         "-ия bilan tugasa, oxiri -ии"
+        ],
+        [
+         "Ма́ма в ры́нке.",
+         "Ма́ма на ры́нке.",
+         "bozor ochiq joy: на"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Shaharda",
+  "Uyda",
+  "Ish va mamlakat"
+ ],
+ "words": [
+  {
+   "ru": "го́род",
+   "uz": "shahar",
+   "g": "m",
+   "form": "[в] го́род{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Мы живём [в] го́род{е}.",
+    "uz": "Biz shaharda yashaymiz."
+   }
+  },
+  {
+   "ru": "у́лица",
+   "uz": "ko'cha",
+   "g": "f",
+   "form": "[на] у́лиц{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Маши́на [на] у́лиц{е}.",
+    "uz": "Mashina ko'chada."
+   }
+  },
+  {
+   "ru": "пло́щадь",
+   "uz": "maydon",
+   "g": "f",
+   "form": "[на] пло́щад{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Наш банк [на] пло́щад{и}.",
+    "uz": "Bankimiz maydonda."
+   }
+  },
+  {
+   "ru": "ры́нок",
+   "uz": "bozor",
+   "g": "m",
+   "form": "[на] ры́нк{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Ба́бушка [на] ры́нк{е}.",
+    "uz": "Buvim bozorda."
+   }
+  },
+  {
+   "ru": "парк",
+   "uz": "park, xiyobon",
+   "g": "m",
+   "form": "[в] па́рк{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Они́ отдыха́ют [в] па́рк{е}.",
+    "uz": "Ular parkda dam olishyapti."
+   }
+  },
+  {
+   "ru": "шко́ла",
+   "uz": "maktab",
+   "g": "f",
+   "form": "[в] шко́л{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Моя́ сестра́ рабо́тает [в] шко́л{е}.",
+    "uz": "Opam maktabda ishlaydi."
+   }
+  },
+  {
+   "ru": "больни́ца",
+   "uz": "kasalxona",
+   "g": "f",
+   "form": "[в] больни́ц{е}",
+   "set": 1,
+   "ex": {
+    "ru": "Врач сейча́с [в] больни́ц{е}.",
+    "uz": "Shifokor hozir kasalxonada."
+   }
+  },
+  {
+   "ru": "кафе́",
+   "uz": "kafe",
+   "g": "n",
+   "form": "[в] кафе́",
+   "set": 1,
+   "ex": {
+    "ru": "Мы ча́сто обе́даем [в] кафе́.",
+    "uz": "Biz ko'pincha kafeda tushlik qilamiz."
+   }
+  },
+  {
+   "ru": "кварти́ра",
+   "uz": "kvartira",
+   "g": "f",
+   "form": "[в] кварти́р{е}",
+   "set": 2,
+   "ex": {
+    "ru": "Са́ша живёт [в] кварти́р{е}.",
+    "uz": "Sasha kvartirada yashaydi."
+   }
+  },
+  {
+   "ru": "ко́мната",
+   "uz": "xona",
+   "g": "f",
+   "form": "[в] ко́мнат{е}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой компью́тер [в] ко́мнат{е}.",
+    "uz": "Kompyuterim xonada."
+   }
+  },
+  {
+   "ru": "ку́хня",
+   "uz": "oshxona",
+   "g": "f",
+   "form": "[на] ку́хн{е}",
+   "set": 2,
+   "ex": {
+    "ru": "Ма́ма [на] ку́хн{е}.",
+    "uz": "Onam oshxonada."
+   }
+  },
+  {
+   "ru": "шкаф",
+   "uz": "shkaf",
+   "g": "m",
+   "form": "[в] шкаф{у́}",
+   "set": 2,
+   "ex": {
+    "ru": "Твоя́ су́мка [в] шкаф{у́}.",
+    "uz": "Sumkang shkafda."
+   }
+  },
+  {
+   "ru": "сад",
+   "uz": "bog'",
+   "g": "m",
+   "form": "[в] сад{у́}",
+   "set": 2,
+   "ex": {
+    "ru": "Ве́чером мы [в] сад{у́}.",
+    "uz": "Kechqurun biz bog'da bo'lamiz."
+   }
+  },
+  {
+   "ru": "эта́ж",
+   "uz": "qavat",
+   "g": "m",
+   "form": "[на] этаж{е́}",
+   "set": 2,
+   "ex": {
+    "ru": "Мы живём [на] пе́рвом этаж{е́}.",
+    "uz": "Biz birinchi qavatda yashaymiz."
+   }
+  },
+  {
+   "ru": "встре́ча",
+   "uz": "uchrashuv",
+   "g": "f",
+   "form": "[на] встре́ч{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, я [на] встре́ч{е}.",
+    "uz": "Kechirasiz, uchrashuvdaman."
+   }
+  },
+  {
+   "ru": "совеща́ние",
+   "uz": "majlis (ishda)",
+   "g": "n",
+   "form": "[на] совеща́ни{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Дире́ктор [на] совеща́ни{и}.",
+    "uz": "Direktor majlisda."
+   }
+  },
+  {
+   "ru": "Росси́я",
+   "uz": "Rossiya",
+   "g": "f",
+   "form": "[в] Росси́{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Мой дя́дя живёт [в] Росси́{и}.",
+    "uz": "Amakim Rossiyada yashaydi."
+   }
+  },
+  {
+   "ru": "Узбекиста́н",
+   "uz": "O'zbekiston",
+   "g": "m",
+   "form": "[в] Узбекиста́н{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Мы живём [в] Узбекиста́н{е}.",
+    "uz": "Biz O'zbekistonda yashaymiz."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos shaklni tanlang",
+   "desc": "Oldida в yoki на bormi, oxiri to'g'rimi? Ikkalasini tekshiring.",
+   "items": [
+    {
+     "q": "Я сейча́с ___. (ishda)",
+     "opts": [
+      "в рабо́те",
+      "на рабо́та",
+      "на рабо́те"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Ish joyi bilan на, oxiri -е: на рабо́те."
+    },
+    {
+     "q": "Мой брат живёт ___.",
+     "opts": [
+      "в Росси́и",
+      "в Росси́е",
+      "в Росси́я"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "-ия bilan tugagan so'z -ии bo'ladi: в Росси́и."
+    },
+    {
+     "q": "Ве́чером я ___. (uyda)",
+     "opts": [
+      "на до́ме",
+      "до́ма",
+      "до́ме"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "“Uyda” bitta so'z: до́ма."
+    },
+    {
+     "q": "О́льга ___. (ko'chada)",
+     "opts": [
+      "в у́лица",
+      "на у́лица",
+      "на у́лице"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Ko'cha ochiq joy: на у́лице."
+    },
+    {
+     "q": "Докуме́нты ___. (shkafda)",
+     "opts": [
+      "в шкафу́",
+      "в шкаф",
+      "в шка́фе"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Шкаф urg'uli -у́ oladi: в шкафу́."
+    },
+    {
+     "q": "Где вы рабо́таете? Я рабо́таю ___.",
+     "opts": [
+      "больни́ца",
+      "в больни́це",
+      "в больни́ца"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "В ham, -е ham kerak: в больни́це."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harfni yozing.",
+   "items": [
+    {
+     "q": "Я живу́ в Ташке́нт___.",
+     "uz": "Men Toshkentda yashayman.",
+     "a": "е",
+     "full": "Я живу́ в Ташке́нте.",
+     "th": 1,
+     "why": "Undoshdan keyin -е qo'shiladi."
+    },
+    {
+     "q": "Тиму́р на совеща́ни___.",
+     "uz": "Timur majlisda.",
+     "a": "и",
+     "full": "Тиму́р на совеща́нии.",
+     "th": 1,
+     "why": "-ие bilan tugagan so'z -ии bo'ladi."
+    },
+    {
+     "q": "Моя́ сестра́ рабо́тает в шко́л___.",
+     "uz": "Opam maktabda ishlaydi.",
+     "a": "е",
+     "full": "Моя́ сестра́ рабо́тает в шко́ле.",
+     "th": 1,
+     "why": "-а o'rniga -е: шко́ла → в шко́ле."
+    },
+    {
+     "q": "Мы на пло́щад___.",
+     "uz": "Biz maydondamiz.",
+     "a": "и",
+     "full": "Мы на пло́щади.",
+     "th": 1,
+     "why": "Пло́щадь: она́, -ь o'rniga -и."
+    },
+    {
+     "q": "Ключ на стол___.",
+     "uz": "Kalit stol ustida.",
+     "a": "е",
+     "full": "Ключ на столе́.",
+     "th": 1,
+     "why": "Undoshdan keyin -е, urg'u ham oxiriga o'tadi: на столе́."
+    },
+    {
+     "q": "Де́душка в сад___.",
+     "uz": "Buvam bog'da.",
+     "a": "у",
+     "full": "Де́душка в саду́.",
+     "th": 3,
+     "why": "Сад va шкаф urg'uli -у́ oladi: в саду́."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Olga hozir majlisda.",
+     "a": "О́льга сейча́с на совеща́нии.",
+     "alt": [
+      "Сейча́с О́льга на совеща́нии.",
+      "О́льга на совеща́нии сейча́с."
+     ],
+     "extra": [
+      "в"
+     ],
+     "th": 2,
+     "why": "Tadbir bilan на: на совеща́нии."
+    },
+    {
+     "uz": "Siz qayerda yashaysiz?",
+     "a": "Где вы живёте?",
+     "alt": [
+      "Вы где живёте?",
+      "Где живёте вы?"
+     ],
+     "extra": [
+      "живу́"
+     ],
+     "th": 4,
+     "why": "Вы bilan живёте, я bilan живу́."
+    },
+    {
+     "uz": "Men ofisda emasman, uydaman.",
+     "a": "Я не в о́фисе, я до́ма.",
+     "alt": [
+      "Я до́ма, я не в о́фисе."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 4,
+     "why": "Не joydan oldin turadi, нет esa “yo'q” degani."
+    },
+    {
+     "uz": "Onam bozorda, otam esa uyda.",
+     "a": "Ма́ма на ры́нке, а па́па до́ма.",
+     "alt": [
+      "Па́па до́ма, а ма́ма на ры́нке."
+     ],
+     "extra": [
+      "в"
+     ],
+     "th": 3,
+     "why": "Bozor bilan на, до́ма oldida esa hech narsa yo'q."
+    },
+    {
+     "uz": "Kechqurun biz bog'da dam olamiz.",
+     "a": "Ве́чером мы отдыха́ем в саду́.",
+     "alt": [
+      "Мы ве́чером отдыха́ем в саду́.",
+      "Мы отдыха́ем ве́чером в саду́.",
+      "Мы отдыха́ем в саду́ ве́чером.",
+      "Ве́чером в саду́ мы отдыха́ем.",
+      "Ве́чером мы в саду́ отдыха́ем."
+     ],
+     "extra": [
+      "на"
+     ],
+     "th": 3,
+     "why": "Bog' bilan в, oxiri -у́: в саду́."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Извини́те, я сейча́с на встре́че.",
+     "uz": "Kechirasiz, hozir uchrashuvdaman.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Мой брат живёт в Москве́.",
+     "uz": "Akam Moskvada yashaydi.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Твой телефо́н в маши́не.",
+     "uz": "Telefoning mashinada.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Мы обе́даем в кафе́.",
+     "uz": "Biz kafeda tushlik qilyapmiz.",
+     "alt": [],
+     "th": 1
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men ishdaman.",
+     "a": "Я на рабо́те.",
+     "alt": [
+      "На рабо́те.",
+      "Я сейча́с на рабо́те."
+     ],
+     "th": 2,
+     "why": "Ish joyi bilan doim на."
+    },
+    {
+     "uz": "Qayerda ishlaysiz? (yangi tanishga, “siz”)",
+     "a": "Где вы рабо́таете?",
+     "alt": [
+      "А где вы рабо́таете?",
+      "Вы где рабо́таете?",
+      "А вы где рабо́таете?",
+      "Где рабо́таете?"
+     ],
+     "th": 4,
+     "why": "Где boshida, вы bilan рабо́таете."
+    },
+    {
+     "uz": "Men Toshkentda yashayman.",
+     "a": "Я живу́ в Ташке́нте.",
+     "alt": [
+      "Живу́ в Ташке́нте.",
+      "Я в Ташке́нте живу́.",
+      "Я прожива́ю в Ташке́нте."
+     ],
+     "th": 4,
+     "why": "Shahar bilan в, oxiri -е."
+    },
+    {
+     "uz": "Hujjatlar shkafda.",
+     "a": "Докуме́нты в шкафу́.",
+     "alt": [
+      "Докуме́нты лежа́т в шкафу́.",
+      "Докуме́нты в шкафу́ лежа́т."
+     ],
+     "th": 3,
+     "why": "Шкаф → в шкафу́. “Yotibdi” degan so'z (лежа́т) shart emas."
+    },
+    {
+     "uz": "Kechirasiz, Timur qayerda?",
+     "a": "Извини́те, где Тиму́р?",
+     "alt": [
+      "Извини́те, а где Тиму́р?",
+      "Извини́те, Тиму́р где?",
+      "Извини́те, где сейча́с Тиму́р?",
+      "Прости́те, где Тиму́р?",
+      "Извини́, где Тиму́р?",
+      "Извини́те, а Тиму́р где?"
+     ],
+     "th": 4,
+     "why": "Где dan keyin darrov ism, boshqa so'z kerak emas."
+    },
+    {
+     "uz": "Opam Rossiyada yashaydi va kasalxonada ishlaydi.",
+     "a": "Моя́ сестра́ живёт в Росси́и и рабо́тает в больни́це.",
+     "alt": [
+      "Сестра́ живёт в Росси́и и рабо́тает в больни́це.",
+      "Моя́ сестра́ живёт в Росси́и, рабо́тает в больни́це.",
+      "Моя́ сестра́ живёт в Росси́и, она́ рабо́тает в больни́це.",
+      "Моя́ сестра́ живёт в Росси́и и она́ рабо́тает в больни́це.",
+      "Моя́ ста́ршая сестра́ живёт в Росси́и и рабо́тает в больни́це."
+     ],
+     "th": 1,
+     "why": "Росси́я → в Росси́и, больни́ца → в больни́це."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я рабо́таю.",
+     "uz": "Men ishlayman.",
+     "add": "nima qilasiz?",
+     "alt": [
+      "Рабо́таю."
+     ]
+    },
+    {
+     "ru": "Я рабо́таю в ба́нке.",
+     "uz": "Men bankda ishlayman.",
+     "add": "qayerda? (bank)",
+     "alt": [
+      "Рабо́таю в ба́нке.",
+      "Я в ба́нке рабо́таю."
+     ]
+    },
+    {
+     "ru": "Я живу́ в Ташке́нте и рабо́таю в ба́нке.",
+     "uz": "Toshkentda yashayman va bankda ishlayman.",
+     "add": "boshiga: Toshkentda yashaysiz",
+     "alt": [
+      "Живу́ в Ташке́нте и рабо́таю в ба́нке.",
+      "Я живу́ в Ташке́нте, рабо́таю в ба́нке.",
+      "Я живу́ в Ташке́нте, я рабо́таю в ба́нке."
+     ]
+    },
+    {
+     "ru": "Я живу́ в Ташке́нте и рабо́таю в ба́нке, а мой брат живёт в Москве́.",
+     "uz": "Toshkentda yashayman va bankda ishlayman, akam esa Moskvada yashaydi.",
+     "add": "akangiz esa Moskvada yashaydi",
+     "alt": [
+      "Живу́ в Ташке́нте и рабо́таю в ба́нке, а мой брат живёт в Москве́.",
+      "Я живу́ в Ташке́нте и рабо́таю в ба́нке, а брат живёт в Москве́.",
+      "Я живу́ в Ташке́нте, рабо́таю в ба́нке, а мой брат живёт в Москве́.",
+      "Я живу́ в Ташке́нте и рабо́таю в ба́нке, а мой брат в Москве́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я до́ма.",
+     "uz": "Men uydaman.",
+     "add": "qayerdasiz?",
+     "alt": [
+      "До́ма."
+     ]
+    },
+    {
+     "ru": "Я не до́ма.",
+     "uz": "Men uyda emasman.",
+     "add": "inkor qiling (не)",
+     "alt": [
+      "Не до́ма."
+     ]
+    },
+    {
+     "ru": "Я не до́ма, я на рабо́те.",
+     "uz": "Uyda emasman, ishdaman.",
+     "add": "unda qayerdasiz? (ish)",
+     "alt": [
+      "Не до́ма, я на рабо́те.",
+      "Я не до́ма, а на рабо́те."
+     ]
+    },
+    {
+     "ru": "Извини́те, я сейча́с не до́ма, я на рабо́те.",
+     "uz": "Kechirasiz, hozir uyda emasman, ishdaman.",
+     "add": "kechirim so'rang va “hozir” qo'shing",
+     "alt": [
+      "Извини́те, сейча́с я не до́ма, я на рабо́те.",
+      "Извини́те, я не до́ма сейча́с, я на рабо́те.",
+      "Извини́те, я сейча́с не до́ма, а на рабо́те.",
+      "Извини́те, я не до́ма, я сейча́с на рабо́те.",
+      "Извини́, я сейча́с не до́ма, я на рабо́те."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Где вы живёте?",
+   "uz": "Qaysi shaharda yashaysiz?",
+   "frame": "Я живу́ ___.",
+   "hints": [
+    "в Ташке́нте",
+    "в Самарка́нде",
+    "в Бухаре́",
+    "в Узбекиста́не"
+   ],
+   "must": [
+    "живу"
+   ]
+  },
+  {
+   "ask": "Где вы рабо́таете?",
+   "uz": "Qayerda ishlaysiz? Haqiqiy joyingizni ayting.",
+   "frame": "Я рабо́таю ___.",
+   "hints": [
+    "в о́фисе",
+    "в ба́нке",
+    "в шко́ле",
+    "до́ма"
+   ],
+   "must": [
+    "работаю"
+   ]
+  },
+  {
+   "ask": "Где вы сейча́с?",
+   "uz": "Hozir qayerdasiz?",
+   "frame": "Сейча́с я ___.",
+   "hints": [
+    "до́ма",
+    "на рабо́те",
+    "в кафе́",
+    "в маши́не"
+   ],
+   "must": [
+    "сейчас",
+    "я"
+   ]
+  },
+  {
+   "ask": "Где ваш телефо́н?",
+   "uz": "Telefoningiz qayerda turibdi?",
+   "frame": "Мой телефо́н ___.",
+   "hints": [
+    "на столе́",
+    "в су́мке",
+    "в ко́мнате",
+    "здесь"
+   ],
+   "must": [
+    "телефон"
+   ]
+  },
+  {
+   "ask": "Где сейча́с ва́ша семья́?",
+   "uz": "Oilangiz hozir qayerda? Bir yoki ikki kishi haqida ayting.",
+   "frame": "Сейча́с ___.",
+   "hints": [
+    "ма́ма до́ма, а па́па на рабо́те",
+    "моя́ семья́ до́ма",
+    "мой сын в шко́ле",
+    "жена́ на ку́хне, а сын в ко́мнате"
+   ],
+   "must": [
+    "сейчас"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Olga telefon qildi. Siz ofisdasiz, u esa shaharda. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofisdagi xodim.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Алло́! До́брый день! Где вы сейча́с?",
+     "botUz": "Allo! Xayrli kun! Hozir qayerdasiz?",
+     "task": "Salom bering va ishda ekaningizni ayting.",
+     "a": "До́брый день! Я на рабо́те.",
+     "alt": [
+      "Я на рабо́те.",
+      "На рабо́те.",
+      "Я сейча́с на рабо́те.",
+      "Я в о́фисе.",
+      "В о́фисе.",
+      "До́брый день! Я в о́фисе.",
+      "До́брый день! Я сейча́с на рабо́те.",
+      "Здра́вствуйте! Я на рабо́те.",
+      "Здра́вствуйте! Я в о́фисе.",
+      "До́брый день, О́льга! Я на рабо́те.",
+      "Я на рабо́те, в о́фисе."
+     ],
+     "keys": [
+      "работе|офисе"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А Тиму́р то́же в о́фисе?",
+     "botUz": "Zo'r! Timur ham ofisdami?",
+     "task": "Yo'q deng: Timur hozir majlisda.",
+     "a": "Нет, он на совеща́нии.",
+     "alt": [
+      "На совеща́нии.",
+      "Нет, на совеща́нии.",
+      "Он на совеща́нии.",
+      "Нет, он сейча́с на совеща́нии.",
+      "Он сейча́с на совеща́нии.",
+      "Нет, Тиму́р на совеща́нии.",
+      "Тиму́р на совеща́нии.",
+      "Нет, сейча́с он на совеща́нии.",
+      "Нет, он на встре́че.",
+      "Он на встре́че.",
+      "Нет, он не в о́фисе, он на совеща́нии."
+     ],
+     "keys": [
+      "совещании|встрече"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А где докуме́нты?",
+     "botUz": "Tushunarli. Hujjatlar qayerda?",
+     "task": "Hujjatlar shkafda ekanini ayting.",
+     "a": "Они́ в шкафу́.",
+     "alt": [
+      "В шкафу́.",
+      "Докуме́нты в шкафу́.",
+      "Они́ здесь, в шкафу́.",
+      "Докуме́нты здесь, в шкафу́.",
+      "Здесь, в шкафу́.",
+      "Они́ в о́фисе, в шкафу́.",
+      "Они́ лежа́т в шкафу́.",
+      "Докуме́нты лежа́т в шкафу́."
+     ],
+     "keys": [
+      "шкафу"
+     ]
+    },
+    {
+     "bot": "А ключ? Он то́же в шкафу́?",
+     "botUz": "Kalit-chi? U ham shkafdami?",
+     "task": "Yo'q deng: kalit stol ustida.",
+     "a": "Нет, он на столе́.",
+     "alt": [
+      "На столе́.",
+      "Нет, на столе́.",
+      "Он на столе́.",
+      "Ключ на столе́.",
+      "Нет, ключ на столе́.",
+      "Нет, он здесь, на столе́.",
+      "Нет, он не в шкафу́, он на столе́.",
+      "Нет, он лежи́т на столе́."
+     ],
+     "keys": [
+      "столе"
+     ]
+    },
+    {
+     "bot": "Большо́е спаси́бо!",
+     "botUz": "Katta rahmat!",
+     "task": "Rahmatga javob bering va xayrlashing.",
+     "a": "Не́ за что! До встре́чи!",
+     "alt": [
+      "Пожа́луйста!",
+      "Не́ за что!",
+      "До встре́чи!",
+      "До свида́ния!",
+      "До за́втра!",
+      "Пожа́луйста! До свида́ния!",
+      "Пожа́луйста! До встре́чи!",
+      "Не́ за что! До свида́ния!",
+      "Не́ за что! До за́втра!",
+      "Пожа́луйста, О́льга! До встре́чи!",
+      "Хоро́шего дня!",
+      "Не́ за что! Хоро́шего дня!",
+      "Всего́ до́брого!"
+     ],
+     "keys": [
+      "за что|пожалуйста|встречи|свидания|завтра|дня|доброго"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Samarqand, kafe. Yoningizda Moskvadan kelgan mehmon Dmitriy o'tiribdi. Siz Toshkentda yashaysiz, bankda ishlaysiz. “Siz”da gaplashasiz.",
+   "you": "Siz: Toshkentdan kelgan bank xodimi.",
+   "bot": "Дми́трий, yangi tanish",
+   "turns": [
+    {
+     "bot": "О́чень прия́тно! Я живу́ в Москве́. А вы где живёте?",
+     "botUz": "Tanishganimdan xursandman! Men Moskvada yashayman. Siz qayerda yashaysiz?",
+     "task": "Toshkentda yashashingizni ayting.",
+     "a": "Я живу́ в Ташке́нте.",
+     "alt": [
+      "В Ташке́нте.",
+      "Живу́ в Ташке́нте.",
+      "А я живу́ в Ташке́нте.",
+      "А я в Ташке́нте.",
+      "Я в Ташке́нте.",
+      "О́чень прия́тно! Я живу́ в Ташке́нте.",
+      "О́чень прия́тно! А я живу́ в Ташке́нте.",
+      "Я живу́ в Узбекиста́не, в Ташке́нте.",
+      "В Узбекиста́не, в Ташке́нте.",
+      "Я из Ташке́нта."
+     ],
+     "keys": [
+      "ташкент"
+     ]
+    },
+    {
+     "bot": "Поня́тно! А где вы рабо́таете?",
+     "botUz": "Tushunarli! Qayerda ishlaysiz?",
+     "task": "Bankda ishlashingizni ayting.",
+     "a": "Я рабо́таю в ба́нке.",
+     "alt": [
+      "В ба́нке.",
+      "Рабо́таю в ба́нке.",
+      "Я рабо́таю в ба́нке, в Ташке́нте.",
+      "В ба́нке, в Ташке́нте.",
+      "Я анали́тик, рабо́таю в ба́нке.",
+      "Я анали́тик, я рабо́таю в ба́нке.",
+      "Я рабо́таю в ба́нке, я анали́тик."
+     ],
+     "keys": [
+      "банке"
+     ]
+    },
+    {
+     "bot": "А я врач. Моя́ жена́ то́же врач.",
+     "botUz": "Men esa shifokorman. Xotinim ham shifokor.",
+     "task": "Xotini qayerda ishlashini so'rang.",
+     "a": "А где она́ рабо́тает?",
+     "alt": [
+      "Где она́ рабо́тает?",
+      "А где рабо́тает ва́ша жена́?",
+      "Где рабо́тает ва́ша жена́?",
+      "А где ва́ша жена́ рабо́тает?",
+      "Где ва́ша жена́ рабо́тает?",
+      "А она́ где рабо́тает?",
+      "Она́ где рабо́тает?",
+      "О́чень прия́тно! А где она́ рабо́тает?",
+      "Поня́тно. А где она́ рабо́тает?"
+     ],
+     "keys": [
+      "где"
+     ]
+    },
+    {
+     "bot": "Она́ рабо́тает в больни́це. А где сейча́с ва́ша семья́?",
+     "botUz": "U kasalxonada ishlaydi. Oilangiz hozir qayerda?",
+     "task": "Oilangiz uyda ekanini ayting.",
+     "a": "Моя́ семья́ до́ма.",
+     "alt": [
+      "До́ма.",
+      "Они́ до́ма.",
+      "Она́ до́ма.",
+      "Семья́ до́ма.",
+      "Моя́ семья́ сейча́с до́ма.",
+      "Сейча́с моя́ семья́ до́ма.",
+      "До́ма, в Ташке́нте.",
+      "Они́ до́ма, в Ташке́нте.",
+      "Моя́ семья́ до́ма, в Ташке́нте.",
+      "Моя́ семья́ в Ташке́нте, до́ма.",
+      "Моя́ семья́ в Ташке́нте.",
+      "В Ташке́нте."
+     ],
+     "keys": [
+      "дома|ташкенте"
+     ]
+    },
+    {
+     "bot": "Хорошо́! Извини́те, а где здесь ры́нок?",
+     "botUz": "Yaxshi! Kechirasiz, bu yerda bozor qayerda?",
+     "task": "Bozor maydonda ekanini ayting.",
+     "a": "Ры́нок на пло́щади.",
+     "alt": [
+      "На пло́щади.",
+      "Он на пло́щади.",
+      "Ры́нок там, на пло́щади.",
+      "Он там, на пло́щади.",
+      "Там, на пло́щади.",
+      "Ры́нок здесь, на пло́щади.",
+      "Здесь, на пло́щади.",
+      "Он здесь, на пло́щади."
+     ],
+     "keys": [
+      "площади"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "O'zingiz haqingizda ayting: qayerda yashaysiz, qayerda ishlaysiz, hozir kim va nima qayerda. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingizni va qayerda yashashingizni ayting",
+   "Kasbingiz va qayerda ishlashingiz",
+   "Hozir siz qayerdasiz, hamkasbingiz qayerda",
+   "Ikki narsa qayerda (hujjat, telefon, kalit)",
+   "Oilangiz qayerda, kechqurun siz qayerdasiz",
+   "Suhbatdoshdan so'rang: Где вы живёте?"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я живу́ [в] Ташке́нт{е}. Я анали́тик, рабо́таю [в] ба́нк{е}. Сейча́с я [на] рабо́т{е}, а мой колле́га Тиму́р [на] совеща́ни{и}. Докуме́нты [на] стол{е́}, а телефо́н [в] су́мк{е}. Моя́ ма́ма до́ма, а па́па [на] ры́нк{е}. Мой брат живёт [в] Росси́{и}, [в] Москв{е́}. Ве́чером я до́ма. А вы? Где вы живёте?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam. Toshkentda yashayman. Men analitikman, bankda ishlayman. Hozir ishdaman, hamkasbim Timur esa majlisda. Hujjatlar stol ustida, telefon esa sumkada. Onam uyda, otam esa bozorda. Akam Rossiyada, Moskvada yashaydi. Kechqurun uydaman. Siz-chi? Qayerda yashaysiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Har joy oldida в yoki на bo'ldimi? Я живу́ в Ташке́нте.",
+   "Oxirini o'zgartirdingizmi? Банк emas, в ба́нке.",
+   "Ish bilan на dedingizmi? Я на рабо́те.",
+   "До́ма oldiga hech narsa qo'shmadingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Men ofisdaman” qanday bo'ladi?",
+   "opts": [
+    "Я в о́фисе.",
+    "Я в о́фис.",
+    "Я о́фисе.",
+    "Я есть о́фис."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "В va -е birga keladi, есть kerak emas."
+  },
+  {
+   "q": "“O'g'lim maktabda”:",
+   "opts": [
+    "Сын в шко́ла.",
+    "Сын шко́ле.",
+    "Сын в шко́ле.",
+    "Сын в шко́ли."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Шко́ла: -а o'rniga -е."
+  },
+  {
+   "q": "“Akam Rossiyada yashaydi”:",
+   "opts": [
+    "Брат живёт в Росси́е.",
+    "Брат живёт в Росси́и.",
+    "Брат живёт в Росси́я.",
+    "Брат живёт Росси́и."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "-ия bilan tugagan so'z -ии bo'ladi."
+  },
+  {
+   "q": "Telefonda: “Men ishdaman”.",
+   "opts": [
+    "Я в рабо́те.",
+    "Я на рабо́та.",
+    "Я рабо́те.",
+    "Я на рабо́те."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Ish joyi bilan на: на рабо́те."
+  },
+  {
+   "q": "Где вы живёте? To'g'ri javobni toping.",
+   "opts": [
+    "Я живу́ Ташке́нт.",
+    "Я живу́ в Ташке́нте.",
+    "Я живу́ на Ташке́нте.",
+    "Я живу́ в Ташке́нт."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Shahar bilan в, oxiri -е."
+  },
+  {
+   "q": "“Men uydaman”:",
+   "opts": [
+    "Я до́ма.",
+    "Я на до́ме.",
+    "Я в до́ма.",
+    "Я на до́ма."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "До́ма oldiga в ham, на ham qo'yilmaydi."
+  },
+  {
+   "q": "“Onam bozorda”:",
+   "opts": [
+    "Ма́ма в ры́нок.",
+    "Ма́ма на ры́ноке.",
+    "Ма́ма на ры́нке.",
+    "Ма́ма на ры́нок."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Bozor bilan на, so'zdagi о tushib qoladi: на ры́нке."
+  },
+  {
+   "q": "Kalit stolning ustida. Nima deysiz?",
+   "opts": [
+    "Ключ в столе́.",
+    "Ключ на стол.",
+    "Ключ столе́.",
+    "Ключ на столе́."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Ustida = на, oxiri -е: на столе́."
+  },
+  {
+   "q": "Докуме́нты в столе́. Hujjatlar qayerda?",
+   "opts": [
+    "stol ustida",
+    "stol ichida, tortmasida",
+    "stol tagida",
+    "stol yonida"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "В = ichida, на = ustida."
+  },
+  {
+   "q": "Qaysi so'z на bilan aytiladi?",
+   "opts": [
+    "банк",
+    "больни́ца",
+    "ко́мната",
+    "у́лица"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Ko'cha ochiq joy: на у́лице. Qolganlari в bilan."
+  },
+  {
+   "q": "“Biz kafedamiz”:",
+   "opts": [
+    "Мы в кафе́.",
+    "Мы в кафи́.",
+    "Мы кафе́.",
+    "Мы в кафу́."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Кафе́ o'zgarmaydi, lekin в kerak."
+  },
+  {
+   "q": "“Hujjatlar shkafda”:",
+   "opts": [
+    "Докуме́нты в шкаф.",
+    "Докуме́нты в шка́фе.",
+    "Докуме́нты в шкафу́.",
+    "Докуме́нты шкафу́."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Шкаф va сад urg'uli -у́ oladi."
+  },
+  {
+   "q": "“Olga majlisda”:",
+   "opts": [
+    "О́льга на совеща́ние.",
+    "О́льга на совеща́нии.",
+    "О́льга на совеща́не.",
+    "О́льга совеща́нии."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "-ие bilan tugagan so'z -ии bo'ladi, tadbir bilan на."
+  },
+  {
+   "q": "Где вы рабо́таете? To'g'ri javobni toping.",
+   "opts": [
+    "Я рабо́таю в ба́нке.",
+    "Я рабо́таю банк.",
+    "Я рабо́таю в банк.",
+    "Я рабо́таю ба́нке."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "В va -е birga: в ба́нке."
+  },
+  {
+   "q": "“Telefon sumkada”:",
+   "opts": [
+    "Телефо́н в су́мка.",
+    "Телефо́н су́мке.",
+    "Телефо́н в су́мки.",
+    "Телефо́н в су́мке."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Су́мка: -а o'rniga -е."
+  },
+  {
+   "q": "“Onam oshxonada”:",
+   "opts": [
+    "Ма́ма на ку́хня.",
+    "Ма́ма ку́хне.",
+    "Ма́ма на ку́хне.",
+    "Ма́ма в ку́хня."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Tayyor yodlanadi: на ку́хне."
+  },
+  {
+   "q": "“Ofisda emasman, uydaman”:",
+   "opts": [
+    "Я нет в о́фисе, я до́ма.",
+    "Я не о́фисе, я до́ма.",
+    "Я не в о́фисе, я на до́ме.",
+    "Я не в о́фисе, я до́ма."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Не joydan oldin turadi, “uyda” = до́ма."
+  },
+  {
+   "q": "Oldingi dars. “Men ishlayapman, Sasha esa dam olyapti”: Я рабо́таю, ___ Са́ша отдыха́ет.",
+   "opts": [
+    "и́ли",
+    "а",
+    "то́же",
+    "пото́м"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "“Esa” = а: ikki kishini solishtiradi."
+  },
+  {
+   "q": "Oldingi dars. “Ertalab ishlayman” qanday bo'ladi?",
+   "opts": [
+    "Ве́чером я рабо́таю.",
+    "Днём я рабо́таю.",
+    "У́тром я рабо́таю.",
+    "Пото́м я рабо́таю."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Ertalab = у́тром."
+  },
+  {
+   "q": "Oldingi dars. “Tushunaman, lekin yomon gapiraman”:",
+   "opts": [
+    "Я понима́ю, но пло́хо говорю́.",
+    "Я понима́ю, и́ли пло́хо говорю́.",
+    "Я понима́ю, то́же пло́хо говорю́.",
+    "Я понима́ю, пото́м пло́хо говорю́."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "“Lekin” = но."
+  }
+ ]
+}
