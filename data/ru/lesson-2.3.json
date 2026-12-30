@@ -1,0 +1,1710 @@
+{
+ "id": "2.3",
+ "level": "2-bosqich",
+ "title": "Где? Когда́? Почему́?",
+ "uz": "Savol so'zlari va so'z tartibi",
+ "minutes": 45,
+ "goals": [
+  "Qayerda, qachon, nega, qancha deb so'raysiz",
+  "Savolda so'zlarni ruscha tartibda qo'yasiz",
+  "Savolga qisqa javob berasiz, sababini aytasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz hamkasb va do'stdan qayerda, qachon va nega deb so'raysiz. O'zingizga berilgan savolga esa qisqa va to'g'ri tartibda javob berasiz.",
+  "warm": [
+   {
+    "uz": "Siz ruscha gapirasizmi?",
+    "ru": "Вы говори́те по-ру́сски?"
+   },
+   {
+    "uz": "Olga shu yerda yashaydi.",
+    "ru": "О́льга живёт здесь."
+   },
+   {
+    "uz": "Timur tez-tez qo'ng'iroq qiladi.",
+    "ru": "Тиму́р ча́сто звони́т."
+   },
+   {
+    "uz": "Men xat yozyapman.",
+    "ru": "Я пишу́ письмо́."
+   },
+   {
+    "uz": "Ular o'zbekcha gapirishadi.",
+    "ru": "Они́ говоря́т по-узбе́кски."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Savol so'zi gap boshida",
+    "blocks": [
+     {
+      "p": "O'zbekchada savol so'zi harakatdan oldin keladi: “Siz qachon ishlaysiz?” Ruschada u gapning eng boshiga chiqadi: Когда́ вы рабо́таете?"
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Savol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Кто",
+         "Кто зна́ет?",
+         "Kim biladi?"
+        ],
+        [
+         "Что",
+         "Что вы де́лаете?",
+         "Nima qilyapsiz?"
+        ],
+        [
+         "Где",
+         "Где вы обе́даете?",
+         "Qayerda tushlik qilasiz?"
+        ],
+        [
+         "Куда́",
+         "Куда́ вы идёте?",
+         "Qayerga ketyapsiz?"
+        ],
+        [
+         "Когда́",
+         "Когда́ вы отдыха́ете?",
+         "Qachon dam olasiz?"
+        ],
+        [
+         "Как",
+         "Как он рабо́тает?",
+         "U qanday ishlaydi?"
+        ],
+        [
+         "Почему́",
+         "Почему́ вы не отвеча́ете?",
+         "Nega javob bermayapsiz?"
+        ],
+        [
+         "Заче́м",
+         "Заче́м вы э́то чита́ете?",
+         "Buni nima maqsadda o'qiyapsiz?"
+        ],
+        [
+         "Ско́лько",
+         "Ско́лько э́то сто́ит?",
+         "Bu qancha turadi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Куда́ вы идёте? va Ско́лько э́то сто́ит? ni hozircha tayyor gap sifatida yodlang. Notanish odamga savolni Извини́те yoki Скажи́те, пожа́луйста (ayting-chi, iltimos) bilan boshlang: Скажи́те, пожа́луйста, где банк? Suhbat ichida esa А qo'shiladi, u “-chi” ohangini beradi: А когда́ вы отдыха́ете?"
+     },
+     {
+      "daftar": "Где? Когда́? Почему́? → gap boshida | Скажи́те, пожа́луйста, где банк?"
+     }
+    ]
+   },
+   {
+    "title": "Tartib: savol so'zi, kim, harakat",
+    "blocks": [
+     {
+      "p": "вы, он, они́ kabi so'zlar savol so'zidan keyin turadi, harakat esa ulardan keyin. Ism bo'lsa, ko'pincha harakat oldinga o'tadi: Где рабо́тает О́льга? Где О́льга рабо́тает? ham to'g'ri."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Где вы рабо́таете?",
+         "Siz qayerda ishlaysiz?"
+        ],
+        [
+         "Когда́ она́ отдыха́ет?",
+         "U qachon dam oladi?"
+        ],
+        [
+         "Когда́ отдыха́ет О́льга?",
+         "Olga qachon dam oladi?"
+        ],
+        [
+         "Кто не понима́ет?",
+         "Kim tushunmayapti?"
+        ],
+        [
+         "Вы сего́дня рабо́таете?",
+         "Siz bugun ishlaysizmi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Kim ishlaydi?” deganda harakat он shaklida bo'ladi, ko'p odam haqida so'rasangiz ham: Кто рабо́тает?"
+     },
+     {
+      "p": "“-mi” uchun alohida so'z qidirmang. Вы сего́дня рабо́таете? savolini faqat ovoz yasaydi: u рабо́таете da ko'tariladi (1.3-dars). Savol so'zi bor gapda esa kuch Где yoki Когда́ ning o'ziga tushadi, oxirida ovoz pasayadi."
+     },
+     {
+      "daftar": "Где вы рабо́таете? | Где рабо́тает О́льга? | Кто рабо́тает?"
+     }
+    ]
+   },
+   {
+    "title": "Где va Куда́: qayerda, qayerga",
+    "blocks": [
+     {
+      "p": "Farqi o'zbekchadagidek: Где = “qayerda”, Куда́ = “qayerga”. Javobdagi so'z ham o'zgaradi: uyda до́ма, uyga домо́й. Shu jadvalni tayyor holda yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Joy",
+        "Где? (qayerda)",
+        "Куда́? (qayerga)"
+       ],
+       "rows": [
+        [
+         "savol",
+         "Где вы?",
+         "Куда́ вы идёте?"
+        ],
+        [
+         "uy",
+         "Я до́ма. (uydaman)",
+         "Я иду́ домо́й. (uyga ketyapman)"
+        ],
+        [
+         "u yer",
+         "Я там. (u yerdaman)",
+         "Я иду́ туда́. (u yerga ketyapman)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Tanish odamga qisqasi ham yetadi: Ты куда́? Домо́й."
+     },
+     {
+      "daftar": "Где? → до́ма, там | Куда́? → домо́й, туда́"
+     }
+    ]
+   },
+   {
+    "title": "Почему́ va Заче́м: ikkita “nega”",
+    "blocks": [
+     {
+      "p": "O'zbekcha “nega” ruschada ikkiga bo'linadi. Почему́ sababni so'raydi, javobi Потому́ что (chunki, “patamú shta”) bilan boshlanadi. Заче́м maqsadni so'raydi: bu nimaga kerak?"
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Nima so'raldi"
+       ],
+       "rows": [
+        [
+         "Почему́ вы не отвеча́ете? Потому́ что я рабо́таю.",
+         "Nega javob bermayapsiz? Chunki ishlayapman.",
+         "sabab"
+        ],
+        [
+         "Почему́ Са́ша до́ма? Потому́ что он сего́дня отдыха́ет.",
+         "Nega Sasha uyda? Chunki u bugun dam olyapti.",
+         "sabab"
+        ],
+        [
+         "Заче́м вы у́чите ру́сский язы́к? Для рабо́ты.",
+         "Rus tilini nima uchun o'rganyapsiz? Ish uchun.",
+         "maqsad"
+        ],
+        [
+         "Заче́м ты ку́ришь? Э́то пло́хо.",
+         "Chekib nima qilasan? Bu yomon.",
+         "maqsad, tanbeh bilan"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ikkilansangiz, Почему́ deng: Заче́м ba'zan “nima keragi bor?” degan tanbehdek eshitiladi."
+     },
+     {
+      "daftar": "Почему́? → Потому́ что ... (sabab) | Заче́м? → Для рабо́ты. (maqsad)"
+     }
+    ]
+   },
+   {
+    "title": "Javob: yangi gap oxirida",
+    "blocks": [
+     {
+      "p": "Eng tabiiy javob bitta so'z: Когда́ вы рабо́таете? У́тром. To'liq gap aytsangiz, so'ralgan narsani oxiriga qo'ying, suhbatdosh aynan o'shani kutyapti."
+     },
+     {
+      "table": {
+       "head": [
+        "Savol",
+        "Javob",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Когда́ вы рабо́таете?",
+         "Я рабо́таю у́тром.",
+         "Men ertalab ishlayman."
+        ],
+        [
+         "Кто рабо́тает у́тром?",
+         "У́тром рабо́таю я.",
+         "Ertalab men ishlayman."
+        ],
+        [
+         "Где вы обе́даете?",
+         "Я обе́даю до́ма.",
+         "Uyda tushlik qilaman."
+        ],
+        [
+         "Что вы де́лаете ве́чером?",
+         "Ве́чером я чита́ю.",
+         "Kechqurun o'qiyman."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Vaqt so'zlari o'zgarmaydi: сего́дня (“sivódnya”, bugun), за́втра (ertaga), у́тром (ertalab), ве́чером (kechqurun). Ikkitasini qo'shish mumkin: за́втра у́тром. Rejangiz aniq bo'lsa, ertaga haqida ham oddiy shakl yetadi: За́втра я рабо́таю. Javobni bilmasangiz, jim turmang: Извини́те, я не зна́ю."
+     },
+     {
+      "daftar": "Когда́? → Я рабо́таю у́тром. | Кто? → У́тром рабо́таю я."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Извини́те, вы сейча́с рабо́таете?",
+        "uz": "Kechirasiz, hozir ishlayapsizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, я пишу́ письмо́. А что?",
+        "uz": "Ha, xat yozyapman. Nima edi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Где Тиму́р?",
+        "uz": "Timur qayerda?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Он до́ма. Сего́дня он отдыха́ет.",
+        "uz": "U uyda. Bugun dam olyapti."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Поня́тно. А когда́ он рабо́тает?",
+        "uz": "Tushunarli. U qachon ishlaydi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "За́втра у́тром.",
+        "uz": "Ertaga ertalab."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Спаси́бо!",
+        "uz": "Rahmat!"
+       }
+      ],
+      "title": "Ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Почему́ ты не отвеча́ешь?",
+        "uz": "Salom! Nega javob bermayapsan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́! Я рабо́таю.",
+        "uz": "Kechir! Ishlayapman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Сейча́с? А ты где?",
+        "uz": "Hozir-a? Qayerdasan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "До́ма. А ты куда́ идёшь?",
+        "uz": "Uydaman. Sen qayerga ketyapsan?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "То́же домо́й. А когда́ ты отдыха́ешь?",
+        "uz": "Men ham uyga. Qachon dam olasan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "За́втра ве́чером.",
+        "uz": "Ertaga kechqurun."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Отли́чно! До за́втра!",
+        "uz": "Zo'r! Ertagacha!"
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Заче́м вы у́чите ру́сский язы́к?",
+        "uz": "Rus tilini nima uchun o'rganyapsiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Для рабо́ты.",
+        "uz": "Ish uchun."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А когда́ вы чита́ете по-ру́сски?",
+        "uz": "Ruscha qachon o'qiysiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ве́чером, до́ма.",
+        "uz": "Kechqurun, uyda."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Вы хорошо́ говори́те!",
+        "uz": "Yaxshi gapirasiz!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! А как э́то по-ру́сски?",
+        "uz": "Rahmat! Bu ruschada nima deyiladi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Э́то окно́.",
+        "uz": "Bu deraza."
+       }
+      ],
+      "title": "Tushlik paytida"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Вы рабо́таете когда́?",
+         "Когда́ вы рабо́таете?",
+         "o'zbekcha tartib; ruslar bunday deb faqat qayta so'raydi"
+        ],
+        [
+         "Где вы идёте?",
+         "Куда́ вы идёте?",
+         "“qayerga” = Куда́"
+        ],
+        [
+         "Заче́м Тиму́р сего́дня до́ма? (sababini so'rab)",
+         "Почему́ Тиму́р сего́дня до́ма?",
+         "sabab = Почему́, maqsad = Заче́м"
+        ],
+        [
+         "Потому́ я рабо́таю.",
+         "Потому́ что я рабо́таю.",
+         "“chunki” ikki so'z, что tushib qolmaydi"
+        ],
+        [
+         "Кто зна́ют?",
+         "Кто зна́ет?",
+         "Кто bilan он shakli"
+        ],
+        [
+         "Как вы рабо́таете? (“ishlaysizmi?” deb)",
+         "Вы рабо́таете?",
+         "“-mi” uchun so'z yo'q, ovoz ko'tariladi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Savol so'zlari",
+  "Vaqt va joy",
+  "Tayyor iboralar"
+ ],
+ "words": [
+  {
+   "ru": "где",
+   "uz": "qayerda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Где вы рабо́таете?",
+    "uz": "Siz qayerda ishlaysiz?"
+   }
+  },
+  {
+   "ru": "куда́",
+   "uz": "qayerga",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Куда́ вы идёте?",
+    "uz": "Qayerga ketyapsiz?"
+   }
+  },
+  {
+   "ru": "когда́",
+   "uz": "qachon",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Когда́ вы отдыха́ете?",
+    "uz": "Qachon dam olasiz?"
+   }
+  },
+  {
+   "ru": "как",
+   "uz": "qanday",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Как он рабо́тает?",
+    "uz": "U qanday ishlaydi?"
+   }
+  },
+  {
+   "ru": "почему́",
+   "uz": "nega (sabab)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Почему́ ты не отвеча́ешь?",
+    "uz": "Nega javob bermayapsan?"
+   }
+  },
+  {
+   "ru": "заче́м",
+   "uz": "nima uchun (maqsad)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Заче́м вы э́то чита́ете?",
+    "uz": "Buni nima maqsadda o'qiyapsiz?"
+   }
+  },
+  {
+   "ru": "ско́лько",
+   "uz": "qancha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Ско́лько э́то сто́ит?",
+    "uz": "Bu qancha turadi?"
+   }
+  },
+  {
+   "ru": "сего́дня",
+   "uz": "bugun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня я до́ма.",
+    "uz": "Bugun uydaman."
+   }
+  },
+  {
+   "ru": "за́втра",
+   "uz": "ertaga",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "За́втра я рабо́таю.",
+    "uz": "Ertaga ishlayman."
+   }
+  },
+  {
+   "ru": "у́тром",
+   "uz": "ertalab",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я чита́ю у́тром.",
+    "uz": "Men ertalab o'qiyman."
+   }
+  },
+  {
+   "ru": "ве́чером",
+   "uz": "kechqurun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Что вы де́лаете ве́чером?",
+    "uz": "Kechqurun nima qilasiz?"
+   }
+  },
+  {
+   "ru": "здесь",
+   "uz": "shu yerda",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я рабо́таю здесь.",
+    "uz": "Men shu yerda ishlayman."
+   }
+  },
+  {
+   "ru": "там",
+   "uz": "u yerda",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "О́льга живёт там.",
+    "uz": "Olga u yerda yashaydi."
+   }
+  },
+  {
+   "ru": "туда́",
+   "uz": "u yerga",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я иду́ туда́.",
+    "uz": "U yerga ketyapman."
+   }
+  },
+  {
+   "ru": "потому́ что",
+   "uz": "chunki",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Потому́ что я рабо́таю.",
+    "uz": "Chunki men ishlayapman."
+   },
+   "oq": "patamú shta"
+  },
+  {
+   "ru": "для рабо́ты",
+   "uz": "ish uchun",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то для рабо́ты.",
+    "uz": "Bu ish uchun."
+   }
+  },
+  {
+   "ru": "иду́ домо́й",
+   "uz": "uyga ketyapman",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, я иду́ домо́й.",
+    "uz": "Kechirasiz, uyga ketyapman."
+   }
+  },
+  {
+   "ru": "скажи́те, пожа́луйста",
+   "uz": "ayting-chi, iltimos",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Скажи́те, пожа́луйста, где банк?",
+    "uz": "Ayting-chi, iltimos, bank qayerda?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos savol so'zi",
+   "desc": "Avval javobga qarang, keyin savolni tanlang.",
+   "items": [
+    {
+     "q": "Siz: ___ вы рабо́таете? Olga: У́тром.",
+     "opts": [
+      "Где",
+      "Когда́",
+      "Кто"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "У́тром vaqtni bildiradi, demak Когда́."
+    },
+    {
+     "q": "Siz: ___ ты не отвеча́ешь? Sasha: Потому́ что я рабо́таю.",
+     "opts": [
+      "Почему́",
+      "Заче́м",
+      "Куда́"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Потому́ что sababni aytadi, savoli Почему́."
+    },
+    {
+     "q": "Olga: Куда́ вы идёте? Siz: ___.",
+     "opts": [
+      "До́ма",
+      "Там",
+      "Домо́й"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Куда́ = qayerga: домо́й (uyga)."
+    },
+    {
+     "q": "Siz: ___ вы у́чите ру́сский язы́к? Olga: Для рабо́ты.",
+     "opts": [
+      "Когда́",
+      "Заче́м",
+      "Где"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "“Ish uchun” maqsad, savoli Заче́м."
+    },
+    {
+     "q": "Siz: ___ Тиму́р? Olga: Он до́ма.",
+     "opts": [
+      "Куда́",
+      "Почему́",
+      "Где"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "До́ма = uyda, savoli Где."
+    },
+    {
+     "q": "Извини́те, кто ___?",
+     "opts": [
+      "рабо́тает",
+      "рабо́тают",
+      "рабо́таете"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Кто bilan он shakli: кто рабо́тает."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Когда́ вы рабо́та___?",
+     "uz": "Siz qachon ishlaysiz?",
+     "a": "ете",
+     "full": "Когда́ вы рабо́таете?",
+     "th": 1,
+     "why": "Вы bilan -ете."
+    },
+    {
+     "q": "Кто э́то зна́___?",
+     "uz": "Buni kim biladi?",
+     "a": "ет",
+     "full": "Кто э́то зна́ет?",
+     "th": 1,
+     "why": "Кто bilan он shakli: зна́ет."
+    },
+    {
+     "q": "Он сего́дня до́м___.",
+     "uz": "U bugun uyda.",
+     "a": "а",
+     "full": "Он сего́дня до́ма.",
+     "th": 2,
+     "why": "Qayerda? До́ма."
+    },
+    {
+     "q": "Я иду́ дом___.",
+     "uz": "Men uyga ketyapman.",
+     "a": "ой",
+     "full": "Я иду́ домо́й.",
+     "th": 2,
+     "why": "Qayerga? Домо́й, urg'u oxirida."
+    },
+    {
+     "q": "Мы чита́ем ве́чер___.",
+     "uz": "Biz kechqurun o'qiymiz.",
+     "a": "ом",
+     "full": "Мы чита́ем ве́чером.",
+     "th": 4,
+     "why": "Qachon? Ве́чером, xuddi у́тром kabi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Siz qayerda tushlik qilasiz?",
+     "a": "Где вы обе́даете?",
+     "alt": [
+      "Вы где обе́даете?"
+     ],
+     "extra": [
+      "куда́"
+     ],
+     "th": 0,
+     "why": "Savol so'zi boshida, keyin вы, keyin harakat."
+    },
+    {
+     "uz": "Nega u bugun ishlamayapti? (Timur haqida)",
+     "a": "Почему́ он сего́дня не рабо́тает?",
+     "alt": [
+      "Почему́ он не рабо́тает сего́дня?",
+      "Почему́ сего́дня он не рабо́тает?",
+      "Он почему́ сего́дня не рабо́тает?",
+      "Сего́дня он почему́ не рабо́тает?"
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 3,
+     "why": "Не harakatdan oldin turadi."
+    },
+    {
+     "uz": "Chunki u uyda dam olyapti. (Timur haqida)",
+     "a": "Потому́ что он отдыха́ет до́ма.",
+     "alt": [
+      "Потому́ что он до́ма отдыха́ет.",
+      "Потому́ что он до́ма, отдыха́ет."
+     ],
+     "extra": [
+      "домо́й"
+     ],
+     "th": 3,
+     "why": "Uyda = до́ма. Домо́й “uyga” degani."
+    },
+    {
+     "uz": "Men ertaga ertalab ishlayman.",
+     "a": "Я рабо́таю за́втра у́тром.",
+     "alt": [
+      "За́втра у́тром я рабо́таю.",
+      "Я за́втра у́тром рабо́таю.",
+      "За́втра я рабо́таю у́тром.",
+      "Я за́втра рабо́таю у́тром."
+     ],
+     "extra": [
+      "рабо́тает"
+     ],
+     "th": 4,
+     "why": "Aniq reja: oddiy рабо́таю yetadi."
+    },
+    {
+     "uz": "Kechirasiz, bu qancha turadi?",
+     "a": "Извини́те, ско́лько э́то сто́ит?",
+     "alt": [
+      "Извини́те, э́то ско́лько сто́ит?",
+      "Извини́те, ско́лько сто́ит э́то?"
+     ],
+     "extra": [
+      "когда́"
+     ],
+     "th": 0,
+     "why": "Do'kondagi tayyor savol: Ско́лько э́то сто́ит?"
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Скажи́те, пожа́луйста, где банк?",
+     "uz": "Ayting-chi, iltimos, bank qayerda?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Сего́дня ве́чером я до́ма.",
+     "uz": "Bugun kechqurun uydaman.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Куда́ вы идёте?",
+     "uz": "Qayerga ketyapsiz?",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Заче́м вы э́то чита́ете?",
+     "uz": "Buni nima maqsadda o'qiyapsiz?",
+     "alt": [],
+     "th": 3
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Siz qachon dam olasiz?",
+     "a": "Когда́ вы отдыха́ете?",
+     "alt": [
+      "Вы когда́ отдыха́ете?",
+      "А когда́ вы отдыха́ете?"
+     ],
+     "th": 0,
+     "why": "Когда́ boshida, keyin вы."
+    },
+    {
+     "uz": "Nega javob bermayapsan? (do'stingizga)",
+     "a": "Почему́ ты не отвеча́ешь?",
+     "alt": [
+      "Ты почему́ не отвеча́ешь?",
+      "Почему́ не отвеча́ешь?"
+     ],
+     "th": 3,
+     "why": "Sabab so'ralyapti: Почему́."
+    },
+    {
+     "uz": "Chunki men ishlayapman.",
+     "a": "Потому́ что я рабо́таю.",
+     "alt": [
+      "Потому́ что рабо́таю.",
+      "Потому́ что я сейча́с рабо́таю."
+     ],
+     "th": 3,
+     "why": "Chunki = потому́ что, ikki so'z."
+    },
+    {
+     "uz": "Olga qayerda ishlaydi?",
+     "a": "Где рабо́тает О́льга?",
+     "alt": [
+      "Где О́льга рабо́тает?",
+      "О́льга где рабо́тает?",
+      "А где рабо́тает О́льга?",
+      "А где О́льга рабо́тает?"
+     ],
+     "th": 1,
+     "why": "Ism bilan harakat ko'pincha oldinga o'tadi."
+    },
+    {
+     "uz": "Men ertalab ishlayman. (“Qachon ishlaysiz?” ga javob)",
+     "a": "Я рабо́таю у́тром.",
+     "alt": [
+      "У́тром.",
+      "Рабо́таю у́тром.",
+      "Я у́тром рабо́таю.",
+      "У́тром я рабо́таю.",
+      "Я рабо́таю по утра́м."
+     ],
+     "th": 4,
+     "why": "So'ralgan narsa oxirida: у́тром."
+    },
+    {
+     "uz": "Kechqurun nima qilasan? (do'stingizga)",
+     "a": "Что ты де́лаешь ве́чером?",
+     "alt": [
+      "Что де́лаешь ве́чером?",
+      "Ве́чером что де́лаешь?",
+      "Ты что де́лаешь ве́чером?",
+      "Что ты ве́чером де́лаешь?",
+      "Ты ве́чером что де́лаешь?",
+      "Ве́чером ты что де́лаешь?",
+      "А что ты де́лаешь ве́чером?",
+      "Что ты бу́дешь де́лать ве́чером?",
+      "Что ты де́лаешь по вечера́м?"
+     ],
+     "th": 4,
+     "why": "Что boshida, vaqt so'zi oxirida."
+    },
+    {
+     "uz": "Ayting-chi, iltimos, metro qayerda?",
+     "a": "Скажи́те, пожа́луйста, где метро́?",
+     "alt": [
+      "Скажи́те, пожа́луйста, где здесь метро́?",
+      "Скажи́те, где метро́, пожа́луйста?",
+      "Подскажи́те, пожа́луйста, где метро́?",
+      "Скажи́те, пожа́луйста, где нахо́дится метро́?",
+      "Пожа́луйста, скажи́те, где метро́?"
+     ],
+     "th": 0,
+     "why": "Notanish odamga savol Скажи́те, пожа́луйста bilan boshlanadi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Когда́?",
+     "uz": "Qachon?",
+     "add": "savol so'zi",
+     "alt": []
+    },
+    {
+     "ru": "Когда́ вы рабо́таете?",
+     "uz": "Siz qachon ishlaysiz?",
+     "add": "kim va nima qiladi?",
+     "alt": [
+      "Вы когда́ рабо́таете?"
+     ]
+    },
+    {
+     "ru": "Когда́ вы рабо́таете за́втра?",
+     "uz": "Siz ertaga qachon ishlaysiz?",
+     "add": "ertaga",
+     "alt": [
+      "Когда́ вы за́втра рабо́таете?",
+      "За́втра вы когда́ рабо́таете?",
+      "Вы за́втра когда́ рабо́таете?",
+      "Вы когда́ за́втра рабо́таете?"
+     ]
+    },
+    {
+     "ru": "Скажи́те, пожа́луйста, когда́ вы рабо́таете за́втра?",
+     "uz": "Ayting-chi, iltimos, siz ertaga qachon ishlaysiz?",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Скажи́те, пожа́луйста, когда́ вы за́втра рабо́таете?",
+      "Скажи́те, пожа́луйста, вы когда́ рабо́таете за́втра?",
+      "Скажи́те, пожа́луйста, вы когда́ за́втра рабо́таете?",
+      "Скажи́те, пожа́луйста, вы за́втра когда́ рабо́таете?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я не отвеча́ю.",
+     "uz": "Javob bermayapman.",
+     "add": "не bilan",
+     "alt": [
+      "Не отвеча́ю."
+     ]
+    },
+    {
+     "ru": "Я сейча́с не отвеча́ю.",
+     "uz": "Hozir javob bermayapman.",
+     "add": "hozir",
+     "alt": [
+      "Сейча́с я не отвеча́ю.",
+      "Сейча́с не отвеча́ю.",
+      "Я не отвеча́ю сейча́с."
+     ]
+    },
+    {
+     "ru": "Я сейча́с не отвеча́ю, потому́ что рабо́таю.",
+     "uz": "Hozir javob bermayapman, chunki ishlayapman.",
+     "add": "nega?",
+     "alt": [
+      "Я сейча́с не отвеча́ю, потому́ что я рабо́таю.",
+      "Сейча́с я не отвеча́ю, потому́ что рабо́таю.",
+      "Сейча́с я не отвеча́ю, потому́ что я рабо́таю.",
+      "Я не отвеча́ю сейча́с, потому́ что рабо́таю.",
+      "Я не отвеча́ю сейча́с, потому́ что я рабо́таю."
+     ]
+    },
+    {
+     "ru": "Извини́те, я сейча́с не отвеча́ю, потому́ что рабо́таю.",
+     "uz": "Kechirasiz, hozir javob bermayapman, chunki ishlayapman.",
+     "add": "uzr so'rang",
+     "alt": [
+      "Извини́те, я сейча́с не отвеча́ю, потому́ что я рабо́таю.",
+      "Извини́те, сейча́с я не отвеча́ю, потому́ что рабо́таю.",
+      "Извини́те, сейча́с я не отвеча́ю, потому́ что я рабо́таю.",
+      "Извини́те, я не отвеча́ю сейча́с, потому́ что рабо́таю.",
+      "Извини́те, я не отвеча́ю сейча́с, потому́ что я рабо́таю."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я рабо́таю.",
+     "uz": "Men ishlayman.",
+     "add": "kim va nima qiladi?",
+     "alt": [
+      "Рабо́таю."
+     ]
+    },
+    {
+     "ru": "Я рабо́таю до́ма.",
+     "uz": "Men uyda ishlayman.",
+     "add": "qayerda?",
+     "alt": [
+      "Рабо́таю до́ма.",
+      "Я до́ма рабо́таю."
+     ]
+    },
+    {
+     "ru": "Сего́дня я рабо́таю до́ма.",
+     "uz": "Bugun men uyda ishlayman.",
+     "add": "qachon?",
+     "alt": [
+      "Я сего́дня рабо́таю до́ма.",
+      "Я рабо́таю сего́дня до́ма.",
+      "Я рабо́таю до́ма сего́дня.",
+      "Сего́дня рабо́таю до́ма."
+     ]
+    },
+    {
+     "ru": "Сего́дня я рабо́таю до́ма, а за́втра отдыха́ю.",
+     "uz": "Bugun men uyda ishlayman, ertaga esa dam olaman.",
+     "add": "ertaga-chi? (а = esa)",
+     "alt": [
+      "Сего́дня я рабо́таю до́ма, а за́втра я отдыха́ю.",
+      "Я сего́дня рабо́таю до́ма, а за́втра отдыха́ю.",
+      "Я сего́дня рабо́таю до́ма, а за́втра я отдыха́ю.",
+      "Сего́дня рабо́таю до́ма, а за́втра отдыха́ю."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Когда́ вы рабо́таете?",
+   "uz": "Qachon ishlaysiz? O'zingiz haqingizda ayting.",
+   "frame": "Я рабо́таю ___.",
+   "hints": [
+    "у́тром",
+    "ве́чером",
+    "сего́дня ве́чером",
+    "за́втра у́тром"
+   ],
+   "must": [
+    "работаю"
+   ]
+  },
+  {
+   "ask": "Где вы обе́даете?",
+   "uz": "Qayerda tushlik qilasiz?",
+   "frame": "Я обе́даю ___.",
+   "hints": [
+    "до́ма",
+    "здесь",
+    "там"
+   ],
+   "must": [
+    "обедаю"
+   ]
+  },
+  {
+   "ask": "Почему́ вы у́чите ру́сский язы́к?",
+   "uz": "Nega rus tilini o'rganyapsiz? O'z sababingizni ayting.",
+   "frame": "Потому́ что ___.",
+   "hints": [
+    "дире́ктор говори́т по-ру́сски",
+    "я мно́го чита́ю по-ру́сски",
+    "я пло́хо говорю́ по-ру́сски",
+    "колле́га не говори́т по-узбе́кски"
+   ],
+   "must": [
+    "потому"
+   ]
+  },
+  {
+   "ask": "Что вы де́лаете ве́чером?",
+   "uz": "Kechqurun nima qilasiz?",
+   "frame": "Ве́чером я ___.",
+   "hints": [
+    "отдыха́ю до́ма",
+    "чита́ю",
+    "учу́ ру́сский язы́к",
+    "рабо́таю"
+   ],
+   "must": [
+    "вечером"
+   ]
+  },
+  {
+   "ask": "Извини́те, я сего́дня не рабо́таю.",
+   "uz": "Olga bugun ishlamayotganini aytdi. Unga bitta savol bering.",
+   "frame": "___?",
+   "hints": [
+    "А почему́ вы не рабо́таете",
+    "А когда́ вы рабо́таете",
+    "А что вы де́лаете сего́дня"
+   ],
+   "must": [
+    "вы"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ertalab ofisda. Hamkasbingiz Olga Timurni izlayapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Olga va Timurning hamkasbi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брое у́тро! А где Тиму́р?",
+     "botUz": "Xayrli tong! Timur qayerda?",
+     "task": "Timur bugun uyda ekanini ayting.",
+     "a": "До́брое у́тро! Он сего́дня до́ма.",
+     "alt": [
+      "До́ма.",
+      "Он до́ма.",
+      "Он сего́дня до́ма.",
+      "Сего́дня он до́ма.",
+      "Тиму́р до́ма.",
+      "Тиму́р сего́дня до́ма.",
+      "Сего́дня Тиму́р до́ма.",
+      "До́брое у́тро! Он до́ма.",
+      "До́брое у́тро! Тиму́р до́ма.",
+      "До́брое у́тро! Тиму́р сего́дня до́ма.",
+      "Он сейча́с до́ма."
+     ],
+     "keys": [
+      "дома"
+     ]
+    },
+    {
+     "bot": "Почему́?",
+     "botUz": "Nega?",
+     "task": "Sababini ayting: u bugun dam olyapti.",
+     "a": "Потому́ что он сего́дня отдыха́ет.",
+     "alt": [
+      "Потому́ что он отдыха́ет.",
+      "Он отдыха́ет.",
+      "Он сего́дня отдыха́ет.",
+      "Сего́дня он отдыха́ет.",
+      "Отдыха́ет.",
+      "Потому́ что сего́дня он отдыха́ет.",
+      "Потому́ что отдыха́ет.",
+      "Потому́ что он сего́дня не рабо́тает.",
+      "Потому́ что он не рабо́тает.",
+      "Он сего́дня не рабо́тает.",
+      "Он не рабо́тает."
+     ],
+     "keys": [
+      "отдых|не работ"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А когда́ он рабо́тает?",
+     "botUz": "Tushunarli. U qachon ishlaydi?",
+     "task": "Ertaga ertalab ishlashini ayting.",
+     "a": "За́втра у́тром.",
+     "alt": [
+      "Он рабо́тает за́втра у́тром.",
+      "За́втра у́тром он рабо́тает.",
+      "Он за́втра у́тром рабо́тает.",
+      "За́втра.",
+      "Он рабо́тает за́втра.",
+      "За́втра он рабо́тает.",
+      "Он за́втра рабо́тает."
+     ],
+     "keys": [
+      "завтра"
+     ]
+    },
+    {
+     "bot": "Хорошо́, спаси́бо!",
+     "botUz": "Yaxshi, rahmat!",
+     "task": "Olgadan bugun qayerda tushlik qilishini so'rang.",
+     "a": "А где вы сего́дня обе́даете?",
+     "alt": [
+      "Где вы сего́дня обе́даете?",
+      "Где вы обе́даете?",
+      "А где вы обе́даете?",
+      "Где вы обе́даете сего́дня?",
+      "А где вы обе́даете сего́дня?",
+      "Вы где обе́даете?",
+      "Вы где сего́дня обе́даете?",
+      "А вы где обе́даете?",
+      "Вы сего́дня где обе́даете?",
+      "Пожа́луйста! А где вы сего́дня обе́даете?",
+      "Пожа́луйста! А где вы обе́даете?",
+      "О́льга, где вы обе́даете?"
+     ],
+     "keys": [
+      "где"
+     ]
+    },
+    {
+     "bot": "Здесь. А что вы де́лаете ве́чером?",
+     "botUz": "Shu yerda. Kechqurun nima qilasiz?",
+     "task": "Kechqurun o'qishingizni ayting.",
+     "a": "Ве́чером я чита́ю.",
+     "alt": [
+      "Чита́ю.",
+      "Я чита́ю.",
+      "Я ве́чером чита́ю.",
+      "Я чита́ю ве́чером.",
+      "Ве́чером чита́ю.",
+      "Ве́чером я чита́ю до́ма.",
+      "Я чита́ю до́ма.",
+      "Чита́ю до́ма.",
+      "Ве́чером я мно́го чита́ю.",
+      "Ве́чером я чита́ю по-ру́сски.",
+      "Я чита́ю по-ру́сски."
+     ],
+     "keys": [
+      "чита"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Kunduzi do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti, bugun uyda ishlayapsiz.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Почему́ ты не отвеча́ешь?",
+     "botUz": "Salom! Nega javob bermayapsan?",
+     "task": "Uzr so'rang va ishlayotganingizni ayting.",
+     "a": "Извини́! Я рабо́таю.",
+     "alt": [
+      "Я рабо́таю.",
+      "Рабо́таю.",
+      "Извини́, рабо́таю.",
+      "Извини́, я сейча́с рабо́таю.",
+      "Я сейча́с рабо́таю.",
+      "Приве́т! Извини́, я рабо́таю.",
+      "Приве́т! Я рабо́таю.",
+      "Потому́ что я рабо́таю.",
+      "Потому́ что рабо́таю.",
+      "Извини́, потому́ что я рабо́таю.",
+      "Приве́т! Извини́, я сейча́с рабо́таю."
+     ],
+     "keys": [
+      "работаю"
+     ]
+    },
+    {
+     "bot": "Рабо́таешь? А ты где?",
+     "botUz": "Ishlayapsanmi? Qayerdasan?",
+     "task": "Uyda ekaningizni ayting.",
+     "a": "Я до́ма.",
+     "alt": [
+      "До́ма.",
+      "Я сейча́с до́ма.",
+      "Сейча́с я до́ма.",
+      "Сего́дня я до́ма.",
+      "Я сего́дня до́ма.",
+      "Да, я до́ма.",
+      "Да, рабо́таю до́ма.",
+      "Я рабо́таю до́ма.",
+      "Рабо́таю до́ма.",
+      "Я сего́дня рабо́таю до́ма.",
+      "Сего́дня я рабо́таю до́ма."
+     ],
+     "keys": [
+      "дома"
+     ]
+    },
+    {
+     "bot": "А я иду́ домо́й.",
+     "botUz": "Men esa uyga ketyapman.",
+     "task": "Sashadan kechqurun nima qilishini so'rang.",
+     "a": "А что ты де́лаешь ве́чером?",
+     "alt": [
+      "Что ты де́лаешь ве́чером?",
+      "Что де́лаешь ве́чером?",
+      "А что де́лаешь ве́чером?",
+      "Ве́чером что де́лаешь?",
+      "А ве́чером что де́лаешь?",
+      "Ты что де́лаешь ве́чером?",
+      "А ты что де́лаешь ве́чером?",
+      "Что ты ве́чером де́лаешь?",
+      "А что ты ве́чером де́лаешь?",
+      "А ве́чером что ты де́лаешь?",
+      "Что ты бу́дешь де́лать ве́чером?",
+      "Что ты де́лаешь сего́дня ве́чером?",
+      "А что ты де́лаешь сего́дня ве́чером?"
+     ],
+     "keys": [
+      "что"
+     ]
+    },
+    {
+     "bot": "Ве́чером я отдыха́ю. А ты?",
+     "botUz": "Kechqurun dam olaman. Sen-chi?",
+     "task": "Siz ham dam olishingizni ayting.",
+     "a": "Я то́же отдыха́ю.",
+     "alt": [
+      "Я то́же.",
+      "То́же отдыха́ю.",
+      "То́же.",
+      "Ве́чером я то́же отдыха́ю.",
+      "Я то́же отдыха́ю ве́чером.",
+      "Я ве́чером то́же отдыха́ю.",
+      "Да, я то́же отдыха́ю.",
+      "Да, я то́же.",
+      "И я отдыха́ю.",
+      "И я."
+     ],
+     "keys": [
+      "тоже|и я"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Встре́ча сего́дня ве́чером.",
+     "botUz": "Zo'r! Uchrashuv bugun kechqurun.",
+     "task": "Uchrashuv qayerdaligini so'rang.",
+     "a": "А где встре́ча?",
+     "alt": [
+      "Где?",
+      "А где?",
+      "Где встре́ча?",
+      "Хорошо́! А где встре́ча?",
+      "Хорошо́! Где встре́ча?",
+      "Хорошо́, а где?",
+      "Хорошо́, где?",
+      "Отли́чно! А где встре́ча?",
+      "Отли́чно! Где встре́ча?",
+      "Встре́ча где?",
+      "А встре́ча где?",
+      "А где э́то?"
+     ],
+     "keys": [
+      "где"
+     ]
+    },
+    {
+     "bot": "Здесь, в кафе́.",
+     "botUz": "Shu yerda, kafeda.",
+     "task": "Tushunganingizni bildiring va do'stona xayrlashing.",
+     "a": "Поня́тно! Пока́!",
+     "alt": [
+      "Пока́!",
+      "Поня́тно!",
+      "Хорошо́!",
+      "Хорошо́! Пока́!",
+      "Хорошо́, до ве́чера!",
+      "Поня́тно, до ве́чера!",
+      "До ве́чера!",
+      "До встре́чи!",
+      "Поня́тно! До встре́чи!",
+      "Хорошо́! До встре́чи!",
+      "Поня́тно, спаси́бо! Пока́!",
+      "Всё поня́тно! Пока́!",
+      "Хорошо́, поня́тно!"
+     ],
+     "keys": [
+      "пока|вечера|понятно|хорошо|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasb bilan suhbat: o'zingiz haqingizda ayting, keyin unga savollar bering. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingiz va kasbingizni ayting",
+   "Qachon va qayerda ishlashingizni ayting",
+   "Rus tilini nima uchun o'rganayotganingizni ayting",
+   "Hamkasbingizga 3 ta savol bering: qachon, qayerda, nima",
+   "Xayrlashing"
+  ],
+  "model": "До́брый день! Меня́ зову́т Руста́м. Я анали́тик. Я рабо́таю здесь. Сего́дня я рабо́таю, а за́втра отдыха́ю. Ве́чером я учу́ ру́сский язы́к. Заче́м? Для рабо́ты. А вы? Когда́ вы рабо́таете? Где вы обе́даете? Что вы де́лаете ве́чером? Поня́тно, спаси́бо! Извини́те, я иду́ домо́й. До свида́ния!",
+  "modelUz": "Xayrli kun! Ismim Rustam. Men analitikman. Shu yerda ishlayman. Bugun ishlayman, ertaga esa dam olaman. Kechqurun rus tilini o'rganaman. Nima uchun? Ish uchun. Siz-chi? Qachon ishlaysiz? Qayerda tushlik qilasiz? Kechqurun nima qilasiz? Tushunarli, rahmat! Kechirasiz, men uyga ketyapman. Xayr!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Har savolda savol so'zi boshida turdimi? Когда́ вы рабо́таете?",
+   "“Uyda” va “uyga” aralashmadimi? До́ма va домо́й.",
+   "Ovoz savol so'zida kuchli bo'lib, oxirida pasaydimi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Siz qachon ishlaysiz?” Odatiy savol qaysi?",
+   "opts": [
+    "Вы рабо́таете когда́?",
+    "Когда́ вы рабо́таете?",
+    "Где вы рабо́таете?",
+    "Почему́ вы рабо́таете?"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Savol so'zi gap boshida: Когда́ вы рабо́таете?"
+  },
+  {
+   "q": "Do'konda narxni so'rayapsiz: ___ э́то сто́ит?",
+   "opts": [
+    "Когда́",
+    "Куда́",
+    "Почему́",
+    "Ско́лько"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Ско́лько э́то сто́ит? = bu qancha turadi?"
+  },
+  {
+   "q": "Ko'chada notanish odamdan bank qayerdaligini so'rang.",
+   "opts": [
+    "Скажи́те, пожа́луйста, где банк?",
+    "Скажи́те, пожа́луйста, куда́ банк?",
+    "Скажи́те, пожа́луйста, кто банк?",
+    "Скажи́те, пожа́луйста, когда́ банк?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Qayerda = где."
+  },
+  {
+   "q": "Siz: ___ она́ говори́т по-ру́сски? Javob: Хорошо́.",
+   "opts": [
+    "Кто",
+    "Где",
+    "Как",
+    "Куда́"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Хорошо́ “qanday?” degan savolga javob: Как."
+  },
+  {
+   "q": "“Kim biladi?” qanday bo'ladi?",
+   "opts": [
+    "Кто зна́ет?",
+    "Кто зна́ют?",
+    "Что зна́ет?",
+    "Кто зна́ешь?"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Кто bilan он shakli: зна́ет."
+  },
+  {
+   "q": "“Siz bugun ishlaysizmi?” qanday bo'ladi?",
+   "opts": [
+    "Когда́ вы рабо́таете?",
+    "Что вы сего́дня рабо́таете?",
+    "Как вы сего́дня рабо́таете?",
+    "Вы сего́дня рабо́таете?"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "“-mi” uchun so'z yo'q, faqat ovoz ko'tariladi."
+  },
+  {
+   "q": "Где рабо́тает О́льга? Bu nima degani?",
+   "opts": [
+    "Olga qachon ishlaydi?",
+    "Olga qayerda ishlaydi?",
+    "Olga nega ishlaydi?",
+    "Olga ishlaydimi?"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Где = qayerda. Ism harakatdan keyin turibdi, bu odatiy tartib."
+  },
+  {
+   "q": "Где вы рабо́таете? deganda kuch qaysi so'zga tushadi?",
+   "opts": [
+    "Где",
+    "вы",
+    "oxirgi so'zga",
+    "hammasiga bir xil"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Kuch savol so'zida, oxirida ovoz pasayadi."
+  },
+  {
+   "q": "Siz: ___ вы идёте? Javob: Домо́й.",
+   "opts": [
+    "Где",
+    "Кто",
+    "Куда́",
+    "Ско́лько"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Домо́й = uyga, savoli Куда́."
+  },
+  {
+   "q": "Где Са́ша? Javob: Он ___.",
+   "opts": [
+    "домо́й",
+    "туда́",
+    "куда́",
+    "до́ма"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Qayerda? До́ма (uyda)."
+  },
+  {
+   "q": "“Men uyga ketyapman” qanday bo'ladi?",
+   "opts": [
+    "Я иду́ до́ма.",
+    "Я иду́ домо́й.",
+    "Я сейча́с до́ма.",
+    "Я иду́ туда́."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Uyga = домо́й."
+  },
+  {
+   "q": "Hamkasb telefonga javob bermayapti, sababini so'rang: ___ вы не отвеча́ете?",
+   "opts": [
+    "Заче́м",
+    "Куда́",
+    "Почему́",
+    "Ско́лько"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Sabab so'ralsa, Почему́. Заче́м maqsadni so'raydi."
+  },
+  {
+   "q": "Siz: ___ вы у́чите ру́сский язы́к? Javob: Для рабо́ты.",
+   "opts": [
+    "Заче́м",
+    "Когда́",
+    "Где",
+    "Кто"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Ish uchun” maqsad, savoli Заче́м."
+  },
+  {
+   "q": "Почему́ Тиму́р до́ма? To'g'ri javob:",
+   "opts": [
+    "Потому́ он отдыха́ет.",
+    "Потому́ что он отдыха́ет.",
+    "Почему́ он отдыха́ет.",
+    "Для он отдыха́ет."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Chunki = потому́ что, ikki so'z."
+  },
+  {
+   "q": "Когда́ вы отдыха́ете? Savolga mos javob:",
+   "opts": [
+    "Я отдыха́ю до́ма.",
+    "Я то́же отдыха́ю.",
+    "Я хорошо́ отдыха́ю.",
+    "Я отдыха́ю ве́чером."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Vaqt so'ralgan, u gap oxirida: ве́чером."
+  },
+  {
+   "q": "Кто рабо́тает ве́чером? Savolga mos javob:",
+   "opts": [
+    "Ве́чером рабо́тает О́льга.",
+    "О́льга рабо́тает до́ма.",
+    "О́льга хорошо́ рабо́тает.",
+    "О́льга рабо́тает у́тром."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Kim ekani so'ralgan, ism oxirida turadi."
+  },
+  {
+   "q": "“Ertaga ertalab” qanday bo'ladi?",
+   "opts": [
+    "сего́дня у́тром",
+    "за́втра ве́чером",
+    "за́втра у́тром",
+    "сего́дня ве́чером"
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "за́втра = ertaga, у́тром = ertalab."
+  },
+  {
+   "q": "“Timur tez-tez qo'ng'iroq qiladi”: Тиму́р ча́сто ___.",
+   "opts": [
+    "звони́шь",
+    "звоня́т",
+    "звоню́",
+    "звони́т"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "2.2-darsdan: он bilan звони́т."
+  },
+  {
+   "q": "Вы ___ по-ру́сски?",
+   "opts": [
+    "говоря́т",
+    "говори́те",
+    "говори́т",
+    "говори́шь"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "2.2-darsdan: вы bilan говори́те."
+  },
+  {
+   "q": "“Men xat yozyapman” qanday bo'ladi?",
+   "opts": [
+    "Я пи́шет письмо́.",
+    "Я пи́шешь письмо́.",
+    "Я пишу́ письмо́.",
+    "Я пи́шут письмо́."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "2.2-darsdan: я пишу́, ты пи́шешь."
+  }
+ ]
+}

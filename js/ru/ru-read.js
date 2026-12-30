@@ -126,7 +126,7 @@ function read(text){
     const n=ws[i+1],gap=n?s.slice(x.end,n.at):'';
     const joined=n&&(gap==='-'||(/^\s+$/.test(gap)&&(PREPS.has(x.w.replaceAll(A,''))||PARTICLES.has(n.w))));
     const before=s.slice(pos,x.at),dashed=i>0&&before==='-';
-    out+=before+(dashed&&x.w==='то'?'ta':word(x.w,joined?n.w[0]:'',dashed||gap==='-'));
+    out+=before+(dashed&&x.w==='то'?'ta':x.w==='что'&&/^\s+$/.test(before)&&ws[i-1]?.w.replaceAll(A,'')==='потому'?'shta':word(x.w,joined?n.w[0]:'',dashed||gap==='-'));
     pos=x.end;
   });
   return (out+s.slice(pos)).normalize('NFC');

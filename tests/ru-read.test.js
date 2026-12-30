@@ -15,7 +15,7 @@ const pairs = s => {
 
 describe('RuRead.read', () => {
   it('foydalanuvchi o\'rgangan yozuv', () => pairs(`Здра́вствуйте=zdrástvuyte|Меня́ зову́т=minyá zavút|Э́то моя́ семья́=éta mayá simyá|его́=yivó|её=yiyó
-    |их=ikh|что=shto|Как его́ зову́т=kak yivó zavút|инжене́р=inzhinér|учи́тель=uchítil|телефо́н=tilifón|ме́сто=mésta|муж=mush|друг=druk|жена́=zhiná
+    |их=ikh|что=shto|потому́ что=patamú shta|Как его́ зову́т=kak yivó zavút|инжене́р=inzhinér|учи́тель=uchítil|телефо́н=tilifón|ме́сто=mésta|муж=mush|друг=druk|жена́=zhiná
     |до́чь=doch|О́чень прия́тно=óchin priyátna|Извини́те=izviníte|нет=nyet|врач=vrach|не банк=ni bank|ваш=vash|чьё=chyo|сын=syn`));
 
   it('unlilar: so\'z boshi, unlidan keyin, so\'z oxiri', () => pairs(`язы́к=yizýk|зна́ет=znáyit|на́ше=náshe|вре́мя=vrémya|часы́=chisý|ещё=yishó|но́вый=nóvyy
