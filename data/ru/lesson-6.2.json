@@ -1,0 +1,1769 @@
+{
+ "id": "6.2",
+ "level": "6-bosqich",
+ "title": "Что ты де́лал вчера́?",
+ "uz": "O'tgan zamon",
+ "minutes": 45,
+ "goals": [
+  "Kecha nima qilganingizni o'zingizga mos shaklda (erkak yoki ayol) aytasiz",
+  "Qayerda bo'lganingizni va nimangiz bor bo'lganini aytasiz",
+  "Hamkasb va do'stdan kecha nima qilganini so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz kecha nima qilganingizni, qayerda bo'lganingizni va ilgari nimangiz borligini aytasiz, boshqadan ham shuni so'raysiz.",
+  "warm": [
+   {
+    "uz": "Soat necha?",
+    "ru": "Кото́рый час?"
+   },
+   {
+    "uz": "Uchrashuv soat nechada?",
+    "ru": "Во ско́лько встре́ча?"
+   },
+   {
+    "uz": "Uchrashuv soat ikkida.",
+    "ru": "Встре́ча в два часа́."
+   },
+   {
+    "uz": "Dushanba kuni men ishlayman.",
+    "ru": "В понеде́льник я рабо́таю."
+   },
+   {
+    "uz": "Majlis juma kuni soat beshda.",
+    "ru": "Совеща́ние в пя́тницу в пять часо́в."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Qoida: -л, -ла, -ли",
+    "blocks": [
+     {
+      "p": "Lug'atdagi so'zdan -ть ni olib, o'rniga -л qo'ying: рабо́та{ть} → рабо́та{л}. Bu “ishladim” ham, “ishlagan edim” ham, “ishlayotgan edim” ham. O'zbekchadagi -dim, -ding ruschada yo'q: kim ekanini я, ты, он bildiradi, shuning uchun ularni tushirmang. Oxiri esa bitta narsaga qaraydi: erkakmi, ayolmi yoki ko'pchilikmi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "рабо́тать",
+        "говори́ть",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "я, ты, он (erkak)",
+         "рабо́та{л}",
+         "говори́{л}",
+         "ishladim, ishlading, ishladi"
+        ],
+        [
+         "я, ты, она́ (ayol)",
+         "рабо́та{ла}",
+         "говори́{ла}",
+         "ishladim, ishlading, ishladi"
+        ],
+        [
+         "мы, вы, они́",
+         "рабо́та{ли}",
+         "говори́{ли}",
+         "ishladik, ishladingiz, ishlashdi"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "O'zingizga bitta shaklni tanlang va doim shuni ayting: erkak Я рабо́та{л}, ayol Я рабо́та{ла}. Вы bilan esa, oldingizda bitta odam tursa ham, doim -ли: О́льга, вы рабо́та{ли} вчера́? Кто bilan doim -л: Кто звони́{л}?"
+     },
+     {
+      "p": "Inkor va savol hozirgi zamondagidek: Я не рабо́тал. Ты рабо́тал?"
+     },
+     {
+      "daftar": "erkak -л | ayol -ла | мы, вы, они́ -ли"
+     }
+    ]
+   },
+   {
+    "title": "Kerakli fe'llar",
+    "blocks": [
+     {
+      "p": "Ko'p fe'lda urg'u joyida qoladi. Bir necha qisqa fe'lda esa ayol shaklida oxiriga ko'chadi: жил, жил{а́}, lekin жи́л{и}."
+     },
+     {
+      "table": {
+       "head": [
+        "Erkak",
+        "Ayol",
+        "мы, вы, они́",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "де́ла{л}",
+         "де́ла{ла}",
+         "де́ла{ли}",
+         "qildi"
+        ],
+        [
+         "смотре́{л}",
+         "смотре́{ла}",
+         "смотре́{ли}",
+         "ko'rdi, tomosha qildi"
+        ],
+        [
+         "хоте́{л}",
+         "хоте́{ла}",
+         "хоте́{ли}",
+         "xohladi"
+        ],
+        [
+         "жи{л}",
+         "жи{ла́}",
+         "жи́{ли}",
+         "yashadi"
+        ],
+        [
+         "спа{л}",
+         "спа{ла́}",
+         "спа́{ли}",
+         "uxladi"
+        ],
+        [
+         "учи́{лся}",
+         "учи́{лась}",
+         "учи́{лись}",
+         "o'qidi (maktabda)"
+        ],
+        [
+         "мог",
+         "мог{ла́}",
+         "мог{ли́}",
+         "qila oldi"
+        ],
+        [
+         "е{л}",
+         "е́{ла}",
+         "е́{ли}",
+         "yedi"
+        ],
+        [
+         "шё{л}",
+         "ш{ла}",
+         "ш{ли}",
+         "(piyoda) ketayotgan edi"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Oxirgi uchtasi qoidaga tushmaydi, tayyor yodlang: мочь → мог, есть → ел, иду́ → шёл. Учи́ться kabi so'zda oxirida yana -ся bor, unlidan keyin u -сь bo'ladi: учи́лся, учи́лась."
+     },
+     {
+      "p": "Ikki fe'l yonma-yon kelsa, faqat birinchisi o'zgaradi: Я хоте́л спать. Я не мог говори́ть."
+     },
+     {
+      "daftar": "жил, жила́, жи́ли | мог, могла́ | ел, е́ла | шёл, шла"
+     }
+    ]
+   },
+   {
+    "title": "Был: edim, bo'ldim, bordim",
+    "blocks": [
+     {
+      "p": "“Uydaman” deganda fe'l yo'q: Я до́ма. O'tgan vaqtda esa был kerak: Я был до́ма. “Bankka bordim” (borib qaytdim) deyish uchun ham shu so'z yetadi: Я был в ба́нке."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я был в о́фисе. (erkak)",
+         "Ofisda edim."
+        ],
+        [
+         "Я был{а́} в о́фисе. (ayol)",
+         "Ofisda edim."
+        ],
+        [
+         "Вы бы́л{и} на совеща́нии?",
+         "Majlisda bo'ldingizmi?"
+        ],
+        [
+         "Фильм был интере́сный.",
+         "Film qiziq edi."
+        ],
+        [
+         "Всё бы́л{о} хорошо́.",
+         "Hammasi yaxshi edi."
+        ],
+        [
+         "Я не́ был в Москве́. (erkak)",
+         "Moskvada bo'lmaganman."
+        ],
+        [
+         "Я не был{а́} в Москве́. (ayol)",
+         "Moskvada bo'lmaganman."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Э́то va всё bilan oxiri -ло: Э́то бы́ло давно́. Inkorda urg'u не ga o'tadi va ikki so'z bitta so'zdek aytiladi: не́ был, не́ было, не́ были. Faqat ayol shaklida oxirida qoladi: не была́."
+     },
+     {
+      "p": "Был ni boshqa fe'lga qo'shmang. “Ishlagan edim” ham bitta so'z: Я рабо́тал."
+     },
+     {
+      "daftar": "Я был до́ма, я была́ до́ма | не́ был, не была́, не́ были"
+     }
+    ]
+   },
+   {
+    "title": "У меня́ был: menda bor edi",
+    "blocks": [
+     {
+      "p": "O'tgan vaqtda есть o'rniga был keladi. Uning oxiri sizga emas, narsaga qaraydi: маши́на она́ bo'lgani uchun erkak ham У меня́ был{а́} маши́на deydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Hozir",
+        "O'tgan vaqtda",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "У меня́ есть биле́т.",
+         "У меня́ был биле́т.",
+         "Chiptam bor edi."
+        ],
+        [
+         "У меня́ есть маши́на.",
+         "У меня́ был{а́} маши́на.",
+         "Mashinam bor edi."
+        ],
+        [
+         "У меня́ есть вре́мя.",
+         "У меня́ бы́л{о} вре́мя.",
+         "Vaqtim bor edi."
+        ],
+        [
+         "У меня́ есть де́ньги.",
+         "У меня́ бы́л{и} де́ньги.",
+         "Pulim bor edi."
+        ],
+        [
+         "У меня́ нет вре́мени.",
+         "У меня́ не́ было вре́мени.",
+         "Vaqtim yo'q edi."
+        ],
+        [
+         "Меня́ нет до́ма.",
+         "Меня́ не́ было до́ма.",
+         "Uyda yo'q edim."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Yo'q edi” doim bitta shakl: не́ было. Undan keyingi so'z нет bilan qanday tursa, shunday qoladi."
+     },
+     {
+      "daftar": "есть → был, была́, бы́ло, бы́ли | нет → не́ было"
+     }
+    ]
+   },
+   {
+    "title": "Qachon? Savol va javob",
+    "blocks": [
+     {
+      "p": "Suhbat odatda shu savoldan boshlanadi: Что вы де́лали вчера́? Do'stingiz yigit bo'lsa, Что ты де́лал? Qiz bo'lsa, Что ты де́лала? Javobda vaqt so'zini boshiga qo'ying."
+     },
+     {
+      "table": {
+       "head": [
+        "Qachon",
+        "Misol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "вчера́ ве́чером",
+         "Вчера́ ве́чером мы смотре́ли фильм.",
+         "Kecha kechqurun film ko'rdik."
+        ],
+        [
+         "позавчера́",
+         "Позавчера́ О́льга боле́ла.",
+         "Olga o'tgan kuni kasal edi."
+        ],
+        [
+         "неде́лю наза́д",
+         "Неде́лю наза́д он был в командиро́вке.",
+         "Bir hafta oldin u xizmat safarida edi."
+        ],
+        [
+         "в про́шлом году́",
+         "В про́шлом году́ они́ жи́ли в Росси́и.",
+         "O'tgan yili ular Rossiyada yashashgan."
+        ],
+        [
+         "ра́ньше",
+         "Ра́ньше Тиму́р кури́л.",
+         "Timur ilgari chekardi."
+        ],
+        [
+         "давно́",
+         "Э́то бы́ло давно́.",
+         "Bu ancha oldin edi."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bu shakl vaqt qanday o'tganini aytadi. Ish bitganini alohida ta'kidlash (“yozib bo'ldim”) 6.4-darsda."
+     },
+     {
+      "daftar": "Что вы де́лали вчера́? → Вчера́ я рабо́тал (рабо́тала)."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Вчера́ вас не́ было в о́фисе.",
+        "uz": "Kecha ofisda yo'q edingiz."
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, я был до́ма. Я боле́л.",
+        "uz": "Ha, uyda edim. Kasal edim."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А как вы сейча́с?",
+        "uz": "Hozir qalaysiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Хорошо́, спаси́бо. А что вы де́лали вчера́?",
+        "uz": "Yaxshi, rahmat. Siz kecha nima qildingiz?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Я писа́ла отчёт. Пото́м бы́ло совеща́ние.",
+        "uz": "Hisobot yozdim. Keyin majlis bo'ldi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Дире́ктор то́же был?",
+        "uz": "Direktor ham bormidi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Нет, он был в командиро́вке.",
+        "uz": "Yo'q, u xizmat safarida edi."
+       }
+      ],
+      "title": "Ofisda (siz erkaksiz)"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Что ты де́лала вчера́?",
+        "uz": "Salom! Kecha nima qilding?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я была́ в кино́. А ты?",
+        "uz": "Kinoga bordim. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А я весь день рабо́тал. О́чень уста́л.",
+        "uz": "Men esa kun bo'yi ishladim. Juda charchadim."
+       },
+       {
+        "who": "Siz",
+        "ru": "А ве́чером ты отдыха́л?",
+        "uz": "Kechqurun dam oldingmi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Нет, не́ было вре́мени. А како́й был фильм?",
+        "uz": "Yo'q, vaqt bo'lmadi. Film qanaqa edi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Интере́сный! Я не хоте́ла идти́ домо́й.",
+        "uz": "Qiziq! Uyga ketgim kelmadi."
+       }
+      ],
+      "title": "Do'st bilan (siz ayolsiz)"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Где ты роди́лся?",
+        "uz": "Qayerda tug'ilgansan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я роди́лся в дере́вне. А ты?",
+        "uz": "Qishloqda tug'ilganman. Sen-chi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Я роди́лся в Самарка́нде. А где ты учи́лся?",
+        "uz": "Men Samarqandda tug'ilganman. Qayerda o'qigansan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "В Ташке́нте, в университе́те.",
+        "uz": "Toshkentda, universitetda."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "А где ты ра́ньше рабо́тал?",
+        "uz": "Ilgari qayerda ishlagansan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ра́ньше я рабо́тал в ба́нке.",
+        "uz": "Ilgari bankda ishlaganman."
+       }
+      ],
+      "title": "Yangi hamkasb bilan (siz erkaksiz)"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini ovoz chiqarib ayting. Oxirgi qatorda so'zlar bir xil, faqat urg'u boshqa."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Ayol: Я рабо́тал.",
+         "Я рабо́тала.",
+         "ayol o'zi haqida doim -ла"
+        ],
+        [
+         "О́льга, вы рабо́тала?",
+         "О́льга, вы рабо́тали?",
+         "вы bilan doim -ли"
+        ],
+        [
+         "Я был рабо́тал.",
+         "Я рабо́тал.",
+         "“ishlagan edim” ruschada bitta fe'l"
+        ],
+        [
+         "Я есть был до́ма.",
+         "Я был до́ма.",
+         "был ning o'zi “edim”, есть ortiqcha"
+        ],
+        [
+         "У меня́ был маши́на.",
+         "У меня́ была́ маши́на.",
+         "oxiri narsaga qaraydi: маши́на она́"
+        ],
+        [
+         "Я не бы́л до́ма.",
+         "Я не́ был до́ма.",
+         "urg'u не da"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "O'tgan zamon fe'llari",
+  "Qachon",
+  "Qayerda"
+ ],
+ "words": [
+  {
+   "ru": "был",
+   "uz": "edi, bo'ldi",
+   "g": "v",
+   "form": "был{а́}, бы́л{о}, бы́л{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Вчера́ дире́ктор был в о́фисе.",
+    "uz": "Kecha direktor ofisda edi."
+   }
+  },
+  {
+   "ru": "учи́ться",
+   "uz": "o'qimoq (maktab, universitetda)",
+   "g": "v",
+   "form": "учи́{лся}, учи́{лась}, учи́{лись}",
+   "set": 1,
+   "ex": {
+    "ru": "Где вы учи́{лись}?",
+    "uz": "Qayerda o'qigansiz?"
+   }
+  },
+  {
+   "ru": "роди́ться",
+   "uz": "tug'ilmoq",
+   "g": "v",
+   "form": "роди́{лся}, роди{ла́сь}, роди{ли́сь}",
+   "set": 1,
+   "ex": {
+    "ru": "Моя́ ма́ма роди{ла́сь} в Самарка́нде.",
+    "uz": "Onam Samarqandda tug'ilgan."
+   }
+  },
+  {
+   "ru": "боле́ть",
+   "uz": "kasal bo'lmoq",
+   "g": "v",
+   "form": "боле́{л}, боле́{ла}, боле́{ли}",
+   "set": 1,
+   "ex": {
+    "ru": "Де́ти боле́{ли}.",
+    "uz": "Bolalar kasal edi."
+   }
+  },
+  {
+   "ru": "убира́ть",
+   "uz": "yig'ishtirmoq, tozalamoq",
+   "g": "v",
+   "form": "убира́{л}, убира́{ла}, убира́{ли}",
+   "set": 1,
+   "ex": {
+    "ru": "В суббо́ту мы убира́{ли} кварти́ру.",
+    "uz": "Shanba kuni kvartirani tozaladik."
+   }
+  },
+  {
+   "ru": "уста́л",
+   "uz": "charchadi, charchagan",
+   "g": "v",
+   "form": "уста́л{а}, уста́л{и}",
+   "set": 1,
+   "ex": {
+    "ru": "О́льга о́чень уста́л{а}.",
+    "uz": "Olga juda charchadi."
+   }
+  },
+  {
+   "ru": "шёл домо́й",
+   "uz": "uyga ketayotgan edi",
+   "g": "v",
+   "form": "ш{ла} домо́й, ш{ли} домо́й",
+   "set": 1,
+   "ex": {
+    "ru": "Я шёл домо́й и ду́мал.",
+    "uz": "Uyga ketayotib o'ylardim."
+   }
+  },
+  {
+   "ru": "позавчера́",
+   "uz": "o'tgan kuni",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Позавчера́ был вто́рник.",
+    "uz": "O'tgan kuni seshanba edi."
+   }
+  },
+  {
+   "ru": "вчера́ ве́чером",
+   "uz": "kecha kechqurun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Что вы де́лали вчера́ ве́чером?",
+    "uz": "Kecha kechqurun nima qildingiz?"
+   }
+  },
+  {
+   "ru": "неде́лю наза́д",
+   "uz": "bir hafta oldin",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Неде́лю наза́д бы́ло совеща́ние.",
+    "uz": "Bir hafta oldin majlis bo'ldi."
+   }
+  },
+  {
+   "ru": "в про́шлом году́",
+   "uz": "o'tgan yili",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "В про́шлом году́ я жил в Москве́.",
+    "uz": "O'tgan yili Moskvada yashadim."
+   }
+  },
+  {
+   "ru": "ра́ньше",
+   "uz": "ilgari",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Ра́ньше здесь был парк.",
+    "uz": "Ilgari bu yerda park bor edi."
+   }
+  },
+  {
+   "ru": "давно́",
+   "uz": "ancha oldin, anchadan beri",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то бы́ло давно́.",
+    "uz": "Bu ancha oldin edi."
+   }
+  },
+  {
+   "ru": "неда́вно",
+   "uz": "yaqinda",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Тиму́р неда́вно звони́л.",
+    "uz": "Timur yaqinda qo'ng'iroq qildi."
+   }
+  },
+  {
+   "ru": "весь день",
+   "uz": "kun bo'yi",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Са́ша весь день спал.",
+    "uz": "Sasha kun bo'yi uxladi."
+   }
+  },
+  {
+   "ru": "в де́тстве",
+   "uz": "bolalikda",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "В де́тстве я мно́го чита́л.",
+    "uz": "Bolalikda ko'p o'qirdim."
+   }
+  },
+  {
+   "ru": "университе́т",
+   "uz": "universitet",
+   "g": "m",
+   "form": "[в] университе́т{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Брат учи́лся [в] университе́т{е}.",
+    "uz": "Akam universitetda o'qigan."
+   }
+  },
+  {
+   "ru": "кино́",
+   "uz": "kino, kinoteatr",
+   "g": "n",
+   "form": "[в] кино́ (o'zgarmaydi)",
+   "set": 3,
+   "ex": {
+    "ru": "Мы бы́ли [в] кино́.",
+    "uz": "Kinoga bordik."
+   }
+  },
+  {
+   "ru": "командиро́вка",
+   "uz": "xizmat safari",
+   "g": "f",
+   "form": "[в] командиро́вк{е}",
+   "set": 3,
+   "ex": {
+    "ru": "Он был [в] командиро́вк{е}.",
+    "uz": "U xizmat safarida edi."
+   }
+  },
+  {
+   "ru": "в гостя́х",
+   "uz": "mehmonda",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вчера́ мы бы́ли в гостя́х.",
+    "uz": "Kecha mehmonda edik."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Kim gapiryapti, kim haqida?",
+   "desc": "Erkakmi, ayolmi yoki ko'pchilikmi? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Siz ayolsiz: Вчера́ я ___ до́ма.",
+     "opts": [
+      "отдыха́л",
+      "отдыха́ла",
+      "отдыха́ли"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Ayol o'zi haqida -ла deydi: отдыха́ла."
+    },
+    {
+     "q": "Hamkasbingiz Olgaga: Что вы ___ вчера́?",
+     "opts": [
+      "де́лала",
+      "де́лал",
+      "де́лали"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Olga bitta odam, lekin вы bilan doim -ли."
+    },
+    {
+     "q": "Siz erkaksiz: У меня́ ___ маши́на.",
+     "opts": [
+      "была́",
+      "был",
+      "бы́ло"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Oxiri sizga emas, narsaga qaraydi: маши́на она́, demak была́."
+    },
+    {
+     "q": "Siz erkaksiz, bankka borib keldingiz: Вчера́ я ___ в ба́нке.",
+     "opts": [
+      "есть",
+      "был",
+      "бы́ли"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "“Bordim” (borib qaytdim) = был."
+    },
+    {
+     "q": "Telefon jiringladi, siz eshitmadingiz. Keyin so'raysiz: Кто ___?",
+     "opts": [
+      "звони́л",
+      "звони́ла",
+      "звони́ли"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "Кто bilan doim -л."
+    },
+    {
+     "q": "Вчера́ О́льга не ___ говори́ть: она́ была́ на совеща́нии.",
+     "opts": [
+      "мог",
+      "мо́жет",
+      "могла́"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "Мог, ayol haqida могла́. Kecha haqida мо́жет bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Вчера́ О́льга рабо́та___.",
+     "uz": "Kecha Olga ishladi.",
+     "a": "ла",
+     "full": "Вчера́ О́льга рабо́тала.",
+     "th": 0,
+     "why": "Olga ayol: рабо́тала."
+    },
+    {
+     "q": "О́льга, вы смотре́___ э́тот фильм?",
+     "uz": "Olga, siz bu filmni ko'rganmisiz?",
+     "a": "ли",
+     "full": "О́льга, вы смотре́ли э́тот фильм?",
+     "th": 0,
+     "why": "Вы bilan doim -ли."
+    },
+    {
+     "q": "У меня́ бы́___ вре́мя.",
+     "uz": "Vaqtim bor edi.",
+     "a": "ло",
+     "full": "У меня́ бы́ло вре́мя.",
+     "th": 3,
+     "why": "Вре́мя оно́ kabi: бы́ло."
+    },
+    {
+     "q": "Моя́ сестра́ учи́___ в университе́те.",
+     "uz": "Opam universitetda o'qigan.",
+     "a": "лась",
+     "full": "Моя́ сестра́ учи́лась в университе́те.",
+     "th": 1,
+     "why": "Ayol: -ла, keyin unlidan so'ng -сь."
+    },
+    {
+     "q": "Са́ша, где ты ра́ньше жи___?",
+     "uz": "Sasha, ilgari qayerda yashagansan?",
+     "a": "л",
+     "full": "Са́ша, где ты ра́ньше жил?",
+     "th": 1,
+     "why": "Sasha yigit: жил."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kecha ofisda edim. (ayol gapiryapti)",
+     "a": "Вчера́ я была́ в о́фисе.",
+     "alt": [
+      "Я вчера́ была́ в о́фисе.",
+      "Я была́ вчера́ в о́фисе.",
+      "Я была́ в о́фисе вчера́."
+     ],
+     "extra": [
+      "был"
+     ],
+     "th": 2,
+     "why": "Ayol o'zi haqida была́ deydi."
+    },
+    {
+     "uz": "Kecha kechqurun nima qildingiz?",
+     "a": "Что вы де́лали вчера́ ве́чером?",
+     "alt": [
+      "Вчера́ ве́чером что вы де́лали?",
+      "Что вы вчера́ ве́чером де́лали?",
+      "Что вчера́ ве́чером вы де́лали?"
+     ],
+     "extra": [
+      "бы́ли"
+     ],
+     "th": 4,
+     "why": "Bitta fe'l yetadi: де́лали. Бы́ли qo'shilmaydi."
+    },
+    {
+     "uz": "Vaqtim yo'q edi.",
+     "a": "У меня́ не́ было вре́мени.",
+     "alt": [
+      "Вре́мени у меня́ не́ было.",
+      "У меня́ вре́мени не́ было.",
+      "Не́ было у меня́ вре́мени."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 3,
+     "why": "Нет o'rniga не́ было, вре́мени o'zgarmaydi."
+    },
+    {
+     "uz": "Biz ilgari qishloqda yashardik.",
+     "a": "Ра́ньше мы жи́ли в дере́вне.",
+     "alt": [
+      "Мы ра́ньше жи́ли в дере́вне.",
+      "Мы жи́ли ра́ньше в дере́вне.",
+      "Мы жи́ли в дере́вне ра́ньше.",
+      "Ра́ньше в дере́вне жи́ли мы."
+     ],
+     "extra": [
+      "живём"
+     ],
+     "th": 4,
+     "why": "Ра́ньше o'tgan vaqt: жи́ли."
+    },
+    {
+     "uz": "Kecha telefonda gaplasha olmadim. (erkak gapiryapti)",
+     "a": "Вчера́ я не мог говори́ть.",
+     "alt": [
+      "Я вчера́ не мог говори́ть.",
+      "Я не мог говори́ть вчера́.",
+      "Я не мог вчера́ говори́ть."
+     ],
+     "extra": [
+      "говори́л"
+     ],
+     "th": 1,
+     "why": "Faqat birinchi fe'l o'zgaradi: не мог говори́ть."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Неде́лю наза́д О́льга была́ в командиро́вке.",
+     "uz": "Bir hafta oldin Olga xizmat safarida edi.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Они́ жи́ли в Росси́и.",
+     "uz": "Ular Rossiyada yashashgan.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Фильм был о́чень интере́сный.",
+     "uz": "Film juda qiziq edi.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Кто был на совеща́нии?",
+     "uz": "Majlisda kim bor edi?",
+     "alt": [],
+     "th": 2
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing. O'zingizga mos shaklni tanlang.",
+   "items": [
+    {
+     "uz": "Kecha uyda dam oldim.",
+     "a": "Вчера́ я отдыха́л до́ма.",
+     "alt": [
+      "Вчера́ я отдыха́ла до́ма.",
+      "Я вчера́ отдыха́л до́ма.",
+      "Я вчера́ отдыха́ла до́ма.",
+      "Я отдыха́л вчера́ до́ма.",
+      "Я отдыха́ла вчера́ до́ма.",
+      "Я отдыха́л до́ма вчера́.",
+      "Я отдыха́ла до́ма вчера́.",
+      "Вчера́ я до́ма отдыха́л.",
+      "Вчера́ я до́ма отдыха́ла.",
+      "Вчера́ отдыха́л до́ма.",
+      "Вчера́ отдыха́ла до́ма."
+     ],
+     "th": 0,
+     "why": "Erkak отдыха́л, ayol отдыха́ла."
+    },
+    {
+     "uz": "Siz kecha ishladingizmi?",
+     "a": "Вы рабо́тали вчера́?",
+     "alt": [
+      "Вы вчера́ рабо́тали?",
+      "Вчера́ вы рабо́тали?"
+     ],
+     "th": 0,
+     "why": "Вы bilan doim -ли."
+    },
+    {
+     "uz": "Moskvada bo'lmaganman.",
+     "a": "Я не́ был в Москве́.",
+     "alt": [
+      "Я не была́ в Москве́.",
+      "В Москве́ я не́ был.",
+      "В Москве́ я не была́.",
+      "Я никогда́ не́ был в Москве́.",
+      "Я никогда́ не была́ в Москве́.",
+      "Я в Москве́ не́ был.",
+      "Я в Москве́ не была́.",
+      "Я ещё не́ был в Москве́.",
+      "Я ещё не была́ в Москве́."
+     ],
+     "th": 2,
+     "why": "Erkak не́ был, ayol не была́."
+    },
+    {
+     "uz": "Ilgari mashinam bor edi.",
+     "a": "Ра́ньше у меня́ была́ маши́на.",
+     "alt": [
+      "У меня́ ра́ньше была́ маши́на.",
+      "У меня́ была́ маши́на ра́ньше.",
+      "Ра́ньше у меня́ маши́на была́."
+     ],
+     "th": 3,
+     "why": "Маши́на она́, shuning uchun была́."
+    },
+    {
+     "uz": "Kun bo'yi ishladim va juda charchadim.",
+     "a": "Я весь день рабо́тал и о́чень уста́л.",
+     "alt": [
+      "Я весь день рабо́тала и о́чень уста́ла.",
+      "Я рабо́тал весь день и о́чень уста́л.",
+      "Я рабо́тала весь день и о́чень уста́ла.",
+      "Весь день я рабо́тал и о́чень уста́л.",
+      "Весь день я рабо́тала и о́чень уста́ла.",
+      "Весь день рабо́тал и о́чень уста́л.",
+      "Весь день рабо́тала и о́чень уста́ла.",
+      "Я весь день рабо́тал, о́чень уста́л.",
+      "Я весь день рабо́тала, о́чень уста́ла.",
+      "Я це́лый день рабо́тал и о́чень уста́л.",
+      "Я це́лый день рабо́тала и о́чень уста́ла."
+     ],
+     "th": 4,
+     "why": "Erkak рабо́тал, уста́л, ayol рабо́тала, уста́ла."
+    },
+    {
+     "uz": "Bolalikda qayerda yashagansiz?",
+     "a": "Где вы жи́ли в де́тстве?",
+     "alt": [
+      "В де́тстве вы где жи́ли?",
+      "Где в де́тстве вы жи́ли?",
+      "Где вы в де́тстве жи́ли?",
+      "А где вы жи́ли в де́тстве?"
+     ],
+     "th": 4,
+     "why": "Savol so'zi, keyin вы va -ли."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я рабо́тал.",
+     "uz": "Ishladim.",
+     "add": "nima qildingiz? (ayol: рабо́тала)",
+     "alt": [
+      "Я рабо́тала."
+     ]
+    },
+    {
+     "ru": "Вчера́ я рабо́тал.",
+     "uz": "Kecha ishladim.",
+     "add": "qachon?",
+     "alt": [
+      "Вчера́ я рабо́тала.",
+      "Я вчера́ рабо́тал.",
+      "Я вчера́ рабо́тала.",
+      "Я рабо́тал вчера́.",
+      "Я рабо́тала вчера́."
+     ]
+    },
+    {
+     "ru": "Вчера́ я весь день рабо́тал.",
+     "uz": "Kecha kun bo'yi ishladim.",
+     "add": "qancha vaqt? (весь день)",
+     "alt": [
+      "Вчера́ я весь день рабо́тала.",
+      "Я вчера́ весь день рабо́тал.",
+      "Я вчера́ весь день рабо́тала.",
+      "Вчера́ я рабо́тал весь день.",
+      "Вчера́ я рабо́тала весь день.",
+      "Вчера́ весь день я рабо́тал.",
+      "Вчера́ весь день я рабо́тала."
+     ]
+    },
+    {
+     "ru": "Вчера́ я весь день рабо́тал и о́чень уста́л.",
+     "uz": "Kecha kun bo'yi ishladim va juda charchadim.",
+     "add": "natijasi qanday?",
+     "alt": [
+      "Вчера́ я весь день рабо́тала и о́чень уста́ла.",
+      "Я вчера́ весь день рабо́тал и о́чень уста́л.",
+      "Я вчера́ весь день рабо́тала и о́чень уста́ла.",
+      "Вчера́ я рабо́тал весь день и о́чень уста́л.",
+      "Вчера́ я рабо́тала весь день и о́чень уста́ла.",
+      "Вчера́ весь день я рабо́тал и о́чень уста́л.",
+      "Вчера́ весь день я рабо́тала и о́чень уста́ла."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я был в кино́.",
+     "uz": "Kinoga bordim.",
+     "add": "qayerda edingiz? (ayol: была́)",
+     "alt": [
+      "Я была́ в кино́."
+     ]
+    },
+    {
+     "ru": "Вчера́ ве́чером я был в кино́.",
+     "uz": "Kecha kechqurun kinoga bordim.",
+     "add": "qachon?",
+     "alt": [
+      "Вчера́ ве́чером я была́ в кино́.",
+      "Я вчера́ ве́чером был в кино́.",
+      "Я вчера́ ве́чером была́ в кино́.",
+      "Я был в кино́ вчера́ ве́чером.",
+      "Я была́ в кино́ вчера́ ве́чером."
+     ]
+    },
+    {
+     "ru": "Вчера́ ве́чером я был в кино́. Фильм был интере́сный.",
+     "uz": "Kecha kechqurun kinoga bordim. Film qiziq edi.",
+     "add": "film qanaqa edi?",
+     "alt": [
+      "Вчера́ ве́чером я была́ в кино́. Фильм был интере́сный.",
+      "Я вчера́ ве́чером был в кино́. Фильм был интере́сный.",
+      "Я вчера́ ве́чером была́ в кино́. Фильм был интере́сный.",
+      "Вчера́ ве́чером я был в кино́. Был интере́сный фильм.",
+      "Вчера́ ве́чером я была́ в кино́. Был интере́сный фильм."
+     ]
+    },
+    {
+     "ru": "Вчера́ ве́чером я был в кино́. Фильм был интере́сный, но я хоте́л спать.",
+     "uz": "Kecha kechqurun kinoga bordim. Film qiziq edi, lekin uyqum keldi.",
+     "add": "lekin nimani xohladingiz? (uxlashni)",
+     "alt": [
+      "Вчера́ ве́чером я была́ в кино́. Фильм был интере́сный, но я хоте́ла спать.",
+      "Я вчера́ ве́чером был в кино́. Фильм был интере́сный, но я хоте́л спать.",
+      "Я вчера́ ве́чером была́ в кино́. Фильм был интере́сный, но я хоте́ла спать.",
+      "Вчера́ ве́чером я был в кино́. Фильм был интере́сный, но я о́чень хоте́л спать.",
+      "Вчера́ ве́чером я была́ в кино́. Фильм был интере́сный, но я о́чень хоте́ла спать."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Что вы де́лали?",
+     "uz": "Nima qildingiz?",
+     "add": "hamkasbdan so'rang",
+     "alt": []
+    },
+    {
+     "ru": "Что вы де́лали вчера́?",
+     "uz": "Kecha nima qildingiz?",
+     "add": "qachon?",
+     "alt": [
+      "Что вы вчера́ де́лали?"
+     ]
+    },
+    {
+     "ru": "Что вы де́лали вчера́ ве́чером?",
+     "uz": "Kecha kechqurun nima qildingiz?",
+     "add": "aniqroq: kechqurun",
+     "alt": [
+      "Что вы вчера́ ве́чером де́лали?"
+     ]
+    },
+    {
+     "ru": "Что вы де́лали вчера́ ве́чером? Вас не́ было до́ма.",
+     "uz": "Kecha kechqurun nima qildingiz? Uyda yo'q edingiz.",
+     "add": "nega so'rayapsiz?",
+     "alt": [
+      "Что вы вчера́ ве́чером де́лали? Вас не́ было до́ма.",
+      "Что вы де́лали вчера́ ве́чером? Вы не́ были до́ма."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы де́лали вчера́ ве́чером?",
+   "uz": "Kecha kechqurun nima qildingiz? Erkak -л, ayol -ла bilan.",
+   "frame": "Вчера́ ве́чером я ___.",
+   "hints": [
+    "смотре́л фильм",
+    "смотре́ла фильм",
+    "отдыха́л до́ма",
+    "отдыха́ла до́ма"
+   ],
+   "must": [
+    "вчера"
+   ]
+  },
+  {
+   "ask": "Где вы бы́ли в воскресе́нье?",
+   "uz": "Yakshanba kuni qayerda edingiz yoki qayerga bordingiz?",
+   "frame": "В воскресе́нье я ___.",
+   "hints": [
+    "был до́ма",
+    "была́ до́ма",
+    "был в гостя́х",
+    "была́ на ры́нке"
+   ],
+   "must": [
+    "воскресенье"
+   ]
+  },
+  {
+   "ask": "Где вы жи́ли в де́тстве?",
+   "uz": "Bolalikda qayerda yashagansiz?",
+   "frame": "В де́тстве я ___.",
+   "hints": [
+    "жил в дере́вне",
+    "жила́ в дере́вне",
+    "жил в Ташке́нте",
+    "жила́ в Самарка́нде"
+   ],
+   "must": [
+    "детстве"
+   ]
+  },
+  {
+   "ask": "Где вы учи́лись?",
+   "uz": "Qayerda o'qigansiz? Maktab, universitet yoki shaharni ayting.",
+   "frame": "Я ___.",
+   "hints": [
+    "учи́лся в университе́те",
+    "учи́лась в университе́те",
+    "учи́лся в Ташке́нте",
+    "учи́лась в Самарка́нде"
+   ],
+   "must": [
+    "учил"
+   ]
+  },
+  {
+   "ask": "Что у вас бы́ло ра́ньше?",
+   "uz": "Ilgari nimangiz bor edi yoki yo'q edi? Был ning oxiri narsaga qaraydi.",
+   "frame": "Ра́ньше у меня́ ___.",
+   "hints": [
+    "была́ маши́на",
+    "была́ соба́ка",
+    "был ста́рый телефо́н",
+    "не́ было маши́ны"
+   ],
+   "must": [
+    "раньше"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Dushanba, ertalab. Juma kuni ishga kelmagansiz. Olga bilan “siz”da gaplashasiz. O'zingiz haqingizda erkak yoki ayol shaklini ayting.",
+   "you": "Siz: xodim.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брое у́тро! Что вы де́лали в воскресе́нье?",
+     "botUz": "Xayrli tong! Yakshanba kuni nima qildingiz?",
+     "task": "Uyda dam olganingizni ayting.",
+     "a": "До́брое у́тро! Я отдыха́л до́ма.",
+     "alt": [
+      "До́брое у́тро! Я отдыха́ла до́ма.",
+      "Я отдыха́л до́ма.",
+      "Я отдыха́ла до́ма.",
+      "Отдыха́л до́ма.",
+      "Отдыха́ла до́ма.",
+      "Отдыха́л.",
+      "Отдыха́ла.",
+      "Я отдыха́л.",
+      "Я отдыха́ла.",
+      "Я был до́ма.",
+      "Я была́ до́ма.",
+      "В воскресе́нье я отдыха́л до́ма.",
+      "В воскресе́нье я отдыха́ла до́ма.",
+      "Я был до́ма, отдыха́л.",
+      "Я была́ до́ма, отдыха́ла."
+     ],
+     "keys": [
+      "отдыхал|дома"
+     ]
+    },
+    {
+     "bot": "Хорошо́! А в пя́тницу вы бы́ли в о́фисе?",
+     "botUz": "Yaxshi! Juma kuni-chi, ofisda edingizmi?",
+     "task": "Yo'q deng va kasal bo'lganingizni ayting.",
+     "a": "Нет, я боле́л.",
+     "alt": [
+      "Нет, я боле́ла.",
+      "Нет, не́ был. Я боле́л.",
+      "Нет, не была́. Я боле́ла.",
+      "Я боле́л.",
+      "Я боле́ла.",
+      "Нет, боле́л.",
+      "Нет, боле́ла.",
+      "Нет, я был до́ма. Я боле́л.",
+      "Нет, я была́ до́ма. Я боле́ла.",
+      "В пя́тницу я боле́л.",
+      "В пя́тницу я боле́ла.",
+      "Нет, меня́ не́ было. Я боле́л.",
+      "Нет, меня́ не́ было. Я боле́ла.",
+      "Нет, не́ был.",
+      "Нет, не была́."
+     ],
+     "keys": [
+      "болел|не был"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А в пя́тницу у нас бы́ло совеща́ние.",
+     "botUz": "Tushunarli. Juma kuni bizda majlis bo'ldi.",
+     "task": "Direktor majlisda bo'lganmi, so'rang.",
+     "a": "Дире́ктор был на совеща́нии?",
+     "alt": [
+      "А дире́ктор был на совеща́нии?",
+      "Дире́ктор был?",
+      "А дире́ктор был?",
+      "Дире́ктор то́же был?",
+      "А дире́ктор то́же был?",
+      "Дире́ктор был там?",
+      "А дире́ктор там был?",
+      "Дире́ктор то́же был на совеща́нии?",
+      "На совеща́нии был дире́ктор?"
+     ],
+     "keys": [
+      "директор"
+     ]
+    },
+    {
+     "bot": "Да, был. Он спра́шивал, где ваш отчёт.",
+     "botUz": "Ha, bor edi. Hisobotingiz qayerdaligini so'radi.",
+     "task": "Hisobotni uyda yozganingizni ayting.",
+     "a": "Я писа́л отчёт до́ма.",
+     "alt": [
+      "Я писа́ла отчёт до́ма.",
+      "Я писа́л его́ до́ма.",
+      "Я писа́ла его́ до́ма.",
+      "Отчёт я писа́л до́ма.",
+      "Отчёт я писа́ла до́ма.",
+      "Я до́ма писа́л отчёт.",
+      "Я до́ма писа́ла отчёт.",
+      "Писа́л до́ма.",
+      "Писа́ла до́ма.",
+      "Я писа́л до́ма.",
+      "Я писа́ла до́ма.",
+      "Отчёт до́ма. Я писа́л его́ до́ма.",
+      "Отчёт до́ма. Я писа́ла его́ до́ма.",
+      "Вот отчёт. Я писа́л его́ до́ма.",
+      "Вот отчёт. Я писа́ла его́ до́ма."
+     ],
+     "keys": [
+      "писал|дома"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А как вы сейча́с?",
+     "botUz": "Zo'r! Hozir qalaysiz?",
+     "task": "Hozir hammasi yaxshiligini ayting va rahmat deng.",
+     "a": "Сейча́с всё хорошо́, спаси́бо!",
+     "alt": [
+      "Хорошо́, спаси́бо!",
+      "Спаси́бо, хорошо́!",
+      "Всё хорошо́, спаси́бо!",
+      "Спаси́бо, всё хорошо́!",
+      "Сейча́с хорошо́, спаси́бо!",
+      "Спаси́бо, сейча́с всё хорошо́!",
+      "Норма́льно, спаси́бо!",
+      "Отли́чно, спаси́бо!",
+      "Хорошо́!",
+      "Всё хорошо́!"
+     ],
+     "keys": [
+      "хорошо|нормально|отлично"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha kecha telefon qilgan, siz javob bermagansiz. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Я звони́л вчера́ ве́чером. Тебя́ не́ было до́ма?",
+     "botUz": "Salom! Kecha kechqurun qo'ng'iroq qildim. Uyda yo'qmiding?",
+     "task": "Kinoda bo'lganingizni ayting.",
+     "a": "Приве́т! Я был в кино́.",
+     "alt": [
+      "Приве́т! Я была́ в кино́.",
+      "Я был в кино́.",
+      "Я была́ в кино́.",
+      "Да, я был в кино́.",
+      "Да, я была́ в кино́.",
+      "Нет, я был в кино́.",
+      "Нет, я была́ в кино́.",
+      "Вчера́ ве́чером я был в кино́.",
+      "Вчера́ ве́чером я была́ в кино́.",
+      "Не́ было, я был в кино́.",
+      "Не́ было, я была́ в кино́.",
+      "Был в кино́.",
+      "Была́ в кино́."
+     ],
+     "keys": [
+      "кино"
+     ]
+    },
+    {
+     "bot": "О, хорошо́! Како́й был фильм?",
+     "botUz": "O, yaxshi! Film qanaqa edi?",
+     "task": "Film qiziq bo'lganini ayting.",
+     "a": "Фильм был о́чень интере́сный!",
+     "alt": [
+      "Фильм был интере́сный.",
+      "Интере́сный!",
+      "О́чень интере́сный!",
+      "Интере́сный фильм!",
+      "Был интере́сный.",
+      "Бы́ло интере́сно!",
+      "Бы́ло о́чень интере́сно!",
+      "Хоро́ший, интере́сный!",
+      "О́чень хоро́ший!",
+      "Хоро́ший фильм!",
+      "Хоро́ший!"
+     ],
+     "keys": [
+      "интересн|хорош"
+     ]
+    },
+    {
+     "bot": "А я весь день рабо́тал. О́чень уста́л.",
+     "botUz": "Men esa kun bo'yi ishladim. Juda charchadim.",
+     "task": "Yakshanba kuni nima qilganini so'rang (sen).",
+     "a": "А что ты де́лал в воскресе́нье?",
+     "alt": [
+      "Что ты де́лал в воскресе́нье?",
+      "А в воскресе́нье что ты де́лал?",
+      "А в воскресе́нье?",
+      "А в воскресе́нье ты что де́лал?",
+      "В воскресе́нье что ты де́лал?",
+      "А в воскресе́нье ты отдыха́л?"
+     ],
+     "keys": [
+      "делал|воскресенье"
+     ]
+    },
+    {
+     "bot": "Я был в дере́вне, там хорошо́!",
+     "botUz": "Qishloqda edim, u yer yaxshi!",
+     "task": "Siz ham bolalikda qishloqda yashaganingizni ayting.",
+     "a": "В де́тстве я то́же жил в дере́вне.",
+     "alt": [
+      "В де́тстве я то́же жила́ в дере́вне.",
+      "Я то́же жил в дере́вне в де́тстве.",
+      "Я то́же жила́ в дере́вне в де́тстве.",
+      "Я то́же жил в дере́вне.",
+      "Я то́же жила́ в дере́вне.",
+      "В де́тстве я жил в дере́вне.",
+      "В де́тстве я жила́ в дере́вне.",
+      "Я в де́тстве то́же жил в дере́вне.",
+      "Я в де́тстве то́же жила́ в дере́вне.",
+      "А я в де́тстве жил в дере́вне.",
+      "А я в де́тстве жила́ в дере́вне.",
+      "Я жил в дере́вне в де́тстве.",
+      "Я жила́ в дере́вне в де́тстве.",
+      "Я то́же, в де́тстве."
+     ],
+     "keys": [
+      "жил|жила|детстве"
+     ]
+    },
+    {
+     "bot": "Пра́вда? А го́род тебе́ нра́вится?",
+     "botUz": "Rostdanmi? Shahar-chi, senga yoqadimi?",
+     "task": "Ha deng: shahar sizga juda yoqadi.",
+     "a": "Да, о́чень нра́вится!",
+     "alt": [
+      "Да, мне о́чень нра́вится!",
+      "Да, нра́вится!",
+      "Да, мне нра́вится.",
+      "О́чень нра́вится!",
+      "О́чень!",
+      "Да, о́чень!",
+      "Да!",
+      "Коне́чно!",
+      "Да, коне́чно!",
+      "Да, го́род мне о́чень нра́вится!",
+      "Да, я люблю́ го́род!"
+     ],
+     "keys": [
+      "нравится|люблю|да|очень|конечно"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Kechagi kuningizni ertalabdan kechgacha gapirib bering. Uch marta gapirasiz, har safar vaqt qisqaradi. Namuna erkak tilidan, ayol bo'lsangiz -ла bilan ayting.",
+  "plan": [
+   "Kecha qayerda bo'lganingizni ayting",
+   "Ertalab va kunduzi nima qilganingizni ayting",
+   "Kim bilan birga bo'lganingiz yoki majlis haqida ayting",
+   "Kechqurun nima qilganingizni ayting",
+   "Nimaga vaqtingiz bo'lmaganini va kun qanday o'tganini ayting"
+  ],
+  "model": "Вчера́ я был на рабо́те. У́тром я чита́л докуме́нты и писа́л отчёт. Днём я обе́дал в кафе́, Тиму́р то́же был там. Пото́м у нас бы́ло совеща́ние. Дире́ктор мно́го говори́л, мы слу́шали. Ве́чером я был до́ма. Мы у́жинали вме́сте и смотре́ли фильм. Фильм был интере́сный. Я хоте́л чита́ть кни́гу, но не́ было вре́мени. Я о́чень уста́л, но день был хоро́ший.",
+  "modelUz": "Kecha ishda edim. Ertalab hujjatlarni o'qidim va hisobot yozdim. Kunduzi kafeda tushlik qildim, Timur ham o'sha yerda edi. Keyin majlisimiz bo'ldi. Direktor ko'p gapirdi, biz tingladik. Kechqurun uyda edim. Birga kechki ovqat yedik va film ko'rdik. Film qiziq edi. Kitob o'qimoqchi edim, lekin vaqt bo'lmadi. Juda charchadim, lekin kun yaxshi o'tdi.",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "O'zingiz haqingizda bitta shakl boshidan oxirigacha saqlandimi? Erkak: был, чита́л, хоте́л, уста́л. Ayol: была́, чита́ла, хоте́ла, уста́ла.",
+   "Мы bilan -ли dedingizmi? Мы у́жинали, смотре́ли.",
+   "Был ni boshqa fe'lga qo'shib yubormadingizmi? To'g'risi: я писа́л."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Siz erkaksiz. “Kecha ishladim” deng.",
+   "opts": [
+    "Вчера́ я рабо́таю.",
+    "Вчера́ я рабо́тала.",
+    "Вчера́ я рабо́тал.",
+    "Вчера́ я был рабо́тал."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Erkak: рабо́тал. Был qo'shilmaydi."
+  },
+  {
+   "q": "Siz ayolsiz. “Hisobot yozdim” deng.",
+   "opts": [
+    "Я писа́л отчёт.",
+    "Я писа́ла отчёт.",
+    "Я писа́ли отчёт.",
+    "Я была́ писа́ла отчёт."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Ayol o'zi haqida -ла: писа́ла."
+  },
+  {
+   "q": "Hamkasbingizdan so'rang: О́льга, вы ___ вчера́?",
+   "opts": [
+    "рабо́тали",
+    "рабо́тала",
+    "рабо́тал",
+    "рабо́таете"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Вы bilan doim -ли, bitta odam bo'lsa ham."
+  },
+  {
+   "q": "Do'stingiz Sashadan (yigit) so'rang: Что ты ___ вчера́?",
+   "opts": [
+    "де́лали",
+    "де́лала",
+    "де́лаешь",
+    "де́лал"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Ты va erkak: де́лал."
+  },
+  {
+   "q": "Вчера́ Тиму́р и Са́ша ___ в футбо́л.",
+   "opts": [
+    "игра́л",
+    "игра́ет",
+    "игра́ли",
+    "игра́ют"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Ikki kishi = они́: игра́ли."
+  },
+  {
+   "q": "“Kecha kim qo'ng'iroq qildi?” qanday bo'ladi?",
+   "opts": [
+    "Кто вчера́ звони́л?",
+    "Кто вчера́ звони́ла?",
+    "Кто вчера́ звони́т?",
+    "Кто вчера́ был звони́л?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Кто bilan doim -л."
+  },
+  {
+   "q": "Ра́ньше О́льга ___ в Ташке́нте.",
+   "opts": [
+    "жил",
+    "жи́ли",
+    "живёт",
+    "жила́"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ayol: жила́, urg'u oxirida."
+  },
+  {
+   "q": "Siz erkaksiz. “Gaplasha olmadim” deng.",
+   "opts": [
+    "Я не мог говори́л.",
+    "Я не мог говори́ть.",
+    "Я не могу́ говори́л.",
+    "Я не могла́ говори́ть."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Мог o'zgaradi, говори́ть lug'atdagi shaklida qoladi."
+  },
+  {
+   "q": "Я шёл домо́й nimani bildiradi?",
+   "opts": [
+    "uyda edim",
+    "uyga ketyapman",
+    "uyga ketayotgan edim",
+    "uyda o'tirgan edim"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Шёл = иду́ ning o'tgan zamoni."
+  },
+  {
+   "q": "Siz erkaksiz. “Kecha bankka bordim” (borib qaytdingiz).",
+   "opts": [
+    "Вчера́ я был в ба́нке.",
+    "Вчера́ я есть в ба́нке.",
+    "Вчера́ я в ба́нке.",
+    "Вчера́ я есть был в ба́нке."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Borib qaytgan joy: был в ба́нке."
+  },
+  {
+   "q": "“Biz uyda edik” qanday bo'ladi?",
+   "opts": [
+    "Мы был до́ма.",
+    "Мы бы́ло до́ма.",
+    "Мы есть до́ма.",
+    "Мы бы́ли до́ма."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Мы bilan бы́ли."
+  },
+  {
+   "q": "“Я не был до́ма.” Не был qanday aytiladi?",
+   "opts": [
+    "kuchli был da, не kuchsiz",
+    "kuchli не da, был kuchsiz",
+    "ikki so'z orasida to'xtab",
+    "ikkalasi bir xil kuchli"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Не́ был bitta so'zdek, urg'u не da."
+  },
+  {
+   "q": "Siz erkaksiz: Ра́ньше у меня́ ___ маши́на.",
+   "opts": [
+    "был",
+    "бы́ло",
+    "была́",
+    "бы́ли"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Oxiri маши́на ga qaraydi, sizga emas: была́."
+  },
+  {
+   "q": "“Vaqtim yo'q edi” qanday bo'ladi?",
+   "opts": [
+    "У меня́ не́ было вре́мени.",
+    "У меня́ не́ был вре́мя.",
+    "У меня́ нет бы́ло вре́мени.",
+    "Я не́ был вре́мени."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Нет o'rniga не́ было, вре́мени o'zgarmaydi."
+  },
+  {
+   "q": "“Pulim bor edi”: У меня́ ___ де́ньги.",
+   "opts": [
+    "был",
+    "была́",
+    "бы́ло",
+    "бы́ли"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Де́ньги ko'plikda turadi: бы́ли."
+  },
+  {
+   "q": "“Bir hafta oldin” qanday bo'ladi?",
+   "opts": [
+    "ра́ньше неде́лю",
+    "неде́лю наза́д",
+    "неде́ля давно́",
+    "вчера́ неде́лю"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Наза́д oxirida turadi: неде́лю наза́д."
+  },
+  {
+   "q": "Qaysi gapda xato bor?",
+   "opts": [
+    "О́льга была́ в кино́.",
+    "Тиму́р был в о́фисе.",
+    "Вы был на совеща́нии?",
+    "Мы бы́ли в гостя́х."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Вы bilan бы́ли: Вы бы́ли на совеща́нии?"
+  },
+  {
+   "q": "Oldingi darsdan: uchrashuv vaqtini so'rang.",
+   "opts": [
+    "Кото́рый встре́ча?",
+    "Ско́лько встре́ча?",
+    "Где встре́ча?",
+    "Во ско́лько встре́ча?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Во ско́лько? = soat nechada?"
+  },
+  {
+   "q": "Oldingi darsdan: “soat beshda” qanday bo'ladi?",
+   "opts": [
+    "в пять часо́в",
+    "в пять часа́",
+    "на пять часо́в",
+    "в пять час"
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Пять bilan часо́в: в пять часо́в."
+  },
+  {
+   "q": "Oldingi darsdan: “chorshanba kuni” qanday bo'ladi?",
+   "opts": [
+    "в среда́",
+    "в сре́ду",
+    "на сре́ду",
+    "в среде́"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Hafta kuni в bilan: в сре́ду."
+  }
+ ]
+}
