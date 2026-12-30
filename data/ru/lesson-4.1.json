@@ -1,0 +1,1730 @@
+{
+ "id": "4.1",
+ "level": "4-bosqich",
+ "title": "Я хочу́, я могу́",
+ "uz": "Xohlayman, qila olaman",
+ "minutes": 45,
+ "goals": [
+  "Nima xohlashingizni va nima qila olishingizni aytasiz",
+  "Yordamni muloyim so'raysiz, taklifga rozi bo'lasiz yoki rad etasiz",
+  "Qo'lingizdan keladigan ish bilan hozirgi imkoningizni ajratib aytasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz nima xohlashingizni, nima qila olishingizni va qo'lingizdan nima kelishini ayta olasiz. Odamdan yordamni muloyim so'raysiz, taklifga javob berasiz.",
+  "warm": [
+   {
+    "uz": "Mening ofisim katta va yangi.",
+    "ru": "Мой о́фис большо́й и но́вый."
+   },
+   {
+    "uz": "Bu yerda bank bormi?",
+    "ru": "Здесь есть банк?"
+   },
+   {
+    "uz": "Metro qayerda joylashgan?",
+    "ru": "Где нахо́дится метро́?"
+   },
+   {
+    "uz": "Bu yerda chiroyli uylar bor.",
+    "ru": "Здесь есть краси́вые дома́."
+   },
+   {
+    "uz": "Men Toshkentda yashayman.",
+    "ru": "Я живу́ в Ташке́нте."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Ikkinchi fe'l o'zgarmaydi: -ть",
+    "blocks": [
+     {
+      "p": "“Ishlashni xohlayman” deganda ruschada ikki fe'l yonma-yon keladi. Birinchisi odamga qarab o'zgaradi: хочу́, хо́чет. Ikkinchisi doim lug'atdagi shaklda qoladi va odatda -ть bilan tugaydi. “-ishni” o'rnida mana shu -ть turadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Hozir qilaman",
+        "Qilishni xohlayman"
+       ],
+       "rows": [
+        [
+         "Я рабо́та{ю} здесь.",
+         "Я хочу́ рабо́та{ть} здесь."
+        ],
+        [
+         "Я говор{ю́} по-ру́сски.",
+         "Я хочу́ говори́{ть} по-ру́сски."
+        ],
+        [
+         "Я жив{у́} в Ташке́нте.",
+         "Я хочу́ жи{ть} в Ташке́нте."
+        ],
+        [
+         "Он пи́ш{ет} письмо́.",
+         "Он хо́чет писа́{ть} письмо́."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Tartib o'zbekchanikiga teskari: avval хочу́, keyin ish. Orasiga что qo'yilmaydi. Помо́чь (yordam bermoq) kabi ozgina fe'l -чь bilan tugaydi, u ham lug'atdagi shakl."
+     },
+     {
+      "daftar": "хочу́ / могу́ / уме́ю + -ть: Я хочу́ рабо́та{ть}."
+     }
+    ]
+   },
+   {
+    "title": "Xohlayman: хочу́",
+    "blocks": [
+     {
+      "p": "Bu fe'l ikki xil yuradi: я, ты, он bilan “ч”, мы, вы, они́ bilan “т”. Urg'uga ham qarang: хочу́, lekin хо́чешь. Undan keyin fe'l ham, narsaning o'zi ham kelishi mumkin: Я хочу́ чай."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "хоте́ть",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "хоч{у́}",
+         "Я хочу́ чай."
+        ],
+        [
+         "ты",
+         "хо́ч{ешь}",
+         "Хо́чешь ко́фе?"
+        ],
+        [
+         "он, она́",
+         "хо́ч{ет}",
+         "Она́ хо́чет отдохну́ть."
+        ],
+        [
+         "мы",
+         "хот{и́м}",
+         "Мы хоти́м посмотре́ть фильм."
+        ],
+        [
+         "вы",
+         "хот{и́те}",
+         "Что вы хоти́те?"
+        ],
+        [
+         "они́",
+         "хот{я́т}",
+         "Они́ хотя́т рабо́тать."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Taklif ham shu so'z bilan: Хоти́те чай? Rozi bo'lsangiz: Да, спаси́бо yoki С удово́льствием! Rad etsangiz, yolg'iz Не хочу́ qo'pol chiqadi, oldiga Спаси́бо qo'shing. Kafeda esa Ко́фе, пожа́луйста deng: Я хочу́ ко́фе talabdek eshitiladi."
+     },
+     {
+      "p": "Uchta kundalik gap borki, o'zbekchasida “xohlayman” yo'q:"
+     },
+     {
+      "ex": [
+       {
+        "ru": "Я хочу́ есть.",
+        "uz": "Qornim och."
+       },
+       {
+        "ru": "Я хочу́ пить.",
+        "uz": "Chanqadim."
+       },
+       {
+        "ru": "Я хочу́ спать.",
+        "uz": "Uyqum kelyapti."
+       }
+      ]
+     },
+     {
+      "daftar": "я хочу́, ты хо́чешь, он хо́чет | мы хоти́м, вы хоти́те, они́ хотя́т"
+     }
+    ]
+   },
+   {
+    "title": "Qila olaman: могу́",
+    "blocks": [
+     {
+      "p": "Могу́ “-a olaman” degani: vaqtim, imkonim bor. “Г” faqat ikki chekkada, я va они́ bilan keladi, o'rtadagi to'rttasida “ж”."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "мочь",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "мог{у́}",
+         "Я могу́ помо́чь."
+        ],
+        [
+         "ты",
+         "мо́ж{ешь}",
+         "Ты мо́жешь позвони́ть?"
+        ],
+        [
+         "он, она́",
+         "мо́ж{ет}",
+         "Он не мо́жет говори́ть."
+        ],
+        [
+         "мы",
+         "мо́ж{ем}",
+         "Мы мо́жем рабо́тать до́ма."
+        ],
+        [
+         "вы",
+         "мо́ж{ете}",
+         "Вы мо́жете подожда́ть?"
+        ],
+        [
+         "они́",
+         "мо́г{ут}",
+         "Они́ мо́гут отдохну́ть."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Qila olmayman” deganda не birinchi fe'ldan oldin turadi: Я не могу́ говори́ть. Ish aniq bo'lsa, ikkinchi fe'l tushadi: Сего́дня не могу́. Savolda so'z tartibi o'zgarmaydi, faqat ohang ko'tariladi: Вы мо́жете? Javobda fe'l yetarli: Могу́. yoki Не могу́."
+     },
+     {
+      "daftar": "я могу́, они́ мо́гут | ты мо́жешь, он мо́жет, мы мо́жем, вы мо́жете"
+     }
+    ]
+   },
+   {
+    "title": "Muloyim so'rash: Вы мо́жете ...?",
+    "blocks": [
+     {
+      "p": "Повтори́те buyruq, Вы мо́жете повтори́ть? esa iltimos. Ishda va notanish odam bilan ikkinchisi yumshoqroq eshitiladi. Do'stga: Ты мо́жешь ...? Rad etsangiz, yolg'iz Нет demang: Извини́те va сейча́с qo'shilsa, “hozir bo'lmaydi, keyin mayli” degan ma'no chiqadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Вы мо́жете помо́чь?",
+         "Yordam bera olasizmi?"
+        ],
+        [
+         "Вы мо́жете повтори́ть?",
+         "Takrorlay olasizmi?"
+        ],
+        [
+         "Вы мо́жете объясни́ть?",
+         "Tushuntirib bera olasizmi?"
+        ],
+        [
+         "Вы мо́жете подожда́ть?",
+         "Kutib tura olasizmi?"
+        ],
+        [
+         "Ты мо́жешь позвони́ть ве́чером?",
+         "Kechqurun qo'ng'iroq qila olasanmi?"
+        ],
+        [
+         "Да, могу́. / Да, хорошо́.",
+         "Ha, qila olaman. / Ha, xo'p."
+        ],
+        [
+         "Извини́те, сейча́с не могу́.",
+         "Kechirasiz, hozir qila olmayman."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bu yerda позвони́ть, звони́ть emas: gap bir martalik ish haqida. Помо́чь, повтори́ть, посмотре́ть, отдохну́ть ham shunday. Farqini 6-bosqichda o'rganamiz, hozircha tayyor so'z qilib yodlang."
+     },
+     {
+      "daftar": "Повтори́те! → Вы мо́жете повтори́{ть}?"
+     }
+    ]
+   },
+   {
+    "title": "Уме́ю yoki могу́?",
+    "blocks": [
+     {
+      "p": "O'zbekcha “suza olaman” ikki ma'noli, ruschada esa ikki so'z bor. Уме́ю: o'rganganman, qo'limdan keladi. Могу́: hozir imkonim bor. Уме́ю oddiy 1-guruh fe'li: уме́ю, уме́ешь, уме́ет, уме́ют."
+     },
+     {
+      "table": {
+       "head": [
+        "уме́ю: o'rganganman",
+        "могу́: imkonim bor"
+       ],
+       "rows": [
+        [
+         "Я уме́ю гото́вить.",
+         "Сего́дня я могу́ гото́вить."
+        ],
+        [
+         "Она́ уме́ет води́ть маши́ну.",
+         "Она́ сейча́с не мо́жет води́ть маши́ну."
+        ],
+        [
+         "Я не уме́ю пла́вать. (o'rganmaganman)",
+         "Я не могу́ пла́вать. (masalan, kasalman)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Haydashni bilaman” deganda ham зна́ю emas, уме́ю. Til haqida esa ikkalasi ham kerak emas, oddiygina Я говорю́ по-ру́сски deng. Я могу́ говори́ть по-ру́сски ko'proq “istasangiz, ruscha gaplashishim mumkin” degani."
+     },
+     {
+      "daftar": "уме́ю = o'rganganman | могу́ = imkonim bor | til: Я говорю́ по-ру́сски"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Здра́вствуйте! Вы мо́жете помо́чь?",
+        "uz": "Assalomu alaykum! Yordam bera olasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, могу́. Что э́то?",
+        "uz": "Ha, bera olaman. Bu nima?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Э́то письмо́. Я пло́хо понима́ю по-англи́йски.",
+        "uz": "Bu xat. Men inglizchani yomon tushunaman."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно. Я могу́ объясни́ть.",
+        "uz": "Tushunarli. Men tushuntirib bera olaman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Большо́е спаси́бо! Хоти́те ко́фе?",
+        "uz": "Katta rahmat! Qahva ichasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "С удово́льствием!",
+        "uz": "Bajonidil!"
+       }
+      ],
+      "title": "Ofisda, Olga bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Ты мо́жешь говори́ть?",
+        "uz": "Salom! Gaplasha olasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́, сейча́с не могу́. Я на встре́че.",
+        "uz": "Kechir, hozir gaplasha olmayman. Uchrashuvdaman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Поня́тно. А ве́чером мо́жешь?",
+        "uz": "Tushunarli. Kechqurun-chi, gaplasha olasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, ве́чером могу́. Ты мо́жешь позвони́ть ещё раз?",
+        "uz": "Ha, kechqurun gaplasha olaman. Yana bir marta qo'ng'iroq qila olasanmi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Хорошо́. Пока́!",
+        "uz": "Xo'p. Xayr!"
+       }
+      ],
+      "title": "Telefonda, Sasha bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Что ты хо́чешь де́лать ве́чером?",
+        "uz": "Kechqurun nima qilmoqchisan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я хочу́ отдохну́ть и посмотре́ть фильм. А ты?",
+        "uz": "Dam olib, film ko'rmoqchiman. Sen-chi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "А я хочу́ есть! Ты уме́ешь гото́вить?",
+        "uz": "Mening esa qornim och! Ovqat qilishni bilasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, уме́ю. А ты?",
+        "uz": "Ha, bilaman. Sen-chi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Я не уме́ю, но могу́ помо́чь.",
+        "uz": "Men bilmayman, lekin yordam bera olaman."
+       },
+       {
+        "who": "Siz",
+        "ru": "Отли́чно!",
+        "uz": "Zo'r!"
+       }
+      ],
+      "title": "Ishdan keyin, Timur bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini uch marta ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я хочу́ рабо́таю.",
+         "Я хочу́ рабо́тать.",
+         "ikkinchi fe'l doim -ть bilan"
+        ],
+        [
+         "Я хочу́ что рабо́тать.",
+         "Я хочу́ рабо́тать.",
+         "orasiga что qo'yilmaydi"
+        ],
+        [
+         "они́ хо́чут",
+         "они́ хотя́т",
+         "“ular” bilan “т”: хотя́т"
+        ],
+        [
+         "я мо́жу",
+         "я могу́",
+         "я va они́ bilan “г”: могу́, мо́гут"
+        ],
+        [
+         "Я зна́ю води́ть маши́ну.",
+         "Я уме́ю води́ть маши́ну.",
+         "qo'ldan keladigan ish: уме́ю"
+        ],
+        [
+         "Я могу́ говори́ть по-ру́сски. (til bilaman demoqchisiz)",
+         "Я говорю́ по-ру́сски.",
+         "til haqida могу́ siz aytiladi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Xohish, imkon, uddalash",
+  "Bir martalik ishlar",
+  "Taklif va mahorat"
+ ],
+ "words": [
+  {
+   "ru": "хоте́ть",
+   "uz": "xohlamoq",
+   "g": "v",
+   "form": "я хоч{у́}, ты хо́ч{ешь}, они́ хот{я́т}",
+   "set": 1,
+   "ex": {
+    "ru": "Я хочу́ рабо́тать здесь.",
+    "uz": "Shu yerda ishlashni xohlayman."
+   }
+  },
+  {
+   "ru": "мочь",
+   "uz": "qila olmoq (imkoni bor)",
+   "g": "v",
+   "form": "я мог{у́}, ты мо́ж{ешь}, они́ мо́г{ут}",
+   "set": 1,
+   "ex": {
+    "ru": "Я сего́дня не могу́.",
+    "uz": "Bugun qila olmayman."
+   }
+  },
+  {
+   "ru": "уме́ть",
+   "uz": "qo'lidan kelmoq",
+   "g": "v",
+   "form": "я уме́{ю}, ты уме́{ешь}, они́ уме́{ют}",
+   "set": 1,
+   "ex": {
+    "ru": "Он уме́ет гото́вить.",
+    "uz": "U ovqat qilishni biladi."
+   }
+  },
+  {
+   "ru": "есть",
+   "uz": "yemoq",
+   "g": "v",
+   "form": "я ем, ты ешь, они́ ед{я́т}",
+   "set": 1,
+   "ex": {
+    "ru": "Вы хоти́те есть?",
+    "uz": "Qorningiz ochmi?"
+   }
+  },
+  {
+   "ru": "пить",
+   "uz": "ichmoq",
+   "g": "v",
+   "form": "я пь{ю}, ты пь{ёшь}, они́ пь{ют}",
+   "set": 1,
+   "ex": {
+    "ru": "Я о́чень хочу́ пить.",
+    "uz": "Juda chanqadim."
+   }
+  },
+  {
+   "ru": "спать",
+   "uz": "uxlamoq",
+   "g": "v",
+   "form": "я спл{ю}, ты сп{ишь}, они́ сп{ят}",
+   "set": 1,
+   "ex": {
+    "ru": "Он хо́чет спать.",
+    "uz": "Uning uyqusi kelyapti."
+   }
+  },
+  {
+   "ru": "помо́чь",
+   "uz": "yordam bermoq",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я могу́ помо́чь.",
+    "uz": "Yordam bera olaman."
+   }
+  },
+  {
+   "ru": "повтори́ть",
+   "uz": "takrorlamoq",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вы мо́жете повтори́ть?",
+    "uz": "Takrorlay olasizmi?"
+   }
+  },
+  {
+   "ru": "объясни́ть",
+   "uz": "tushuntirib bermoq",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Ты мо́жешь объясни́ть?",
+    "uz": "Tushuntirib bera olasanmi?"
+   }
+  },
+  {
+   "ru": "подожда́ть",
+   "uz": "kutib turmoq",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мы мо́жем подожда́ть.",
+    "uz": "Biz kutib tura olamiz."
+   }
+  },
+  {
+   "ru": "позвони́ть",
+   "uz": "qo'ng'iroq qilmoq (bir marta)",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вы мо́жете позвони́ть за́втра?",
+    "uz": "Ertaga qo'ng'iroq qila olasizmi?"
+   }
+  },
+  {
+   "ru": "посмотре́ть",
+   "uz": "ko'rmoq (bir marta)",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я хочу́ посмотре́ть фильм.",
+    "uz": "Film ko'rmoqchiman."
+   }
+  },
+  {
+   "ru": "отдохну́ть",
+   "uz": "dam olmoq (bir marta)",
+   "g": "v",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мы хоти́м отдохну́ть.",
+    "uz": "Dam olmoqchimiz."
+   }
+  },
+  {
+   "ru": "чай",
+   "uz": "choy",
+   "g": "m",
+   "form": "мой чай",
+   "set": 3,
+   "ex": {
+    "ru": "Хоти́те чай?",
+    "uz": "Choy ichasizmi?"
+   }
+  },
+  {
+   "ru": "ко́фе",
+   "uz": "qahva",
+   "g": "m",
+   "form": "мой ко́фе",
+   "set": 3,
+   "ex": {
+    "ru": "Он не хо́чет ко́фе.",
+    "uz": "U qahva xohlamayapti."
+   }
+  },
+  {
+   "ru": "с удово́льствием",
+   "uz": "bajonidil",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Чай? С удово́льствием!",
+    "uz": "Choymi? Bajonidil!"
+   }
+  },
+  {
+   "ru": "води́ть маши́ну",
+   "uz": "mashina haydamoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вы уме́ете води́ть маши́ну?",
+    "uz": "Mashina haydashni bilasizmi?"
+   }
+  },
+  {
+   "ru": "пла́вать",
+   "uz": "suzmoq",
+   "g": "v",
+   "form": "я пла́ва{ю}, ты пла́ва{ешь}, они́ пла́ва{ют}",
+   "set": 3,
+   "ex": {
+    "ru": "Мой брат хорошо́ пла́вает.",
+    "uz": "Akam yaxshi suzadi."
+   }
+  },
+  {
+   "ru": "игра́ть в футбо́л",
+   "uz": "futbol o'ynamoq",
+   "g": "v",
+   "form": "я игра́{ю}, ты игра́{ешь}, они́ игра́{ют}",
+   "set": 3,
+   "ex": {
+    "ru": "Де́ти хотя́т игра́ть в футбо́л.",
+    "uz": "Bolalar futbol o'ynamoqchi."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shakl",
+   "desc": "Kim haqida gap ketyapti va qaysi fe'l kerak? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Я хочу́ ___ здесь.",
+     "opts": [
+      "рабо́таю",
+      "рабо́тать",
+      "рабо́тает"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Хочу́ dan keyin fe'l -ть bilan: рабо́тать."
+    },
+    {
+     "q": "Они́ ___ отдохну́ть.",
+     "opts": [
+      "хо́чут",
+      "хо́чет",
+      "хотя́т"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "Они́ bilan “т”: хотя́т."
+    },
+    {
+     "q": "Извини́те, я сего́дня не ___.",
+     "opts": [
+      "могу́",
+      "мо́жу",
+      "мо́гут"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Я bilan “г”: могу́."
+    },
+    {
+     "q": "Haydashni o'rganmagansiz: Я не ___ води́ть маши́ну.",
+     "opts": [
+      "могу́",
+      "уме́ю",
+      "зна́ю"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "O'rganilgan ish haqida уме́ю aytiladi."
+    },
+    {
+     "q": "Olga mehmonga choy taklif qilyapti: ___ чай?",
+     "opts": [
+      "Хоти́м",
+      "Хотя́т",
+      "Хоти́те"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "“Siz” bilan: Хоти́те чай?"
+    },
+    {
+     "q": "О́льга, вы ___ подожда́ть?",
+     "opts": [
+      "мо́жете",
+      "мо́жешь",
+      "мо́гут"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Вы bilan -ете: мо́жете."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мы хот___ отдохну́ть.",
+     "uz": "Biz dam olmoqchimiz.",
+     "a": "им",
+     "full": "Мы хоти́м отдохну́ть.",
+     "th": 1,
+     "why": "Мы bilan хоти́м."
+    },
+    {
+     "q": "Ты мо́ж___ позвони́ть ве́чером?",
+     "uz": "Kechqurun qo'ng'iroq qila olasanmi?",
+     "a": "ешь",
+     "full": "Ты мо́жешь позвони́ть ве́чером?",
+     "th": 3,
+     "why": "Ты bilan -ешь: мо́жешь."
+    },
+    {
+     "q": "Сего́дня они́ не мо́г___ рабо́тать.",
+     "uz": "Bugun ular ishlay olmaydi.",
+     "a": "ут",
+     "full": "Сего́дня они́ не мо́гут рабо́тать.",
+     "th": 2,
+     "why": "Они́ bilan “г” va -ут: мо́гут."
+    },
+    {
+     "q": "Вы уме́ете гото́ви___?",
+     "uz": "Ovqat qilishni bilasizmi?",
+     "a": "ть",
+     "full": "Вы уме́ете гото́вить?",
+     "th": 0,
+     "why": "Ikkinchi fe'l -ть bilan qoladi."
+    },
+    {
+     "q": "Са́ша хо́ч___ спать.",
+     "uz": "Sashaning uyqusi kelyapti.",
+     "a": "ет",
+     "full": "Са́ша хо́чет спать.",
+     "th": 1,
+     "why": "Он bilan -ет: хо́чет."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men shu yerda yashashni xohlayman.",
+     "a": "Я хочу́ жить здесь.",
+     "alt": [
+      "Я хочу́ здесь жить.",
+      "Я здесь хочу́ жить.",
+      "Здесь я хочу́ жить.",
+      "Хочу́ жить здесь.",
+      "Хочу́ здесь жить."
+     ],
+     "extra": [
+      "живу́"
+     ],
+     "th": 0,
+     "why": "Хочу́ dan keyin жить, живу́ emas."
+    },
+    {
+     "uz": "Kechirasiz, hozir gaplasha olmayman.",
+     "a": "Извини́те, сейча́с я не могу́ говори́ть.",
+     "alt": [
+      "Извини́те, я сейча́с не могу́ говори́ть.",
+      "Извини́те, я не могу́ сейча́с говори́ть.",
+      "Извини́те, я не могу́ говори́ть сейча́с.",
+      "Извини́те, сейча́с не могу́ говори́ть.",
+      "Извини́те, не могу́ говори́ть сейча́с.",
+      "Извини́те, не могу́ сейча́с говори́ть.",
+      "Сейча́с я не могу́ говори́ть, извини́те.",
+      "Я сейча́с не могу́ говори́ть, извини́те.",
+      "Я не могу́ говори́ть сейча́с, извини́те."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 2,
+     "why": "Не birinchi fe'ldan oldin turadi: не могу́."
+    },
+    {
+     "uz": "Olga mashina haydashni biladi.",
+     "a": "О́льга уме́ет води́ть маши́ну.",
+     "alt": [
+      "Води́ть маши́ну О́льга уме́ет.",
+      "О́льга маши́ну води́ть уме́ет."
+     ],
+     "extra": [
+      "зна́ет"
+     ],
+     "th": 4,
+     "why": "Qo'ldan keladigan ish: уме́ет, зна́ет emas."
+    },
+    {
+     "uz": "Takrorlay olasizmi, iltimos?",
+     "a": "Вы мо́жете повтори́ть, пожа́луйста?",
+     "alt": [
+      "Мо́жете повтори́ть, пожа́луйста?",
+      "Пожа́луйста, вы мо́жете повтори́ть?",
+      "Вы мо́жете, пожа́луйста, повтори́ть?",
+      "Пожа́луйста, мо́жете повтори́ть?"
+     ],
+     "extra": [
+      "повтори́те"
+     ],
+     "th": 3,
+     "why": "Мо́жете dan keyin повтори́ть."
+    },
+    {
+     "uz": "Ular film ko'rmoqchi, mening esa uyqum kelyapti.",
+     "a": "Они́ хотя́т посмотре́ть фильм, а я хочу́ спать.",
+     "alt": [
+      "Они́ хотя́т фильм посмотре́ть, а я хочу́ спать.",
+      "Я хочу́ спать, а они́ хотя́т посмотре́ть фильм."
+     ],
+     "extra": [
+      "хо́чут"
+     ],
+     "th": 1,
+     "why": "Они́ хотя́т, я хочу́."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "uz": "Yana bir marta tushuntirib bera olasizmi?",
+     "a": "Вы мо́жете объясни́ть ещё раз?",
+     "alt": [],
+     "th": 3,
+     "why": "Мо́жете dan keyin объясни́ть."
+    },
+    {
+     "uz": "Rahmat, qahva xohlamayman.",
+     "a": "Спаси́бо, я не хочу́ ко́фе.",
+     "alt": [],
+     "th": 1,
+     "why": "Muloyim rad: avval Спаси́бо."
+    },
+    {
+     "uz": "Akam ovqat qilishni bilmaydi.",
+     "a": "Мой брат не уме́ет гото́вить.",
+     "alt": [],
+     "th": 4,
+     "why": "Он bilan уме́ет."
+    },
+    {
+     "uz": "Nimani ko'rmoqchisiz?",
+     "a": "Что вы хоти́те посмотре́ть?",
+     "alt": [],
+     "th": 1,
+     "why": "Вы bilan хоти́те."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Yordam bera olasizmi? (siz)",
+     "a": "Вы мо́жете помо́чь?",
+     "alt": [
+      "Мо́жете помо́чь?",
+      "Вы не мо́жете помо́чь?",
+      "Не мо́жете помо́чь?",
+      "Вы мо́жете мне помо́чь?",
+      "Мо́жете мне помо́чь?",
+      "Вы не мо́жете мне помо́чь?",
+      "Вы мо́жете помо́чь, пожа́луйста?",
+      "Вы могли́ бы помо́чь?",
+      "Вы могли́ бы мне помо́чь?",
+      "Не могли́ бы вы помо́чь?",
+      "Не могли́ бы вы мне помо́чь?"
+     ],
+     "th": 3,
+     "why": "Muloyim so'rash: Вы мо́жете va -ть (-чь)."
+    },
+    {
+     "uz": "Men suzishni bilmayman.",
+     "a": "Я не уме́ю пла́вать.",
+     "alt": [
+      "Не уме́ю пла́вать.",
+      "Пла́вать я не уме́ю.",
+      "Я пла́вать не уме́ю."
+     ],
+     "th": 4,
+     "why": "O'rganmaganman = не уме́ю."
+    },
+    {
+     "uz": "Men uyda ishlashni xohlamayman.",
+     "a": "Я не хочу́ рабо́тать до́ма.",
+     "alt": [
+      "Не хочу́ рабо́тать до́ма.",
+      "Я не хочу́ до́ма рабо́тать.",
+      "До́ма я не хочу́ рабо́тать.",
+      "Не хочу́ до́ма рабо́тать.",
+      "Я до́ма не хочу́ рабо́тать.",
+      "До́ма рабо́тать я не хочу́."
+     ],
+     "th": 0,
+     "why": "Не хочу́ va рабо́тать."
+    },
+    {
+     "uz": "Qornim och.",
+     "a": "Я хочу́ есть.",
+     "alt": [
+      "Хочу́ есть.",
+      "Я хочу́ ку́шать.",
+      "Хочу́ ку́шать.",
+      "Я го́лоден.",
+      "Я голо́дный.",
+      "Я голодна́.",
+      "Я голо́дная.",
+      "Есть хочу́.",
+      "Я есть хочу́."
+     ],
+     "th": 1,
+     "why": "Ruslar “yemoq xohlayman” deydi."
+    },
+    {
+     "uz": "Bugun yordam bera olmayman.",
+     "a": "Сего́дня я не могу́ помо́чь.",
+     "alt": [
+      "Я сего́дня не могу́ помо́чь.",
+      "Я не могу́ помо́чь сего́дня.",
+      "Я не могу́ сего́дня помо́чь.",
+      "Сего́дня не могу́ помо́чь.",
+      "Не могу́ помо́чь сего́дня.",
+      "Не могу́ сего́дня помо́чь.",
+      "Сего́дня я помо́чь не могу́.",
+      "Я не смогу́ помо́чь сего́дня.",
+      "Сего́дня я не смогу́ помо́чь.",
+      "Я сего́дня не смогу́ помо́чь."
+     ],
+     "th": 2,
+     "why": "Imkon yo'q = не могу́."
+    },
+    {
+     "uz": "Kechqurun nima qilmoqchisan?",
+     "a": "Что ты хо́чешь де́лать ве́чером?",
+     "alt": [
+      "Что хо́чешь де́лать ве́чером?",
+      "Что ты ве́чером хо́чешь де́лать?",
+      "Ве́чером что ты хо́чешь де́лать?",
+      "Что ты хо́чешь ве́чером де́лать?",
+      "Ты что хо́чешь де́лать ве́чером?",
+      "Что ты хо́чешь сде́лать ве́чером?",
+      "Что ты собира́ешься де́лать ве́чером?"
+     ],
+     "th": 1,
+     "why": "Ты bilan хо́чешь, keyin де́лать."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Сейча́с не могу́.",
+     "uz": "Hozir qila olmayman.",
+     "add": "qisqa javob",
+     "alt": [
+      "Не могу́ сейча́с.",
+      "Я сейча́с не могу́.",
+      "Сейча́с я не могу́."
+     ]
+    },
+    {
+     "ru": "Сейча́с не могу́ говори́ть.",
+     "uz": "Hozir gaplasha olmayman.",
+     "add": "nima qila olmaysiz?",
+     "alt": [
+      "Я сейча́с не могу́ говори́ть.",
+      "Сейча́с я не могу́ говори́ть.",
+      "Не могу́ сейча́с говори́ть.",
+      "Не могу́ говори́ть сейча́с.",
+      "Я не могу́ говори́ть сейча́с."
+     ]
+    },
+    {
+     "ru": "Сейча́с не могу́ говори́ть, я на встре́че.",
+     "uz": "Hozir gaplasha olmayman, uchrashuvdaman.",
+     "add": "sababi: uchrashuvdasiz",
+     "alt": [
+      "Я сейча́с не могу́ говори́ть, я на встре́че.",
+      "Сейча́с я не могу́ говори́ть, я на встре́че.",
+      "Не могу́ говори́ть сейча́с, я на встре́че."
+     ]
+    },
+    {
+     "ru": "Сейча́с не могу́ говори́ть, я на встре́че. Вы мо́жете позвони́ть ве́чером?",
+     "uz": "Hozir gaplasha olmayman, uchrashuvdaman. Kechqurun qo'ng'iroq qila olasizmi?",
+     "add": "kechqurun qo'ng'iroq qilsin (siz)",
+     "alt": [
+      "Я сейча́с не могу́ говори́ть, я на встре́че. Вы мо́жете позвони́ть ве́чером?",
+      "Сейча́с я не могу́ говори́ть, я на встре́че. Вы мо́жете позвони́ть ве́чером?",
+      "Сейча́с не могу́ говори́ть, я на встре́че. Мо́жете позвони́ть ве́чером?",
+      "Сейча́с не могу́ говори́ть, я на встре́че. Вы мо́жете ве́чером позвони́ть?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я хочу́ говори́ть.",
+     "uz": "Men gapirishni xohlayman.",
+     "add": "хочу́ va fe'l",
+     "alt": [
+      "Хочу́ говори́ть."
+     ]
+    },
+    {
+     "ru": "Я хочу́ говори́ть по-ру́сски.",
+     "uz": "Men ruscha gapirishni xohlayman.",
+     "add": "qaysi tilda?",
+     "alt": [
+      "Хочу́ говори́ть по-ру́сски.",
+      "Я хочу́ по-ру́сски говори́ть."
+     ]
+    },
+    {
+     "ru": "Я хочу́ говори́ть по-ру́сски на рабо́те.",
+     "uz": "Men ishda ruscha gapirishni xohlayman.",
+     "add": "qayerda? ishda",
+     "alt": [
+      "Хочу́ говори́ть по-ру́сски на рабо́те.",
+      "Я хочу́ на рабо́те говори́ть по-ру́сски.",
+      "На рабо́те я хочу́ говори́ть по-ру́сски."
+     ]
+    },
+    {
+     "ru": "Я хочу́ говори́ть по-ру́сски на рабо́те, но сейча́с говорю́ пло́хо.",
+     "uz": "Men ishda ruscha gapirishni xohlayman, lekin hozir yomon gapiraman.",
+     "add": "lekin hozir yomon gapirasiz",
+     "alt": [
+      "Я хочу́ говори́ть по-ру́сски на рабо́те, но сейча́с я говорю́ пло́хо.",
+      "Я хочу́ говори́ть по-ру́сски на рабо́те, но сейча́с пло́хо говорю́.",
+      "Я хочу́ говори́ть по-ру́сски на рабо́те, но сейча́с я пло́хо говорю́.",
+      "Хочу́ говори́ть по-ру́сски на рабо́те, но сейча́с говорю́ пло́хо.",
+      "На рабо́те я хочу́ говори́ть по-ру́сски, но сейча́с говорю́ пло́хо.",
+      "Я хочу́ говори́ть по-ру́сски на рабо́те, но говорю́ сейча́с пло́хо."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я уме́ю гото́вить.",
+     "uz": "Men ovqat qilishni bilaman.",
+     "add": "qo'lingizdan nima keladi?",
+     "alt": [
+      "Уме́ю гото́вить."
+     ]
+    },
+    {
+     "ru": "Я уме́ю гото́вить плов.",
+     "uz": "Men osh qilishni bilaman.",
+     "add": "qaysi ovqatni? osh",
+     "alt": [
+      "Уме́ю гото́вить плов.",
+      "Я уме́ю плов гото́вить."
+     ]
+    },
+    {
+     "ru": "Я уме́ю гото́вить плов, но сего́дня не могу́.",
+     "uz": "Men osh qilishni bilaman, lekin bugun qila olmayman.",
+     "add": "lekin bugun imkon yo'q",
+     "alt": [
+      "Я уме́ю гото́вить плов, но сего́дня я не могу́.",
+      "Я уме́ю гото́вить плов, но не могу́ сего́дня.",
+      "Уме́ю гото́вить плов, но сего́дня не могу́.",
+      "Я уме́ю гото́вить плов, но я сего́дня не могу́."
+     ]
+    },
+    {
+     "ru": "Я уме́ю гото́вить плов, но сего́дня не могу́: у меня́ нет вре́мени.",
+     "uz": "Men osh qilishni bilaman, lekin bugun qila olmayman: vaqtim yo'q.",
+     "add": "sababi: vaqtingiz yo'q",
+     "alt": [
+      "Я уме́ю гото́вить плов, но сего́дня не могу́: нет вре́мени.",
+      "Я уме́ю гото́вить плов, но сего́дня я не могу́: у меня́ нет вре́мени.",
+      "Я уме́ю гото́вить плов, но сего́дня не могу́, потому́ что у меня́ нет вре́мени.",
+      "Уме́ю гото́вить плов, но сего́дня не могу́: у меня́ нет вре́мени.",
+      "Я уме́ю гото́вить плов, но не могу́ сего́дня: у меня́ нет вре́мени."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы хоти́те де́лать ве́чером?",
+   "uz": "Bugun kechqurun nima qilmoqchisiz?",
+   "frame": "Ве́чером я хочу́ ___.",
+   "hints": [
+    "отдохну́ть",
+    "посмотре́ть фильм",
+    "чита́ть",
+    "гото́вить плов"
+   ],
+   "must": [
+    "хочу"
+   ]
+  },
+  {
+   "ask": "Что вы уме́ете де́лать?",
+   "uz": "Qo'lingizdan nima keladi? Bitta ishni ayting.",
+   "frame": "Я уме́ю ___.",
+   "hints": [
+    "гото́вить",
+    "води́ть маши́ну",
+    "пла́вать",
+    "игра́ть в футбо́л"
+   ],
+   "must": [
+    "умею"
+   ]
+  },
+  {
+   "ask": "Что вы не уме́ете де́лать?",
+   "uz": "Nimani hali o'rganmagansiz?",
+   "frame": "Я не уме́ю ___.",
+   "hints": [
+    "пла́вать",
+    "води́ть маши́ну",
+    "гото́вить плов"
+   ],
+   "must": [
+    "не",
+    "умею"
+   ]
+  },
+  {
+   "ask": "Где вы хоти́те жить?",
+   "uz": "Qayerda yashashni xohlaysiz?",
+   "frame": "Я хочу́ жить ___.",
+   "hints": [
+    "в Ташке́нте",
+    "здесь",
+    "в Самарка́нде"
+   ],
+   "must": [
+    "хочу",
+    "жить"
+   ]
+  },
+  {
+   "ask": "Вы мо́жете сейча́с говори́ть?",
+   "uz": "Hozir gaplasha olasizmi? Rostini ayting.",
+   "frame": "___.",
+   "hints": [
+    "Да, могу́",
+    "Извини́те, сейча́с не могу́"
+   ],
+   "must": [
+    "могу"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisdasiz. Hamkasbingiz Olga yordam so'rab keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Вы мо́жете помо́чь?",
+     "botUz": "Assalomu alaykum! Yordam bera olasizmi?",
+     "task": "Yordam bera olishingizni ayting.",
+     "a": "Да, могу́.",
+     "alt": [
+      "Могу́.",
+      "Да, я могу́.",
+      "Здра́вствуйте! Да, могу́.",
+      "Да, я могу́ помо́чь.",
+      "Я могу́ помо́чь.",
+      "Да, могу́ помо́чь.",
+      "Здра́вствуйте! Да, я могу́ помо́чь.",
+      "Да, хорошо́.",
+      "Хорошо́.",
+      "Да, коне́чно.",
+      "Коне́чно.",
+      "Коне́чно, могу́.",
+      "Да, коне́чно, могу́.",
+      "С удово́льствием!",
+      "Да, с удово́льствием!"
+     ],
+     "keys": [
+      "могу|хорошо|конечно|удовольств"
+     ]
+    },
+    {
+     "bot": "Вот письмо́. Я пло́хо понима́ю по-англи́йски. А вы?",
+     "botUz": "Mana xat. Men inglizchani yomon tushunaman. Siz-chi?",
+     "task": "Tushunishingizni va tushuntirib bera olishingizni ayting.",
+     "a": "Я понима́ю. Я могу́ объясни́ть.",
+     "alt": [
+      "Понима́ю. Могу́ объясни́ть.",
+      "Да, я понима́ю. Я могу́ объясни́ть.",
+      "Я понима́ю и могу́ объясни́ть.",
+      "Я хорошо́ понима́ю. Я могу́ объясни́ть.",
+      "Я могу́ объясни́ть.",
+      "Могу́ объясни́ть.",
+      "Я понима́ю по-англи́йски. Я могу́ объясни́ть.",
+      "Я немно́го понима́ю. Я могу́ объясни́ть.",
+      "Я понима́ю. Я могу́ помо́чь."
+     ],
+     "keys": [
+      "могу"
+     ]
+    },
+    {
+     "bot": "Большо́е спаси́бо! Хоти́те ко́фе?",
+     "botUz": "Katta rahmat! Qahva ichasizmi?",
+     "task": "Qahva emas, choy xohlashingizni muloyim ayting.",
+     "a": "Спаси́бо, я хочу́ чай.",
+     "alt": [
+      "Спаси́бо, я не хочу́ ко́фе. Я хочу́ чай.",
+      "Нет, спаси́бо. Я хочу́ чай.",
+      "Нет, спаси́бо, я хочу́ чай.",
+      "Чай, пожа́луйста.",
+      "Нет, чай, пожа́луйста.",
+      "Лу́чше чай, пожа́луйста.",
+      "Лу́чше чай.",
+      "Я хочу́ чай.",
+      "Я хочу́ чай, спаси́бо.",
+      "Я хочу́ чай, пожа́луйста.",
+      "Нет, я хочу́ чай.",
+      "Спаси́бо, лу́чше чай."
+     ],
+     "keys": [
+      "чай|чаю"
+     ]
+    },
+    {
+     "bot": "Вот чай. Тиму́р хорошо́ игра́ет в футбо́л. А вы уме́ете?",
+     "botUz": "Mana choy. Timur futbolni yaxshi o'ynaydi. Siz-chi, bilasizmi?",
+     "task": "O'ynashni bilmasligingizni ayting.",
+     "a": "Нет, я не уме́ю.",
+     "alt": [
+      "Нет, не уме́ю.",
+      "Не уме́ю.",
+      "Я не уме́ю.",
+      "Нет, я не уме́ю игра́ть.",
+      "Нет, я не уме́ю игра́ть в футбо́л.",
+      "Я не уме́ю игра́ть в футбо́л.",
+      "Спаси́бо! Нет, я не уме́ю.",
+      "Спаси́бо. Нет, не уме́ю.",
+      "К сожале́нию, не уме́ю.",
+      "К сожале́нию, нет, я не уме́ю.",
+      "Нет, я пло́хо игра́ю.",
+      "Я пло́хо игра́ю в футбо́л.",
+      "Нет, я не игра́ю в футбо́л."
+     ],
+     "keys": [
+      "умею|играю"
+     ]
+    },
+    {
+     "bot": "Поня́тно! Вы мо́жете ве́чером ещё раз посмотре́ть письмо́?",
+     "botUz": "Tushunarli! Kechqurun xatni yana bir marta ko'ra olasizmi?",
+     "task": "Kechqurun qila olmasligingizni, ertaga qila olishingizni ayting.",
+     "a": "Извини́те, ве́чером не могу́. Могу́ за́втра.",
+     "alt": [
+      "Ве́чером не могу́. Могу́ за́втра.",
+      "Извини́те, ве́чером я не могу́. Я могу́ за́втра.",
+      "Извини́те, ве́чером не могу́. За́втра могу́.",
+      "Извини́те, не могу́. Могу́ за́втра.",
+      "Извини́те, я не могу́. Я могу́ за́втра.",
+      "Не могу́. Могу́ за́втра.",
+      "Ве́чером я не могу́, но могу́ за́втра.",
+      "Извини́те, ве́чером не могу́, но за́втра могу́.",
+      "Не могу́, но за́втра могу́.",
+      "Ве́чером не могу́, за́втра могу́.",
+      "Нет, ве́чером не могу́. За́втра могу́.",
+      "К сожале́нию, ве́чером не могу́. Могу́ за́втра.",
+      "Извини́те, ве́чером не могу́. Дава́йте за́втра."
+     ],
+     "keys": [
+      "могу",
+      "завтра"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Ishdan keyin do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Что ты хо́чешь де́лать ве́чером?",
+     "botUz": "Salom! Kechqurun nima qilmoqchisan?",
+     "task": "Salom bering va film ko'rmoqchi ekaningizni ayting.",
+     "a": "Приве́т! Я хочу́ посмотре́ть фильм.",
+     "alt": [
+      "Приве́т! Хочу́ посмотре́ть фильм.",
+      "Я хочу́ посмотре́ть фильм.",
+      "Хочу́ посмотре́ть фильм.",
+      "Приве́т! Я хочу́ смотре́ть фильм.",
+      "Я хочу́ смотре́ть фильм.",
+      "Приве́т! Ве́чером я хочу́ посмотре́ть фильм.",
+      "Ве́чером я хочу́ посмотре́ть фильм.",
+      "Приве́т, Са́ша! Я хочу́ посмотре́ть фильм.",
+      "Посмотре́ть фильм.",
+      "Приве́т! Я хочу́ посмотре́ть кино́.",
+      "Приве́т! Я хочу́ отдохну́ть и посмотре́ть фильм."
+     ],
+     "keys": [
+      "фильм|кино"
+     ]
+    },
+    {
+     "bot": "Я то́же хочу́! А ты уме́ешь гото́вить?",
+     "botUz": "Men ham xohlayman! Ovqat qilishni bilasanmi?",
+     "task": "Osh qilishni bilishingizni ayting.",
+     "a": "Да, я уме́ю гото́вить плов.",
+     "alt": [
+      "Да, уме́ю гото́вить плов.",
+      "Я уме́ю гото́вить плов.",
+      "Уме́ю гото́вить плов.",
+      "Да, уме́ю.",
+      "Да, я уме́ю.",
+      "Уме́ю.",
+      "Да, плов.",
+      "Да, уме́ю. Я гото́влю плов.",
+      "Да, я гото́влю плов.",
+      "Да, я хорошо́ гото́влю плов.",
+      "Да, я могу́ пригото́вить плов.",
+      "Да, я уме́ю гото́вить. Я гото́влю плов."
+     ],
+     "keys": [
+      "умею|плов"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Ты мо́жешь объясни́ть, как его́ гото́вить?",
+     "botUz": "Zo'r! Uni qanday qilishni tushuntirib bera olasanmi?",
+     "task": "Tushuntira olasiz, lekin hozir emas. Shuni ayting.",
+     "a": "Да, могу́, но не сейча́с.",
+     "alt": [
+      "Могу́, но не сейча́с.",
+      "Да, я могу́, но не сейча́с.",
+      "Да, но не сейча́с.",
+      "Да, могу́ объясни́ть, но не сейча́с.",
+      "Я могу́ объясни́ть, но не сейча́с.",
+      "Могу́, но сейча́с не могу́.",
+      "Да, но сейча́с не могу́.",
+      "Извини́, сейча́с не могу́.",
+      "Сейча́с не могу́.",
+      "Не сейча́с.",
+      "Хорошо́, но не сейча́с.",
+      "Да, коне́чно, но не сейча́с.",
+      "Могу́, но ве́чером, не сейча́с."
+     ],
+     "keys": [
+      "сейчас"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А Тиму́р и О́льга то́же хотя́т посмотре́ть фильм?",
+     "botUz": "Xo'p. Timur bilan Olga ham film ko'rmoqchimi?",
+     "task": "Yo'q deng: ular dam olmoqchi.",
+     "a": "Нет, они́ хотя́т отдохну́ть.",
+     "alt": [
+      "Они́ хотя́т отдохну́ть.",
+      "Нет, они́ хотя́т отдыха́ть.",
+      "Они́ хотя́т отдыха́ть.",
+      "Нет, хотя́т отдохну́ть.",
+      "Нет, они́ не хотя́т. Они́ хотя́т отдохну́ть.",
+      "Нет, не хотя́т. Они́ хотя́т отдохну́ть.",
+      "Нет, они́ хотя́т отдохну́ть до́ма.",
+      "Отдохну́ть.",
+      "Нет, Тиму́р и О́льга хотя́т отдохну́ть."
+     ],
+     "keys": [
+      "отдохнуть|отдыхать"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Ты мо́жешь позвони́ть ве́чером?",
+     "botUz": "Tushunarli. Kechqurun qo'ng'iroq qila olasanmi?",
+     "task": "Rozi bo'ling va do'stona xayrlashing.",
+     "a": "Да, могу́. Пока́!",
+     "alt": [
+      "Могу́. Пока́!",
+      "Хорошо́. Пока́!",
+      "Да, хорошо́. Пока́!",
+      "Да. Пока́!",
+      "Да, коне́чно. Пока́!",
+      "Коне́чно. Пока́!",
+      "Да, могу́ позвони́ть. Пока́!",
+      "Да, я могу́. Пока́!",
+      "Да, могу́. Пока́, Са́ша!",
+      "Да, могу́. До ве́чера!",
+      "Хорошо́, до ве́чера!",
+      "Хорошо́. До ве́чера! Пока́!",
+      "Да, могу́. До встре́чи!",
+      "Да, могу́.",
+      "Да, хорошо́.",
+      "Хорошо́."
+     ],
+     "keys": [
+      "могу|хорошо|конечно|пока|вечера|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "O'zingiz haqingizda gapiring: qo'lingizdan nima keladi, nima xohlaysiz, nima qila olasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingiz va kasbingizni ayting",
+   "Qo'lingizdan keladigan ikki ishni va bilmaydigan bitta ishni ayting",
+   "Rus tili haqida ayting: hozir qanday gapirasiz, qanday gapirishni xohlaysiz",
+   "Kechqurun nima qilmoqchi ekaningizni ayting",
+   "Suhbatdoshga yordam taklif qiling",
+   "Undan ham so'rang"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик, рабо́таю в Ташке́нте. Я уме́ю гото́вить плов и води́ть маши́ну, но не уме́ю пла́вать. Сейча́с я немно́го говорю́ по-ру́сски, но хочу́ говори́ть хорошо́ и бы́стро. Ве́чером я хочу́ отдохну́ть и посмотре́ть фильм. Сего́дня у меня́ есть вре́мя, я могу́ помо́чь. А вы? Что вы уме́ете де́лать? Что вы хоти́те де́лать ве́чером?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam. Men analitikman, Toshkentda ishlayman. Osh qilishni va mashina haydashni bilaman, lekin suzishni bilmayman. Hozir ruscha ozgina gapiraman, lekin yaxshi va tez gapirishni xohlayman. Kechqurun dam olib, film ko'rmoqchiman. Bugun vaqtim bor, yordam bera olaman. Siz-chi? Qo'lingizdan nima keladi? Kechqurun nima qilmoqchisiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Хочу́, могу́, уме́ю dan keyin fe'l -ть bilan tugadimi?",
+   "Qo'ldan keladigan ish haqida уме́ю, imkon haqida могу́ dedingizmi?",
+   "“Siz” bilan хоти́те va уме́ете dedingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Ishlashni xohlayman” qanday bo'ladi?",
+   "opts": [
+    "Я хочу́ рабо́таю.",
+    "Я хочу́ рабо́тать.",
+    "Я хочу́ что рабо́тать.",
+    "Я хо́чет рабо́тать."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Хочу́, keyin darhol -ть li fe'l."
+  },
+  {
+   "q": "Qaysi so'z lug'atdagi shaklda?",
+   "opts": [
+    "пишу́",
+    "пи́шет",
+    "писа́ть",
+    "пи́шут"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Lug'atdagi shakl -ть bilan tugaydi: писа́ть."
+  },
+  {
+   "q": "Я живу́ здесь. Endi “yashashni xohlayman” deng: Я хочу́ ___ здесь.",
+   "opts": [
+    "живу́",
+    "живёшь",
+    "живёт",
+    "жить"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Хочу́ dan keyin жить."
+  },
+  {
+   "q": "Они́ ___ спать.",
+   "opts": [
+    "хо́чут",
+    "хотя́т",
+    "хо́чет",
+    "хоти́м"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Они́ bilan хотя́т."
+  },
+  {
+   "q": "Мы ___ отдохну́ть.",
+   "opts": [
+    "хоти́м",
+    "хо́чем",
+    "хотя́т",
+    "хочу́"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Мы bilan “т”: хоти́м."
+  },
+  {
+   "q": "Do'stingizga choy taklif qilyapsiz: ___ чай?",
+   "opts": [
+    "Хоти́те",
+    "Хо́чет",
+    "Хо́чешь",
+    "Хочу́"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "“Sen” bilan: Хо́чешь чай?"
+  },
+  {
+   "q": "Я хочу́ пить. Bu nima degani?",
+   "opts": [
+    "Qornim och.",
+    "Uyqum kelyapti.",
+    "Dam olmoqchiman.",
+    "Chanqadim."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Пить = ichmoq. Qornim och esa Я хочу́ есть."
+  },
+  {
+   "q": "Olga: Хоти́те ко́фе? Siz rozisiz.",
+   "opts": [
+    "Не́ за что!",
+    "Извини́те, не могу́.",
+    "С удово́льствием!",
+    "До свида́ния!"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "С удово́льствием! = bajonidil."
+  },
+  {
+   "q": "Извини́те, я сего́дня не ___.",
+   "opts": [
+    "мо́жу",
+    "могу́",
+    "мо́жет",
+    "мо́гут"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Я bilan “г”: могу́."
+  },
+  {
+   "q": "Они́ сейча́с не ___ говори́ть.",
+   "opts": [
+    "мо́жут",
+    "мо́жем",
+    "могу́",
+    "мо́гут"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Они́ bilan “г” va -ут: мо́гут."
+  },
+  {
+   "q": "Тиму́р ___ позвони́ть за́втра.",
+   "opts": [
+    "мо́жет",
+    "мо́гет",
+    "могу́",
+    "мо́жете"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Он bilan “ж”: мо́жет."
+  },
+  {
+   "q": "Notanish odamdan yordam so'rayapsiz.",
+   "opts": [
+    "Ты мо́жешь помо́чь?",
+    "Я могу́ помо́чь.",
+    "Вы мо́жете помо́чь?",
+    "Вы мо́жете помога́ете?"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Notanish odam = вы, keyin помо́чь."
+  },
+  {
+   "q": "Sizdan so'rashdi: Вы мо́жете подожда́ть? Vaqtingiz yo'q.",
+   "opts": [
+    "Спаси́бо, не уме́ю.",
+    "Извини́те, не могу́.",
+    "Извини́те, не зна́ю.",
+    "Да, могу́."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Imkon yo'q: не могу́."
+  },
+  {
+   "q": "“Повтори́те” ni muloyim savolga aylantiring.",
+   "opts": [
+    "Вы мо́жете повтори́те?",
+    "Вы мо́гут повтори́ть?",
+    "Вы мо́жет повтори́ть?",
+    "Вы мо́жете повтори́ть?"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Вы мо́жете va повтори́ть."
+  },
+  {
+   "q": "“Mashina haydashni bilaman” qanday bo'ladi?",
+   "opts": [
+    "Я уме́ю води́ть маши́ну.",
+    "Я зна́ю води́ть маши́ну.",
+    "Я понима́ю води́ть маши́ну.",
+    "Я уме́ет води́ть маши́ну."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Qo'ldan keladigan ish: уме́ю."
+  },
+  {
+   "q": "Са́ша уме́ет пла́вать. Bu nima degani?",
+   "opts": [
+    "Sasha hozir suzyapti.",
+    "Sasha suzishni xohlaydi.",
+    "Sasha suzishni o'rgangan.",
+    "Sashaning bugun suzishga vaqti bor."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Уме́ет = qo'lidan keladi, o'rgangan."
+  },
+  {
+   "q": "Ovqat qilishni bilasiz, lekin bugun vaqtingiz yo'q.",
+   "opts": [
+    "Я не уме́ю гото́вить.",
+    "Сего́дня я не могу́ гото́вить.",
+    "Сего́дня я не могу́ гото́влю.",
+    "Сего́дня я не уме́ю гото́вить."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Vaqt, imkon haqida могу́ aytiladi."
+  },
+  {
+   "q": "“Vaqtim yo'q” qanday bo'ladi?",
+   "opts": [
+    "Я нет вре́мени.",
+    "У меня́ не вре́мени.",
+    "Мой нет вре́мени.",
+    "У меня́ нет вре́мени."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "3-bosqichdan, tayyor ibora: У меня́ нет вре́мени."
+  },
+  {
+   "q": "О́льга рабо́тает в ___.",
+   "opts": [
+    "ба́нке",
+    "банк",
+    "ба́нка",
+    "ба́нку"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "3-bosqichdan: qayerda? в va -е: в ба́нке."
+  },
+  {
+   "q": "Здесь ___ дома́.",
+   "opts": [
+    "краси́вый",
+    "краси́вая",
+    "краси́вые",
+    "краси́вое"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "3-bosqichdan: дома́ ko'p, shuning uchun краси́вые."
+  }
+ ]
+}
