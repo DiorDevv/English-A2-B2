@@ -900,9 +900,7 @@
     {
      "uz": "Bu juda yaxshi odam.",
      "a": "Э́то о́чень хоро́ший челове́к.",
-     "alt": [
-      "Э́то челове́к о́чень хоро́ший."
-     ],
+     "alt": [],
      "extra": [
       "хорошо́"
      ],
@@ -985,9 +983,7 @@
     {
      "uz": "Bu juda chiroyli shahar.",
      "a": "Э́то о́чень краси́вый го́род.",
-     "alt": [
-      "Э́то го́род о́чень краси́вый."
-     ],
+     "alt": [],
      "th": 2,
      "why": "Shaharni tanishtiryapmiz: э́то."
     },
@@ -1407,8 +1403,8 @@
    "Ishingiz va ofisingiz qanaqa",
    "Bitta hamkasbingiz: qanaqa odam va qanday ishlaydi"
   ],
-  "model": "Меня́ зову́т Руста́м. Я живу́ в Ташке́нте. Э́то больш{о́й} и о́чень краси́в{ый} го́род. У меня́ ма́леньк{ая} кварти́ра. Э́т{от} дом ста́р{ый}, но хоро́ш{ий}. Я анали́тик. Моя́ рабо́та тру́дн{ая}, но интере́сн{ая}. Наш о́фис но́в{ый}. У меня́ ста́р{ый} компью́тер, но он хорош{о́} рабо́тает. Мой колле́га Тиму́р о́чень хоро́ш{ий} челове́к. Он хорош{о́} рабо́тает. А кака́я у вас рабо́та?",
-  "modelUz": "Ismim Rustam. Toshkentda yashayman. Bu katta va juda chiroyli shahar. Kvartiram kichkina. Bu uy eski, lekin yaxshi. Men analitikman. Ishim qiyin, lekin qiziqarli. Ofisimiz yangi. Kompyuterim eski, lekin yaxshi ishlaydi. Hamkasbim Timur juda yaxshi odam. U yaxshi ishlaydi. Sizning ishingiz qanaqa?",
+  "model": "Меня́ зову́т Руста́м. Я живу́ в Ташке́нте. Э́то больш{о́й} и о́чень краси́в{ый} го́род. У меня́ ма́леньк{ая} кварти́ра. Наш дом ста́р{ый}, но хоро́ш{ий}. Я анали́тик. Моя́ рабо́та тру́дн{ая}, но интере́сн{ая}. Наш о́фис но́в{ый}. У меня́ ста́р{ый} компью́тер, но он хорош{о́} рабо́тает. Мой колле́га Тиму́р о́чень хоро́ш{ий} челове́к. Он хорош{о́} рабо́тает. А кака́я у вас рабо́та?",
+  "modelUz": "Ismim Rustam. Toshkentda yashayman. Bu katta va juda chiroyli shahar. Kvartiram kichkina. Uyimiz eski, lekin yaxshi. Men analitikman. Ishim qiyin, lekin qiziqarli. Ofisimiz yangi. Kompyuterim eski, lekin yaxshi ishlaydi. Hamkasbim Timur juda yaxshi odam. U yaxshi ishlaydi. Sizning ishingiz qanaqa?",
   "rounds": [
    60,
    45,

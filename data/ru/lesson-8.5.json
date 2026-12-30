@@ -459,8 +459,8 @@
        },
        {
         "who": "Siz",
-        "ru": "Меня́ зову́т Руста́м, мне два́дцать во́семь лет. Я анали́тик, рабо́таю в ба́нке.",
-        "uz": "Ismim Rustam, 28 yoshdaman. Analitikman, bankda ishlayman."
+        "ru": "Меня́ зову́т Руста́м, мне два́дцать пять лет. Я анали́тик, рабо́таю в ба́нке.",
+        "uz": "Ismim Rustam, 25 yoshdaman. Analitikman, bankda ishlayman."
        },
        {
         "who": "Дире́ктор",
@@ -1331,7 +1331,7 @@
    "uz": "O'zingiz haqingizda: ism, yosh, shahar yoki kasb.",
    "frame": "Меня́ зову́т ___.",
    "hints": [
-    "Руста́м, мне два́дцать во́семь лет, я из Ташке́нта",
+    "Руста́м, мне два́дцать пять лет, я из Ташке́нта",
     "Мали́ка, я рабо́таю бухга́лтером",
     "Ази́з, я живу́ и рабо́таю в Самарка́нде"
    ],
@@ -1710,8 +1710,8 @@
    "Dam olish kunlari rejangiz: qayerga, kim bilan",
    "Fikringiz va suhbatdoshga savol"
   ],
-  "model": "Здра́вствуйте! Дава́йте познако́мимся. Меня́ зову́т Руста́м, мне два́дцать во́семь лет. Я из Ташке́нт{а}. У меня́ больша́я семья́: роди́тели, брат и ба́бушка. Я рабо́таю анали́тик{ом} [в] ба́нк{е}. Я ка́ждый день е́зжу [на] рабо́т{у} [на] авто́бус{е}. Мне нра́вится моя́ рабо́та, потому́ что зада́чи интере́сные. Вчера́ я весь день писа́{л} отчёт и наконе́ц написа́{л}! За́втра у меня́ бу́дет совеща́ние, а ве́чером я позвоню́ дру́г{у}. [На] выходны́х я хочу́ пое́хать [с] бра́т{ом} [в] Самарка́нд. Ме́жду про́чим, плов там о́чень вку́сный! Я учу́ ру́сский язы́к. Я ду́маю, что он тру́дный, но интере́сный. Я уже́ мно́го понима́ю, но ещё ме́дленно говорю́. А вы как ду́маете? Расскажи́те о себе́!",
-  "modelUz": "Assalomu alaykum! Keling, tanishaylik. Ismim Rustam, 28 yoshdaman. Toshkentdanman. Oilam katta: ota-onam, ukam va buvim. Bankda analitik bo'lib ishlayman. Har kuni ishga avtobusda qatnayman. Menga ishim yoqadi, chunki vazifalar qiziq. Kecha kun bo'yi hisobot yozdim va nihoyat yozib bitirdim! Ertaga yig'ilishim bo'ladi, kechqurun esa do'stimga qo'ng'iroq qilaman. Dam olish kunlari ukam bilan Samarqandga bormoqchiman. Aytgancha, u yerning oshi juda mazali! Rus tilini o'rganyapman. U qiyin, lekin qiziq deb o'ylayman. Ko'p narsani tushunaman, lekin hali sekin gapiraman. Siz qanday fikrdasiz? O'zingiz haqingizda gapirib bering!",
+  "model": "Здра́вствуйте! Дава́йте познако́мимся. Меня́ зову́т Руста́м, мне два́дцать пять лет. Я из Ташке́нт{а}. У меня́ больша́я семья́: роди́тели, брат и ба́бушка. Я рабо́таю анали́тик{ом} [в] ба́нк{е}. Я ка́ждый день е́зжу [на] рабо́т{у} [на] авто́бус{е}. Мне нра́вится моя́ рабо́та, потому́ что зада́чи интере́сные. Вчера́ я весь день писа́{л} отчёт и наконе́ц написа́{л}! За́втра у меня́ бу́дет совеща́ние, а ве́чером я позвоню́ дру́г{у}. [На] выходны́х я хочу́ пое́хать [с] бра́т{ом} [в] Самарка́нд. Ме́жду про́чим, плов там о́чень вку́сный! Я учу́ ру́сский язы́к. Я ду́маю, что он тру́дный, но интере́сный. Я уже́ мно́го понима́ю, но ещё ме́дленно говорю́. А вы как ду́маете? Расскажи́те о себе́!",
+  "modelUz": "Assalomu alaykum! Keling, tanishaylik. Ismim Rustam, 25 yoshdaman. Toshkentdanman. Oilam katta: ota-onam, ukam va buvim. Bankda analitik bo'lib ishlayman. Har kuni ishga avtobusda qatnayman. Menga ishim yoqadi, chunki vazifalar qiziq. Kecha kun bo'yi hisobot yozdim va nihoyat yozib bitirdim! Ertaga yig'ilishim bo'ladi, kechqurun esa do'stimga qo'ng'iroq qilaman. Dam olish kunlari ukam bilan Samarqandga bormoqchiman. Aytgancha, u yerning oshi juda mazali! Rus tilini o'rganyapman. U qiyin, lekin qiziq deb o'ylayman. Ko'p narsani tushunaman, lekin hali sekin gapiraman. Siz qanday fikrdasiz? O'zingiz haqingizda gapirib bering!",
   "rounds": [
    90,
    75,

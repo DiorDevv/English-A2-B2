@@ -376,7 +376,7 @@
        {
         "who": "Са́ша",
         "ru": "Да, всегда́. А твой брат то́же отдыха́ет?",
-        "uz": "Ha, har doim. Ukang ham dam olyaptimi?"
+        "uz": "Ha, har doim. Akang ham dam olyaptimi?"
        },
        {
         "who": "Siz",
@@ -900,8 +900,6 @@
      "alt": [
       "Извини́те, не зна́ю.",
       "Я не зна́ю, извини́те.",
-      "Извини́, я не зна́ю.",
-      "Извини́, не зна́ю.",
       "Прости́те, я не зна́ю.",
       "Прости́те, не зна́ю."
      ],
@@ -1315,7 +1313,7 @@
     },
     {
      "bot": "Да, всегда́. А твой брат то́же отдыха́ет?",
-     "botUz": "Ha, har doim. Ukang ham dam olyaptimi?",
+     "botUz": "Ha, har doim. Akang ham dam olyaptimi?",
      "task": "Yo'q deng: u dam olmayapti, ishlayapti.",
      "a": "Нет, он не отдыха́ет, он рабо́тает.",
      "alt": [

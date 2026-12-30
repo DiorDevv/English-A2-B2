@@ -1331,8 +1331,8 @@
    "Bitta so'zning ma'nosini so'rang, keyin rahmat ayting",
    "Xayrlashing va yaxshi kun tilang"
   ],
-  "model": "До́брый день! Как у вас дела́? У меня́ всё хорошо́, спаси́бо. Извини́те, я пло́хо говорю́ по-ру́сски. Ме́дленнее, пожа́луйста. Я не понима́ю. Что э́то зна́чит? Повтори́те ещё раз, пожа́луйста. Поня́тно! Большо́е спаси́бо! До свида́ния! Хоро́шего дня!",
-  "modelUz": "Xayrli kun! Ishlaringiz qalay? Menda hammasi yaxshi, rahmat. Kechirasiz, ruscha yomon gapiraman. Sekinroq, iltimos. Tushunmayapman. Bu nima degani? Yana bir marta takrorlang, iltimos. Tushunarli! Katta rahmat! Xayr! Kuningiz yaxshi o'tsin!",
+  "model": "До́брый день! Как у вас дела́? Всё хорошо́, спаси́бо. Извини́те, я пло́хо говорю́ по-ру́сски. Ме́дленнее, пожа́луйста. Я не понима́ю. Что э́то зна́чит? Повтори́те ещё раз, пожа́луйста. Поня́тно! Большо́е спаси́бо! До свида́ния! Хоро́шего дня!",
+  "modelUz": "Xayrli kun! Ishlaringiz qalay? Hammasi yaxshi, rahmat. Kechirasiz, ruscha yomon gapiraman. Sekinroq, iltimos. Tushunmayapman. Bu nima degani? Yana bir marta takrorlang, iltimos. Tushunarli! Katta rahmat! Xayr! Kuningiz yaxshi o'tsin!",
   "rounds": [
    60,
    45,

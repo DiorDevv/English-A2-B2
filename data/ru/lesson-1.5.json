@@ -154,7 +154,7 @@
          "uy bekasi"
         ],
         [
-         "yo'q",
+         "медбра́т",
          "медсестра́",
          "hamshira"
         ],
@@ -1141,8 +1141,8 @@
      ]
     },
     {
-     "bot": "Нет, она́ студе́нтка. А ва́ша сестра́? То́же студе́нтка?",
-     "botUz": "Yo'q, u talaba. Sizning singlingiz-chi? U ham talabami?",
+     "bot": "Она́ шко́льница. А ва́ша сестра́? Она́ студе́нтка?",
+     "botUz": "U maktab o'quvchisi. Sizning singlingiz-chi? U talabami?",
      "task": "Singlingiz talaba emas, u hamshira. To'liq javob bering.",
      "a": "Нет, она́ не студе́нтка. Она́ медсестра́.",
      "alt": [

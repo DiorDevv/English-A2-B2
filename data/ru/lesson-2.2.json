@@ -318,7 +318,7 @@
     "title": "Qaysi tilda va qanday gapirasiz?",
     "blocks": [
      {
-      "p": "“Ruscha gapiraman” deganda по-ру́сски ishlatiladi: по- va oxirida -ски. Tilni o'rganayotganingizni aytsangiz, ру́сский язы́к (rus tili) kerak. Ikkalasini almashtirib bo'lmaydi."
+      "p": "“Ruscha gapiraman” deganda по-ру́сски ishlatiladi: по- va oxirida -ски. Tilni o'rganayotganingizni aytsangiz, ру́сский язы́к (rus tili) kerak. Ikkalasini almashtirib bo'lmaydi. Ikki tilni и (va) bilan qo'shasiz: по-ру́сски и по-англи́йски."
      },
      {
       "table": {
@@ -1251,8 +1251,8 @@
    ]
   },
   {
-   "ask": "Как вы говори́те до́ма?",
-   "uz": "Uyda qaysi tilda gapirasiz?",
+   "ask": "Вы до́ма говори́те по-узбе́кски?",
+   "uz": "Uyda o'zbekcha gapirasizmi? Qaysi tilda gapirishingizni ayting.",
    "frame": "До́ма мы говори́м ___.",
    "hints": [
     "по-узбе́кски",
@@ -1425,8 +1425,8 @@
      ]
     },
     {
-     "bot": "Поня́тно. А мой брат по́вар, он о́чень хорошо́ гото́вит!",
-     "botUz": "Tushunarli. Mening akam esa oshpaz, u juda mazali ovqat qiladi!",
+     "bot": "Поня́тно. А мой друг по́вар, он о́чень хорошо́ гото́вит!",
+     "botUz": "Tushunarli. Mening do'stim esa oshpaz, u juda mazali ovqat qiladi!",
      "task": "Sasha juda tez gapirdi. Shuni unga ayting.",
      "a": "Ты говори́шь о́чень бы́стро.",
      "alt": [
@@ -1448,8 +1448,8 @@
      ]
     },
     {
-     "bot": "Извини́! Мой брат по́вар. Ты по́мнишь?",
-     "botUz": "Kechir! Akam oshpaz. Eslaysanmi?",
+     "bot": "Извини́! Мой друг по́вар. Ты по́мнишь?",
+     "botUz": "Kechir! Do'stim oshpaz. Eslaysanmi?",
      "task": "Eslashingizni ayting.",
      "a": "Да, по́мню.",
      "alt": [
@@ -1499,7 +1499,7 @@
    "Nimani tez-tez, nimani kamdan-kam qilishingizni ayting",
    "Suhbatdoshdan ham so'rang"
   ],
-  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик. Я живу́ и рабо́таю здесь. До́ма мы говори́м по-узбе́кски. Я учу́ ру́сский язы́к. Я хорошо́ понима́ю по-ру́сски. Говорю́ немно́го. Я ча́сто пишу́ по-англи́йски. Я ре́дко гото́влю. Я не курю́. А вы? Вы говори́те по-узбе́кски?",
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик. Я живу́ и рабо́таю здесь. До́ма мы говори́м по-узбе́кски. Я учу́ ру́сский язы́к. Я хорошо́ понима́ю по-ру́сски. Я немно́го говорю́. Я ча́сто пишу́ по-англи́йски. Я ре́дко гото́влю. Я не курю́. А вы? Вы говори́те по-узбе́кски?",
   "modelUz": "Assalomu alaykum! Ismim Rustam. Men analitikman. Shu yerda yashayman va ishlayman. Uyda o'zbekcha gapiramiz. Rus tilini o'rganyapman. Ruschani yaxshi tushunaman. Ozgina gapiraman. Tez-tez inglizcha yozaman. Kamdan-kam ovqat qilaman. Chekmayman. Siz-chi? O'zbekcha gapirasizmi?",
   "rounds": [
    60,

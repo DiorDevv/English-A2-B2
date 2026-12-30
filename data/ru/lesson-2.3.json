@@ -38,7 +38,7 @@
     "title": "Savol so'zi gap boshida",
     "blocks": [
      {
-      "p": "O'zbekchada savol so'zi harakatdan oldin keladi: “Siz qachon ishlaysiz?” Ruschada u gapning eng boshiga chiqadi: Когда́ вы рабо́таете?"
+      "p": "O'zbekchada savol so'zi fe'ldan oldin keladi: “Siz qachon ishlaysiz?” Ruschada u gapning eng boshiga chiqadi: Когда́ вы рабо́таете?"
      },
      {
       "table": {
@@ -105,10 +105,10 @@
     ]
    },
    {
-    "title": "Tartib: savol so'zi, kim, harakat",
+    "title": "Tartib: savol so'zi, kim, fe'l",
     "blocks": [
      {
-      "p": "вы, он, они́ kabi so'zlar savol so'zidan keyin turadi, harakat esa ulardan keyin. Ism bo'lsa, ko'pincha harakat oldinga o'tadi: Где рабо́тает О́льга? Где О́льга рабо́тает? ham to'g'ri."
+      "p": "вы, он, они́ kabi so'zlar savol so'zidan keyin turadi, fe'l esa ulardan keyin. Ism bo'lsa, ko'pincha fe'l oldinga o'tadi: Где рабо́тает О́льга? Где О́льга рабо́тает? ham to'g'ri."
      },
      {
       "table": {
@@ -141,7 +141,7 @@
       }
      },
      {
-      "p": "“Kim ishlaydi?” deganda harakat он shaklida bo'ladi, ko'p odam haqida so'rasangiz ham: Кто рабо́тает?"
+      "p": "“Kim ishlaydi?” deganda fe'l он shaklida bo'ladi, ko'p odam haqida so'rasangiz ham: Кто рабо́тает?"
      },
      {
       "p": "“-mi” uchun alohida so'z qidirmang. Вы сего́дня рабо́таете? savolini faqat ovoz yasaydi: u рабо́таете da ko'tariladi (1.3-dars). Savol so'zi bor gapda esa kuch Где yoki Когда́ ning o'ziga tushadi, oxirida ovoz pasayadi."
@@ -799,7 +799,7 @@
       "куда́"
      ],
      "th": 0,
-     "why": "Savol so'zi boshida, keyin вы, keyin harakat."
+     "why": "Savol so'zi boshida, keyin вы, keyin fe'l."
     },
     {
      "uz": "Nega u bugun ishlamayapti? (Timur haqida)",
@@ -814,7 +814,7 @@
       "нет"
      ],
      "th": 3,
-     "why": "Не harakatdan oldin turadi."
+     "why": "Не fe'ldan oldin turadi."
     },
     {
      "uz": "Chunki u uyda dam olyapti. (Timur haqida)",
@@ -935,7 +935,7 @@
       "А где О́льга рабо́тает?"
      ],
      "th": 1,
-     "why": "Ism bilan harakat ko'pincha oldinga o'tadi."
+     "why": "Ism bilan fe'l ko'pincha oldinga o'tadi."
     },
     {
      "uz": "Men ertalab ishlayman. (“Qachon ishlaysiz?” ga javob)",
@@ -1417,8 +1417,8 @@
      ]
     },
     {
-     "bot": "Здесь, в кафе́.",
-     "botUz": "Shu yerda, kafeda.",
+     "bot": "В кафе́.",
+     "botUz": "Kafeda.",
      "task": "Tushunganingizni bildiring va do'stona xayrlashing.",
      "a": "Поня́тно! Пока́!",
      "alt": [
@@ -1548,7 +1548,7 @@
    ],
    "a": 1,
    "th": 1,
-   "why": "Где = qayerda. Ism harakatdan keyin turibdi, bu odatiy tartib."
+   "why": "Где = qayerda. Ism fe'ldan keyin turibdi, bu odatiy tartib."
   },
   {
    "q": "Где вы рабо́таете? deganda kuch qaysi so'zga tushadi?",

@@ -275,7 +275,7 @@
       "ex": [
        {
         "ru": "А живу́ я [в] Ташке́нт{е}.",
-        "uz": "Yashashim esa Toshkentda."
+        "uz": "O'zim esa Toshkentda yashayman."
        },
        {
         "ru": "Э́то столи́ца, больш{о́й} и совреме́нн{ый} го́род.",
@@ -1470,7 +1470,7 @@
    "Suhbatdoshga bitta savol bering"
   ],
   "model": "Я рабо́таю [в] ба́нк{е}. Наш о́фис нахо́дится [в] це́нтр{е}. О́фис но́в{ый} и о́чень удо́бн{ый}. Сле́ва ку́хня, спра́ва лифт. При́нтер [на] пе́рвом этаже́. У меня́ больш{о́й} стол, но ста́р{ый} компью́тер. Колле́г{и} хоро́ш{ие}. А живу́ я [в] Ташке́нт{е}. Э́то столи́ца, больш{о́й} и совреме́нн{ый} го́род. Центр шу́мн{ый}, но краси́в{ый}. Мой райо́н чи́ст{ый}, метро́ ря́дом. [В] го́род{е} есть больш{и́е} па́рк{и} и музе́{и}. Лю́ди до́бр{ые}. А како́й у вас го́род?",
-  "modelUz": "Men bankda ishlayman. Ofisimiz markazda joylashgan. Ofis yangi va juda qulay. Chapda oshxona, o'ngda lift. Printer birinchi qavatda. Stolim katta, lekin kompyuterim eski. Hamkasblar yaxshi. Yashashim esa Toshkentda. Bu poytaxt, katta va zamonaviy shahar. Markaz shovqinli, lekin chiroyli. Mahallam toza, metro yaqin. Shaharda katta parklar va muzeylar bor. Odamlar mehribon. Sizning shahringiz qanaqa?",
+  "modelUz": "Men bankda ishlayman. Ofisimiz markazda joylashgan. Ofis yangi va juda qulay. Chapda oshxona, o'ngda lift. Printer birinchi qavatda. Stolim katta, lekin kompyuterim eski. Hamkasblar yaxshi. O'zim esa Toshkentda yashayman. Bu poytaxt, katta va zamonaviy shahar. Markaz shovqinli, lekin chiroyli. Mahallam toza, metro yaqin. Shaharda katta parklar va muzeylar bor. Odamlar mehribon. Sizning shahringiz qanaqa?",
   "rounds": [
    60,
    45,

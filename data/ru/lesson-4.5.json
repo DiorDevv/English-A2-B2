@@ -541,8 +541,8 @@
   },
   {
    "ru": "показа́ть",
-   "uz": "ko'rsatish",
-   "g": "-",
+   "uz": "ko'rsatmoq",
+   "g": "v",
    "form": "-",
    "set": 1,
    "ex": {
@@ -552,8 +552,8 @@
   },
   {
    "ru": "отпра́вить",
-   "uz": "yuborish",
-   "g": "-",
+   "uz": "yubormoq",
+   "g": "v",
    "form": "-",
    "set": 1,
    "ex": {
@@ -1168,7 +1168,7 @@
     "откры́ть окно́",
     "взять ва́шу кни́гу",
     "спроси́ть",
-    "рабо́тать до́ма за́втра"
+    "за́втра рабо́тать до́ма"
    ],
    "must": [
     "можно"
@@ -1263,8 +1263,8 @@
      ]
     },
     {
-     "bot": "Да, могу́. А что вы не понима́ете?",
-     "botUz": "Ha, bera olaman. Nimani tushunmayapsiz?",
+     "bot": "Да, могу́. А что у вас?",
+     "botUz": "Ha, bera olaman. Nima edi?",
      "task": "Xatni ko'rsating: shu xatni tushunmayapsiz.",
      "a": "Я не понима́ю э́то письмо́.",
      "alt": [
@@ -1569,7 +1569,7 @@
    "why": "Qoida taqiqlasa, нельзя́ + lug'atdagi shakl."
   },
   {
-   "q": "Olga haqida: “Men uni yaxshi bilaman.”",
+   "q": "Olga haqida: “Men uni yaxshi taniyman.”",
    "opts": [
     "Я хорошо́ его́ зна́ю.",
     "Я хорошо́ её зна́ю.",

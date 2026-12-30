@@ -11,9 +11,8 @@ const readFile = fs.readFileSync.bind(fs);
 beforeEach(() => {
   ready = ['6'];
   vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
-    const text = readFile(file, ...rest);
-    if (!String(file).endsWith('data/ru/course.json')) return text;
-    const course = JSON.parse(text);
+    if (!String(file).endsWith('data/ru/course.json')) return readFile(file, ...rest);
+    const course = JSON.parse(readFile(new URL('./helpers/ru-course-eski.json', import.meta.url), 'utf8')); // namuna darsi eski kursdagi 6-dars o'rnida
     course.stages.forEach(s => (s.lessons || []).forEach(l => { l.ready = ready.includes(String(l.id)); }));
     return JSON.stringify(course);
   });
@@ -756,10 +755,12 @@ describe('buzilgan yoki eski qoralama', () => {
     return r() < .05 ? any() : d;
   };
 
-  it('hamma darsning har bosqichi ochiladi va bosiladi', async () => {
+  /* 30 tadan: hammasi bitta oynada ochilsa xotira tugaydi */
+  it.each(Array.from({ length: Math.ceil(files.length / 30) }, (_, i) => [i * 30]))('hamma darsning har bosqichi ochiladi va bosiladi: %i dan', async from => {
     const app = await open('kirish'), bad = [];
     app.run("RuLesson.unmount();window.__try=(l,s,d,at)=>{const id=l.id;RuState.setStep(id,s,at);RuState.draft(id,s,d);RuState.draft(id,'_yol',d);if(s==='natija')RuState.draft(id,'test',d);RuLesson.unmount();RuLesson.mount(document.querySelector('#root'),l,{step:s,onExit(){}});const el=document.querySelector('.ru-stage'),t=el.textContent;if(!t.trim()||/undefined|NaN|\\[object/.test(t))throw new Error('matn: '+t.slice(0,80));(el.querySelector('.ru-next')||el.querySelector('.option')||el.querySelector('[data-act]')).click()}");
-    files.forEach((f, fi) => {
+    files.slice(from, from + 30).forEach((f, i) => {
+      const fi = from + i;
       app.window.__S = readFile(new URL('../data/ru/' + f, import.meta.url), 'utf8'); app.run('window.__l=JSON.parse(__S)');
       ALL.forEach((s, si) => { for (let k = 1; k <= 2; k++) {
         const r = dice(1 + fi * 1000 + si * 50 + k), d = junk(r);

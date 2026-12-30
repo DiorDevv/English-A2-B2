@@ -1,7 +1,7 @@
 # Rus kursi: yakuniy reja, 39 dars (2026-12-30, foydalanuvchi tasdiqlagan tartib)
 **Kimga:** ruscha harflarni o'qiydi, lekin gapira olmaydi. **Maqsad:** hayotda va ishda gaplashish. Keraksiz mavzu yo'q.
 Ikki chekka rad etilgan: v36 (sayoz, ekranma-ekran) va 3700 so'zli nazariya (juda uzun). O'lchov: `YANGI-DARS.md`.
-Dars raqami `bosqich.dars` (id `"1.1"`), fayl `data/ru/lesson-1.1.json`, ro'yxat `data/ru/kurs-yangi.json`. Eski 70 dars fayllari chiqarishgacha tegilmaydi.
+Dars raqami `bosqich.dars` (id `"1.1"`), fayl `data/ru/lesson-1.1.json`, ro'yxat `data/ru/course.json`. Eski 70 dars fayllari (`lesson-0a..68.json`) joyida, saytda ko'rinmaydi.
 
 **1. Birinchi so'zlar:** 1.1 Salomlashish, rahmat, tushunmadim, takrorlang · 1.2 Men kimman: Я + kasb, ты/вы, Меня зовут · 1.3 Bu kim, bu nima: Это, ha/yo'q savol, да/нет/не · 1.4 Jins, мой/моя/моё, его/её/их, чей · 1.5 Yig'ish: o'zim va oilam, 1 daqiqalik nutq
 **2. Men nima qilaman:** 2.1 Fe'l 1-guruh (-ать) · 2.2 Fe'l 2-guruh (-ить) · 2.3 Savol so'zlari va so'z tartibi · 2.4 Yig'ish: ish kunim (и, а, но, тоже)
