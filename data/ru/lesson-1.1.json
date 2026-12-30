@@ -1,0 +1,1589 @@
+{
+ "id": "1.1",
+ "level": "1-bosqich",
+ "title": "Здра́вствуйте! Я не понима́ю",
+ "uz": "Salomlashish, rahmat, tushunmadim, takrorlang",
+ "minutes": 45,
+ "goals": [
+  "Rasmiy va do'stona salomlashasiz, hol so'raysiz, xayrlashasiz",
+  "Rahmat aytasiz, iltimos qilasiz, kechirim so'raysiz",
+  "Tushunmasangiz, suhbatni to'xtatmay, takrorlashni so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz notanish odam, hamkasb va do'st bilan to'g'ri salomlashasiz, hol so'raysiz va xayrlashasiz. Gapni tushunmasangiz, ruschada takrorlashni yoki sekinroq gapirishni so'ray olasiz.",
+  "sections": [
+   {
+    "title": "Salom: kimga qaysi biri",
+    "blocks": [
+     {
+      "p": "Ruschada ham “siz” va “sen” bor: вы va ты. Salom shunga qarab tanlanadi. Notanish odam, boshliq, mijoz va yoshi kattalar bilan вы, do'st va yaqin tengdosh bilan ты. Ikkilansangiz, вы tanlang: ortiqcha hurmat hech kimni xafa qilmaydi. Suhbatdosh o'zi Дава́йте на ты! (“sen”ga o'taylik) desa, shundan keyin ты deysiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Qachon"
+       ],
+       "rows": [
+        [
+         "Здра́вствуйте!",
+         "Assalomu alaykum!",
+         "вы: istalgan paytda"
+        ],
+        [
+         "До́брое у́тро!",
+         "Xayrli tong!",
+         "ertalab"
+        ],
+        [
+         "До́брый день!",
+         "Xayrli kun!",
+         "kunduzi, ishda ko'p aytiladi"
+        ],
+        [
+         "До́брый ве́чер!",
+         "Xayrli kech!",
+         "kechqurun"
+        ],
+        [
+         "Приве́т!",
+         "Salom!",
+         "ты: do'stga"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Здра́вствуйте da birinchi в o'qilmaydi: “zdrástvuyte”. Bir odamga kuniga bir marta aytiladi. Ikkinchi marta aytsangiz, “ertalab ko'rishganimizni unutibdi” deb o'ylashadi."
+     },
+     {
+      "daftar": "вы → Здра́вствуйте! До́брый день! | ты → Приве́т!"
+     }
+    ]
+   },
+   {
+    "title": "Ishlar qalay?",
+    "blocks": [
+     {
+      "p": "O'zbekchada oila, sog'liq, ishlarni birma-bir so'raymiz. Ruslar bitta savol beradi va bir-ikki so'zli javob kutadi. Bu savol tanish odamga beriladi, sotuvchi yoki haydovchiga aytilmaydi. Норма́льно degan javobdan xavotir olmang: bu “yomon” emas, “hammasi joyida” degani."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Как дела́?",
+         "Ishlar qalay? (hammaga)"
+        ],
+        [
+         "Как у вас дела́?",
+         "Ishlaringiz qalay? (вы)"
+        ],
+        [
+         "Как у тебя́ дела́?",
+         "Ishlaring qalay? (ты)"
+        ],
+        [
+         "Хорошо́, спаси́бо.",
+         "Yaxshi, rahmat."
+        ],
+        [
+         "Отли́чно!",
+         "Zo'r!"
+        ],
+        [
+         "Норма́льно.",
+         "Joyida, yomon emas."
+        ],
+        [
+         "Не о́чень.",
+         "Unchalik emas."
+        ],
+        [
+         "То́же хорошо́.",
+         "Menda ham yaxshi."
+        ],
+        [
+         "А у вас? А у тебя́?",
+         "Sizda-chi? Senda-chi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Men yaxshiman” deb so'zma-so'z o'girmang. Bu yerda я kerak emas, Хорошо́ ning o'zi yetadi. Javobdan keyin savolni qaytarish odob: А у вас?"
+     },
+     {
+      "daftar": "Как дела́? → Хорошо́, спаси́бо. А у вас?"
+     }
+    ]
+   },
+   {
+    "title": "Rahmat, iltimos, kechirasiz",
+    "blocks": [
+     {
+      "p": "Пожа́луйста ning ikki asosiy vazifasi bor: so'raganda “iltimos”, rahmatga javobda “arzimaydi”. Qaysi biri ekani vaziyatdan bilinadi. Narsa uzatganda ham shu so'z aytiladi: “marhamat”. Tez aytilganda “pazhálusta” bo'lib eshitiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Спаси́бо! Большо́е спаси́бо!",
+         "Rahmat! Katta rahmat!"
+        ],
+        [
+         "Пожа́луйста! Не́ за что!",
+         "Arzimaydi! (rahmatga javob)"
+        ],
+        [
+         "Чай, пожа́луйста.",
+         "Choy bering, iltimos."
+        ],
+        [
+         "Извини́те!",
+         "Kechirasiz! (вы)"
+        ],
+        [
+         "Извини́!",
+         "Kechir! (ты)"
+        ],
+        [
+         "Ничего́ стра́шного.",
+         "Hechqisi yo'q."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Извини́те xuddi “kechirasiz” kabi ikki joyda kerak: uzr so'raganda va notanish odamga gap boshlaganda. Oxiridagi -те “-ing” ga o'xshaydi: извини́ (kechir), извини́{те} (kechiring)."
+     },
+     {
+      "daftar": "Спаси́бо! → Пожа́луйста! | -те = hurmat: извини́ → извини́{те}"
+     }
+    ]
+   },
+   {
+    "title": "Tushunmadim: suhbatni saqlab qoladigan gaplar",
+    "blocks": [
+     {
+      "p": "Tushunmasangiz, jim turmang va bosh irg'amang. Shu gaplardan birini ayting, suhbatdosh o'zi soddaroq gapiradi. Eng kerakli jadval shu, uni yoddan biling. Gapni eshitmay qolsangiz, Повтори́те, tez gapirsa, Ме́дленнее, bitta so'z notanish bo'lsa, Что э́то зна́чит?"
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я не понима́ю.",
+         "Tushunmayapman."
+        ],
+        [
+         "Повтори́те, пожа́луйста.",
+         "Takrorlang, iltimos."
+        ],
+        [
+         "Ещё раз, пожа́луйста.",
+         "Yana bir marta, iltimos."
+        ],
+        [
+         "Ме́дленнее, пожа́луйста.",
+         "Sekinroq, iltimos."
+        ],
+        [
+         "Что э́то зна́чит?",
+         "Bu nima degani?"
+        ],
+        [
+         "Как э́то по-ру́сски?",
+         "Bu ruschada nima deyiladi?"
+        ],
+        [
+         "Я пло́хо говорю́ по-ру́сски.",
+         "Ruscha yomon gapiraman."
+        ],
+        [
+         "Одну́ мину́ту, пожа́луйста.",
+         "Bir daqiqa, iltimos."
+        ],
+        [
+         "Поня́тно!",
+         "Tushunarli!"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Gap boshiga Извини́те, oxiriga пожа́луйста qo'shsangiz, muloyim chiqadi. Do'stingizga -те siz ayting: Повтори́, пожа́луйста. Что so'zi “shto” deb o'qiladi."
+     },
+     {
+      "daftar": "Извини́те, я не понима́ю. Повтори́те, пожа́луйста."
+     }
+    ]
+   },
+   {
+    "title": "Xayrlashish",
+    "blocks": [
+     {
+      "p": "Salom bilan xayr juft bo'ladi: Здра́вствуйте deb boshlagan bo'lsangiz, До свида́ния bilan tugatasiz, Приве́т bilan boshlasangiz, Пока́ bilan. Хоро́шего va всего́ so'zlarida “г” harfi “v” deb o'qiladi: “kharóshiva”, “fsivó”."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Qachon"
+       ],
+       "rows": [
+        [
+         "До свида́ния!",
+         "Xayr! Ko'rishguncha!",
+         "вы: hammaga"
+        ],
+        [
+         "Пока́!",
+         "Xayr!",
+         "ты: do'stga"
+        ],
+        [
+         "До за́втра!",
+         "Ertagacha!",
+         "ertaga ko'rishsangiz"
+        ],
+        [
+         "До встре́чи!",
+         "Ko'rishguncha!",
+         "uchrashuv kelishilgan bo'lsa"
+        ],
+        [
+         "Хоро́шего дня!",
+         "Kuningiz yaxshi o'tsin!",
+         "iliq, ishda ham bo'ladi"
+        ],
+        [
+         "Всего́ до́брого!",
+         "Omon bo'ling!",
+         "rasmiy va iliq"
+        ],
+        [
+         "Споко́йной но́чи!",
+         "Xayrli tun!",
+         "faqat uxlashdan oldin"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "Здра́вствуйте → До свида́ния | Приве́т → Пока́"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "До́брое у́тро! Как у вас дела́?",
+        "uz": "Xayrli tong! Ishlaringiz qalay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "До́брое у́тро! Хорошо́, спаси́бо. А у вас?",
+        "uz": "Xayrli tong! Yaxshi, rahmat. Sizda-chi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "То́же хорошо́. Вот докуме́нты.",
+        "uz": "Menda ham yaxshi. Mana hujjatlar."
+       },
+       {
+        "who": "Siz",
+        "ru": "Большо́е спаси́бо!",
+        "uz": "Katta rahmat!"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Не́ за что! Хоро́шего дня!",
+        "uz": "Arzimaydi! Kuningiz yaxshi o'tsin!"
+       }
+      ],
+      "title": "Ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Прохо́жий",
+        "ru": "Извини́те, где здесь метро́?",
+        "uz": "Kechirasiz, bu yerda metro qayerda?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́те, я не понима́ю. Ме́дленнее, пожа́луйста.",
+        "uz": "Kechirasiz, tushunmayapman. Sekinroq, iltimos."
+       },
+       {
+        "who": "Прохо́жий",
+        "ru": "Метро́. Где метро́?",
+        "uz": "Metro. Metro qayerda?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно! Метро́ там.",
+        "uz": "Tushunarli! Metro u yerda."
+       },
+       {
+        "who": "Прохо́жий",
+        "ru": "Спаси́бо!",
+        "uz": "Rahmat!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Пожа́луйста! До свида́ния!",
+        "uz": "Arzimaydi! Xayr!"
+       }
+      ],
+      "title": "Ko'chada"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Как дела́?",
+        "uz": "Salom! Ishlar qalay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Норма́льно. А у тебя́?",
+        "uz": "Salom! Joyida. Senda-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Отли́чно! Встре́ча за́втра в де́сять.",
+        "uz": "Zo'r! Uchrashuv ertaga o'nda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́, повтори́, пожа́луйста.",
+        "uz": "Kechir, takrorla, iltimos."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "За́втра, в де́сять.",
+        "uz": "Ertaga, o'nda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно, спаси́бо! До за́втра!",
+        "uz": "Tushunarli, rahmat! Ertagacha!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Пока́!",
+        "uz": "Xayr!"
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Bularning ko'pi o'zbekchadan so'zma-so'z o'girishdan chiqadi. To'g'risini ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Direktorga: Приве́т!",
+         "Здра́вствуйте!",
+         "Приве́т faqat “sen” deydigan odamga"
+        ],
+        [
+         "Здра́вствуйте! Как у тебя́ дела́?",
+         "Здра́вствуйте! Как у вас дела́?",
+         "“siz” va “sen” aralashib ketgan"
+        ],
+        [
+         "До́брый у́тро!",
+         "До́брое у́тро!",
+         "у́тро bilan до́брое, день va ве́чер bilan до́брый"
+        ],
+        [
+         "Как дела́? Я хорошо́.",
+         "Хорошо́, спаси́бо.",
+         "“men yaxshiman” dan so'zma-so'z tarjima, я ortiqcha"
+        ],
+        [
+         "Kechqurun kirib: Споко́йной но́чи!",
+         "До́брый ве́чер!",
+         "Споко́йной но́чи uxlashdan oldin aytiladi"
+        ],
+        [
+         "Я нет понима́ю.",
+         "Я не понима́ю.",
+         "“-ma-” o'rnida не turadi, нет esa “yo'q” degani"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Salom va xayr",
+  "Hol so'rash va odob",
+  "Tushunmasam"
+ ],
+ "words": [
+  {
+   "ru": "здра́вствуйте",
+   "uz": "assalomu alaykum",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Здра́вствуйте, О́льга!",
+    "uz": "Assalomu alaykum, Olga!"
+   }
+  },
+  {
+   "ru": "приве́т",
+   "uz": "salom (do'stga)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Приве́т, Са́ша!",
+    "uz": "Salom, Sasha!"
+   }
+  },
+  {
+   "ru": "до́брое у́тро",
+   "uz": "xayrli tong",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "До́брое у́тро! Как дела́?",
+    "uz": "Xayrli tong! Ishlar qalay?"
+   }
+  },
+  {
+   "ru": "до́брый день",
+   "uz": "xayrli kun",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "До́брый день! Как у вас дела́?",
+    "uz": "Xayrli kun! Ishlaringiz qalay?"
+   }
+  },
+  {
+   "ru": "до́брый ве́чер",
+   "uz": "xayrli kech",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "До́брый ве́чер, А́нна!",
+    "uz": "Xayrli kech, Anna!"
+   }
+  },
+  {
+   "ru": "до свида́ния",
+   "uz": "xayr, ko'rishguncha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Спаси́бо, до свида́ния!",
+    "uz": "Rahmat, xayr!"
+   }
+  },
+  {
+   "ru": "пока́",
+   "uz": "xayr (do'stga)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Пока́, до за́втра!",
+    "uz": "Xayr, ertagacha!"
+   }
+  },
+  {
+   "ru": "как дела́",
+   "uz": "ishlar qalay",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Приве́т! Как дела́?",
+    "uz": "Salom! Ishlar qalay?"
+   }
+  },
+  {
+   "ru": "хорошо́",
+   "uz": "yaxshi",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Всё хорошо́, спаси́бо.",
+    "uz": "Hammasi yaxshi, rahmat."
+   }
+  },
+  {
+   "ru": "норма́льно",
+   "uz": "joyida, yomon emas",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Норма́льно. А у тебя́?",
+    "uz": "Joyida. Senda-chi?"
+   }
+  },
+  {
+   "ru": "спаси́бо",
+   "uz": "rahmat",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Большо́е спаси́бо!",
+    "uz": "Katta rahmat!"
+   }
+  },
+  {
+   "ru": "пожа́луйста",
+   "uz": "iltimos; arzimaydi",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Ко́фе, пожа́луйста.",
+    "uz": "Qahva bering, iltimos."
+   }
+  },
+  {
+   "ru": "не́ за что",
+   "uz": "arzimaydi",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Не́ за что! Хоро́шего дня!",
+    "uz": "Arzimaydi! Kuningiz yaxshi o'tsin!"
+   }
+  },
+  {
+   "ru": "извини́те",
+   "uz": "kechirasiz",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, пожа́луйста!",
+    "uz": "Kechirasiz, iltimos!"
+   }
+  },
+  {
+   "ru": "я не понима́ю",
+   "uz": "tushunmayapman",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, я не понима́ю.",
+    "uz": "Kechirasiz, tushunmayapman."
+   }
+  },
+  {
+   "ru": "повтори́те",
+   "uz": "takrorlang",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Повтори́те ещё раз, пожа́луйста.",
+    "uz": "Yana bir marta takrorlang, iltimos."
+   }
+  },
+  {
+   "ru": "ме́дленнее",
+   "uz": "sekinroq",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ме́дленнее, пожа́луйста.",
+    "uz": "Sekinroq, iltimos."
+   }
+  },
+  {
+   "ru": "что э́то зна́чит",
+   "uz": "bu nima degani",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, что э́то зна́чит?",
+    "uz": "Kechirasiz, bu nima degani?"
+   }
+  },
+  {
+   "ru": "по-ру́сски",
+   "uz": "ruscha, ruschada",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Как э́то по-ру́сски?",
+    "uz": "Bu ruschada nima deyiladi?"
+   }
+  },
+  {
+   "ru": "поня́тно",
+   "uz": "tushunarli",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Поня́тно, спаси́бо!",
+    "uz": "Tushunarli, rahmat!"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Vaziyatga mos gap",
+   "desc": "Kim bilan va qachon gaplashyapsiz? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Direktor xonasiga kirdingiz: ___",
+     "opts": [
+      "Приве́т!",
+      "Здра́вствуйте!",
+      "Пока́!"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Boshliq bilan вы: Здра́вствуйте!"
+    },
+    {
+     "q": "Hamkasb: Спаси́бо! Siz: ___",
+     "opts": [
+      "Пожа́луйста!",
+      "Извини́те!",
+      "Норма́льно!"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Rahmatga javob: Пожа́луйста! yoki Не́ за что!"
+    },
+    {
+     "q": "Suhbatdosh juda tez gapiryapti: ___, пожа́луйста!",
+     "opts": [
+      "Норма́льно",
+      "До за́втра",
+      "Ме́дленнее"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Ме́дленнее = sekinroq."
+    },
+    {
+     "q": "Hamkasb: Как дела́? Siz: ___, спаси́бо!",
+     "opts": [
+      "Я хорошо́",
+      "Хорошо́",
+      "Хоро́шего"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "я kerak emas: Хорошо́, спаси́бо!"
+    },
+    {
+     "q": "Do'stingiz bilan xayrlashyapsiz: ___",
+     "opts": [
+      "Приве́т!",
+      "Здра́вствуйте!",
+      "Пока́!"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Do'stga Приве́т bilan salom, Пока́ bilan xayr."
+    },
+    {
+     "q": "Uxlashga ketyapsiz: ___",
+     "opts": [
+      "Споко́йной но́чи!",
+      "До́брый ве́чер!",
+      "До́брый день!"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "До́брый ве́чер salom, Споко́йной но́чи esa uxlashdan oldin aytiladi."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "До́бр___ у́тро!",
+     "uz": "Xayrli tong!",
+     "a": "ое",
+     "full": "До́брое у́тро!",
+     "th": 0,
+     "why": "У́тро bilan до́брое."
+    },
+    {
+     "q": "Извини́___, я не понима́ю.",
+     "uz": "Kechirasiz, tushunmayapman. (notanish odamga)",
+     "a": "те",
+     "full": "Извини́те, я не понима́ю.",
+     "th": 2,
+     "why": "Notanish odam = вы, shuning uchun -те: Извини́те."
+    },
+    {
+     "q": "До́бр___ день!",
+     "uz": "Xayrli kun!",
+     "a": "ый",
+     "full": "До́брый день!",
+     "th": 0,
+     "why": "День bilan до́брый."
+    },
+    {
+     "q": "Хоро́ш___ дня!",
+     "uz": "Kuningiz yaxshi o'tsin!",
+     "a": "его",
+     "full": "Хоро́шего дня!",
+     "th": 4,
+     "why": "Tayyor tilak: Хоро́шего дня! “г” bu yerda “v” deb o'qiladi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kechirasiz, men tushunmayapman.",
+     "a": "Извини́те, я не понима́ю.",
+     "alt": [
+      "Извини́те, не понима́ю.",
+      "Я не понима́ю, извини́те."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 3,
+     "why": "“-ma-” o'rnida не turadi. Нет esa “yo'q” degani."
+    },
+    {
+     "uz": "Yaxshi, rahmat. Sizda-chi?",
+     "a": "Хорошо́, спаси́бо. А у вас?",
+     "alt": [
+      "Спаси́бо, хорошо́. А у вас?"
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 1,
+     "why": "Я qo'shilmaydi. Savolni qaytarish: А у вас?"
+    },
+    {
+     "uz": "Bu nima degani?",
+     "a": "Что э́то зна́чит?",
+     "alt": [
+      "Э́то что зна́чит?",
+      "Что зна́чит э́то?"
+     ],
+     "extra": [
+      "как"
+     ],
+     "th": 3,
+     "why": "Tayyor savol: Что э́то зна́чит?"
+    },
+    {
+     "uz": "Ruscha yomon gapiraman.",
+     "a": "Я пло́хо говорю́ по-ру́сски.",
+     "alt": [
+      "Я говорю́ по-ру́сски пло́хо.",
+      "По-ру́сски я пло́хо говорю́.",
+      "Пло́хо говорю́ по-ру́сски.",
+      "Я по-ру́сски пло́хо говорю́.",
+      "По-ру́сски я говорю́ пло́хо."
+     ],
+     "extra": [
+      "хорошо́"
+     ],
+     "th": 3,
+     "why": "Shu gapni aytsangiz, odamlar sekinroq gapiradi."
+    },
+    {
+     "uz": "Yana bir marta takrorlang, iltimos.",
+     "a": "Повтори́те ещё раз, пожа́луйста.",
+     "alt": [
+      "Повтори́те, пожа́луйста, ещё раз.",
+      "Пожа́луйста, повтори́те ещё раз.",
+      "Ещё раз повтори́те, пожа́луйста."
+     ],
+     "extra": [
+      "спаси́бо"
+     ],
+     "th": 3,
+     "why": "Повтори́те = takrorlang, ещё раз = yana bir marta."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "До́брый день! Как у вас дела́?",
+     "uz": "Xayrli kun! Ishlaringiz qalay?",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Извини́те, что э́то зна́чит?",
+     "uz": "Kechirasiz, bu nima degani?",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Поня́тно, спаси́бо!",
+     "uz": "Tushunarli, rahmat!",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Всего́ до́брого! До за́втра!",
+     "uz": "Omon bo'ling! Ertagacha!",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Assalomu alaykum! Ishlaringiz qalay?",
+     "a": "Здра́вствуйте! Как у вас дела́?",
+     "alt": [
+      "Здра́вствуйте! Как дела́?",
+      "Здра́вствуйте! Как ва́ши дела́?",
+      "Здра́вствуйте, как у вас дела́?"
+     ],
+     "th": 1,
+     "why": "“Siz” bilan: Здра́вствуйте va у вас."
+    },
+    {
+     "uz": "Kechirasiz, takrorlang, iltimos.",
+     "a": "Извини́те, повтори́те, пожа́луйста.",
+     "alt": [
+      "Извини́те, пожа́луйста, повтори́те.",
+      "Извини́те, повтори́те ещё раз, пожа́луйста.",
+      "Извини́те, повтори́те, пожа́луйста, ещё раз."
+     ],
+     "th": 3,
+     "why": "“-ing” o'rnida -те: Извини́те, повтори́те."
+    },
+    {
+     "uz": "Salom! Ishlaring qalay? (do'stingizga)",
+     "a": "Приве́т! Как у тебя́ дела́?",
+     "alt": [
+      "Приве́т! Как дела́?",
+      "Приве́т! Как твои́ дела́?",
+      "Приве́т, как у тебя́ дела́?"
+     ],
+     "th": 1,
+     "why": "Do'stga: Приве́т va у тебя́."
+    },
+    {
+     "uz": "Katta rahmat!",
+     "a": "Большо́е спаси́бо!",
+     "alt": [
+      "Спаси́бо большо́е!",
+      "Огро́мное спаси́бо!"
+     ],
+     "th": 2,
+     "why": "Спаси́бо большо́е ham deyiladi."
+    },
+    {
+     "uz": "Men tushunmayapman. Sekinroq, iltimos.",
+     "a": "Я не понима́ю. Ме́дленнее, пожа́луйста.",
+     "alt": [
+      "Не понима́ю. Ме́дленнее, пожа́луйста.",
+      "Я не понима́ю. Пожа́луйста, ме́дленнее.",
+      "Я не понима́ю. Говори́те ме́дленнее, пожа́луйста.",
+      "Я не понима́ю, ме́дленнее, пожа́луйста."
+     ],
+     "th": 3,
+     "why": "Не fe'ldan oldin, пожа́луйста odatda oxirida."
+    },
+    {
+     "uz": "Xayr! Kuningiz yaxshi o'tsin! (mijozga)",
+     "a": "До свида́ния! Хоро́шего дня!",
+     "alt": [
+      "Хоро́шего дня! До свида́ния!",
+      "До свида́ния, хоро́шего дня!",
+      "Всего́ до́брого! Хоро́шего дня!",
+      "До свида́ния! Хоро́шего вам дня!",
+      "До свида́ния! Всего́ до́брого!"
+     ],
+     "th": 4,
+     "why": "Mijoz bilan вы: До свида́ния!"
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Извини́те.",
+     "uz": "Kechirasiz.",
+     "add": "gapni muloyim boshlang",
+     "alt": []
+    },
+    {
+     "ru": "Извини́те, я не понима́ю.",
+     "uz": "Kechirasiz, tushunmayapman.",
+     "add": "muammo nimada?",
+     "alt": [
+      "Извини́те, не понима́ю."
+     ]
+    },
+    {
+     "ru": "Извини́те, я не понима́ю. Повтори́те, пожа́луйста.",
+     "uz": "Kechirasiz, tushunmayapman. Takrorlang, iltimos.",
+     "add": "nima qilsin?",
+     "alt": [
+      "Извини́те, не понима́ю. Повтори́те, пожа́луйста.",
+      "Извини́те, я не понима́ю. Пожа́луйста, повтори́те."
+     ]
+    },
+    {
+     "ru": "Извини́те, я не понима́ю. Повтори́те ещё раз, пожа́луйста, ме́дленнее.",
+     "uz": "Kechirasiz, tushunmayapman. Yana bir marta takrorlang, iltimos, sekinroq.",
+     "add": "yana bir marta va sekinroq",
+     "alt": [
+      "Извини́те, я не понима́ю. Повтори́те, пожа́луйста, ещё раз, ме́дленнее.",
+      "Извини́те, я не понима́ю. Повтори́те ещё раз ме́дленнее, пожа́луйста.",
+      "Извини́те, я не понима́ю. Повтори́те, пожа́луйста, ещё раз ме́дленнее.",
+      "Извини́те, не понима́ю. Повтори́те ещё раз, пожа́луйста, ме́дленнее.",
+      "Извини́те, я не понима́ю. Повтори́те ещё раз, ме́дленнее, пожа́луйста."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Хорошо́!",
+     "uz": "Yaxshi!",
+     "add": "Как дела́? ga javob",
+     "alt": []
+    },
+    {
+     "ru": "Хорошо́, спаси́бо!",
+     "uz": "Yaxshi, rahmat!",
+     "add": "rahmat ayting",
+     "alt": [
+      "Спаси́бо, хорошо́!"
+     ]
+    },
+    {
+     "ru": "Всё хорошо́, спаси́бо!",
+     "uz": "Hammasi yaxshi, rahmat!",
+     "add": "hammasi (всё)",
+     "alt": [
+      "Спаси́бо, всё хорошо́!"
+     ]
+    },
+    {
+     "ru": "Всё хорошо́, спаси́бо! А у вас?",
+     "uz": "Hammasi yaxshi, rahmat! Sizda-chi?",
+     "add": "savolni qaytaring (siz)",
+     "alt": [
+      "Спаси́бо, всё хорошо́! А у вас?",
+      "Всё хорошо́, спаси́бо! А как у вас?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как у вас дела́?",
+   "uz": "Ishlaringiz qalay? Rostini ayting va savolni qaytaring.",
+   "frame": "___, спаси́бо! А у вас?",
+   "hints": [
+    "Хорошо́",
+    "Норма́льно",
+    "Отли́чно",
+    "Всё хорошо́"
+   ],
+   "must": [
+    "спасибо"
+   ]
+  },
+  {
+   "ask": "Здра́вствуйте!",
+   "uz": "Hozir kunning qaysi payti? Hamkasbingiz Olgaga shunga mos salom bering.",
+   "frame": "___, О́льга!",
+   "hints": [
+    "До́брый день",
+    "До́брое у́тро",
+    "До́брый ве́чер",
+    "Здра́вствуйте"
+   ],
+   "must": [
+    "ольга"
+   ]
+  },
+  {
+   "ask": "Большо́е спаси́бо!",
+   "uz": "Sizga rahmat aytishdi. Javob bering va yaxshi kun tilang.",
+   "frame": "___! Хоро́шего дня!",
+   "hints": [
+    "Пожа́луйста",
+    "Не́ за что"
+   ],
+   "must": [
+    "дня"
+   ]
+  },
+  {
+   "ask": "Вы говори́те по-ру́сски?",
+   "uz": "Ruscha gapirasizmi? O'zingiz haqingizda ayting.",
+   "frame": "Извини́те, ___.",
+   "hints": [
+    "я пло́хо говорю́ по-ру́сски",
+    "я не понима́ю",
+    "ме́дленнее, пожа́луйста"
+   ],
+   "must": [
+    "извините"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Yangi ishda birinchi kun. Hamkasbingiz Olga yoningizga keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: yangi xodim.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брое у́тро!",
+     "botUz": "Xayrli tong!",
+     "task": "Salomga javob bering va ishlari qalayligini so'rang.",
+     "a": "До́брое у́тро! Как у вас дела́?",
+     "alt": [
+      "До́брое у́тро! Как дела́?",
+      "Здра́вствуйте! Как у вас дела́?",
+      "Здра́вствуйте! Как дела́?",
+      "Как у вас дела́?",
+      "Как дела́?",
+      "До́брое у́тро, О́льга! Как у вас дела́?",
+      "До́брое у́тро, О́льга! Как дела́?",
+      "До́брое у́тро! Как ва́ши дела́?"
+     ],
+     "keys": [
+      "дела"
+     ]
+    },
+    {
+     "bot": "Всё в поря́дке! А у вас?",
+     "botUz": "Hammasi joyida! Sizda-chi?",
+     "task": "O'zingizda ham yaxshi ekanini ayting.",
+     "a": "То́же хорошо́!",
+     "alt": [
+      "Хорошо́!",
+      "Хорошо́, спаси́бо!",
+      "То́же хорошо́, спаси́бо!",
+      "Спаси́бо, хорошо́!",
+      "Всё хорошо́!",
+      "Всё хорошо́, спаси́бо!",
+      "Норма́льно!",
+      "Норма́льно, спаси́бо!",
+      "То́же норма́льно!",
+      "У меня́ то́же хорошо́!",
+      "Отли́чно!",
+      "Отли́чно, спаси́бо!",
+      "То́же отли́чно!",
+      "О́чень хорошо́!"
+     ],
+     "keys": [
+      "хорошо|нормально|отлично|тоже"
+     ]
+    },
+    {
+     "bot": "Вот докуме́нты и ваш про́пуск.",
+     "botUz": "Mana hujjatlar va propuskingiz.",
+     "task": "“Про́пуск” so'zini bilmaysiz. Bu nima deganini so'rang.",
+     "a": "Извини́те, что э́то зна́чит?",
+     "alt": [
+      "Что э́то зна́чит?",
+      "А что э́то зна́чит?",
+      "Что зна́чит про́пуск?",
+      "Извини́те, что зна́чит про́пуск?",
+      "Извини́те, я не понима́ю.",
+      "Я не понима́ю.",
+      "Извини́те, я не понима́ю. Что э́то зна́чит?",
+      "Про́пуск? Что э́то зна́чит?",
+      "Что тако́е про́пуск?"
+     ],
+     "keys": [
+      "значит|понимаю|такое"
+     ]
+    },
+    {
+     "bot": "Э́то ка́рта для вхо́да. Пожа́луйста!",
+     "botUz": "Bu kirish kartasi. Marhamat!",
+     "task": "Tushunganingizni bildiring va katta rahmat ayting.",
+     "a": "Поня́тно! Большо́е спаси́бо!",
+     "alt": [
+      "Большо́е спаси́бо!",
+      "Спаси́бо!",
+      "Спаси́бо большо́е!",
+      "Поня́тно, спаси́бо!",
+      "Поня́тно! Спаси́бо!",
+      "Поня́тно! Спаси́бо большо́е!",
+      "Хорошо́, спаси́бо!",
+      "Спаси́бо, О́льга!"
+     ],
+     "keys": [
+      "спасибо"
+     ]
+    },
+    {
+     "bot": "Не́ за что! Всего́ до́брого!",
+     "botUz": "Arzimaydi! Omon bo'ling!",
+     "task": "Xayrlashing: ertaga yana ko'rishasiz.",
+     "a": "До свида́ния! До за́втра!",
+     "alt": [
+      "До свида́ния!",
+      "До за́втра!",
+      "Хоро́шего дня!",
+      "До свида́ния, О́льга!",
+      "До за́втра, О́льга!",
+      "До встре́чи!",
+      "До свида́ния! Хоро́шего дня!",
+      "И вам хоро́шего дня!",
+      "Хоро́шего дня! До свида́ния!"
+     ],
+     "keys": [
+      "свидания|завтра|дня|встречи"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha telefon qildi. Aloqa yomon. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Алло́! Приве́т!",
+     "botUz": "Allo! Salom!",
+     "task": "Salom bering va ishlari qalayligini so'rang (sen).",
+     "a": "Приве́т! Как дела́?",
+     "alt": [
+      "Приве́т! Как у тебя́ дела́?",
+      "Приве́т, Са́ша! Как дела́?",
+      "Приве́т, Са́ша! Как у тебя́ дела́?",
+      "Как дела́?",
+      "Как у тебя́ дела́?",
+      "Алло́! Приве́т! Как дела́?",
+      "Приве́т! Как ты?",
+      "Приве́т, Са́ша! Как ты?"
+     ],
+     "keys": [
+      "дела|как"
+     ]
+    },
+    {
+     "bot": "Не о́чень. А у тебя́?",
+     "botUz": "Unchalik emas. Senda-chi?",
+     "task": "Hammasi yaxshiligini ayting.",
+     "a": "Всё хорошо́!",
+     "alt": [
+      "Хорошо́!",
+      "Хорошо́, спаси́бо!",
+      "Всё хорошо́, спаси́бо!",
+      "Спаси́бо, хорошо́!",
+      "Норма́льно!",
+      "Норма́льно, спаси́бо!",
+      "Отли́чно!",
+      "Отли́чно, спаси́бо!",
+      "О́чень хорошо́!",
+      "У меня́ всё хорошо́!",
+      "Всё норма́льно!"
+     ],
+     "keys": [
+      "хорошо|отлично|нормально"
+     ]
+    },
+    {
+     "bot": "Встре́ча за́втра в де́сять.",
+     "botUz": "Uchrashuv ertaga o'nda.",
+     "task": "Eshitmay qoldingiz. Uzr so'rang va takrorlashini iltimos qiling (sen).",
+     "a": "Извини́, повтори́, пожа́луйста.",
+     "alt": [
+      "Повтори́, пожа́луйста.",
+      "Повтори́.",
+      "Извини́, повтори́ ещё раз, пожа́луйста.",
+      "Повтори́ ещё раз, пожа́луйста.",
+      "Ещё раз, пожа́луйста.",
+      "Извини́, ещё раз, пожа́луйста.",
+      "Извини́, я не понима́ю. Повтори́, пожа́луйста.",
+      "Извини́, я не понима́ю.",
+      "Я не понима́ю.",
+      "Извини́, ме́дленнее, пожа́луйста.",
+      "Ме́дленнее, пожа́луйста.",
+      "Извини́те, повтори́те, пожа́луйста.",
+      "Повтори́те, пожа́луйста."
+     ],
+     "keys": [
+      "повтори|раз|понимаю|медленнее"
+     ]
+    },
+    {
+     "bot": "За́втра. В де́сять. В о́фисе.",
+     "botUz": "Ertaga. O'nda. Ofisda.",
+     "task": "Tushunganingizni ayting va rahmat ayting.",
+     "a": "Поня́тно, спаси́бо!",
+     "alt": [
+      "Поня́тно!",
+      "Спаси́бо, поня́тно!",
+      "Хорошо́, поня́тно!",
+      "Всё поня́тно!",
+      "Всё поня́тно, спаси́бо!",
+      "Поня́тно, большо́е спаси́бо!",
+      "Спаси́бо!",
+      "Хорошо́, спаси́бо!"
+     ],
+     "keys": [
+      "понятно|спасибо"
+     ]
+    },
+    {
+     "bot": "Не́ за что!",
+     "botUz": "Arzimaydi!",
+     "task": "Do'stona xayrlashing: ertaga ko'rishasiz.",
+     "a": "Пока́! До за́втра!",
+     "alt": [
+      "До за́втра!",
+      "Пока́!",
+      "До за́втра, пока́!",
+      "Пока́, Са́ша!",
+      "До за́втра, Са́ша!",
+      "До встре́чи!",
+      "Пока́, до встре́чи!"
+     ],
+     "keys": [
+      "завтра|пока|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasbingiz bilan birinchi suhbatni o'zingiz aytib chiqing: salomdan xayrgacha. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va ishlari qalayligini so'rang",
+   "O'zingiz qandayligingizni ayting",
+   "Ruscha yomon gapirishingizni ayting, sekinroq gapirishini so'rang",
+   "Bitta so'zning ma'nosini so'rang, keyin rahmat ayting",
+   "Xayrlashing va yaxshi kun tilang"
+  ],
+  "model": "До́брый день! Как у вас дела́? У меня́ всё хорошо́, спаси́бо. Извини́те, я пло́хо говорю́ по-ру́сски. Ме́дленнее, пожа́луйста. Я не понима́ю. Что э́то зна́чит? Повтори́те ещё раз, пожа́луйста. Поня́тно! Большо́е спаси́бо! До свида́ния! Хоро́шего дня!",
+  "modelUz": "Xayrli kun! Ishlaringiz qalay? Menda hammasi yaxshi, rahmat. Kechirasiz, ruscha yomon gapiraman. Sekinroq, iltimos. Tushunmayapman. Bu nima degani? Yana bir marta takrorlang, iltimos. Tushunarli! Katta rahmat! Xayr! Kuningiz yaxshi o'tsin!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "“Siz” boshidan oxirigacha saqlandimi? Здра́вствуйте, у вас, повтори́те, до свида́ния.",
+   "“Men yaxshiman” deb Я хорошо́ demadingizmi? To'g'risi: Хорошо́.",
+   "Не ni to'g'ri joyga qo'ydingizmi? Я не понима́ю."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Soat 14:00. Ofisga mijoz kirdi. Nima deysiz?",
+   "opts": [
+    "До́брое у́тро!",
+    "До́брый день!",
+    "Приве́т!",
+    "Споко́йной но́чи!"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Kunduzi va mijozga: До́брый день!"
+  },
+  {
+   "q": "“Xayrli tong!” qanday bo'ladi?",
+   "opts": [
+    "До́брое у́тро!",
+    "До́брый у́тро!",
+    "До́брая у́тро!",
+    "До́брые у́тро!"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "У́тро bilan до́брое."
+  },
+  {
+   "q": "Приве́т! deb kimga aytasiz?",
+   "opts": [
+    "direktorga",
+    "notanish mijozga",
+    "keksa qo'shniga",
+    "yaqin do'stimga"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Приве́т faqat “sen” deydigan odamga."
+  },
+  {
+   "q": "Здра́вствуйте qanday o'qiladi?",
+   "opts": [
+    "zdrávstvuyte",
+    "zdrávuyte",
+    "zdrástvuyte",
+    "zdrastúvte"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Birinchi в yoziladi, lekin o'qilmaydi."
+  },
+  {
+   "q": "Hamkasbingiz bilan “siz”dasiz. Qanday hol so'raysiz?",
+   "opts": [
+    "Как у тебя́ дела́?",
+    "Как вы дела́?",
+    "Как у вас дела́?",
+    "Как вас дела́?"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "“Siz” bilan: у вас."
+  },
+  {
+   "q": "Как дела́? Eng to'g'ri javob:",
+   "opts": [
+    "Хорошо́, спаси́бо.",
+    "Я хорошо́, спаси́бо.",
+    "Пожа́луйста, хорошо́.",
+    "Не́ за что, спаси́бо."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Я qo'shilmaydi, Хорошо́ ning o'zi yetadi."
+  },
+  {
+   "q": "Норма́льно nimani bildiradi?",
+   "opts": [
+    "juda yomon",
+    "joyida, yomon emas",
+    "tushunarli",
+    "arzimaydi"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Норма́льно = hammasi joyida."
+  },
+  {
+   "q": "“Senda-chi?” qanday bo'ladi?",
+   "opts": [
+    "А у вас?",
+    "А тебя́?",
+    "А ты у?",
+    "А у тебя́?"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Sen = у тебя́, siz = у вас."
+  },
+  {
+   "q": "Sizga Спаси́бо! deyishdi. Javob bering.",
+   "opts": [
+    "Не́ за что!",
+    "Извини́те!",
+    "Как дела́?",
+    "До́брый день!"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Не́ за что! yoki Пожа́луйста! = arzimaydi."
+  },
+  {
+   "q": "Kafeda choy so'rayapsiz: Чай, ___.",
+   "opts": [
+    "не́ за что",
+    "норма́льно",
+    "пожа́луйста",
+    "до свида́ния"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Bu yerda пожа́луйста = iltimos."
+  },
+  {
+   "q": "Ko'chada notanish odamga gap boshlamoqchisiz.",
+   "opts": [
+    "Извини́!",
+    "Пока́!",
+    "Не́ за что!",
+    "Извини́те!"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Notanish odam = вы: Извини́те!"
+  },
+  {
+   "q": "Do'stingizning oyog'ini bosib oldingiz.",
+   "opts": [
+    "Пожа́луйста!",
+    "Извини́!",
+    "Не́ за что!",
+    "Поня́тно!"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Do'stga -те siz: Извини́!"
+  },
+  {
+   "q": "“Tushunmayapman” qanday bo'ladi?",
+   "opts": [
+    "Я нет понима́ю.",
+    "Я не понима́ю.",
+    "Я понима́ю не.",
+    "Нет я понима́ю."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "“-ma-” = не, u понима́ю dan oldin turadi."
+  },
+  {
+   "q": "Gapni eshitmay qoldingiz. Hamkasbga nima deysiz?",
+   "opts": [
+    "Споко́йной но́чи.",
+    "Норма́льно, спаси́бо.",
+    "Хоро́шего дня.",
+    "Повтори́те, пожа́луйста."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Повтори́те = takrorlang."
+  },
+  {
+   "q": "Suhbatdosh juda tez gapiryapti.",
+   "opts": [
+    "Ме́дленнее, пожа́луйста.",
+    "До за́втра, пожа́луйста.",
+    "Большо́е спаси́бо.",
+    "Всего́ до́брого."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Ме́дленнее = sekinroq."
+  },
+  {
+   "q": "Notanish so'z eshitdingiz. Ma'nosini so'rang.",
+   "opts": [
+    "Как дела́?",
+    "А у вас?",
+    "Что э́то зна́чит?",
+    "Как у вас дела́?"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Что э́то зна́чит? = bu nima degani?"
+  },
+  {
+   "q": "Как э́то по-ру́сски? deb qachon so'raysiz?",
+   "opts": [
+    "gapni eshitmay qolsam",
+    "narsaning ruscha nomini bilmoqchi bo'lsam",
+    "xayrlashayotganda",
+    "kechirim so'raganda"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "“Bu ruschada nima deyiladi?” degani."
+  },
+  {
+   "q": "Direktor bilan xayrlashyapsiz.",
+   "opts": [
+    "Пока́!",
+    "Приве́т!",
+    "До свида́ния!",
+    "До́брый ве́чер!"
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Пока́ faqat do'stga. До́брый ве́чер esa salom."
+  },
+  {
+   "q": "Soat 19:00. Mehmonga kirib keldingiz.",
+   "opts": [
+    "Споко́йной но́чи!",
+    "До́брое у́тро!",
+    "До свида́ния!",
+    "До́брый ве́чер!"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Споко́йной но́чи uxlashdan oldin, bu esa salom."
+  },
+  {
+   "q": "“Здра́вствуйте! Как у тебя́ дела́?” Bu gapda “siz” va “sen” aralashgan. To'g'risi:",
+   "opts": [
+    "Здра́вствуйте! Как у вас дела́?",
+    "Приве́т! Как у вас дела́?",
+    "Здра́вствуйте! Как тебя́ дела́?",
+    "Здра́вствуйте! Как вы дела́?"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Здра́вствуйте = “siz”, demak у вас."
+  }
+ ]
+}
