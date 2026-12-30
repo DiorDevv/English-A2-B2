@@ -1,0 +1,1547 @@
+{
+ "id": "1.4",
+ "level": "1-bosqich",
+ "title": "Мой, моя́, моё",
+ "uz": "Jins va egalik: bu kimniki?",
+ "minutes": 45,
+ "goals": [
+  "So'zning oxiriga qarab jinsini aniqlaysiz",
+  "Mening, sening, bizning, sizning va uning so'zlarini to'g'ri shaklda aytasiz",
+  "Narsa kimniki ekanini so'raysiz va qisqa javob berasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz oila suratini ko'rsatib, kim kimligini aytasiz. Ishda esa “bu kimniki?”, “bu sizning joyingizmi?” deb so'rab, to'g'ri javob berasiz.",
+  "warm": [
+   {
+    "uz": "Bu kim? Bu Olga.",
+    "ru": "Кто э́то? Э́то О́льга."
+   },
+   {
+    "uz": "Bu nima? Bu kalit.",
+    "ru": "Что э́то? Э́то ключ."
+   },
+   {
+    "uz": "Bu ofismi? Ha, ofis.",
+    "ru": "Э́то о́фис? Да, о́фис."
+   },
+   {
+    "uz": "Yo'q, bu bank emas. Bu do'kon.",
+    "ru": "Нет, э́то не банк. Э́то магази́н."
+   },
+   {
+    "uz": "Bu eshikmi yoki deraza?",
+    "ru": "Э́то дверь и́ли окно́?"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Jins: oxiriga qarang",
+    "blocks": [
+     {
+      "p": "O'zbekchada “u” hammaga bitta: aka ham, mashina ham “u”. Ruschada esa har bir otning jinsi bor: erkak (он), ayol (она́) yoki o'rta (оно́). Bu jonsiz narsalarga ham tegishli: stol erkak, mashina ayol, joy o'rta. Jins yonidagi so'zni o'zgartiradi, shuning uchun “mening” so'zi ham uch xil: мой, моя́, моё."
+     },
+     {
+      "p": "Yaxshi xabar: deyarli hamma so'zda jinsni yodlash shart emas, u oxirgi harfdan bilinadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Oxiri",
+        "Jinsi",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "undosh yoki -й",
+         "erkak: он",
+         "стол, брат, банк, чай"
+        ],
+        [
+         "-а, -я",
+         "ayol: она́",
+         "маши́н{а}, сестр{а́}, семь{я́}"
+        ],
+        [
+         "-о, -е",
+         "o'rta: оно́",
+         "окн{о́}, ме́ст{о}, письм{о́}"
+        ],
+        [
+         "-ь",
+         "erkak yoki ayol",
+         "он: день, учи́тель · она́: дочь, дверь"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Faqat -ь bilan tugagan so'zlarni jinsi bilan birga yodlaysiz, hozircha ular kam. Yangi so'z uchratsangiz, uni darrov “mening” bilan ayting: моя́ маши́на, моё окно́. Shunda jinsi o'zi esda qoladi."
+     },
+     {
+      "daftar": "undosh → он | -а, -я → она́ | -о, -е → оно́ | -ь → yodlanadi"
+     }
+    ]
+   },
+   {
+    "title": "Istisnolar va kasblar",
+    "blocks": [
+     {
+      "p": "Odam haqidagi so'zda oxirgi harf emas, odamning o'zi muhim. Па́па -а bilan tugaydi, lekin ota erkak: мой па́па. Колле́га ham -а bilan tugaydi, u esa kimligiga qarab o'zgaradi. Erkak ismlari ham shunday: Са́ша erkak bo'lsa, мой друг Са́ша."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Jinsi",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "па́па",
+         "erkak",
+         "мой па́па"
+        ],
+        [
+         "колле́га",
+         "kimligiga qarab",
+         "Тиму́р: мой колле́га · О́льга: моя́ колле́га"
+        ],
+        [
+         "и́мя",
+         "o'rta (oxiri -я bo'lsa ham)",
+         "моё и́мя"
+        ],
+        [
+         "ко́фе",
+         "erkak",
+         "мой ко́фе"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Kasb nomlari (врач, дире́ктор) ayolga ham o'zgarmaydi: Она́ врач. Lekin “mening” onaga qarab tanlanadi, kasbga qarab emas: Моя́ ма́ма врач."
+     },
+     {
+      "daftar": "мой па́па | мой колле́га, моя́ колле́га | моё и́мя | Моя́ ма́ма врач."
+     }
+    ]
+   },
+   {
+    "title": "Narsaga ham он, она́, оно́",
+    "blocks": [
+     {
+      "p": "Narsa haqida gapni davom ettirsangiz, “u” so'zini jinsiga qarab tanlaysiz. Э́то bilan adashtirmang: э́то “bu” degani, narsani birinchi marta ko'rsatadi va o'zgarmaydi. Keyingi gapda он, она́ yoki оно́ keladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Э́то ключ. Он мой.",
+         "Bu kalit. U meniki."
+        ],
+        [
+         "Э́то маши́на. Она́ моя́.",
+         "Bu mashina. U meniki."
+        ],
+        [
+         "Э́то ме́сто. Оно́ моё.",
+         "Bu joy. U meniki."
+        ],
+        [
+         "Где моя́ су́мка? Вот она́.",
+         "Sumkam qayerda? Mana u."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Мой ham “mening”, ham “meniki” degani, alohida so'z yo'q: мой ключ (mening kalitim), Ключ мой (kalit meniki)."
+     },
+     {
+      "daftar": "Э́то маши́на. Она́ моя́. | мой = mening, meniki"
+     }
+    ]
+   },
+   {
+    "title": "Mening, sening, bizning, sizning",
+    "blocks": [
+     {
+      "p": "Bu to'rt so'z yonidagi narsaning jinsiga moslashadi. Наш va ваш erkak shaklida qo'shimchasiz keladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kimniki",
+        "он",
+        "она́",
+        "оно́"
+       ],
+       "rows": [
+        [
+         "mening",
+         "мо{й}",
+         "мо{я́}",
+         "мо{ё}"
+        ],
+        [
+         "sening",
+         "тво{й}",
+         "тво{я́}",
+         "тво{ё}"
+        ],
+        [
+         "bizning",
+         "наш",
+         "на́ш{а}",
+         "на́ш{е}"
+        ],
+        [
+         "sizning",
+         "ваш",
+         "ва́ш{а}",
+         "ва́ш{е}"
+        ],
+        [
+         "namuna",
+         "брат, ключ",
+         "сестра́, су́мка",
+         "ме́сто, и́мя"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Eng ko'p xato shu yerda: shakl gapiruvchining jinsiga emas, narsaning jinsiga qarab tanlanadi. Ayol ham мой брат deydi, erkak ham моя́ сестра́ deydi. O'zingizga emas, keyingi so'zning oxiriga qarang. Брат ham aka, ham uka, сестра́ ham opa, ham singil degani."
+     },
+     {
+      "p": "Ты deydigan odamga твой, вы deydigan odamga ваш: Са́ша, э́то твой ключ? О́льга, э́то ваш ключ?"
+     },
+     {
+      "daftar": "мой брат, моя́ сестра́, моё ме́сто: kim gapirsa ham shunday"
+     }
+    ]
+   },
+   {
+    "title": "Uning, ularning: его́, её, их",
+    "blocks": [
+     {
+      "p": "Bu uch so'z hech qachon o'zgarmaydi. Bu yerda narsaga emas, egasiga qaraysiz. O'zbekchada “uning” bitta, ruschada egasi erkak bo'lsa его́, ayol bo'lsa её. Timurning xotini: его́ жена́. Жена́ ayol, lekin egasi erkak, shuning uchun его́. Olganing eri esa: её муж."
+     },
+     {
+      "table": {
+       "head": [
+        "Egasi",
+        "Shakl",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "он (Тиму́р)",
+         "его́",
+         "его́ брат, его́ су́мка, его́ ме́сто"
+        ],
+        [
+         "она́ (О́льга)",
+         "её",
+         "её брат, её су́мка, её ме́сто"
+        ],
+        [
+         "они́",
+         "их",
+         "их брат, их су́мка, их ме́сто"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Его́ so'zida “г” harfi “v” deb o'qiladi: “yivó”. Ism aytganda ham tanlov shunday: Его́ зову́т Али́ (erkak), Её зову́т А́нна (ayol)."
+     },
+     {
+      "daftar": "erkakniki → его́ | ayolniki → её | ularniki → их | Его́ зову́т Али́."
+     }
+    ]
+   },
+   {
+    "title": "Bu kimniki? Чей? Чья? Чьё?",
+    "blocks": [
+     {
+      "p": "“Kimning, kimniki” so'zi ham narsaning jinsiga moslashadi. Javobda gapni to'liq takrorlash shart emas, bitta so'z yetadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Jinsi",
+        "Savol",
+        "Qisqa javob"
+       ],
+       "rows": [
+        [
+         "он",
+         "Чей э́то телефо́н?",
+         "Мой. (Meniki.)"
+        ],
+        [
+         "она́",
+         "Чья э́то су́мка?",
+         "Её. (Uniki, ayolniki.)"
+        ],
+        [
+         "оно́",
+         "Чьё э́то ме́сто?",
+         "Не моё. (Meniki emas.)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Э́то чей телефо́н? ham deyiladi, ma'nosi bir xil. Egasini taxmin qilsangiz, to'g'ridan so'rang: Э́то ва́ша су́мка?"
+     },
+     {
+      "daftar": "Чей э́то ключ? Мой. | Чья э́то су́мка? Моя́. | Чьё э́то ме́сто? Моё."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Э́то твоя́ семья́?",
+        "uz": "Bu sening oilangmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, моя́. Э́то мой па́па, а э́то моя́ ма́ма.",
+        "uz": "Ha, meniki. Bu otam, bu esa onam."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А э́то кто? Твой брат?",
+        "uz": "Bu-chi, kim? Akangmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, э́то наш друг. Его́ зову́т Али́. А э́то его́ жена́.",
+        "uz": "Yo'q, bu bizning do'stimiz. Ismi Ali. Bu esa uning xotini."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А э́то их дочь?",
+        "uz": "Bu ularning qizimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, их дочь. Её зову́т Мади́на.",
+        "uz": "Ha, ularning qizi. Ismi Madina."
+       }
+      ],
+      "title": "Oila surati, do'st bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Извини́те, чей э́то телефо́н?",
+        "uz": "Kechirasiz, bu kimning telefoni?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Не мой. Тиму́р, э́то твой телефо́н?",
+        "uz": "Meniki emas. Timur, bu sening telefoningmi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Да, мой. Спаси́бо! А чья э́то су́мка?",
+        "uz": "Ha, meniki. Rahmat! Bu kimning sumkasi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "О́льга, э́то ва́ша су́мка?",
+        "uz": "Olga, bu sizning sumkangizmi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, она́ моя́. А письмо́ чьё?",
+        "uz": "Ha, u meniki. Xat-chi, kimniki?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Моё. Большо́е спаси́бо!",
+        "uz": "Meniki. Katta rahmat!"
+       }
+      ],
+      "title": "Ofisda: bu kimniki?"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "До́брый день! Извини́те, э́то ва́ше ме́сто?",
+        "uz": "Xayrli kun! Kechirasiz, bu sizning joyingizmi?"
+       },
+       {
+        "who": "Колле́га",
+        "ru": "Нет, не моё. Пожа́луйста!",
+        "uz": "Yo'q, meniki emas. Marhamat!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! А кто э́то? Ваш дире́ктор?",
+        "uz": "Rahmat! Bu kim? Direktoringizmi?"
+       },
+       {
+        "who": "Колле́га",
+        "ru": "Да, э́то наш дире́ктор. Её зову́т Еле́на.",
+        "uz": "Ha, bu bizning direktorimiz. Ismi Yelena."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно. А э́то её компью́тер?",
+        "uz": "Tushunarli. Bu uning kompyuterimi?"
+       },
+       {
+        "who": "Колле́га",
+        "ru": "Нет, э́то мой.",
+        "uz": "Yo'q, bu meniki."
+       }
+      ],
+      "title": "Majlis xonasida"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Gapirishdan oldin bitta savol bering: narsaning jinsi nima? Его́ va её da esa: egasi kim?"
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Э́то мой ма́ма.",
+         "Э́то моя́ ма́ма.",
+         "ма́ма: она́, demak моя́"
+        ],
+        [
+         "Ayol aytadi: Э́то моя́ брат.",
+         "Э́то мой брат.",
+         "gapiruvchiga emas, брат so'ziga qaraladi"
+        ],
+        [
+         "Э́то моя́ па́па.",
+         "Э́то мой па́па.",
+         "oxiri -а, lekin ota erkak"
+        ],
+        [
+         "Olganing sumkasi: его́ су́мка",
+         "её су́мка",
+         "egasi ayol, demak её"
+        ],
+        [
+         "Он зову́т Али́.",
+         "Его́ зову́т Али́.",
+         "меня́ зову́т kabi: его́ зову́т"
+        ],
+        [
+         "Чей э́то су́мка?",
+         "Чья э́то су́мка?",
+         "су́мка: она́, demak чья"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Ota-ona, aka-singil",
+  "Er-xotin, bola, do'st",
+  "Ish va narsalar"
+ ],
+ "words": [
+  {
+   "ru": "семья́",
+   "uz": "oila",
+   "g": "f",
+   "form": "мо{я́} семья́",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то на́ш{а} семья́.",
+    "uz": "Bu bizning oilamiz."
+   }
+  },
+  {
+   "ru": "па́па",
+   "uz": "ota, dada",
+   "g": "m",
+   "form": "мо{й} па́па",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{й} па́па инжене́р.",
+    "uz": "Otam muhandis."
+   }
+  },
+  {
+   "ru": "ма́ма",
+   "uz": "ona, oyi",
+   "g": "f",
+   "form": "мо{я́} ма́ма",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{я́} ма́ма врач.",
+    "uz": "Onam shifokor."
+   }
+  },
+  {
+   "ru": "брат",
+   "uz": "aka yoki uka",
+   "g": "m",
+   "form": "мо{й} брат",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то тво{й} брат?",
+    "uz": "Bu sening akangmi?"
+   }
+  },
+  {
+   "ru": "сестра́",
+   "uz": "opa yoki singil",
+   "g": "f",
+   "form": "мо{я́} сестра́",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то её сестра́.",
+    "uz": "Bu uning singlisi."
+   }
+  },
+  {
+   "ru": "сын",
+   "uz": "o'g'il",
+   "g": "m",
+   "form": "мо{й} сын",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то наш сын.",
+    "uz": "Bu bizning o'g'limiz."
+   }
+  },
+  {
+   "ru": "дочь",
+   "uz": "qiz (farzand)",
+   "g": "f",
+   "form": "мо{я́} дочь",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то на́ш{а} дочь.",
+    "uz": "Bu bizning qizimiz."
+   }
+  },
+  {
+   "ru": "муж",
+   "uz": "er",
+   "g": "m",
+   "form": "мо{й} муж",
+   "set": 2,
+   "ex": {
+    "ru": "Мо{й} муж врач.",
+    "uz": "Erim shifokor."
+   }
+  },
+  {
+   "ru": "жена́",
+   "uz": "xotin",
+   "g": "f",
+   "form": "мо{я́} жена́",
+   "set": 2,
+   "ex": {
+    "ru": "Его́ жена́ дире́ктор.",
+    "uz": "Uning xotini direktor."
+   }
+  },
+  {
+   "ru": "друг",
+   "uz": "do'st",
+   "g": "m",
+   "form": "мо{й} друг",
+   "set": 2,
+   "ex": {
+    "ru": "Са́ша мо{й} друг.",
+    "uz": "Sasha mening do'stim."
+   }
+  },
+  {
+   "ru": "колле́га",
+   "uz": "hamkasb",
+   "g": "m",
+   "form": "мо{й} / мо{я́} колле́га",
+   "set": 2,
+   "ex": {
+    "ru": "О́льга мо{я́} колле́га.",
+    "uz": "Olga mening hamkasbim."
+   }
+  },
+  {
+   "ru": "рабо́та",
+   "uz": "ish",
+   "g": "f",
+   "form": "мо{я́} рабо́та",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то не мо{я́} рабо́та.",
+    "uz": "Bu mening ishim emas."
+   }
+  },
+  {
+   "ru": "ме́сто",
+   "uz": "joy",
+   "g": "n",
+   "form": "мо{ё} ме́сто",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, э́то мо{ё} ме́сто.",
+    "uz": "Kechirasiz, bu mening joyim."
+   }
+  },
+  {
+   "ru": "письмо́",
+   "uz": "xat",
+   "g": "n",
+   "form": "мо{ё} письмо́",
+   "set": 3,
+   "ex": {
+    "ru": "Чь{ё} э́то письмо́?",
+    "uz": "Bu kimning xati?"
+   }
+  },
+  {
+   "ru": "и́мя",
+   "uz": "ism",
+   "g": "n",
+   "form": "мо{ё} и́мя",
+   "set": 3,
+   "ex": {
+    "ru": "Ва́ш{е} и́мя, пожа́луйста.",
+    "uz": "Ismingizni ayting, iltimos."
+   }
+  },
+  {
+   "ru": "су́мка",
+   "uz": "sumka",
+   "g": "f",
+   "form": "мо{я́} су́мка",
+   "set": 3,
+   "ex": {
+    "ru": "Чь{я} э́то су́мка?",
+    "uz": "Bu kimning sumkasi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos shaklni tanlang",
+   "desc": "Narsaning jinsiga qarang. Его́ va её da esa egasiga qarang.",
+   "items": [
+    {
+     "q": "Qizingizni tanishtiryapsiz: Э́то ___ дочь.",
+     "opts": [
+      "мой",
+      "моя́",
+      "моё"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Дочь -ь bilan tugaydi va ayol: моя́ дочь."
+    },
+    {
+     "q": "Ayol akasini tanishtiryapti: Э́то ___ брат.",
+     "opts": [
+      "мой",
+      "моя́",
+      "моё"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Gapiruvchiga emas, брат so'ziga qaraladi: мой брат."
+    },
+    {
+     "q": "Stolda begona kalit yotibdi: ___ э́то ключ?",
+     "opts": [
+      "Чья",
+      "Чьё",
+      "Чей"
+     ],
+     "a": 2,
+     "th": 5,
+     "why": "Ключ undosh bilan tugaydi: чей."
+    },
+    {
+     "q": "Telefon Olganiki: Э́то ___ телефо́н.",
+     "opts": [
+      "его́",
+      "её",
+      "их"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Egasi ayol: её. Telefonning jinsi muhim emas."
+    },
+    {
+     "q": "Где моё письмо́? Вот ___.",
+     "opts": [
+      "он",
+      "она́",
+      "оно́"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Письмо́ -о bilan tugaydi: оно́."
+    },
+    {
+     "q": "___ ма́ма дире́ктор.",
+     "opts": [
+      "Моя́",
+      "Мой",
+      "Моё"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Дире́ктор ga emas, ма́ма ga qaraladi: моя́."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Э́то мо___ сестра́.",
+     "uz": "Bu mening singlim.",
+     "a": "я",
+     "full": "Э́то моя́ сестра́.",
+     "th": 3,
+     "why": "Сестра́ -а bilan tugaydi: моя́."
+    },
+    {
+     "q": "Э́то мо___ па́па.",
+     "uz": "Bu mening otam.",
+     "a": "й",
+     "full": "Э́то мой па́па.",
+     "th": 1,
+     "why": "Oxiri -а, lekin ota erkak: мой."
+    },
+    {
+     "q": "Са́ша, э́то тво___ ме́сто?",
+     "uz": "Sasha, bu sening joyingmi?",
+     "a": "ё",
+     "full": "Са́ша, э́то твоё ме́сто?",
+     "th": 3,
+     "why": "Ме́сто -о bilan tugaydi: твоё."
+    },
+    {
+     "q": "Э́то на́ш___ маши́на.",
+     "uz": "Bu bizning mashinamiz.",
+     "a": "а",
+     "full": "Э́то на́ша маши́на.",
+     "th": 3,
+     "why": "Маши́на: она́, demak на́ша."
+    },
+    {
+     "q": "Ва́ш___ и́мя, пожа́луйста.",
+     "uz": "Ismingizni ayting, iltimos.",
+     "a": "е",
+     "full": "Ва́ше и́мя, пожа́луйста.",
+     "th": 1,
+     "why": "И́мя o'rta jinsda: ва́ше."
+    },
+    {
+     "q": "Ч___ э́то компью́тер?",
+     "uz": "Bu kimning kompyuteri?",
+     "a": "ей",
+     "full": "Чей э́то компью́тер?",
+     "th": 5,
+     "why": "Компью́тер undosh bilan tugaydi: чей."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu mening hamkasbim. Uning ismi Timur.",
+     "a": "Э́то мой колле́га. Его́ зову́т Тиму́р.",
+     "alt": [
+      "Э́то мой колле́га. Зову́т его́ Тиму́р."
+     ],
+     "extra": [
+      "её"
+     ],
+     "th": 4,
+     "why": "Timur erkak: мой колле́га, его́ зову́т."
+    },
+    {
+     "uz": "Bu mening joyim emas.",
+     "a": "Э́то не моё ме́сто.",
+     "alt": [
+      "Э́то ме́сто не моё."
+     ],
+     "extra": [
+      "моя́"
+     ],
+     "th": 3,
+     "why": "Ме́сто o'rta jinsda: моё. Не undan oldin turadi."
+    },
+    {
+     "uz": "Kechirasiz, bu kimning hujjati?",
+     "a": "Извини́те, чей э́то докуме́нт?",
+     "alt": [
+      "Извини́те, э́то чей докуме́нт?",
+      "Чей э́то докуме́нт, извини́те?",
+      "Извини́те, докуме́нт э́то чей?",
+      "Извини́те, э́то докуме́нт чей?"
+     ],
+     "extra": [
+      "чья"
+     ],
+     "th": 5,
+     "why": "Докуме́нт undosh bilan tugaydi: чей."
+    },
+    {
+     "uz": "Yo'q, bu mening sumkam emas.",
+     "a": "Нет, э́то не моя́ су́мка.",
+     "alt": [
+      "Нет, э́то су́мка не моя́."
+     ],
+     "extra": [
+      "мой"
+     ],
+     "th": 3,
+     "why": "Су́мка: она́, demak моя́."
+    },
+    {
+     "uz": "Bu sizning kalitingizmi yoki unikimi?",
+     "a": "Э́то ваш ключ и́ли его́?",
+     "alt": [
+      "Э́то его́ ключ и́ли ваш?",
+      "Э́то ключ ваш и́ли его́?",
+      "Э́то ключ его́ и́ли ваш?",
+      "Ключ э́то ваш и́ли его́?"
+     ],
+     "extra": [
+      "ва́ша"
+     ],
+     "th": 4,
+     "why": "Ключ erkak: ваш. Его́ o'zgarmaydi va “uniki” ma'nosini ham beradi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Чьё э́то письмо́?",
+     "uz": "Bu kimning xati?",
+     "alt": [],
+     "th": 5
+    },
+    {
+     "a": "Э́то его́ рабо́та.",
+     "uz": "Bu uning ishi.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Э́то мой муж, а э́то наш сын.",
+     "uz": "Bu erim, bu esa o'g'limiz.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Э́то их дочь. Её зову́т Мади́на.",
+     "uz": "Bu ularning qizi. Ismi Madina.",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu mening onam. U shifokor.",
+     "a": "Э́то моя́ ма́ма. Она́ врач.",
+     "alt": [
+      "Э́то моя́ ма́ма, она́ врач.",
+      "Э́то моя́ ма́ма. Она́ до́ктор."
+     ],
+     "th": 1,
+     "why": "Ма́ма: моя́, она́. Врач ayolga ham o'zgarmaydi."
+    },
+    {
+     "uz": "Bu kimning sumkasi?",
+     "a": "Чья э́то су́мка?",
+     "alt": [
+      "Э́то чья су́мка?",
+      "Чья су́мка?",
+      "Су́мка чья?",
+      "Э́то су́мка чья?"
+     ],
+     "th": 5,
+     "why": "Су́мка: она́, demak чья."
+    },
+    {
+     "uz": "Bu sizning joyingizmi? (notanish odamga)",
+     "a": "Э́то ва́ше ме́сто?",
+     "alt": [
+      "Э́то ме́сто ва́ше?",
+      "Ва́ше ме́сто?",
+      "Э́то ва́ше ме́сто, да?"
+     ],
+     "th": 3,
+     "why": "Notanish odam bilan вы, ме́сто o'rta: ва́ше."
+    },
+    {
+     "uz": "Bu mening telefonim emas. Bu uning telefoni. (Olganiki)",
+     "a": "Э́то не мой телефо́н. Э́то её телефо́н.",
+     "alt": [
+      "Э́то не мой телефо́н, э́то её телефо́н.",
+      "Э́то не мой телефо́н, а её.",
+      "Э́то не мой телефо́н. Э́то её.",
+      "Э́то телефо́н не мой. Э́то её телефо́н.",
+      "Э́то не мой телефо́н, а её телефо́н."
+     ],
+     "th": 4,
+     "why": "Telefon erkak: мой. Egasi ayol: её."
+    },
+    {
+     "uz": "Akam direktor.",
+     "a": "Мой брат дире́ктор.",
+     "alt": [
+      "Мой ста́рший брат дире́ктор.",
+      "Брат дире́ктор.",
+      "Мой брат рабо́тает дире́ктором."
+     ],
+     "th": 3,
+     "why": "Брат: он, demak мой. “-man, -dir” o'rnida hech narsa qo'shilmaydi."
+    },
+    {
+     "uz": "Bu mashina. U bizniki.",
+     "a": "Э́то маши́на. Она́ на́ша.",
+     "alt": [
+      "Э́то маши́на, она́ на́ша."
+     ],
+     "th": 2,
+     "why": "Маши́на: она́, на́ша. На́ша ham “bizning”, ham “bizniki”."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то мой брат.",
+     "uz": "Bu mening akam.",
+     "add": "kimni ko'rsatyapsiz?",
+     "alt": []
+    },
+    {
+     "ru": "Э́то мой брат. Его́ зову́т Али́.",
+     "uz": "Bu mening akam. Ismi Ali.",
+     "add": "ismi nima?",
+     "alt": [
+      "Э́то мой брат, его́ зову́т Али́."
+     ]
+    },
+    {
+     "ru": "Э́то мой брат. Его́ зову́т Али́. А э́то его́ жена́.",
+     "uz": "Bu mening akam. Ismi Ali. Bu esa uning xotini.",
+     "add": "yonida xotini turibdi",
+     "alt": [
+      "Э́то мой брат. Его́ зову́т Али́. Э́то его́ жена́."
+     ]
+    },
+    {
+     "ru": "Э́то мой брат. Его́ зову́т Али́. А э́то его́ жена́. Её зову́т Ло́ла.",
+     "uz": "Bu mening akam. Ismi Ali. Bu esa uning xotini. Ismi Lola.",
+     "add": "xotinining ismi",
+     "alt": [
+      "Э́то мой брат. Его́ зову́т Али́. Э́то его́ жена́. Её зову́т Ло́ла.",
+      "Э́то мой брат. Его́ зову́т Али́. А э́то его́ жена́ Ло́ла.",
+      "Э́то мой брат. Его́ зову́т Али́. А э́то его́ жена́, Ло́ла."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то су́мка.",
+     "uz": "Bu sumka.",
+     "add": "nimani ko'ryapsiz?",
+     "alt": []
+    },
+    {
+     "ru": "Чья э́то су́мка?",
+     "uz": "Bu kimning sumkasi?",
+     "add": "kimniki ekanini so'rang",
+     "alt": [
+      "Э́то чья су́мка?"
+     ]
+    },
+    {
+     "ru": "Извини́те, чья э́то су́мка?",
+     "uz": "Kechirasiz, bu kimning sumkasi?",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Извини́те, э́то чья су́мка?"
+     ]
+    },
+    {
+     "ru": "Извини́те, чья э́то су́мка? Ва́ша?",
+     "uz": "Kechirasiz, bu kimning sumkasi? Siznikimi?",
+     "add": "taxmin qiling: siznikimi?",
+     "alt": [
+      "Извини́те, э́то чья су́мка? Ва́ша?",
+      "Извини́те, чья э́то су́мка? Э́то ва́ша су́мка?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Кто э́то?",
+   "uz": "Telefoningizdagi oila suratini oching. Bitta odamni ko'rsating: bu kim?",
+   "frame": "Э́то ___.",
+   "hints": [
+    "моя́ ма́ма",
+    "мой па́па",
+    "мой брат",
+    "моя́ сестра́",
+    "моя́ жена́",
+    "мой муж"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "А как его́ и́ли её зову́т?",
+   "uz": "Shu odamning ismi nima? Erkak bo'lsa его́, ayol bo'lsa её.",
+   "frame": "___.",
+   "hints": [
+    "Его́ зову́т Али́",
+    "Её зову́т А́нна"
+   ],
+   "must": [
+    "зовут"
+   ]
+  },
+  {
+   "ask": "Чей э́то телефо́н?",
+   "uz": "Yoningizdagi telefon kimniki?",
+   "frame": "Э́то ___ телефо́н.",
+   "hints": [
+    "мой",
+    "его́",
+    "её",
+    "не мой"
+   ],
+   "must": [
+    "телефон"
+   ]
+  },
+  {
+   "ask": "Э́то ва́ше ме́сто?",
+   "uz": "Majlisda sizdan so'rashdi. O'zingiz hal qiling: ha yoki yo'q.",
+   "frame": "Извини́те, ___.",
+   "hints": [
+    "э́то моё ме́сто",
+    "э́то не моё ме́сто"
+   ],
+   "must": [
+    "место"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Do'stingiz Sashaga telefoningizdagi suratni ko'rsatyapsiz. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: suratning egasi.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "О, фо́то! Э́то твоя́ семья́?",
+     "botUz": "O, surat! Bu sening oilangmi?",
+     "task": "Ha deng: bu sizning oilangiz.",
+     "a": "Да, э́то моя́ семья́.",
+     "alt": [
+      "Да, моя́.",
+      "Да, моя́ семья́.",
+      "Э́то моя́ семья́.",
+      "Да, э́то моя́."
+     ],
+     "keys": [
+      "моя"
+     ]
+    },
+    {
+     "bot": "А э́то кто? Твой па́па?",
+     "botUz": "Bu-chi, kim? Otangmi?",
+     "task": "Yo'q deng: bu akangiz.",
+     "a": "Нет, э́то мой брат.",
+     "alt": [
+      "Нет, мой брат.",
+      "Э́то мой брат.",
+      "Нет, э́то брат.",
+      "Нет, брат.",
+      "Нет, э́то мой ста́рший брат.",
+      "Нет, э́то не па́па. Э́то мой брат."
+     ],
+     "keys": [
+      "брат"
+     ]
+    },
+    {
+     "bot": "Как его́ зову́т?",
+     "botUz": "Uning ismi nima?",
+     "task": "Ismi Ali ekanini ayting.",
+     "a": "Его́ зову́т Али́.",
+     "alt": [
+      "Али́.",
+      "Э́то Али́.",
+      "Его́ и́мя Али́.",
+      "Зову́т Али́."
+     ],
+     "keys": [
+      "али"
+     ]
+    },
+    {
+     "bot": "А э́то его́ жена́?",
+     "botUz": "Bu-chi, uning xotinimi?",
+     "task": "Ha deng va ismi Lola ekanini qo'shing.",
+     "a": "Да, его́ жена́. Её зову́т Ло́ла.",
+     "alt": [
+      "Да, э́то его́ жена́. Её зову́т Ло́ла.",
+      "Да. Её зову́т Ло́ла.",
+      "Да, э́то Ло́ла.",
+      "Её зову́т Ло́ла.",
+      "Да, его́ жена́ Ло́ла.",
+      "Да, э́то его́ жена́ Ло́ла.",
+      "Да, Ло́ла."
+     ],
+     "keys": [
+      "лола"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А чья э́то маши́на? Твоя́?",
+     "botUz": "Tushunarli. Bu kimning mashinasi? Senikimi?",
+     "task": "Sizniki emas, akangizniki: “bu uning mashinasi” deng.",
+     "a": "Нет, не моя́. Э́то его́ маши́на.",
+     "alt": [
+      "Нет, э́то его́ маши́на.",
+      "Э́то его́ маши́на.",
+      "Не моя́. Э́то его́ маши́на.",
+      "Нет, его́ маши́на.",
+      "Нет, его́.",
+      "Нет, не моя́, его́.",
+      "Нет, э́то не моя́ маши́на. Э́то его́ маши́на.",
+      "Э́то не моя́ маши́на. Э́то его́ маши́на.",
+      "Нет, она́ не моя́. Она́ его́.",
+      "Нет, э́то маши́на бра́та."
+     ],
+     "keys": [
+      "его маш|нет его|не его|маш брат"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Boshqa bo'limdagi majlisga keldingiz. Bitta stul bo'sh, stolda sumka va telefon turibdi. Yoningizdagi odam bilan “siz”da gaplashasiz.",
+   "you": "Siz: majlisga kelgan xodim.",
+   "bot": "Мари́на, boshqa bo'lim xodimi",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте!",
+     "botUz": "Assalomu alaykum!",
+     "task": "Salom bering. Bo'sh stulni ko'rsatib, bu uning joyimi, so'rang.",
+     "a": "Здра́вствуйте! Извини́те, э́то ва́ше ме́сто?",
+     "alt": [
+      "Здра́вствуйте! Э́то ва́ше ме́сто?",
+      "Извини́те, э́то ва́ше ме́сто?",
+      "Э́то ва́ше ме́сто?",
+      "До́брый день! Э́то ва́ше ме́сто?",
+      "До́брый день! Извини́те, э́то ва́ше ме́сто?",
+      "Здра́вствуйте! Чьё э́то ме́сто?",
+      "Чьё э́то ме́сто?",
+      "Здра́вствуйте! Извини́те, чьё э́то ме́сто?"
+     ],
+     "keys": [
+      "ваше место|чье место"
+     ]
+    },
+    {
+     "bot": "Нет, не моё. Пожа́луйста!",
+     "botUz": "Yo'q, meniki emas. Marhamat!",
+     "task": "Rahmat ayting va stoldagi sumka kimniki ekanini so'rang.",
+     "a": "Спаси́бо! А чья э́то су́мка?",
+     "alt": [
+      "Спаси́бо! Чья э́то су́мка?",
+      "Чья э́то су́мка?",
+      "А чья э́то су́мка?",
+      "Большо́е спаси́бо! А чья э́то су́мка?",
+      "Спаси́бо! Э́то чья су́мка?",
+      "Спаси́бо! А су́мка чья?",
+      "Спаси́бо! Э́то ва́ша су́мка?",
+      "Э́то ва́ша су́мка?"
+     ],
+     "keys": [
+      "чья сумк|ваша сумк"
+     ]
+    },
+    {
+     "bot": "Ой, моя́! Извини́те!",
+     "botUz": "Voy, meniki! Kechirasiz!",
+     "task": "Hechqisi yo'q deng.",
+     "a": "Ничего́ стра́шного.",
+     "alt": [
+      "Ничего́!",
+      "Ничего́, пожа́луйста!",
+      "Всё хорошо́!",
+      "Всё норма́льно!",
+      "Пожа́луйста!",
+      "Не́ за что!",
+      "Норма́льно!"
+     ],
+     "keys": [
+      "ничего|хорошо|нормально|пожалуйста|за что"
+     ]
+    },
+    {
+     "bot": "А э́то ваш телефо́н?",
+     "botUz": "Bu sizning telefoningizmi?",
+     "task": "Yo'q, bu sizniki emas.",
+     "a": "Нет, не мой.",
+     "alt": [
+      "Нет, э́то не мой телефо́н.",
+      "Нет, э́то не мой.",
+      "Не мой.",
+      "Э́то не мой телефо́н.",
+      "Нет, не мой телефо́н.",
+      "Нет, он не мой."
+     ],
+     "keys": [
+      "не мой"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А э́то ва́ша колле́га?",
+     "botUz": "Tushunarli. Bu-chi, hamkasbingizmi?",
+     "task": "Ha deng va ismi Olga ekanini ayting.",
+     "a": "Да, моя́ колле́га. Её зову́т О́льга.",
+     "alt": [
+      "Да, э́то моя́ колле́га. Её зову́т О́льга.",
+      "Да. Её зову́т О́льга.",
+      "Да, э́то О́льга.",
+      "Её зову́т О́льга.",
+      "Э́то О́льга.",
+      "Э́то моя́ колле́га О́льга.",
+      "Да, э́то моя́ колле́га О́льга.",
+      "Да, О́льга."
+     ],
+     "keys": [
+      "ольга"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasbingizga ish joyingizni va jamoangizni ko'rsating. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ofis va joyingizni ko'rsating",
+   "Stolingizdagi ikki narsani ayting: bu mening ...",
+   "Bitta hamkasbni tanishtiring: ismi va kasbi",
+   "Uning narsasini yoki joyini ko'rsating",
+   "Bitta narsa sizniki emasligini va kimniki ekanini ayting"
+  ],
+  "model": "До́брый день! Э́то наш о́фис. Э́то мо{ё} ме́сто. Вот мо{й} стол, вот мо{й} компью́тер. А э́то мо{я́} су́мка. Э́то мо{я́} колле́га. Её зову́т О́льга. Она́ бухга́лтер. Вот её стол. А э́то Тиму́р. Он мо{й} друг. Э́то не мо{й} телефо́н. Э́то его́ телефо́н.",
+  "modelUz": "Xayrli kun! Bu bizning ofisimiz. Bu mening joyim. Mana stolim, mana kompyuterim. Bu esa mening sumkam. Bu mening hamkasbim. Ismi Olga. U buxgalter. Mana uning stoli. Bu esa Timur. U mening do'stim. Bu mening telefonim emas. Bu uning telefoni.",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Shaklni o'zingizga emas, narsaga qarab tanladingizmi? Мой стол, моя́ су́мка, моё ме́сто.",
+   "Erkakniki его́, ayolniki её bo'ldimi?",
+   "Его́ ni “yivó” deb aytdingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Qaysi so'z ayol jinsida?",
+   "opts": [
+    "стол",
+    "ме́сто",
+    "су́мка",
+    "ключ"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "-а bilan tugaydi: су́мка, она́."
+  },
+  {
+   "q": "Письмо́ qaysi “u” bilan aytiladi?",
+   "opts": [
+    "оно́",
+    "он",
+    "она́",
+    "они́"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "-о bilan tugaydi: оно́."
+  },
+  {
+   "q": "-ь bilan tugagan qaysi so'z ayol jinsida?",
+   "opts": [
+    "день",
+    "дочь",
+    "ikkalasi ham",
+    "hech biri"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Дочь: она́, день: он. -ь li so'z jinsi bilan yodlanadi."
+  },
+  {
+   "q": "Otangizni tanishtiring.",
+   "opts": [
+    "Э́то моя́ па́па.",
+    "Э́то моё па́па.",
+    "Э́то на́ша па́па.",
+    "Э́то мой па́па."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Oxiri -а bo'lsa ham, ota erkak: мой па́па."
+  },
+  {
+   "q": "Olga haqida: “Bu mening hamkasbim”.",
+   "opts": [
+    "Э́то мой колле́га.",
+    "Э́то моя́ колле́га.",
+    "Э́то моё колле́га.",
+    "Э́то её колле́га."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Колле́га kimligiga qaraydi: Olga ayol, demak моя́."
+  },
+  {
+   "q": "“Onam shifokor” qanday bo'ladi?",
+   "opts": [
+    "Мой ма́ма врач.",
+    "Моё ма́ма врач.",
+    "Моя́ ма́ма врач.",
+    "Она́ ма́ма врач."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Моя́ ma'nosi ма́ма ga bog'liq, врач ga emas."
+  },
+  {
+   "q": "“Ismingizni ayting, iltimos.” ___ и́мя, пожа́луйста.",
+   "opts": [
+    "Ва́ше",
+    "Ваш",
+    "Ва́ша",
+    "Вы"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "И́мя o'rta jinsda: ва́ше."
+  },
+  {
+   "q": "Э́то маши́на. ___ моя́.",
+   "opts": [
+    "Он",
+    "Оно́",
+    "Э́та",
+    "Она́"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Маши́на: она́."
+  },
+  {
+   "q": "“Kalit meniki” qanday bo'ladi?",
+   "opts": [
+    "Ключ я.",
+    "Ключ мой.",
+    "Ключ меня́.",
+    "Ключ моя́."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Мой ham “mening”, ham “meniki”. Ключ: он."
+  },
+  {
+   "q": "Ayol ukasini tanishtiryapti. Qaysi biri to'g'ri?",
+   "opts": [
+    "Э́то мой брат.",
+    "Э́то моя́ брат.",
+    "Э́то моё брат.",
+    "Э́то меня́ брат."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Kim gapirsa ham, брат erkak: мой."
+  },
+  {
+   "q": "Do'stingiz Sashadan so'rang: “Bu sening joyingmi?”",
+   "opts": [
+    "Э́то ва́ше ме́сто?",
+    "Э́то твоя́ ме́сто?",
+    "Э́то твоё ме́сто?",
+    "Э́то твой ме́сто?"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Do'st bilan ты, ме́сто o'rta: твоё."
+  },
+  {
+   "q": "“Bu bizning ofisimiz.”",
+   "opts": [
+    "Э́то на́ша о́фис.",
+    "Э́то на́ше о́фис.",
+    "Э́то мы о́фис.",
+    "Э́то наш о́фис."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "О́фис undosh bilan tugaydi: наш."
+  },
+  {
+   "q": "Timurning sumkasi: Э́то ___ су́мка.",
+   "opts": [
+    "его́",
+    "её",
+    "он",
+    "их"
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Egasi erkak: его́. Sumkaning jinsi muhim emas."
+  },
+  {
+   "q": "Его́ qanday o'qiladi?",
+   "opts": [
+    "yigó",
+    "yivó",
+    "yegó",
+    "égo"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "“г” bu so'zda “v” deb o'qiladi."
+  },
+  {
+   "q": "“Uning ismi Anna.”",
+   "opts": [
+    "Она́ зову́т А́нна.",
+    "Его́ зову́т А́нна.",
+    "Её зову́т А́нна.",
+    "Моя́ зову́т А́нна."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Меня́ зову́т kabi: её зову́т."
+  },
+  {
+   "q": "Xonada begona sumka turibdi. Nima deysiz?",
+   "opts": [
+    "Чей э́то су́мка?",
+    "Кто э́то су́мка?",
+    "Чьё э́то су́мка?",
+    "Чья э́то су́мка?"
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "Су́мка: она́, demak чья."
+  },
+  {
+   "q": "Чей э́то ключ? Qisqa javob: “Meniki.”",
+   "opts": [
+    "Мой.",
+    "Меня́.",
+    "Я.",
+    "Моя́."
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "Ключ: он, demak Мой."
+  },
+  {
+   "q": "Oldingi dars. Odamni ko'rib: “Bu kim?”",
+   "opts": [
+    "Что э́то?",
+    "Как э́то?",
+    "Кто э́то?",
+    "Чей э́то?"
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "Odam haqida кто, narsa haqida что."
+  },
+  {
+   "q": "Oldingi dars. “Bu bank emas.”",
+   "opts": [
+    "Э́то нет банк.",
+    "Э́то не банк.",
+    "Не э́то банк.",
+    "Нет э́то банк."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "“Emas” = не, u inkor qilinayotgan so'zdan oldin turadi."
+  },
+  {
+   "q": "Oldingi dars. “Bu eshikmi yoki deraza?”",
+   "opts": [
+    "Э́то дверь не окно́?",
+    "Э́то дверь да окно́?",
+    "Э́то дверь, э́то окно́?",
+    "Э́то дверь и́ли окно́?"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "“Yoki” = и́ли."
+  }
+ ]
+}

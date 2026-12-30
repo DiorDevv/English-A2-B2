@@ -1,0 +1,1587 @@
+{
+ "id": "1.3",
+ "level": "1-bosqich",
+ "title": "Кто э́то? Что э́то?",
+ "uz": "Bu kim? Bu nima? Ha, yo'q, emas",
+ "minutes": 45,
+ "goals": [
+  "Odam va narsani so'raysiz, nomini aytasiz",
+  "Ha-yo'q savolini faqat ovoz bilan berasiz",
+  "“Yo'q, bu bank emas, bu ofis” deb to'liq javob qaytarasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz istalgan narsa yoki odamni ko'rsatib, u nima yoki kim ekanini so'raysiz. Savolga ha yoki yo'q deb javob berasiz, xato bo'lsa to'g'risini aytasiz.",
+  "warm": [
+   {
+    "uz": "Mening ismim Rustam.",
+    "ru": "Меня́ зову́т Руста́м."
+   },
+   {
+    "uz": "Men muhandisman.",
+    "ru": "Я инжене́р."
+   },
+   {
+    "uz": "U shifokor. (ayol haqida)",
+    "ru": "Она́ врач."
+   },
+   {
+    "uz": "Men Toshkentdanman.",
+    "ru": "Я из Ташке́нта."
+   },
+   {
+    "uz": "Tanishganimdan xursandman!",
+    "ru": "О́чень прия́тно!"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Bu nima? Bu kim?",
+    "blocks": [
+     {
+      "p": "Э́то = “bu”. Undan keyin narsa yoki odamni aytasiz, gap tayyor. O'rtaga hech narsa qo'shilmaydi: Э́то банк. “Bular” ham shu so'z bilan aytiladi: Э́то докуме́нты (bular hujjatlar). O'qilishi: “éta”."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Что э́то?",
+         "Bu nima?"
+        ],
+        [
+         "Э́то ключ.",
+         "Bu kalit."
+        ],
+        [
+         "Э́то компью́тер.",
+         "Bu kompyuter."
+        ],
+        [
+         "Кто э́то?",
+         "Bu kim?"
+        ],
+        [
+         "Э́то О́льга. Она́ бухга́лтер.",
+         "Bu Olga. U buxgalter."
+        ],
+        [
+         "Э́то я.",
+         "Bu men."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Narsa haqida Что (“shto”), odam haqida Кто so'raladi. Bitta farqi bor: it yoki mushukni ko'rsatib biz “bu nima?” deymiz, ruslar esa jonivorni ham Кто deb so'raydi: Кто э́то? Э́то ко́шка (mushuk)."
+     },
+     {
+      "daftar": "Кто э́то? → odam, jonivor | Что э́то? → narsa | Э́то банк."
+     }
+    ]
+   },
+   {
+    "title": "Savol: so'zlar o'sha, ovoz boshqa",
+    "blocks": [
+     {
+      "p": "Ruschada “-mi” yo'q. “Bu bank” va “Bu bankmi?” bir xil so'zlar bilan, bir xil tartibda aytiladi. Farqi ovozda: savolda u eng muhim so'zda birdan ko'tariladi. Yozuvda so'roq belgisi qo'yiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Ovoz"
+       ],
+       "rows": [
+        [
+         "Э́то банк.",
+         "Bu bank.",
+         "oxirida tushadi"
+        ],
+        [
+         "Э́то б{а}нк?",
+         "Bu bankmi?",
+         "“bank” da ko'tariladi"
+        ],
+        [
+         "Э́то маш{и́}на?",
+         "Bu mashinami?",
+         "“shi” da ko'tariladi"
+        ],
+        [
+         "Вы вр{а}ч?",
+         "Siz shifokormisiz?",
+         "“vrach” da ko'tariladi"
+        ],
+        [
+         "Он дир{е́}ктор?",
+         "U direktormi?",
+         "“rek” da ko'tariladi"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ovoz gap oxirigacha ko'tarilib bormaydi, urg'uli bo'g'inda sakraydi va darrov tushadi. Ko'tarilmasa, suhbatdosh buni savol deb tushunmaydi va javob bermaydi. Кто va Что bilan boshlangan savolda ovozni ko'tarish shart emas, savol so'zining o'zi yetadi. Notanish odamga savolni Извини́те bilan boshlang: Извини́те, э́то банк?"
+     },
+     {
+      "daftar": "Э́то банк. → ovoz tushadi | Э́то банк? → ovoz ko'tariladi"
+     }
+    ]
+   },
+   {
+    "title": "Ha, yo'q va “emas”",
+    "blocks": [
+     {
+      "p": "Да = “ha”, нет = “yo'q”. Ular savolga javob bo'lib, gap boshida turadi. “Emas” uchun esa boshqa so'z bor: не. O'zbekchada “emas” so'zdan keyin keladi, ruschada не so'zdan oldin turadi: bank emas → не банк."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Да, э́то банк.",
+         "Ha, bu bank."
+        ],
+        [
+         "Нет, э́то не банк. Э́то о́фис.",
+         "Yo'q, bu bank emas. Bu ofis."
+        ],
+        [
+         "Я не врач. Я инжене́р.",
+         "Men shifokor emasman. Men muhandisman."
+        ],
+        [
+         "Э́то не Тиму́р.",
+         "Bu Timur emas."
+        ],
+        [
+         "Нет, спаси́бо.",
+         "Yo'q, rahmat. (taklifga)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Quruq Нет qo'pol eshitilishi mumkin. Uch qadamda javob bering: “yo'q”, nima emasligi, aslida nima ekani. Shunda suhbat ham davom etadi. Не urg'usiz, keyingi so'zga qo'shib aytiladi: “ni bank”. Tanish odam bilan qisqasi ham bo'ladi: Да, банк. Нет, не банк."
+     },
+     {
+      "daftar": "Нет, э́то [не] банк. Э́то о́фис. | нет = yo'q, не = emas"
+     }
+    ]
+   },
+   {
+    "title": "Bu-chi? Yoki?",
+    "blocks": [
+     {
+      "p": "Keyingi narsani so'rash uchun savolni boshidan aytmaysiz. А ning o'zi “-chi” ni beradi: А э́то? Buni 1.1-darsda А у вас? da ko'rgansiz. Oddiy gapda shu а “esa” bo'ladi: А э́то Тиму́р (bu esa Timur)."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "А э́то?",
+         "Bu-chi?"
+        ],
+        [
+         "А он? А вы?",
+         "U-chi? Siz-chi?"
+        ],
+        [
+         "Э́то банк и́ли о́фис?",
+         "Bu bankmi yoki ofismi?"
+        ],
+        [
+         "Вы врач и́ли инжене́р?",
+         "Siz shifokormisiz yoki muhandismi?"
+        ],
+        [
+         "Чай и́ли ко́фе?",
+         "Choymi yoki qahvami?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "И́ли = “yoki”. Ovoz birinchi so'zda ko'tariladi, ikkinchisida tushadi. Bu savolga да deb javob berilmaydi, bittasini tanlaysiz: Э́то о́фис."
+     },
+     {
+      "daftar": "А э́то? = bu-chi? | Э́то банк и́ли о́фис? → Э́то о́фис."
+     }
+    ]
+   },
+   {
+    "title": "Mana, shu yerda, u yerda",
+    "blocks": [
+     {
+      "p": "Вот “mana” degani: narsani ko'rsatganda yoki uzatganda aytiladi. Здесь va там joyni bildiradi. Uchalasi ham o'zgarmaydi, tayyor holda yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Вот ключ, пожа́луйста.",
+         "Mana kalit, marhamat."
+        ],
+        [
+         "Вот маши́на!",
+         "Mana mashina!"
+        ],
+        [
+         "Телефо́н здесь.",
+         "Telefon shu yerda."
+        ],
+        [
+         "Банк там.",
+         "Bank u yerda."
+        ],
+        [
+         "Кто там?",
+         "Kim u? (eshik taqillaganda)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Кто там? degan savolga ismingiz bilan javob bering: Э́то я, Руста́м."
+     },
+     {
+      "daftar": "вот = mana | здесь = shu yerda | там = u yerda"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "До́брое у́тро! Вот стол, вот компью́тер.",
+        "uz": "Xayrli tong! Mana stol, mana kompyuter."
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! А что э́то?",
+        "uz": "Rahmat! Bu nima?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Э́то ключ. Пожа́луйста!",
+        "uz": "Bu kalit. Marhamat!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! Извини́те, а кто э́то?",
+        "uz": "Rahmat! Kechirasiz, bu kim?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Э́то А́нна.",
+        "uz": "Bu Anna."
+       },
+       {
+        "who": "Siz",
+        "ru": "Она́ дире́ктор?",
+        "uz": "U direktormi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Нет, она́ не дире́ктор. Она́ бухга́лтер.",
+        "uz": "Yo'q, u direktor emas. U buxgalter."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно, спаси́бо!",
+        "uz": "Tushunarli, rahmat!"
+       }
+      ],
+      "title": "Yangi ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Извини́те, э́то банк?",
+        "uz": "Kechirasiz, bu bankmi?"
+       },
+       {
+        "who": "Прохо́жий",
+        "ru": "Нет, э́то не банк. Э́то магази́н.",
+        "uz": "Yo'q, bu bank emas. Bu do'kon."
+       },
+       {
+        "who": "Siz",
+        "ru": "А э́то? Банк и́ли о́фис?",
+        "uz": "Bu-chi? Bankmi yoki ofismi?"
+       },
+       {
+        "who": "Прохо́жий",
+        "ru": "Э́то о́фис. Банк там.",
+        "uz": "Bu ofis. Bank u yerda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Большо́е спаси́бо!",
+        "uz": "Katta rahmat!"
+       },
+       {
+        "who": "Прохо́жий",
+        "ru": "Не́ за что!",
+        "uz": "Arzimaydi!"
+       }
+      ],
+      "title": "Ko'chada"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Кто там?",
+        "uz": "Kim u?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Э́то я, Са́ша!",
+        "uz": "Bu men, Sasha!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! А что э́то? Чай?",
+        "uz": "Salom! Bu nima? Choymi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Нет, э́то не чай. Э́то ко́фе.",
+        "uz": "Yo'q, bu choy emas. Bu qahva."
+       },
+       {
+        "who": "Siz",
+        "ru": "Отли́чно, спаси́бо!",
+        "uz": "Zo'r, rahmat!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Ой, а э́то кто?",
+        "uz": "Voy, bu kim?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Э́то ко́шка.",
+        "uz": "Bu mushuk."
+       }
+      ],
+      "title": "Eshik taqilladi"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Chap ustunda o'zbekchadan so'zma-so'z o'girilgan gaplar. O'ng ustunni ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Э́то есть банк.",
+         "Э́то банк.",
+         "o'rtaga hech narsa qo'shilmaydi"
+        ],
+        [
+         "Я врач не.",
+         "Я не врач.",
+         "“emas” so'zdan keyin, не esa oldin turadi"
+        ],
+        [
+         "Я нет врач.",
+         "Я не врач.",
+         "нет = “yo'q”, “emas” esa не"
+        ],
+        [
+         "Э́то нет банк.",
+         "Э́то не банк.",
+         "нет gap boshida: Нет, э́то не банк."
+        ],
+        [
+         "Odamni ko'rsatib: Что э́то?",
+         "Кто э́то?",
+         "odam va jonivor haqida кто"
+        ],
+        [
+         "Savolda ovoz tushadi: Э́то банк.",
+         "Э́то б{а}нк?",
+         "“-mi” yo'q, savolni faqat ovoz bildiradi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Savol va javob",
+  "Xonada",
+  "Shaharda va yo'lda"
+ ],
+ "words": [
+  {
+   "ru": "э́то",
+   "uz": "bu",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то О́льга.",
+    "uz": "Bu Olga."
+   }
+  },
+  {
+   "ru": "кто",
+   "uz": "kim",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, кто э́то?",
+    "uz": "Kechirasiz, bu kim?"
+   }
+  },
+  {
+   "ru": "что",
+   "uz": "nima",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "А э́то что?",
+    "uz": "Bu-chi, bu nima?"
+   }
+  },
+  {
+   "ru": "да",
+   "uz": "ha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Да, э́то о́фис.",
+    "uz": "Ha, bu ofis."
+   }
+  },
+  {
+   "ru": "нет",
+   "uz": "yo'q",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Нет, спаси́бо.",
+    "uz": "Yo'q, rahmat."
+   }
+  },
+  {
+   "ru": "не",
+   "uz": "emas (so'zdan oldin)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я не дире́ктор.",
+    "uz": "Men direktor emasman."
+   }
+  },
+  {
+   "ru": "и́ли",
+   "uz": "yoki",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Чай и́ли ко́фе?",
+    "uz": "Choymi yoki qahvami?"
+   }
+  },
+  {
+   "ru": "вот",
+   "uz": "mana",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Вот докуме́нты, пожа́луйста.",
+    "uz": "Mana hujjatlar, marhamat."
+   }
+  },
+  {
+   "ru": "телефо́н",
+   "uz": "telefon",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Телефо́н здесь.",
+    "uz": "Telefon shu yerda."
+   }
+  },
+  {
+   "ru": "компью́тер",
+   "uz": "kompyuter",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Компью́тер там.",
+    "uz": "Kompyuter u yerda."
+   }
+  },
+  {
+   "ru": "ключ",
+   "uz": "kalit",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вот ключ, пожа́луйста.",
+    "uz": "Mana kalit, marhamat."
+   }
+  },
+  {
+   "ru": "докуме́нт",
+   "uz": "hujjat",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, что э́то? Докуме́нт?",
+    "uz": "Kechirasiz, bu nima? Hujjatmi?"
+   }
+  },
+  {
+   "ru": "стол",
+   "uz": "stol",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вот стол, вот компью́тер.",
+    "uz": "Mana stol, mana kompyuter."
+   }
+  },
+  {
+   "ru": "окно́",
+   "uz": "deraza",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Стол здесь, окно́ там.",
+    "uz": "Stol shu yerda, deraza u yerda."
+   }
+  },
+  {
+   "ru": "дверь",
+   "uz": "eshik",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, дверь там.",
+    "uz": "Kechirasiz, eshik u yerda."
+   }
+  },
+  {
+   "ru": "банк",
+   "uz": "bank",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, э́то банк?",
+    "uz": "Kechirasiz, bu bankmi?"
+   }
+  },
+  {
+   "ru": "о́фис",
+   "uz": "ofis",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то о́фис и́ли магази́н?",
+    "uz": "Bu ofismi yoki do'konmi?"
+   }
+  },
+  {
+   "ru": "магази́н",
+   "uz": "do'kon",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Нет, э́то не магази́н.",
+    "uz": "Yo'q, bu do'kon emas."
+   }
+  },
+  {
+   "ru": "маши́на",
+   "uz": "mashina",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вот маши́на!",
+    "uz": "Mana mashina!"
+   }
+  },
+  {
+   "ru": "вода́",
+   "uz": "suv",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то вода́?",
+    "uz": "Bu suvmi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Bitta so'z tanlang",
+   "desc": "Vaziyatni o'qing va bo'sh joyni to'ldiring.",
+   "items": [
+    {
+     "q": "Suratda notanish odam: ___ э́то?",
+     "opts": [
+      "Что",
+      "Кто",
+      "Вот"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Odam haqida: Кто э́то?"
+    },
+    {
+     "q": "Bank emas, ofis: Э́то ___ банк. Э́то о́фис.",
+     "opts": [
+      "нет",
+      "да",
+      "не"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "“Emas” = не, so'zdan oldin turadi."
+    },
+    {
+     "q": "Stolda notanish buyum: ___ э́то?",
+     "opts": [
+      "Что",
+      "Кто",
+      "Не"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "Narsa haqida: Что э́то?"
+    },
+    {
+     "q": "Э́то магази́н? ___, э́то банк.",
+     "opts": [
+      "Да",
+      "Нет",
+      "И́ли"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "Javob boshida “yo'q” = Нет."
+    },
+    {
+     "q": "Kalitni uzatyapsiz: ___ ключ, пожа́луйста.",
+     "opts": [
+      "Кто",
+      "Там",
+      "Вот"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Narsa uzatganda: Вот = mana."
+    },
+    {
+     "q": "Taklif qilyapsiz: Чай ___ ко́фе?",
+     "opts": [
+      "и́ли",
+      "вот",
+      "нет"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "И́ли = yoki."
+    },
+    {
+     "q": "Qo'shningizning iti: ___ э́то?",
+     "opts": [
+      "Что",
+      "Да",
+      "Кто"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Jonivor haqida ham Кто so'raladi."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "O'zbekchasiga qarab, gapni to'liq qayta ayting.",
+   "items": [
+    {
+     "q": "Э́то ключ? → yo'q, telefon",
+     "uz": "Yo'q, bu kalit emas. Bu telefon.",
+     "a": "Нет, э́то не ключ. Э́то телефо́н.",
+     "alt": [
+      "Нет, не ключ. Э́то телефо́н.",
+      "Нет, э́то не ключ, а телефо́н.",
+      "Э́то не ключ. Э́то телефо́н."
+     ],
+     "th": 2,
+     "why": "Uch qadam: Нет, э́то не ... Э́то ..."
+    },
+    {
+     "q": "Он врач. → emas",
+     "uz": "U shifokor emas.",
+     "a": "Он не врач.",
+     "alt": [
+      "Нет, он не врач."
+     ],
+     "th": 2,
+     "why": "Не so'zdan oldin: не врач."
+    },
+    {
+     "q": "Что э́то? → odam haqida",
+     "uz": "Bu kim?",
+     "a": "Кто э́то?",
+     "alt": [
+      "А кто э́то?",
+      "Э́то кто?",
+      "А э́то кто?"
+     ],
+     "th": 0,
+     "why": "Odam haqida: Кто."
+    },
+    {
+     "q": "Э́то вода́? → yoki choy",
+     "uz": "Bu suvmi yoki choymi?",
+     "a": "Э́то вода́ и́ли чай?",
+     "alt": [
+      "Э́то чай и́ли вода́?",
+      "А э́то вода́ и́ли чай?"
+     ],
+     "th": 3,
+     "why": "Ikki narsa orasida и́ли turadi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Yo'q, bu do'kon emas.",
+     "a": "Нет, э́то не магази́н.",
+     "alt": [],
+     "extra": [
+      "есть"
+     ],
+     "th": 2,
+     "why": "Нет boshida, не esa магази́н dan oldin."
+    },
+    {
+     "uz": "Kechirasiz, bu bankmi?",
+     "a": "Извини́те, э́то банк?",
+     "alt": [],
+     "extra": [
+      "кто"
+     ],
+     "th": 1,
+     "why": "“-mi” o'rnida ovoz: банк so'zida ko'taring."
+    },
+    {
+     "uz": "Bu ofismi yoki do'konmi?",
+     "a": "Э́то о́фис и́ли магази́н?",
+     "alt": [
+      "Э́то магази́н и́ли о́фис?"
+     ],
+     "extra": [
+      "не"
+     ],
+     "th": 3,
+     "why": "И́ли ikki so'z orasida turadi."
+    },
+    {
+     "uz": "Bank u yerda, do'kon shu yerda.",
+     "a": "Банк там, магази́н здесь.",
+     "alt": [
+      "Магази́н здесь, банк там.",
+      "Там банк, здесь магази́н.",
+      "Здесь магази́н, там банк."
+     ],
+     "extra": [
+      "вот"
+     ],
+     "th": 4,
+     "why": "Там = u yerda, здесь = shu yerda."
+    },
+    {
+     "uz": "Men direktor emasman. Men menejerman.",
+     "a": "Я не дире́ктор. Я ме́неджер.",
+     "alt": [
+      "Я ме́неджер. Я не дире́ктор."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 2,
+     "why": "Gap ichida нет emas, не turadi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Извини́те, что э́то?",
+     "uz": "Kechirasiz, bu nima?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Э́то не вода́. Э́то чай.",
+     "uz": "Bu suv emas. Bu choy.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Кто там? Э́то я!",
+     "uz": "Kim u? Bu men!",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Вот окно́, а там дверь.",
+     "uz": "Mana deraza, u yerda esa eshik.",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Yo'q, bu ofis emas. Bu bank.",
+     "a": "Нет, э́то не о́фис. Э́то банк.",
+     "alt": [
+      "Нет, не о́фис. Э́то банк.",
+      "Нет, э́то не о́фис, а банк.",
+      "Нет, э́то банк, не о́фис.",
+      "Нет, э́то банк, а не о́фис."
+     ],
+     "th": 2,
+     "why": "To'liq javob: Нет, э́то не ... Э́то ..."
+    },
+    {
+     "uz": "Kechirasiz, bu kim?",
+     "a": "Извини́те, кто э́то?",
+     "alt": [
+      "Извини́те, а кто э́то?",
+      "Извини́те, э́то кто?",
+      "Извини́те, а э́то кто?",
+      "Извини́, кто э́то?"
+     ],
+     "th": 0,
+     "why": "Odam haqida: кто."
+    },
+    {
+     "uz": "Siz shifokormisiz yoki muhandismi?",
+     "a": "Вы врач и́ли инжене́р?",
+     "alt": [
+      "Вы инжене́р и́ли врач?",
+      "А вы врач и́ли инжене́р?"
+     ],
+     "th": 3,
+     "why": "“-mi” tarjima qilinmaydi: ovoz va и́ли yetadi."
+    },
+    {
+     "uz": "Ha, bu telefon. Bu-chi?",
+     "a": "Да, э́то телефо́н. А э́то?",
+     "alt": [
+      "Да, телефо́н. А э́то?",
+      "Да, э́то телефо́н. А э́то что?",
+      "Да, э́то телефо́н. А что э́то?"
+     ],
+     "th": 3,
+     "why": "“-chi” = А: А э́то?"
+    },
+    {
+     "uz": "Mana suv, marhamat.",
+     "a": "Вот вода́, пожа́луйста.",
+     "alt": [
+      "Пожа́луйста, вот вода́.",
+      "Вот, пожа́луйста, вода́."
+     ],
+     "th": 4,
+     "why": "Uzatganda: Вот ..., пожа́луйста."
+    },
+    {
+     "uz": "Bu nima? Bu hujjatmi?",
+     "a": "Что э́то? Э́то докуме́нт?",
+     "alt": [
+      "Что э́то? Докуме́нт?",
+      "А что э́то? Э́то докуме́нт?",
+      "Э́то что? Э́то докуме́нт?",
+      "Э́то что? Докуме́нт?"
+     ],
+     "th": 1,
+     "why": "Birinchi savolni Что, ikkinchisini ovoz bildiradi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Нет.",
+     "uz": "Yo'q.",
+     "add": "Э́то банк? ga javob",
+     "alt": []
+    },
+    {
+     "ru": "Нет, э́то не банк.",
+     "uz": "Yo'q, bu bank emas.",
+     "add": "nima emas?",
+     "alt": [
+      "Нет, не банк."
+     ]
+    },
+    {
+     "ru": "Нет, э́то не банк. Э́то о́фис.",
+     "uz": "Yo'q, bu bank emas. Bu ofis.",
+     "add": "aslida nima?",
+     "alt": [
+      "Нет, не банк. Э́то о́фис.",
+      "Нет, э́то не банк, а о́фис."
+     ]
+    },
+    {
+     "ru": "Нет, э́то не банк. Э́то о́фис. Банк там.",
+     "uz": "Yo'q, bu bank emas. Bu ofis. Bank u yerda.",
+     "add": "bank qayerda?",
+     "alt": [
+      "Нет, э́то не банк. Э́то о́фис. Банк вон там.",
+      "Нет, не банк. Э́то о́фис. Банк там.",
+      "Нет, э́то не банк, а о́фис. Банк там.",
+      "Нет, э́то не банк. Э́то о́фис. А банк там."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то О́льга.",
+     "uz": "Bu Olga.",
+     "add": "hamkasbingizni tanishtiring",
+     "alt": []
+    },
+    {
+     "ru": "Э́то О́льга. Она́ бухга́лтер.",
+     "uz": "Bu Olga. U buxgalter.",
+     "add": "kasbi nima?",
+     "alt": [
+      "Э́то О́льга, бухга́лтер."
+     ]
+    },
+    {
+     "ru": "Э́то О́льга. Она́ не дире́ктор, она́ бухга́лтер.",
+     "uz": "Bu Olga. U direktor emas, u buxgalter.",
+     "add": "direktor emasligini ayting",
+     "alt": [
+      "Э́то О́льга. Она́ бухга́лтер, не дире́ктор.",
+      "Э́то О́льга. Она́ не дире́ктор, а бухга́лтер.",
+      "Э́то О́льга. Она́ бухга́лтер, а не дире́ктор."
+     ]
+    },
+    {
+     "ru": "Э́то О́льга. Она́ не дире́ктор, она́ бухга́лтер. А э́то Тиму́р.",
+     "uz": "Bu Olga. U direktor emas, u buxgalter. Bu esa Timur.",
+     "add": "yonidagi odam ham bor (esa = а)",
+     "alt": [
+      "Э́то О́льга. Она́ бухга́лтер, не дире́ктор. А э́то Тиму́р.",
+      "Э́то О́льга. Она́ не дире́ктор, а бухга́лтер. А э́то Тиму́р.",
+      "Э́то О́льга. Она́ бухга́лтер, а не дире́ктор. А э́то Тиму́р."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Вы врач?",
+   "uz": "Shifokormisiz? Rostini ayting, to'liq javob bering.",
+   "frame": "___.",
+   "hints": [
+    "Нет, я не врач. Я инжене́р",
+    "Нет, я не врач. Я студе́нт",
+    "Нет, я не врач. Я программи́ст",
+    "Да, я врач"
+   ],
+   "must": [
+    "врач"
+   ]
+  },
+  {
+   "ask": "Что э́то?",
+   "uz": "Oldingizdagi narsani ko'rsating va nima ekanini ayting.",
+   "frame": "Э́то ___.",
+   "hints": [
+    "телефо́н",
+    "компью́тер",
+    "стол",
+    "окно́"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "Кто э́то?",
+   "uz": "Telefoningizda bitta surat oching. Bu kim? Ismi va kasbini ayting.",
+   "frame": "Э́то ___.",
+   "hints": [
+    "О́льга. Она́ бухга́лтер",
+    "Тиму́р. Он программи́ст",
+    "Са́ша. Он води́тель"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "Чай и́ли ко́фе?",
+   "uz": "Mehmondasiz. Bittasini tanlang va iltimos deng.",
+   "frame": "___, пожа́луйста.",
+   "hints": [
+    "Чай",
+    "Ко́фе"
+   ],
+   "must": [
+    "пожалуйста"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Yangi ofisda birinchi kun. Hamkasbingiz Olga sizga xonani ko'rsatyapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: yangi menejer.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Вот стол, вот компью́тер.",
+     "botUz": "Mana stol, mana kompyuter.",
+     "task": "Rahmat ayting. Stolda yana bir narsa bor: bu nimaligini so'rang.",
+     "a": "Спаси́бо! А что э́то?",
+     "alt": [
+      "Что э́то?",
+      "А что э́то?",
+      "А э́то что?",
+      "Спаси́бо! Что э́то?",
+      "Спаси́бо! А э́то что?",
+      "Спаси́бо, О́льга! А что э́то?",
+      "Извини́те, что э́то?",
+      "Извини́те, а что э́то?"
+     ],
+     "keys": [
+      "что"
+     ]
+    },
+    {
+     "bot": "Э́то ключ. Пожа́луйста!",
+     "botUz": "Bu kalit. Marhamat!",
+     "task": "Rahmat ayting. Oyna oldida bir ayol turibdi: bu kimligini so'rang.",
+     "a": "Большо́е спаси́бо! А кто э́то?",
+     "alt": [
+      "Кто э́то?",
+      "А кто э́то?",
+      "А э́то кто?",
+      "Э́то кто?",
+      "Спаси́бо! Кто э́то?",
+      "Спаси́бо! А кто э́то?",
+      "Спаси́бо! А э́то кто?",
+      "Извини́те, кто э́то?",
+      "Извини́те, а кто э́то?",
+      "А кто она́?",
+      "Кто она́?",
+      "Спаси́бо! А кто она́?",
+      "А кто там?"
+     ],
+     "keys": [
+      "кто"
+     ]
+    },
+    {
+     "bot": "Э́то А́нна.",
+     "botUz": "Bu Anna.",
+     "task": "Anna direktormi? So'rang.",
+     "a": "Она́ дире́ктор?",
+     "alt": [
+      "А́нна дире́ктор?",
+      "Э́то дире́ктор?",
+      "Она́ дире́ктор и́ли ме́неджер?",
+      "А она́ дире́ктор?",
+      "Извини́те, она́ дире́ктор?"
+     ],
+     "keys": [
+      "директор"
+     ]
+    },
+    {
+     "bot": "Нет, она́ бухга́лтер. А вы? Вы программи́ст?",
+     "botUz": "Yo'q, u buxgalter. Siz-chi? Dasturchimisiz?",
+     "task": "Siz dasturchi emassiz, menejersiz. To'liq javob bering.",
+     "a": "Нет, я не программи́ст. Я ме́неджер.",
+     "alt": [
+      "Нет, я ме́неджер.",
+      "Я ме́неджер.",
+      "Нет, ме́неджер.",
+      "Нет, не программи́ст. Я ме́неджер.",
+      "Я не программи́ст. Я ме́неджер.",
+      "Нет, я не программи́ст, а ме́неджер.",
+      "Нет, я ме́неджер, не программи́ст."
+     ],
+     "keys": [
+      "менеджер"
+     ]
+    },
+    {
+     "bot": "О́чень хорошо́! А э́то вам!",
+     "botUz": "Juda yaxshi! Bu esa sizga!",
+     "task": "Olga sizga finjon uzatdi. Rahmat ayting va so'rang: choymi yoki qahvami?",
+     "a": "Спаси́бо! Э́то чай и́ли ко́фе?",
+     "alt": [
+      "Э́то чай и́ли ко́фе?",
+      "Э́то ко́фе и́ли чай?",
+      "Спаси́бо! Э́то ко́фе и́ли чай?",
+      "Чай и́ли ко́фе?",
+      "Ко́фе и́ли чай?",
+      "Спаси́бо! Чай и́ли ко́фе?",
+      "Спаси́бо! А что э́то? Чай и́ли ко́фе?",
+      "Большо́е спаси́бо! Э́то чай и́ли ко́фе?",
+      "Э́то чай?",
+      "Э́то ко́фе?"
+     ],
+     "keys": [
+      "чай|кофе"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha yangi ishga kirdi va videoqo'ng'iroq qilyapti. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Я здесь!",
+     "botUz": "Salom! Men shu yerdaman!",
+     "task": "Salom bering. Ekranda bir bino ko'rinyapti: bu bankmi? So'rang.",
+     "a": "Приве́т! Э́то банк?",
+     "alt": [
+      "Э́то банк?",
+      "Приве́т! Что э́то? Банк?",
+      "Приве́т, Са́ша! Э́то банк?",
+      "Что э́то? Банк?",
+      "Банк?",
+      "Приве́т! Банк?",
+      "Приве́т! А э́то банк?"
+     ],
+     "keys": [
+      "банк"
+     ]
+    },
+    {
+     "bot": "Нет, э́то не банк.",
+     "botUz": "Yo'q, bu bank emas.",
+     "task": "Yana taxmin qiling: ofismi yoki do'konmi? Bitta savolda so'rang.",
+     "a": "Э́то о́фис и́ли магази́н?",
+     "alt": [
+      "Э́то магази́н и́ли о́фис?",
+      "О́фис и́ли магази́н?",
+      "Магази́н и́ли о́фис?",
+      "А что э́то? О́фис и́ли магази́н?",
+      "Что э́то? О́фис и́ли магази́н?",
+      "Э́то о́фис?",
+      "Э́то магази́н?"
+     ],
+     "keys": [
+      "офис|магазин"
+     ]
+    },
+    {
+     "bot": "Э́то о́фис! Вот стол, вот окно́.",
+     "botUz": "Bu ofis! Mana stol, mana deraza.",
+     "task": "Stol yonida bir odam o'tiribdi. U kimligini so'rang.",
+     "a": "А кто э́то?",
+     "alt": [
+      "Кто э́то?",
+      "А э́то кто?",
+      "Э́то кто?",
+      "А кто там?",
+      "Кто там?",
+      "А там кто?",
+      "Кто он?",
+      "А кто он?",
+      "Отли́чно! А кто э́то?"
+     ],
+     "keys": [
+      "кто"
+     ]
+    },
+    {
+     "bot": "Э́то Тиму́р. Он программи́ст.",
+     "botUz": "Bu Timur. U dasturchi.",
+     "task": "Sasha-chi? U ham dasturchimi? So'rang.",
+     "a": "А ты? Ты программи́ст?",
+     "alt": [
+      "Ты программи́ст?",
+      "А ты программи́ст?",
+      "Ты то́же программи́ст?",
+      "А ты то́же программи́ст?",
+      "А ты?",
+      "А ты? Ты то́же программи́ст?",
+      "А ты кто?",
+      "А ты, Са́ша?"
+     ],
+     "keys": [
+      "ты"
+     ]
+    },
+    {
+     "bot": "Нет, я не программи́ст. Я ме́неджер!",
+     "botUz": "Yo'q, men dasturchi emasman. Men menejerman!",
+     "task": "Tushunganingizni ayting va xayrlashing: ertaga ko'rishasiz.",
+     "a": "Поня́тно! До за́втра!",
+     "alt": [
+      "До за́втра!",
+      "Пока́!",
+      "Поня́тно! Пока́!",
+      "Поня́тно!",
+      "Отли́чно! До за́втра!",
+      "Отли́чно! Пока́!",
+      "Хорошо́, до за́втра!",
+      "Пока́! До за́втра!",
+      "Поня́тно! Пока́, до за́втра!",
+      "До за́втра, Са́ша!",
+      "Пока́, Са́ша!",
+      "До встре́чи!"
+     ],
+     "keys": [
+      "завтра|пока|понятно|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasbingizga ofisni ko'rsating: narsalar, odamlar va derazadan ko'ringan binolar. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va bu ofis ekanini ayting",
+   "Narsalarni ko'rsating: Вот ...",
+   "Ikki hamkasbni tanishtiring: ismi va kasbi",
+   "Bitta narsa nima emasligini va aslida nima ekanini ayting",
+   "Hamkasbingizdan savol so'rang: kasbi nima yoki nima ichadi"
+  ],
+  "model": "До́брый день! Э́то о́фис. Вот стол, вот компью́тер. А э́то ключ, пожа́луйста. Э́то О́льга. Она́ [не] дире́ктор, она́ бухга́лтер. А э́то Тиму́р. Он программи́ст. Вот окно́. Э́то [не] банк, э́то магази́н. Банк там. А вы? Вы инжене́р и́ли ме́неджер? О́чень прия́тно! Чай и́ли ко́фе?",
+  "modelUz": "Xayrli kun! Bu ofis. Mana stol, mana kompyuter. Bu esa kalit, marhamat. Bu Olga. U direktor emas, u buxgalter. Bu esa Timur. U dasturchi. Mana deraza. Bu bank emas, bu do'kon. Bank u yerda. Siz-chi? Muhandismisiz yoki menejer? Tanishganimdan xursandman! Choymi yoki qahvami?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Не so'zdan oldin turdimi? не дире́ктор, не банк.",
+   "Savolda ovozingiz ko'tarildimi? Yozib olib, eshitib ko'ring.",
+   "Э́то dan keyin ortiqcha so'z qo'shmadingizmi? Э́то банк."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Bu bank.” qanday bo'ladi?",
+   "opts": [
+    "Э́то есть банк.",
+    "Э́то банк.",
+    "Банк есть э́то.",
+    "Кто э́то банк."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Э́то va narsaning nomi, o'rtada hech narsa yo'q."
+  },
+  {
+   "q": "Suratdagi odam kimligini so'rayapsiz.",
+   "opts": [
+    "Что э́то?",
+    "А э́то да?",
+    "Вот э́то?",
+    "Кто э́то?"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Odam haqida: Кто э́то?"
+  },
+  {
+   "q": "Stolda notanish buyum turibdi. Nima deb so'raysiz?",
+   "opts": [
+    "Что э́то?",
+    "Кто э́то?",
+    "Кто там?",
+    "Как дела́?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Narsa haqida: Что э́то?"
+  },
+  {
+   "q": "Do'stingiz mushugini ko'rsatdi. Qanday so'raysiz?",
+   "opts": [
+    "Что э́то?",
+    "Что там?",
+    "Кто э́то?",
+    "Вот э́то?"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Jonivor haqida ham Кто so'raladi."
+  },
+  {
+   "q": "Что so'zi qanday o'qiladi?",
+   "opts": [
+    "chto",
+    "shto",
+    "kto",
+    "sto"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Yozuvda ч, o'qilishi “shto”."
+  },
+  {
+   "q": "“Bu ofismi?” deb so'rang.",
+   "opts": [
+    "Э́то о́фис?",
+    "Э́то есть о́фис?",
+    "Что о́фис?",
+    "Кто о́фис?"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "So'zlar o'zgarmaydi, ovoz о́фис so'zida ko'tariladi."
+  },
+  {
+   "q": "Э́то маши́на? Ovoz qaysi bo'g'inda ko'tariladi?",
+   "opts": [
+    "“éta” da",
+    "“ma” da",
+    "“shi” da",
+    "“na” da"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Eng muhim so'zning urg'uli bo'g'inida: “mashína”."
+  },
+  {
+   "q": "Э́то банк. va Э́то банк? Og'zaki nutqda farqi nimada?",
+   "opts": [
+    "so'zlar tartibida",
+    "savol so'zida",
+    "qo'shimchada",
+    "faqat ovozda"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ruschada “-mi” yo'q, savolni ovoz bildiradi."
+  },
+  {
+   "q": "Э́то банк? ___, э́то банк.",
+   "opts": [
+    "Да",
+    "Нет",
+    "Не",
+    "И́ли"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Bank ekani to'g'ri, demak Да."
+  },
+  {
+   "q": "Э́то не ключ. Bu gap nimani bildiradi?",
+   "opts": [
+    "Bu kalitmi?",
+    "Bu kalit emas.",
+    "Yo'q, bu kalit.",
+    "Mana kalit."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Не = emas."
+  },
+  {
+   "q": "“Men shifokor emasman.” qanday bo'ladi?",
+   "opts": [
+    "Я врач не.",
+    "Я нет врач.",
+    "Я не врач.",
+    "Нет я врач."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Не so'zdan oldin: не врач."
+  },
+  {
+   "q": "Э́то банк? Aslida bu ofis. To'g'ri javob:",
+   "opts": [
+    "Да, э́то не банк. Э́то о́фис.",
+    "Нет, э́то нет банк. Э́то о́фис.",
+    "Не, э́то банк не. Э́то о́фис.",
+    "Нет, э́то не банк. Э́то о́фис."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Avval Нет, keyin э́то не банк, keyin Э́то о́фис."
+  },
+  {
+   "q": "Bitta narsani so'radingiz. Endi yonidagisini: “Bu-chi?”",
+   "opts": [
+    "И́ли э́то?",
+    "А э́то?",
+    "Не э́то?",
+    "Да э́то?"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "“-chi” = А."
+  },
+  {
+   "q": "Finjonda qahva. “Э́то чай и́ли ко́фе?” deb so'rashdi. Javob bering.",
+   "opts": [
+    "Да, э́то чай.",
+    "Да, спаси́бо.",
+    "Э́то ко́фе.",
+    "Нет, э́то не ко́фе."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "И́ли bilan savolga bittasini tanlab javob beriladi."
+  },
+  {
+   "q": "“Bu bankmi yoki do'konmi?” deb so'rang.",
+   "opts": [
+    "Э́то банк вот магази́н?",
+    "Э́то банк не магази́н?",
+    "Э́то банк нет магази́н?",
+    "Э́то банк и́ли магази́н?"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "И́ли = yoki."
+  },
+  {
+   "q": "Eshik taqilladi. Nima deysiz?",
+   "opts": [
+    "Кто там?",
+    "Что э́то?",
+    "Вот там?",
+    "До свида́ния!"
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Кто там? = Kim u?"
+  },
+  {
+   "q": "Hujjatni uzatyapsiz: ___ докуме́нт, пожа́луйста.",
+   "opts": [
+    "Кто",
+    "Вот",
+    "Нет",
+    "И́ли"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Narsa uzatganda: Вот = mana."
+  },
+  {
+   "q": "“Mening ismim Timur.” qanday bo'ladi? (oldingi dars)",
+   "opts": [
+    "Я зову́т Тиму́р.",
+    "Мне зову́т Тиму́р.",
+    "Меня́ зову́т Тиму́р.",
+    "Ты зову́т Тиму́р."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Tayyor ibora: Меня́ зову́т ..."
+  },
+  {
+   "q": "Olga buxgalter. U haqida ayting. (oldingi dars)",
+   "opts": [
+    "Она́ бухга́лтер.",
+    "Он бухга́лтер.",
+    "Они́ бухга́лтер.",
+    "Ты бухга́лтер."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Ayol haqida “u” = она́."
+  },
+  {
+   "q": "Yangi hamkasb ismini aytdi. Unga nima deysiz? (oldingi dars)",
+   "opts": [
+    "Не́ за что!",
+    "Споко́йной но́чи!",
+    "Ничего́ стра́шного!",
+    "О́чень прия́тно!"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "О́чень прия́тно! = tanishganimdan xursandman."
+  }
+ ]
+}
