@@ -1,0 +1,1757 @@
+{
+ "id": "2.2",
+ "level": "2-bosqich",
+ "title": "Я говорю́ по-ру́сски",
+ "uz": "Fe'l, 2-guruh: gapiraman, yozaman, yashayman",
+ "minutes": 45,
+ "goals": [
+  "Qaysi tillarda va qanday gapirishingizni aytasiz",
+  "Hozir nima yozayotganingiz, ko'rayotganingiz va tayyorlayotganingizni aytasiz",
+  "Qayerda yashashini va nima qilayotganini suhbatdoshdan so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz qaysi tilda gapirishingizni, nima yozayotganingizni va ko'rayotganingizni, shu yerda yashashingizni ayta olasiz. Xuddi shularni suhbatdoshdan ham so'raysiz.",
+  "warm": [
+   {
+    "uz": "Men bilmayman.",
+    "ru": "Я не зна́ю."
+   },
+   {
+    "uz": "Siz tushunyapsizmi?",
+    "ru": "Вы понима́ете?"
+   },
+   {
+    "uz": "Olga hozir ishlayapti.",
+    "ru": "О́льга сейча́с рабо́тает."
+   },
+   {
+    "uz": "Nima qilyapsan?",
+    "ru": "Что ты де́лаешь?"
+   },
+   {
+    "uz": "Ular ko'p o'qiydi. (kitob)",
+    "ru": "Они́ мно́го чита́ют."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Ikkinchi guruh: -ишь, -ит, -им",
+    "blocks": [
+     {
+      "p": "Oldingi darsdagi понима́ю, понима́ешь birinchi guruh edi. Bugun ikkinchi guruh: “е” o'rnida “и” turadi. “Men” shakli ikkalasida ham -ю, “ular” shakli esa -ют emas, -ят."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "1-guruh: tushunmoq",
+        "2-guruh: gapirmoq"
+       ],
+       "rows": [
+        [
+         "я",
+         "понима́{ю}",
+         "говор{ю́}"
+        ],
+        [
+         "ты",
+         "понима́{ешь}",
+         "говор{и́шь}"
+        ],
+        [
+         "он, она́",
+         "понима́{ет}",
+         "говор{и́т}"
+        ],
+        [
+         "мы",
+         "понима́{ем}",
+         "говор{и́м}"
+        ],
+        [
+         "вы",
+         "понима́{ете}",
+         "говор{и́те}"
+        ],
+        [
+         "они́",
+         "понима́{ют}",
+         "говор{я́т}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Qolgan hammasi sizga tanish. Я говорю́ ham “gapiraman”, ham “gapiryapman” degani. Inkorda oldiga не qo'yiladi, savol ohang bilan so'raladi: Я не говорю́. Вы говори́те? Urg'usiz “о” “a” bo'lib eshitiladi: говорю́ = “gavaryú”."
+     },
+     {
+      "daftar": "я -ю | ты -ишь | он -ит | мы -им | вы -ите | они́ -ят"
+     }
+    ]
+   },
+   {
+    "title": "Shu guruhning kerakli fe'llari",
+    "blocks": [
+     {
+      "p": "Bu fe'llar lug'atda odatda -ить bilan tugaydi: говори́ть, звони́ть. Смотре́ть esa -еть bilan tugasa ham shu guruhda, uni alohida eslab qoling. Lug'atdagi shaklni я yoki вы bilan ishlatmang: “Я говори́ть” xuddi “men gapirmoq” deganday eshitiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Fe'l",
+        "я",
+        "ты",
+        "они́"
+       ],
+       "rows": [
+        [
+         "звони́ть (qo'ng'iroq qilmoq)",
+         "звон{ю́}",
+         "звон{и́шь}",
+         "звон{я́т}"
+        ],
+        [
+         "по́мнить (eslamoq)",
+         "по́мн{ю}",
+         "по́мн{ишь}",
+         "по́мн{ят}"
+        ],
+        [
+         "смотре́ть (qaramoq, ko'rmoq)",
+         "смотр{ю́}",
+         "смо́тр{ишь}",
+         "смо́тр{ят}"
+        ],
+        [
+         "кури́ть (chekmoq)",
+         "кур{ю́}",
+         "ку́р{ишь}",
+         "ку́р{ят}"
+        ],
+        [
+         "учи́ть (o'rganmoq, yodlamoq)",
+         "уч{у́}",
+         "у́ч{ишь}",
+         "у́ч{ат}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Смотре́ть, кури́ть va учи́ть da urg'u faqat я bilan oxirida, qolgan shakllarda bir bo'g'in oldinga ko'chadi: смотрю́, lekin смо́тришь. Звони́ть da ko'chmaydi: он звони́т."
+     },
+     {
+      "p": "“Ч” va “ж” dan keyin ю o'rniga у, я o'rniga а yoziladi: я учу́, они́ у́чат. Kimga qo'ng'iroq qilishni keyinroq qo'shamiz, hozircha gapni shu yerda tugating: Я ча́сто звоню́."
+     },
+     {
+      "ex": [
+       {
+        "ru": "Телефо́н звони́т.",
+        "uz": "Telefon jiringlayapti."
+       },
+       {
+        "ru": "Я не курю́.",
+        "uz": "Men chekmayman."
+       },
+       {
+        "ru": "Вы по́мните?",
+        "uz": "Eslaysizmi?"
+       }
+      ]
+     },
+     {
+      "daftar": "я смотрю́, ты смо́тришь | я учу́, они́ у́чат | он звони́т"
+     }
+    ]
+   },
+   {
+    "title": "Faqat “men” o'zgaradi: ви́жу, гото́влю",
+    "blocks": [
+     {
+      "p": "Bu ikki fe'lda faqat я shakli boshqacha: ви́деть da “д” o'rniga “ж” keladi, гото́вить da “л” qo'shiladi. Qolgan shakllar qoidadagidek. Suhbatda eng ko'p “men” kerak, shuning uchun ви́жу va гото́влю ni tayyor so'z qilib yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "ви́деть (ko'rmoq)",
+        "гото́вить (tayyorlamoq)"
+       ],
+       "rows": [
+        [
+         "я",
+         "ви́{жу}",
+         "гото́в{лю}"
+        ],
+        [
+         "ты",
+         "ви́д{ишь}",
+         "гото́в{ишь}"
+        ],
+        [
+         "он, она́",
+         "ви́д{ит}",
+         "гото́в{ит}"
+        ],
+        [
+         "мы",
+         "ви́д{им}",
+         "гото́в{им}"
+        ],
+        [
+         "вы",
+         "ви́д{ите}",
+         "гото́в{ите}"
+        ],
+        [
+         "они́",
+         "ви́д{ят}",
+         "гото́в{ят}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Смотрю́ va ви́жу farqi: смотрю́ deganda ataylab qaraysiz (film, hujjat), ви́жу deganda ko'zingizga ko'rinyapti. Гото́вить ham ovqatga, ham ish hujjatiga aytiladi."
+     },
+     {
+      "ex": [
+       {
+        "ru": "Я смотрю́ фильм.",
+        "uz": "Film ko'ryapman."
+       },
+       {
+        "ru": "Вы ви́дите докуме́нт?",
+        "uz": "Hujjat sizga ko'rinyaptimi?"
+       },
+       {
+        "ru": "Я гото́влю у́жин.",
+        "uz": "Kechki ovqat tayyorlayapman."
+       },
+       {
+        "ru": "О́льга гото́вит докуме́нты.",
+        "uz": "Olga hujjatlarni tayyorlayapti."
+       }
+      ]
+     },
+     {
+      "daftar": "я ви́жу, ты ви́дишь | я гото́влю, ты гото́вишь"
+     }
+    ]
+   },
+   {
+    "title": "Yozaman, yashayman: пишу́, живу́",
+    "blocks": [
+     {
+      "p": "Bu ikkisi boshqacha: lug'atdagi shakli bilan jonli shakli farq qiladi. Писа́ть da hamma shaklda “ш”, жить da hamma shaklda “в” bor. Oxirlari birinchi guruhga o'xshaydi, faqat я bilan -у, они́ bilan -ут."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "писа́ть (yozmoq)",
+        "жить (yashamoq)"
+       ],
+       "rows": [
+        [
+         "я",
+         "пиш{у́}",
+         "жив{у́}"
+        ],
+        [
+         "ты",
+         "пи́ш{ешь}",
+         "жив{ёшь}"
+        ],
+        [
+         "он, она́",
+         "пи́ш{ет}",
+         "жив{ёт}"
+        ],
+        [
+         "мы",
+         "пи́ш{ем}",
+         "жив{ём}"
+        ],
+        [
+         "вы",
+         "пи́ш{ете}",
+         "жив{ёте}"
+        ],
+        [
+         "они́",
+         "пи́ш{ут}",
+         "жив{у́т}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Yashash joyini hozircha здесь (shu yerda) va там (u yerda) bilan ayting. Shahar nomini 3-bosqichda qo'shamiz."
+     },
+     {
+      "ex": [
+       {
+        "ru": "Что вы пи́шете?",
+        "uz": "Nima yozyapsiz?"
+       },
+       {
+        "ru": "Я пишу́ письмо́.",
+        "uz": "Xat yozyapman."
+       },
+       {
+        "ru": "Где вы живёте?",
+        "uz": "Qayerda yashaysiz?"
+       },
+       {
+        "ru": "Я живу́ здесь.",
+        "uz": "Men shu yerda yashayman."
+       }
+      ]
+     },
+     {
+      "daftar": "я пишу́, вы пи́шете | я живу́, вы живёте"
+     }
+    ]
+   },
+   {
+    "title": "Qaysi tilda va qanday gapirasiz?",
+    "blocks": [
+     {
+      "p": "“Ruscha gapiraman” deganda по-ру́сски ishlatiladi: по- va oxirida -ски. Tilni o'rganayotganingizni aytsangiz, ру́сский язы́к (rus tili) kerak. Ikkalasini almashtirib bo'lmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я говорю́ по-ру́сски.",
+         "Men ruscha gapiraman."
+        ],
+        [
+         "Я учу́ ру́сский язы́к.",
+         "Men rus tilini o'rganyapman."
+        ],
+        [
+         "Я немно́го говорю́ по-англи́йски.",
+         "Inglizcha ozgina gapiraman."
+        ],
+        [
+         "До́ма мы говори́м по-узбе́кски.",
+         "Uyda o'zbekcha gapiramiz."
+        ],
+        [
+         "Он ре́дко звони́т.",
+         "U kamdan-kam qo'ng'iroq qiladi."
+        ],
+        [
+         "Они́ гро́мко говоря́т.",
+         "Ular baland ovozda gapiryapti."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Немно́го, ча́сто, ре́дко odatda fe'ldan oldin turadi, til esa oxirida. Qisqa javob ham tabiiy: Вы говори́те по-ру́сски? Да, немно́го. Suhbatdosh shoshsa, muloyim to'xtating: Извини́те, вы говори́те о́чень бы́стро."
+     },
+     {
+      "daftar": "говорю́ по-ру́сски | учу́ ру́сский язы́к"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Здра́вствуйте! Вы говори́те по-ру́сски?",
+        "uz": "Assalomu alaykum! Ruscha gapirasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, немно́го. Я учу́ ру́сский язы́к.",
+        "uz": "Ha, ozgina. Rus tilini o'rganyapman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Вы хорошо́ говори́те! А по-англи́йски?",
+        "uz": "Yaxshi gapirasiz! Inglizcha-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "По-англи́йски я говорю́ пло́хо.",
+        "uz": "Inglizcha yomon gapiraman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Вы живёте здесь?",
+        "uz": "Shu yerda yashaysizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, я живу́ и рабо́таю здесь. А где вы живёте?",
+        "uz": "Ha, shu yerda yashayman va ishlayman. Siz-chi, qayerda yashaysiz?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Я то́же живу́ здесь.",
+        "uz": "Men ham shu yerda yashayman."
+       }
+      ],
+      "title": "Ofisda, Olga bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Что ты де́лаешь?",
+        "uz": "Salom! Nima qilyapsan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Я гото́влю у́жин. А ты?",
+        "uz": "Salom! Kechki ovqat tayyorlayapman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Я смотрю́ фильм. Ты ча́сто гото́вишь?",
+        "uz": "Film ko'ryapman. Tez-tez ovqat qilasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, ре́дко. Са́ша, ты говори́шь о́чень бы́стро!",
+        "uz": "Yo'q, kamdan-kam. Sasha, juda tez gapiryapsan!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Извини́! Сейча́с поня́тно?",
+        "uz": "Kechir! Endi tushunarlimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, спаси́бо!",
+        "uz": "Ha, rahmat!"
+       }
+      ],
+      "title": "Telefonda, Sasha bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Телефо́н звони́т!",
+        "uz": "Telefon jiringlayapti!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ви́жу. Э́то дире́ктор, он ча́сто звони́т.",
+        "uz": "Ko'ryapman. Bu direktor, u tez-tez qo'ng'iroq qiladi."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "А что ты пи́шешь?",
+        "uz": "Nima yozyapsan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я пишу́ письмо́. А ты что де́лаешь?",
+        "uz": "Xat yozyapman. Sen-chi, nima qilyapsan?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Гото́влю докуме́нты. Ты по́мнишь, где мой ключ?",
+        "uz": "Hujjat tayyorlayapman. Kalitim qayerdaligini eslaysanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "По́мню. Вот он!",
+        "uz": "Eslayman. Mana u!"
+       }
+      ],
+      "title": "Ish joyida, Timur bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Chapdagini bir marta o'qing, o'ngdagini uch marta ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "вы говоре́те",
+         "вы говори́те",
+         "bu guruhda “е” emas, “и”"
+        ],
+        [
+         "они́ говорю́т",
+         "они́ говоря́т",
+         "2-guruhda “ular” shakli -ят"
+        ],
+        [
+         "я ви́дю",
+         "я ви́жу",
+         "faqat “men” shaklida “д” o'rniga “ж”"
+        ],
+        [
+         "я писа́ю, он писа́ет",
+         "я пишу́, он пи́шет",
+         "hamma shaklda “ш” bor"
+        ],
+        [
+         "Я говорю́ ру́сский.",
+         "Я говорю́ по-ру́сски.",
+         "gapirish: по-ру́сски, o'rganish: ру́сский язы́к"
+        ],
+        [
+         "он зво́нит",
+         "он звони́т",
+         "ruslar ham adashadi, lekin to'g'risi oxirgi urg'u"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Gapirish va ko'rish",
+  "Shakli o'zgaradigan fe'llar",
+  "Til, daraja, narsalar"
+ ],
+ "words": [
+  {
+   "ru": "говори́ть",
+   "uz": "gapirmoq",
+   "g": "v",
+   "form": "я говор{ю́}, ты говор{и́шь}, они́ говор{я́т}",
+   "set": 1,
+   "ex": {
+    "ru": "Вы хорошо́ говори́те.",
+    "uz": "Yaxshi gapirasiz."
+   }
+  },
+  {
+   "ru": "звони́ть",
+   "uz": "qo'ng'iroq qilmoq",
+   "g": "v",
+   "form": "я звон{ю́}, ты звон{и́шь}, они́ звон{я́т}",
+   "set": 1,
+   "ex": {
+    "ru": "Кто звони́т?",
+    "uz": "Kim qo'ng'iroq qilyapti?"
+   }
+  },
+  {
+   "ru": "по́мнить",
+   "uz": "eslamoq, yodda tutmoq",
+   "g": "v",
+   "form": "я по́мн{ю}, ты по́мн{ишь}, они́ по́мн{ят}",
+   "set": 1,
+   "ex": {
+    "ru": "Я не по́мню.",
+    "uz": "Eslamayman."
+   }
+  },
+  {
+   "ru": "смотре́ть",
+   "uz": "qaramoq, tomosha qilmoq",
+   "g": "v",
+   "form": "я смотр{ю́}, ты смо́тр{ишь}, они́ смо́тр{ят}",
+   "set": 1,
+   "ex": {
+    "ru": "Что ты смо́тришь?",
+    "uz": "Nima ko'ryapsan?"
+   }
+  },
+  {
+   "ru": "учи́ть",
+   "uz": "o'rganmoq, yodlamoq",
+   "g": "v",
+   "form": "я уч{у́}, ты у́ч{ишь}, они́ у́ч{ат}",
+   "set": 1,
+   "ex": {
+    "ru": "Что вы у́чите?",
+    "uz": "Nimani o'rganyapsiz?"
+   }
+  },
+  {
+   "ru": "кури́ть",
+   "uz": "chekmoq",
+   "g": "v",
+   "form": "я кур{ю́}, ты ку́р{ишь}, они́ ку́р{ят}",
+   "set": 1,
+   "ex": {
+    "ru": "Вы ку́рите?",
+    "uz": "Chekasizmi?"
+   }
+  },
+  {
+   "ru": "ви́деть",
+   "uz": "ko'rmoq",
+   "g": "v",
+   "form": "я ви́{жу}, ты ви́д{ишь}, они́ ви́д{ят}",
+   "set": 2,
+   "ex": {
+    "ru": "Я не ви́жу докуме́нт.",
+    "uz": "Hujjatni ko'rmayapman."
+   }
+  },
+  {
+   "ru": "гото́вить",
+   "uz": "tayyorlamoq, ovqat qilmoq",
+   "g": "v",
+   "form": "я гото́в{лю}, ты гото́в{ишь}, они́ гото́в{ят}",
+   "set": 2,
+   "ex": {
+    "ru": "Ма́ма хорошо́ гото́вит.",
+    "uz": "Onam mazali ovqat qiladi."
+   }
+  },
+  {
+   "ru": "писа́ть",
+   "uz": "yozmoq",
+   "g": "v",
+   "form": "я пиш{у́}, ты пи́ш{ешь}, они́ пи́ш{ут}",
+   "set": 2,
+   "ex": {
+    "ru": "Что вы пи́шете?",
+    "uz": "Nima yozyapsiz?"
+   }
+  },
+  {
+   "ru": "жить",
+   "uz": "yashamoq",
+   "g": "v",
+   "form": "я жив{у́}, ты жив{ёшь}, они́ жив{у́т}",
+   "set": 2,
+   "ex": {
+    "ru": "Где ты живёшь?",
+    "uz": "Qayerda yashaysan?"
+   }
+  },
+  {
+   "ru": "по-узбе́кски",
+   "uz": "o'zbekcha",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вы говори́те по-узбе́кски?",
+    "uz": "O'zbekcha gapirasizmi?"
+   }
+  },
+  {
+   "ru": "по-англи́йски",
+   "uz": "inglizcha",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Она́ пи́шет по-англи́йски.",
+    "uz": "U inglizcha yozyapti."
+   }
+  },
+  {
+   "ru": "ру́сский язы́к",
+   "uz": "rus tili",
+   "g": "m",
+   "form": "мой ру́сский язы́к",
+   "set": 3,
+   "ex": {
+    "ru": "Мы у́чим ру́сский язы́к.",
+    "uz": "Biz rus tilini o'rganyapmiz."
+   }
+  },
+  {
+   "ru": "немно́го",
+   "uz": "ozgina, biroz",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я немно́го понима́ю.",
+    "uz": "Ozgina tushunaman."
+   }
+  },
+  {
+   "ru": "ча́сто",
+   "uz": "tez-tez",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Он ча́сто звони́т.",
+    "uz": "U tez-tez qo'ng'iroq qiladi."
+   }
+  },
+  {
+   "ru": "ре́дко",
+   "uz": "kamdan-kam",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я ре́дко гото́влю.",
+    "uz": "Kamdan-kam ovqat qilaman."
+   }
+  },
+  {
+   "ru": "гро́мко",
+   "uz": "baland ovozda",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ты гро́мко говори́шь.",
+    "uz": "Baland gapiryapsan."
+   }
+  },
+  {
+   "ru": "фильм",
+   "uz": "film",
+   "g": "m",
+   "form": "мой фильм",
+   "set": 3,
+   "ex": {
+    "ru": "Мы смо́трим фильм.",
+    "uz": "Film ko'ryapmiz."
+   }
+  },
+  {
+   "ru": "у́жин",
+   "uz": "kechki ovqat",
+   "g": "m",
+   "form": "мой у́жин",
+   "set": 3,
+   "ex": {
+    "ru": "Па́па гото́вит у́жин.",
+    "uz": "Dadam kechki ovqat tayyorlayapti."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shakl",
+   "desc": "Kim haqida gap ketyapti? Shunga mos shaklni tanlang.",
+   "items": [
+    {
+     "q": "Вы ___ по-ру́сски?",
+     "opts": [
+      "говоре́те",
+      "говори́те",
+      "говоря́т"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Вы bilan -ите: говори́те."
+    },
+    {
+     "q": "Я хорошо́ ___.",
+     "opts": [
+      "ви́дю",
+      "ви́дишь",
+      "ви́жу"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Я bilan “д” o'rniga “ж”: ви́жу."
+    },
+    {
+     "q": "Я ___ письмо́.",
+     "opts": [
+      "пишу́",
+      "писа́ю",
+      "пи́шет"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Писа́ть, lekin я пишу́."
+    },
+    {
+     "q": "Они́ хорошо́ ___ по-англи́йски.",
+     "opts": [
+      "говорю́т",
+      "говори́т",
+      "говоря́т"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "“Ular” 2-guruhda -ят: говоря́т."
+    },
+    {
+     "q": "Я учу́ ___.",
+     "opts": [
+      "по-ру́сски",
+      "ру́сский язы́к",
+      "ру́сски"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Tilni o'rganish: учу́ ру́сский язы́к."
+    },
+    {
+     "q": "Телефо́н ___.",
+     "opts": [
+      "звони́т",
+      "звоню́",
+      "звони́шь"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Telefon = он: звони́т."
+    },
+    {
+     "q": "Тиму́р, где ты ___?",
+     "opts": [
+      "живу́",
+      "живёт",
+      "живёшь"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Ты bilan живёшь."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Ты хорошо́ говор___ по-ру́сски.",
+     "uz": "Sen ruscha yaxshi gapirasan.",
+     "a": "ишь",
+     "full": "Ты хорошо́ говори́шь по-ру́сски.",
+     "th": 0,
+     "why": "Ты bilan -ишь."
+    },
+    {
+     "q": "Я гото́в___ у́жин.",
+     "uz": "Kechki ovqat tayyorlayapman.",
+     "a": "лю",
+     "full": "Я гото́влю у́жин.",
+     "th": 2,
+     "why": "Faqat я bilan “л” qo'shiladi: гото́влю."
+    },
+    {
+     "q": "Они́ ча́сто звон___.",
+     "uz": "Ular tez-tez qo'ng'iroq qiladi.",
+     "a": "ят",
+     "full": "Они́ ча́сто звоня́т.",
+     "th": 1,
+     "why": "Они́ bilan -ят."
+    },
+    {
+     "q": "О́льга, где вы жив___?",
+     "uz": "Olga, qayerda yashaysiz?",
+     "a": "ёте",
+     "full": "О́льга, где вы живёте?",
+     "th": 3,
+     "why": "Вы живёте: bu fe'lda “ё”."
+    },
+    {
+     "q": "Мы смо́тр___ фильм.",
+     "uz": "Film ko'ryapmiz.",
+     "a": "им",
+     "full": "Мы смо́трим фильм.",
+     "th": 1,
+     "why": "Мы bilan -им."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Men ruscha ozgina gapiraman.",
+     "a": "Я немно́го говорю́ по-ру́сски.",
+     "alt": [
+      "Я говорю́ по-ру́сски немно́го.",
+      "Я говорю́ немно́го по-ру́сски.",
+      "Я по-ру́сски немно́го говорю́.",
+      "По-ру́сски я немно́го говорю́.",
+      "По-ру́сски я говорю́ немно́го.",
+      "Немно́го говорю́ по-ру́сски."
+     ],
+     "extra": [
+      "ру́сский"
+     ],
+     "th": 4,
+     "why": "Gapirish: по-ру́сски. Ру́сский bu yerda ortiqcha."
+    },
+    {
+     "uz": "Hozir nima yozyapsan?",
+     "a": "Что ты сейча́с пи́шешь?",
+     "alt": [
+      "Что ты пи́шешь сейча́с?",
+      "Ты что сейча́с пи́шешь?",
+      "Сейча́с ты что пи́шешь?",
+      "Что сейча́с ты пи́шешь?",
+      "Что сейча́с пи́шешь?"
+     ],
+     "extra": [
+      "пи́шете"
+     ],
+     "th": 3,
+     "why": "Ты bilan пи́шешь, вы bilan пи́шете."
+    },
+    {
+     "uz": "Uyda ular o'zbekcha gapiradi.",
+     "a": "До́ма они́ говоря́т по-узбе́кски.",
+     "alt": [
+      "Они́ до́ма говоря́т по-узбе́кски.",
+      "Они́ говоря́т до́ма по-узбе́кски.",
+      "Они́ говоря́т по-узбе́кски до́ма.",
+      "До́ма они́ по-узбе́кски говоря́т."
+     ],
+     "extra": [
+      "говори́т"
+     ],
+     "th": 0,
+     "why": "Они́ bilan говоря́т, он bilan говори́т."
+    },
+    {
+     "uz": "Direktor kamdan-kam qo'ng'iroq qiladi.",
+     "a": "Дире́ктор ре́дко звони́т.",
+     "alt": [
+      "Дире́ктор звони́т ре́дко.",
+      "Ре́дко звони́т дире́ктор."
+     ],
+     "extra": [
+      "звоню́"
+     ],
+     "th": 4,
+     "why": "Ре́дко odatda fe'ldan oldin."
+    },
+    {
+     "uz": "Kechirasiz, eslamayman.",
+     "a": "Извини́те, я не по́мню.",
+     "alt": [
+      "Извини́те, не по́мню.",
+      "Я не по́мню, извини́те.",
+      "Не по́мню, извини́те."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 1,
+     "why": "“-ma-” = не, u fe'ldan oldin turadi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "uz": "Siz juda tez gapiryapsiz.",
+     "a": "Вы говори́те о́чень бы́стро.",
+     "alt": [],
+     "th": 0,
+     "why": "Вы bilan говори́те."
+    },
+    {
+     "uz": "Olga xat yozyapti.",
+     "a": "О́льга пи́шет письмо́.",
+     "alt": [],
+     "th": 3,
+     "why": "Она́ пи́шет."
+    },
+    {
+     "uz": "Hujjatni ko'rmayapman.",
+     "a": "Я не ви́жу докуме́нт.",
+     "alt": [],
+     "th": 2,
+     "why": "Я ви́жу, “ж” bilan."
+    },
+    {
+     "uz": "Ular qayerda yashaydi?",
+     "a": "Где они́ живу́т?",
+     "alt": [],
+     "th": 3,
+     "why": "Они́ bilan живу́т."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Siz ruscha gapirasizmi?",
+     "a": "Вы говори́те по-ру́сски?",
+     "alt": [
+      "Вы по-ру́сски говори́те?",
+      "Говори́те по-ру́сски?",
+      "По-ру́сски говори́те?",
+      "Вы говори́те на ру́сском?"
+     ],
+     "th": 0,
+     "why": "Savolda so'z tartibi o'zgarmaydi, ohang ko'tariladi."
+    },
+    {
+     "uz": "Men rus tilini o'rganyapman.",
+     "a": "Я учу́ ру́сский язы́к.",
+     "alt": [
+      "Учу́ ру́сский язы́к.",
+      "Я сейча́с учу́ ру́сский язы́к.",
+      "Сейча́с я учу́ ру́сский язы́к.",
+      "Я учу́ ру́сский.",
+      "Я изуча́ю ру́сский язы́к."
+     ],
+     "th": 4,
+     "why": "O'rganish: учу́ ру́сский язы́к."
+    },
+    {
+     "uz": "Men shu yerda yashayman.",
+     "a": "Я живу́ здесь.",
+     "alt": [
+      "Я здесь живу́.",
+      "Живу́ здесь.",
+      "Здесь я живу́.",
+      "Я живу́ тут.",
+      "Я тут живу́."
+     ],
+     "th": 3,
+     "why": "Жить, lekin я живу́."
+    },
+    {
+     "uz": "Kechki ovqat tayyorlayapman.",
+     "a": "Я гото́влю у́жин.",
+     "alt": [
+      "Гото́влю у́жин.",
+      "Я сейча́с гото́влю у́жин.",
+      "Сейча́с я гото́влю у́жин.",
+      "Я у́жин гото́влю."
+     ],
+     "th": 2,
+     "why": "Я bilan “л”: гото́влю."
+    },
+    {
+     "uz": "Siz tez gapiryapsiz. Men tushunmayapman.",
+     "a": "Вы говори́те бы́стро. Я не понима́ю.",
+     "alt": [
+      "Вы бы́стро говори́те. Я не понима́ю.",
+      "Вы говори́те бы́стро. Не понима́ю.",
+      "Вы бы́стро говори́те. Не понима́ю.",
+      "Вы говори́те о́чень бы́стро. Я не понима́ю.",
+      "Вы о́чень бы́стро говори́те. Я не понима́ю."
+     ],
+     "th": 0,
+     "why": "Вы говори́те (2-guruh), я понима́ю (1-guruh)."
+    },
+    {
+     "uz": "Nima ko'ryapsan? (do'stingiz film ko'ryapti)",
+     "a": "Что ты смо́тришь?",
+     "alt": [
+      "Что смо́тришь?",
+      "Ты что смо́тришь?",
+      "Что ты сейча́с смо́тришь?",
+      "Како́й фильм ты смо́тришь?",
+      "А что ты смо́тришь?"
+     ],
+     "th": 2,
+     "why": "Film ataylab ko'riladi: смотре́ть."
+    },
+    {
+     "uz": "Men chekmayman.",
+     "a": "Я не курю́.",
+     "alt": [
+      "Не курю́."
+     ],
+     "th": 1,
+     "why": "Я bilan urg'u oxirida: курю́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я говорю́.",
+     "uz": "Men gapiraman.",
+     "add": "asosiy gap",
+     "alt": [
+      "Говорю́."
+     ]
+    },
+    {
+     "ru": "Я говорю́ по-ру́сски.",
+     "uz": "Men ruscha gapiraman.",
+     "add": "qaysi tilda?",
+     "alt": [
+      "Говорю́ по-ру́сски.",
+      "Я по-ру́сски говорю́."
+     ]
+    },
+    {
+     "ru": "Я немно́го говорю́ по-ру́сски.",
+     "uz": "Men ruscha ozgina gapiraman.",
+     "add": "ozgina",
+     "alt": [
+      "Немно́го говорю́ по-ру́сски.",
+      "Я говорю́ по-ру́сски немно́го.",
+      "Я говорю́ немно́го по-ру́сски.",
+      "Я по-ру́сски немно́го говорю́."
+     ]
+    },
+    {
+     "ru": "Я немно́го говорю́ по-ру́сски и по-англи́йски.",
+     "uz": "Men ruscha va inglizcha ozgina gapiraman.",
+     "add": "yana qaysi tilda?",
+     "alt": [
+      "Немно́го говорю́ по-ру́сски и по-англи́йски.",
+      "Я немно́го говорю́ по-англи́йски и по-ру́сски.",
+      "Я говорю́ немно́го по-ру́сски и по-англи́йски.",
+      "Я говорю́ по-ру́сски и по-англи́йски немно́го."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Вы говори́те бы́стро.",
+     "uz": "Siz tez gapiryapsiz.",
+     "add": "asosiy gap",
+     "alt": [
+      "Вы бы́стро говори́те."
+     ]
+    },
+    {
+     "ru": "Вы говори́те о́чень бы́стро.",
+     "uz": "Siz juda tez gapiryapsiz.",
+     "add": "juda",
+     "alt": [
+      "Вы о́чень бы́стро говори́те."
+     ]
+    },
+    {
+     "ru": "Извини́те, вы говори́те о́чень бы́стро.",
+     "uz": "Kechirasiz, juda tez gapiryapsiz.",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Извини́те, вы о́чень бы́стро говори́те."
+     ]
+    },
+    {
+     "ru": "Извини́те, вы говори́те о́чень бы́стро, я не понима́ю.",
+     "uz": "Kechirasiz, juda tez gapiryapsiz, tushunmayapman.",
+     "add": "natijasi nima?",
+     "alt": [
+      "Извини́те, вы о́чень бы́стро говори́те, я не понима́ю.",
+      "Извини́те, вы говори́те о́чень бы́стро, не понима́ю.",
+      "Извини́те, я не понима́ю, вы говори́те о́чень бы́стро."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я пишу́.",
+     "uz": "Men yozyapman.",
+     "add": "asosiy gap",
+     "alt": [
+      "Пишу́."
+     ]
+    },
+    {
+     "ru": "Я пишу́ письмо́.",
+     "uz": "Men xat yozyapman.",
+     "add": "nima yozyapsiz?",
+     "alt": [
+      "Пишу́ письмо́."
+     ]
+    },
+    {
+     "ru": "Я сейча́с пишу́ письмо́.",
+     "uz": "Men hozir xat yozyapman.",
+     "add": "qachon?",
+     "alt": [
+      "Сейча́с я пишу́ письмо́.",
+      "Сейча́с пишу́ письмо́.",
+      "Я пишу́ сейча́с письмо́."
+     ]
+    },
+    {
+     "ru": "Я сейча́с пишу́ письмо́ по-англи́йски.",
+     "uz": "Men hozir inglizcha xat yozyapman.",
+     "add": "qaysi tilda?",
+     "alt": [
+      "Сейча́с я пишу́ письмо́ по-англи́йски.",
+      "Сейча́с пишу́ письмо́ по-англи́йски.",
+      "Я сейча́с пишу́ по-англи́йски письмо́."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Вы говори́те по-ру́сски?",
+   "uz": "Ruscha qanday gapirasiz? Rostini ayting.",
+   "frame": "Я ___ говорю́ по-ру́сски.",
+   "hints": [
+    "немно́го",
+    "хорошо́",
+    "пло́хо"
+   ],
+   "must": [
+    "говорю"
+   ]
+  },
+  {
+   "ask": "Что вы сейча́с де́лаете?",
+   "uz": "Hozir nima qilyapsiz? Bitta ishni ayting.",
+   "frame": "Сейча́с я ___.",
+   "hints": [
+    "учу́ ру́сский язы́к",
+    "пишу́ письмо́",
+    "гото́влю у́жин",
+    "смотрю́ фильм"
+   ],
+   "must": [
+    "сейчас"
+   ]
+  },
+  {
+   "ask": "Вы ча́сто гото́вите?",
+   "uz": "Tez-tez ovqat qilasizmi?",
+   "frame": "Я ___.",
+   "hints": [
+    "ча́сто гото́влю",
+    "ре́дко гото́влю",
+    "не гото́влю"
+   ],
+   "must": [
+    "готовлю"
+   ]
+  },
+  {
+   "ask": "Как вы говори́те до́ма?",
+   "uz": "Uyda qaysi tilda gapirasiz?",
+   "frame": "До́ма мы говори́м ___.",
+   "hints": [
+    "по-узбе́кски",
+    "по-узбе́кски и по-ру́сски",
+    "по-ру́сски"
+   ],
+   "must": [
+    "говорим"
+   ]
+  },
+  {
+   "ask": "Вы живёте здесь?",
+   "uz": "O'zingiz hozir turgan joyda yashaysizmi?",
+   "frame": "___.",
+   "hints": [
+    "Да, я живу́ здесь",
+    "Нет, я живу́ там"
+   ],
+   "must": [
+    "живу"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisdasiz. Hamkasbingiz Olga stolingiz oldiga keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Вы говори́те по-ру́сски?",
+     "botUz": "Assalomu alaykum! Ruscha gapirasizmi?",
+     "task": "Ozgina gapirishingizni ayting.",
+     "a": "Да, немно́го.",
+     "alt": [
+      "Немно́го.",
+      "Да, я немно́го говорю́ по-ру́сски.",
+      "Я немно́го говорю́ по-ру́сски.",
+      "Здра́вствуйте! Да, немно́го.",
+      "Здра́вствуйте! Да, я немно́го говорю́ по-ру́сски.",
+      "Да, немно́го говорю́.",
+      "Да, я немно́го говорю́.",
+      "Да, я говорю́ по-ру́сски немно́го.",
+      "Да, говорю́.",
+      "Да, я говорю́ по-ру́сски.",
+      "Я пло́хо говорю́ по-ру́сски.",
+      "Да, немно́го. Я учу́ ру́сский язы́к."
+     ],
+     "keys": [
+      "немного|говорю|чуть"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А что вы сейча́с де́лаете?",
+     "botUz": "Zo'r! Hozir nima qilyapsiz?",
+     "task": "Xat yozayotganingizni ayting.",
+     "a": "Я пишу́ письмо́.",
+     "alt": [
+      "Пишу́ письмо́.",
+      "Сейча́с я пишу́ письмо́.",
+      "Я сейча́с пишу́ письмо́.",
+      "Сейча́с пишу́ письмо́."
+     ],
+     "keys": [
+      "пишу"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Вы пи́шете по-ру́сски?",
+     "botUz": "Tushunarli. Ruscha yozyapsizmi?",
+     "task": "Yo'q deng va inglizcha yozayotganingizni ayting.",
+     "a": "Нет, я пишу́ по-англи́йски.",
+     "alt": [
+      "Нет, по-англи́йски.",
+      "По-англи́йски.",
+      "Нет, пишу́ по-англи́йски.",
+      "Я пишу́ по-англи́йски.",
+      "Нет, не по-ру́сски. По-англи́йски.",
+      "Нет, я не пишу́ по-ру́сски. Я пишу́ по-англи́йски."
+     ],
+     "keys": [
+      "английски"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А где вы живёте?",
+     "botUz": "Yaxshi. Qayerda yashaysiz?",
+     "task": "Shu yerda yashashingizni ayting.",
+     "a": "Я живу́ здесь.",
+     "alt": [
+      "Здесь.",
+      "Живу́ здесь.",
+      "Я здесь живу́.",
+      "Я живу́ тут.",
+      "Я тут живу́.",
+      "Тут.",
+      "Я то́же живу́ здесь.",
+      "Я живу́ и рабо́таю здесь.",
+      "Я живу́ здесь. А вы?"
+     ],
+     "keys": [
+      "здесь|тут"
+     ]
+    },
+    {
+     "bot": "Я то́же! Телефо́н звони́т. Вы ви́дите?",
+     "botUz": "Men ham! Telefon jiringlayapti. Ko'ryapsizmi?",
+     "task": "Ha deng va bu direktor ekanini ayting.",
+     "a": "Да, ви́жу. Э́то дире́ктор.",
+     "alt": [
+      "Ви́жу. Э́то дире́ктор.",
+      "Да, я ви́жу. Э́то дире́ктор.",
+      "Э́то дире́ктор.",
+      "Да, э́то дире́ктор.",
+      "Да, ви́жу.",
+      "Да, я ви́жу.",
+      "Ви́жу.",
+      "Да, дире́ктор звони́т.",
+      "Да, э́то дире́ктор звони́т.",
+      "Да, ви́жу. Дире́ктор звони́т."
+     ],
+     "keys": [
+      "вижу|директор"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Kechqurun do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Что ты де́лаешь?",
+     "botUz": "Salom! Nima qilyapsan?",
+     "task": "Salom bering va kechki ovqat tayyorlayotganingizni ayting.",
+     "a": "Приве́т! Я гото́влю у́жин.",
+     "alt": [
+      "Приве́т! Гото́влю у́жин.",
+      "Я гото́влю у́жин.",
+      "Гото́влю у́жин.",
+      "Приве́т, Са́ша! Я гото́влю у́жин.",
+      "Приве́т! Я сейча́с гото́влю у́жин.",
+      "Приве́т! Сейча́с я гото́влю у́жин.",
+      "Приве́т! Я гото́влю.",
+      "Приве́т! Я гото́влю у́жин. А ты?"
+     ],
+     "keys": [
+      "готовлю"
+     ]
+    },
+    {
+     "bot": "А я смотрю́ фильм. Ты ча́сто гото́вишь?",
+     "botUz": "Men film ko'ryapman. Tez-tez ovqat qilasanmi?",
+     "task": "Yo'q deng: kamdan-kam.",
+     "a": "Нет, ре́дко.",
+     "alt": [
+      "Ре́дко.",
+      "Нет, я ре́дко гото́влю.",
+      "Я ре́дко гото́влю.",
+      "Нет, гото́влю ре́дко.",
+      "Нет, не ча́сто.",
+      "Не ча́сто.",
+      "Нет, я не ча́сто гото́влю.",
+      "Нет, я гото́влю ре́дко.",
+      "Нет, о́чень ре́дко."
+     ],
+     "keys": [
+      "редко|не часто|нечасто"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А мой брат по́вар, он о́чень хорошо́ гото́вит!",
+     "botUz": "Tushunarli. Mening akam esa oshpaz, u juda mazali ovqat qiladi!",
+     "task": "Sasha juda tez gapirdi. Shuni unga ayting.",
+     "a": "Ты говори́шь о́чень бы́стро.",
+     "alt": [
+      "Ты о́чень бы́стро говори́шь.",
+      "Са́ша, ты говори́шь о́чень бы́стро.",
+      "Са́ша, ты о́чень бы́стро говори́шь.",
+      "Извини́, ты говори́шь о́чень бы́стро.",
+      "Извини́, ты о́чень бы́стро говори́шь.",
+      "Ты говори́шь бы́стро.",
+      "Ты бы́стро говори́шь.",
+      "О́чень бы́стро.",
+      "Ты сли́шком бы́стро говори́шь.",
+      "Ты говори́шь о́чень бы́стро. Я не понима́ю.",
+      "Ме́дленнее, пожа́луйста.",
+      "Извини́, ме́дленнее, пожа́луйста."
+     ],
+     "keys": [
+      "быстро|медленнее"
+     ]
+    },
+    {
+     "bot": "Извини́! Мой брат по́вар. Ты по́мнишь?",
+     "botUz": "Kechir! Akam oshpaz. Eslaysanmi?",
+     "task": "Eslashingizni ayting.",
+     "a": "Да, по́мню.",
+     "alt": [
+      "По́мню.",
+      "Да, я по́мню.",
+      "Я по́мню.",
+      "Да, коне́чно.",
+      "Коне́чно, по́мню.",
+      "Да, коне́чно, по́мню.",
+      "Да, хорошо́ по́мню.",
+      "Да, я хорошо́ по́мню."
+     ],
+     "keys": [
+      "помню|конечно"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Ой, э́то он звони́т. Пока́!",
+     "botUz": "Zo'r! Oy, o'zi qo'ng'iroq qilyapti. Xayr!",
+     "task": "Do'stona xayrlashing: ertaga ko'rishasiz.",
+     "a": "Пока́! До за́втра!",
+     "alt": [
+      "До за́втра!",
+      "До за́втра, Са́ша!",
+      "Пока́, Са́ша! До за́втра!",
+      "Пока́, до за́втра!",
+      "До за́втра, пока́!",
+      "Хорошо́, до за́втра!",
+      "Пока́, Са́ша!",
+      "До встре́чи!",
+      "Пока́! До встре́чи!"
+     ],
+     "keys": [
+      "завтра|пока|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "O'zingiz haqingizda gapiring: qayerda yashaysiz, qaysi tillarda gapirasiz, nima qilasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingiz va kasbingizni ayting",
+   "Shu yerda yashashingizni va ishlashingizni ayting",
+   "Uyda va ishda qaysi tilda gapirishingizni ayting",
+   "Rus tilini o'rganayotganingizni, qanday tushunishingiz va gapirishingizni ayting",
+   "Nimani tez-tez, nimani kamdan-kam qilishingizni ayting",
+   "Suhbatdoshdan ham so'rang"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик. Я живу́ и рабо́таю здесь. До́ма мы говори́м по-узбе́кски. Я учу́ ру́сский язы́к. Я хорошо́ понима́ю по-ру́сски. Говорю́ немно́го. Я ча́сто пишу́ по-англи́йски. Я ре́дко гото́влю. Я не курю́. А вы? Вы говори́те по-узбе́кски?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam. Men analitikman. Shu yerda yashayman va ishlayman. Uyda o'zbekcha gapiramiz. Rus tilini o'rganyapman. Ruschani yaxshi tushunaman. Ozgina gapiraman. Tez-tez inglizcha yozaman. Kamdan-kam ovqat qilaman. Chekmayman. Siz-chi? O'zbekcha gapirasizmi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Gapirish haqida по-ру́сски, o'rganish haqida ру́сский язы́к dedingizmi?",
+   "“Men” shakllari to'g'rimi? Пишу́, живу́, гото́влю.",
+   "“Biz” bilan говори́м dedingizmi, говоре́м emasmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "О́льга, вы ___ по-англи́йски?",
+   "opts": [
+    "говоре́те",
+    "говори́шь",
+    "говори́те",
+    "говоря́т"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Вы bilan -ите: говори́те."
+  },
+  {
+   "q": "“Ular ruscha gapiradi” qanday bo'ladi?",
+   "opts": [
+    "Они́ говоря́т по-ру́сски.",
+    "Они́ говорю́т по-ру́сски.",
+    "Они́ говори́т по-ру́сски.",
+    "Они́ говори́м по-ру́сски."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "2-guruhda “ular” shakli -ят."
+  },
+  {
+   "q": "Мы ре́дко ___.",
+   "opts": [
+    "звоне́м",
+    "звони́т",
+    "звоня́м",
+    "звони́м"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Мы bilan -им: звони́м."
+  },
+  {
+   "q": "Qaysi qatorda hamma fe'l 2-guruhdan?",
+   "opts": [
+    "говори́т, чита́ет, ку́рит",
+    "говори́т, по́мнит, ку́рит",
+    "зна́ет, по́мнит, у́чит",
+    "ду́мает, звони́т, смо́трит"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "2-guruhda он shakli -ит, 1-guruhda -ет."
+  },
+  {
+   "q": "Са́ша, что ты ___?",
+   "opts": [
+    "смо́трешь",
+    "смо́трите",
+    "смо́тришь",
+    "смотрю́"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Ты bilan -ишь: смо́тришь."
+  },
+  {
+   "q": "Qaysi birida urg'u to'g'ri?",
+   "opts": [
+    "он звони́т",
+    "он зво́нит",
+    "он смотри́т",
+    "он кури́т"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Звони́т da urg'u oxirida, смо́трит va ку́рит da boshida."
+  },
+  {
+   "q": "Они́ ___ ру́сский язы́к.",
+   "opts": [
+    "у́чит",
+    "у́чют",
+    "у́чят",
+    "у́чат"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "“Ч” dan keyin я emas, а yoziladi: у́чат."
+  },
+  {
+   "q": "Sizga sigaret taklif qilishdi. Chekmasligingizni ayting.",
+   "opts": [
+    "Спаси́бо, я нет курю́.",
+    "Спаси́бо, я не курю́.",
+    "Спаси́бо, я не ку́рит.",
+    "Спаси́бо, не я курю́."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Не fe'ldan oldin turadi, я bilan курю́."
+  },
+  {
+   "q": "Я не ___ докуме́нт.",
+   "opts": [
+    "ви́дю",
+    "ви́дишь",
+    "ви́жю",
+    "ви́жу"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Я bilan “ж” va -у: ви́жу."
+  },
+  {
+   "q": "“Kechki ovqat tayyorlayapman” qanday bo'ladi?",
+   "opts": [
+    "Я гото́влю у́жин.",
+    "Я гото́вю у́жин.",
+    "Я гото́вит у́жин.",
+    "Я гото́вишь у́жин."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Я bilan “л” qo'shiladi: гото́влю."
+  },
+  {
+   "q": "Тиму́р, ты хорошо́ ___?",
+   "opts": [
+    "ви́жешь",
+    "ви́дешь",
+    "ви́дишь",
+    "ви́дит"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "“Ж” faqat я shaklida, ты bilan ви́дишь."
+  },
+  {
+   "q": "Do'stingiz televizor oldida o'tirib film ko'ryapti. U haqda nima deysiz?",
+   "opts": [
+    "Он пи́шет фильм.",
+    "Он смо́трит фильм.",
+    "Он смотрю́ фильм.",
+    "Он гото́вит фильм."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Film ataylab ko'riladi: смо́трит."
+  },
+  {
+   "q": "Я ___ письмо́.",
+   "opts": [
+    "писа́ю",
+    "пи́шем",
+    "писа́ет",
+    "пишу́"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Писа́ть, lekin я пишу́."
+  },
+  {
+   "q": "О́льга, где вы ___?",
+   "opts": [
+    "живёшь",
+    "живу́т",
+    "живёте",
+    "живи́те"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Вы bilan живёте."
+  },
+  {
+   "q": "“Men ruscha gapiraman” qanday bo'ladi?",
+   "opts": [
+    "Я говорю́ ру́сский.",
+    "Я говорю́ по-ру́сски.",
+    "Я говорю́ ру́сски.",
+    "Я говорю́ по-ру́сский."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Qaysi tilda gapirish: по-ру́сски."
+  },
+  {
+   "q": "Til kursiga boryapsiz. Nima o'rganayotganingizni ayting.",
+   "opts": [
+    "Я учу́ ру́сский язы́к.",
+    "Я учу́ по-ру́сский.",
+    "Я учу́ ру́сски.",
+    "Я учу́ по-ру́сски язы́к."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "O'rganish: учу́ ру́сский язы́к."
+  },
+  {
+   "q": "Вы говори́те по-ру́сски? Siz ozgina gapirasiz. Javob bering.",
+   "opts": [
+    "Да, гро́мко.",
+    "Да, ре́дко.",
+    "Нет, спаси́бо.",
+    "Да, немно́го."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Немно́го = ozgina."
+  },
+  {
+   "q": "Oldingi dars. Они́ ___ здесь.",
+   "opts": [
+    "рабо́таят",
+    "рабо́тают",
+    "рабо́тает",
+    "рабо́таем"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Рабо́тать 1-guruhda: они́ -ют."
+  },
+  {
+   "q": "Oldingi dars. О́льга, что вы ___?",
+   "opts": [
+    "де́лаете",
+    "де́лаите",
+    "де́лаешь",
+    "де́лают"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "1-guruhda вы bilan -ете: де́лаете."
+  },
+  {
+   "q": "Oldingi dars. “Men bilmayman.”",
+   "opts": [
+    "Я нет зна́ю.",
+    "Я не зна́ет.",
+    "Я не зна́ю.",
+    "Не я зна́ю."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Не fe'ldan oldin, я bilan зна́ю."
+  }
+ ]
+}
