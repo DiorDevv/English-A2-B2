@@ -219,8 +219,8 @@ span.ru-w .ru-st{color:inherit}
 .ru-toc li button:hover{color:var(--c-text)}
 .ru-toc li button:focus-visible{outline-offset:-2px}
 .ru-toc [aria-current]{border-color:var(--c-accent-text)!important;color:var(--c-accent-text)!important;font-weight:600}
-.ru-th-s{padding-top:60px;font-size:19px;line-height:1.65}
-.ru-th-s+.ru-th-s{margin-top:60px;border-top:1px solid var(--c-line)}
+.ru-th-s{padding-top:44px;font-size:19px;line-height:1.65}
+:is(.ru-th-s,.ru-warm)+.ru-th-s{margin-top:44px;border-top:1px solid var(--c-line)}
 .ru-th-s h2{font-size:clamp(25px,2.5vw,32px);line-height:1.2}
 .ru-th-s h3{margin-top:32px;font-size:20px;font-stretch:108%;line-height:1.3}
 .ru-th-s>*+*{margin-top:18px}
@@ -239,13 +239,56 @@ ol.ru-th-l{list-style:decimal}
 .ru-th-s .ru-tb th .ic{width:15px;height:15px;margin-right:5px;vertical-align:-2px;stroke-width:2.2}
 .ru-th-s .ru-tb .is-bad,.ru-th-s .ru-tb .is-bad .ru-st{color:var(--c-bad)}
 .ru-th-s .ru-tb th.is-bad{white-space:nowrap}
+.ru-th-s .ru-tb td{font-weight:450}
+.ru-th-s .ru-tb :is(.is-ru,.is-good){color:var(--c-text);font-weight:550}
+.ru-tb td>.ic{display:none}
+/* O'qilishi: matn ostidagi kichik lotincha qator va uni yoqadigan tugma */
+.ru-oq{display:block;color:var(--c-accent-text);font-size:var(--fs-s);font-weight:450;line-height:1.35;letter-spacing:.005em}
+.ru-oq-b{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:8px 0;border:0;background:none;color:var(--c-text-2);font-size:var(--fs-s);font-weight:500;white-space:nowrap}
+.ru-oq-b::before{content:"";flex:none;width:34px;height:20px;border-radius:var(--r-full);background:radial-gradient(circle at 10px 50%,var(--c-bg) 6.5px,transparent 7px) var(--c-text-3)}
+.ru-oq-b[aria-pressed=true]{color:var(--c-text)}
+.ru-oq-b[aria-pressed=true]::before{background:radial-gradient(circle at 24px 50%,var(--c-bg) 6.5px,transparent 7px) var(--c-accent-text)}
+.ru-w-h .ru-oq{flex:0 0 100%;margin-top:-6px}
+.ru-toc .ru-oq-b{margin:14px 0 0 18px}
+.ru-oq-b+.ru-words{margin-top:10px}
+/* Oldingi darsdan */
+.ru-warm{padding-top:44px;font-size:19px}
+.ru-warm h2{font-size:clamp(25px,2.5vw,32px);line-height:1.2}
+.ru-warm .ru-sub{margin-top:8px}
+.ru-warm ul{margin-top:12px}
+.ru-warm li{border-bottom:1px solid var(--c-line)}
+.ru-warm-q{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 0;border:0;background:none;color:var(--c-text);font-size:inherit;line-height:1.35;text-align:left}
+.ru-warm-q::after{content:"";flex:none;width:8px;height:8px;margin:-4px 5px 0 auto;border:solid var(--c-text-2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.ru-warm-q[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+.ru-warm-q:hover{color:var(--c-accent-text)}
+.ru-warm-q:focus-visible{outline-offset:-2px}
+.ru-warm-a:not([hidden]){display:flex;align-items:flex-start;gap:8px;padding-bottom:10px}
+.ru-warm-a .ru-say{margin:-8px 0 0 -12px}
+/* Daftar: ko'chirib yoziladigan bitta qator */
+.ru-daf{padding:14px 18px 15px;border-radius:var(--r-m);background:var(--c-accent-soft)}
+.ru-daf b{display:flex;align-items:center;gap:7px;color:var(--c-accent-text);font-size:var(--fs-s);font-weight:600;line-height:1.3}
+.ru-daf .ic{width:16px;height:16px}
+.ru-daf p{margin-top:4px;font-weight:550;line-height:1.45}
+/* Suhbat */
+.ru-dl-h{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--c-line-strong)}
+.ru-th-s .ru-dl-h h3{margin:0;padding-block:8px}
+.ru-dl-h .btn-text{flex:none;min-height:var(--tap);gap:8px;font-size:var(--fs-s)}
+.ru-dl-h .btn-text .ic{width:16px;height:16px}
+.ru-th-s .ru-dl .ru-ex{margin:0}
+.ru-th-s .ru-dl .ru-ex li{gap:8px;padding:9px 0 10px}
+.ru-dl .ru-say{margin-top:6px}
+.ru-dl .ru-who{line-height:1.3}
+.ru-dl .is-me .ru-who{color:var(--c-accent-text);font-weight:600}
+.ru-th-s .ru-dl li.is-now{margin-inline:-12px;padding-inline:12px;border-color:transparent;border-radius:var(--r-m);background:var(--c-surface-2)}
+.ru-dl-h .is-on .ic{display:none}
+.ru-dl-h .is-on::before{content:"";width:11px;height:11px;border-radius:2px;background:currentColor}
 /* Ixcham lug'at */
 .ru-g-tip{display:flex;align-items:center;gap:8px;color:var(--c-text-2);font-size:var(--fs-s)}
 .ru-g{columns:2;column-gap:36px}
 .ru-g-b{break-inside:avoid;padding-bottom:28px}
 .ru-th-s .ru-g h3{margin:0;padding-bottom:8px;border-bottom:1px solid var(--c-line-strong);font-size:18px}
 .ru-g-i{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:6px 0;border:0;border-bottom:1px solid var(--c-line);background:none;color:var(--c-text);font-size:17px;line-height:1.3;text-align:left}
-.ru-g-i>[lang=ru]{font-weight:500}
+.ru-g-i [lang=ru]{font-weight:500}
 .ru-g-u{color:var(--c-text-2)}
 button.ru-g-i:hover{background:var(--c-surface)}
 button.ru-g-i:focus-visible{outline-offset:-2px}
@@ -536,14 +579,36 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-toc.is-open ol{display:block}
   .ru-toc li button{margin:0;padding:11px var(--gutter);border-left-width:3px;font-size:var(--fs-m)}
   html:has(.ru-th){scroll-padding-top:76px}
-  .ru-th-s{padding-top:44px}
-  .ru-th-s+.ru-th-s{margin-top:44px}
+  .ru-th-s,.ru-warm{padding-top:30px}
+  :is(.ru-th-s,.ru-warm)+.ru-th-s{margin-top:30px}
+  .ru-th .ru-toc{display:flex}
+  .ru-toc-b{flex:1;min-width:0}
+  .ru-toc .ru-oq-b{flex:none;margin:0;padding:0 var(--gutter) 0 14px;border-left:1px solid var(--c-line)}
   .ru-th .ru-act{position:static;margin:44px 0 0;padding:0 0 calc(28px + var(--sab));border:0}
   .ru-th .ru-act .btn{width:100%}
   .ru-th .ru-act.is-back{position:sticky;align-self:stretch;margin:auto calc(-1*var(--gutter)) 0;padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line)}
 }
 @media(max-width:760px){
-  .ru-th-s{font-size:18px;line-height:1.6}
+  .ru-th-s{font-size:17px;line-height:1.55}
+  .ru-warm{font-size:17px}
+  .ru-th-s>*+*{margin-top:12px}
+  .ru-th-s>h2+*{margin-top:12px}
+  .ru-th-s h3{margin-top:20px}
+  .ru-th-s>:is(.table-wrap,.note){margin-block:16px}
+  .ru-th-s .ru-ex{margin-top:8px}
+  .ru-th-s .ru-ex li{padding:8px 0}
+  .ru-th-s .ru-ex .ru-t{font-size:18px;line-height:1.4}
+  .ru-th-s .ru-tb td{padding-block:8px}
+  /* Xatolar jadvali: uch ustun sig'maydi, qatorlar ustma-ust */
+  .ru-th-s .is-err thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ru-th-s .is-err,.ru-th-s .is-err :is(tbody,tr,td){display:block}
+  .ru-th-s .is-err tr{padding:9px 0 10px 26px;border-bottom:1px solid var(--c-line)}
+  .ru-th-s .is-err tr:first-child{border-top:1px solid var(--c-line-strong)}
+  .ru-th-s .ru-tb.is-err td{padding:1px 0;border:0;font-size:17px}
+  .ru-th-s .ru-tb.is-err td:nth-child(3){color:var(--c-text-2);font-size:var(--fs-s)}
+  .ru-th-s .is-err td>.ic{display:inline-block;width:16px;height:16px;margin:0 10px 0 -26px;vertical-align:-3px;stroke-width:2.2}
+  .ru-th-s .is-err .is-good>.ic{color:var(--c-ok)}
+  .ru-daf{padding:11px 14px 12px}
   .ru-th-s .note{gap:12px;padding:16px;font-size:17px}
   .ru-g{columns:1}
   .ru-th-s .ru-tb :is(th,td){padding-right:12px;line-height:1.4}

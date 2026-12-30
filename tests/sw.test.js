@@ -79,6 +79,14 @@ describe('sw.js: darslar keshi', () => {
     await b.update(); expect([b.keys('eng-darslar'), b.all.has('eng-v34'), b.claimed]).toEqual([[at(99)], false, true]);
   });
 
+  it('yangi kurs darsi ("1.1") ham alohida keshga tushadi va yangilanishda saqlanadi', async () => {
+    const w = worker({ 'eng-v35': { [at('1.1')]: json('eski') } });
+    w.net['/data/ru/course.json'] = () => json({ stages: [{ lessons: [{ id: '1.1' }, { id: '1.2' }] }] });
+    await w.update(); w.net[at('1.2')] = () => json('yangi'); await w.get(at('1.2'));
+    expect(w.keys('eng-darslar')).toEqual([at('1.1'), at('1.2')]);
+    w.online = false; expect([await (await w.get(at('1.1'))).json(), await (await w.get(at('1.2'))).json()]).toEqual(['eski', 'yangi']);
+  });
+
   it("server xatosi va HTML javob saqlangan darsni buzmaydi; api va POST keshga tushmaydi", async () => {
     const w = worker({ 'eng-darslar': { [at(6)]: json('yaxshi') } });
     w.net[at(6)] = () => json('', 500); await w.get(at(6));

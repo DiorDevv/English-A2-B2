@@ -22,7 +22,7 @@ const obj=v=>isObj(v)?v:{};
 const int=(v,max,min=0)=>Number.isInteger(v)&&v>=min&&v<=max;
 const time=v=>int(v,T_MAX,1);
 const okKey=k=>typeof k==='string'&&/^[\p{L}\p{N} _.:#/-]{1,60}$/u.test(k)&&!['__proto__','constructor','prototype','skip'].includes(k); // 'skip': o'tkazib yuborish avval javob bo'lib yozilgan, endi e'tiborsiz
-const okId=k=>/^(?:0[ab]?|[1-9]\d?|100)$/.test(k);
+const okId=k=>/^(?:0[ab]?|[1-9]\d?|100|[1-9]\.[1-9])$/.test(k); // \"1.1\": yangi kurs, bosqich.dars
 const okDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
 const okAt=v=>int(v,9999)||okKey(v);
 const okAns=v=>Array.isArray(v)&&v.length>=3&&v.length<=5&&['1','2','3'].includes(v[0])&&time(v[1])&&int(v[2],1)&&(v.length<4||int(v[3],4))&&(v.length<5||okDay(v[4]));
@@ -254,7 +254,7 @@ function skip(id,on=true){
     l.x=[v,after(l.x&&l.x[1])];
   });
 }
-const outId=id=>/^0[ab]$/.test(id)?id:Number(id);
+const outId=id=>/^\d+$/.test(id)?Number(id):id;
 function summary(){
   const d=read().data,out={done:[],scores:{},days:{},xp:0};
   for(const[id,l]of Object.entries(d.lessons)){
@@ -263,7 +263,7 @@ function summary(){
     // XP saqlanmaydi, natijadan hisoblanadi: qayta ishlash yoki ikki qurilma uni ikki marta bermaydi
     out.xp+=Object.values(l.a||{}).filter(v=>v[2]&&!isDropped(v)).length*XP_ANSWER;
   }
-  out.done.sort((a,b)=>parseInt(a)-parseInt(b)||(String(a)<String(b)?-1:1));
+  out.done.sort((a,b)=>parseFloat(a)-parseFloat(b)||(String(a)<String(b)?-1:1));
   for(const[k,v]of Object.entries(d.days))out.days[k]=Object.values(v).reduce((n,x)=>n+x,0);
   return out;
 }
@@ -276,7 +276,7 @@ function recent(){
 function due(){
   const now=dayKey(),list=[];
   for(const[id,l]of Object.entries(read().data.lessons))for(const[key,v]of Object.entries(l.a||{}))if(v[4]&&v[4]<=now)list.push([v[4],outId(id),key]);
-  return list.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:parseInt(a[1])-parseInt(b[1])||(a[2]<b[2]?-1:1)).map(([,id,key])=>({id,key}));
+  return list.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:parseFloat(a[1])-parseFloat(b[1])||(a[2]<b[2]?-1:1)).map(([,id,key])=>({id,key}));
 }
 
 /* ── Qoralama ── draft(id,key) o'qiydi, draft(id,key,val) yozadi; '' yoki null o'chiradi */

@@ -2,11 +2,13 @@
 /* Rus tili darslari uchun tahririy hisobot (test emas: natija har doim 0, qarorni muharrir qiladi).
    node scripts/ru-lint.mjs          — hamma dars
    node scripts/ru-lint.mjs 3 0b     — faqat shu darslar (oldingi darslar baribir hisobga olinadi)
+   node scripts/ru-lint.mjs 1.1      — yangi kurs (kurs-yangi.json): faqat yangi darslar hisobga olinadi, eski kurs so'zlari emas
    a) ro'yxatda yo'q so'zlar  b) takror kiritilgan so'zlar  c) hali o'tilmagan grammatika
    d) har xil urg'u            e) to'g'ri javob o'rni taqsimoti */
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
-import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url), DIR = process.env.RU_DATA ? pathToFileURL(process.env.RU_DATA + '/') : new URL('data/ru/', ROOT);
 const box = { window: {} };
@@ -15,13 +17,15 @@ const R = box.window.RuCheck;
 const setOf = s => new Set(s.trim().split(/\s+/));
 
 /* Dars tartibi course.json dan (hamma daraja ketma-ket). Unda hali yo'q darslar (yozilayotgan daraja) oxirida, raqami bo'yicha */
-const listed = (() => { try { return JSON.parse(readFileSync(new URL('course.json', DIR), 'utf8')).stages.flatMap(s => s.lessons || []).map(l => String(l.id)); } catch (e) { console.log(`! course.json o'qilmadi: ${e.message}`); return ['0a', '0b']; } })();
-const order = [...listed, ...Array.from({ length: 99 }, (_, i) => String(i + 1)).filter(id => !listed.includes(id))];
+const isNew = id => /^\d\.\d$/.test(id), args = process.argv.slice(2).map(String), NEW = args.some(isNew), COURSE = NEW ? 'kurs-yangi.json' : 'course.json';
+const listed = (() => { try { return JSON.parse(readFileSync(new URL(COURSE, DIR), 'utf8')).stages.flatMap(s => s.lessons || []).map(l => String(l.id)); } catch (e) { console.log(`! ${COURSE} o'qilmadi: ${e.message}`); return NEW ? [] : ['0a', '0b']; } })();
+const order = [...listed, ...Array.from({ length: 99 }, (_, i) => NEW ? `${Math.floor(i / 9) + 1}.${i % 9 + 1}` : String(i + 1)).filter(id => !listed.includes(id))];
 const rank = id => order.indexOf(String(id));
-const lessons = readdirSync(DIR).filter(f => /^lesson-.+\.json$/.test(f)).flatMap(f => {
+const names = readdirSync(DIR).filter(f => /^lesson-.+\.json$/.test(f)), idOf = f => f.slice(7, -5);
+const lessons = names.filter(f => isNew(idOf(f)) === NEW).flatMap(f => {
   try { return [JSON.parse(readFileSync(new URL(f, DIR), 'utf8'))]; } catch (e) { console.log(`! ${f}: JSON o'qilmadi (${e.message})`); return []; }
 }).sort((a, b) => rank(a.id) - rank(b.id));
-const only = process.argv.slice(2).map(String);
+const only = args.filter(id => isNew(id) === NEW), other = args.length ? args.filter(id => isNew(id) !== NEW) : names.map(idOf).filter(isNew); // boshqa kursniki alohida yurgiziladi
 const chosen = lessons.filter(l => !only.length || only.includes(String(l.id)));
 
 /* ── Lug'at yordamchilari ── */
@@ -44,6 +48,14 @@ const PHRASES = [
   [25, 'в этом году'], [27, 'похож[аи]? на папу'], [28, 'с днем рождения'], [28, 'с новым годом'], [29, 'познакомьтесь'], [30, 'боюсь собаки'], [31, 'угощайтесь'], [32, 'счастливого пути'], [33, 'передо мной'],
   [34, 'выходите на следующей'], [35, 'заберу завтра'], [36, 'можно посмотреть квартиру'], [40, 'будьте как домаадв'], [43, 'хо(?:теть|чу|чешь|чет|тим|тите|тят) есть'], [45, 'расскажите о себе'],
 ];
+/* Yangi kursda tayyor ibora: qoidasi keyin o'tiladi (1.1 va 1.2) */
+const NEW_PHRASES = ['я не понимаю', 'понимаете', 'повторите', 'повтори', 'извини', 'еще раз', 'медленнее', 'одну минуту', 'что это значит', 'как это по русски', 'я плохо говорю по русски', '(?:как |а )?у (?:вас|тебя|меня)(?: все)?(?: дела| хорошо)?'];
+/* Yangi kursda qoida qaysi darsda ochiladi (YANGI-REJA.md). Yo'q bo'lsa bu kursda o'tilmaydi */
+const NEW_FROM = { 'мой/твой/наш': '1.4', "fe'l": '2.1', "2-tur fe'l (-ю -ишь -ит)": '2.2', "fe'lning -ть shakli": '4.1', 'в/на + -е (-da)': '3.1', 'меня/тебя/... (-ni)': '4.3', 'хочу́/могу́/мо́жно': '4.1', 'э́тот/э́та': '3.3',
+  "у меня́ (bor/yo'q)": '3.2', 'нет + -а/-ы': '5.2', 'son + ot': '5.1', "o'tgan zamon (-л)": '6.2', 'иду́/куда́': '7.1', 'е́хать/е́здить/ходи́ть': '7.1', 'из/от/без/мно́го + shakl': '5.2', 'бу́ду': '6.3', "tugallangan o'tgan zamon (сде́лал)": '6.4',
+  'сде́лаю/куплю́': '6.4', 'buyruq (да́йте)': '7.3', 'мне/ему́ (-ga), ну́жно': '4.2', 'с + -ом/-ой (bilan)': '7.4', 'потому́ что/поэ́тому': '8.2', 'kun nomi (в сре́ду)': '6.1', 'в/на + -у (-ga)': '7.1', '-у/-ю (-ni)': '4.3' };
+const opensAt = (from, name) => !NEW ? rank(from) : name in NEW_FROM ? rank(NEW_FROM[name]) : Infinity;
+const opensIn = (from, name) => !NEW ? `${from}-dars` : name in NEW_FROM ? `${NEW_FROM[name]}-dars` : "bu kursda yo'q";
 /* O'zagi o'zgaradigan so'zlar: qaysi lug'at so'ziga tegishli */
 const ODD = Object.entries({
   'дети детей детям детьми детях': 'ребенок', 'люди людей людям людьми людях': 'человек', 'друзья друзей друзьям друзьями': 'друг', 'иду идешь идет идем идете идут шел шла шли': 'идти', 'еду едешь едет едем едете едут': 'ехать',
@@ -84,6 +96,7 @@ const theoryBlocks = l => (l.theory?.sections || []).flatMap((x, i) => (x.blocks
 function russian(l) {
   const out = [], put = (at, s) => { if (typeof s === 'string' && /[а-яё]/i.test(s)) out.push({ at, s: R.clean(s).normalize('NFC') }); };
   const right = (at, q) => { const o = q.opts?.[q.a]; if (typeof o === 'string') put(at, /_{2,}/.test(q.q) ? q.q.replace(/_{2,}/, o) : o); };
+  (l.theory?.warm || []).forEach(x => put('nazariya.oldingi', x.ru));
   (l.intro?.lines || []).forEach((x, i) => put(`kirish.${i + 1}`, x.ru));
   (l.rules || []).forEach((r, i) => {
     const at = `qoida.${i + 1}`;
@@ -93,7 +106,8 @@ function russian(l) {
   });
   /* Nazariya: misol va jadval. Izoh matnidagi xato namunalar va jadvalning "Xato" ustuni olinmaydi */
   theoryBlocks(l).forEach(({ at, b }) => {
-    (b.ex || []).forEach(x => put(at, x.ru));
+    (b.ex || []).forEach(x => put(at, x.ru)); (b.dialog || []).forEach(x => put(at + '.suhbat', x.ru));
+    if (b.daftar) b.daftar.split(/[|=]/).forEach(x => put(at + '.daftar', x));
     (b.groups || []).forEach(g => (g.items || []).forEach(x => put(at + '.lugat', x[0])));
     const bad = (b.table?.head || []).map(h => /xato|noto'g'ri/i.test(h));
     (b.table?.rows || []).forEach(row => row.forEach((c, i) => { if (!bad[i]) put(at + '.jadval', c); }));
@@ -108,7 +122,7 @@ function russian(l) {
   return out;
 }
 /* Gaplarga bo'linadi, ruxsat etilgan iboralar olib tashlanadi */
-const phraseRe = PHRASES.map(([from, p]) => [from ? rank(from) : 0, new RegExp(`(?<=^| )${p}(?= |$)`, 'g')]);
+const phraseRe = (NEW ? [...PHRASES.filter(([from]) => from <= 24), ...NEW_PHRASES.map(p => [0, p])] : PHRASES).map(([from, p]) => [from && !NEW ? rank(from) : 0, new RegExp(`(?<=^| )${p}(?= |$)`, 'g')]);
 function sentences(l) {
   const n = rank(l.id);
   return russian(l).flatMap(({ at, s }) => s.split(/[.!?…;:→/()«»“”"\n]+|\s[—–=]\s/).filter(x => /[а-яё]/i.test(x)).map(raw => {
@@ -234,7 +248,7 @@ const B1_RULES = [
 const LATER = [...A2_RULES.map(r => [24, ...r]), ...B1_RULES.map(r => [48, ...r])]; // birinchisi: shu darsgacha uchragan shakl istisno
 const laterForms = (t, names = new Set(), n = Infinity) => LATER.filter(([base]) => n > rank(base)).flatMap(([, from, name, re, sure, mode]) => (t.match(re) || [])
   .filter(m => (!sure || sure(m)) && !names.has(m) && !NAMES.has(m)).map(m => [from, name, m, mode === 'lemma' ? stem(m) : mode === 'strict' ? '' : m, mode === 'passive']));
-const A1_END = rank(24), BASE = new Map(LATER.map(([base, , name]) => [name, rank(base)])), SEEN = new Set(); // SEEN: A2 qoidasi uchun A1 da, B1 qoidasi uchun A1-A2 da uchragan
+const A1_END = NEW ? Infinity : rank(24), BASE = new Map(LATER.map(([base, , name]) => [name, rank(base)])), SEEN = new Set(); // SEEN: A2 qoidasi uchun A1 da, B1 qoidasi uchun A1-A2 da uchragan
 if (lessons.some(l => rank(l.id) > A1_END)) lessons.forEach(l => sentences(l).forEach(({ t, names }) => laterForms(t, names).forEach(([, name, , key]) => { if (rank(l.id) <= BASE.get(name)) SEEN.add(name + key); })));
 const ACTIVE = /\.say$|^(zanjir|ozim|suhbat|nutq)/; // o'quvchi o'zi aytadigan joy: kitobiy shakl 63-darsdan keyin ham bo'lmaydi
 /* -у/-ю: so'z bosh shakli -а/-я bo'lgan tanish ot bo'lsagina tushum sanaladi */
@@ -286,6 +300,8 @@ for (const l of lessons) {
     const cells = row.map(wordsOf).filter(c => c.length === 1).flat();
     if (cells.length > 1 && known.has(cells[0])) cells.forEach(c => known.add(c));
   }));
+  /* Yangi darsda jadvaldagi va lug'atdagi tayyor iboralar ham o'rgatilgan hisoblanadi */
+  if (NEW) russian(l).filter(x => /^nazariya.*(?:jadval|lugat)$/.test(x.at)).forEach(x => known.add(x.s));
   const missingBefore = n - previous - 1;
   previous = n;
   if (!show) continue;
@@ -300,10 +316,10 @@ for (const l of lessons) {
     });
     if (l.id === '0a') continue; // alifbo darsida faqat alohida so'zlar o'qiladi
     const hits = accusative(t);
-    for (const [from, name, re, sure] of RULES) if (n < rank(from)) for (const m of t.match(re) || []) if (!sure || sure(m)) hits.push([from, name, m]);
+    for (const [from, name, re, sure] of RULES) if (n < opensAt(from, name)) for (const m of t.match(re) || []) if (!sure || sure(m)) hits.push([from, name, m]);
     if (n > A1_END) for (const [from, name, m, key, passive] of laterForms(t, names, n)) if (!key || (!SEEN.has(name + key) && !given.has(name + key))) hits.push([from, name, m, passive && ACTIVE.test(at)]);
-    for (const [from, name, m, always] of hits) if (always || n < rank(from)) {
-      const key = `${name} — ${from}-dars`, e = early.get(key) || early.set(key, []).get(key);
+    for (const [from, name, m, always] of hits) if (always || n < opensAt(from, name)) {
+      const key = `${name} — ${opensIn(from, name)}`, e = early.get(key) || early.set(key, []).get(key);
       if (!e.some(x => x.m === m)) e.push({ m, at });
     }
   }
@@ -332,3 +348,4 @@ for (const l of lessons) {
   lines.splice(start, 0, `\n${l.id}-dars  ${R.plain(l.title)}  (yangi so'z: ${(l.words || []).length})${missingBefore > 0 ? `  [oldingi ${missingBefore} ta dars fayli yo'q: a) bo'limida ortiqcha signal bo'ladi]` : ''}${clear ? '  toza' : ''}`);
 }
 console.log(lines.join('\n').trim() || 'Dars fayli topilmadi');
+if (other.length) console.log(execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...other], { encoding: 'utf8' }));

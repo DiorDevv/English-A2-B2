@@ -106,6 +106,17 @@ describe('dars holati', () => {
     expect(d.run('({}).x')).toBeUndefined();
   });
 
+  it('yangi kurs darslari ("1.1"): satr bo\'lib qoladi, eski raqamlilar yonida, boshqa qurilmaga o\'tadi', async () => {
+    const s = ruServer(), a = await device(s);
+    a.ru.finish(6, 90); a.ru.finish('0a', 90); a.ru.finish('2.1', 85); a.ru.finish('1.2', 90); a.ru.setStep('1.1', 'mashq', 2); a.ru.answer('1.1', 'test.0', '2'); a.ru.answer('1.3', 'test.0', '2');
+    expect(a.json(a.ru.summary().done)).toEqual(['0a', '1.2', '2.1', 6]);
+    expect(a.json(a.ru.lesson('1.1'))).toMatchObject({ step: 'mashq', at: 2 });
+    for (const id of ['1.0', '0.1', '1.10', '1.', '.1', 1.15]) { a.ru.finish(id, 90); expect([id, a.ru.lesson(id)?.done || false]).toEqual([id, false]); }
+    await a.wait(60 * SEC);
+    expect(Object.keys(s.data.lessons).sort()).toEqual(['0a', '1.1', '1.2', '1.3', '2.1', '6']);
+    const b = await device(s, { now: START + 2 * DAY }); await b.ru.pull();
+    expect([b.json(b.ru.summary().done), b.json(b.ru.due()).map(x => x.id)]).toEqual([['0a', '1.2', '2.1', 6], ['1.1', '1.3']]);
+  });
   it('XP faqat birinchi to\'g\'ri javob va birinchi tugatish uchun, ingliz XP siga tegmaydi', async () => {
     const d = await device(ruServer(), { storage: { eng_xp: '33', eng_done: '[1]' } });
     d.ru.answer(6, 'a', '2'); expect(d.ru.summary().xp).toBe(0);

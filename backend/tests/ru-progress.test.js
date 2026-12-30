@@ -91,7 +91,7 @@ describe('/ru/progress', () => {
   const lesson = l => ({ lessons: { 6: l } }), ans = a => lesson({ a: { k: a } });
   it.each([
     ['data yo\'q', undefined], ['null', null], ['massiv', []], ['satr', 'x'], ['noma\'lum maydon', { xp: 5 }],
-    ['dars 101', { lessons: { 101: {} } }], ['dars -1', { lessons: { '-1': {} } }], ['dars 01', { lessons: { '01': {} } }], ['dars nomi', { lessons: { x: {} } }],
+    ['dars 101', { lessons: { 101: {} } }], ['dars -1', { lessons: { '-1': {} } }], ['dars 01', { lessons: { '01': {} } }], ['dars nomi', { lessons: { x: {} } }], ['dars 1.0', { lessons: { '1.0': {} } }], ['dars 0.1', { lessons: { '0.1': {} } }], ['dars 1.10', { lessons: { '1.10': {} } }], ['dars 1.1a', { lessons: { '1.1a': {} } }],
     ['darsda noma\'lum maydon', lesson({ z: 1 })], ['javob qiymati', ans(['4', T, 1])], ['javob vaqti', ans(['1', 'x', 1])], ['javob uzunligi', ans(['1', T, 1, 0, '2026-12-30', 1])],
     ['takror kuni', ans(['2', T, 0, 0, 'ertaga'])], ['ball 101', lesson({ b: [101, T] })], ['o\'tkazish qiymati', lesson({ x: [2, T] })], ['o\'tkazish vaqti', lesson({ x: [1] })], ['bosqich', lesson({ s: ['<b>', 0, T] })],
     ['kalitda nol belgi', lesson({ a: { 'a\u0000': ['1', T, 1] } })], ['kun', { days: { bugun: { a: 1 } } }], ['kun soni', { days: { '2026-12-29': { a: -1 } } }], ['resetAt', { resetAt: 'x' }],
@@ -117,6 +117,15 @@ describe('/ru/progress', () => {
     const a = Object.fromEntries(Array.from({ length: 120 }, (_, i) => [`mashq.${i % 8}.${i}`, ['3', T, 1, 2, '2026-12-30']]));
     const lessons = Object.fromEntries(['0a', '0b', ...Array.from({ length: 80 }, (_, i) => i + 1)].map(id => [id, { s: ['natija', 0, T], a, b: [90, T], f: [90, T], k: [90, T] }]));
     expect((await post({ data: { lessons }, rev: 0 })).body).toEqual({ rev: 1 });
+  });
+
+  it('yangi kurs darslari ("1.1".."8.5") eski natijalar yonida saqlanadi va qaytadi', async () => {
+    const some = n => ({ s: ['natija', 0, T], a: Object.fromEntries(Array.from({ length: n }, (_, i) => [`mashq.${i % 8}.${i}`, ['3', T, 1, 2, '2026-12-30']])), f: [85, T] });
+    const fresh = [5, 4, 5, 5, 4, 5, 6, 5].flatMap((n, i) => Array.from({ length: n }, (_, k) => `${i + 1}.${k + 1}`));
+    const lessons = Object.fromEntries([...['0a', '0b', ...Array.from({ length: 68 }, (_, i) => i + 1)].map(id => [id, some(95)]), ...fresh.map(id => [id, some(85)])]);
+    expect(fresh).toHaveLength(39);
+    expect((await post({ data: { lessons }, rev: 0 })).body).toEqual({ rev: 1 });
+    expect((await get()).body.data.lessons).toEqual(lessons);
   });
 
   it('chegaradan katta natija 400', async () => {

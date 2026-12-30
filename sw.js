@@ -2,7 +2,7 @@ const CACHE='eng-v36';
 /* Ochilgan darslar versiyadan qat'i nazar shu yerda: yangilanishda oflayn nusxasi yo'qolmaydi. Har dars bitta nusxa (kalit: ?siz manzil),
    tarmoqdan olinganda yangilanadi. O'chirilgan dars: 404 da yoki activate'da course.json bo'yicha tozalanadi */
 const DARS='eng-darslar';
-const isLesson=path=>/^\/data\/(ru\/lesson-[\w-]+|lessons)\.json$/.test(path);
+const isLesson=path=>/^\/data\/(ru\/lesson-[\w.-]+|lessons)\.json$/.test(path);
 /* css/js manzillari sahifalardagidek ?v= bilan (scripts/bump-version.sh ikkalasini birga yangilaydi) */
 const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
@@ -22,7 +22,7 @@ const PRECACHE=[
   '/css/review.css?v=36','/js/storage-migrate.js?v=36','/js/review-view.js?v=36',
   // Rus tili kursi. Dars mazmuni (data/ru/lesson-*.json) bu yerda yo'q: ochilgan dars pastdagi fetch orqali keshga tushadi
   '/ru.html','/css/ru.css?v=36','/css/fonts/ll-cyr.woff2','/js/course.js?v=36',
-  '/js/ru/ru-check.js?v=36','/js/ru/ru-speech.js?v=36','/js/ru/ru-state.js?v=36','/js/ru/ru-lesson.js?v=36','/js/ru/ru-home.js?v=36','/js/ru/ru-app.js?v=36',
+  '/js/ru/ru-check.js?v=36','/js/ru/ru-speech.js?v=36','/js/ru/ru-state.js?v=36','/js/ru/ru-read.js?v=36','/js/ru/ru-lesson.js?v=36','/js/ru/ru-home.js?v=36','/js/ru/ru-app.js?v=36',
   '/data/ru/course.json',
   '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'
 ];

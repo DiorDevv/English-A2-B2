@@ -4,18 +4,24 @@
    d = bosqich qoralamasi (RuState.draft): joy (pos), yozilayotgan matn (v) va ochiq javob (cur). Sahifa yangilansa hammasi qaytadi.
    .ru-next ekranda bitta: Enter ham shuni bosadi.
    Qisqa yo'l: bitta qoida bitta sahifa, to'plamda 4 savol, mashqda asosiy savollar. Qolgan mashq savollari "Qo'shimcha mashq" (more): ixtiyoriy.
-   Yangi darsda (theory) Qoida o'rnida Nazariya: bitta uzun sahifa (docs/ru/NAZARIYA.md). theory yo'q darsda u umuman chiqmaydi.
+   Yangi darsda (theory) Qoida o'rnida Nazariya: bitta uzun sahifa (docs/ru/NAZARIYA.md, hajmi YANGI-DARS.md). theory yo'q darsda u umuman chiqmaydi.
    Javob kalitlari ru-app.js dagi takrorlash bilan bir xil (0 dan): kirish.<n>, qoida.<karta>.<n>, qoida.<karta>.s (o'zi aytgan gap), sozlar.<n>, mashq.<guruh>.<savol>,
    zanjir.<zanjir>.<qadam>, test.<n>. ozim.<n> va suhbat.<n> faqat '1' bo'ladi: ularni takrorlash ekrani so'ray olmaydi.
    Data'dagi belgilar: {qo'shimcha} → .ru-end, [bog'lovchi so'z] → .ru-prep; ovoz, solishtirish va aria'ga bare() orqali belgisiz o'tadi. */
 (function(){
 const STEPS=['kirish','nazariya','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
 const UNITS=[['Nazariya',['nazariya']],['Qoida',['kirish','qoida']],["So'zlar",['sozlar']],['Mashq',['mashq','zanjir']],['Gapirish',['ozim','suhbat','nutq']],['Test',['test','natija']]];
-/* 0a, 0b: harf va o'qish. Rod esa 2-darsda o'tiladi, undan oldin kartada ko'rinmaydi */
+/* 0a, 0b: harf va o'qish. Rod esa 2-darsda (yangi kursda 1.4) o'tiladi, undan oldin kartada ko'rinmaydi */
 const early=()=>/^0/.test(L.id);
-const rod=g=>+L.id>1||!'mfn'.includes(g)?GENDER[g]:'';
+const rod=g=>(isNew()?L.id>='1.4':+L.id>1)||!'mfn'.includes(g)?GENDER[g]:'';
 const GENDER={m:'erkak rod',f:'ayol rod',n:"o'rta rod",pl:"ko'plik",v:"fe'l"};
-const PASS=80;
+/* Yangi kurs darsi: "1.1" (bosqich.dars) */
+const isNew=()=>/^\d\.\d$/.test(L.id);
+/* O'tish: nazariyali, 20 savolli darsda 17/20, qolganlarida 80%. Matni ham shu yerdan */
+const NEED=17;
+const strict=()=>theory().length>0&&listOf('quiz').length===20;
+const pass=()=>strict()?NEED*5:80;
+const passText=()=>strict()?`O'tish uchun 20 tadan ${NEED} ta to'g'ri javob kerak`:`O'tish uchun ${pass()}% kerak`;
 let flow=STEPS; // shu darsda bor bosqichlar
 let root=null,L=null,opt={},step=null,scr=null,d=null,u={},caps='',offSpeech=null,run=0,kbOpen=false,mute=false,mic=null;
 
@@ -37,7 +43,7 @@ const flowOf=()=>STEPS.filter(x=>({kirish:()=>L.intro?.lines?.length,nazariya:()
 const units=()=>UNITS.map(([name,all])=>({name,list:all.filter(x=>flow.includes(x))})).filter(p=>p.list.length);
 const unitAt=x=>units().findIndex(p=>p.list.includes(x));
 const after=(x=step)=>flow[flow.indexOf(x)+1];
-const label=()=>/^\d+$/.test(L.id)&&+L.id?`${L.id}-dars.`:'Tayyorgarlik.';
+const label=()=>isNew()||/^\d+$/.test(L.id)&&+L.id?`${L.id}-dars.`:'Tayyorgarlik.';
 const cyr=s=>/[а-яё]/i.test(s);
 const onlyRu=s=>cyr(s)&&!/[a-z]/i.test(s);
 
@@ -194,7 +200,8 @@ function say(text,{slow=false,onend}={}){
   paint(true);
   RuSpeech.say(text,{slow,onend(r){if(my!==run)return;run++;paint(false);if(onend)onend(!r||r.ok!==false)}});
 }
-function hush(){run++;mic=null;RuSpeech.stop()}
+let talkOff=null; // ketma-ket o'qilayotgan suhbatni to'xtatadi
+function hush(){run++;mic=null;talkOff?.();RuSpeech.stop()}
 
 /* ── Bo'laklar ── */
 const btn=(label,act='next',cls='btn ru-next',attrs='',ic='')=>`<button type="button" class="${cls}" data-act="${act}" ${attrs}>${ic?icon(ic):''}${label}</button>`;
@@ -203,6 +210,11 @@ const second=(label,act,ic='')=>btn(label,act,'btn-2','',ic);
 const sayBtn=t=>RuSpeech.canSpeak()?`<button type="button" class="icon-btn ru-say" data-act="say" data-text="${esc(bare(t))}" aria-label="Tinglash: ${esc(plain(t))}">${icon('sound')}</button>`:'';
 const ru=(s,cls='')=>`<p class="ru-t ${cls}" lang="ru">${mk(s)}</p>`;
 const uz=s=>s?`<p class="ru-uz">${mix(s)}</p>`:'';
+/* O'qilishi (lotincha): js/ru/ru-read.js chiqaradi, dars faylida oq bo'lsa o'sha. Tanlov shu qurilmada saqlanadi, odatda o'chiq */
+const OQ=LS_PREFIX+'ruOq';
+let oqOn=false;try{oqOn=localStorage.getItem(OQ)==='1'}catch(e){/* xotira yopiq: tanlov faqat shu safar */}
+const oq=(s,own)=>{if(!oqOn||!window.RuRead)return'';const t=own||RuRead.read(String(s??''));return t?`<span class="ru-oq">${esc(t)}</span>`:''};
+const oqBtn=()=>window.RuRead?`<button type="button" class="ru-oq-b" data-act="oq" aria-pressed="${oqOn}">O'qilishi</button>`:'';
 const hint=t=>`<p class="ru-sub">${t}</p>`;
 const h1=(t,focus=true)=>`<h1 class="ru-h" tabindex="-1" ${focus?'data-focus':''}>${t}</h1>`;
 /* more: ikkinchi darajali amallar. Kompyuterda panelda tugmalar ostida, telefonda yopishqoq panelda emas, sahifa oxirida turadi */
@@ -331,7 +343,7 @@ function finishTest(){
   const Q=listOf('quiz');
   if(d.score!=null)return;
   d.score=pct(Q.filter((q,i)=>(d.a||{})[i]===q.a).length,Q.length);save();
-  if(d.score<PASS)return; // o'tmagan urinish darsni tugatmaydi
+  if(d.score<pass())return; // o'tmagan urinish darsni tugatmaydi
   RuState.finish(L.id,d.score);
   /* Dars tugadi: mashq qoralamalari kerak emas. Test (natija ekrani) va o'zi haqidagi hikoya qoladi */
   flow.forEach(s=>{if(!['ozim','test','natija'].includes(s))store(s,'')});
@@ -382,9 +394,11 @@ const goOn=()=>{const p=unitAt(after());return p===unitAt(step)?btn('Davom etish
 
 /* ── Bosqichlar ── */
 /* Nazariya bloklari: har obyektda bitta kalit */
-const examples=list=>`<ul class="ru-ex">${list.map(v=>`<li>${sayBtn(v.ru)}<div>${ru(v.ru)}${uz(v.uz)}</div></li>`).join('')}</ul>`;
+const examples=list=>`<ul class="ru-ex">${list.map(v=>`<li>${sayBtn(v.ru)}<div>${ru(v.ru)}${oq(v.ru,v.oq)}${uz(v.uz)}</div></li>`).join('')}</ul>`;
+/* Jadvalda faqat to'liq ruscha katak o'qiladi: "-а" kabi qo'shimcha va aralash matn emas */
+const oqCell=v=>/^\s*[-–]/.test(bare(v))?'':oq(v);
 /* bad: xato namunalar ustuni (faqat nazariyada) belgi va rang bilan ajraladi. Jadval ovozda aytilmaydi */
-const tableOf=(t,name,bad=-1)=>`<div class="table-wrap" tabindex="0" role="region" aria-label="${name}"><table class="table ru-tb">${t.head?`<thead><tr>${t.head.map((v,i)=>`<th scope="col"${i===bad?' class="is-bad"':''}>${i===bad?icon('x'):''}${mix(v)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>`<td${i===bad?' class="is-bad"':''}>${mix(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tableOf=(t,name,bad=-1)=>`<div class="table-wrap" tabindex="0" role="region" aria-label="${name}"><table class="table ru-tb${bad>=0?' is-err':''}">${t.head?`<thead><tr>${t.head.map((v,i)=>`<th scope="col"${i===bad?' class="is-bad"':''}>${i===bad?icon('x'):''}${mix(v)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i===bad?`<td class="is-bad">${icon('x')}${mix(v)}</td>`:bad>=0&&i===bad+1?`<td class="is-good">${icon('check')}${mix(v)}${onlyRu(bare(v))?oqCell(v):''}</td>`:onlyRu(bare(v))?`<td class="is-ru">${mix(v)}${oqCell(v)}</td>`:`<td>${mix(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const noteOf=(ic,cls,head,t)=>`<div class="note ${cls}">${icon(ic)}<div><p><strong>${head}</strong> ${mixTh(t)}</p></div></div>`;
 /* "-da", "-е" qator oxirida chiziqchadan bo'linmaydi */
 const mixTh=s=>mix(String(s??'').replace(/(^|[\s(“"«/])-(?=[^\s-])/g,'$1-\u2060'));
@@ -395,12 +409,19 @@ const BLOCKS={
   ex:(x,b)=>(b.title?`<h3>${mix(b.title)}</h3>`:'')+examples(x),
   /* Ixcham lug'at: butun qator bosiladi va eshitiladi */
   groups:x=>{
-    const can=RuSpeech.canSpeak(),pair=([r,u])=>`<span lang="ru">${mk(r)}</span><span class="ru-g-u">${mix(u)}</span>`;
+    const can=RuSpeech.canSpeak(),pair=([r,u])=>`<span><span lang="ru">${mk(r)}</span>${oq(r)}</span><span class="ru-g-u">${mix(u)}</span>`;
     return`${can?`<p class="ru-g-tip">${icon('sound')}So'zni bosing: eshitiladi</p>`:''}<div class="ru-g">${x.map(g=>`<div class="ru-g-b"><h3>${mix(g.title)}</h3><ul>${g.items.map(v=>`<li>${can?`<button type="button" class="ru-say ru-g-i" data-act="say" data-text="${esc(bare(v[0]))}">${pair(v)}</button>`:`<div class="ru-g-i">${pair(v)}</div>`}</li>`).join('')}</ul></div>`).join('')}</div>`;
   },
+  /* Suhbat: qatorma-qator, har gap va butun suhbat eshitiladi. "Siz" gaplari rang bilan ajraladi */
+  dialog:(x,b)=>`<div class="ru-dl"><div class="ru-dl-h">${b.title?`<h3>${mix(b.title)}</h3>`:''}${RuSpeech.canSpeak()?btn(`<span>Tinglash</span>${b.title?vh(`: ${esc(plain(b.title))}`):''}`,'dialog','btn-text','','play'):''}</div>
+    <ol class="ru-ex">${x.map(v=>`<li${v.who==='Siz'?' class="is-me"':''}>${sayBtn(v.ru)}<div><p class="ru-who">${mix(v.who)}</p>${ru(v.ru)}${oq(v.ru,v.oq)}${uz(v.uz)}</div></li>`).join('')}</ol></div>`,
+  daftar:x=>`<div class="ru-daf"><b>${icon('pen')}Daftar</b><p>${mixTh(x)}</p></div>`,
   warn:x=>noteOf('warn','is-warn','Tipik xato.',x),
   note:x=>noteOf('info','','Eslatma.',x)
 };
+/* Oldingi darsdan: o'zbekchasi ko'rinadi, ruschasi bosilganda ochiladi */
+const warmUp=(W,open)=>W.length?`<section class="ru-warm" aria-labelledby="ruWarm"><h2 id="ruWarm">Oldingi darsdan</h2><p class="ru-sub">Ruschasini ovoz chiqarib ayting, keyin bosib tekshiring.</p>
+  <ul>${W.map((v,i)=>`<li><button type="button" class="ru-warm-q" data-act="warm" data-i="${i}" aria-expanded="${!!open[i]}">${esc(v.uz)}</button><div class="ru-warm-a"${open[i]?'':' hidden'}>${sayBtn(v.ru)}<div>${ru(v.ru)}${oq(v.ru,v.oq)}</div></div></li>`).join('')}</ul></section>`:'';
 const block=(b,s)=>{const k=Object.keys(BLOCKS).find(k=>b[k]!=null);return k?BLOCKS[k](b[k],b,s):''};
 /* Nazariyadan qaytish tugmasi: qaysi bo'limga */
 const BACK={sozlar:"So'zlarga",mashq:'Mashqqa',zanjir:'Mashqqa',test:'Testga',natija:'Natijaga'};
@@ -436,8 +457,8 @@ nazariya(d){
   return{at:{name:'',num:'',part:(d.pos+1)/n},html:`<div class="ru-th"><div class="ru-th-top">${h1(opt.topic?esc(opt.topic):`<span lang="ru">${st(L.title)}</span>`)}${L.theory.lead?`<p class="ru-th-lead">${mix(L.theory.lead)}</p>`:''}
       ${RuSpeech.canSpeak()?'':`<div class="note">${icon('info')}<div><p>${esc(RuSpeech.voiceHelp())}</p></div></div>`}</div>
     <nav class="ru-toc${u.toc?' is-open':''}" aria-label="Mundarija"><button type="button" class="ru-toc-b" data-act="toc" aria-expanded="${!!u.toc}"><b>Mundarija</b><span class="ru-toc-now">${mix(S[d.pos].title)}</span></button>
-      <ol>${S.map((s,i)=>`<li><button type="button" data-act="sect" data-i="${i}"${i===d.pos?' aria-current="location"':''}>${mix(s.title)}</button></li>`).join('')}</ol></nav>
-    <div class="ru-th-b">${S.map((s,i)=>`<section class="ru-th-s" aria-labelledby="ruTh${i}"><h2 id="ruTh${i}" tabindex="-1">${mix(s.title)}</h2>${(s.blocks||[]).map(b=>block(b,s)).join('')}</section>`).join('')}</div>
+      <ol>${S.map((s,i)=>`<li><button type="button" data-act="sect" data-i="${i}"${i===d.pos?' aria-current="location"':''}>${mix(s.title)}</button></li>`).join('')}</ol>${oqBtn()}</nav>
+    <div class="ru-th-b">${warmUp(L.theory.warm||[],u.warm=u.warm||{})}${S.map((s,i)=>`<section class="ru-th-s" aria-labelledby="ruTh${i}"><h2 id="ruTh${i}" tabindex="-1">${mix(s.title)}</h2>${(s.blocks||[]).map(b=>block(b,s)).join('')}</section>`).join('')}</div>
     <div class="ru-act${back?' is-back':''}">${back?btn((BACK[back]||'Gapirishga')+' qaytish','ret'):btn(to==='sozlar'?"So'zlarga o'tish":isDrill(to)?'Mashqni boshlash':'Davom etish')}</div></div>`,
     ready(){
       window.addEventListener('scroll',onScroll,{passive:true});document.addEventListener('keydown',onEsc);
@@ -451,6 +472,14 @@ nazariya(d){
     },
     leave(){window.removeEventListener('scroll',onScroll);document.removeEventListener('keydown',onEsc);raf=-1;if(timer){clearTimeout(timer);timer=0;save()}},
     on:{next(){d.pos=d.y=0;save();next()},toc(){toc(!u.toc)},
+      warm(el){const on=u.warm[el.dataset.i]=!u.warm[el.dataset.i];el.setAttribute('aria-expanded',on);el.nextElementSibling.hidden=!on},
+      dialog(el){playDialog(el)},
+      /* Qatorlar qo'shiladi yoki yo'qoladi: o'qilayotgan qator joyida qoladi */
+      oq(){
+        const all=()=>$$('.ru-th-b :is(h2,h3,p,li,tr)'),k=all().findIndex(e=>e.getBoundingClientRect().bottom>edge()),y=all()[k]?.getBoundingClientRect().top;
+        shellActs.oq();
+        if(k>=0&&scrollY>0)window.scrollBy({top:all()[k].getBoundingClientRect().top-y,behavior:'instant'});
+      },
       sect(el){const i=+el.dataset.i;u.on=2;toc(false);seek(i,0,'auto');secs()[i].querySelector('h2').focus({preventScroll:true})},
       ret(){
         const q=d.q;delete d.ret;delete d.q;save();go(back);
@@ -515,8 +544,8 @@ sozlar(d){
   if(!set)return done("So'zlar tayyor",''); // faqat eski ekranda shu yerda to'xtaganlar uchun
   const ids=set.ids,n=ids.length,hard=d.hard,name=set.name?mix(set.name):`${si+1}-to'plam`,where=x=>at("To'plam",si,m,(si+x)/m);
   if(d.pos%100===0)return{at:where(0),html:split(`${h1(name)}${hint("Har so'zni va misolini ovoz chiqarib ayting. «Qiyin» deb belgilaganingiz savollarga birinchi tushadi.")}
-      <ul class="ru-words">${ids.map(i=>{const w=W[i],on=hard.includes(i);return `<li class="ru-w${on?' is-hard':''}"><div class="ru-w-h"><b class="ru-w-t" lang="ru">${st(w.ru)}</b>${sayBtn(w.ru)}${rod(w.g)?`<span class="badge ru-g is-${w.g}">${rod(w.g)}</span>`:''}</div>
-        <p class="ru-w-uz">${esc(w.uz)}</p>${w.form&&w.form!=='-'&&RuCheck.norm(bare(w.form))!==RuCheck.norm(w.ru)?`<p class="ru-w-f" lang="ru">${mk(w.form)}</p>`:''}${w.ex?`<div class="ru-w-x">${ru(w.ex.ru)}${uz(w.ex.uz)}${sayBtn(w.ex.ru)}</div>`:''}
+      ${oqBtn()}<ul class="ru-words">${ids.map(i=>{const w=W[i],on=hard.includes(i);return `<li class="ru-w${on?' is-hard':''}"><div class="ru-w-h"><b class="ru-w-t" lang="ru">${st(w.ru)}</b>${sayBtn(w.ru)}${rod(w.g)?`<span class="badge ru-g is-${w.g}">${rod(w.g)}</span>`:''}${oq(w.ru,w.oq)}</div>
+        <p class="ru-w-uz">${esc(w.uz)}</p>${w.form&&w.form!=='-'&&RuCheck.norm(bare(w.form))!==RuCheck.norm(w.ru)?`<p class="ru-w-f" lang="ru">${mk(w.form)}</p>`:''}${w.ex?`<div class="ru-w-x">${ru(w.ex.ru)}${oq(w.ex.ru,w.ex.oq)}${uz(w.ex.uz)}${sayBtn(w.ex.ru)}</div>`:''}
         <button type="button" class="ru-w-k" data-act="hard" data-i="${i}" aria-pressed="${on}">Qiyin${vh(`: <span lang="ru">${st(w.ru)}</span>`)}</button></li>`}).join('')}</ul>`,'',btn(`Mashq: ${Math.min(4,n)} savol`)),
     on:{hard(el){const i=+el.dataset.i;d.hard=hard.includes(i)?hard.filter(x=>x!==i):[...hard,i];save();draw(true)},next(){d.quiz=quizOf(ids,hard);d.r=[];to(d.pos+1)}}};
   const now=d.r.length<d.quiz.length?d.r.length:-1;
@@ -714,7 +743,7 @@ test(d){
   if(!q){finishTest();return{at:{name:'',num:'',part:1},html:split(h1('Test topshirilgan')+hint(`Ball: ${d.score}%.`),'',btn("Natijani ko'rish")+text('Testni qayta topshirish','retry')),on:{next(){next()},retry}}}
   const ok=c===q.a;
   return{at:at('',d.pos,n,Object.keys(A).length/n),html:split(`${h1(mix(q.q,c>=0&&q.opts[q.a]))}<div class="ru-q"></div>${opts(q.opts,{chosen:c,right:q.a})}`,
-    c<0?hint(`O'tish uchun ${PASS}% kerak.`):verdict(ok?'is-ok':'is-bad',ok?"To'g'ri":'Xato',`${ok?'':mineRow("To'g'ri",mix(q.opts[q.a]))}<p class="ru-why">${mix(q.why)}</p>`),
+    c<0?hint(passText()+'.'):verdict(ok?'is-ok':'is-bad',ok?"To'g'ri":'Xato',`${ok?'':mineRow("To'g'ri",mix(q.opts[q.a]))}<p class="ru-why">${mix(q.why)}</p>`),
     (c<0?'':btn(d.pos<n-1?'Keyingi savol':"Natijani ko'rish"))+(c<0||ok?'':thBtn(q))+(c<0||ok||!ruleOf(q)?'':text(`${ruleAt(q)+1}-qoidani ochish`,'rule'))),
     on:{pick(el){const v=+el.dataset.i;A[i]=v;mark(i,v===q.a?'1':'2');save();draw(true);live(v===q.a?"To'g'ri. "+q.why:`Xato. To'g'ri javob: ${q.opts[q.a]}. ${q.why}`);focusNext()},
       rule(){openRule(ruleAt(q))},
@@ -724,9 +753,9 @@ test(d){
 natija(){
   const t=load('test'),Q=listOf('quiz'),rec=RuState.lesson(L.id);
   if(t.score==null&&!rec.done)return{at:{name:'',num:'',part:0},html:split(h1('Natija testdan keyin chiqadi')+hint(`Avval ${Q.length} savollik testni topshiring.`),'',btn("Testga o'tish",'test')),on:{test(){go('test')}}};
-  const nx=opt.next?.(),score=t.score??rec.score,ok=score>=PASS,bad=Q.filter((q,i)=>t.a&&t.a[i]!=null&&t.a[i]!==q.a),weak=Object.values(rec.ans||{}).filter(v=>v==='2').length;
+  const nx=opt.next?.(),score=t.score??rec.score,ok=score>=pass(),bad=Q.filter((q,i)=>t.a&&t.a[i]!=null&&t.a[i]!==q.a),weak=Object.values(rec.ans||{}).filter(v=>v==='2').length;
   const up=nx?.level; // keyingi dars boshqa darajada: bu daraja tugadi
-  return{at:{name:'Natija',num:'',part:1},html:split(`<div class="ru-res ${ok?'is-ok':'is-bad'}"><p class="ru-score"><b class="num">${score}</b><span>%</span></p>${h1(ok?(up||opt.last?`${esc(L.level)} darajasining oxirgi darsi tugadi`:'Dars tugadi'):`O'tish uchun ${PASS}% kerak`)}</div>
+  return{at:{name:'Natija',num:'',part:1},html:split(`<div class="ru-res ${ok?'is-ok':'is-bad'}"><p class="ru-score"><b class="num">${score}</b><span>%</span></p>${h1(ok?(up||opt.last?`${isNew()?`${L.id[0]}-bosqichning`:`${esc(L.level)} darajasining`} oxirgi darsi tugadi`:'Dars tugadi'):passText())}${strict()?hint(`20 tadan ${Math.round(score/5)} ta to'g'ri`):''}</div>
     ${ok&&listOf('goals').length?`<div class="ru-q"></div><h2>Endi ayta olasiz</h2><ul class="ru-can">${listOf('goals').map(g=>`<li>${icon('check')}<span>${mix(g)}</span></li>`).join('')}</ul>`:''}
     ${bad.length?`<div class="ru-q"></div><h2>Testdagi xatolar</h2><ol class="ru-miss">${bad.map(q=>`<li><p class="ru-q">${mix(q.q,q.opts[q.a])}</p><p class="ru-t">${mix(q.opts[q.a])}</p><p class="ru-why">${mix(q.why)}</p>${ruleOf(q)?text(`${ruleAt(q)+1}-qoidani ochish`,'rule',`data-i="${ruleAt(q)}"`):thBtn(q,Q.indexOf(q))}</li>`).join('')}</ol>`:''}`,
     `<h2>Keyingi qadam</h2>${hint(ok?(weak?`${weak} ta savol ertaga takrorlashda chiqadi. Keyin hikoyangizni yana bir marta ayting.`:'Ertaga hikoyangizni qaramay yana bir marta ayting.'):"Xato ketgan qoidalarni o'qing, keyin testni qayta topshiring.")}`,
@@ -820,6 +849,19 @@ function next(){
   go(to);
 }
 
+/* Butun suhbat ketma-ket. Yana bosilsa yoki boshqa ovoz yoqilsa to'xtaydi */
+function playDialog(el){
+  const was=el.classList.contains('is-on');hush();if(was)return;
+  const rows=[...el.closest('.ru-dl').querySelectorAll('li')];let i=0;
+  const show=k=>{rows.forEach((r,n)=>r.classList.toggle('is-now',n===k));el.classList.toggle('is-on',k>=0);el.querySelector('span').textContent=k>=0?"To'xtatish":'Tinglash'};
+  const line=ok=>{ // aytilayotgan qator ekrandan chiqib ketmaydi
+    const b=ok&&el.isConnected&&rows[i]?.querySelector('.ru-say');
+    if(!b){talkOff?.();return}
+    rows[i].scrollIntoView?.({block:'nearest'});show(i++);say(b.dataset.text,{onend:line});
+  };
+  talkOff=()=>{talkOff=null;show(-1)};line(true);
+}
+
 const shellActs={
   exit(to){const f=opt.onExit;leaveStep();if(more)endMore();if(f)f(to==='next'?to:undefined);else location.hash='#bosh'},
   step(el){
@@ -835,7 +877,8 @@ const shellActs={
   theory(el){openTheory(+el.dataset.i,el.dataset.q===''?undefined:+el.dataset.q)},
   /* Qoidadan savollarga: birinchi savol ko'rinadi va fokus oladi */
   ask(){const li=$('.ru-check.is-now');li?.scrollIntoView?.({block:'start',behavior:'instant'});li?.querySelector('.ru-check-q').focus({preventScroll:true})},
-  say(el){if(el.classList.contains('is-on')){hush();el.classList.remove('is-on')}else say(el.dataset.text)},
+  oq(){oqOn=!oqOn;try{localStorage.setItem(OQ,oqOn?'1':'')}catch(e){/* xotira yopiq */}hush();draw(true)},
+  say(el){if(el.classList.contains('is-on')){hush();el.classList.remove('is-on')}else{hush();say(el.dataset.text)}},
   kb(el){
     const f=$('.ru-in');
     kbOpen=!kbOpen;$('#ruKb').hidden=!kbOpen;el.setAttribute('aria-expanded',kbOpen);

@@ -36,6 +36,22 @@ describe('ru-lint: A1 dan A2 ga', () => {
   });
 });
 
+describe('ru-lint: yangi kurs (1.1 ...)', () => {
+  it("tartib kurs-yangi.json dan; eski darsning so'zi tanish emas; jadvaldagi ibora tanish; qoida yangi rejadagi darsda ochiladi", () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ru-lint-')), put = (f, x) => writeFileSync(join(dir, f), JSON.stringify(x));
+    dirs.push(dir);
+    put('course.json', { stages: [{ lessons: [{ id: 24 }] }] });
+    put('kurs-yangi.json', { stages: [{ lessons: [{ id: '1.1' }, { id: '2.1' }, { id: '2.2' }] }] });
+    put('lesson-24.json', L24); put('lesson-1.1.json', lesson('1.1', word('гара́ж', 'Гара́ж.')));
+    put('lesson-2.1.json', { ...lesson('2.1', word('ковёр', 'Гара́ж, ковёр.')), theory: { warm: [{ uz: 'x', ru: 'Лимо́н.' }], sections: [{ title: 'x', blocks: [{ table: { head: ['a', 'b'], rows: [['Ви́лка', 'x']] } }, { dialog: [{ who: 'Siz', ru: 'Ви́лка. Я рабо́таю. Я говорю́.', uz: 'x' }] }, { daftar: 'ло́жка → qoshiq' }] }] } });
+    const run = (...a) => execFileSync(process.execPath, [LINT, ...a], { env: { ...process.env, RU_DATA: dir }, encoding: 'utf8' }), out = run('2.1');
+    expect(out).toMatch(/2\.1-dars/); expect(out).not.toMatch(/24-dars|вилка|гараж ×|— 2\.1-dars/);
+    expect(out).toMatch(/лимон ×1 {2}nazariya\.oldingi/); expect(out).toMatch(/ложка ×1 {2}nazariya\.1\.daftar/); expect(out).toMatch(/— 2\.2-dars: говорю/);
+    const all = run(); // raqamsiz: ikkala kurs ham
+    for (const id of ['24', '1\\.1', '2\\.1']) expect(all).toMatch(new RegExp(`\\n?${id}-dars`));
+  });
+});
+
 /* A2-DASTUR.md, B1-DASTUR.md: qoida qaysi darsda ochilsa, undan oldingi darsda ishlatilgani aytiladi, o'sha darsdan boshlab jim */
 describe('ru-lint: A2 va B1 grammatikasi', () => {
   const range = (a, n) => Array.from({ length: n }, (_, i) => a + i), levels = [['0a', '0b', ...range(1, 24)], range(25, 24), range(49, 20)];

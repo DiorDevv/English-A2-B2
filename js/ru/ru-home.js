@@ -9,6 +9,11 @@ const RuHome=(function(){
   const stagesOf=course=>(course&&course.stages)||[];
   const stageAt=(course,id)=>stagesOf(course).findIndex(s=>(s.lessons||[]).some(l=>same(l.id,id)));
   const label=id=>/^0[ab]$/.test(id)?'Tayyorgarlik darsi':`${id}-dars`;
+  /* Yangi kursda daraja o'rnida raqamli bosqich: id "1".."8", o'quvchiga "1-bosqich" */
+  const numbered=s=>/^\d+$/.test((s&&s.id)||'');
+  const stageName=(s,end='')=>numbered(s)?`${s.id}-bosqich${end}`:s.id+(end&&' '+end);
+  /* Faqat shu kursdagi darslar so'raladi: kurs almashsa eski dars savollari sonda qolib ketmaydi (natijasi o'chmaydi) */
+  const dueOf=course=>RuState.due().filter(d=>stageAt(course,d.id)>=0);
   /* "Ruscha o'qiy olaman": 0a va 0b tavsiya qilinmaydi, lekin ochiq qoladi. RuState.skip o'qish hisoblanmaydi:
      XP va kun qo'shilmaydi, tanlov boshqa qurilmaga ham o'tadi */
   const PREP=['0a','0b'];
@@ -39,7 +44,7 @@ const RuHome=(function(){
       const on=started(lesson.id);
       return{kind:'lesson',lesson,started:on,step:on?RuState.lesson(lesson.id).step||'kirish':'',half:open.find(l=>l!==lesson&&started(l.id))};
     }
-    const count=RuState.due().length;
+    const count=dueOf(course).length;
     if(count)return{kind:'review',count};
     return{kind:'wait',lesson:lessonsOf(course).filter(l=>l.ready).pop()};
   }
@@ -55,8 +60,8 @@ const RuHome=(function(){
     const from=levelAt(course),s=stagesOf(course)[from],at=a.lesson?stageAt(course,a.lesson.id):from;
     const done=complete(s,sum); // chala daraja: faqat pastroq darajada qolgan dars taklif qilinsa aytiladi
     if(a.kind==='lesson'?a.started||at===from||(!done&&at>from):!done)return'';
-    const text=done?`${s.id} darajasini tugatdingiz`:`${s.id} ning tayyor darslari tugadi`;
-    return a.kind!=='lesson'?text:`${text}. ${at>from?`Endi ${stagesOf(course)[at].id}`:`${stagesOf(course)[at].id} da qolgan dars`}: ${label(a.lesson.id)}`;
+    const text=done?(numbered(s)?stageName(s,'ni'):`${s.id} darajasini`)+' tugatdingiz':stageName(s,'ning')+' tayyor darslari tugadi';
+    return a.kind!=='lesson'?text:`${text}. ${at>from?`Endi ${stageName(stagesOf(course)[at])}`:stageName(stagesOf(course)[at],'da')+' qolgan dars'}: ${label(a.lesson.id)}`;
   }
 
   /* Dars nomi: o'zbekcha mavzu (topic) asosiy, ruscha nomi uning ostida. Mavzu yozilmagan bo'lsa ruscha nomi asosiy */
@@ -114,7 +119,7 @@ const RuHome=(function(){
   }
 
   function html(course,sum){
-    const a=next(course,sum),due=RuState.due().length,st=streak(sum&&sum.days);
+    const a=next(course,sum),due=dueOf(course).length,st=streak(sum&&sum.days);
     const stages=stagesOf(course),at=a.lesson?stageAt(course,a.lesson.id):levelAt(course),now=stages[at]||{lessons:[]},rest=stages.filter(s=>s!==now);
     const ahead=stages.slice(at+1).some(s=>(s.lessons||[]).some(l=>l.ready));
     return`<div class="ruh">
@@ -123,10 +128,10 @@ const RuHome=(function(){
         <div class="ruh-stat"><h2>Bugungi takrorlash</h2><p class="ruh-v">${due} <small>ta savol</small></p><p>${due?(a.kind==='review'?'Xatolar shu yerda tuzatiladi.':'<a href="#takror">Takrorlashni boshlash</a>'):'Hozircha takrorlaydigan savol yo\'q.'}</p></div>
         <div class="ruh-stat"><h2>Ketma-ket</h2><p class="ruh-v">${st.days} <small>kun</small></p><p>${st.today?'Bugun ham o\'qidingiz.':st.days?'Bugun ham o\'qisangiz, qator uzilmaydi.':'Bugun boshlasangiz, 1 kun bo\'ladi.'}</p></div>
       </section>
-      <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id||'A1')}: ${esc(now.title||'birinchi daraja')}</h2>
-        <p class="muted">Har darsdan keyin nima ayta olishingiz yozilgan. Tartib bilan o'tish tavsiya qilinadi, lekin istagan tayyor darsni ochishingiz mumkin.</p>
+      <section class="ruh-path" id="darslar"><h2 tabindex="-1">${esc(now.id?stageName(now):'A1')}: ${esc(now.title||'birinchi daraja')}</h2>
+        <p class="muted">Har darsdan keyin nima ayta olishingiz yozilgan. Tartib bilan o'tish tavsiya qilinadi, lekin istagan tayyor darsni ochishingiz mumkin.${numbered(now)?' Dars oxirida 20 savolli test bor: 17 ta to\'g\'ri javob bilan dars tugaydi.':''}</p>
         ${blocks(now,a,sum)}</section>
-      ${rest.length?`<section class="ruh-stages"><h2>${at>0?'Boshqa':'Keyingi'} darajalar</h2>${ahead?`<p class="muted">${esc(now.id)} ni bilsangiz, keyingi darajaning istagan tayyor darsidan boshlashingiz mumkin.</p>`:''}${rest.map(s=>level(s,a,sum)).join('')}</section>`:''}
+      ${rest.length?`<section class="ruh-stages"><h2>${at>0?'Boshqa':'Keyingi'} ${numbered(now)?'bosqich':'daraja'}lar</h2>${ahead?`<p class="muted">${esc(stageName(now,'ni'))} bilsangiz, keyingi ${numbered(now)?'bosqich':'daraja'}ning istagan tayyor darsidan boshlashingiz mumkin.</p>`:''}${rest.map(s=>level(s,a,sum)).join('')}</section>`:''}
     </div>`;
   }
 
@@ -138,5 +143,5 @@ const RuHome=(function(){
     el.innerHTML=out;el._ruHome=out;
     el.querySelectorAll('.ruh-level').forEach(d=>{d.open=open.includes(d.dataset.level)});
   }
-  return{render,next,after,skipPrep,streak,label,STEP_NAME,lessonsOf,stageAt};
+  return{render,next,after,skipPrep,streak,label,STEP_NAME,lessonsOf,stageAt,stageName,dueOf};
 })();

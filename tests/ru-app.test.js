@@ -124,7 +124,8 @@ describe('rus kursi: manzillar', () => {
       ['', { view: 'bosh' }], ['#bosh', { view: 'bosh' }], ['#darslar', { view: 'darslar' }], ['#takror', { view: 'takror' }],
       ['#dars-6', { view: 'dars', id: '6', step: null }], ['#dars-6/mashq', { view: 'dars', id: '6', step: 'mashq' }], ['#dars-0a/kirish', { view: 'dars', id: '0a', step: 'kirish' }],
       ['#dars-6/xyz', { view: 'dars', id: '6', step: null, redirect: '#dars-6' }], ['#dars-6/__proto__', { view: 'dars', id: '6', step: null, redirect: '#dars-6' }],
-      ['#dars-06', home], ['#dars-x', home], ['#lesson-3', home], ['#<img src=x>', home],
+      ['#dars-1.1', { view: 'dars', id: '1.1', step: null }], ['#dars-8.5/mashq', { view: 'dars', id: '8.5', step: 'mashq' }], ['#dars-1.1/xyz', { view: 'dars', id: '1.1', step: null, redirect: '#dars-1.1' }],
+      ['#dars-1.0', home], ['#dars-0.1', home], ['#dars-1.10', home], ['#dars-1.', home], ['#dars-1.1.1', home], ['#dars-06', home], ['#dars-x', home], ['#lesson-3', home], ['#<img src=x>', home],
     ]) expect(parse(h), h).toEqual(r);
   });
   it('kirmagan bo\'lsa login sahifasiga', async () => {
@@ -464,6 +465,51 @@ describe('haqiqiy course.json', () => {
       expect(bad, `${id}-dars`).toEqual([]);
     }
     expect(app.errors).toEqual([]);
+  });
+});
+
+/* kurs-yangi.json course.json o'rniga qo'yilganda: 8 bosqich, 39 dars, id "1.1" */
+describe('yangi kurs', () => {
+  const course = open => { const c = JSON.parse(readFile(new URL('../data/ru/kurs-yangi.json', import.meta.url), 'utf8')); c.stages.flatMap(s => s.lessons).forEach(l => { l.ready = open.includes(l.id); }); return c; };
+  const fresh = async (before = '', open = ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1']) => {
+    ready = null;
+    const s = ruServer(), plain = fs.readFileSync;
+    plain.mockImplementation((f, ...rest) => (String(f).endsWith('data/ru/course.json') ? JSON.stringify(course(open)) : readFile(f, ...rest)));
+    return openRu({ server: s, before: `var _f=fetch,asked=[];fetch=(u,o)=>{const m=/lesson-(.+)\\.json/.exec(u);if(m)asked.push(m[1]);return _f(m?'/data/ru/lesson-1.1.json':u,o)};${before}` });
+  };
+  it("bosh sahifa: bosqich so'zi bilan, test chegarasi aytiladi, 8 bosqich", async () => {
+    const app = await fresh();
+    expect([text(app, '.ruh-where'), text(app, '#darslar h2'), $(app, '.ruh-go .btn').getAttribute('href')]).toEqual(['1.1-dars, keyingi qadamingiz', "1-bosqich: Birinchi so'zlar", '#dars-1.1']);
+    expect(text(app, '#darslar .muted')).toContain("20 savolli test bor: 17 ta to'g'ri javob bilan dars tugaydi");
+    expect([text(app, '.ruh-stages h2'), text(app, '.ruh-stages .muted')]).toEqual(['Keyingi bosqichlar', '1-bosqichni bilsangiz, keyingi bosqichning istagan tayyor darsidan boshlashingiz mumkin.']);
+    expect([...app.document.querySelectorAll('.ruh-level')].map(d => [d.dataset.level, d.querySelectorAll('.ruh-item').length])).toEqual([['2', 4], ['3', 5], ['4', 5], ['5', 4], ['6', 5], ['7', 6], ['8', 5]]);
+    expect($(app, '#root').textContent).not.toMatch(/daraja|A1|undefined/);
+  });
+  it('dars ochiladi, davom etadi, tugaydi; keyingi bosqichga o\'tadi', async () => {
+    const app = await fresh();
+    await go(app, '#dars-1.2/mashq');
+    expect([hash(app), app.run('asked.join()'), mounts(app).at(-1).step]).toEqual(['#dars-1.2/mashq', '1.2', 'mashq']);
+    app.run('RuState.setStep("1.2","mashq",1)'); await go(app, '#bosh');
+    expect(app.document.querySelectorAll('.ruh-item.is-open .ruh-state')[0].textContent).toBe('Davom etmoqda');
+    app.run('["1.1","1.2","1.3","1.4"].forEach(x=>RuState.finish(x,90))'); await go(app, '#dars-1.5');
+    app.run('RuState.finish("1.5",85)');
+    expect(JSON.parse(app.run('JSON.stringify(__o.next())'))).toMatchObject({ id: '2.1', label: '2.1-dars', level: '2-bosqich' });
+    await go(app, '#bosh');
+    expect([text(app, '.ruh-where'), text(app, '#darslar h2'), text(app, '.ruh-stages h2')]).toEqual(['1-bosqichni tugatdingiz. Endi 2-bosqich: 2.1-dars', '2-bosqich: Men nima qilaman', 'Boshqa bosqichlar']);
+    app.run('RuState.finish("2.1",90)'); await app.advance(300);
+    expect(text(app, '.ruh-where')).toBe('Tayyor darslar tugadi');
+    const skip = await fresh('["1.1","1.2","1.3"].forEach(x=>RuState.finish(x,90));');
+    skip.run('RuState.finish("2.1",90)'); await skip.advance(300);
+    expect(text(skip, '.ruh-where')).toBe('2-bosqichning tayyor darslari tugadi. 1-bosqichda qolgan dars: 1.4-dars');
+    expect(app.errors).toEqual([]);
+  });
+  it('takror: yangi darsniki so\'raladi, eski kursniki sonda ham yo\'q, lekin natijasi saqlanib qoladi', async () => {
+    const app = await fresh('RuState.finish(5,90);RuState.answer(5,"test.0","2");RuState.answer("1.1","test.0","2");');
+    await app.advance(864e5 * 2); await go(app, '#darslar'); await go(app, '#bosh');
+    expect([app.run('RuState.due().length'), text(app, '.ruh-v')]).toEqual([2, '1 ta savol']);
+    await go(app, '#takror');
+    expect([app.run('asked.join()'), text(app, '.rut-count')]).toEqual(['1.1', '1 / 1']);
+    expect(app.run('RuState.lesson(5).score')).toBe(90);
   });
 });
 

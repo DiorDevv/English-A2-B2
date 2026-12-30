@@ -1,9 +1,9 @@
 /* ── Rus tili kursi: manzil, yuklash, takrorlash ──
-   Yagona manba location.hash: #bosh (#darslar: o'sha sahifa, darslar ro'yxatida), #dars-6/<bosqich>, #takror.
+   Yagona manba location.hash: #bosh (#darslar: o'sha sahifa, darslar ro'yxatida), #dars-1.1/<bosqich> (eski kursda #dars-6), #takror.
    Noto'g'ri manzil location.replace bilan almashtiriladi: tarixga yozilmaydi, orqaga tugmasi tuzoqqa tushmaydi. */
 const RuApp=(function(){
   const STEPS=['kirish','nazariya','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
-  const LESSON_ID=/^dars-(0[ab]|[1-9]\d?)(?:\/(.*))?$/;
+  const LESSON_ID=/^dars-(0[ab]|[1-9]\.[1-9]|[1-9]\d?)(?:\/(.*))?$/;
 
   /* Sof: '#dars-6/mashq' → {view:'dars',id:'6',step:'mashq'}; step:null = qayerda to'xtagan bo'lsa o'sha joy */
   function parse(hash){
@@ -140,11 +140,11 @@ const RuApp=(function(){
         open.step=step;const hash=lessonHash(open.id,step);
         if(instead)location.replace(hash);else location.hash=hash;
       },
-      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title,topic} yoki null (keyingi darajada bo'lsa level:'A2' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
+      /* Natija ekrani uchun: keyingi tayyor dars {id,label,title,topic} yoki null (keyingi darajada bo'lsa level:'A2' yoki '2-bosqich' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
       next(){
         const n=RuHome.after(course,RuState.summary(),r.id);if(!n)return null;
         const at=RuHome.stageAt(course,n.id);
-        return{id:n.id,label:RuHome.label(n.id),title:n.title,topic:n.topic,...(at!==RuHome.stageAt(course,r.id)?{level:course.stages[at].id}:{})};
+        return{id:n.id,label:RuHome.label(n.id),title:n.title,topic:n.topic,...(at!==RuHome.stageAt(course,r.id)?{level:RuHome.stageName(course.stages[at])}:{})};
       },
       /* Darajaning oxirgi darsi: keyingi daraja hali ochilmagan bo'lsa ham natijada aytiladi */
       last:(course.stages[RuHome.stageAt(course,r.id)]?.lessons||[]).at(-1)?.id===info.id,
@@ -190,7 +190,8 @@ const RuApp=(function(){
 
     async function start(live){
       document.title='Takrorlash | LinguaLevel';
-      const due=RuState.due();
+      const course=await getCourse(),due=RuHome.dueOf(course);
+      if(!live())return;
       lessons={};
       // Oflaynda faqat ochilgan darslar keshda bo'ladi: bori so'raladi, bittasi yo'qligi qolganiga xalaqit bermaydi
       let lost=null;

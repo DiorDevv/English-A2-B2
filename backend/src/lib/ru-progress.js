@@ -12,7 +12,7 @@ const time=v=>int(v,T_MAX,1);
 const list=(v,min,max=min)=>Array.isArray(v)&&v.length>=min&&v.length<=max;
 const key=k=>typeof k==='string'&&/^[\p{L}\p{N} _.:#/-]{1,60}$/u.test(k)&&!UNSAFE.includes(k);
 const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
-const lessonId=k=>/^(?:0[ab]?|[1-9]\d?|100)$/.test(k);
+const lessonId=k=>/^(?:0[ab]?|[1-9]\d?|100|[1-9]\.[1-9])$/.test(k); // \"1.1\": stage.lesson of the new course
 const only=(o,fields)=>Object.keys(o).every(k=>fields.includes(k));
 const every=(o,max,ok)=>{const e=Object.entries(o);return e.length<=max&&e.every(([k,v])=>ok(k,v))};
 
@@ -29,7 +29,7 @@ const lesson=v=>isObj(v)&&only(v,['s','a','b','f','k','x'])
 export function ruDataError(data){
   if(!isObj(data)||!only(data,['resetAt','lessons','days']))return 'Noto\'g\'ri qiymat';
   if(data.resetAt!==undefined&&!int(data.resetAt,T_MAX))return 'Noto\'g\'ri qiymat';
-  if(data.lessons!==undefined&&!(isObj(data.lessons)&&every(data.lessons,103,(k,v)=>lessonId(k)&&lesson(v))))return 'Noto\'g\'ri qiymat';
+  if(data.lessons!==undefined&&!(isObj(data.lessons)&&every(data.lessons,184,(k,v)=>lessonId(k)&&lesson(v))))return 'Noto\'g\'ri qiymat';
   if(data.days!==undefined&&!(isObj(data.days)&&every(data.days,MAX_DAYS,(k,v)=>day(k)&&isObj(v)&&every(v,MAX_DEVICES,(d,n)=>/^[a-z0-9]{1,12}$/.test(d)&&int(n,1e6)))))return 'Noto\'g\'ri qiymat';
   if(Buffer.byteLength(JSON.stringify(data))>RU_MAX_BYTES)return 'Ma\'lumot juda katta';
   return '';

@@ -132,7 +132,8 @@ async function walk(app, L, fail) {
   const rows = (list, where) => list.forEach((c, k) => { tick(app, k, c.a); expect([where, k, item(app, k).className, item(app, k).querySelector('.ru-fb').className]).toEqual([where, k, 'ru-check is-ok', 'ru-fb is-ok']); });
   if (L.theory) {
     const S = L.theory.sections, n = k => S.flatMap(s => s.blocks).filter(b => b[k] != null).length;
-    expect([$$(app, '.ru-th-s h2').length, $$(app, '.ru-toc li').length, $$(app, '.ru-th-s .ru-tb').length, $$(app, '.ru-th-s .ru-ex').length, $$(app, '.ru-th-s .note').length, $$(app, '.ru-th-l').length]).toEqual([S.length, S.length, n('table'), n('ex'), n('warn') + n('note'), n('list')]);
+    expect([$$(app, '.ru-th-s h2').length, $$(app, '.ru-toc li').length, $$(app, '.ru-th-s .ru-tb').length, $$(app, '.ru-th-s .ru-ex').length, $$(app, '.ru-th-s .note').length, $$(app, '.ru-th-l').length]).toEqual([S.length, S.length, n('table'), n('ex') + n('dialog'), n('warn') + n('note'), n('list')]);
+    expect([$$(app, '.ru-dl').length, $$(app, '.ru-daf').length, $$(app, '.ru-warm li').length]).toEqual([n('dialog'), n('daftar'), (L.theory.warm || []).length]);
     expect($$(app, '.ru-g-i')).toHaveLength(S.flatMap(s => s.blocks).flatMap(b => b.groups || []).flatMap(g => g.items).length);
     expect($(app, '.ru-stage').textContent).not.toMatch(/[{}[\]]|undefined/);
     expect([$$(app, '.ru-act button').length, $(app, '.ru-next').textContent]).toEqual([1, "So'zlarga o'tish"]);
@@ -571,6 +572,68 @@ describe('nazariya', () => {
     app.window.__S = JSON.stringify({ ...L, quiz: L.quiz.map(q => ({ ...q, th: 0 })) }); put(app, 'test');
     wrong(app, L.quiz[0]);
     expect([$(app, '.ru-th-go'), $(app, '[data-act=rule]').textContent]).toEqual([null, '1-qoidani ochish']);
+  });
+});
+
+/* Yangi kurs darsi (docs/ru/YANGI-DARS.md): takror gaplar, daftar, suhbat, o'qilishi, 17/20 */
+describe('yangi kurs darsi', () => {
+  const { intro, rules, ...rest } = L;
+  const N = { ...rest, id: '1.2', level: '1-bosqich', quiz: Array.from({ length: 20 }, (_, i) => ({ ...choice(`${i + 1}. Я ___ ба́нке.`, ['на', 'в', 'из', 'у'], 1), th: 0 })),
+    theory: { lead: 'x', warm: [{ uz: '<b>Ha</b>, rahmat.', ru: 'Да, спаси́бо.' }, { uz: "Yo'q.", ru: 'Нет.' }], sections: [
+      { title: 'Asosiy', blocks: [{ ex: [{ ru: 'Я [в] ба́нк{е}.', uz: 'Men bankdaman.' }, { ru: 'Его́ нет.', uz: "U yo'q.", oq: "qo'lda" }] }, { table: { head: ['Ruscha', "Ma'nosi", 'Oxiri'], rows: [['[в] ба́нк{е}', 'bankda', '-е']] } }, { daftar: 'банк → [в] ба́нк{е}' }] },
+      { title: 'Suhbatlar', blocks: [{ title: 'Ofisda', dialog: [{ who: 'А́нна', ru: 'Приве́т!', uz: 'Salom!' }, { who: 'Siz', ru: 'Приве́т! Как дела́?', uz: 'Salom! Ishlar qalay?' }] }] },
+      { title: 'Xatolar', blocks: [{ table: { head: ["Noto'g'ri", "To'g'ri", 'Sababi'], rows: [['Я банк', 'Я [в] ба́нк{е}', '-da kerak']] } }] }] } };
+  const make = async (o, slug = 'nazariya') => { const app = await open('kirish', o); app.window.__S = JSON.stringify(N); put(app, slug); return app; };
+  const put = (app, slug, more = '') => app.run(`RuLesson.unmount();window.scrollBy=o=>{window.__by=o};RuLesson.mount(document.querySelector('#root'),JSON.parse(__S),{step:'${slug}',topic:'Men kimman',onStep(){}${more}})`);
+
+  it("oldingi gaplar bosilganda ochiladi, daftar va xatolar ajraladi, dars nomi 1.2-dars", async () => {
+    const app = await make(), q = $$(app, '.ru-warm-q');
+    expect([$(app, '.ru-warm h2').textContent, q[0].textContent, $$(app, '.ru-warm b').length, $(app, '.ru-warm-a').hidden, q[0].getAttribute('aria-expanded')]).toEqual(['Oldingi darsdan', '<b>Ha</b>, rahmat.', 0, true, 'false']);
+    q[0].click(); expect($$(app, '.ru-warm-a').map(x => x.hidden)).toEqual([false, true]);
+    q[0].click(); expect([$(app, '.ru-warm-a').hidden, q[0].getAttribute('aria-expanded')]).toEqual([true, 'false']);
+    expect([$(app, '.ru-daf').textContent, $$(app, '.is-err .is-bad').length, $(app, '.is-err .is-good').textContent]).toEqual(['Daftarбанк → в ба́нке', 2, 'Я в ба́нке']);
+    expect([$(app, '.ru-name b').textContent, app.errors]).toEqual(['1.2-dars. Men kimman', []]);
+  });
+  it("suhbat ketma-ket aytiladi, to'xtatiladi, boshqa ovoz uni to'xtatadi", async () => {
+    const app = await make({ voice: true }), b = $(app, '[data-act=dialog]'), now = () => $$(app, '.ru-dl li').map(x => x.classList.contains('is-now'));
+    expect([b.textContent, $$(app, '.ru-dl li.is-me').length, $$(app, '.ru-dl .ru-say').length]).toEqual(['Tinglash: Ofisda', 1, 2]);
+    b.click(); expect([app.run('said.at(-1)'), now(), b.textContent]).toEqual(['Приве́т!', [true, false], "To'xtatish: Ofisda"]);
+    app.run('__end({ok:true})'); expect([app.run('said.at(-1)'), now()]).toEqual(['Приве́т! Как дела́?', [false, true]]);
+    app.run('__end({ok:true})'); expect([app.run('said.length'), now(), b.textContent]).toEqual([2, [false, false], 'Tinglash: Ofisda']);
+    b.click(); b.click(); expect([app.run('said.length'), now(), b.textContent]).toEqual([3, [false, false], 'Tinglash: Ofisda']);
+    b.click(); $(app, '.ru-ex .ru-say').click(); app.run('__end({ok:true})');
+    expect([app.run('said.at(-1)'), app.run('said.length'), now()]).toEqual(['Я в ба́нке.', 5, [false, false]]);
+    b.click(); main(app); app.run('__end({ok:true})'); expect([step(app), app.run('said.length'), app.errors]).toEqual(['sozlar', 6, []]);
+  });
+  it("o'qilishi: odatda o'chiq, yoqilsa misol, jadval, suhbat va so'z ostida; tanlov saqlanadi; RuRead yo'q bo'lsa tugma yo'q", async () => {
+    let app = await make();
+    const b = () => $(app, '.ru-oq-b'), oq = s => $$(app, s + ' .ru-oq').map(x => x.textContent);
+    expect([b().textContent, b().getAttribute('aria-pressed'), $$(app, '.ru-oq').length]).toEqual(["O'qilishi", 'false', 0]);
+    $(app, '.ru-warm-q').click(); b().click();
+    expect([b().getAttribute('aria-pressed'), oq('.ru-th-s > .ru-ex'), oq('.ru-tb'), oq('.ru-dl'), oq('.ru-warm'), $(app, '.ru-warm-a').hidden]).toEqual(['true', ['ya v bánke.', "qo'lda"], ['v bánke', 'ya v bánke'], ['privét!', 'privét! kak dilá?'], ['da, spasíba.', 'nyet.'], false]);
+    main(app); expect([step(app), oq('.ru-w-h')[0], oq('.ru-w-x')[0]]).toEqual(['sozlar', 'bank', 'ya v bánke.']);
+    await app.advance(3000);
+    app = await app.reopen({ hash: '#bosh' }); await app.advance(3000); app.window.__S = JSON.stringify(N); put(app, 'nazariya');
+    expect(b().getAttribute('aria-pressed')).toBe('true');
+    b().click(); expect([$$(app, '.ru-oq').length, b().getAttribute('aria-pressed')]).toEqual([0, 'false']);
+    b().click(); app.run('window.RuRead=undefined'); put(app, 'nazariya');
+    expect([b(), $$(app, '.ru-oq').length, app.errors]).toEqual([null, 0, []]);
+  });
+  it("20 savolli testda 17 ta to'g'ri javob kerak: 16 ta yetmaydi, dars tugamaydi", async () => {
+    const app = await make({}, 'test'), rec = () => JSON.parse(app.run("JSON.stringify(RuState.lesson('1.2'))"));
+    const run = right => { for (let i = 0; i < 20; i++) { pick(app, i < right ? 1 : 0); main(app); } };
+    expect($(app, '.ru-stage').textContent).toContain("O'tish uchun 20 tadan 17 ta to'g'ri javob kerak.");
+    run(16); expect([step(app), $(app, '.ru-score').textContent, h1(app), $(app, '.ru-res .ru-sub').textContent, !!rec().done]).toEqual(['natija', '80%', "O'tish uchun 20 tadan 17 ta to'g'ri javob kerak", "20 tadan 16 ta to'g'ri", false]);
+    act(app, 'retry'); run(17); expect([$(app, '.ru-score').textContent, h1(app), rec().done, rec().score]).toEqual(['85%', 'Dars tugadi', true, 85]);
+    put(app, 'natija', ",last:true,next(){return{id:'2.1',title:'Дом',topic:'Uy',level:'2-bosqich'}}");
+    expect([h1(app), $(app, '.ru-next').textContent]).toEqual(['1-bosqichning oxirgi darsi tugadi', 'Endi 2-bosqich: Uy']);
+    /* 20 savol bo'lsa ham nazariyasiz eski darsda chegara 80% */
+    app.window.__S = JSON.stringify({ ...L, quiz: N.quiz }); app.run("RuState.draft(6,'test',{pos:20,v:{},score:80})"); put(app, 'natija');
+    expect(h1(app)).toBe('Dars tugadi');
+  });
+  it("jins belgisi 1.4-darsgacha ko'rinmaydi", async () => {
+    const app = await make({}, 'sozlar'); expect($$(app, '.ru-g').length).toBe(0);
+    app.window.__S = JSON.stringify({ ...N, id: '1.4' }); put(app, 'sozlar'); expect($$(app, '.ru-g').length).toBeGreaterThan(0);
   });
 });
 
