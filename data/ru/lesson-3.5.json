@@ -1,0 +1,1728 @@
+{
+ "id": "3.5",
+ "level": "3-bosqich",
+ "title": "Мой о́фис и мой го́род",
+ "uz": "Ofisim va shahrim",
+ "minutes": 45,
+ "goals": [
+  "Ofisingiz va shahringizni bir daqiqa to'xtamay tasvirlaysiz",
+  "Kerakli joy bor-yo'qligini va qayerdaligini so'raysiz",
+  "Mehmonga ofis va shaharda nima qayerdaligini aytasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz ofisingiz va shahringizni bir daqiqa tasvirlaysiz: qayerda, qanaqa, nima bor. Notanish joyda kerakli narsani so'rab topasiz, mehmonga esa o'zingiz tushuntirasiz.",
+  "warm": [
+   {
+    "uz": "Mening do'stlarim dasturchi.",
+    "ru": "Мои́ друзья́ программи́сты."
+   },
+   {
+    "uz": "Bu sizning hujjatlaringizmi?",
+    "ru": "Э́то ва́ши докуме́нты?"
+   },
+   {
+    "uz": "Bu kitoblar juda qiziqarli.",
+    "ru": "Э́ти кни́ги о́чень интере́сные."
+   },
+   {
+    "uz": "Farzandlaringiz bormi?",
+    "ru": "У вас есть де́ти?"
+   },
+   {
+    "uz": "Bu yangi mashinalar qimmat.",
+    "ru": "Э́ти но́вые маши́ны дороги́е."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Tasvir to'rt savoldan quriladi",
+    "blocks": [
+     {
+      "p": "Bugun yangi qoida yo'q: oldingi to'rt darsdagi gaplarni bitta tasvirga yig'asiz. Ofis ham, shahar ham bir xil to'rt savol bilan tasvirlanadi, shuning uchun bitta tartibni yodlash yetadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Savol",
+        "Ofis",
+        "Shahar"
+       ],
+       "rows": [
+        [
+         "1. Qayerda?",
+         "Наш о́фис [в] це́нтр{е}.",
+         "Я живу́ [в] Ташке́нт{е}."
+        ],
+        [
+         "2. Qanaqa?",
+         "О́фис но́в{ый} и удо́бн{ый}.",
+         "Го́род больш{о́й} и совреме́нн{ый}."
+        ],
+        [
+         "3. Nima bor?",
+         "[В] о́фис{е} есть ку́хня.",
+         "[В] го́род{е} есть па́рк{и} и музе́{и}."
+        ],
+        [
+         "4. Odamlar-chi?",
+         "Колле́г{и} хоро́ш{ие}.",
+         "Лю́ди до́бр{ые}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Mehmonni kuzatib yurgandek gapiring: avval umumiy ko'rinish, keyin mayda narsalar. Ofisdan shaharga bitta gap bilan o'tasiz: А живу́ я в Ташке́нте."
+     },
+     {
+      "daftar": "qayerda → qanaqa → nima bor → odamlar"
+     }
+    ]
+   },
+   {
+    "title": "Narsalar qayerda turadi?",
+    "blocks": [
+     {
+      "p": "Joy ikki xil aytiladi: в yoki на bilan, yoki bitta tayyor so'z bilan. Bino va shahar ichi в oladi, ochiq joy va qavat на oladi. Ку́хня esa istisno: на ку́хне. Сле́ва, спра́ва, ря́дом kabi tayyor so'zlar o'zgarmaydi, ularga в ham, на ham qo'shilmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Qanday",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "в + -е",
+         "[в] це́нтр{е}, [в] о́фис{е}",
+         "markazda, ofisda"
+        ],
+        [
+         "на + -е",
+         "[на] у́лиц{е}, [на] остано́вк{е}",
+         "ko'chada, bekatda"
+        ],
+        [
+         "ayol so'zi, oxiri -ь",
+         "[на] пло́щад{и}",
+         "maydonda"
+        ],
+        [
+         "tayyor ibora",
+         "на пе́рвом этаже́, на второ́м этаже́",
+         "birinchi, ikkinchi qavatda"
+        ],
+        [
+         "bitta so'z",
+         "сле́ва, спра́ва",
+         "chapda, o'ngda"
+        ],
+        [
+         "bitta so'z",
+         "ря́дом, недалеко́",
+         "yaqin joyda, uzoq emas"
+        ],
+        [
+         "bitta so'z",
+         "до́ма, здесь, там",
+         "uyda, shu yerda, u yerda"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Joylashgan” deyish uchun нахо́дится qo'shasiz: Наш о́фис нахо́дится в це́нтре. Suhbatda usiz ham bo'ladi: Наш о́фис в це́нтре. Кафе́ va метро́ so'zlarining oxiri o'zgarmaydi: в кафе́, в метро́."
+     },
+     {
+      "daftar": "Ку́хня сле́ва. | При́нтер [на] пе́рвом этаже́. | О́фис нахо́дится [в] це́нтр{е}."
+     }
+    ]
+   },
+   {
+    "title": "Bu yerda bormi yoki qayerda?",
+    "blocks": [
+     {
+      "p": "Ko'chada va yangi ofisda ikki savol eng ko'p kerak bo'ladi. Bor-yo'qligini bilmasangiz: Здесь есть ...? Borligini bilasiz, faqat joyini bilmaysiz: Где нахо́дится ...? Notanish odamga avval Извини́те deng."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Извини́те, здесь есть апте́ка?",
+         "Kechirasiz, bu yerda dorixona bormi?"
+        ],
+        [
+         "Да, есть. Она́ ря́дом.",
+         "Ha, bor. U shu yaqinda."
+        ],
+        [
+         "Нет, но есть в це́нтре.",
+         "Yo'q, lekin markazda bor."
+        ],
+        [
+         "Извини́те, где нахо́дится метро́?",
+         "Kechirasiz, metro qayerda joylashgan?"
+        ],
+        [
+         "Э́то далеко́? Нет, недалеко́.",
+         "Bu uzoqmi? Yo'q, uzoq emas."
+        ],
+        [
+         "У вас есть парко́вка?",
+         "Sizlarda avtoturargoh bormi?"
+        ],
+        [
+         "Како́й у вас о́фис?",
+         "Ofisingiz qanaqa?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Yo'q” deb to'xtab qolmang, boshqa joyni ayting: Нет, но есть в це́нтре. “Bu yerda dorixona yo'q” degan to'liq gapni 5-bosqichda o'rganasiz. У нас большо́й о́фис gapida есть yo'q, chunki gap ofisning borligi emas, qanaqaligi haqida. Uchta tayyor iborani eslang: нет вре́мени, нет де́нег, нет вопро́сов."
+     },
+     {
+      "daftar": "bormi? → Здесь есть ...? | qayerda? → Где нахо́дится ...?"
+     }
+    ]
+   },
+   {
+    "title": "Qanaqa: bitta so'z, to'rt oxir",
+    "blocks": [
+     {
+      "p": "Sifatni so'zdan oldin ham, gap oxirida ham aytasiz: Э́то но́вый о́фис. О́фис но́вый. Ikkala joyda ham oxiri bir xil: он, она́, оно́ yoki они́ ga qaraysiz. Ko'plikda мой va ваш ham o'zgaradi: мои́ колле́ги, ва́ши докуме́нты."
+     },
+     {
+      "table": {
+       "head": [
+        "Nima",
+        "Katta",
+        "Toza"
+       ],
+       "rows": [
+        [
+         "он",
+         "О́фис больш{о́й}.",
+         "Го́род чи́ст{ый}."
+        ],
+        [
+         "она́",
+         "Ку́хня больш{а́я}.",
+         "У́лица чи́ст{ая}."
+        ],
+        [
+         "оно́",
+         "Окно́ больш{о́е}.",
+         "Ме́сто чи́ст{ое}."
+        ],
+        [
+         "они́",
+         "О́кна больш{и́е}.",
+         "У́лицы чи́ст{ые}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Yangi ofisda ishlayman” deganda sifat yana o'zgaradi, bu keyinroq o'tiladi. Hozircha ikkita qisqa gapga bo'ling: Я рабо́таю в о́фисе. Он но́вый. Kamchilikni но bilan ayting, tasvir jonli chiqadi: О́фис ма́ленький, но удо́бный."
+     },
+     {
+      "daftar": "О́фис чи́ст{ый}, ку́хня чи́ст{ая}, ме́сто чи́ст{ое}, у́лицы чи́ст{ые}"
+     }
+    ]
+   },
+   {
+    "title": "Namuna nutq",
+    "blocks": [
+     {
+      "p": "Avval tinglang, keyin har gapni ovoz chiqarib qaytaring. Uchinchi marta joy va sifatlarni o'zingiznikiga almashtiring: nutqingizning asosi tayyor."
+     },
+     {
+      "ex": [
+       {
+        "ru": "Я рабо́таю [в] ба́нк{е}.",
+        "uz": "Men bankda ishlayman."
+       },
+       {
+        "ru": "Наш о́фис нахо́дится [в] це́нтр{е}.",
+        "uz": "Ofisimiz markazda joylashgan."
+       },
+       {
+        "ru": "О́фис но́в{ый} и о́чень удо́бн{ый}.",
+        "uz": "Ofis yangi va juda qulay."
+       },
+       {
+        "ru": "Сле́ва ку́хня, спра́ва лифт.",
+        "uz": "Chapda oshxona, o'ngda lift."
+       },
+       {
+        "ru": "У меня́ больш{о́й} стол, но ста́р{ый} компью́тер.",
+        "uz": "Stolim katta, lekin kompyuterim eski."
+       },
+       {
+        "ru": "Колле́г{и} хоро́ш{ие}.",
+        "uz": "Hamkasblar yaxshi."
+       }
+      ],
+      "title": "Mening ofisim"
+     },
+     {
+      "ex": [
+       {
+        "ru": "А живу́ я [в] Ташке́нт{е}.",
+        "uz": "Yashashim esa Toshkentda."
+       },
+       {
+        "ru": "Э́то столи́ца, больш{о́й} и совреме́нн{ый} го́род.",
+        "uz": "Bu poytaxt, katta va zamonaviy shahar."
+       },
+       {
+        "ru": "Центр шу́мн{ый}, но краси́в{ый}.",
+        "uz": "Markaz shovqinli, lekin chiroyli."
+       },
+       {
+        "ru": "Мой райо́н чи́ст{ый}, метро́ ря́дом.",
+        "uz": "Mahallam toza, metro yaqin."
+       },
+       {
+        "ru": "[В] го́род{е} есть больш{и́е} па́рк{и} и музе́{и}.",
+        "uz": "Shaharda katta parklar va muzeylar bor."
+       }
+      ],
+      "title": "Mening shahrim"
+     },
+     {
+      "daftar": "Tartib o'zgarmaydi, faqat joy va sifat almashadi"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "p": "Har suhbatni ikki marta ayting: avval o'z qatorlaringizni, keyin suhbatdoshnikini. Hayotda ikkalasi ham kerak: ba'zan siz so'raysiz, ba'zan sizdan so'rashadi."
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Са́ша, приве́т! Како́й у тебя́ о́фис?",
+        "uz": "Sasha, salom! Ofising qanaqa?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Но́вый и о́чень большо́й.",
+        "uz": "Yangi va juda katta."
+       },
+       {
+        "who": "Siz",
+        "ru": "А где он нахо́дится?",
+        "uz": "U qayerda joylashgan?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "В це́нтре. Метро́ ря́дом.",
+        "uz": "Markazda. Metro yaqin."
+       },
+       {
+        "who": "Siz",
+        "ru": "Отли́чно! А парко́вка есть?",
+        "uz": "Zo'r! Avtoturargoh-chi, bormi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Есть, но ма́ленькая.",
+        "uz": "Bor, lekin kichkina."
+       }
+      ],
+      "title": "Do'stning yangi ofisi"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "О́льга, извини́те, где нахо́дится при́нтер?",
+        "uz": "Olga, kechirasiz, printer qayerda?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "На второ́м этаже́, сле́ва.",
+        "uz": "Ikkinchi qavatda, chapda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо. А лифт здесь есть?",
+        "uz": "Rahmat. Bu yerda lift bormi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Есть, спра́ва. А вот ва́ше ме́сто.",
+        "uz": "Bor, o'ngda. Mana bu sizning joyingiz."
+       },
+       {
+        "who": "Siz",
+        "ru": "О́чень удо́бное! И о́кна больши́е.",
+        "uz": "Juda qulay! Derazalar ham katta."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да. У вас есть вопро́сы?",
+        "uz": "Ha. Savollaringiz bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, всё поня́тно. Спаси́бо!",
+        "uz": "Yo'q, hammasi tushunarli. Rahmat!"
+       }
+      ],
+      "title": "Ishda birinchi kun"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тури́ст",
+        "ru": "Извини́те, здесь есть апте́ка?",
+        "uz": "Kechirasiz, bu yerda dorixona bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, есть. Она́ на пло́щади.",
+        "uz": "Ha, bor. U maydonda."
+       },
+       {
+        "who": "Тури́ст",
+        "ru": "Э́то далеко́?",
+        "uz": "Bu uzoqmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, недалеко́. Там ещё есть хоро́шее кафе́.",
+        "uz": "Yo'q, uzoq emas. U yerda yaxshi kafe ham bor."
+       },
+       {
+        "who": "Тури́ст",
+        "ru": "Спаси́бо! Ташке́нт о́чень краси́вый го́род!",
+        "uz": "Rahmat! Toshkent juda chiroyli shahar!"
+       }
+      ],
+      "title": "Ko'chada, sayyoh bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Bular 3-bosqichdagi eng ko'p olti xato. Nutqingizni telefonga yozib oling va shu jadval bilan tekshiring."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Наш о́фис в центр.",
+         "Наш о́фис в це́нтре.",
+         "“-da” ni в va -е birga beradi"
+        ],
+        [
+         "На сле́ва ку́хня.",
+         "Сле́ва ку́хня.",
+         "сле́ва o'zi “chapda” degani"
+        ],
+        [
+         "Я есть большо́й стол.",
+         "У меня́ большо́й стол.",
+         "menda = у меня́, unda = у него́, у неё"
+        ],
+        [
+         "Ку́хня большо́й.",
+         "Ку́хня больша́я.",
+         "ку́хня: она́, demak -ая"
+        ],
+        [
+         "Лю́ди хоро́ший.",
+         "Лю́ди хоро́шие.",
+         "ko'pchilik haqida -ие"
+        ],
+        [
+         "Э́то хорошо́ го́род.",
+         "Э́то хоро́ший го́род.",
+         "“qanaqa?” = хоро́ший, “qanday?” = хорошо́"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Ofis",
+  "Shahar",
+  "Qayerda?"
+ ],
+ "words": [
+  {
+   "ru": "при́нтер",
+   "uz": "printer",
+   "g": "m",
+   "form": "при́нтер{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "При́нтер [на] пе́рвом этаже́.",
+    "uz": "Printer birinchi qavatda."
+   }
+  },
+  {
+   "ru": "кабине́т",
+   "uz": "kabinet, xona (ishda)",
+   "g": "m",
+   "form": "кабине́т{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Мой кабине́т [на] второ́м этаже́.",
+    "uz": "Kabinetim ikkinchi qavatda."
+   }
+  },
+  {
+   "ru": "лифт",
+   "uz": "lift",
+   "g": "m",
+   "form": "ли́фт{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, где здесь лифт?",
+    "uz": "Kechirasiz, bu yerda lift qayerda?"
+   }
+  },
+  {
+   "ru": "парко́вка",
+   "uz": "avtoturargoh",
+   "g": "f",
+   "form": "парко́вк{и}",
+   "set": 1,
+   "ex": {
+    "ru": "У нас больш{а́я} парко́вка.",
+    "uz": "Bizda avtoturargoh katta."
+   }
+  },
+  {
+   "ru": "удо́бный",
+   "uz": "qulay",
+   "g": "m",
+   "form": "удо́бн{ая}, удо́бн{ое}, удо́бн{ые}",
+   "set": 1,
+   "ex": {
+    "ru": "У меня́ удо́бн{ый} стол.",
+    "uz": "Stolim qulay."
+   }
+  },
+  {
+   "ru": "столи́ца",
+   "uz": "poytaxt",
+   "g": "f",
+   "form": "столи́ц{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Ташке́нт столи́ца.",
+    "uz": "Toshkent poytaxt."
+   }
+  },
+  {
+   "ru": "райо́н",
+   "uz": "mahalla, tuman",
+   "g": "m",
+   "form": "райо́н{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой райо́н чи́ст{ый}.",
+    "uz": "Mahallam toza."
+   }
+  },
+  {
+   "ru": "музе́й",
+   "uz": "muzey",
+   "g": "m",
+   "form": "музе́{и}",
+   "set": 2,
+   "ex": {
+    "ru": "[В] го́род{е} есть музе́й.",
+    "uz": "Shaharda muzey bor."
+   }
+  },
+  {
+   "ru": "апте́ка",
+   "uz": "dorixona",
+   "g": "f",
+   "form": "апте́к{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Здесь есть апте́ка?",
+    "uz": "Bu yerda dorixona bormi?"
+   }
+  },
+  {
+   "ru": "остано́вка",
+   "uz": "bekat",
+   "g": "f",
+   "form": "[на] остано́вк{е}",
+   "set": 2,
+   "ex": {
+    "ru": "Я [на] остано́вк{е}.",
+    "uz": "Men bekatdaman."
+   }
+  },
+  {
+   "ru": "совреме́нный",
+   "uz": "zamonaviy",
+   "g": "m",
+   "form": "совреме́нн{ая}, совреме́нн{ое}, совреме́нн{ые}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то совреме́нн{ый} го́род.",
+    "uz": "Bu zamonaviy shahar."
+   }
+  },
+  {
+   "ru": "чи́стый",
+   "uz": "toza",
+   "g": "m",
+   "form": "чи́ст{ая}, чи́ст{ое}, чи́ст{ые}",
+   "set": 2,
+   "ex": {
+    "ru": "У́лицы о́чень чи́ст{ые}.",
+    "uz": "Ko'chalar juda toza."
+   }
+  },
+  {
+   "ru": "шу́мный",
+   "uz": "shovqinli",
+   "g": "m",
+   "form": "шу́мн{ая}, шу́мн{ое}, шу́мн{ые}",
+   "set": 2,
+   "ex": {
+    "ru": "Центр о́чень шу́мн{ый}.",
+    "uz": "Markaz juda shovqinli."
+   }
+  },
+  {
+   "ru": "до́брый",
+   "uz": "mehribon",
+   "g": "m",
+   "form": "до́бр{ая}, до́бр{ое}, до́бр{ые}",
+   "set": 2,
+   "ex": {
+    "ru": "Лю́ди здесь до́бр{ые}.",
+    "uz": "Bu yerda odamlar mehribon."
+   }
+  },
+  {
+   "ru": "нахо́дится",
+   "uz": "joylashgan",
+   "g": "-",
+   "form": "ko'plik: нахо́д{ятся}",
+   "set": 3,
+   "ex": {
+    "ru": "Где нахо́дится ваш о́фис?",
+    "uz": "Ofisingiz qayerda joylashgan?"
+   }
+  },
+  {
+   "ru": "ря́дом",
+   "uz": "yaqin joyda, yonida",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Метро́ ря́дом.",
+    "uz": "Metro yaqin."
+   }
+  },
+  {
+   "ru": "недалеко́",
+   "uz": "uzoq emas",
+   "g": "-",
+   "form": "далеко́: uzoq",
+   "set": 3,
+   "ex": {
+    "ru": "Магази́н недалеко́.",
+    "uz": "Do'kon uzoq emas."
+   }
+  },
+  {
+   "ru": "сле́ва",
+   "uz": "chapda",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ку́хня сле́ва.",
+    "uz": "Oshxona chapda."
+   }
+  },
+  {
+   "ru": "спра́ва",
+   "uz": "o'ngda",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мой стол спра́ва.",
+    "uz": "Mening stolim o'ngda."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Ofis va shahar bo'ylab",
+   "desc": "Nimani aytmoqchisiz? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Dorixona bor-yo'qligini bilmaysiz: Извини́те, здесь ___ апте́ка?",
+     "opts": [
+      "где",
+      "есть",
+      "како́й"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "Bor-yo'qligi so'ralsa: Здесь есть ...?"
+    },
+    {
+     "q": "Metro borligini bilasiz, joyini so'raysiz: ___ нахо́дится метро́?",
+     "opts": [
+      "Где",
+      "Что",
+      "Како́е"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Joyi so'ralsa: Где нахо́дится ...?"
+    },
+    {
+     "q": "Ofisingiz markazda: Наш о́фис ___.",
+     "opts": [
+      "в центр",
+      "на це́нтре",
+      "в це́нтре"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "“-da” uchun ikkalasi kerak: в va -е."
+    },
+    {
+     "q": "Derazalar katta: О́кна ___.",
+     "opts": [
+      "большо́е",
+      "больши́е",
+      "больша́я"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "О́кна ko'plik (они́): больши́е."
+    },
+    {
+     "q": "Hamkasbingizdan so'raysiz: ___ у вас о́фис?",
+     "opts": [
+      "Кака́я",
+      "Како́е",
+      "Како́й"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "О́фис: он, demak Како́й."
+    },
+    {
+     "q": "Printer birinchi qavatda: При́нтер ___ пе́рвом этаже́.",
+     "opts": [
+      "на",
+      "в",
+      "из"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Qavat bilan на keladi."
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "O'zbekchasiga qarab, gapni to'liq qayta ayting.",
+   "items": [
+    {
+     "q": "О́фис большо́й. → oshxona haqida",
+     "uz": "Oshxona katta.",
+     "a": "Ку́хня больша́я.",
+     "alt": [
+      "На́ша ку́хня больша́я.",
+      "У нас больша́я ку́хня."
+     ],
+     "th": 3,
+     "why": "Ку́хня: она́, shuning uchun больша́я."
+    },
+    {
+     "q": "Здесь апте́ка. → bor-yo'qligini so'rang",
+     "uz": "Bu yerda dorixona bormi?",
+     "a": "Здесь есть апте́ка?",
+     "alt": [
+      "Извини́те, здесь есть апте́ка?",
+      "А здесь есть апте́ка?",
+      "Есть здесь апте́ка?",
+      "Здесь апте́ка есть?",
+      "Тут есть апте́ка?"
+     ],
+     "th": 2,
+     "why": "Bor-yo'qligi есть bilan so'raladi."
+    },
+    {
+     "q": "У́лица чи́стая. → ko'chalar haqida",
+     "uz": "Ko'chalar toza.",
+     "a": "У́лицы чи́стые.",
+     "alt": [
+      "Здесь чи́стые у́лицы.",
+      "У́лицы здесь чи́стые."
+     ],
+     "th": 3,
+     "why": "Ikkala so'z ham ko'plikka o'tadi: -ы va -ые."
+    },
+    {
+     "q": "Э́то остано́вка. → qayerdaligini so'rang",
+     "uz": "Bekat qayerda joylashgan?",
+     "a": "Где нахо́дится остано́вка?",
+     "alt": [
+      "Извини́те, где нахо́дится остано́вка?",
+      "А где нахо́дится остано́вка?",
+      "Где остано́вка?",
+      "Где здесь остано́вка?",
+      "Извини́те, где здесь остано́вка?",
+      "Где остано́вка нахо́дится?"
+     ],
+     "th": 2,
+     "why": "Joyi so'ralsa, savol Где bilan boshlanadi."
+    },
+    {
+     "q": "У меня́ есть при́нтер. → Olgadan so'rang",
+     "uz": "Sizda printer bormi?",
+     "a": "У вас есть при́нтер?",
+     "alt": [
+      "О́льга, у вас есть при́нтер?",
+      "А у вас есть при́нтер?",
+      "Есть у вас при́нтер?",
+      "У вас при́нтер есть?",
+      "Извини́те, у вас есть при́нтер?"
+     ],
+     "th": 2,
+     "why": "Olga bilan вы: у вас есть."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Ofisimiz markazda joylashgan.",
+     "a": "Наш о́фис нахо́дится в це́нтре.",
+     "alt": [
+      "В це́нтре нахо́дится наш о́фис.",
+      "Наш о́фис в це́нтре нахо́дится."
+     ],
+     "extra": [
+      "центр"
+     ],
+     "th": 1,
+     "why": "В dan keyin oxiri -е: в це́нтре."
+    },
+    {
+     "uz": "Kechirasiz, bu yerda bekat bormi?",
+     "a": "Извини́те, здесь есть остано́вка?",
+     "alt": [
+      "Извини́те, есть здесь остано́вка?",
+      "Извини́те, здесь остано́вка есть?",
+      "Извини́те, остано́вка здесь есть?"
+     ],
+     "extra": [
+      "у"
+     ],
+     "th": 2,
+     "why": "Bor-yo'qligi: здесь есть."
+    },
+    {
+     "uz": "Oshxona chapda, kabinet esa o'ngda.",
+     "a": "Ку́хня сле́ва, а кабине́т спра́ва.",
+     "alt": [
+      "Сле́ва ку́хня, а спра́ва кабине́т.",
+      "Кабине́т спра́ва, а ку́хня сле́ва.",
+      "Спра́ва кабине́т, а сле́ва ку́хня."
+     ],
+     "extra": [
+      "на"
+     ],
+     "th": 1,
+     "why": "Сле́ва va спра́ва oldiga hech narsa qo'yilmaydi."
+    },
+    {
+     "uz": "Shaharda chiroyli parklar bor.",
+     "a": "В го́роде есть краси́вые па́рки.",
+     "alt": [
+      "Краси́вые па́рки есть в го́роде.",
+      "Есть в го́роде краси́вые па́рки.",
+      "В го́роде краси́вые па́рки есть."
+     ],
+     "extra": [
+      "краси́вый"
+     ],
+     "th": 3,
+     "why": "Па́рки ko'plik: краси́вые."
+    },
+    {
+     "uz": "Mening stolim yangi, lekin kompyuterim eski.",
+     "a": "Мой стол но́вый, но компью́тер ста́рый.",
+     "alt": [
+      "Стол мой но́вый, но компью́тер ста́рый.",
+      "Стол но́вый, но мой компью́тер ста́рый."
+     ],
+     "extra": [
+      "ста́рая"
+     ],
+     "th": 3,
+     "why": "Компью́тер: он, demak ста́рый."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Извини́те, где нахо́дится парко́вка?",
+     "uz": "Kechirasiz, avtoturargoh qayerda joylashgan?",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "О́фис но́вый, о́кна больши́е.",
+     "uz": "Ofis yangi, derazalari katta.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Остано́вка ря́дом, метро́ недалеко́.",
+     "uz": "Bekat yaqin, metro uzoq emas.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Мой го́род совреме́нный, но шу́мный.",
+     "uz": "Shahrim zamonaviy, lekin shovqinli.",
+     "alt": [],
+     "th": 3
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Men bankda ishlayman. Ofisimiz markazda.",
+     "a": "Я рабо́таю в ба́нке. Наш о́фис в це́нтре.",
+     "alt": [
+      "Я рабо́таю в ба́нке. Наш о́фис нахо́дится в це́нтре.",
+      "Рабо́таю в ба́нке. Наш о́фис в це́нтре.",
+      "Я рабо́таю в ба́нке. О́фис в це́нтре.",
+      "Я рабо́таю в ба́нке, наш о́фис нахо́дится в це́нтре.",
+      "Я рабо́таю в ба́нке. У нас о́фис в це́нтре."
+     ],
+     "th": 1,
+     "why": "Ikki joyda ham в va -е."
+    },
+    {
+     "uz": "Ofisda oshxona va lift bor.",
+     "a": "В о́фисе есть ку́хня и лифт.",
+     "alt": [
+      "У нас в о́фисе есть ку́хня и лифт.",
+      "В о́фисе есть лифт и ку́хня.",
+      "В о́фисе у нас есть ку́хня и лифт.",
+      "В на́шем о́фисе есть ку́хня и лифт."
+     ],
+     "th": 0,
+     "why": "Joy boshida, keyin есть, keyin yangi narsa."
+    },
+    {
+     "uz": "Kechirasiz, bu yerda kafe bormi?",
+     "a": "Извини́те, здесь есть кафе́?",
+     "alt": [
+      "Извини́те, тут есть кафе́?",
+      "Извини́те, есть здесь кафе́?",
+      "Извини́те, здесь кафе́ есть?",
+      "Извини́те, а здесь есть кафе́?",
+      "Извини́те, пожа́луйста, здесь есть кафе́?"
+     ],
+     "th": 2,
+     "why": "Кафе́ so'zining oxiri o'zgarmaydi."
+    },
+    {
+     "uz": "Mening yangi kompyuterim va katta stolim bor.",
+     "a": "У меня́ но́вый компью́тер и большо́й стол.",
+     "alt": [
+      "У меня́ есть но́вый компью́тер и большо́й стол.",
+      "У меня́ большо́й стол и но́вый компью́тер.",
+      "У меня́ есть большо́й стол и но́вый компью́тер."
+     ],
+     "th": 2,
+     "why": "Qanaqaligi muhim, shuning uchun есть tushib qoladi."
+    },
+    {
+     "uz": "Toshkent katta va zamonaviy shahar.",
+     "a": "Ташке́нт большо́й и совреме́нный го́род.",
+     "alt": [
+      "Ташке́нт э́то большо́й и совреме́нный го́род.",
+      "Ташке́нт совреме́нный и большо́й го́род.",
+      "Ташке́нт большо́й, совреме́нный го́род.",
+      "Го́род Ташке́нт большо́й и совреме́нный."
+     ],
+     "th": 3,
+     "why": "Го́род: он, ikkala sifat ham -о́й, -ый."
+    },
+    {
+     "uz": "Ko'chalar toza, odamlar yaxshi.",
+     "a": "У́лицы чи́стые, лю́ди хоро́шие.",
+     "alt": [
+      "У́лицы чи́стые, а лю́ди хоро́шие.",
+      "У́лицы чи́стые и лю́ди хоро́шие.",
+      "Чи́стые у́лицы, хоро́шие лю́ди.",
+      "У́лицы чи́стые, лю́ди до́брые."
+     ],
+     "th": 3,
+     "why": "Ikkalasi ham ko'plik: чи́стые, хоро́шие."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Наш о́фис в це́нтре.",
+     "uz": "Ofisimiz markazda.",
+     "add": "ofisingiz qayerda?",
+     "alt": [
+      "Наш о́фис нахо́дится в це́нтре."
+     ]
+    },
+    {
+     "ru": "Наш о́фис в це́нтре. Он но́вый и удо́бный.",
+     "uz": "Ofisimiz markazda. U yangi va qulay.",
+     "add": "qanaqa?",
+     "alt": [
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный."
+     ]
+    },
+    {
+     "ru": "Наш о́фис в це́нтре. Он но́вый и удо́бный. Сле́ва ку́хня.",
+     "uz": "Ofisimiz markazda. U yangi va qulay. Chapda oshxona.",
+     "add": "chapda nima bor?",
+     "alt": [
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Сле́ва ку́хня.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Сле́ва ку́хня.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Сле́ва ку́хня.",
+      "Наш о́фис в це́нтре. Он но́вый и удо́бный. Ку́хня сле́ва.",
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Ку́хня сле́ва.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Ку́хня сле́ва.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Ку́хня сле́ва.",
+      "Наш о́фис в це́нтре. Он но́вый и удо́бный. Сле́ва есть ку́хня.",
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Сле́ва есть ку́хня.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Сле́ва есть ку́хня.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Сле́ва есть ку́хня."
+     ]
+    },
+    {
+     "ru": "Наш о́фис в це́нтре. Он но́вый и удо́бный. Сле́ва ку́хня. У меня́ большо́й стол.",
+     "uz": "Ofisimiz markazda. U yangi va qulay. Chapda oshxona. Stolim katta.",
+     "add": "stolingiz qanaqa?",
+     "alt": [
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Сле́ва ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Сле́ва ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Сле́ва ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис в це́нтре. Он но́вый и удо́бный. Ку́хня сле́ва. У меня́ большо́й стол.",
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Ку́хня сле́ва. У меня́ большо́й стол.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Ку́хня сле́ва. У меня́ большо́й стол.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Ку́хня сле́ва. У меня́ большо́й стол.",
+      "Наш о́фис в це́нтре. Он но́вый и удо́бный. Сле́ва есть ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис нахо́дится в це́нтре. Он но́вый и удо́бный. Сле́ва есть ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис в це́нтре. О́фис но́вый и удо́бный. Сле́ва есть ку́хня. У меня́ большо́й стол.",
+      "Наш о́фис нахо́дится в це́нтре. О́фис но́вый и удо́бный. Сле́ва есть ку́хня. У меня́ большо́й стол."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Извини́те, здесь есть апте́ка?",
+     "uz": "Kechirasiz, bu yerda dorixona bormi?",
+     "add": "dorixona bormi, so'rang",
+     "alt": [
+      "Извини́те, тут есть апте́ка?"
+     ]
+    },
+    {
+     "ru": "Извини́те, здесь есть апте́ка? Где она́ нахо́дится?",
+     "uz": "Kechirasiz, bu yerda dorixona bormi? U qayerda joylashgan?",
+     "add": "joyini so'rang",
+     "alt": [
+      "Извини́те, тут есть апте́ка? Где она́ нахо́дится?",
+      "Извини́те, здесь есть апте́ка? Где она́?",
+      "Извини́те, тут есть апте́ка? Где она́?",
+      "Извини́те, здесь есть апте́ка? А где она́ нахо́дится?",
+      "Извини́те, тут есть апте́ка? А где она́ нахо́дится?"
+     ]
+    },
+    {
+     "ru": "Извини́те, здесь есть апте́ка? Где она́ нахо́дится? Э́то далеко́?",
+     "uz": "Kechirasiz, bu yerda dorixona bormi? U qayerda joylashgan? Bu uzoqmi?",
+     "add": "uzoqmi?",
+     "alt": [
+      "Извини́те, тут есть апте́ка? Где она́ нахо́дится? Э́то далеко́?",
+      "Извини́те, здесь есть апте́ка? Где она́? Э́то далеко́?",
+      "Извини́те, тут есть апте́ка? Где она́? Э́то далеко́?",
+      "Извини́те, здесь есть апте́ка? А где она́ нахо́дится? Э́то далеко́?",
+      "Извини́те, тут есть апте́ка? А где она́ нахо́дится? Э́то далеко́?",
+      "Извини́те, здесь есть апте́ка? Где она́ нахо́дится? Э́то недалеко́?",
+      "Извини́те, тут есть апте́ка? Где она́ нахо́дится? Э́то недалеко́?",
+      "Извини́те, здесь есть апте́ка? Где она́? Э́то недалеко́?",
+      "Извини́те, тут есть апте́ка? Где она́? Э́то недалеко́?",
+      "Извини́те, здесь есть апте́ка? А где она́ нахо́дится? Э́то недалеко́?",
+      "Извини́те, тут есть апте́ка? А где она́ нахо́дится? Э́то недалеко́?"
+     ]
+    },
+    {
+     "ru": "Извини́те, здесь есть апте́ка? Где она́ нахо́дится? Э́то далеко́? Большо́е спаси́бо!",
+     "uz": "Kechirasiz, bu yerda dorixona bormi? U qayerda joylashgan? Bu uzoqmi? Katta rahmat!",
+     "add": "rahmat ayting",
+     "alt": [
+      "Извини́те, тут есть апте́ка? Где она́ нахо́дится? Э́то далеко́? Большо́е спаси́бо!",
+      "Извини́те, здесь есть апте́ка? Где она́? Э́то далеко́? Большо́е спаси́бо!",
+      "Извини́те, тут есть апте́ка? Где она́? Э́то далеко́? Большо́е спаси́бо!",
+      "Извини́те, здесь есть апте́ка? А где она́ нахо́дится? Э́то далеко́? Большо́е спаси́бо!",
+      "Извини́те, тут есть апте́ка? А где она́ нахо́дится? Э́то далеко́? Большо́е спаси́бо!",
+      "Извини́те, здесь есть апте́ка? Где она́ нахо́дится? Э́то недалеко́? Большо́е спаси́бо!",
+      "Извини́те, тут есть апте́ка? Где она́ нахо́дится? Э́то недалеко́? Большо́е спаси́бо!",
+      "Извини́те, здесь есть апте́ка? Где она́? Э́то недалеко́? Большо́е спаси́бо!",
+      "Извини́те, тут есть апте́ка? Где она́? Э́то недалеко́? Большо́е спаси́бо!",
+      "Извини́те, здесь есть апте́ка? А где она́ нахо́дится? Э́то недалеко́? Большо́е спаси́бо!",
+      "Извини́те, тут есть апте́ка? А где она́ нахо́дится? Э́то недалеко́? Большо́е спаси́бо!"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я живу́ в Ташке́нте.",
+     "uz": "Men Toshkentda yashayman.",
+     "add": "qayerda yashaysiz?",
+     "alt": []
+    },
+    {
+     "ru": "Я живу́ в Ташке́нте. Э́то столи́ца.",
+     "uz": "Men Toshkentda yashayman. Bu poytaxt.",
+     "add": "bu poytaxt",
+     "alt": [
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца."
+     ]
+    },
+    {
+     "ru": "Я живу́ в Ташке́нте. Э́то столи́ца. Го́род большо́й, но чи́стый.",
+     "uz": "Men Toshkentda yashayman. Bu poytaxt. Shahar katta, lekin toza.",
+     "add": "qanaqa? katta, lekin toza",
+     "alt": [
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Го́род большо́й, но чи́стый.",
+      "Я живу́ в Ташке́нте. Э́то столи́ца. Он большо́й, но чи́стый.",
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Он большо́й, но чи́стый."
+     ]
+    },
+    {
+     "ru": "Я живу́ в Ташке́нте. Э́то столи́ца. Го́род большо́й, но чи́стый. В це́нтре есть краси́вые па́рки.",
+     "uz": "Men Toshkentda yashayman. Bu poytaxt. Shahar katta, lekin toza. Markazda chiroyli parklar bor.",
+     "add": "markazda nima bor?",
+     "alt": [
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Го́род большо́й, но чи́стый. В це́нтре есть краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Э́то столи́ца. Он большо́й, но чи́стый. В це́нтре есть краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Он большо́й, но чи́стый. В це́нтре есть краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Э́то столи́ца. Го́род большо́й, но чи́стый. В це́нтре краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Го́род большо́й, но чи́стый. В це́нтре краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Э́то столи́ца. Он большо́й, но чи́стый. В це́нтре краси́вые па́рки.",
+      "Я живу́ в Ташке́нте. Ташке́нт столи́ца. Он большо́й, но чи́стый. В це́нтре краси́вые па́рки."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Где нахо́дится ваш о́фис?",
+   "uz": "Ofisingiz yoki ish joyingiz qayerda? Rostini ayting.",
+   "frame": "Наш о́фис нахо́дится ___.",
+   "hints": [
+    "в це́нтре",
+    "в Ташке́нте, метро́ ря́дом",
+    "в Самарка́нде, на пе́рвом этаже́"
+   ],
+   "must": [
+    "офис"
+   ]
+  },
+  {
+   "ask": "Како́й у вас о́фис?",
+   "uz": "Ofisingiz qanaqa? Bitta yaxshi va bitta yomon tomonini ayting.",
+   "frame": "О́фис ___.",
+   "hints": [
+    "ма́ленький, но удо́бный",
+    "ста́рый, но чи́стый",
+    "но́вый, но шу́мный"
+   ],
+   "must": [
+    "офис"
+   ]
+  },
+  {
+   "ask": "Что у вас есть в о́фисе?",
+   "uz": "Ofisda nima bor? Ikki-uch narsani ayting.",
+   "frame": "В о́фисе есть ___.",
+   "hints": [
+    "ку́хня, лифт и при́нтер",
+    "парко́вка и ма́ленькая ку́хня",
+    "больши́е столы́ и но́вые компью́теры"
+   ],
+   "must": [
+    "есть"
+   ]
+  },
+  {
+   "ask": "Где вы живёте? Како́й э́то го́род?",
+   "uz": "Qayerda yashaysiz va shahringiz qanaqa?",
+   "frame": "Я живу́ ___.",
+   "hints": [
+    "в Ташке́нте. Э́то большо́й и совреме́нный го́род",
+    "в Самарка́нде. Э́то ста́рый и краси́вый го́род",
+    "в Бухаре́. Э́то о́чень краси́вый го́род"
+   ],
+   "must": [
+    "живу"
+   ]
+  },
+  {
+   "ask": "Да, слу́шаю вас.",
+   "uz": "Yangi shaharda o'tkinchini to'xtatdingiz. Sizga kerakli joyni so'rang: bormi va qayerda?",
+   "frame": "Извини́те, ___?",
+   "hints": [
+    "здесь есть апте́ка? Где она́ нахо́дится",
+    "здесь есть кафе́? Э́то далеко́",
+    "где нахо́дится метро́? Э́то далеко́"
+   ],
+   "must": [
+    "извините"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Bankingiz yangi ofisga ko'chdi. Olga bugun birinchi marta keldi, siz esa hamma narsani bilasiz. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Olganing hamkasbi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брое у́тро! Како́й краси́вый о́фис! А ку́хня здесь есть?",
+     "botUz": "Xayrli tong! Qanday chiroyli ofis! Bu yerda oshxona bormi?",
+     "task": "Ha deng va u chapda ekanini ayting.",
+     "a": "Да, есть. Ку́хня сле́ва.",
+     "alt": [
+      "Да, есть. Она́ сле́ва.",
+      "Да, есть, сле́ва.",
+      "Да, сле́ва.",
+      "Да, она́ сле́ва.",
+      "Да, ку́хня сле́ва.",
+      "Есть, сле́ва.",
+      "Сле́ва.",
+      "Она́ сле́ва.",
+      "Ку́хня сле́ва.",
+      "Да, сле́ва есть ку́хня.",
+      "До́брое у́тро! Да, есть. Ку́хня сле́ва.",
+      "Да, есть. Она́ нахо́дится сле́ва."
+     ],
+     "keys": [
+      "слева"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А где нахо́дится при́нтер?",
+     "botUz": "Yaxshi. Printer qayerda?",
+     "task": "Printer birinchi qavatda. Shuni ayting.",
+     "a": "При́нтер на пе́рвом этаже́.",
+     "alt": [
+      "На пе́рвом этаже́.",
+      "Он на пе́рвом этаже́.",
+      "При́нтер нахо́дится на пе́рвом этаже́.",
+      "Он нахо́дится на пе́рвом этаже́.",
+      "На пе́рвом.",
+      "При́нтер есть на пе́рвом этаже́."
+     ],
+     "keys": [
+      "первом"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А парко́вка есть?",
+     "botUz": "Tushunarli. Avtoturargoh bormi?",
+     "task": "Ha deng va qanaqaligini ayting: katta va qulay.",
+     "a": "Да, есть. Она́ больша́я и удо́бная.",
+     "alt": [
+      "Да, больша́я и удо́бная.",
+      "Да, есть. Больша́я и удо́бная.",
+      "Есть, больша́я и удо́бная.",
+      "Да, она́ больша́я и удо́бная.",
+      "Да, есть. Парко́вка больша́я и удо́бная.",
+      "Да, у нас больша́я и удо́бная парко́вка.",
+      "Да, есть больша́я и удо́бная парко́вка.",
+      "Да, есть больша́я парко́вка.",
+      "Да, больша́я.",
+      "Да, о́чень удо́бная."
+     ],
+     "keys": [
+      "больша|удобн"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А где ваш стол?",
+     "botUz": "Zo'r! Sizning stolingiz qayerda?",
+     "task": "Stolingiz o'ngda. Shuni ayting.",
+     "a": "Мой стол спра́ва.",
+     "alt": [
+      "Спра́ва.",
+      "Он спра́ва.",
+      "Вот здесь, спра́ва.",
+      "Здесь, спра́ва.",
+      "Мой стол здесь, спра́ва.",
+      "Мой стол нахо́дится спра́ва.",
+      "Стол спра́ва."
+     ],
+     "keys": [
+      "справа"
+     ]
+    },
+    {
+     "bot": "Спаси́бо! А колле́ги? Каки́е они́?",
+     "botUz": "Rahmat! Hamkasblar-chi? Ular qanaqa?",
+     "task": "Hamkasblar juda yaxshi ekanini ayting.",
+     "a": "Колле́ги о́чень хоро́шие.",
+     "alt": [
+      "О́чень хоро́шие.",
+      "Они́ о́чень хоро́шие.",
+      "Они́ хоро́шие.",
+      "Хоро́шие.",
+      "Колле́ги хоро́шие.",
+      "Хоро́шие лю́ди.",
+      "Они́ хоро́шие лю́ди.",
+      "Они́ о́чень до́брые.",
+      "У нас хоро́шие колле́ги.",
+      "У нас о́чень хоро́шие колле́ги."
+     ],
+     "keys": [
+      "хорош|добр"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Siz Moskvada mehmonsiz va ko'chada bir kishini to'xtatdingiz. Notanish odam bilan “siz”da gaplashasiz.",
+   "you": "Siz: Toshkentdan kelgan mehmon.",
+   "bot": "Прохо́жий, o'tkinchi",
+   "turns": [
+    {
+     "bot": "Да, слу́шаю вас.",
+     "botUz": "Ha, eshitaman.",
+     "task": "Uzr so'rang va shu yerda dorixona bormi, bilib oling.",
+     "a": "Извини́те, здесь есть апте́ка?",
+     "alt": [
+      "Здесь есть апте́ка?",
+      "Извини́те, есть здесь апте́ка?",
+      "Извини́те, тут есть апте́ка?",
+      "Извини́те, где здесь апте́ка?",
+      "Извини́те, где апте́ка?",
+      "Извини́те, где нахо́дится апте́ка?",
+      "Где нахо́дится апте́ка?",
+      "Здра́вствуйте! Здесь есть апте́ка?",
+      "Извини́те, ря́дом есть апте́ка?"
+     ],
+     "keys": [
+      "аптек"
+     ]
+    },
+    {
+     "bot": "Да, есть. Апте́ка на пло́щади.",
+     "botUz": "Ha, bor. Dorixona maydonda.",
+     "task": "Bu uzoqmi? So'rang.",
+     "a": "Э́то далеко́?",
+     "alt": [
+      "А э́то далеко́?",
+      "Э́то недалеко́?",
+      "Она́ далеко́?",
+      "Далеко́?",
+      "Э́то ря́дом?",
+      "Она́ ря́дом?",
+      "Пло́щадь далеко́?",
+      "А пло́щадь далеко́?",
+      "Апте́ка далеко́?",
+      "А где пло́щадь?",
+      "Спаси́бо! Э́то далеко́?"
+     ],
+     "keys": [
+      "далеко|недалеко|рядом|площадь"
+     ]
+    },
+    {
+     "bot": "Э́то ря́дом, вон там, сле́ва.",
+     "botUz": "Bu shu yaqinda, ana u yerda, chapda.",
+     "task": "Rahmat ayting va metro qayerdaligini so'rang.",
+     "a": "Спаси́бо! А где нахо́дится метро́?",
+     "alt": [
+      "Спаси́бо! А где метро́?",
+      "Спаси́бо! Где нахо́дится метро́?",
+      "Спаси́бо. Где метро́?",
+      "Спаси́бо! А где здесь метро́?",
+      "Большо́е спаси́бо! А где нахо́дится метро́?",
+      "Поня́тно, спаси́бо! А где метро́?",
+      "А где метро́?",
+      "Где нахо́дится метро́?",
+      "А метро́ где?",
+      "Спаси́бо! А метро́ здесь есть?"
+     ],
+     "keys": [
+      "метро"
+     ]
+    },
+    {
+     "bot": "Метро́ спра́ва. А вы отку́да?",
+     "botUz": "Metro o'ngda. Siz qayerdansiz?",
+     "task": "Toshkentdan ekaningizni ayting.",
+     "a": "Я из Ташке́нта.",
+     "alt": [
+      "Из Ташке́нта.",
+      "Спаси́бо! Я из Ташке́нта.",
+      "Я живу́ в Ташке́нте.",
+      "Я из Узбекиста́на, из Ташке́нта.",
+      "Я из Ташке́нта, из Узбекиста́на."
+     ],
+     "keys": [
+      "ташкент"
+     ]
+    },
+    {
+     "bot": "О, Ташке́нт! Како́й э́то го́род?",
+     "botUz": "O, Toshkent! Bu qanaqa shahar?",
+     "task": "Shahringizni maqtang: katta va chiroyli.",
+     "a": "Э́то большо́й и краси́вый го́род.",
+     "alt": [
+      "Большо́й и краси́вый.",
+      "Он большо́й и краси́вый.",
+      "О́чень большо́й и краси́вый.",
+      "Ташке́нт большо́й и краси́вый го́род.",
+      "Ташке́нт о́чень краси́вый го́род.",
+      "О́чень краси́вый.",
+      "О́чень краси́вый го́род.",
+      "Большо́й го́род.",
+      "Э́то столи́ца, большо́й и краси́вый го́род.",
+      "Большо́й и о́чень краси́вый го́род."
+     ],
+     "keys": [
+      "больш|красив"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Ofisingiz va shahringizni ko'z oldingizga keltiring. Bir daqiqa to'xtamay tasvirlang. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Qayerda ishlaysiz va ofisingiz qayerda",
+   "Ofis qanaqa, chapda va o'ngda nima bor",
+   "Stolingiz, kompyuteringiz va hamkasblaringiz",
+   "А живу́ я в ... deb shaharga o'ting: qanaqa shahar?",
+   "Shaharda nima bor, ko'chalar va odamlar qanaqa",
+   "Suhbatdoshga bitta savol bering"
+  ],
+  "model": "Я рабо́таю [в] ба́нк{е}. Наш о́фис нахо́дится [в] це́нтр{е}. О́фис но́в{ый} и о́чень удо́бн{ый}. Сле́ва ку́хня, спра́ва лифт. При́нтер [на] пе́рвом этаже́. У меня́ больш{о́й} стол, но ста́р{ый} компью́тер. Колле́г{и} хоро́ш{ие}. А живу́ я [в] Ташке́нт{е}. Э́то столи́ца, больш{о́й} и совреме́нн{ый} го́род. Центр шу́мн{ый}, но краси́в{ый}. Мой райо́н чи́ст{ый}, метро́ ря́дом. [В] го́род{е} есть больш{и́е} па́рк{и} и музе́{и}. Лю́ди до́бр{ые}. А како́й у вас го́род?",
+  "modelUz": "Men bankda ishlayman. Ofisimiz markazda joylashgan. Ofis yangi va juda qulay. Chapda oshxona, o'ngda lift. Printer birinchi qavatda. Stolim katta, lekin kompyuterim eski. Hamkasblar yaxshi. Yashashim esa Toshkentda. Bu poytaxt, katta va zamonaviy shahar. Markaz shovqinli, lekin chiroyli. Mahallam toza, metro yaqin. Shaharda katta parklar va muzeylar bor. Odamlar mehribon. Sizning shahringiz qanaqa?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Joy aytganda -е tushib qolmadimi? в це́нтре, в ба́нке, в Ташке́нте.",
+   "Sifat so'zga mosmi? ку́хня больша́я, райо́н чи́стый, лю́ди до́брые.",
+   "Сле́ва va спра́ва oldiga на qo'shmadingizmi?",
+   "Ofisdan shaharga А живу́ я в ... bilan to'xtamay o'tdingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Ofisingiz markazda. Buni qanday aytasiz?",
+   "opts": [
+    "Наш о́фис в центр.",
+    "Наш о́фис на центр.",
+    "Наш о́фис в це́нтре.",
+    "Наш о́фис це́нтре."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "“-da” = в va oxirida -е: в це́нтре."
+  },
+  {
+   "q": "Ko'chada dorixona kerak bo'ldi, bor-yo'qligini bilmaysiz.",
+   "opts": [
+    "Извини́те, здесь есть апте́ка?",
+    "Извини́те, э́то апте́ка?",
+    "Извини́те, кака́я апте́ка?",
+    "Извини́те, у меня́ апте́ка?"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Bor-yo'qligi so'ralsa: Здесь есть ...?"
+  },
+  {
+   "q": "Hamkasbingizning ofisi qanaqa ekanini so'rang.",
+   "opts": [
+    "Кака́я у вас о́фис?",
+    "Како́е у вас о́фис?",
+    "Каки́е у вас о́фис?",
+    "Како́й у вас о́фис?"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "О́фис: он, demak Како́й."
+  },
+  {
+   "q": "Do'stingiz so'radi: Ты где? Siz ko'chadasiz.",
+   "opts": [
+    "Я в у́лице.",
+    "Я на у́лице.",
+    "Я на у́лица.",
+    "Я у́лице."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Ochiq joy на oladi, oxiri -е: на у́лице."
+  },
+  {
+   "q": "“Shaharda chiroyli parklar bor.”",
+   "opts": [
+    "В го́роде есть краси́вый па́рки.",
+    "В го́роде есть краси́вая па́рки.",
+    "В го́роде есть краси́вые па́рки.",
+    "В го́роде есть краси́вое па́рки."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Па́рки ko'plik: sifat ham -ые."
+  },
+  {
+   "q": "Ukangizning ofisi katta. U haqda nima deysiz?",
+   "opts": [
+    "Он есть большо́й о́фис.",
+    "У неё большо́й о́фис.",
+    "У он большо́й о́фис.",
+    "У него́ большо́й о́фис."
+   ],
+   "a": 3,
+   "th": 6,
+   "why": "Erkak kishida = у него́, ayolda у неё."
+  },
+  {
+   "q": "Qaysi gapda xato bor?",
+   "opts": [
+    "Э́то но́вый лифт.",
+    "Э́то большо́й окно́.",
+    "Э́то чи́стая у́лица.",
+    "Э́то удо́бное ме́сто."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Окно́: оно́, demak большо́е окно́."
+  },
+  {
+   "q": "Dorixona maydonda joylashgan.",
+   "opts": [
+    "Апте́ка нахо́дится на пло́щади.",
+    "Апте́ка нахо́дится на пло́щаде.",
+    "Апте́ка нахо́дится на пло́щадь.",
+    "Апте́ка нахо́дится в пло́щадь."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Пло́щадь -ь bilan tugaydi, она́: на пло́щади."
+  },
+  {
+   "q": "Ikki do'stingizni tanishtiryapsiz.",
+   "opts": [
+    "Э́то мой друзья́.",
+    "Э́то мои́ дру́ги.",
+    "Э́то мои́ друзья́.",
+    "Э́то моя́ друзья́."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Ko'plik: мои́. Друг so'zining ko'pligi alohida: друзья́."
+  },
+  {
+   "q": "Olgadan savollari bor-yo'qligini so'rang.",
+   "opts": [
+    "Вы есть вопро́сы?",
+    "У вас есть вопро́сы?",
+    "У тебя́ есть вопро́сы?",
+    "Ваш есть вопро́сы?"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "“Sizda” = у вас. Olga bilan “sen”da gaplashmaysiz."
+  },
+  {
+   "q": "Printer birinchi qavatda.",
+   "opts": [
+    "При́нтер в пе́рвом этаже́.",
+    "При́нтер на пе́рвый эта́ж.",
+    "При́нтер пе́рвом этаже́.",
+    "При́нтер на пе́рвом этаже́."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Tayyor ibora: на пе́рвом этаже́."
+  },
+  {
+   "q": "“Bu yaxshi ofis.”",
+   "opts": [
+    "Э́то хоро́ший о́фис.",
+    "Э́то хорошо́ о́фис.",
+    "Э́то хоро́шая о́фис.",
+    "Э́то хоро́шее о́фис."
+   ],
+   "a": 0,
+   "th": 6,
+   "why": "“Qanaqa?” savoliga хоро́ший javob beradi, хорошо́ emas."
+  },
+  {
+   "q": "“Derazalar katta.”",
+   "opts": [
+    "О́кны больши́е.",
+    "О́кна большо́е.",
+    "О́кна больши́е.",
+    "Окно́ больши́е."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Окно́ → о́кна, sifat ham ko'plikda: больши́е."
+  },
+  {
+   "q": "Olga bugun ishda emas, uyda. U haqda nima deysiz?",
+   "opts": [
+    "Она́ в до́ма.",
+    "Она́ до́ма.",
+    "Она́ на до́ма.",
+    "Она́ дом."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "До́ма o'zi “uyda” degani, в ham, на ham kerak emas."
+  },
+  {
+   "q": "“Oshxona kichkina, lekin qulay.”",
+   "opts": [
+    "Ку́хня ма́ленький, но удо́бный.",
+    "Ку́хня ма́ленькая, но удо́бный.",
+    "Ку́хня ма́ленькое, но удо́бное.",
+    "Ку́хня ма́ленькая, но удо́бная."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Ку́хня: она́, ikkala sifat ham -ая."
+  },
+  {
+   "q": "Suhbatdosh so'radi: Где вы рабо́таете?",
+   "opts": [
+    "Я рабо́таю в ба́нке.",
+    "Я рабо́таю банк.",
+    "Я рабо́таю ба́нке.",
+    "Я рабо́таю в банк."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Где? savoliga в va -е bilan javob beriladi."
+  },
+  {
+   "q": "Shahringizdagi odamlarni maqtang.",
+   "opts": [
+    "Лю́ди о́чень хоро́ший.",
+    "Челове́ки о́чень хоро́шие.",
+    "Лю́ди о́чень хоро́шие.",
+    "Лю́ди о́чень хорошо́."
+   ],
+   "a": 2,
+   "th": 6,
+   "why": "Лю́ди ko'plik: хоро́шие."
+  },
+  {
+   "q": "Hamkasbingiz choyga chaqirdi, vaqtingiz yo'q.",
+   "opts": [
+    "Извини́те, нет вре́мя.",
+    "Извини́те, нет вре́мени.",
+    "Извини́те, не вре́мени.",
+    "Извини́те, не есть вре́мя."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Tayyor ibora: нет вре́мени."
+  },
+  {
+   "q": "“Bu ko'cha juda shovqinli.”",
+   "opts": [
+    "Э́тот у́лица о́чень шу́мный.",
+    "Э́та у́лица о́чень шу́мный.",
+    "Э́ти у́лица о́чень шу́мные.",
+    "Э́та у́лица о́чень шу́мная."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "У́лица: она́, demak э́та va шу́мная."
+  },
+  {
+   "q": "Olgaga: “Hujjatlaringiz stolda.”",
+   "opts": [
+    "Ва́ши докуме́нты на столе́.",
+    "Ваш докуме́нты на столе́.",
+    "Ва́ша докуме́нты на столе́.",
+    "Ва́ши докуме́нт на столе́."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Докуме́нты ko'plik, demak ва́ши."
+  }
+ ]
+}
