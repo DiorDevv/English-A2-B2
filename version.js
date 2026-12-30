@@ -1,1 +1,1 @@
-(function(){var v='38';if(typeof self!=='undefined')self.APP_VER=v;if(typeof window!=='undefined')window.APP_VER=v;})();
+(function(){var v='39';if(typeof self!=='undefined')self.APP_VER=v;if(typeof window!=='undefined')window.APP_VER=v;})();
