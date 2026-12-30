@@ -1,0 +1,1631 @@
+{
+ "id": "3.4",
+ "level": "3-bosqich",
+ "title": "Докуме́нты и кни́ги",
+ "uz": "Ko'plik: -lar",
+ "minutes": 45,
+ "goals": [
+  "Bir nechta odam va narsa haqida gapirasiz: hujjatlar, kitoblar, do'stlar",
+  "Mening, bu, qanaqa so'zlarini ko'plikda to'g'ri aytasiz",
+  "Bola, aka-uka va savollar borligini so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz bir nechta odam va narsa haqida gapirasiz: do'stlarim, yangi hujjatlar, katta derazalar. “Bolalaringiz bormi?”, “bular kimning kalitlari?” deb so'raysiz va javob berasiz.",
+  "warm": [
+   {
+    "uz": "Qanaqa uy? Yangi uy.",
+    "ru": "Како́й дом? Но́вый дом."
+   },
+   {
+    "uz": "Bu mashina juda qimmat.",
+    "ru": "Э́та маши́на о́чень дорога́я."
+   },
+   {
+    "uz": "Bu yaxshi joy.",
+    "ru": "Э́то хоро́шее ме́сто."
+   },
+   {
+    "uz": "Bizning ofisimiz katta.",
+    "ru": "Наш о́фис большо́й."
+   },
+   {
+    "uz": "U (erkak) ruscha yaxshi gapiradi.",
+    "ru": "Он хорошо́ говори́т по-ру́сски."
+   }
+  ],
+  "sections": [
+   {
+    "title": "-lar o'rnida: -ы yoki -и",
+    "blocks": [
+     {
+      "p": "O'zbekchada -lar hamma so'zga bir xil qo'shiladi. Ruschada esa so'zning oxirgi harfiga qaraysiz. Asosiy qo'shimcha -ы. Lekin г, к, х, ж, ш, щ, ч dan keyin -ы hech qachon kelmaydi, uning o'rnida doim -и."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z oxiri",
+        "Ko'plik",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "undosh",
+         "-ы",
+         "докуме́нт → докуме́нт{ы}, стол → стол{ы́}"
+        ],
+        [
+         "-а",
+         "а o'rniga -ы",
+         "маши́на → маши́н{ы}, газе́та → газе́т{ы}"
+        ],
+        [
+         "г, к, х, ж, ш, щ, ч",
+         "-и",
+         "кни́га → кни́г{и}, ру́чка → ру́чк{и}, врач → врач{и́}"
+        ],
+        [
+         "-ь, -й, -я",
+         "oxirgi harf o'rniga -и",
+         "дверь → две́р{и}, музе́й → музе́{и}, фотогра́фия → фотогра́фи{и}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ayrim qisqa so'zlarda urg'u oxiriga ko'chadi: столы́, ключи́, врачи́."
+     },
+     {
+      "p": "O'zbekchada “ular shifokor”, “kitob o'qiyman” deymiz, -lar qo'shmaymiz. Ruschada gap bir nechta odam yoki narsa haqida bo'lsa, so'z ham ko'plikda turadi: Они́ врачи́. Я чита́ю кни́ги. У меня́ есть dan keyin ham shu shakl keladi: У меня́ есть вопро́сы. Sondan keyin esa shakl boshqacha bo'ladi, uni 5-bosqichda o'rganasiz."
+     },
+     {
+      "daftar": "докуме́нт{ы}, маши́н{ы} | г к х ж ш щ ч, -ь, -й, -я → -и: кни́г{и}, две́р{и}"
+     }
+    ]
+   },
+   {
+    "title": "-а bilan: о́кна, дома́, города́",
+    "blocks": [
+     {
+      "p": "-о bilan tugagan so'z ko'plikda -а oladi, urg'usi ham ko'pincha joyini almashtiradi. Bir nechta erkak so'z ham -ы o'rniga urg'uli -а́ yoki -я́ oladi: дом → дома́. Ular ko'p emas, juft qilib yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Bitta",
+        "Ko'p",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "окно́",
+         "о́кн{а}",
+         "derazalar"
+        ],
+        [
+         "письмо́",
+         "пи́сьм{а}",
+         "xatlar"
+        ],
+        [
+         "ме́сто",
+         "мест{а́}",
+         "joylar"
+        ],
+        [
+         "дом",
+         "дом{а́}",
+         "uylar"
+        ],
+        [
+         "го́род",
+         "город{а́}",
+         "shaharlar"
+        ],
+        [
+         "дире́ктор",
+         "директор{а́}",
+         "direktorlar"
+        ],
+        [
+         "учи́тель",
+         "учител{я́}",
+         "o'qituvchilar"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bu yerda urg'u ma'noni o'zgartiradi: до́ма “uyda”, дома́ esa “uylar” degani. Мы до́ма. Э́то но́вые дома́."
+     },
+     {
+      "daftar": "окно́ → о́кна | дом → дома́, го́род → города́ | до́ма = uyda, дома́ = uylar"
+     }
+    ]
+   },
+   {
+    "title": "Odamlar: лю́ди, де́ти, друзья́",
+    "blocks": [
+     {
+      "p": "Odamlar haqidagi eng kerakli so'zlarning ko'pi qoidaga bo'ysunmaydi. Ikkitasi butunlay boshqa so'zga aylanadi: челове́к → лю́ди, ребёнок → де́ти. Jadvalni juft-juft qilib ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Bitta",
+        "Ko'p",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "челове́к",
+         "лю́ди",
+         "odamlar"
+        ],
+        [
+         "ребёнок",
+         "де́ти",
+         "bolalar"
+        ],
+        [
+         "друг",
+         "друзья́",
+         "do'stlar"
+        ],
+        [
+         "брат",
+         "бра́тья",
+         "aka-ukalar"
+        ],
+        [
+         "сестра́",
+         "сёстры",
+         "opa-singillar"
+        ],
+        [
+         "сын",
+         "сыновья́",
+         "o'g'illar"
+        ],
+        [
+         "дочь",
+         "до́чери",
+         "qizlar (farzand)"
+        ],
+        [
+         "сосе́д",
+         "сосе́ди",
+         "qo'shnilar"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Tanishganda ko'p beriladigan ikki savol: У вас есть де́ти? У вас есть бра́тья и сёстры? Bola yoki aka bitta bo'lishi mumkin bo'lsa ham, savol ko'plikda beriladi."
+     },
+     {
+      "daftar": "челове́к → лю́ди | ребёнок → де́ти | друг → друзья́ | брат → бра́тья"
+     }
+    ]
+   },
+   {
+    "title": "Mening, bu, qanaqa: ko'plikda bitta shakl",
+    "blocks": [
+     {
+      "p": "Yaxshi xabar: ko'plikda jins farqi yo'q. Мой, моя́, моё uchalasi ham мои́ bo'ladi. Sifatda ham bitta shakl: -ые, г, к, х, ж, ш, щ, ч dan keyin -ие."
+     },
+     {
+      "table": {
+       "head": [
+        "Bitta",
+        "Ko'p",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "мой, моя́, моё",
+         "мо{и́}",
+         "мои́ друзья́"
+        ],
+        [
+         "твой, твоя́, твоё",
+         "тво{и́}",
+         "твои́ кни́ги"
+        ],
+        [
+         "наш, на́ша, на́ше",
+         "на́ш{и}",
+         "на́ши клие́нты"
+        ],
+        [
+         "ваш, ва́ша, ва́ше",
+         "ва́ш{и}",
+         "ва́ши докуме́нты"
+        ],
+        [
+         "чей, чья, чьё",
+         "чь{и}",
+         "Чьи э́то ключи́?"
+        ],
+        [
+         "э́тот, э́та, э́то",
+         "э́т{и}",
+         "э́ти лю́ди"
+        ],
+        [
+         "како́й, кака́я, како́е",
+         "как{и́е}",
+         "Каки́е кни́ги?"
+        ],
+        [
+         "но́вый, но́вая, но́вое",
+         "но́в{ые}",
+         "но́вые дома́"
+        ],
+        [
+         "большо́й, больша́я, большо́е",
+         "больш{и́е}",
+         "больши́е о́кна"
+        ],
+        [
+         "его́, её, их",
+         "o'zgarmaydi",
+         "его́ кни́ги, их де́ти"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ko'rsatib tanishtirsangiz, э́то ko'plikda ham o'zgarmaydi: Э́то мои́ кни́ги (Bular mening kitoblarim). “Bu kitoblar ...” deb gap boshlasangiz, э́ти kerak: Э́ти кни́ги но́вые."
+     },
+     {
+      "daftar": "мои́, твои́, на́ши, ва́ши, э́ти | но́вые, больши́е | Э́то мои́ кни́ги. Э́ти кни́ги но́вые."
+     }
+    ]
+   },
+   {
+    "title": "Doim ko'plikda: pul, soat, ko'zoynak",
+    "blocks": [
+     {
+      "p": "Bu so'zlar o'zbekchada birlikda, ruschada esa doim ko'plikda. Shuning uchun yonida мои́ turadi, fe'l ham они́ bilan kelgandek bo'ladi: рабо́тают."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Ma'nosi",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "де́ньги",
+         "pul",
+         "Де́ньги здесь."
+        ],
+        [
+         "часы́",
+         "soat (qo'lda, devorda)",
+         "Мои́ часы́ не рабо́тают."
+        ],
+        [
+         "очки́",
+         "ko'zoynak",
+         "Где мои́ очки́?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ular haqida “u” demoqchi bo'lsangiz ham они́ deysiz: Где де́ньги? Вот они́. Ota-ona (роди́тели) va shaxsiy hujjatlar (докуме́нты) ham odatda ko'plikda aytiladi: Ва́ши докуме́нты, пожа́луйста."
+     },
+     {
+      "daftar": "де́ньги, часы́, очки́ → мои́, они́: Мои́ часы́ не рабо́тают."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Приве́т! Где но́вые докуме́нты?",
+        "uz": "Salom! Yangi hujjatlar qayerda?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Каки́е докуме́нты? Э́ти?",
+        "uz": "Qaysi hujjatlar? Shularmi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Нет, э́ти ста́рые.",
+        "uz": "Yo'q, bular eski."
+       },
+       {
+        "who": "Siz",
+        "ru": "Вот но́вые. А чьи э́то ключи́? Твои́?",
+        "uz": "Mana yangilari. Bular kimning kalitlari? Senikimi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Нет, не мои́.",
+        "uz": "Yo'q, meniki emas."
+       },
+       {
+        "who": "Siz",
+        "ru": "О́льга, э́то ва́ши ключи́?",
+        "uz": "Olga, bular sizning kalitlaringizmi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, мои́. Большо́е спаси́бо!",
+        "uz": "Ha, meniki. Katta rahmat!"
+       }
+      ],
+      "title": "Ofisda: hujjatlar va kalitlar"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Сосе́д",
+        "ru": "До́брый ве́чер! Мы ва́ши но́вые сосе́ди.",
+        "uz": "Xayrli kech! Biz yangi qo'shnilaringizmiz."
+       },
+       {
+        "who": "Siz",
+        "ru": "О́чень прия́тно! У вас есть де́ти?",
+        "uz": "Tanishganimdan xursandman! Bolalaringiz bormi?"
+       },
+       {
+        "who": "Сосе́д",
+        "ru": "Да, сын и дочь. Они́ шко́льники. А у вас?",
+        "uz": "Ha, o'g'lim va qizim bor. Ular maktabda o'qiydi. Sizda-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "У нас то́же есть де́ти. Они́ сейча́с до́ма.",
+        "uz": "Bizning ham bolalarimiz bor. Ular hozir uyda."
+       },
+       {
+        "who": "Сосе́д",
+        "ru": "Отли́чно! А сосе́ди здесь хоро́шие?",
+        "uz": "Zo'r! Bu yerda qo'shnilar yaxshimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, здесь о́чень хоро́шие лю́ди.",
+        "uz": "Ha, bu yerda odamlar juda yaxshi."
+       }
+      ],
+      "title": "Yangi qo'shnilar"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Каки́е краси́вые фотогра́фии! Где э́то?",
+        "uz": "Qanday chiroyli suratlar! Bu qayer?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Э́то Самарка́нд. А э́то мои́ друзья́.",
+        "uz": "Bu Samarqand. Bular esa do'stlarim."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А кто э́ти де́ти?",
+        "uz": "Bu bolalar kim?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Э́то их сыновья́.",
+        "uz": "Bular ularning o'g'illari."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А дома́ там дороги́е?",
+        "uz": "U yerda uylar qimmatmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Но́вые дома́ о́чень дороги́е.",
+        "uz": "Yangi uylar juda qimmat."
+       }
+      ],
+      "title": "Suratlar, do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Gapda ko'plik bo'lsa, hamma so'z ko'plikka o'tadi: “mening”, sifat, ot va fe'l."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Э́то мои́ кни́гы.",
+         "Э́то мои́ кни́ги.",
+         "г dan keyin -ы yozilmaydi va aytilmaydi"
+        ],
+        [
+         "дру́ги, бра́ты",
+         "друзья́, бра́тья",
+         "qoidaga bo'ysunmaydi, yodlanadi"
+        ],
+        [
+         "Э́ти челове́ки здесь.",
+         "Э́ти лю́ди здесь.",
+         "челове́к ko'plikda boshqa so'z: лю́ди"
+        ],
+        [
+         "мой друзья́",
+         "мои́ друзья́",
+         "do'stlar ko'p, demak мои́"
+        ],
+        [
+         "но́вый докуме́нты",
+         "но́вые докуме́нты",
+         "sifat ham ko'plikda: -ые"
+        ],
+        [
+         "Часы́ не рабо́тает.",
+         "Часы́ не рабо́тают.",
+         "часы́ = они́, bitta soat bo'lsa ham"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Odamlar",
+  "Narsa va joylar",
+  "Doim ko'plik, bu, qanaqa"
+ ],
+ "words": [
+  {
+   "ru": "лю́ди",
+   "uz": "odamlar",
+   "g": "-",
+   "form": "челове́к → лю́ди",
+   "set": 1,
+   "ex": {
+    "ru": "Здесь хоро́ш{ие} лю́ди.",
+    "uz": "Bu yerda odamlar yaxshi."
+   }
+  },
+  {
+   "ru": "де́ти",
+   "uz": "bolalar, farzandlar",
+   "g": "-",
+   "form": "ребёнок → де́ти",
+   "set": 1,
+   "ex": {
+    "ru": "У вас есть де́ти?",
+    "uz": "Bolalaringiz bormi?"
+   }
+  },
+  {
+   "ru": "друзья́",
+   "uz": "do'stlar",
+   "g": "-",
+   "form": "друг → друзья́",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то мо{и́} друзья́.",
+    "uz": "Bular mening do'stlarim."
+   }
+  },
+  {
+   "ru": "бра́тья",
+   "uz": "aka-ukalar",
+   "g": "-",
+   "form": "брат → бра́тья",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{и́} бра́тья живу́т здесь.",
+    "uz": "Aka-ukalarim shu yerda yashaydi."
+   }
+  },
+  {
+   "ru": "сёстры",
+   "uz": "opa-singillar",
+   "g": "-",
+   "form": "сестра́ → сёстры",
+   "set": 1,
+   "ex": {
+    "ru": "Где тво{и́} сёстры?",
+    "uz": "Opa-singillaring qayerda?"
+   }
+  },
+  {
+   "ru": "роди́тели",
+   "uz": "ota-ona",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{и́} роди́тели до́ма.",
+    "uz": "Ota-onam uyda."
+   }
+  },
+  {
+   "ru": "клие́нт",
+   "uz": "mijoz",
+   "g": "m",
+   "form": "клие́нт{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то на́ш{и} клие́нт{ы}.",
+    "uz": "Bular bizning mijozlarimiz."
+   }
+  },
+  {
+   "ru": "сосе́д",
+   "uz": "qo'shni",
+   "g": "m",
+   "form": "сосе́д{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{и́} сосе́ди врач{и́}.",
+    "uz": "Qo'shnilarim shifokor."
+   }
+  },
+  {
+   "ru": "кни́га",
+   "uz": "kitob",
+   "g": "f",
+   "form": "кни́г{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Я чита́ю кни́ги.",
+    "uz": "Men kitob o'qiyman."
+   }
+  },
+  {
+   "ru": "газе́та",
+   "uz": "gazeta",
+   "g": "f",
+   "form": "газе́т{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Па́па чита́ет газе́ты.",
+    "uz": "Otam gazeta o'qiydi."
+   }
+  },
+  {
+   "ru": "ру́чка",
+   "uz": "ruchka",
+   "g": "f",
+   "form": "ру́чк{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Чьи э́то ру́чки?",
+    "uz": "Bular kimning ruchkalari?"
+   }
+  },
+  {
+   "ru": "фотогра́фия",
+   "uz": "surat, foto",
+   "g": "f",
+   "form": "фотогра́фи{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Каки́е краси́вые фотогра́фии!",
+    "uz": "Qanday chiroyli suratlar!"
+   }
+  },
+  {
+   "ru": "вопро́с",
+   "uz": "savol",
+   "g": "m",
+   "form": "вопро́с{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "У вас есть вопро́сы?",
+    "uz": "Savollaringiz bormi?"
+   }
+  },
+  {
+   "ru": "дома́",
+   "uz": "uylar",
+   "g": "-",
+   "form": "дом → дом{а́}",
+   "set": 2,
+   "ex": {
+    "ru": "Здесь но́вые дома́.",
+    "uz": "Bu yerda yangi uylar bor."
+   }
+  },
+  {
+   "ru": "о́кна",
+   "uz": "derazalar",
+   "g": "-",
+   "form": "окно́ → о́кн{а}",
+   "set": 2,
+   "ex": {
+    "ru": "У нас больши́е о́кна.",
+    "uz": "Derazalarimiz katta."
+   }
+  },
+  {
+   "ru": "де́ньги",
+   "uz": "pul",
+   "g": "-",
+   "form": "faqat ko'plik",
+   "set": 3,
+   "ex": {
+    "ru": "Где мо{и́} де́ньги?",
+    "uz": "Pulim qayerda?"
+   }
+  },
+  {
+   "ru": "часы́",
+   "uz": "soat (qo'lda, devorda)",
+   "g": "-",
+   "form": "faqat ko'plik",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то но́вые часы́?",
+    "uz": "Bu yangi soatmi?"
+   }
+  },
+  {
+   "ru": "очки́",
+   "uz": "ko'zoynak",
+   "g": "-",
+   "form": "faqat ko'plik",
+   "set": 3,
+   "ex": {
+    "ru": "Вот ва́ш{и} очки́.",
+    "uz": "Mana ko'zoynagingiz."
+   }
+  },
+  {
+   "ru": "э́ти",
+   "uz": "bu (ko'plik)",
+   "g": "-",
+   "form": "э́тот, э́та, э́то → э́т{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́ти кни́ги мои́.",
+    "uz": "Bu kitoblar meniki."
+   }
+  },
+  {
+   "ru": "каки́е",
+   "uz": "qanaqa (ko'plik)",
+   "g": "-",
+   "form": "како́й → как{и́е}",
+   "set": 3,
+   "ex": {
+    "ru": "Каки́е кни́ги вы чита́ете?",
+    "uz": "Qanaqa kitoblar o'qiysiz?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shaklni tanlang",
+   "desc": "Gapni o'qing va mos so'zni tanlang.",
+   "items": [
+    {
+     "q": "Bular mening do'stlarim: Э́то мои́ ___.",
+     "opts": [
+      "дру́ги",
+      "друзья́",
+      "друга́"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "Друг → друзья́, yodlanadi."
+    },
+    {
+     "q": "Bular bizning kitoblarimiz: Э́то на́ши ___.",
+     "opts": [
+      "кни́ги",
+      "кни́гы",
+      "кни́га"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "г dan keyin -ы kelmaydi: кни́ги."
+    },
+    {
+     "q": "Hujjatlaringiz shu yerda: ___ докуме́нты здесь.",
+     "opts": [
+      "Ваш",
+      "Ва́ша",
+      "Ва́ши"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Hujjatlar ko'p: ва́ши."
+    },
+    {
+     "q": "Soatim ishlamayapti: Мои́ часы́ не ___.",
+     "opts": [
+      "рабо́тает",
+      "рабо́тают",
+      "рабо́таю"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Часы́ = они́, demak рабо́тают."
+    },
+    {
+     "q": "Bu kitoblar qiziqarli: ___ кни́ги интере́сные.",
+     "opts": [
+      "Э́та",
+      "Э́тот",
+      "Э́ти"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "“Bu kitoblar”: ko'plikda э́ти."
+    },
+    {
+     "q": "Bu yangi uylar: Э́то но́вые ___.",
+     "opts": [
+      "дома́",
+      "до́мы",
+      "до́ма"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Дом → дома́, urg'u oxirida. До́ма esa “uyda” degani."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Докуме́нт___ здесь.",
+     "uz": "Hujjatlar shu yerda.",
+     "a": "ы",
+     "full": "Докуме́нты здесь.",
+     "th": 0,
+     "why": "Undoshdan keyin -ы."
+    },
+    {
+     "q": "Ру́чк___ там.",
+     "uz": "Ruchkalar u yerda.",
+     "a": "и",
+     "full": "Ру́чки там.",
+     "th": 0,
+     "why": "к dan keyin faqat -и."
+    },
+    {
+     "q": "Но́в___ кни́ги до́ма.",
+     "uz": "Yangi kitoblar uyda.",
+     "a": "ые",
+     "full": "Но́вые кни́ги до́ма.",
+     "th": 3,
+     "why": "Ko'plikda sifat oxiri: -ые."
+    },
+    {
+     "q": "Мои́ бра́т___ рабо́тают здесь.",
+     "uz": "Aka-ukalarim shu yerda ishlaydi.",
+     "a": "ья",
+     "full": "Мои́ бра́тья рабо́тают здесь.",
+     "th": 2,
+     "why": "Брат → бра́тья."
+    },
+    {
+     "q": "Э́то хоро́ш___ лю́ди.",
+     "uz": "Bular yaxshi odamlar.",
+     "a": "ие",
+     "full": "Э́то хоро́шие лю́ди.",
+     "th": 3,
+     "why": "ш dan keyin -ие."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bular mening ota-onam.",
+     "a": "Э́то мои́ роди́тели.",
+     "alt": [],
+     "extra": [
+      "э́ти"
+     ],
+     "th": 3,
+     "why": "Ko'rsatib tanishtirganda э́то o'zgarmaydi."
+    },
+    {
+     "uz": "Bolalaringiz bormi?",
+     "a": "У вас есть де́ти?",
+     "alt": [
+      "Де́ти у вас есть?",
+      "Есть у вас де́ти?",
+      "У вас де́ти есть?"
+     ],
+     "extra": [
+      "ребёнок"
+     ],
+     "th": 2,
+     "why": "Bola bitta bo'lsa ham, savol ko'plikda: де́ти."
+    },
+    {
+     "uz": "Do'stlarim Toshkentda yashaydi.",
+     "a": "Мои́ друзья́ живу́т в Ташке́нте.",
+     "alt": [
+      "В Ташке́нте живу́т мои́ друзья́.",
+      "Мои́ друзья́ в Ташке́нте живу́т."
+     ],
+     "extra": [
+      "живёт"
+     ],
+     "th": 2,
+     "why": "Друзья́ = они́, demak живу́т."
+    },
+    {
+     "uz": "Bular kimning kalitlari?",
+     "a": "Чьи э́то ключи́?",
+     "alt": [
+      "Э́то чьи ключи́?",
+      "Чьи ключи́ э́то?"
+     ],
+     "extra": [
+      "чей"
+     ],
+     "th": 3,
+     "why": "Kalitlar ko'p: чьи."
+    },
+    {
+     "uz": "Bu mashinalar juda qimmat.",
+     "a": "Э́ти маши́ны о́чень дороги́е.",
+     "alt": [
+      "О́чень дороги́е э́ти маши́ны."
+     ],
+     "extra": [
+      "дорога́я"
+     ],
+     "th": 3,
+     "why": "Hammasi ko'plikda: э́ти, маши́ны, дороги́е."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Где мои́ очки́?",
+     "uz": "Ko'zoynagim qayerda?",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Э́то на́ши но́вые клие́нты.",
+     "uz": "Bular bizning yangi mijozlarimiz.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Каки́е краси́вые дома́!",
+     "uz": "Qanday chiroyli uylar!",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Де́ти до́ма, а роди́тели на рабо́те.",
+     "uz": "Bolalar uyda, ota-onasi esa ishda.",
+     "alt": [],
+     "th": 2
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Savollaringiz bormi? (siz)",
+     "a": "У вас есть вопро́сы?",
+     "alt": [
+      "Есть вопро́сы?",
+      "У вас вопро́сы есть?",
+      "Вопро́сы есть?",
+      "Вопро́сы у вас есть?",
+      "Есть у вас вопро́сы?"
+     ],
+     "th": 0,
+     "why": "Вопро́с undosh bilan tugaydi: вопро́сы."
+    },
+    {
+     "uz": "Bu odamlar kim?",
+     "a": "Кто э́ти лю́ди?",
+     "alt": [
+      "Э́ти лю́ди кто?",
+      "А кто э́ти лю́ди?"
+     ],
+     "th": 2,
+     "why": "Челове́к → лю́ди, “bu odamlar” = э́ти лю́ди."
+    },
+    {
+     "uz": "Soatim ishlamayapti.",
+     "a": "Мои́ часы́ не рабо́тают.",
+     "alt": [
+      "Часы́ не рабо́тают.",
+      "У меня́ не рабо́тают часы́.",
+      "У меня́ часы́ не рабо́тают.",
+      "Не рабо́тают мои́ часы́.",
+      "Мои́ часы́ сейча́с не рабо́тают."
+     ],
+     "th": 4,
+     "why": "Часы́ doim ko'plik: мои́, рабо́тают."
+    },
+    {
+     "uz": "Do'stlaring qayerda? (sen)",
+     "a": "Где твои́ друзья́?",
+     "alt": [
+      "Твои́ друзья́ где?",
+      "А где твои́ друзья́?",
+      "Где сейча́с твои́ друзья́?"
+     ],
+     "th": 2,
+     "why": "Do'stlar ko'p: твои́ друзья́."
+    },
+    {
+     "uz": "Aka-ukalarim muhandis.",
+     "a": "Мои́ бра́тья инжене́ры.",
+     "alt": [
+      "Мои́ бра́тья рабо́тают инжене́рами.",
+      "Бра́тья у меня́ инжене́ры.",
+      "У меня́ бра́тья инжене́ры."
+     ],
+     "th": 0,
+     "why": "O'zbekchada “muhandis”, ruschada bir nechta odam bo'lsa инжене́ры."
+    },
+    {
+     "uz": "Bular eski kitoblar.",
+     "a": "Э́то ста́рые кни́ги.",
+     "alt": [
+      "Э́то кни́ги ста́рые.",
+      "Э́то всё ста́рые кни́ги."
+     ],
+     "th": 3,
+     "why": "“Bular” deb ko'rsatganda э́то, sifat esa -ые."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то друзья́.",
+     "uz": "Bular do'stlar.",
+     "add": "ko'rsatib tanishtiring",
+     "alt": []
+    },
+    {
+     "ru": "Э́то мои́ друзья́.",
+     "uz": "Bular mening do'stlarim.",
+     "add": "kimning?",
+     "alt": []
+    },
+    {
+     "ru": "Э́то мои́ ста́рые друзья́.",
+     "uz": "Bular mening eski do'stlarim.",
+     "add": "qanaqa? (eski)",
+     "alt": []
+    },
+    {
+     "ru": "Э́то мои́ ста́рые друзья́. Они́ живу́т в Ташке́нте.",
+     "uz": "Bular mening eski do'stlarim. Ular Toshkentda yashaydi.",
+     "add": "qayerda yashaydi?",
+     "alt": [
+      "Э́то мои́ ста́рые друзья́. Живу́т в Ташке́нте.",
+      "Э́то мои́ ста́рые друзья́, они́ живу́т в Ташке́нте."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Где докуме́нты?",
+     "uz": "Hujjatlar qayerda?",
+     "add": "hujjatlarni so'rang",
+     "alt": [
+      "Докуме́нты где?",
+      "А где докуме́нты?"
+     ]
+    },
+    {
+     "ru": "Где мои́ докуме́нты?",
+     "uz": "Hujjatlarim qayerda?",
+     "add": "kimning? (mening)",
+     "alt": [
+      "Мои́ докуме́нты где?",
+      "А где мои́ докуме́нты?"
+     ]
+    },
+    {
+     "ru": "Где мои́ но́вые докуме́нты?",
+     "uz": "Yangi hujjatlarim qayerda?",
+     "add": "qanaqa? (yangi)",
+     "alt": [
+      "Мои́ но́вые докуме́нты где?",
+      "А где мои́ но́вые докуме́нты?"
+     ]
+    },
+    {
+     "ru": "Извини́те, где мои́ но́вые докуме́нты и ключи́?",
+     "uz": "Kechirasiz, yangi hujjatlarim va kalitlarim qayerda?",
+     "add": "muloyim boshlang va kalitlarni qo'shing",
+     "alt": [
+      "Извини́те, а где мои́ но́вые докуме́нты и ключи́?",
+      "Извини́те, где мои́ ключи́ и но́вые докуме́нты?",
+      "Извини́те, где мои́ но́вые докуме́нты и мои́ ключи́?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "У вас есть бра́тья и сёстры?",
+   "uz": "Aka-uka, opa-singillaringiz bormi? O'zingizga mosini ayting, bo'lmasa, do'stlaringiz borligini ayting.",
+   "frame": "У меня́ есть ___.",
+   "hints": [
+    "брат и сестра́",
+    "бра́тья и сёстры",
+    "бра́тья",
+    "сёстры",
+    "брат",
+    "сестра́",
+    "друзья́"
+   ],
+   "must": [
+    "есть"
+   ]
+  },
+  {
+   "ask": "Где живу́т ва́ши роди́тели?",
+   "uz": "Ota-onangiz qayerda yashaydi?",
+   "frame": "Мои́ роди́тели живу́т ___.",
+   "hints": [
+    "в Ташке́нте",
+    "в Самарка́нде",
+    "в Бухаре́",
+    "здесь"
+   ],
+   "must": [
+    "родители"
+   ]
+  },
+  {
+   "ask": "Каки́е кни́ги вы чита́ете?",
+   "uz": "Qanaqa kitoblar o'qiysiz?",
+   "frame": "Я чита́ю ___ кни́ги.",
+   "hints": [
+    "интере́сные",
+    "но́вые",
+    "ста́рые",
+    "хоро́шие"
+   ],
+   "must": [
+    "книги"
+   ]
+  },
+  {
+   "ask": "Что у вас в су́мке?",
+   "uz": "Sumkangizda nimalar bor? Kamida ikkitasini ayting.",
+   "frame": "В су́мке ___.",
+   "hints": [
+    "докуме́нты и ключи́",
+    "кни́ги и ру́чки",
+    "де́ньги и очки́",
+    "телефо́н и ключи́"
+   ],
+   "must": [
+    "сумке"
+   ]
+  },
+  {
+   "ask": "Каки́е у вас колле́ги?",
+   "uz": "Hamkasblaringiz qanaqa odamlar?",
+   "frame": "У меня́ ___ колле́ги.",
+   "hints": [
+    "о́чень хоро́шие",
+    "хоро́шие",
+    "интере́сные"
+   ],
+   "must": [
+    "коллеги"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisda ertalab. Stolda hujjatlar va kalitlar yotibdi. Hamkasbingiz Olga savol beryapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брое у́тро! Чьи э́то докуме́нты?",
+     "botUz": "Xayrli tong! Bular kimning hujjatlari?",
+     "task": "Hujjatlar sizniki. Shuni ayting.",
+     "a": "Э́то мои́ докуме́нты.",
+     "alt": [
+      "Мои́.",
+      "Э́то мои́.",
+      "Они́ мои́.",
+      "Докуме́нты мои́.",
+      "Мои́ докуме́нты.",
+      "Э́ти докуме́нты мои́.",
+      "До́брое у́тро! Мои́.",
+      "До́брое у́тро! Э́то мои́ докуме́нты.",
+      "До́брое у́тро! Э́то мои́."
+     ],
+     "keys": [
+      "мои"
+     ]
+    },
+    {
+     "bot": "А ключи́ то́же ва́ши?",
+     "botUz": "Kalitlar ham siznikimi?",
+     "task": "Yo'q, kalitlar sizniki emas.",
+     "a": "Нет, не мои́.",
+     "alt": [
+      "Не мои́.",
+      "Нет, э́то не мои́ ключи́.",
+      "Э́то не мои́ ключи́.",
+      "Нет, ключи́ не мои́.",
+      "Ключи́ не мои́.",
+      "Нет, они́ не мои́.",
+      "Нет, э́то не мои́.",
+      "Нет."
+     ],
+     "keys": [
+      "не мои|нет"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А кто э́ти лю́ди?",
+     "botUz": "Tushunarli. Bu odamlar kim?",
+     "task": "Bular yangi mijozlaringiz. Shuni ayting.",
+     "a": "Э́то на́ши но́вые клие́нты.",
+     "alt": [
+      "Э́то но́вые клие́нты.",
+      "Но́вые клие́нты.",
+      "На́ши но́вые клие́нты.",
+      "Э́то на́ши клие́нты.",
+      "На́ши клие́нты.",
+      "Э́то клие́нты.",
+      "Клие́нты.",
+      "Э́то мои́ но́вые клие́нты.",
+      "Они́ на́ши но́вые клие́нты.",
+      "Они́ но́вые клие́нты."
+     ],
+     "keys": [
+      "клиенты"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А э́ти места́ свобо́дные?",
+     "botUz": "Yaxshi. Bu joylar bo'shmi?",
+     "task": "Ha, bu joylar bo'sh.",
+     "a": "Да, э́ти места́ свобо́дные.",
+     "alt": [
+      "Да, свобо́дные.",
+      "Свобо́дные.",
+      "Да, свобо́дны.",
+      "Да, э́ти места́ свобо́дны.",
+      "Да, они́ свобо́дные.",
+      "Да, они́ свобо́дны.",
+      "Да, места́ свобо́дные.",
+      "Да."
+     ],
+     "keys": [
+      "да|свободные|свободны"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А у них есть вопро́сы?",
+     "botUz": "Zo'r! Ularning savollari bormi?",
+     "task": "Ha, savollari bor.",
+     "a": "Да, у них есть вопро́сы.",
+     "alt": [
+      "Да, есть.",
+      "Есть.",
+      "Да.",
+      "Да, вопро́сы есть.",
+      "Вопро́сы есть.",
+      "У них есть вопро́сы.",
+      "Да, есть вопро́сы.",
+      "Да, у них есть."
+     ],
+     "keys": [
+      "да|есть"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha uyingizda suratlaringizni ko'ryapti. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Каки́е краси́вые фотогра́фии! Кто э́ти лю́ди?",
+     "botUz": "Qanday chiroyli suratlar! Bu odamlar kim?",
+     "task": "Bular ota-onangiz. Shuni ayting.",
+     "a": "Э́то мои́ роди́тели.",
+     "alt": [
+      "Мои́ роди́тели.",
+      "Роди́тели.",
+      "Э́то роди́тели.",
+      "Э́то мои́ па́па и ма́ма.",
+      "Э́то мои́ ма́ма и па́па.",
+      "Э́то мой па́па и моя́ ма́ма.",
+      "Э́то моя́ ма́ма и мой па́па.",
+      "Мои́ па́па и ма́ма.",
+      "Спаси́бо! Э́то мои́ роди́тели."
+     ],
+     "keys": [
+      "родители|папа|мама"
+     ]
+    },
+    {
+     "bot": "А э́то твои́ бра́тья?",
+     "botUz": "Bular aka-ukalaringmi?",
+     "task": "Yo'q, bular do'stlaringiz.",
+     "a": "Нет, э́то мои́ друзья́.",
+     "alt": [
+      "Нет, мои́ друзья́.",
+      "Нет, друзья́.",
+      "Нет, э́то друзья́.",
+      "Э́то мои́ друзья́.",
+      "Мои́ друзья́.",
+      "Нет, они́ мои́ друзья́.",
+      "Нет, э́то не бра́тья, э́то мои́ друзья́."
+     ],
+     "keys": [
+      "друзья"
+     ]
+    },
+    {
+     "bot": "Где они́ живу́т?",
+     "botUz": "Ular qayerda yashaydi?",
+     "task": "Ular Toshkentda yashaydi.",
+     "a": "Они́ живу́т в Ташке́нте.",
+     "alt": [
+      "В Ташке́нте.",
+      "Живу́т в Ташке́нте.",
+      "Мои́ друзья́ живу́т в Ташке́нте.",
+      "Друзья́ живу́т в Ташке́нте.",
+      "Они́ в Ташке́нте."
+     ],
+     "keys": [
+      "ташкенте"
+     ]
+    },
+    {
+     "bot": "А э́то чьи де́ти?",
+     "botUz": "Bular kimning bolalari?",
+     "task": "Bular o'sha do'stlaringizning (ularning) bolalari.",
+     "a": "Э́то их де́ти.",
+     "alt": [
+      "Их де́ти.",
+      "Их.",
+      "Э́то то́же их де́ти.",
+      "Э́ти де́ти их."
+     ],
+     "keys": [
+      "их"
+     ]
+    },
+    {
+     "bot": "Поня́тно! А у тебя́ есть бра́тья и сёстры?",
+     "botUz": "Tushunarli! Aka-uka, opa-singillaring bormi?",
+     "task": "Ha, bor.",
+     "a": "Да, у меня́ есть бра́тья и сёстры.",
+     "alt": [
+      "Да, есть.",
+      "Есть.",
+      "Да.",
+      "Да, у меня́ есть.",
+      "Да, у меня́ есть брат.",
+      "Да, у меня́ есть сестра́.",
+      "Да, у меня́ есть брат и сестра́.",
+      "Да, у меня́ есть бра́тья.",
+      "Да, у меня́ есть сёстры.",
+      "У меня́ есть бра́тья и сёстры."
+     ],
+     "keys": [
+      "да|есть"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Atrofingizdagi odamlar va narsalar haqida gapiring: oila, do'stlar, ofis. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ota-onangiz qayerda yashashini ayting",
+   "Do'stlaringiz kim va qanaqa odamlar ekanini ayting",
+   "Ofisingizda nimalar borligini ayting",
+   "Hamkasblar va mijozlar haqida bir gap ayting",
+   "Nimalar o'qishingizni ayting"
+  ],
+  "model": "Меня́ зову́т Руста́м. Мо{и́} роди́тели живу́т в Ташке́нте. У меня́ есть друзья́. Они́ программи́ст{ы}. Э́то о́чень хоро́ш{ие} лю́ди. Наш о́фис но́вый. Здесь больш{и́е} о́кна и но́в{ые} компью́тер{ы}. Мо{и́} колле́ги инжене́р{ы} и ме́неджер{ы}. У нас интере́сн{ые} клие́нт{ы}. У́тром я чита́ю докуме́нт{ы}, а ве́чером чита́ю кни́г{и}.",
+  "modelUz": "Ismim Rustam. Ota-onam Toshkentda yashaydi. Do'stlarim bor. Ular dasturchi. Bular juda yaxshi odamlar. Ofisimiz yangi. Bu yerda katta derazalar va yangi kompyuterlar bor. Hamkasblarim muhandis va menejer. Mijozlarimiz qiziqarli odamlar. Ertalab hujjatlarni o'qiyman, kechqurun esa kitob o'qiyman.",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ko'plikda мой emas, мои́ dedingizmi? Мои́ роди́тели, мои́ колле́ги.",
+   "Sifat ham ko'plikdami? Но́вые компью́теры, больши́е о́кна.",
+   "Kasbni ham ko'plikda aytdingizmi? Они́ программи́сты."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Hujjatlar” qanday bo'ladi?",
+   "opts": [
+    "докуме́нти",
+    "докуме́нты",
+    "докуме́нта",
+    "докуме́нтя"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Undoshdan keyin -ы: докуме́нты."
+  },
+  {
+   "q": "Кни́га so'zining ko'pligi:",
+   "opts": [
+    "кни́гы",
+    "кни́га",
+    "кни́гя",
+    "кни́ги"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "г dan keyin faqat -и: кни́ги."
+  },
+  {
+   "q": "“Eshiklar” qanday bo'ladi?",
+   "opts": [
+    "две́ри",
+    "две́ры",
+    "две́ря",
+    "дверы́"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "-ь o'rniga -и: дверь → две́ри."
+  },
+  {
+   "q": "“Ular shifokor.” Qaysi gap to'g'ri?",
+   "opts": [
+    "Они́ врач.",
+    "Они́ врачы́.",
+    "Они́ врачи́.",
+    "Он врачи́."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Ular bir nechta kishi: врачи́. ч dan keyin -и."
+  },
+  {
+   "q": "“Derazalar” qanday bo'ladi?",
+   "opts": [
+    "о́кны",
+    "о́кна",
+    "о́кни",
+    "окно́ы"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Окно́ → о́кна, urg'u boshiga ko'chadi."
+  },
+  {
+   "q": "“Yangi uylar” qanday bo'ladi?",
+   "opts": [
+    "но́вые до́мы",
+    "но́вые до́ми",
+    "но́вые дома́",
+    "но́вый дома́"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Дом → дома́, sifat esa но́вые."
+  },
+  {
+   "q": "Мы до́ма. Bu gap nima degani?",
+   "opts": [
+    "Biz uydamiz.",
+    "Bular uylar.",
+    "Bizning uylarimiz.",
+    "Uyimiz bor."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "До́ма = uyda, дома́ = uylar."
+  },
+  {
+   "q": "“Bu odamlar kim?” Кто э́ти ___?",
+   "opts": [
+    "челове́ки",
+    "челове́к",
+    "лю́ды",
+    "лю́ди"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Челове́к → лю́ди."
+  },
+  {
+   "q": "“Do'stlar” qanday bo'ladi?",
+   "opts": [
+    "друзья́",
+    "дру́ги",
+    "дру́зы",
+    "друга́"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Друг → друзья́, yodlanadi."
+  },
+  {
+   "q": "Мои́ ___ живу́т здесь. (aka-ukalarim)",
+   "opts": [
+    "бра́ты",
+    "бра́ти",
+    "бра́тья",
+    "брат"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Брат → бра́тья."
+  },
+  {
+   "q": "Yangi qo'shnidan bolalari borligini so'rang.",
+   "opts": [
+    "У вас есть ребёнки?",
+    "У вас есть де́ти?",
+    "Вы есть де́ти?",
+    "У вас есть детя́?"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Ребёнок → де́ти, “sizda bor” = у вас есть."
+  },
+  {
+   "q": "“Do'stlarim shu yerda.” ___ друзья́ здесь.",
+   "opts": [
+    "Мой",
+    "Моя́",
+    "Моё",
+    "Мои́"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Ko'plikda jins farqi yo'q: мои́."
+  },
+  {
+   "q": "“Bu ruchkalar yangi.” ___ ру́чки но́вые.",
+   "opts": [
+    "Э́ти",
+    "Э́та",
+    "Э́тот",
+    "Э́той"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Bu ruchkalar”: ko'plikda э́ти."
+  },
+  {
+   "q": "“Bular mening kitoblarim.” Qaysi gap to'g'ri?",
+   "opts": [
+    "Э́та мои́ кни́ги.",
+    "Э́то моя́ кни́ги.",
+    "Э́то мои́ кни́ги.",
+    "Э́то мой кни́ги."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Ko'rsatganda э́то o'zgarmaydi, “mening” esa мои́."
+  },
+  {
+   "q": "“Katta derazalar” qanday bo'ladi?",
+   "opts": [
+    "большо́й о́кна",
+    "больши́е о́кна",
+    "большы́е о́кна",
+    "больша́я о́кна"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "ш dan keyin -ие: больши́е."
+  },
+  {
+   "q": "“Pulim qayerda?” qanday bo'ladi?",
+   "opts": [
+    "Где мой де́ньги?",
+    "Где моя́ де́ньги?",
+    "Где моё де́ньги?",
+    "Где мои́ де́ньги?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Де́ньги doim ko'plikda: мои́."
+  },
+  {
+   "q": "“Soat ishlamayapti.” Часы́ не ___.",
+   "opts": [
+    "рабо́тает",
+    "рабо́тают",
+    "рабо́таю",
+    "рабо́таешь"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Часы́ = они́: рабо́тают."
+  },
+  {
+   "q": "“Yangi mashina” (bitta) qanday bo'ladi?",
+   "opts": [
+    "но́вый маши́на",
+    "но́вое маши́на",
+    "но́вые маши́на",
+    "но́вая маши́на"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Bitta mashina: она́, demak но́вая."
+  },
+  {
+   "q": "“U ruscha yaxshi gapiradi.” Он ___ говори́т по-ру́сски.",
+   "opts": [
+    "хорошо́",
+    "хоро́ший",
+    "хоро́шее",
+    "хоро́шая"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Qanday gapiradi?” savoliga хорошо́ javob beradi, хоро́ший esa odam yoki narsa haqida."
+  },
+  {
+   "q": "Do'stingiz yangi mashina oldi. Qanaqaligini so'rang.",
+   "opts": [
+    "Како́й маши́на?",
+    "Како́е маши́на?",
+    "Кака́я маши́на?",
+    "Каки́е маши́на?"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Маши́на: она́, demak кака́я."
+  }
+ ]
+}

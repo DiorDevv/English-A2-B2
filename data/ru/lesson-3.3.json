@@ -1,0 +1,1665 @@
+{
+ "id": "3.3",
+ "level": "3-bosqich",
+ "title": "Но́вый дом, но́вая маши́на",
+ "uz": "Sifat: qanaqa?",
+ "minutes": 45,
+ "goals": [
+  "Odam, joy va narsa qanaqa ekanini aytasiz va so'raysiz",
+  "“Bu uy” va “bu uy katta” ni farqlaysiz: э́то va э́тот",
+  "“Yaxshi odam” va “yaxshi ishlaydi” ni to'g'ri aytasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz shahringiz, uyingiz, ishingiz va narsalaringiz qanaqa ekanini aytasiz. Boshqadan ham “sizniki qanaqa?” deb so'ray olasiz.",
+  "warm": [
+   {
+    "uz": "Mashinam bor.",
+    "ru": "У меня́ есть маши́на."
+   },
+   {
+    "uz": "Sizda kompyuter bormi?",
+    "ru": "У вас есть компью́тер?"
+   },
+   {
+    "uz": "Senda kalit bormi? Ha, bor.",
+    "ru": "У тебя́ есть ключ? Да, есть."
+   },
+   {
+    "uz": "Uning ukasi bor. (yigit haqida)",
+    "ru": "У него́ есть брат."
+   },
+   {
+    "uz": "Kechirasiz, vaqtim yo'q.",
+    "ru": "Извини́те, у меня́ нет вре́мени."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Qanaqa? Како́й, кака́я, како́е",
+    "blocks": [
+     {
+      "p": "O'zbekchada “yangi” hech qachon o'zgarmaydi: yangi uy, yangi mashina, yangi joy. Ruschada esa bu so'z yonidagi otning jinsiga moslashadi, xuddi мой, моя́, моё kabi. Savol so'zi “qanaqa” ham shunday."
+     },
+     {
+      "table": {
+       "head": [
+        "Jinsi",
+        "Savol",
+        "Javob",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "он",
+         "как{о́й} дом?",
+         "но́в{ый} дом",
+         "yangi uy"
+        ],
+        [
+         "она́",
+         "как{а́я} маши́на?",
+         "но́в{ая} маши́на",
+         "yangi mashina"
+        ],
+        [
+         "оно́",
+         "как{о́е} ме́сто?",
+         "но́в{ое} ме́сто",
+         "yangi joy"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Avval otni o'ylang, keyin sifatning oxirini tanlang: маши́на, demak но́вая. Tez nutqda -ая va -ое deyarli bir xil eshitiladi, shuning uchun jinsni otning o'zidan biling."
+     },
+     {
+      "daftar": "он → -ый | она́ → -ая | оно́ → -ое"
+     }
+    ]
+   },
+   {
+    "title": "14 ta eng kerakli sifat",
+    "blocks": [
+     {
+      "p": "Erkak shakli uch xil bo'ladi. Oddiysi -ый. Urg'u oxiriga tushsa, -о́й: большо́й. г, к, х, ш dan keyin urg'usiz bo'lsa, -ий: ма́ленький, хоро́ший. Ayol shakli bu so'zlarning hammasida -ая, o'rta shakli -ое. Bitta farq bor: хоро́ш{ее}."
+     },
+     {
+      "table": {
+       "head": [
+        "он",
+        "она́",
+        "оно́",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "но́в{ый}",
+         "но́в{ая}",
+         "но́в{ое}",
+         "yangi"
+        ],
+        [
+         "ста́р{ый}",
+         "ста́р{ая}",
+         "ста́р{ое}",
+         "eski, qari"
+        ],
+        [
+         "хоро́ш{ий}",
+         "хоро́ш{ая}",
+         "хоро́ш{ее}",
+         "yaxshi"
+        ],
+        [
+         "плох{о́й}",
+         "плох{а́я}",
+         "плох{о́е}",
+         "yomon"
+        ],
+        [
+         "больш{о́й}",
+         "больш{а́я}",
+         "больш{о́е}",
+         "katta"
+        ],
+        [
+         "ма́леньк{ий}",
+         "ма́леньк{ая}",
+         "ма́леньк{ое}",
+         "kichkina"
+        ],
+        [
+         "дорог{о́й}",
+         "дорог{а́я}",
+         "дорог{о́е}",
+         "qimmat"
+        ],
+        [
+         "дешёв{ый}",
+         "дешёв{ая}",
+         "дешёв{ое}",
+         "arzon"
+        ],
+        [
+         "тру́дн{ый}",
+         "тру́дн{ая}",
+         "тру́дн{ое}",
+         "qiyin"
+        ],
+        [
+         "лёгк{ий}",
+         "лёгк{ая}",
+         "лёгк{ое}",
+         "oson, yengil"
+        ],
+        [
+         "краси́в{ый}",
+         "краси́в{ая}",
+         "краси́в{ое}",
+         "chiroyli"
+        ],
+        [
+         "интере́сн{ый}",
+         "интере́сн{ая}",
+         "интере́сн{ое}",
+         "qiziqarli"
+        ],
+        [
+         "свобо́дн{ый}",
+         "свобо́дн{ая}",
+         "свобо́дн{ое}",
+         "bo'sh"
+        ],
+        [
+         "за́нят{ый}",
+         "за́нят{ая}",
+         "за́нят{ое}",
+         "band"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Лёгкий so'zida “г” harfi “x” bo'lib o'qiladi: “lyókhkiy”. Ba'zi so'zlarda -яя, -ее uchraydi: си́ний, си́няя, си́нее (ko'k). Ular kam."
+     },
+     {
+      "p": "Большо́й hajm haqida, odamning yoshi haqida emas: “katta akam” мой ста́рший брат bo'ladi (tayyor ibora)."
+     },
+     {
+      "daftar": "но́вый | больш{о́й} (urg'u oxirda) | ма́леньк{ий} | хоро́ший, хоро́шая, хоро́ш{ее}"
+     }
+    ]
+   },
+   {
+    "title": "Э́то дом va Э́тот дом",
+    "blocks": [
+     {
+      "p": "O'zbekchada ikkalasi ham “bu”. Ruschada farqi bor. Э́то narsani tanishtiradi va o'zgarmaydi: “bu narsa uy”. Э́тот esa otga yopishadi (“aynan shu uy”), jinsga qarab o'zgaradi va gap davom etadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Tanishtirish: э́то",
+        "Aynan shu: э́тот, э́та, э́то"
+       ],
+       "rows": [
+        [
+         "Э́то дом. (Bu uy.)",
+         "Э́т{от} дом большо́й. (Bu uy katta.)"
+        ],
+        [
+         "Э́то но́вая маши́на. (Bu yangi mashina.)",
+         "Э́т{а} маши́на но́вая. (Bu mashina yangi.)"
+        ],
+        [
+         "Э́то хоро́шее ме́сто. (Bu yaxshi joy.)",
+         "Э́т{о} ме́сто хоро́шее. (Bu joy yaxshi.)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Sinov: “bu” dan keyin to'xtay olsangiz, э́то. “Bu uy...” deb davom etsangiz, э́тот. O'rta jinsda ikkalasi ham э́то, farqni gapning davomi ko'rsatadi."
+     },
+     {
+      "daftar": "Э́то дом. = Bu uy. | Э́тот дом большо́й. = Bu uy katta."
+     }
+    ]
+   },
+   {
+    "title": "Gapda: juda, unchalik emas, sizda qanaqa?",
+    "blocks": [
+     {
+      "p": "Sifat otdan oldin ham, gap oxirida ham keladi, oxiri baribir moslashadi. “Juda” = о́чень, u sifatdan oldin turadi. Hayratni ham како́й bilan aytasiz: “qanday chiroyli!”"
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Э́то о́чень краси́вый го́род.",
+         "Bu juda chiroyli shahar."
+        ],
+        [
+         "Моя́ рабо́та тру́дная, но интере́сная.",
+         "Ishim qiyin, lekin qiziqarli."
+        ],
+        [
+         "Како́й краси́вый го́род!",
+         "Qanday chiroyli shahar!"
+        ],
+        [
+         "Телефо́н не о́чень дорого́й.",
+         "Telefon unchalik qimmat emas."
+        ],
+        [
+         "Кака́я у вас маши́на?",
+         "Sizda qanaqa mashina bor?"
+        ],
+        [
+         "У меня́ ста́рая маши́на.",
+         "Mashinam eski."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Oxirgi ikki gapda есть yo'q. Есть “bormi-yo'qmi” haqida: У вас есть маши́на? Gap uning qanaqaligi haqida ketsa, есть tushadi."
+     },
+     {
+      "daftar": "У вас есть маши́на? (bormi) | Кака́я у вас маши́на? (qanaqa)"
+     }
+    ]
+   },
+   {
+    "title": "Хоро́ший va хорошо́",
+    "blocks": [
+     {
+      "p": "O'zbekchada “yaxshi odam” va “yaxshi ishlaydi” da so'z bitta. Ruschada ikkita. Narsa yoki odam qanaqa bo'lsa, хоро́ший. Ish qanday qilinsa, хорошо́, u o'zgarmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Qanaqa?",
+        "Qanday?"
+       ],
+       "rows": [
+        [
+         "хоро́ш{ий} инжене́р (yaxshi muhandis)",
+         "хорош{о́} рабо́тает (yaxshi ishlaydi)"
+        ],
+        [
+         "плох{о́й} телефо́н (yomon telefon)",
+         "пло́х{о} рабо́тает (yomon ishlaydi)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Yolg'iz Э́то dan keyin, ot aytilmasa, -о keladi: Э́то хорошо́! (Bu yaxshi!), Э́то тру́дно. (Bu qiyin.), Э́то до́рого! (Bu qimmat!)"
+     },
+     {
+      "daftar": "хоро́ший челове́к | хорошо́ рабо́тает | Э́то хорошо́!"
+     }
+    ]
+   },
+   {
+    "title": "Bo'sh va band: tayyor gaplar",
+    "blocks": [
+     {
+      "p": "Ot oldida odatdagi sifat turadi: свобо́дное ме́сто. Gap oxirida esa bu ikki so'zning qisqa shakli aytiladi. Qoidasi hozir kerak emas, jadvaldagi gaplarni tayyor yodlang. “Bandman” deganda o'zingizga qaraysiz: erkak за́нят, ayol занята́."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Э́то ме́сто свобо́дно?",
+         "Bu joy bo'shmi?"
+        ],
+        [
+         "Да, свобо́дно. / Нет, за́нято.",
+         "Ha, bo'sh. / Yo'q, band."
+        ],
+        [
+         "Вы свобо́дны?",
+         "Bo'shmisiz? (вы)"
+        ],
+        [
+         "Я сейча́с за́нят. / Я сейча́с занята́.",
+         "Hozir bandman. (erkak / ayol)"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "Извини́те, э́то ме́сто свобо́дно?"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Э́то твой телефо́н? Он но́вый?",
+        "uz": "Bu sening telefoningmi? U yangimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, ста́рый, но хоро́ший.",
+        "uz": "Yo'q, eski, lekin yaxshi."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А како́й у тебя́ компью́тер?",
+        "uz": "Kompyutering-chi, qanaqa?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ма́ленький и дешёвый, но он хорошо́ рабо́тает.",
+        "uz": "Kichkina va arzon, lekin yaxshi ishlaydi."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А мой большо́й и дорого́й, но рабо́тает пло́хо!",
+        "uz": "Meniki esa katta va qimmat, lekin yomon ishlaydi!"
+       }
+      ],
+      "title": "Ofisda, do'st bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Руста́м, кака́я у вас кварти́ра?",
+        "uz": "Rustam, kvartirangiz qanaqa?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ма́ленькая, но хоро́шая.",
+        "uz": "Kichkina, lekin yaxshi."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А дом но́вый?",
+        "uz": "Uy yangimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, э́тот дом ста́рый, но о́чень краси́вый. А у вас кака́я кварти́ра?",
+        "uz": "Yo'q, bu uy eski, lekin juda chiroyli. Sizning kvartirangiz-chi, qanaqa?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Больша́я и дорога́я!",
+        "uz": "Katta va qimmat!"
+       }
+      ],
+      "title": "Uy haqida, hamkasb bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Извини́те, э́то ме́сто свобо́дно?",
+        "uz": "Kechirasiz, bu joy bo'shmi?"
+       },
+       {
+        "who": "Официа́нт",
+        "ru": "Нет, за́нято. Вот свобо́дный стол.",
+        "uz": "Yo'q, band. Mana bo'sh stol."
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! О́чень хоро́шее ме́сто.",
+        "uz": "Rahmat! Juda yaxshi joy."
+       },
+       {
+        "who": "Официа́нт",
+        "ru": "Да, и окно́ большо́е. Чай, ко́фе?",
+        "uz": "Ha, derazasi ham katta. Choy, qahva?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ко́фе, пожа́луйста.",
+        "uz": "Qahva, iltimos."
+       }
+      ],
+      "title": "Kafeda"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Ko'pi bitta sababdan: o'zbekchada sifat o'zgarmaydi. To'g'risini ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "но́вый маши́на",
+         "но́вая маши́на",
+         "маши́на: она́, demak -ая"
+        ],
+        [
+         "Како́й маши́на?",
+         "Кака́я маши́на?",
+         "savol so'zi ham moslashadi"
+        ],
+        [
+         "Э́то хорошо́ маши́на.",
+         "Э́то хоро́шая маши́на.",
+         "ot bor, demak sifat kerak"
+        ],
+        [
+         "Он хоро́ший рабо́тает.",
+         "Он хорошо́ рабо́тает.",
+         "qanday ishlaydi? хорошо́"
+        ],
+        [
+         "Э́то дом большо́й.",
+         "Э́тот дом большо́й.",
+         "“bu uy katta”: aynan shu uy, э́тот"
+        ],
+        [
+         "Кака́я у вас есть маши́на?",
+         "Кака́я у вас маши́на?",
+         "“qanaqa” so'ralganda есть tushadi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Qanaqa: yangi, yaxshi, yomon",
+  "Katta, chiroyli, qimmat",
+  "Ish, joy, odam"
+ ],
+ "words": [
+  {
+   "ru": "како́й",
+   "uz": "qanaqa, qaysi",
+   "g": "-",
+   "form": "как{а́я}, как{о́е}",
+   "set": 1,
+   "ex": {
+    "ru": "Как{о́й} у вас телефо́н?",
+    "uz": "Telefoningiz qanaqa?"
+   }
+  },
+  {
+   "ru": "э́тот",
+   "uz": "bu, aynan shu",
+   "g": "-",
+   "form": "э́т{а}, э́т{о}",
+   "set": 1,
+   "ex": {
+    "ru": "Э́т{от} дом ста́рый.",
+    "uz": "Bu uy eski."
+   }
+  },
+  {
+   "ru": "о́чень",
+   "uz": "juda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то о́чень хоро́ший фильм.",
+    "uz": "Bu juda yaxshi film."
+   }
+  },
+  {
+   "ru": "но́вый",
+   "uz": "yangi",
+   "g": "-",
+   "form": "но́в{ая}, но́в{ое}",
+   "set": 1,
+   "ex": {
+    "ru": "У меня́ но́в{ая} рабо́та.",
+    "uz": "Ishim yangi."
+   }
+  },
+  {
+   "ru": "ста́рый",
+   "uz": "eski, qari",
+   "g": "-",
+   "form": "ста́р{ая}, ста́р{ое}",
+   "set": 1,
+   "ex": {
+    "ru": "Са́ша мой ста́р{ый} друг.",
+    "uz": "Sasha mening eski do'stim."
+   }
+  },
+  {
+   "ru": "хоро́ший",
+   "uz": "yaxshi",
+   "g": "-",
+   "form": "хоро́ш{ая}, хоро́ш{ее}",
+   "set": 1,
+   "ex": {
+    "ru": "О́льга хоро́ш{ий} бухга́лтер.",
+    "uz": "Olga yaxshi buxgalter."
+   }
+  },
+  {
+   "ru": "плохо́й",
+   "uz": "yomon",
+   "g": "-",
+   "form": "плох{а́я}, плох{о́е}",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то плох{о́й} телефо́н.",
+    "uz": "Bu yomon telefon."
+   }
+  },
+  {
+   "ru": "большо́й",
+   "uz": "katta",
+   "g": "-",
+   "form": "больш{а́я}, больш{о́е}",
+   "set": 2,
+   "ex": {
+    "ru": "У нас больш{а́я} семья́.",
+    "uz": "Oilamiz katta."
+   }
+  },
+  {
+   "ru": "ма́ленький",
+   "uz": "kichkina",
+   "g": "-",
+   "form": "ма́леньк{ая}, ма́леньк{ое}",
+   "set": 2,
+   "ex": {
+    "ru": "Наш о́фис ма́леньк{ий}.",
+    "uz": "Ofisimiz kichkina."
+   }
+  },
+  {
+   "ru": "дорого́й",
+   "uz": "qimmat",
+   "g": "-",
+   "form": "дорог{а́я}, дорог{о́е}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то дорог{а́я} маши́на.",
+    "uz": "Bu qimmat mashina."
+   }
+  },
+  {
+   "ru": "дешёвый",
+   "uz": "arzon",
+   "g": "-",
+   "form": "дешёв{ая}, дешёв{ое}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой компью́тер дешёв{ый}.",
+    "uz": "Kompyuterim arzon."
+   }
+  },
+  {
+   "ru": "краси́вый",
+   "uz": "chiroyli",
+   "g": "-",
+   "form": "краси́в{ая}, краси́в{ое}",
+   "set": 2,
+   "ex": {
+    "ru": "Како́й краси́в{ый} го́род!",
+    "uz": "Qanday chiroyli shahar!"
+   }
+  },
+  {
+   "ru": "дом",
+   "uz": "uy, bino",
+   "g": "m",
+   "form": "но́в{ый} дом",
+   "set": 2,
+   "ex": {
+    "ru": "Наш дом больш{о́й}.",
+    "uz": "Uyimiz katta."
+   }
+  },
+  {
+   "ru": "пого́да",
+   "uz": "ob-havo",
+   "g": "f",
+   "form": "хоро́ш{ая} пого́да",
+   "set": 2,
+   "ex": {
+    "ru": "Кака́я сего́дня пого́да?",
+    "uz": "Bugun ob-havo qanaqa?"
+   }
+  },
+  {
+   "ru": "интере́сный",
+   "uz": "qiziqarli",
+   "g": "-",
+   "form": "интере́сн{ая}, интере́сн{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Моя́ рабо́та интере́сн{ая}.",
+    "uz": "Ishim qiziqarli."
+   }
+  },
+  {
+   "ru": "тру́дный",
+   "uz": "qiyin",
+   "g": "-",
+   "form": "тру́дн{ая}, тру́дн{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Ру́сский язы́к тру́дн{ый}.",
+    "uz": "Rus tili qiyin."
+   }
+  },
+  {
+   "ru": "лёгкий",
+   "uz": "oson, yengil",
+   "g": "-",
+   "form": "лёгк{ая}, лёгк{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́тот вопро́с лёгк{ий}.",
+    "uz": "Bu savol oson."
+   }
+  },
+  {
+   "ru": "свобо́дный",
+   "uz": "bo'sh",
+   "g": "-",
+   "form": "свобо́дн{ая}, свобо́дн{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Там есть свобо́дн{ое} ме́сто.",
+    "uz": "U yerda bo'sh joy bor."
+   }
+  },
+  {
+   "ru": "за́нятый",
+   "uz": "band",
+   "g": "-",
+   "form": "за́нят{ая}, за́нят{ое}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то за́нят{ое} ме́сто.",
+    "uz": "Bu band joy."
+   }
+  },
+  {
+   "ru": "челове́к",
+   "uz": "odam",
+   "g": "m",
+   "form": "хоро́ш{ий} челове́к",
+   "set": 3,
+   "ex": {
+    "ru": "Тиму́р о́чень хоро́ший челове́к.",
+    "uz": "Timur juda yaxshi odam."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shaklni tanlang",
+   "desc": "Otning jinsiga qarang.",
+   "items": [
+    {
+     "q": "___ э́то маши́на?",
+     "opts": [
+      "Како́й",
+      "Кака́я",
+      "Како́е"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Маши́на: она́, demak кака́я."
+    },
+    {
+     "q": "Bu uy juda katta: ___ дом о́чень большо́й.",
+     "opts": [
+      "Э́то",
+      "Э́та",
+      "Э́тот"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "“Bu uy...” deb davom etyapmiz: э́тот дом."
+    },
+    {
+     "q": "Тиму́р ___ рабо́тает.",
+     "opts": [
+      "хорошо́",
+      "хоро́ший",
+      "хоро́шее"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "Qanday ishlaydi? Хорошо́."
+    },
+    {
+     "q": "У меня́ ___ компью́тер.",
+     "opts": [
+      "но́вая",
+      "но́вое",
+      "но́вый"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Компью́тер undosh bilan tugaydi: но́вый."
+    },
+    {
+     "q": "Тиму́р ___ инжене́р.",
+     "opts": [
+      "хорошо́",
+      "хоро́ший",
+      "хоро́шая"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Qanaqa muhandis? Хоро́ший."
+    },
+    {
+     "q": "Kafeda: Извини́те, э́то ме́сто ___?",
+     "opts": [
+      "свобо́дно",
+      "свобо́дный",
+      "свобо́дная"
+     ],
+     "a": 0,
+     "th": 5,
+     "why": "Tayyor savol: Э́то ме́сто свобо́дно?"
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Э́то но́в___ рабо́та.",
+     "uz": "Bu yangi ish.",
+     "a": "ая",
+     "full": "Э́то но́вая рабо́та.",
+     "th": 0,
+     "why": "Рабо́та: она́, demak но́вая."
+    },
+    {
+     "q": "Э́то больш___ го́род.",
+     "uz": "Bu katta shahar.",
+     "a": "ой",
+     "full": "Э́то большо́й го́род.",
+     "th": 1,
+     "why": "Го́род: он. Urg'u oxirda, shuning uchun -о́й."
+    },
+    {
+     "q": "Э́то хоро́ш___ ме́сто.",
+     "uz": "Bu yaxshi joy.",
+     "a": "ее",
+     "full": "Э́то хоро́шее ме́сто.",
+     "th": 1,
+     "why": "Ме́сто: оно́. Хоро́ший da -ее bo'ladi."
+    },
+    {
+     "q": "Э́т___ су́мка дорога́я.",
+     "uz": "Bu sumka qimmat.",
+     "a": "а",
+     "full": "Э́та су́мка дорога́я.",
+     "th": 2,
+     "why": "Су́мка: она́, demak э́та."
+    },
+    {
+     "q": "Наш о́фис ма́леньк___.",
+     "uz": "Ofisimiz kichkina.",
+     "a": "ий",
+     "full": "Наш о́фис ма́ленький.",
+     "th": 1,
+     "why": "О́фис: он. к dan keyin -ий."
+    },
+    {
+     "q": "Как___ у вас телефо́н?",
+     "uz": "Telefoningiz qanaqa?",
+     "a": "ой",
+     "full": "Како́й у вас телефо́н?",
+     "th": 3,
+     "why": "Телефо́н: он, demak како́й."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu yangi mashina.",
+     "a": "Э́то но́вая маши́на.",
+     "alt": [],
+     "extra": [
+      "э́та"
+     ],
+     "th": 2,
+     "why": "Mashinani tanishtiryapmiz: э́то."
+    },
+    {
+     "uz": "Bu mashina yangi.",
+     "a": "Э́та маши́на но́вая.",
+     "alt": [],
+     "extra": [
+      "э́то"
+     ],
+     "th": 2,
+     "why": "Aynan shu mashina: э́та маши́на."
+    },
+    {
+     "uz": "Sizda qanaqa mashina bor?",
+     "a": "Кака́я у вас маши́на?",
+     "alt": [
+      "Кака́я маши́на у вас?",
+      "У вас кака́я маши́на?",
+      "Маши́на у вас кака́я?"
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 3,
+     "why": "“Qanaqa” so'ralganda есть tushadi."
+    },
+    {
+     "uz": "Mening ishim qiyin, lekin qiziqarli.",
+     "a": "Моя́ рабо́та тру́дная, но интере́сная.",
+     "alt": [
+      "Рабо́та моя́ тру́дная, но интере́сная."
+     ],
+     "extra": [
+      "тру́дный"
+     ],
+     "th": 3,
+     "why": "Рабо́та: она́, demak ikkala sifat ham -ая."
+    },
+    {
+     "uz": "Bu juda yaxshi odam.",
+     "a": "Э́то о́чень хоро́ший челове́к.",
+     "alt": [
+      "Э́то челове́к о́чень хоро́ший."
+     ],
+     "extra": [
+      "хорошо́"
+     ],
+     "th": 4,
+     "why": "Челове́к bor, demak sifat kerak: хоро́ший."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "У меня́ ста́рый телефо́н, но он хоро́ший.",
+     "uz": "Telefonim eski, lekin yaxshi.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Э́то о́чень краси́вый го́род.",
+     "uz": "Bu juda chiroyli shahar.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Извини́те, э́то ме́сто свобо́дно?",
+     "uz": "Kechirasiz, bu joy bo'shmi?",
+     "alt": [],
+     "th": 5
+    },
+    {
+     "a": "Кака́я сего́дня пого́да?",
+     "uz": "Bugun ob-havo qanaqa?",
+     "alt": [],
+     "th": 0
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Menda yangi telefon bor.",
+     "a": "У меня́ но́вый телефо́н.",
+     "alt": [
+      "У меня́ есть но́вый телефо́н.",
+      "Мой телефо́н но́вый.",
+      "У меня́ телефо́н но́вый."
+     ],
+     "th": 3,
+     "why": "Телефо́н: он, demak но́вый."
+    },
+    {
+     "uz": "Kechirasiz, bu joy bo'shmi?",
+     "a": "Извини́те, э́то ме́сто свобо́дно?",
+     "alt": [
+      "Извини́те, здесь свобо́дно?",
+      "Извини́те, ме́сто свобо́дно?",
+      "Извини́те, э́то свобо́дное ме́сто?",
+      "Прости́те, э́то ме́сто свобо́дно?",
+      "Извини́те, у вас свобо́дно?",
+      "Извини́те, пожа́луйста, э́то ме́сто свобо́дно?"
+     ],
+     "th": 5,
+     "why": "Tayyor savol: Э́то ме́сто свобо́дно?"
+    },
+    {
+     "uz": "Bu shahar juda chiroyli.",
+     "a": "Э́тот го́род о́чень краси́вый.",
+     "alt": [
+      "О́чень краси́вый э́тот го́род.",
+      "Э́тот го́род о́чень краси́в."
+     ],
+     "th": 2,
+     "why": "“Bu shahar...”: го́род он, demak э́тот."
+    },
+    {
+     "uz": "Bu juda chiroyli shahar.",
+     "a": "Э́то о́чень краси́вый го́род.",
+     "alt": [
+      "Э́то го́род о́чень краси́вый."
+     ],
+     "th": 2,
+     "why": "Shaharni tanishtiryapmiz: э́то."
+    },
+    {
+     "uz": "Ishing qanaqa? (do'stingizga)",
+     "a": "Кака́я у тебя́ рабо́та?",
+     "alt": [
+      "Кака́я твоя́ рабо́та?",
+      "У тебя́ кака́я рабо́та?",
+      "Твоя́ рабо́та кака́я?",
+      "А кака́я у тебя́ рабо́та?",
+      "Рабо́та у тебя́ кака́я?"
+     ],
+     "th": 3,
+     "why": "Рабо́та: она́, demak кака́я. Есть kerak emas."
+    },
+    {
+     "uz": "Rus tili qiyin, lekin juda qiziqarli.",
+     "a": "Ру́сский язы́к тру́дный, но о́чень интере́сный.",
+     "alt": [
+      "Ру́сский тру́дный, но о́чень интере́сный.",
+      "Ру́сский язы́к сло́жный, но о́чень интере́сный.",
+      "Ру́сский язы́к тру́дный, но он о́чень интере́сный."
+     ],
+     "th": 3,
+     "why": "Язы́к: он, demak тру́дный, интере́сный."
+    },
+    {
+     "uz": "Olga yaxshi odam va yaxshi ishlaydi.",
+     "a": "О́льга хоро́ший челове́к и хорошо́ рабо́тает.",
+     "alt": [
+      "О́льга хоро́ший челове́к, и она́ хорошо́ рабо́тает.",
+      "О́льга хоро́ший челове́к и рабо́тает хорошо́.",
+      "О́льга хоро́ший челове́к, она́ хорошо́ рабо́тает."
+     ],
+     "th": 4,
+     "why": "Qanaqa odam? Хоро́ший. Qanday ishlaydi? Хорошо́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то дом.",
+     "uz": "Bu uy.",
+     "add": "tanishtiring",
+     "alt": []
+    },
+    {
+     "ru": "Э́то большо́й дом.",
+     "uz": "Bu katta uy.",
+     "add": "qanaqa uy? katta",
+     "alt": []
+    },
+    {
+     "ru": "Э́то о́чень большо́й дом.",
+     "uz": "Bu juda katta uy.",
+     "add": "juda",
+     "alt": []
+    },
+    {
+     "ru": "Э́то о́чень большо́й и краси́вый дом.",
+     "uz": "Bu juda katta va chiroyli uy.",
+     "add": "yana bitta sifat: chiroyli",
+     "alt": [
+      "Э́то о́чень большо́й, краси́вый дом.",
+      "Э́то краси́вый и о́чень большо́й дом."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ есть телефо́н.",
+     "uz": "Menda telefon bor.",
+     "add": "bor ekanini ayting",
+     "alt": []
+    },
+    {
+     "ru": "У меня́ ста́рый телефо́н.",
+     "uz": "Telefonim eski.",
+     "add": "qanaqa? eski (есть tushadi)",
+     "alt": [
+      "У меня́ есть ста́рый телефо́н.",
+      "Мой телефо́н ста́рый.",
+      "У меня́ телефо́н ста́рый."
+     ]
+    },
+    {
+     "ru": "У меня́ ста́рый телефо́н, но он рабо́тает.",
+     "uz": "Telefonim eski, lekin ishlaydi.",
+     "add": "lekin u ishlaydi",
+     "alt": [
+      "У меня́ ста́рый телефо́н, но рабо́тает.",
+      "У меня́ есть ста́рый телефо́н, но он рабо́тает.",
+      "Мой телефо́н ста́рый, но он рабо́тает.",
+      "Мой телефо́н ста́рый, но рабо́тает."
+     ]
+    },
+    {
+     "ru": "У меня́ ста́рый телефо́н, но он о́чень хорошо́ рабо́тает.",
+     "uz": "Telefonim eski, lekin juda yaxshi ishlaydi.",
+     "add": "qanday ishlaydi? juda yaxshi",
+     "alt": [
+      "У меня́ ста́рый телефо́н, но он рабо́тает о́чень хорошо́.",
+      "У меня́ ста́рый телефо́н, но рабо́тает о́чень хорошо́.",
+      "У меня́ есть ста́рый телефо́н, но он о́чень хорошо́ рабо́тает.",
+      "Мой телефо́н ста́рый, но он о́чень хорошо́ рабо́тает.",
+      "Мой телефо́н ста́рый, но рабо́тает о́чень хорошо́."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Како́й у вас телефо́н?",
+   "uz": "Telefoningiz qanaqa? O'zingiznikini ayting.",
+   "frame": "У меня́ ___ телефо́н.",
+   "hints": [
+    "но́вый",
+    "ста́рый, но хоро́ший",
+    "не о́чень дорого́й"
+   ],
+   "must": [
+    "телефон"
+   ]
+  },
+  {
+   "ask": "Кака́я у вас рабо́та?",
+   "uz": "Ishingiz qanaqa?",
+   "frame": "У меня́ ___ рабо́та.",
+   "hints": [
+    "интере́сная",
+    "тру́дная, но интере́сная",
+    "о́чень хоро́шая"
+   ],
+   "must": [
+    "работа"
+   ]
+  },
+  {
+   "ask": "Ваш го́род большо́й?",
+   "uz": "Shahringizni tasvirlang.",
+   "frame": "Мой го́род ___.",
+   "hints": [
+    "большо́й и о́чень краси́вый",
+    "ма́ленький, но краси́вый",
+    "ста́рый и интере́сный"
+   ],
+   "must": [
+    "город"
+   ]
+  },
+  {
+   "ask": "Кака́я сего́дня пого́да?",
+   "uz": "Bugun ob-havo qanaqa?",
+   "frame": "Сего́дня ___ пого́да.",
+   "hints": [
+    "хоро́шая",
+    "плоха́я",
+    "не о́чень хоро́шая"
+   ],
+   "must": [
+    "погода"
+   ]
+  },
+  {
+   "ask": "Ру́сский язы́к тру́дный?",
+   "uz": "Rus tili sizga qanaqa tuyuladi?",
+   "frame": "Ру́сский язы́к ___.",
+   "hints": [
+    "тру́дный, но интере́сный",
+    "не о́чень тру́дный",
+    "о́чень тру́дный"
+   ],
+   "must": [
+    "язык"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Tanaffus. Hamkasbingiz Olga yoningizga o'tirdi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Olganing hamkasbi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! Э́то ваш телефо́н? Он но́вый?",
+     "botUz": "Xayrli kun! Bu sizning telefoningizmi? U yangimi?",
+     "task": "Telefoningiz eski, lekin yaxshi ekanini ayting.",
+     "a": "Нет, он ста́рый, но хоро́ший.",
+     "alt": [
+      "Нет, ста́рый, но хоро́ший.",
+      "Он ста́рый, но хоро́ший.",
+      "Ста́рый, но хоро́ший.",
+      "Мой телефо́н ста́рый, но хоро́ший.",
+      "Нет, он ста́рый, но о́чень хоро́ший.",
+      "У меня́ ста́рый, но хоро́ший телефо́н.",
+      "До́брый день! Да, мой. Он ста́рый, но хоро́ший.",
+      "Нет, ста́рый, но он хорошо́ рабо́тает.",
+      "Он ста́рый, но рабо́тает хорошо́."
+     ],
+     "keys": [
+      "стар",
+      "хорош"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А кака́я у вас рабо́та?",
+     "botUz": "Tushunarli. Ishingiz qanaqa?",
+     "task": "Ishingiz qiyin, lekin qiziqarli ekanini ayting.",
+     "a": "У меня́ тру́дная, но интере́сная рабо́та.",
+     "alt": [
+      "Тру́дная, но интере́сная.",
+      "Моя́ рабо́та тру́дная, но интере́сная.",
+      "Рабо́та тру́дная, но интере́сная.",
+      "Она́ тру́дная, но интере́сная.",
+      "Тру́дная, но о́чень интере́сная.",
+      "Моя́ рабо́та тру́дная, но о́чень интере́сная.",
+      "Интере́сная, но тру́дная.",
+      "Сло́жная, но интере́сная."
+     ],
+     "keys": [
+      "трудн|сложн",
+      "интересн"
+     ]
+    },
+    {
+     "bot": "Э́то хорошо́! А кака́я у вас кварти́ра?",
+     "botUz": "Bu yaxshi! Kvartirangiz-chi, qanaqa?",
+     "task": "Kvartirangiz kichkina, lekin chiroyli ekanini ayting.",
+     "a": "У меня́ ма́ленькая, но краси́вая кварти́ра.",
+     "alt": [
+      "Ма́ленькая, но краси́вая.",
+      "Моя́ кварти́ра ма́ленькая, но краси́вая.",
+      "Кварти́ра ма́ленькая, но краси́вая.",
+      "Она́ ма́ленькая, но краси́вая.",
+      "Ма́ленькая, но о́чень краси́вая.",
+      "У меня́ ма́ленькая кварти́ра, но она́ краси́вая.",
+      "У меня́ ма́ленькая кварти́ра, но о́чень краси́вая."
+     ],
+     "keys": [
+      "маленьк",
+      "красив"
+     ]
+    },
+    {
+     "bot": "О́чень хорошо́! А у меня́ есть маши́на.",
+     "botUz": "Juda yaxshi! Menda esa mashina bor.",
+     "task": "Uning mashinasi qanaqaligini so'rang.",
+     "a": "Кака́я у вас маши́на?",
+     "alt": [
+      "А кака́я у вас маши́на?",
+      "Кака́я?",
+      "А кака́я?",
+      "Кака́я маши́на?",
+      "Кака́я она́?",
+      "А кака́я она́?",
+      "Кака́я э́то маши́на?",
+      "Она́ но́вая?",
+      "Но́вая?",
+      "Ва́ша маши́на но́вая?",
+      "Она́ больша́я?",
+      "Она́ дорога́я?",
+      "Она́ краси́вая?"
+     ],
+     "keys": [
+      "какая|новая|большая|дорогая|красивая"
+     ]
+    },
+    {
+     "bot": "Ма́ленькая, но но́вая. Вот она́, смотри́те!",
+     "botUz": "Kichkina, lekin yangi. Mana u, qarang!",
+     "task": "Bu mashina juda chiroyli ekanini ayting.",
+     "a": "Э́та маши́на о́чень краси́вая!",
+     "alt": [
+      "О́чень краси́вая маши́на!",
+      "О́чень краси́вая!",
+      "Да, о́чень краси́вая!",
+      "Она́ о́чень краси́вая!",
+      "Краси́вая маши́на!",
+      "Да, она́ краси́вая!",
+      "Э́то о́чень краси́вая маши́на!",
+      "Ва́ша маши́на о́чень краси́вая!",
+      "Кака́я краси́вая маши́на!",
+      "У вас о́чень краси́вая маши́на!",
+      "О́чень краси́во!"
+     ],
+     "keys": [
+      "красив"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Kafega kirdingiz, odam ko'p. Bo'sh joy qidiryapsiz.",
+   "you": "Siz: mijoz.",
+   "bot": "Официа́нт, kafe xodimi",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте!",
+     "botUz": "Assalomu alaykum!",
+     "task": "Salom bering va bu joy bo'shmi deb so'rang.",
+     "a": "Здра́вствуйте! Э́то ме́сто свобо́дно?",
+     "alt": [
+      "Э́то ме́сто свобо́дно?",
+      "До́брый день! Э́то ме́сто свобо́дно?",
+      "Извини́те, э́то ме́сто свобо́дно?",
+      "Здра́вствуйте! Извини́те, э́то ме́сто свобо́дно?",
+      "Здесь свобо́дно?",
+      "Здра́вствуйте! Здесь свобо́дно?",
+      "Э́то свобо́дное ме́сто?",
+      "У вас есть свобо́дное ме́сто?",
+      "Здра́вствуйте! У вас есть свобо́дное ме́сто?"
+     ],
+     "keys": [
+      "свободн"
+     ]
+    },
+    {
+     "bot": "Извини́те, здесь за́нято. Вот друго́й стол.",
+     "botUz": "Kechirasiz, bu yer band. Mana boshqa stol.",
+     "task": "Bu stol kichkina ekanini ayting.",
+     "a": "Э́тот стол ма́ленький.",
+     "alt": [
+      "Он ма́ленький.",
+      "Ма́ленький.",
+      "Э́тот стол о́чень ма́ленький.",
+      "Он о́чень ма́ленький.",
+      "О́чень ма́ленький.",
+      "О́чень ма́ленький стол.",
+      "Э́то ма́ленький стол.",
+      "Извини́те, он ма́ленький.",
+      "Извини́те, э́тот стол ма́ленький.",
+      "Э́тот стол не о́чень большо́й.",
+      "Стол ма́ленький.",
+      "У вас есть большо́й стол?",
+      "Э́тот стол ма́ленький. У вас есть большо́й стол?"
+     ],
+     "keys": [
+      "маленьк|небольш|не больш|есть больш"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А там? Там большо́й стол.",
+     "botUz": "Tushunarli. U yer-chi? U yerda katta stol bor.",
+     "task": "Bu juda yaxshi joy ekanini ayting va rahmat ayting.",
+     "a": "О́чень хоро́шее ме́сто! Спаси́бо!",
+     "alt": [
+      "Э́то о́чень хоро́шее ме́сто! Спаси́бо!",
+      "Э́то о́чень хоро́шее ме́сто, спаси́бо!",
+      "Хоро́шее ме́сто! Спаси́бо!",
+      "Спаси́бо! О́чень хоро́шее ме́сто!",
+      "Спаси́бо, э́то хоро́шее ме́сто!",
+      "О́чень хоро́шее ме́сто!",
+      "О́чень хорошо́, спаси́бо!",
+      "Хорошо́, спаси́бо!",
+      "Отли́чно, спаси́бо!",
+      "Большо́е спаси́бо!",
+      "Спаси́бо!"
+     ],
+     "keys": [
+      "хорош|спасибо|отличн"
+     ]
+    },
+    {
+     "bot": "Пожа́луйста! Чай и́ли ко́фе?",
+     "botUz": "Marhamat! Choymi yoki qahva?",
+     "task": "Qahva so'rang.",
+     "a": "Ко́фе, пожа́луйста.",
+     "alt": [
+      "Ко́фе.",
+      "Пожа́луйста, ко́фе.",
+      "Оди́н ко́фе, пожа́луйста.",
+      "Мне ко́фе, пожа́луйста.",
+      "Ко́фе, спаси́бо.",
+      "Большо́й ко́фе, пожа́луйста.",
+      "Ма́ленький ко́фе, пожа́луйста."
+     ],
+     "keys": [
+      "кофе"
+     ]
+    },
+    {
+     "bot": "Вот ваш ко́фе.",
+     "botUz": "Mana qahvangiz.",
+     "task": "Rahmat ayting va bugun ob-havo yaxshi ekanini qo'shing.",
+     "a": "Спаси́бо! Сего́дня хоро́шая пого́да.",
+     "alt": [
+      "Сего́дня хоро́шая пого́да.",
+      "Спаси́бо! Сего́дня о́чень хоро́шая пого́да.",
+      "Большо́е спаси́бо! Сего́дня хоро́шая пого́да.",
+      "Спаси́бо! Хоро́шая пого́да сего́дня.",
+      "Спаси́бо! Пого́да сего́дня хоро́шая.",
+      "Хоро́шая пого́да!",
+      "Спаси́бо! Хоро́шая пого́да!",
+      "Спаси́бо! Кака́я хоро́шая пого́да!",
+      "Спаси́бо! Сего́дня пого́да хоро́шая."
+     ],
+     "keys": [
+      "погод"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasbingizga shahringiz, uyingiz va ishingizni tasvirlab bering. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz va qayerda yashashingiz",
+   "Shahringiz qanaqa (ikki sifat)",
+   "Kvartirangiz va uyingiz qanaqa",
+   "Ishingiz va ofisingiz qanaqa",
+   "Bitta hamkasbingiz: qanaqa odam va qanday ishlaydi"
+  ],
+  "model": "Меня́ зову́т Руста́м. Я живу́ в Ташке́нте. Э́то больш{о́й} и о́чень краси́в{ый} го́род. У меня́ ма́леньк{ая} кварти́ра. Э́т{от} дом ста́р{ый}, но хоро́ш{ий}. Я анали́тик. Моя́ рабо́та тру́дн{ая}, но интере́сн{ая}. Наш о́фис но́в{ый}. У меня́ ста́р{ый} компью́тер, но он хорош{о́} рабо́тает. Мой колле́га Тиму́р о́чень хоро́ш{ий} челове́к. Он хорош{о́} рабо́тает. А кака́я у вас рабо́та?",
+  "modelUz": "Ismim Rustam. Toshkentda yashayman. Bu katta va juda chiroyli shahar. Kvartiram kichkina. Bu uy eski, lekin yaxshi. Men analitikman. Ishim qiyin, lekin qiziqarli. Ofisimiz yangi. Kompyuterim eski, lekin yaxshi ishlaydi. Hamkasbim Timur juda yaxshi odam. U yaxshi ishlaydi. Sizning ishingiz qanaqa?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Sifat otga moslashdimi? го́род краси́вый, рабо́та интере́сная.",
+   "Odam haqida хоро́ший, ish haqida хорошо́ dedingizmi?",
+   "“Bu uy eski” ni Э́тот дом ста́рый dedingizmi, Э́то дом ста́рый emas?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Sizda qanaqa mashina bor?”: ___ у вас маши́на?",
+   "opts": [
+    "Како́й",
+    "Как",
+    "Кака́я",
+    "Како́е"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Маши́на: она́, demak кака́я."
+  },
+  {
+   "q": "“Yangi uy” qanday bo'ladi?",
+   "opts": [
+    "но́вый дом",
+    "но́вая дом",
+    "но́вое дом",
+    "но́во дом"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Дом: он, demak но́вый."
+  },
+  {
+   "q": "Э́то ___ ме́сто. (yaxshi)",
+   "opts": [
+    "хоро́ший",
+    "хорошо́",
+    "хоро́шая",
+    "хоро́шее"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ме́сто: оно́, хоро́ший da -ее bo'ladi."
+  },
+  {
+   "q": "“Bu katta shahar”:",
+   "opts": [
+    "Э́то больша́я го́род.",
+    "Э́то большо́й го́род.",
+    "Э́то большо́е го́род.",
+    "Э́то большо́ го́род."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Го́род: он, urg'u oxirda: большо́й."
+  },
+  {
+   "q": "Дорого́й so'zining teskarisi qaysi?",
+   "opts": [
+    "плохо́й",
+    "ма́ленький",
+    "дешёвый",
+    "лёгкий"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Дорого́й = qimmat, дешёвый = arzon."
+  },
+  {
+   "q": "“Kichkina kvartira”:",
+   "opts": [
+    "ма́ленькая кварти́ра",
+    "ма́ленький кварти́ра",
+    "ма́ленькое кварти́ра",
+    "ма́ло кварти́ра"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Кварти́ра: она́, demak ма́ленькая."
+  },
+  {
+   "q": "Э́тот вопро́с лёгкий. Bu nima degani?",
+   "opts": [
+    "Bu savol qiyin.",
+    "Bu savol qiziqarli.",
+    "Bu savol yangi.",
+    "Bu savol oson."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Лёгкий = oson, yengil."
+  },
+  {
+   "q": "“Bu uy katta”:",
+   "opts": [
+    "Э́то дом большо́й.",
+    "Э́тот дом большо́й.",
+    "Э́та дом большо́й.",
+    "Э́тот дом больша́я."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Aynan shu uy haqida gapiryapmiz: э́тот дом."
+  },
+  {
+   "q": "“Bu yangi mashina” (tanishtiryapsiz):",
+   "opts": [
+    "Э́та но́вая маши́на.",
+    "Э́то но́вый маши́на.",
+    "Э́тот но́вая маши́на.",
+    "Э́то но́вая маши́на."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Tanishtirganda э́то, маши́на bilan но́вая."
+  },
+  {
+   "q": "“Bu ish qiziqarli”: ___ рабо́та интере́сная.",
+   "opts": [
+    "Э́та",
+    "Э́тот",
+    "Э́то",
+    "Она́"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "“Bu ish...” deb davom etyapmiz, рабо́та: она́."
+  },
+  {
+   "q": "“Bu deraza katta”: ___ окно́ большо́е.",
+   "opts": [
+    "Э́тот",
+    "Э́та",
+    "Э́то",
+    "Оно́"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Окно́: оно́, demak э́то."
+  },
+  {
+   "q": "“Juda chiroyli shahar”:",
+   "opts": [
+    "мно́го краси́вый го́род",
+    "о́чень краси́вый го́род",
+    "о́чень краси́во го́род",
+    "краси́вый мно́го го́род"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "“Juda” = о́чень, го́род bilan краси́вый."
+  },
+  {
+   "q": "Hamkasbingiz kompyuteri qanaqaligini so'rang.",
+   "opts": [
+    "У вас есть компью́тер?",
+    "Кака́я у вас компью́тер?",
+    "Чей э́то компью́тер?",
+    "Како́й у вас компью́тер?"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Qanaqa? Компью́тер: он, demak како́й."
+  },
+  {
+   "q": "Telefon haqida: “Unchalik qimmat emas.”",
+   "opts": [
+    "Не о́чень дорого́й.",
+    "Нет о́чень дорого́й.",
+    "Не о́чень дорого́е.",
+    "Не о́чень дорога́я."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Unchalik emas” = не о́чень, телефо́н: дорого́й."
+  },
+  {
+   "q": "“Timur yaxshi ishlaydi”:",
+   "opts": [
+    "Тиму́р хоро́ший рабо́тает.",
+    "Тиму́р хоро́шее рабо́тает.",
+    "Тиму́р хорошо́ рабо́тает.",
+    "Тиму́р хоро́шая рабо́тает."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Qanday ishlaydi? Хорошо́."
+  },
+  {
+   "q": "“Bu yaxshi odam”:",
+   "opts": [
+    "Э́то хорошо́ челове́к.",
+    "Э́то хоро́ший челове́к.",
+    "Э́то хоро́шее челове́к.",
+    "Э́то челове́к хорошо́."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Qanaqa odam? Хоро́ший."
+  },
+  {
+   "q": "Kafeda bo'sh stul yonidasiz. Nima deb so'raysiz?",
+   "opts": [
+    "Э́тот ме́сто свобо́дный?",
+    "Э́то ме́сто хорошо́?",
+    "Како́е э́то ме́сто?",
+    "Э́то ме́сто свобо́дно?"
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "Tayyor savol: Э́то ме́сто свобо́дно?"
+  },
+  {
+   "q": "Oldingi dars. “Mashinam bor”:",
+   "opts": [
+    "У меня́ есть маши́на.",
+    "Я есть маши́на.",
+    "Меня́ есть маши́на.",
+    "Моя́ есть маши́на."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Menda bor” = у меня́ есть."
+  },
+  {
+   "q": "Oldingi dars. “Vaqtim yo'q”:",
+   "opts": [
+    "Я нет вре́мени.",
+    "У меня́ не вре́мени.",
+    "У меня́ нет вре́мени.",
+    "Меня́ нет вре́мени."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Tayyor ibora: У меня́ нет вре́мени."
+  },
+  {
+   "q": "Oldingi dars. “Men ishdaman”:",
+   "opts": [
+    "Я на рабо́та.",
+    "Я на рабо́те.",
+    "Я рабо́та.",
+    "Я в рабо́та."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Qayerda? На рабо́те."
+  }
+ ]
+}
