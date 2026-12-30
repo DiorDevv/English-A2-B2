@@ -553,6 +553,18 @@ describe('haqiqiy dars ekrani bilan', () => {
     expect(app.errors).toEqual([]);
   });
 
+  it("nazariyali dars: #dars-6 nazariyani ochadi, orqaga tugmasi bosh sahifaga qaytaradi (yo'q bosqichda tuzoq yo'q)", async () => {
+    const app = await real(), { intro, rules, ...rest } = JSON.parse(fs.readFileSync('data/ru/lesson-6.json', 'utf8'));
+    app.window.__T = JSON.stringify({ ...rest, theory: { lead: 'x', sections: ['A', 'B', 'C'].map(title => ({ title, blocks: [{ p: 'x' }] })) } });
+    app.run("var _f=fetch;fetch=(u,o)=>/lesson-6\\.json/.test(u)?Promise.resolve({ok:true,status:200,json:async()=>JSON.parse(__T)}):_f(u,o)");
+    await go(app, '#dars-6');
+    expect([hash(app), $(app, '.ru-lesson').dataset.step]).toEqual(['#dars-6/nazariya', 'nazariya']);
+    await next(app); expect(hash(app)).toBe('#dars-6/sozlar');
+    await back(app); expect([hash(app), $(app, '.ru-lesson').dataset.step]).toEqual(['#dars-6/nazariya', 'nazariya']);
+    await back(app); expect([hash(app), !!$(app, '.ru-lesson')]).toEqual(['#bosh', false]);
+    expect(app.errors).toEqual([]);
+  });
+
   it('testda javob berib, Kirishga qaytib chiqilsa ham bosh sahifa va darslar ochiladi', async () => {
     ready = ['1', '6'];
     const app = await real('#dars-6/kirish');

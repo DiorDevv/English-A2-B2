@@ -15,6 +15,7 @@ Blok turlari (har obyektda bitta kalit):
 - `{"list": ["...", "..."]}` qadamlar yoki ro'yxat (`"num": true` bo'lsa raqamli)
 - `{"table": {"head": [...], "rows": [[...]]}}`
 - `{"ex": [{"ru": "...", "uz": "..."}], "title": "Uyda"}` ovozli misollar
+- `{"groups": [{"title": "Uyda", "items": [["[в] ко́мнат{е}", "xonada"], ...]}]}` ixcham lug'at: guruh nomi va juftlar (keng ekranda bir necha ustun)
 - `{"warn": "..."}` ko'p uchraydigan xato, `{"note": "..."}` eslatma
 Ruscha matnda urg'u (U+0301), belgilash `{oxiri}` va `[predlog]` hamma joyda ishlaydi.
 `quiz` va `drills` savolida `th: K` (0 dan): xato bo'lsa nazariyaning K-bo'limi ochiladi.

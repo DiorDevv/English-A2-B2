@@ -11,7 +11,7 @@
    eng_ruDraft = {id:{kalit:qiymat}}: yarim javoblar, serverga ketmaydi. */
 window.RuState=(()=>{
 const KEY=LS_PREFIX+'ru',DRAFT_KEY=LS_PREFIX+'ruDraft',PATH='/ru/progress';
-const STEPS=['kirish','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
+const STEPS=['kirish','nazariya','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
 const GAPS=[1,3,7,21]; // xato javob necha kundan keyin qaytadi; hammasidan o'tsa navbatdan chiqadi
 const XP_ANSWER=1,XP_LESSON=20;
 const DELAY=30000,SOON=2000,RETRY=60000,JITTER=30000,PULL_TTL=5*60*1000,KEEPALIVE_MAX=60*1024,T_MAX=1e14,DRAFT_MAX=5000;

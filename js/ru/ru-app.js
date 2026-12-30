@@ -2,7 +2,7 @@
    Yagona manba location.hash: #bosh (#darslar: o'sha sahifa, darslar ro'yxatida), #dars-6/<bosqich>, #takror.
    Noto'g'ri manzil location.replace bilan almashtiriladi: tarixga yozilmaydi, orqaga tugmasi tuzoqqa tushmaydi. */
 const RuApp=(function(){
-  const STEPS=['kirish','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
+  const STEPS=['kirish','nazariya','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
   const LESSON_ID=/^dars-(0[ab]|[1-9]\d?)(?:\/(.*))?$/;
 
   /* Sof: '#dars-6/mashq' → {view:'dars',id:'6',step:'mashq'}; step:null = qayerda to'xtagan bo'lsa o'sha joy */
@@ -134,7 +134,12 @@ const RuApp=(function(){
     RuLesson.mount(root(),lesson,{
       topic:info.topic, // o'zbekcha mavzu; yozilmagan bo'lsa undefined
       step:r.step,
-      onStep(step){if(open&&STEPS.includes(step)&&step!==open.step){open.step=step;location.hash=lessonHash(open.id,step)}},
+      /* instead: so'ralgan bosqich bu darsda yo'q. Manzil almashtiriladi, aks holda orqaga tugmasi shu yerga qaytaraveradi */
+      onStep(step,instead){
+        if(!open||!STEPS.includes(step)||step===open.step)return;
+        open.step=step;const hash=lessonHash(open.id,step);
+        if(instead)location.replace(hash);else location.hash=hash;
+      },
       /* Natija ekrani uchun: keyingi tayyor dars {id,label,title,topic} yoki null (keyingi darajada bo'lsa level:'A2' ham); onExit('next') o'shanga, onExit() bosh sahifaga */
       next(){
         const n=RuHome.after(course,RuState.summary(),r.id);if(!n)return null;

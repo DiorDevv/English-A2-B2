@@ -206,6 +206,58 @@ span.ru-w .ru-st{color:inherit}
 .ru-rule .ru-bub{padding:9px 16px 10px}
 .ru-rule .ru-bub .ru-t{font-size:19px}
 
+/* ── Nazariya: bitta uzun sahifa. Qator 65-75 belgi, mundarija chapda yopishib turadi ── */
+.ru-th{flex:1;display:grid;grid-template-columns:248px minmax(0,39rem);grid-template-rows:auto auto auto 1fr;gap:0 clamp(40px,6vw,88px);padding-block:44px 88px}
+.ru-th>*{grid-column:2}
+.ru-th .ru-toc{grid-area:1/1/-1/2;align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
+.ru-th-top .ru-h{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.028em;line-height:1.1}
+.ru-th-lead{margin-top:18px;color:var(--c-text-2);font-size:21px;line-height:1.5;text-wrap:pretty}
+.ru-th-top .note{margin-top:24px}
+.ru-toc-b{display:none}
+.ru-toc ol{border-left:1px solid var(--c-line)}
+.ru-toc li button{display:block;width:100%;min-height:var(--tap);margin-left:-1px;padding:10px 12px 10px 18px;border:0;border-left:2px solid transparent;background:none;color:var(--c-text-2);font-size:var(--fs-s);line-height:1.4;text-align:left}
+.ru-toc li button:hover{color:var(--c-text)}
+.ru-toc li button:focus-visible{outline-offset:-2px}
+.ru-toc [aria-current]{border-color:var(--c-accent-text)!important;color:var(--c-accent-text)!important;font-weight:600}
+.ru-th-s{padding-top:60px;font-size:19px;line-height:1.65}
+.ru-th-s+.ru-th-s{margin-top:60px;border-top:1px solid var(--c-line)}
+.ru-th-s h2{font-size:clamp(25px,2.5vw,32px);line-height:1.2}
+.ru-th-s h3{margin-top:32px;font-size:20px;font-stretch:108%;line-height:1.3}
+.ru-th-s>*+*{margin-top:18px}
+.ru-th-s>h2+*{margin-top:20px}
+.ru-th-s p{text-wrap:pretty}
+.ru-th-l{padding-left:1.5em;list-style:disc}
+ol.ru-th-l{list-style:decimal}
+.ru-th-l li{padding-left:.25em}
+.ru-th-l li+li{margin-top:8px}
+.ru-th-l li::marker{color:var(--c-text-2);font-variant-numeric:tabular-nums}
+.ru-th-s>:is(.table-wrap,.note){margin-block:28px}
+.ru-th-s>:last-child{margin-bottom:0}
+.ru-th-s>h3+.ru-ex{margin-top:8px}
+.ru-th-s .ru-ex li:last-child{border:0}
+.ru-th-s .note{font-size:18px;line-height:1.55}
+.ru-th-s .ru-tb th .ic{width:15px;height:15px;margin-right:5px;vertical-align:-2px;stroke-width:2.2}
+.ru-th-s .ru-tb .is-bad,.ru-th-s .ru-tb .is-bad .ru-st{color:var(--c-bad)}
+.ru-th-s .ru-tb th.is-bad{white-space:nowrap}
+/* Ixcham lug'at */
+.ru-g-tip{display:flex;align-items:center;gap:8px;color:var(--c-text-2);font-size:var(--fs-s)}
+.ru-g{columns:2;column-gap:36px}
+.ru-g-b{break-inside:avoid;padding-bottom:28px}
+.ru-th-s .ru-g h3{margin:0;padding-bottom:8px;border-bottom:1px solid var(--c-line-strong);font-size:18px}
+.ru-g-i{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:6px 0;border:0;border-bottom:1px solid var(--c-line);background:none;color:var(--c-text);font-size:17px;line-height:1.3;text-align:left}
+.ru-g-i>[lang=ru]{font-weight:500}
+.ru-g-u{color:var(--c-text-2)}
+button.ru-g-i:hover{background:var(--c-surface)}
+button.ru-g-i:focus-visible{outline-offset:-2px}
+.ru-g-i.ru-say.is-on{background:var(--c-surface-2)}
+.ru-th .ru-act{margin-top:64px;justify-items:start}
+.ru-th .ru-act .btn{min-width:260px}
+/* Savoldan kelgan bo'lsa qaytish tugmasi doim ko'rinib turadi */
+.ru-th .ru-act.is-back{position:sticky;bottom:0;z-index:4;align-self:end;margin:auto 0 -88px;padding:12px 0 calc(12px + var(--sab));background:var(--c-bg);border-top:1px solid var(--c-line)}
+.ru-th-go{justify-content:flex-start;padding-inline:0;text-align:left}
+.ru-act:has(>.ru-th-go){gap:4px}
+.ru-act>.ru-th-go{min-height:var(--tap);font-size:var(--fs-s)}
+
 /* Savollar tushuntirishning ostida, shu sahifada */
 .ru-rule+h2{margin-top:52px}
 .ru-main h2+.ru-checks{margin-top:0}
@@ -455,6 +507,10 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-act:has(>.btn-text:last-child:nth-child(n+2)){grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center}
   .ru-act:has(>.btn-2+.btn-text:last-child){grid-template-columns:1fr 1fr}
   .ru-act>.btn-text{max-width:9.5em;padding-inline:4px;font-size:var(--fs-s)}
+  /* "Nazariyada ko'rish": o'z qatorida, uzun izoh ostida yashirinib qolmaydi */
+  .ru-act:has(>.ru-th-go){grid-template-columns:minmax(0,1fr)!important;padding-bottom:calc(4px + var(--sab))}
+  .ru-act>.ru-th-go{justify-self:stretch;justify-content:center;max-width:none}
+  .ru-act>.ru-th-go>span{overflow:hidden;padding-bottom:6px;text-overflow:ellipsis;white-space:nowrap}
   .ru-act,.ru-side:is(:has(.ru-fb,.ru-help),.is-zanjir *):not(:has(>.is-end)){margin-top:auto}
   .ru-side>:is(h2,h3):not(.ru-act){margin-bottom:8px}
   /* Yakun va natija: panelda asosiy tugma va bittagina ikkinchisi, qolgan amallar mazmun oxirida */
@@ -464,7 +520,37 @@ summary.ruh-stage:focus-visible{outline-offset:5px;border-radius:2px}
   .ru-nx-c{display:none}
   .ru-nx-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+@media(max-width:900px){
+  .ru-th{display:flex;flex-direction:column;padding-block:24px 0}
+  .ru-th-b{max-width:39rem}
+  .ru-th-lead{margin-top:14px;font-size:19px}
+  /* Mundarija: tepada yopishib turadigan qator, bosilsa ro'yxat matn ustida ochiladi */
+  .ru-th .ru-toc{align-self:stretch;top:0;z-index:6;max-height:none;overflow:visible;margin:22px calc(-1*var(--gutter)) 0;border-block:1px solid var(--c-line);background:var(--c-bg)}
+  .ru-toc-b{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px var(--gutter);border:0;background:none;font-size:var(--fs-s);line-height:1.3;text-align:left}
+  .ru-toc-b b{font-weight:600}
+  .ru-toc-now{flex:1;min-width:0;overflow:hidden;color:var(--c-text-2);text-overflow:ellipsis;white-space:nowrap}
+  .ru-toc-b::after{content:"";flex:none;width:9px;height:9px;margin-right:3px;border:solid var(--c-text-2);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+  .is-open>.ru-toc-b::after{transform:translateY(2px) rotate(225deg)}
+  .ru-toc-b:focus-visible{outline-offset:-3px}
+  .ru-toc ol{display:none;position:absolute;inset:100% 0 auto;max-height:min(62vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:6px 0 10px;border:0;border-bottom:1px solid var(--c-line-strong);background:var(--c-surface)}
+  .ru-toc.is-open ol{display:block}
+  .ru-toc li button{margin:0;padding:11px var(--gutter);border-left-width:3px;font-size:var(--fs-m)}
+  html:has(.ru-th){scroll-padding-top:76px}
+  .ru-th-s{padding-top:44px}
+  .ru-th-s+.ru-th-s{margin-top:44px}
+  .ru-th .ru-act{position:static;margin:44px 0 0;padding:0 0 calc(28px + var(--sab));border:0}
+  .ru-th .ru-act .btn{width:100%}
+  .ru-th .ru-act.is-back{position:sticky;align-self:stretch;margin:auto calc(-1*var(--gutter)) 0;padding:12px var(--gutter) calc(12px + var(--sab));border-top:1px solid var(--c-line)}
+}
 @media(max-width:760px){
+  .ru-th-s{font-size:18px;line-height:1.6}
+  .ru-th-s .note{gap:12px;padding:16px;font-size:17px}
+  .ru-g{columns:1}
+  .ru-th-s .ru-tb :is(th,td){padding-right:12px;line-height:1.4}
+  /* Ko'p ustunli jadval 360 px ga sig'sin */
+  .ru-th-s .ru-tb:has(th:nth-child(3)) :is(th,td){padding-right:8px;font-size:16px}
+  .ru-th-s .ru-tb:has(th:nth-child(4)) :is(th,td){padding-right:6px;font-size:14px}
+  .ru-th-s .ru-tb :is(th,td):last-child{padding-right:0}
   .ru-split:has(.ru-rule,.ru-checks,.ru-words){padding-top:20px}
   .ru-split:has(.ru-rule,.ru-checks,.ru-words)>.ru-main{padding-bottom:28px}
   .ru-split:has(.ru-rule,.ru-checks,.ru-words) .ru-act{gap:14px}

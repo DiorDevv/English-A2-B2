@@ -79,6 +79,7 @@ class Vocabulary {
   }
 }
 
+const theoryBlocks = l => (l.theory?.sections || []).flatMap((x, i) => (x.blocks || []).map(b => ({ at: `nazariya.${i + 1}`, b })));
 /* ── Darsdagi to'g'ri ruscha gaplar ── ataylab xato yozilgan joylar (warn, noto'g'ri variantlar) olinmaydi */
 function russian(l) {
   const out = [], put = (at, s) => { if (typeof s === 'string' && /[а-яё]/i.test(s)) out.push({ at, s: R.clean(s).normalize('NFC') }); };
@@ -89,6 +90,13 @@ function russian(l) {
     put(at, r.uzbek?.ru); put(at + '.say', r.say?.a);
     (r.examples || []).forEach(x => put(at, x.ru)); (r.letters || []).forEach(x => put(at + '.harf', x.ex?.ru)); (r.checks || []).forEach(q => right(at + '.savol', q));
     (r.table?.rows || []).forEach(row => row.forEach(c => put(at + '.jadval', c)));
+  });
+  /* Nazariya: misol va jadval. Izoh matnidagi xato namunalar va jadvalning "Xato" ustuni olinmaydi */
+  theoryBlocks(l).forEach(({ at, b }) => {
+    (b.ex || []).forEach(x => put(at, x.ru));
+    (b.groups || []).forEach(g => (g.items || []).forEach(x => put(at + '.lugat', x[0])));
+    const bad = (b.table?.head || []).map(h => /xato|noto'g'ri/i.test(h));
+    (b.table?.rows || []).forEach(row => row.forEach((c, i) => { if (!bad[i]) put(at + '.jadval', c); }));
   });
   (l.words || []).forEach(w => { put(`so'z ${R.plain(w.ru)}`, w.form); put(`so'z ${R.plain(w.ru)}`, w.ex?.ru); });
   (l.drills || []).forEach((d, i) => d.items.forEach((q, k) => { const at = `mashq.${i + 1}.${k + 1}`; d.type === 'choice' ? right(at, q) : put(at, d.type === 'ending' ? q.full : q.a); }));
@@ -274,7 +282,7 @@ for (const l of lessons) {
   }));
   (l.words || []).forEach(w => laterForms([w.ru, w.form || ''].flatMap(x => R.clean(x).split(/[/,;()]/)).map(norm).join(' , ')).forEach(([, name, , key]) => given.add(name + key)));
   /* Qoida jadvali: birligi tanish bo'lsa, shu qatordagi boshqa shakllari ham o'rgatilgan hisoblanadi (брат — бра́тья) */
-  (l.rules || []).forEach(x => (x.table?.rows || []).forEach(row => {
+  [...(l.rules || []), ...theoryBlocks(l).map(x => x.b)].forEach(x => (x.table?.rows || []).forEach(row => {
     const cells = row.map(wordsOf).filter(c => c.length === 1).flat();
     if (cells.length > 1 && known.has(cells[0])) cells.forEach(c => known.add(c));
   }));

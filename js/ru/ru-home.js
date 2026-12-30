@@ -2,7 +2,7 @@
    Holatni o'zgartirmaydi: RuState va course.json dan o'qib chizadi. DOM namunasi css/ru.css bilan kelishilgan (.ruh-*). */
 const RuHome=(function(){
   /* Ichki bosqich → o'quvchi ko'radigan 5 bo'lim (docs/ru/5-BOLIM.md) */
-  const STEP_NAME={kirish:'Qoida',qoida:'Qoida',sozlar:'So\'zlar',mashq:'Mashq',zanjir:'Mashq',ozim:'Gapirish',suhbat:'Gapirish',nutq:'Gapirish',test:'Test',natija:'Test'};
+  const STEP_NAME={nazariya:'Nazariya',kirish:'Qoida',qoida:'Qoida',sozlar:'So\'zlar',mashq:'Mashq',zanjir:'Mashq',ozim:'Gapirish',suhbat:'Gapirish',nutq:'Gapirish',test:'Test',natija:'Test'};
   const same=(a,b)=>String(a)===String(b);
   const isDone=(sum,id)=>((sum&&sum.done)||[]).some(x=>same(x,id));
   const lessonsOf=course=>((course&&course.stages)||[]).flatMap(s=>s.lessons||[]);
@@ -18,7 +18,7 @@ const RuHome=(function(){
   /* Dars ochilib, biror ish qilinganmi */
   function started(id){
     const p=RuState.lesson(id);
-    return !!p&&!p.done&&((p.step&&p.step!=='kirish')||Number(p.at)>0||Object.keys(p.ans||{}).length>0);
+    return !!p&&!p.done&&((p.step&&p.step!=='kirish'&&p.step!=='nazariya')||Number(p.at)>0||Object.keys(p.ans||{}).length>0);
   }
   const unfinished=(course,sum)=>lessonsOf(course).filter(l=>l.ready&&!isDone(sum,l.id));
 
