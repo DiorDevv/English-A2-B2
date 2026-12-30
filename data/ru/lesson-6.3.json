@@ -1,0 +1,1731 @@
+{
+ "id": "6.3",
+ "level": "6-bosqich",
+ "title": "Что ты бу́дешь де́лать?",
+ "uz": "Kelasi zamon",
+ "minutes": 45,
+ "goals": [
+  "Ertaga, dam olish kunlari va kelasi hafta nima qilishingizni aytasiz",
+  "Qayerda bo'lishingizni, nima bo'lishi va bo'lmasligini aytasiz",
+  "Boshqaning rejasini so'raysiz, choy taklif qilasiz va muloyim rad etasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz ertangi va kelasi haftadagi rejangizni aytasiz, qayerda bo'lishingizni tushuntirasiz va boshqalarning rejasini so'raysiz.",
+  "warm": [
+   {
+    "uz": "Kecha men ishladim. (erkak kishi)",
+    "ru": "Вчера́ я рабо́тал."
+   },
+   {
+    "uz": "Olga hisobot yozdi.",
+    "ru": "О́льга писа́ла отчёт."
+   },
+   {
+    "uz": "Kecha kechqurun film ko'rdik.",
+    "ru": "Вчера́ ве́чером мы смотре́ли фильм."
+   },
+   {
+    "uz": "Kecha qayerda edingiz?",
+    "ru": "Где вы бы́ли вчера́?"
+   },
+   {
+    "uz": "Kecha vaqtim yo'q edi.",
+    "ru": "Вчера́ у меня́ не́ было вре́мени."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Ertaga: бу́ду + -ть",
+    "blocks": [
+     {
+      "p": "O'zbekchada “ishlayman” ham har kungi ish, ham ertangi ish: farqni faqat “ertaga” so'zi ko'rsatadi. Ruschada kelajakning o'z belgisi bor: бу́ду. Undan keyin asosiy fe'l lug'atdagi -ть shaklida turadi, xuddi хочу́ dan keyingidek. “Men” ni бу́ду ning o'zi bildiradi, shuning uchun Я бу́ду рабо́таю bo'lmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kecha",
+        "Hozir yoki har doim",
+        "Ertaga"
+       ],
+       "rows": [
+        [
+         "Я рабо́та{л}.",
+         "Я рабо́та{ю}.",
+         "Я бу́ду рабо́та{ть}."
+        ],
+        [
+         "О́льга писа́{ла} отчёт.",
+         "О́льга пи́ш{ет} отчёт.",
+         "О́льга бу́дет писа́{ть} отчёт."
+        ],
+        [
+         "Мы отдыха́{ли}.",
+         "Мы отдыха́{ем}.",
+         "Мы бу́дем отдыха́{ть}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Aniq jadval haqida ruslar За́втра я рабо́таю deb ham aytadi, eshitsangiz hayron bo'lmang. O'zingiz бу́ду ishlating: gap kelajak haqida ekani darrov bilinadi."
+     },
+     {
+      "daftar": "kecha рабо́та{л} | hozir рабо́та{ю} | ertaga бу́ду рабо́та{ть}"
+     }
+    ]
+   },
+   {
+    "title": "Kim qiladi: бу́дет yoki бу́дут",
+    "blocks": [
+     {
+      "p": "Odamga qarab faqat бу́ду o'zgaradi, ikkinchi fe'l joyida qoladi. Qo'shimchalar пишу́, пи́шешь, пи́шут dagi bilan bir xil, urg'u doim бу́ da. O'tgan zamondan farqi: bu yerda erkak va ayol shakli yo'q, он ham, она́ ham бу́дет."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Shakl",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "бу́д{у}",
+         "Я бу́ду ждать здесь."
+        ],
+        [
+         "ты",
+         "бу́д{ешь}",
+         "Ты бу́дешь гото́вить?"
+        ],
+        [
+         "он, она́",
+         "бу́д{ет}",
+         "Он бу́дет рабо́тать."
+        ],
+        [
+         "мы",
+         "бу́д{ем}",
+         "Мы бу́дем обе́дать."
+        ],
+        [
+         "вы",
+         "бу́д{ете}",
+         "Вы бу́дете у́жинать?"
+        ],
+        [
+         "они́",
+         "бу́д{ут}",
+         "Де́ти бу́дут игра́ть."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "O'zbekchada “bolalar o'ynaydi” deymiz, “o'ynashadi” shart emas. Ruschada esa ko'pchilik bo'lsa, albatta бу́дут: де́ти бу́дут, лю́ди бу́дут."
+     },
+     {
+      "daftar": "я бу́ду, ты бу́дешь, он бу́дет | мы бу́дем, вы бу́дете, они́ бу́дут"
+     }
+    ]
+   },
+   {
+    "title": "“Bo'laman”: бу́ду yolg'iz",
+    "blocks": [
+     {
+      "p": "Yonida boshqa fe'l bo'lmasa, бу́ду “bo'laman” degani. Hozir haqida fe'l kerak emas: Я до́ма. Kecha uchun был yoki была́, ertaga uchun бу́ду qo'shiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kecha",
+        "Hozir",
+        "Ertaga"
+       ],
+       "rows": [
+        [
+         "Я был до́ма.",
+         "Я до́ма.",
+         "Я бу́ду до́ма."
+        ],
+        [
+         "У меня́ была́ встре́ча.",
+         "У меня́ встре́ча.",
+         "У меня́ бу́дет встре́ча."
+        ],
+        [
+         "У меня́ бы́ли го́сти.",
+         "У меня́ го́сти.",
+         "У меня́ бу́дут го́сти."
+        ],
+        [
+         "У меня́ не́ было вре́мени.",
+         "У меня́ нет вре́мени.",
+         "У меня́ не бу́дет вре́мени."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "У меня́ bilan shakl был dagidek sizga emas, narsaga qaraydi: встре́ча bitta, demak бу́дет, го́сти ko'p, demak бу́дут. “Bo'lmaydi” esa doim не бу́дет. Telefonda ko'p eshitasiz: Я ско́ро бу́ду, ya'ni “tez orada yetib boraman”."
+     },
+     {
+      "daftar": "Я до́ма → Я бу́ду до́ма | нет вре́мени → не бу́дет вре́мени"
+     }
+    ]
+   },
+   {
+    "title": "Хочу́ позвони́ть, lekin бу́ду звони́ть",
+    "blocks": [
+     {
+      "p": "Ko'p fe'lning ikki shakli bor. Хочу́ va могу́ bilan ikkalasi ham keladi, бу́ду bilan faqat o'ng ustundagisi. U ish davom etishini yoki takrorlanishini bildiradi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ma'nosi",
+        "хочу́, могу́",
+        "бу́ду"
+       ],
+       "rows": [
+        [
+         "qo'ng'iroq qilmoq",
+         "позвони́ть",
+         "звони́ть"
+        ],
+        [
+         "ko'rmoq",
+         "посмотре́ть",
+         "смотре́ть"
+        ],
+        [
+         "dam olmoq",
+         "отдохну́ть",
+         "отдыха́ть"
+        ],
+        [
+         "qilmoq",
+         "сде́лать",
+         "де́лать"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bir marta qilib qo'yiladigan ish бу́ду siz aytiladi: Я позвоню́ за́втра (ertaga qo'ng'iroq qilaman). Hozircha shu gapni tayyor yodlang, qoidasi 6.4-darsda."
+     },
+     {
+      "daftar": "бу́ду де́лать, бу́ду звони́ть (сде́лать, позвони́ть emas)"
+     }
+    ]
+   },
+   {
+    "title": "Yo'q, savol va taklif",
+    "blocks": [
+     {
+      "p": "Не doim бу́ду dan oldin turadi. Savolda so'z tartibi o'zgarmaydi, faqat ohang ko'tariladi: Ты бу́дешь рабо́тать? Qisqa javobda ikkinchi fe'l tushib qoladi: Бу́ду yoki Не бу́ду. Choy yoki ovqat taklif qilganda ham “ichasizmi, yeysizmi” aytilmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я не бу́ду рабо́тать.",
+         "Men ishlamayman."
+        ],
+        [
+         "Что вы бу́дете де́лать за́втра?",
+         "Ertaga nima qilasiz?"
+        ],
+        [
+         "Вы бу́дете за́втра на рабо́те?",
+         "Ertaga ishda bo'lasizmi?"
+        ],
+        [
+         "Бу́дешь чай?",
+         "Choy ichasanmi? (ты)"
+        ],
+        [
+         "Вы бу́дете ко́фе?",
+         "Qahva ichasizmi? (вы)"
+        ],
+        [
+         "Да, бу́ду. Спаси́бо!",
+         "Ha, ichaman. Rahmat!"
+        ],
+        [
+         "Спаси́бо, не бу́ду.",
+         "Rahmat, ichmayman."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Yolg'iz Не бу́ду! qattiq eshitiladi: “qilmayman, vassalom”. Oldiga Спаси́бо yoki Извини́те qo'shing."
+     },
+     {
+      "daftar": "не + бу́ду + -ть | Бу́дешь чай? → Да, бу́ду. / Спаси́бо, не бу́ду."
+     }
+    ]
+   },
+   {
+    "title": "Qachon?",
+    "blocks": [
+     {
+      "p": "Че́рез “-dan keyin” degani, lekin vaqtdan oldin turadi: че́рез час. Bu iboralarni butunligicha yodlang, ular odatda gap boshida keladi. Vaqt so'zi bor bo'lsa ham, бу́ду tushib qolmaydi: За́втра я бу́ду до́ма."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "за́втра у́тром",
+         "ertaga ertalab",
+         "За́втра у́тром я бу́ду в ба́нке."
+        ],
+        [
+         "послеза́втра",
+         "indinga",
+         "Послеза́втра бу́дет дождь."
+        ],
+        [
+         "че́рез час",
+         "bir soatdan keyin",
+         "Че́рез час я бу́ду до́ма."
+        ],
+        [
+         "че́рез неде́лю",
+         "bir haftadan keyin",
+         "Че́рез неде́лю бу́дет экза́мен."
+        ],
+        [
+         "на сле́дующей неде́ле",
+         "kelasi hafta",
+         "На сле́дующей неде́ле мы бу́дем отдыха́ть."
+        ],
+        [
+         "на выходны́х",
+         "dam olish kunlari",
+         "Что ты бу́дешь де́лать на выходны́х?"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "че́рез час, че́рез неде́лю | на сле́дующей неде́ле, на выходны́х"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Вы бу́дете за́втра в о́фисе?",
+        "uz": "Ertaga ofisda bo'lasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "У́тром бу́ду, а днём бу́ду рабо́тать до́ма.",
+        "uz": "Ertalab bo'laman, kunduzi esa uyda ishlayman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Поня́тно. А когда́ бу́дет презента́ция?",
+        "uz": "Tushunarli. Taqdimot qachon bo'ladi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Послеза́втра. За́втра я бу́ду её гото́вить.",
+        "uz": "Indinga. Ertaga uni tayyorlayman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Хорошо́! Вы бу́дете ко́фе?",
+        "uz": "Yaxshi! Qahva ichasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо, не бу́ду.",
+        "uz": "Rahmat, ichmayman."
+       }
+      ],
+      "title": "Ofisda, Olga bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Что ты бу́дешь де́лать на выходны́х?",
+        "uz": "Salom! Dam olish kunlari nima qilasan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Я бу́ду отдыха́ть. А ты?",
+        "uz": "Salom! Dam olaman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А у меня́ бу́дет день рожде́ния! Бу́дут го́сти.",
+        "uz": "Mening esa tug'ilgan kunim bo'ladi! Mehmonlar bo'ladi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Отли́чно! А что вы бу́дете де́лать?",
+        "uz": "Zo'r! Nima qilasizlar?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Мы бу́дем гото́вить плов и слу́шать му́зыку. Ты бу́дешь?",
+        "uz": "Osh qilamiz va musiqa tinglaymiz. Sen bo'lasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Коне́чно, бу́ду!",
+        "uz": "Albatta, bo'laman!"
+       }
+      ],
+      "title": "Telefonda, Sasha bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Где ты? Че́рез час бу́дет презента́ция!",
+        "uz": "Qayerdasan? Bir soatdan keyin taqdimot bo'ladi!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я зна́ю. Я в кафе́, ско́ро бу́ду.",
+        "uz": "Bilaman. Kafedaman, tez orada yetib boraman."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Хорошо́. Ты бу́дешь говори́ть по-ру́сски?",
+        "uz": "Yaxshi. Ruscha gapirasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, но не о́чень бы́стро.",
+        "uz": "Ha, lekin unchalik tez emas."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Э́то не пробле́ма. Мы бу́дем слу́шать!",
+        "uz": "Bu muammo emas. Biz tinglaymiz!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо, Тиму́р!",
+        "uz": "Rahmat, Timur!"
+       }
+      ],
+      "title": "Taqdimotdan oldin, Timur bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini uch marta ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я бу́ду рабо́таю.",
+         "Я бу́ду рабо́тать.",
+         "“men” ni бу́ду ning o'zi bildiradi, ikkinchi fe'l -ть bilan"
+        ],
+        [
+         "Я бу́ду сде́лать отчёт.",
+         "Я бу́ду де́лать отчёт.",
+         "бу́ду bilan bir martalik fe'l kelmaydi"
+        ],
+        [
+         "За́втра я есть до́ма.",
+         "За́втра я бу́ду до́ма.",
+         "kelajakda “bo'laman” = бу́ду"
+        ],
+        [
+         "Я бу́ду не рабо́тать.",
+         "Я не бу́ду рабо́тать.",
+         "не doim бу́ду dan oldin"
+        ],
+        [
+         "Де́ти бу́дет игра́ть.",
+         "Де́ти бу́дут игра́ть.",
+         "ko'pchilik bilan бу́дут"
+        ],
+        [
+         "У меня́ бу́ду встре́ча.",
+         "У меня́ бу́дет встре́ча.",
+         "bo'ladigan narsa встре́ча, siz emas"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Kelajak so'zlari",
+  "Reja va ish",
+  "Uy va mehmon"
+ ],
+ "words": [
+  {
+   "ru": "быть",
+   "uz": "bo'lmoq",
+   "g": "v",
+   "form": "я бу́д{у}, ты бу́д{ешь}, они́ бу́д{ут}",
+   "set": 1,
+   "ex": {
+    "ru": "Я бу́ду здесь.",
+    "uz": "Men shu yerda bo'laman."
+   }
+  },
+  {
+   "ru": "че́рез час",
+   "uz": "bir soatdan keyin",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Че́рез час у меня́ бу́дет вре́мя.",
+    "uz": "Bir soatdan keyin vaqtim bo'ladi."
+   }
+  },
+  {
+   "ru": "че́рез неде́лю",
+   "uz": "bir haftadan keyin",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мы бу́дем там че́рез неде́лю.",
+    "uz": "Bir haftadan keyin u yerda bo'lamiz."
+   }
+  },
+  {
+   "ru": "на сле́дующей неде́ле",
+   "uz": "kelasi hafta",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "На сле́дующей неде́ле я не бу́ду рабо́тать.",
+    "uz": "Kelasi hafta ishlamayman."
+   }
+  },
+  {
+   "ru": "на выходны́х",
+   "uz": "dam olish kunlari",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "На выходны́х я бу́ду до́ма.",
+    "uz": "Dam olish kunlari uyda bo'laman."
+   }
+  },
+  {
+   "ru": "ско́ро",
+   "uz": "tez orada",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Ско́ро бу́дет ле́то.",
+    "uz": "Tez orada yoz bo'ladi."
+   }
+  },
+  {
+   "ru": "до́лго",
+   "uz": "uzoq vaqt",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Вы бу́дете до́лго рабо́тать?",
+    "uz": "Uzoq ishlaysizmi?"
+   }
+  },
+  {
+   "ru": "план",
+   "uz": "reja",
+   "g": "m",
+   "form": "ko'plik: пла́н{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "У вас есть план?",
+    "uz": "Rejangiz bormi?"
+   }
+  },
+  {
+   "ru": "презента́ция",
+   "uz": "taqdimot",
+   "g": "f",
+   "form": "ko'plik: презента́ци{и}",
+   "set": 2,
+   "ex": {
+    "ru": "За́втра бу́дет презента́ция.",
+    "uz": "Ertaga taqdimot bo'ladi."
+   }
+  },
+  {
+   "ru": "перегово́ры",
+   "uz": "muzokara",
+   "g": "pl",
+   "form": "faqat ko'plik: бу́дут",
+   "set": 2,
+   "ex": {
+    "ru": "За́втра у нас бу́дут перегово́ры.",
+    "uz": "Ertaga muzokaramiz bo'ladi."
+   }
+  },
+  {
+   "ru": "ремо́нт",
+   "uz": "ta'mir",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "В о́фисе бу́дет ремо́нт.",
+    "uz": "Ofisda ta'mir bo'ladi."
+   }
+  },
+  {
+   "ru": "экза́мен",
+   "uz": "imtihon",
+   "g": "m",
+   "form": "ko'plik: экза́мен{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "У бра́та ско́ро бу́дет экза́мен.",
+    "uz": "Akamning tez orada imtihoni bo'ladi."
+   }
+  },
+  {
+   "ru": "го́сти",
+   "uz": "mehmonlar",
+   "g": "pl",
+   "form": "bitta mehmon: гость",
+   "set": 3,
+   "ex": {
+    "ru": "Ве́чером у нас бу́дут го́сти.",
+    "uz": "Kechqurun bizda mehmonlar bo'ladi."
+   }
+  },
+  {
+   "ru": "день рожде́ния",
+   "uz": "tug'ilgan kun",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Когда́ у вас день рожде́ния?",
+    "uz": "Tug'ilgan kuningiz qachon?"
+   }
+  },
+  {
+   "ru": "торт",
+   "uz": "tort",
+   "g": "m",
+   "form": "ko'plik: то́рт{ы}",
+   "set": 3,
+   "ex": {
+    "ru": "Вы бу́дете торт?",
+    "uz": "Tort yeysizmi?"
+   }
+  },
+  {
+   "ru": "встреча́ть",
+   "uz": "kutib olmoq",
+   "g": "v",
+   "form": "я встреча́{ю}, ты встреча́{ешь}",
+   "set": 3,
+   "ex": {
+    "ru": "Я бу́ду встреча́ть бра́та.",
+    "uz": "Akamni kutib olaman."
+   }
+  },
+  {
+   "ru": "дождь",
+   "uz": "yomg'ir",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "За́втра бу́дет дождь?",
+    "uz": "Ertaga yomg'ir bo'ladimi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shakl",
+   "desc": "Bo'sh joyga mos javobni tanlang.",
+   "items": [
+    {
+     "q": "Я бу́ду ___ отчёт за́втра.",
+     "opts": [
+      "пишу́",
+      "писа́ть",
+      "писа́л"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Бу́ду dan keyin fe'l -ть bilan: писа́ть."
+    },
+    {
+     "q": "За́втра ве́чером О́льга ___ до́ма.",
+     "opts": [
+      "есть",
+      "бу́дут",
+      "бу́дет"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Olga bitta odam, “bo'ladi” = бу́дет."
+    },
+    {
+     "q": "За́втра мы ___ рабо́тать до́ма.",
+     "opts": [
+      "бу́дем",
+      "бу́дете",
+      "бу́дут"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Мы bilan бу́дем."
+    },
+    {
+     "q": "Я бу́ду ___ ка́ждый день.",
+     "opts": [
+      "позвони́ть",
+      "звоню́",
+      "звони́ть"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Бу́ду bilan звони́ть, позвони́ть emas."
+    },
+    {
+     "q": "За́втра у меня́ не ___ вре́мени.",
+     "opts": [
+      "бу́ду",
+      "бу́дет",
+      "бу́дут"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "“Bo'lmaydi” doim не бу́дет."
+    },
+    {
+     "q": "Do'stingizga choy taklif qiling.",
+     "opts": [
+      "Бу́дешь чай?",
+      "Бу́дет чай?",
+      "Бу́дут чай?"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "Do'st = ты: бу́дешь."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Qo'shimchani yozing.",
+   "items": [
+    {
+     "q": "Что вы бу́д___ де́лать?",
+     "uz": "Nima qilasiz?",
+     "a": "ете",
+     "full": "Что вы бу́дете де́лать?",
+     "th": 1,
+     "why": "Вы bilan бу́дете."
+    },
+    {
+     "q": "Я бу́ду чита́___ кни́гу.",
+     "uz": "Men kitob o'qiyman.",
+     "a": "ть",
+     "full": "Я бу́ду чита́ть кни́гу.",
+     "th": 0,
+     "why": "Ikkinchi fe'l lug'atdagi shaklda: -ть."
+    },
+    {
+     "q": "Де́ти бу́д___ отдыха́ть.",
+     "uz": "Bolalar dam oladi.",
+     "a": "ут",
+     "full": "Де́ти бу́дут отдыха́ть.",
+     "th": 1,
+     "why": "Bolalar ko'pchilik: бу́дут."
+    },
+    {
+     "q": "За́втра у меня́ бу́д___ встре́ча.",
+     "uz": "Ertaga uchrashuvim bo'ladi.",
+     "a": "ет",
+     "full": "За́втра у меня́ бу́дет встре́ча.",
+     "th": 2,
+     "why": "Bo'ladigan narsa встре́ча, u bitta: бу́дет."
+    },
+    {
+     "q": "Ты бу́д___ торт?",
+     "uz": "Tort yeysanmi?",
+     "a": "ешь",
+     "full": "Ты бу́дешь торт?",
+     "th": 4,
+     "why": "Ты bilan бу́дешь."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan bosing. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Ertaga uyda bo'laman.",
+     "a": "За́втра я бу́ду до́ма.",
+     "alt": [
+      "Я за́втра бу́ду до́ма.",
+      "Я бу́ду до́ма за́втра.",
+      "Я бу́ду за́втра до́ма.",
+      "За́втра бу́ду до́ма.",
+      "Бу́ду до́ма за́втра."
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 2,
+     "why": "Kelajakda “bo'laman” = бу́ду, есть emas."
+    },
+    {
+     "uz": "Kechqurun ishlamayman.",
+     "a": "Ве́чером я не бу́ду рабо́тать.",
+     "alt": [
+      "Я не бу́ду рабо́тать ве́чером.",
+      "Я ве́чером не бу́ду рабо́тать.",
+      "Я не бу́ду ве́чером рабо́тать.",
+      "Ве́чером не бу́ду рабо́тать.",
+      "Не бу́ду рабо́тать ве́чером."
+     ],
+     "extra": [
+      "рабо́таю"
+     ],
+     "th": 4,
+     "why": "Не doim бу́ду dan oldin."
+    },
+    {
+     "uz": "Dam olish kunlari nima qilasiz? (siz)",
+     "a": "Что вы бу́дете де́лать на выходны́х?",
+     "alt": [
+      "Что вы на выходны́х бу́дете де́лать?",
+      "Что бу́дете де́лать на выходны́х?",
+      "На выходны́х что вы бу́дете де́лать?",
+      "Что вы бу́дете на выходны́х де́лать?"
+     ],
+     "extra": [
+      "де́лаете"
+     ],
+     "th": 4,
+     "why": "Savol so'zi, odam, бу́дете, keyin -ть."
+    },
+    {
+     "uz": "Bir soatdan keyin uchrashuvda bo'lamiz.",
+     "a": "Че́рез час мы бу́дем на встре́че.",
+     "alt": [
+      "Мы бу́дем на встре́че че́рез час.",
+      "Мы че́рез час бу́дем на встре́че.",
+      "Че́рез час бу́дем на встре́че.",
+      "Мы бу́дем че́рез час на встре́че."
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 5,
+     "why": "Че́рез vaqtdan oldin turadi: че́рез час."
+    },
+    {
+     "uz": "Kelasi hafta vaqtim bo'ladi.",
+     "a": "На сле́дующей неде́ле у меня́ бу́дет вре́мя.",
+     "alt": [
+      "У меня́ на сле́дующей неде́ле бу́дет вре́мя.",
+      "У меня́ бу́дет вре́мя на сле́дующей неде́ле."
+     ],
+     "extra": [
+      "бу́ду"
+     ],
+     "th": 2,
+     "why": "Bo'ladigan narsa вре́мя: бу́дет."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "uz": "Tez orada yetib boraman.",
+     "a": "Я ско́ро бу́ду.",
+     "alt": [],
+     "th": 2,
+     "why": "Telefonda ko'p aytiladi."
+    },
+    {
+     "uz": "Ular shu yerda kutadi.",
+     "a": "Они́ бу́дут ждать здесь.",
+     "alt": [],
+     "th": 1,
+     "why": "Они́ bilan бу́дут."
+    },
+    {
+     "uz": "Biz film ko'rmaymiz.",
+     "a": "Мы не бу́дем смотре́ть фильм.",
+     "alt": [],
+     "th": 4,
+     "why": "Не бу́дем dan oldin."
+    },
+    {
+     "uz": "Ertaga ishda bo'lasizmi? (siz)",
+     "a": "Вы бу́дете за́втра на рабо́те?",
+     "alt": [],
+     "th": 4,
+     "why": "Fe'l yo'q, shuning uchun бу́дете = bo'lasiz."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Ertaga dam olaman.",
+     "a": "За́втра я бу́ду отдыха́ть.",
+     "alt": [
+      "Я бу́ду отдыха́ть за́втра.",
+      "Я за́втра бу́ду отдыха́ть.",
+      "За́втра бу́ду отдыха́ть.",
+      "Бу́ду отдыха́ть за́втра.",
+      "За́втра я отдыха́ю.",
+      "Я за́втра отдыха́ю.",
+      "За́втра отдыха́ю."
+     ],
+     "th": 0,
+     "why": "Бу́ду va -ть. За́втра я отдыха́ю ham aytiladi, agar reja aniq bo'lsa."
+    },
+    {
+     "uz": "Ertaga nima qilasan?",
+     "a": "Что ты бу́дешь де́лать за́втра?",
+     "alt": [
+      "Что ты за́втра бу́дешь де́лать?",
+      "Что бу́дешь де́лать за́втра?",
+      "Что за́втра бу́дешь де́лать?",
+      "За́втра что бу́дешь де́лать?",
+      "За́втра что ты бу́дешь де́лать?",
+      "Что ты де́лаешь за́втра?",
+      "Что ты за́втра де́лаешь?",
+      "Что де́лаешь за́втра?"
+     ],
+     "th": 4,
+     "why": "Ты bilan бу́дешь. Что ты де́лаешь за́втра? ham aytiladi."
+    },
+    {
+     "uz": "Ertaga vaqtim bo'lmaydi.",
+     "a": "За́втра у меня́ не бу́дет вре́мени.",
+     "alt": [
+      "У меня́ за́втра не бу́дет вре́мени.",
+      "У меня́ не бу́дет вре́мени за́втра.",
+      "За́втра не бу́дет вре́мени.",
+      "За́втра вре́мени у меня́ не бу́дет.",
+      "За́втра у меня́ вре́мени не бу́дет.",
+      "У меня́ за́втра вре́мени не бу́дет."
+     ],
+     "th": 2,
+     "why": "Нет вре́мени → не бу́дет вре́мени."
+    },
+    {
+     "uz": "Timur kechqurun uyda bo'ladi.",
+     "a": "Тиму́р ве́чером бу́дет до́ма.",
+     "alt": [
+      "Ве́чером Тиму́р бу́дет до́ма.",
+      "Тиму́р бу́дет до́ма ве́чером.",
+      "Тиму́р бу́дет ве́чером до́ма.",
+      "Ве́чером Тиму́р до́ма."
+     ],
+     "th": 2,
+     "why": "U = бу́дет."
+    },
+    {
+     "uz": "Rahmat, qahva ichmayman.",
+     "a": "Спаси́бо, я не бу́ду ко́фе.",
+     "alt": [
+      "Спаси́бо, не бу́ду ко́фе.",
+      "Спаси́бо, ко́фе не бу́ду.",
+      "Спаси́бо, ко́фе я не бу́ду.",
+      "Спаси́бо, я ко́фе не бу́ду.",
+      "Я не бу́ду ко́фе, спаси́бо.",
+      "Не бу́ду ко́фе, спаси́бо.",
+      "Ко́фе не бу́ду, спаси́бо.",
+      "Спаси́бо, я не бу́ду пить ко́фе.",
+      "Спаси́бо, не бу́ду пить ко́фе.",
+      "Я не бу́ду пить ко́фе, спаси́бо.",
+      "Спаси́бо, я не пью ко́фе.",
+      "Спаси́бо, не пью ко́фе."
+     ],
+     "th": 4,
+     "why": "Пить aytilmasa ham bo'ladi. Umuman ichmasangiz: Я не пью ко́фе."
+    },
+    {
+     "uz": "Ertaga kun bo'yi hisobot yozaman.",
+     "a": "За́втра я весь день бу́ду писа́ть отчёт.",
+     "alt": [
+      "За́втра я бу́ду весь день писа́ть отчёт.",
+      "За́втра я бу́ду писа́ть отчёт весь день.",
+      "Я за́втра весь день бу́ду писа́ть отчёт.",
+      "Я весь день бу́ду писа́ть отчёт за́втра.",
+      "За́втра весь день бу́ду писа́ть отчёт.",
+      "За́втра бу́ду весь день писа́ть отчёт.",
+      "За́втра бу́ду писа́ть отчёт весь день.",
+      "За́втра весь день я бу́ду писа́ть отчёт.",
+      "Я за́втра бу́ду весь день писа́ть отчёт.",
+      "Я за́втра бу́ду писа́ть отчёт весь день.",
+      "За́втра я весь день пишу́ отчёт."
+     ],
+     "th": 3,
+     "why": "Ish kun bo'yi davom etadi: бу́ду писа́ть."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я бу́ду рабо́тать.",
+     "uz": "Men ishlayman (kelajakda).",
+     "add": "бу́ду va fe'l",
+     "alt": [
+      "Бу́ду рабо́тать."
+     ]
+    },
+    {
+     "ru": "За́втра я бу́ду рабо́тать.",
+     "uz": "Ertaga ishlayman.",
+     "add": "qachon? ertaga",
+     "alt": [
+      "Я за́втра бу́ду рабо́тать.",
+      "Я бу́ду рабо́тать за́втра.",
+      "За́втра бу́ду рабо́тать."
+     ]
+    },
+    {
+     "ru": "За́втра я бу́ду рабо́тать до́ма.",
+     "uz": "Ertaga uyda ishlayman.",
+     "add": "qayerda? uyda",
+     "alt": [
+      "Я за́втра бу́ду рабо́тать до́ма.",
+      "Я бу́ду рабо́тать до́ма за́втра.",
+      "За́втра бу́ду рабо́тать до́ма.",
+      "За́втра я бу́ду до́ма рабо́тать."
+     ]
+    },
+    {
+     "ru": "За́втра я бу́ду рабо́тать до́ма, а ве́чером бу́ду отдыха́ть.",
+     "uz": "Ertaga uyda ishlayman, kechqurun esa dam olaman.",
+     "add": "kechqurun esa dam olasiz",
+     "alt": [
+      "За́втра я бу́ду рабо́тать до́ма, а ве́чером отдыха́ть.",
+      "За́втра я бу́ду рабо́тать до́ма, а ве́чером я бу́ду отдыха́ть.",
+      "Я за́втра бу́ду рабо́тать до́ма, а ве́чером бу́ду отдыха́ть.",
+      "За́втра бу́ду рабо́тать до́ма, а ве́чером бу́ду отдыха́ть.",
+      "За́втра я бу́ду рабо́тать до́ма, а ве́чером — отдыха́ть."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ не бу́дет вре́мени.",
+     "uz": "Vaqtim bo'lmaydi.",
+     "add": "у меня́ va не бу́дет",
+     "alt": [
+      "Вре́мени у меня́ не бу́дет.",
+      "У меня́ вре́мени не бу́дет."
+     ]
+    },
+    {
+     "ru": "За́втра у меня́ не бу́дет вре́мени.",
+     "uz": "Ertaga vaqtim bo'lmaydi.",
+     "add": "ertaga",
+     "alt": [
+      "У меня́ за́втра не бу́дет вре́мени.",
+      "У меня́ не бу́дет вре́мени за́втра.",
+      "За́втра у меня́ вре́мени не бу́дет."
+     ]
+    },
+    {
+     "ru": "За́втра у меня́ не бу́дет вре́мени, я бу́ду писа́ть отчёт.",
+     "uz": "Ertaga vaqtim bo'lmaydi, hisobot yozaman.",
+     "add": "sababi: hisobot yozasiz",
+     "alt": [
+      "У меня́ за́втра не бу́дет вре́мени, я бу́ду писа́ть отчёт.",
+      "За́втра у меня́ не бу́дет вре́мени, бу́ду писа́ть отчёт.",
+      "За́втра у меня́ не бу́дет вре́мени: я бу́ду писа́ть отчёт."
+     ]
+    },
+    {
+     "ru": "Извини́те, за́втра у меня́ не бу́дет вре́мени, я бу́ду писа́ть отчёт.",
+     "uz": "Kechirasiz, ertaga vaqtim bo'lmaydi, hisobot yozaman.",
+     "add": "muloyim boshlang: kechirasiz",
+     "alt": [
+      "Извини́те, у меня́ за́втра не бу́дет вре́мени, я бу́ду писа́ть отчёт.",
+      "Извини́те, за́втра у меня́ не бу́дет вре́мени, бу́ду писа́ть отчёт.",
+      "Извини́, за́втра у меня́ не бу́дет вре́мени, я бу́ду писа́ть отчёт.",
+      "К сожале́нию, за́втра у меня́ не бу́дет вре́мени, я бу́ду писа́ть отчёт."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У нас бу́дут го́сти.",
+     "uz": "Bizda mehmonlar bo'ladi.",
+     "add": "у нас va бу́дут",
+     "alt": [
+      "Бу́дут го́сти у нас."
+     ]
+    },
+    {
+     "ru": "На выходны́х у нас бу́дут го́сти.",
+     "uz": "Dam olish kunlari bizda mehmonlar bo'ladi.",
+     "add": "dam olish kunlari",
+     "alt": [
+      "У нас на выходны́х бу́дут го́сти.",
+      "У нас бу́дут го́сти на выходны́х."
+     ]
+    },
+    {
+     "ru": "На выходны́х у нас бу́дут го́сти, мы бу́дем гото́вить плов.",
+     "uz": "Dam olish kunlari bizda mehmonlar bo'ladi, osh qilamiz.",
+     "add": "osh qilasizlar",
+     "alt": [
+      "У нас на выходны́х бу́дут го́сти, мы бу́дем гото́вить плов.",
+      "На выходны́х у нас бу́дут го́сти, бу́дем гото́вить плов.",
+      "На выходны́х у нас бу́дут го́сти, и мы бу́дем гото́вить плов.",
+      "У нас бу́дут го́сти на выходны́х, мы бу́дем гото́вить плов."
+     ]
+    },
+    {
+     "ru": "На выходны́х у нас бу́дут го́сти, мы бу́дем гото́вить плов. А вы что бу́дете де́лать?",
+     "uz": "Dam olish kunlari bizda mehmonlar bo'ladi, osh qilamiz. Siz-chi, nima qilasiz?",
+     "add": "suhbatdoshdan so'rang (siz)",
+     "alt": [
+      "На выходны́х у нас бу́дут го́сти, мы бу́дем гото́вить плов. А что вы бу́дете де́лать?",
+      "На выходны́х у нас бу́дут го́сти, мы бу́дем гото́вить плов. Что вы бу́дете де́лать?",
+      "У нас на выходны́х бу́дут го́сти, мы бу́дем гото́вить плов. А вы что бу́дете де́лать?",
+      "На выходны́х у нас бу́дут го́сти, мы бу́дем гото́вить плов. А что бу́дете де́лать вы?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы бу́дете де́лать за́втра?",
+   "uz": "Ertangi asosiy ishingizni ayting.",
+   "frame": "За́втра я бу́ду ___.",
+   "hints": [
+    "рабо́тать весь день",
+    "отдыха́ть до́ма",
+    "писа́ть отчёт",
+    "встреча́ть бра́та",
+    "учи́ть ру́сский язы́к"
+   ],
+   "must": [
+    "буду"
+   ]
+  },
+  {
+   "ask": "Где вы бу́дете за́втра ве́чером?",
+   "uz": "Ertaga kechqurun qayerda bo'lasiz?",
+   "frame": "За́втра ве́чером я бу́ду ___.",
+   "hints": [
+    "до́ма",
+    "на рабо́те",
+    "в кафе́"
+   ],
+   "must": [
+    "буду"
+   ]
+  },
+  {
+   "ask": "Что вы бу́дете де́лать на выходны́х?",
+   "uz": "Dam olish kunlari oilangiz bilan nima qilasizlar? “Biz” deb ayting.",
+   "frame": "На выходны́х мы бу́дем ___.",
+   "hints": [
+    "гото́вить плов",
+    "убира́ть кварти́ру",
+    "гуля́ть в па́рке",
+    "смотре́ть фильм"
+   ],
+   "must": [
+    "будем"
+   ]
+  },
+  {
+   "ask": "Что вы не бу́дете де́лать за́втра?",
+   "uz": "Ertaga nima qilmaysiz?",
+   "frame": "За́втра я не бу́ду ___.",
+   "hints": [
+    "рабо́тать",
+    "гото́вить",
+    "убира́ть кварти́ру"
+   ],
+   "must": [
+    "не",
+    "буду"
+   ]
+  },
+  {
+   "ask": "Что вы бу́дете: чай и́ли ко́фе?",
+   "uz": "Mehmondasiz, tanlang.",
+   "frame": "Я бу́ду ___, спаси́бо.",
+   "hints": [
+    "чай",
+    "ко́фе"
+   ],
+   "must": [
+    "буду"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ish kuni tugayapti. Hamkasbingiz Olga ertangi rejangizni so'rayapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Что вы бу́дете де́лать за́втра у́тром?",
+     "botUz": "Ertaga ertalab nima qilasiz?",
+     "task": "Hisobot yozishingizni ayting.",
+     "a": "Я бу́ду писа́ть отчёт.",
+     "alt": [
+      "Бу́ду писа́ть отчёт.",
+      "За́втра у́тром я бу́ду писа́ть отчёт.",
+      "У́тром я бу́ду писа́ть отчёт.",
+      "У́тром бу́ду писа́ть отчёт.",
+      "За́втра я бу́ду писа́ть отчёт.",
+      "Я бу́ду де́лать отчёт.",
+      "Бу́ду де́лать отчёт.",
+      "Я бу́ду рабо́тать, писа́ть отчёт.",
+      "Писа́ть отчёт.",
+      "Отчёт."
+     ],
+     "keys": [
+      "отчет"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А где вы бу́дете рабо́тать?",
+     "botUz": "Tushunarli. Qayerda ishlaysiz?",
+     "task": "Ofisda bo'lishingizni ayting.",
+     "a": "Я бу́ду в о́фисе.",
+     "alt": [
+      "Бу́ду в о́фисе.",
+      "В о́фисе.",
+      "Я бу́ду рабо́тать в о́фисе.",
+      "Бу́ду рабо́тать в о́фисе.",
+      "За́втра я бу́ду в о́фисе.",
+      "У́тром я бу́ду в о́фисе.",
+      "Здесь, в о́фисе.",
+      "Я бу́ду здесь, в о́фисе.",
+      "Я бу́ду на рабо́те.",
+      "На рабо́те.",
+      "Здесь."
+     ],
+     "keys": [
+      "офис|работе|здесь"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Днём бу́дет презента́ция. Вы бу́дете?",
+     "botUz": "Zo'r! Kunduzi taqdimot bo'ladi. Siz bo'lasizmi?",
+     "task": "Ha, albatta bo'lasiz.",
+     "a": "Да, коне́чно, бу́ду.",
+     "alt": [
+      "Да, бу́ду.",
+      "Да, я бу́ду.",
+      "Бу́ду.",
+      "Я бу́ду.",
+      "Коне́чно, бу́ду!",
+      "Да, коне́чно.",
+      "Коне́чно.",
+      "Да, коне́чно, я бу́ду.",
+      "Да, обяза́тельно бу́ду.",
+      "Да, я бу́ду на презента́ции.",
+      "Да, у меня́ бу́дет вре́мя.",
+      "Да."
+     ],
+     "keys": [
+      "да|буду|конечно"
+     ]
+    },
+    {
+     "bot": "О́чень хорошо́! А ве́чером вы бу́дете рабо́тать?",
+     "botUz": "Juda yaxshi! Kechqurun ishlaysizmi?",
+     "task": "Yo'q deng va dam olishingizni ayting.",
+     "a": "Нет, ве́чером я бу́ду отдыха́ть.",
+     "alt": [
+      "Нет, я бу́ду отдыха́ть.",
+      "Нет, бу́ду отдыха́ть.",
+      "Я бу́ду отдыха́ть.",
+      "Ве́чером я бу́ду отдыха́ть.",
+      "Нет, я не бу́ду рабо́тать. Я бу́ду отдыха́ть.",
+      "Нет, ве́чером я не бу́ду рабо́тать, я бу́ду отдыха́ть.",
+      "Нет, не бу́ду. Бу́ду отдыха́ть.",
+      "Нет, я бу́ду отдыха́ть до́ма.",
+      "Нет, я бу́ду до́ма.",
+      "Нет, не бу́ду.",
+      "Нет, я не бу́ду рабо́тать.",
+      "Нет, ве́чером я отдыха́ю."
+     ],
+     "keys": [
+      "отдых|дома|не буду"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Вы бу́дете ко́фе?",
+     "botUz": "Tushunarli. Qahva ichasizmi?",
+     "task": "Muloyim rad eting.",
+     "a": "Спаси́бо, не бу́ду.",
+     "alt": [
+      "Спаси́бо, я не бу́ду.",
+      "Нет, спаси́бо.",
+      "Нет, спаси́бо, не бу́ду.",
+      "Нет, спаси́бо, я не бу́ду.",
+      "Не бу́ду, спаси́бо.",
+      "Я не бу́ду, спаси́бо.",
+      "Спаси́бо, нет.",
+      "Спаси́бо, я не бу́ду ко́фе.",
+      "Спаси́бо, ко́фе не бу́ду.",
+      "Нет, спаси́бо, я не пью ко́фе.",
+      "Спаси́бо, я не хочу́.",
+      "Спаси́бо, не сейча́с.",
+      "Извини́те, не бу́ду.",
+      "Спаси́бо, я бу́ду чай."
+     ],
+     "keys": [
+      "спасибо|извините"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Что ты бу́дешь де́лать за́втра?",
+     "botUz": "Salom! Ertaga nima qilasan?",
+     "task": "Salom bering va kvartirani yig'ishtirishingizni ayting.",
+     "a": "Приве́т! Я бу́ду убира́ть кварти́ру.",
+     "alt": [
+      "Приве́т! Бу́ду убира́ть кварти́ру.",
+      "Я бу́ду убира́ть кварти́ру.",
+      "Бу́ду убира́ть кварти́ру.",
+      "Приве́т! За́втра я бу́ду убира́ть кварти́ру.",
+      "За́втра я бу́ду убира́ть кварти́ру.",
+      "Приве́т, Са́ша! Я бу́ду убира́ть кварти́ру.",
+      "Приве́т! Я бу́ду до́ма, бу́ду убира́ть кварти́ру.",
+      "Убира́ть кварти́ру.",
+      "Приве́т! Я бу́ду убира́ть дом.",
+      "Приве́т! Я бу́ду убира́ть."
+     ],
+     "keys": [
+      "убира"
+     ]
+    },
+    {
+     "bot": "А ве́чером у тебя́ бу́дет вре́мя?",
+     "botUz": "Kechqurun vaqting bo'ladimi?",
+     "task": "Ha, bo'lishini ayting.",
+     "a": "Да, бу́дет.",
+     "alt": [
+      "Бу́дет.",
+      "Да, вре́мя бу́дет.",
+      "Да, у меня́ бу́дет вре́мя.",
+      "Да, ве́чером у меня́ бу́дет вре́мя.",
+      "Да, ве́чером бу́дет.",
+      "Коне́чно, бу́дет.",
+      "Да, коне́чно.",
+      "Коне́чно.",
+      "Да, ве́чером я бу́ду до́ма.",
+      "Да.",
+      "Да, есть.",
+      "Да, а что?"
+     ],
+     "keys": [
+      "да|будет|конечно"
+     ]
+    },
+    {
+     "bot": "Отли́чно! У меня́ бу́дет день рожде́ния!",
+     "botUz": "Zo'r! Mening tug'ilgan kunim bo'ladi!",
+     "task": "Qayerda bo'lishini so'rang.",
+     "a": "Отли́чно! А где?",
+     "alt": [
+      "Где?",
+      "А где?",
+      "А где э́то бу́дет?",
+      "Где э́то бу́дет?",
+      "Где бу́дет день рожде́ния?",
+      "А где бу́дет день рожде́ния?",
+      "Отли́чно! А где э́то бу́дет?",
+      "Отли́чно! Где бу́дет день рожде́ния?",
+      "Хорошо́! А где?",
+      "А где вы бу́дете?",
+      "Где вы бу́дете?",
+      "Где ты бу́дешь?"
+     ],
+     "keys": [
+      "где"
+     ]
+    },
+    {
+     "bot": "До́ма. Бу́дут го́сти, я бу́ду гото́вить плов.",
+     "botUz": "Uyda. Mehmonlar bo'ladi, osh qilaman.",
+     "task": "Yordam bera olishingizni ayting.",
+     "a": "Я могу́ помо́чь.",
+     "alt": [
+      "Могу́ помо́чь.",
+      "Я могу́ помо́чь гото́вить.",
+      "Я могу́ тебе́ помо́чь.",
+      "Отли́чно! Я могу́ помо́чь.",
+      "Я могу́ помо́чь, я уме́ю гото́вить плов.",
+      "Я уме́ю гото́вить плов. Могу́ помо́чь.",
+      "Я бу́ду помога́ть.",
+      "Хорошо́! Я могу́ помо́чь."
+     ],
+     "keys": [
+      "помо"
+     ]
+    },
+    {
+     "bot": "Спаси́бо! А Тиму́р бу́дет?",
+     "botUz": "Rahmat! Timur bo'ladimi?",
+     "task": "Yo'q: u ishlaydi. Shuni ayting.",
+     "a": "Нет, он бу́дет рабо́тать.",
+     "alt": [
+      "Нет, он не бу́дет.",
+      "Нет, не бу́дет.",
+      "Нет, Тиму́р бу́дет рабо́тать.",
+      "Он бу́дет рабо́тать.",
+      "Нет, он не бу́дет. Он бу́дет рабо́тать.",
+      "Нет, Тиму́р не бу́дет. Он бу́дет рабо́тать.",
+      "Нет, он бу́дет на рабо́те.",
+      "Нет, он рабо́тает.",
+      "Нет, за́втра он рабо́тает.",
+      "Нет, за́втра он бу́дет рабо́тать.",
+      "К сожале́нию, нет. Он бу́дет рабо́тать."
+     ],
+     "keys": [
+      "нет|работа|работе|не будет"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Rejangiz haqida gapiring: ertaga, dam olish kunlari, kelasi hafta. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingiz va kasbingizni ayting",
+   "Kecha qayerda bo'lganingizni va nima qilganingizni bir gapda ayting",
+   "Ertaga ertalab, kunduzi va kechqurun nima qilasiz",
+   "Ertaga nima qilmaysiz",
+   "Dam olish kunlari oilangiz bilan nima qilasizlar",
+   "Kelasi hafta qayerda bo'lasiz",
+   "Suhbatdoshdan rejasini so'rang"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м, я анали́тик. Вчера́ я был в о́фисе и писа́л отчёт. За́втра я бу́ду рабо́тать до́ма. У́тром я бу́ду чита́ть докуме́нты, а днём у меня́ бу́дет презента́ция. Ве́чером я не бу́ду рабо́тать, я бу́ду отдыха́ть. На выходны́х у нас бу́дут го́сти. Мы бу́дем гото́вить плов, а де́ти бу́дут игра́ть в футбо́л. На сле́дующей неде́ле я бу́ду в командиро́вке. А вы? Что вы бу́дете де́лать на выходны́х?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam, men analitikman. Kecha ofisda bo'ldim va hisobot yozdim. Ertaga uyda ishlayman. Ertalab hujjatlarni o'qiyman, kunduzi esa taqdimotim bo'ladi. Kechqurun ishlamayman, dam olaman. Dam olish kunlari bizda mehmonlar bo'ladi. Osh qilamiz, bolalar esa futbol o'ynaydi. Kelasi hafta xizmat safarida bo'laman. Siz-chi? Dam olish kunlari nima qilasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Бу́ду dan keyin fe'l -ть bilan tugadimi?",
+   "“Biz” bilan бу́дем, ko'pchilik bilan бу́дут dedingizmi?",
+   "Kecha haqida -л (ayol bo'lsangiz -ла), ertaga haqida бу́ду ishlatdingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Ertaga ishlayman” qanday bo'ladi?",
+   "opts": [
+    "За́втра я бу́ду рабо́таю.",
+    "За́втра я рабо́тал.",
+    "За́втра я бу́ду рабо́тать.",
+    "За́втра я бу́дет рабо́тать."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Я bilan бу́ду, keyin fe'l -ть bilan."
+  },
+  {
+   "q": "Qaysi gap kelajak haqida?",
+   "opts": [
+    "Я писа́л отчёт.",
+    "Я пишу́ отчёт.",
+    "Я хорошо́ пишу́.",
+    "Я бу́ду писа́ть отчёт."
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Kelajakni бу́ду bildiradi."
+  },
+  {
+   "q": "Он ___ смотре́ть фильм.",
+   "opts": [
+    "бу́дет",
+    "бу́ду",
+    "бу́дут",
+    "бу́дешь"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Он bilan бу́дет."
+  },
+  {
+   "q": "Де́ти ___ игра́ть в па́рке.",
+   "opts": [
+    "бу́дет",
+    "бу́дут",
+    "бу́дем",
+    "бу́дете"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Bolalar ko'pchilik: бу́дут."
+  },
+  {
+   "q": "Что вы ___ де́лать ве́чером?",
+   "opts": [
+    "бу́дешь",
+    "бу́дете",
+    "бу́дем",
+    "бу́дут"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Вы bilan бу́дете."
+  },
+  {
+   "q": "Ты ___ ждать здесь?",
+   "opts": [
+    "бу́дет",
+    "бу́ду",
+    "бу́дем",
+    "бу́дешь"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ты bilan бу́дешь."
+  },
+  {
+   "q": "“Ertaga uyda bo'laman” qanday bo'ladi?",
+   "opts": [
+    "За́втра я бу́ду до́ма.",
+    "За́втра я есть до́ма.",
+    "За́втра я был до́ма.",
+    "За́втра я бу́дет до́ма."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Kelajakda “bo'laman” = бу́ду."
+  },
+  {
+   "q": "За́втра у меня́ ___ встре́ча.",
+   "opts": [
+    "бу́ду",
+    "была́",
+    "бу́дет",
+    "бу́дут"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Bo'ladigan narsa встре́ча, u bitta: бу́дет."
+  },
+  {
+   "q": "На сле́дующей неде́ле у нас ___ го́сти.",
+   "opts": [
+    "бу́дем",
+    "бу́дет",
+    "бу́дут",
+    "бы́ли"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Го́сти ko'plik: бу́дут."
+  },
+  {
+   "q": "“Ertaga vaqtim bo'lmaydi” qanday bo'ladi?",
+   "opts": [
+    "За́втра у меня́ не бу́ду вре́мени.",
+    "За́втра у меня́ не бу́дет вре́мени.",
+    "За́втра у меня́ нет бу́дет вре́мени.",
+    "За́втра я не бу́ду вре́мени."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Нет вре́мени → не бу́дет вре́мени."
+  },
+  {
+   "q": "Do'stingiz telefonda Я ско́ро бу́ду dedi. Bu nima degani?",
+   "opts": [
+    "Tez orada qo'ng'iroq qilaman",
+    "Tez gapiraman",
+    "Bugun bora olmayman",
+    "Tez orada yetib boraman"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Fe'lsiz бу́ду = bo'laman, yetib boraman."
+  },
+  {
+   "q": "За́втра я бу́ду ___ весь день.",
+   "opts": [
+    "звони́ть",
+    "позвони́ть",
+    "звоню́",
+    "звони́л"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Бу́ду bilan звони́ть: ish davom etadi."
+  },
+  {
+   "q": "Qaysi gap to'g'ri?",
+   "opts": [
+    "Я бу́ду сде́лать отчёт.",
+    "Я бу́ду отдыха́ть.",
+    "Я бу́ду посмотре́ть фильм.",
+    "Я бу́ду позвони́ть ве́чером."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Сде́лать, посмотре́ть, позвони́ть бу́ду bilan kelmaydi."
+  },
+  {
+   "q": "“Kechqurun ishlamayman” qanday bo'ladi?",
+   "opts": [
+    "Ве́чером я не бу́ду рабо́таю.",
+    "Ве́чером я нет бу́ду рабо́тать.",
+    "Ве́чером я не бу́ду рабо́тать.",
+    "Ве́чером я бу́ду не рабо́таю."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Не, keyin бу́ду, keyin -ть."
+  },
+  {
+   "q": "Do'stingizga (“sen”) choy taklif qiling.",
+   "opts": [
+    "Бу́дешь чай?",
+    "Бу́дете чай?",
+    "Я бу́ду чай.",
+    "Ты бу́дет чай?"
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Ты bilan бу́дешь, пить shart emas."
+  },
+  {
+   "q": "Olga qahva taklif qildi. Muloyim rad eting.",
+   "opts": [
+    "Не бу́ду!",
+    "Спаси́бо, бу́ду.",
+    "Я не бу́дет.",
+    "Спаси́бо, не бу́ду."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Спаси́бо radni yumshatadi."
+  },
+  {
+   "q": "“Bir soatdan keyin” qanday bo'ladi?",
+   "opts": [
+    "час че́рез",
+    "че́рез час",
+    "ка́ждый час",
+    "весь час"
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "Че́рез vaqtdan oldin turadi."
+  },
+  {
+   "q": "Вчера́ О́льга ___ отчёт.",
+   "opts": [
+    "писа́л",
+    "писа́ли",
+    "писа́ла",
+    "бу́дет писа́ть"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Kecha, ayol kishi: -ла."
+  },
+  {
+   "q": "“Kecha biz uyda edik” qanday bo'ladi?",
+   "opts": [
+    "Вчера́ мы бы́ли до́ма.",
+    "Вчера́ мы бу́дем до́ма.",
+    "Вчера́ мы был до́ма.",
+    "Вчера́ мы есть до́ма."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Kecha, ko'pchilik: бы́ли."
+  },
+  {
+   "q": "Вчера́ Тиму́р ___ до́ма.",
+   "opts": [
+    "рабо́тала",
+    "бу́дет рабо́тать",
+    "рабо́тать",
+    "рабо́тал"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Kecha, erkak kishi: -л."
+  }
+ ]
+}
