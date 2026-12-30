@@ -1,0 +1,1692 @@
+{
+ "id": "1.2",
+ "level": "1-bosqich",
+ "title": "Меня́ зову́т Руста́м. Я анали́тик",
+ "uz": "Men kimman: ism, kasb, qayerdanman",
+ "minutes": 45,
+ "goals": [
+  "Ismingizni aytasiz va suhbatdoshning ismini so'raysiz",
+  "Kasbingiz va qayerdanligingizni bitta qisqa gap bilan aytasiz",
+  "Boshqa odam haqida ham aytasiz: ismi nima, kim bo'lib ishlaydi"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz o'zingizni tanishtirasiz: ism, kasb, shahar. Suhbatdoshdan ham shularni so'raysiz va boshqa odam haqida qisqa aytib bera olasiz.",
+  "warm": [
+   {
+    "uz": "Xayrli kun! Ishlaringiz qalay?",
+    "ru": "До́брый день! Как у вас дела́?"
+   },
+   {
+    "uz": "Yaxshi, rahmat. Senda-chi?",
+    "ru": "Хорошо́, спаси́бо. А у тебя́?"
+   },
+   {
+    "uz": "Kechirasiz, tushunmayapman.",
+    "ru": "Извини́те, я не понима́ю."
+   },
+   {
+    "uz": "Yana bir marta, iltimos. Sekinroq.",
+    "ru": "Ещё раз, пожа́луйста. Ме́дленнее."
+   },
+   {
+    "uz": "Xayr! Kuningiz yaxshi o'tsin!",
+    "ru": "До свида́ния! Хоро́шего дня!"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Ism: Меня́ зову́т ...",
+    "blocks": [
+     {
+      "p": "Ruslar tanishganda “ismim Rustam” emas, “meni Rustam deb chaqirishadi” deydi: Меня́ зову́т Руста́м. Shuning uchun gap я (men) bilan emas, меня́ (meni) bilan boshlanadi. Зову́т o'zgarmaydi, kim haqida gapirsangiz, faqat birinchi so'z almashadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Как вас зову́т?",
+         "Ismingiz nima? (вы)"
+        ],
+        [
+         "Как тебя́ зову́т?",
+         "Isming nima? (ты)"
+        ],
+        [
+         "Меня́ зову́т Руста́м.",
+         "Ismim Rustam."
+        ],
+        [
+         "Его́ зову́т Тиму́р.",
+         "Uning ismi Timur. (erkak)"
+        ],
+        [
+         "Её зову́т О́льга.",
+         "Uning ismi Olga. (ayol)"
+        ],
+        [
+         "О́чень прия́тно!",
+         "Tanishganimdan xursandman!"
+        ],
+        [
+         "Мне то́же о́чень прия́тно!",
+         "Men ham juda xursandman!"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Его́ “yivó”, её “yiyó” deb o'qiladi. Do'stona tanishuvda qisqasi ham bo'ladi: Я Руста́м. Ismni eshitgach, О́чень прия́тно! deng, jim qolsangiz, sovuq ko'rinadi."
+     },
+     {
+      "daftar": "Как вас зову́т? → Меня́ зову́т ... О́чень прия́тно!"
+     }
+    ]
+   },
+   {
+    "title": "Я, ты, он, она́: kim haqida",
+    "blocks": [
+     {
+      "p": "O'zbekcha “u” odam haqida bo'lsa, ruschada ikkiga bo'linadi: erkak он, ayol она́. Bir necha kishi они́, bunda erkak-ayol farqi yo'q."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "men",
+         "Я студе́нт."
+        ],
+        [
+         "ты",
+         "sen",
+         "А ты?"
+        ],
+        [
+         "он",
+         "u (erkak)",
+         "Он води́тель."
+        ],
+        [
+         "она́",
+         "u (ayol)",
+         "Она́ врач."
+        ],
+        [
+         "мы",
+         "biz",
+         "Мы из Ташке́нта."
+        ],
+        [
+         "вы",
+         "siz",
+         "А вы?"
+        ],
+        [
+         "они́",
+         "ular",
+         "Они́ из Самарка́нда."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Вы ikki joyda kerak: bitta odamga hurmat bilan va bir necha odamga birdan. Ikki do'stingizga ham вы deysiz, garchi har biri bilan “sen”da bo'lsangiz ham. Tanishuvda bittasini tanlab, oxirigacha ushlang: вы bilan вас, ты bilan тебя́."
+     },
+     {
+      "daftar": "он = erkak, она́ = ayol | вы → вас, ты → тебя́"
+     }
+    ]
+   },
+   {
+    "title": "Men analitikman: -man qayerda?",
+    "blocks": [
+     {
+      "p": "Ruschada “-man, -san, -miz” yo'q va o'rniga hech narsa qo'yilmaydi. Я va kasbni yonma-yon ayting, gap tayyor. Есть “bor” degani, uni bu yerga qo'shmang."
+     },
+     {
+      "table": {
+       "head": [
+        "O'zbekcha",
+        "Ruscha"
+       ],
+       "rows": [
+        [
+         "Men analitikman.",
+         "Я анали́тик."
+        ],
+        [
+         "Sen dasturchisan.",
+         "Ты программи́ст."
+        ],
+        [
+         "U haydovchi. (erkak)",
+         "Он води́тель."
+        ],
+        [
+         "U shifokor. (ayol)",
+         "Она́ врач."
+        ],
+        [
+         "Siz direktorsiz.",
+         "Вы дире́ктор."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "O'zbekchada “analitikman” desangiz, kimligi -man dan bilinadi. Ruschada buni faqat я bildiradi, shuning uchun uni tashlab ketmang. Savolga qisqa javobda esa kasbning o'zi yetadi: Анали́тик."
+     },
+     {
+      "daftar": "Я + kasb: Я анали́тик. (есть yo'q)"
+     }
+    ]
+   },
+   {
+    "title": "Kasblar: erkak va ayol",
+    "blocks": [
+     {
+      "p": "Ayol haqida gapirganda ba'zi kasblarga -ка yoki -ница qo'shiladi. Quyidagi o'ntadan faqat ikkitasi shunday, qolgani ayol uchun ham o'zgarmaydi: Она́ врач, Она́ дире́ктор."
+     },
+     {
+      "table": {
+       "head": [
+        "Erkak",
+        "Ayol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "студе́нт",
+         "студе́нт{ка}",
+         "talaba"
+        ],
+        [
+         "учи́тель",
+         "учи́тель{ница}",
+         "o'qituvchi"
+        ],
+        [
+         "врач",
+         "врач",
+         "shifokor"
+        ],
+        [
+         "води́тель",
+         "води́тель",
+         "haydovchi"
+        ],
+        [
+         "анали́тик",
+         "анали́тик",
+         "analitik"
+        ],
+        [
+         "инжене́р",
+         "инжене́р",
+         "muhandis"
+        ],
+        [
+         "программи́ст",
+         "программи́ст",
+         "dasturchi"
+        ],
+        [
+         "ме́неджер",
+         "ме́неджер",
+         "menejer"
+        ],
+        [
+         "бухга́лтер",
+         "бухга́лтер",
+         "buxgalter"
+        ],
+        [
+         "дире́ктор",
+         "дире́ктор",
+         "direktor"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Yangi kasb eshitsangiz, ayol shakli bor-yo'qligini ham so'rab oling. Ikkilansangiz, erkak shaklini ayting: Она́ учи́тель ham to'g'ri. Врачи́ха, дире́кторша kabi so'zlarni eshitasiz, lekin ular hurmatsiz, o'zingiz aytmang."
+     },
+     {
+      "daftar": "студе́нт → студе́нт{ка}, учи́тель → учи́тель{ница} | Она́ врач"
+     }
+    ]
+   },
+   {
+    "title": "Kasb va shahar: suhbatni davom ettirish",
+    "blocks": [
+     {
+      "p": "Bu savollarni tayyor holda yodlang. Кем вы рабо́таете? so'zma-so'z “kim bo'lib ishlaysiz?” degani. Кто вы? esa “o'zingiz kimsiz?” kabi qo'pol eshitiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Кем вы рабо́таете?",
+         "Kasbingiz nima? (вы)"
+        ],
+        [
+         "Кем ты рабо́таешь?",
+         "Kasbing nima? (ты)"
+        ],
+        [
+         "Кем она́ рабо́тает?",
+         "Uning kasbi nima? (ayol)"
+        ],
+        [
+         "Отку́да вы? Отку́да ты?",
+         "Qayerdansiz? Qayerdansan?"
+        ],
+        [
+         "Я из Ташке́нта.",
+         "Toshkentdanman."
+        ],
+        [
+         "Я из Самарка́нда.",
+         "Samarqanddanman."
+        ],
+        [
+         "Я анали́тик. А вы? А ты?",
+         "Men analitikman. Siz-chi? Sen-chi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Siz-chi?” savolga qarab o'zgaradi, chunki savoldagi so'z qaytariladi: Как у вас дела́? bo'lsa, А у вас?, Как вас зову́т? bo'lsa, А вас?, kasb va shahar haqida bo'lsa, А вы?"
+     },
+     {
+      "daftar": "Кем вы рабо́таете? → Я анали́тик. А вы?"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Как тебя́ зову́т?",
+        "uz": "Salom! Isming nima?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Меня́ зову́т Руста́м. А тебя́?",
+        "uz": "Salom! Ismim Rustam. Seniki-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Я Са́ша. О́чень прия́тно! Отку́да ты?",
+        "uz": "Men Sashaman. Tanishganimdan xursandman! Qayerdansan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я из Ташке́нта. А ты?",
+        "uz": "Toshkentdanman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Я из Москвы́. Кем ты рабо́таешь?",
+        "uz": "Moskvadanman. Kasbing nima?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я анали́тик. А ты?",
+        "uz": "Men analitikman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А я программи́ст.",
+        "uz": "Men esa dasturchiman."
+       }
+      ],
+      "title": "Mehmonda, tengdosh bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Приве́т! Как дела́?",
+        "uz": "Salom! Ishlar qalay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Норма́льно! Извини́, как её зову́т?",
+        "uz": "Joyida! Kechir, uning ismi nima?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Её зову́т О́льга.",
+        "uz": "Uning ismi Olga."
+       },
+       {
+        "who": "Siz",
+        "ru": "А кем она́ рабо́тает?",
+        "uz": "Kasbi nima?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Она́ бухга́лтер. Она́ из Самарка́нда.",
+        "uz": "U buxgalter. U Samarqanddan."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно, спаси́бо!",
+        "uz": "Tushunarli, rahmat!"
+       }
+      ],
+      "title": "Ofisda, yangi xodim haqida"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "До́брый день! Меня́ зову́т Руста́м. А вас?",
+        "uz": "Xayrli kun! Ismim Rustam. Sizniki-chi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "До́брый день! Меня́ зову́т О́льга.",
+        "uz": "Xayrli kun! Ismim Olga."
+       },
+       {
+        "who": "Siz",
+        "ru": "О́чень прия́тно, О́льга!",
+        "uz": "Tanishganimdan xursandman, Olga!"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Мне то́же о́чень прия́тно! Кем вы рабо́таете?",
+        "uz": "Men ham juda xursandman! Kasbingiz nima?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я анали́тик. А вы?",
+        "uz": "Men analitikman. Siz-chi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Я бухга́лтер. Хоро́шего дня!",
+        "uz": "Men buxgalterman. Kuningiz yaxshi o'tsin!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Спаси́бо! До встре́чи!",
+        "uz": "Rahmat! Ko'rishguncha!"
+       }
+      ],
+      "title": "Yangi xodim bilan tanishuv"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Deyarli hammasi o'zbekchadan so'zma-so'z o'girishdan chiqadi. To'g'risini ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я есть анали́тик.",
+         "Я анали́тик.",
+         "есть “bor” degani, bu yerda ortiqcha"
+        ],
+        [
+         "Моё и́мя Руста́м.",
+         "Меня́ зову́т Руста́м.",
+         "tushunishadi, lekin suhbatda bunday tanishilmaydi"
+        ],
+        [
+         "Как ва́ше и́мя?",
+         "Как вас зову́т?",
+         "anketa uslubi, jonli suhbatda вас зову́т"
+        ],
+        [
+         "Он зову́т Тиму́р.",
+         "Его́ зову́т Тиму́р.",
+         "“uni chaqirishadi”: он emas, его́"
+        ],
+        [
+         "Здра́вствуйте! Как тебя́ зову́т?",
+         "Здра́вствуйте! Как вас зову́т?",
+         "“siz” va “sen” aralashgan"
+        ],
+        [
+         "Кто вы?",
+         "Кем вы рабо́таете?",
+         "kasb so'ralganda Кто вы? qo'pol"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Tanishuv",
+  "U, biz, ular va kasblar",
+  "Ofisdagi kasblar"
+ ],
+ "words": [
+  {
+   "ru": "меня́ зову́т",
+   "uz": "ismim ...",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Меня́ зову́т Руста́м.",
+    "uz": "Ismim Rustam."
+   }
+  },
+  {
+   "ru": "как вас зову́т",
+   "uz": "ismingiz nima",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, как вас зову́т?",
+    "uz": "Kechirasiz, ismingiz nima?"
+   }
+  },
+  {
+   "ru": "о́чень прия́тно",
+   "uz": "tanishganimdan xursandman",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "О́чень прия́тно, О́льга!",
+    "uz": "Tanishganimdan xursandman, Olga!"
+   }
+  },
+  {
+   "ru": "кем вы рабо́таете",
+   "uz": "kasbingiz nima",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "О́льга, кем вы рабо́таете?",
+    "uz": "Olga, kasbingiz nima?"
+   }
+  },
+  {
+   "ru": "отку́да вы",
+   "uz": "qayerdansiz",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я из Ташке́нта. Отку́да вы?",
+    "uz": "Toshkentdanman. Siz qayerdansiz?"
+   }
+  },
+  {
+   "ru": "я из Ташке́нта",
+   "uz": "toshkentdanman",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я из Ташке́нта. А вы?",
+    "uz": "Toshkentdanman. Siz-chi?"
+   }
+  },
+  {
+   "ru": "он",
+   "uz": "u (erkak)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Он из Самарка́нда.",
+    "uz": "U Samarqanddan."
+   }
+  },
+  {
+   "ru": "она́",
+   "uz": "u (ayol)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Она́ из Москвы́.",
+    "uz": "U Moskvadan."
+   }
+  },
+  {
+   "ru": "мы",
+   "uz": "biz",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мы из Ташке́нта.",
+    "uz": "Biz Toshkentdanmiz."
+   }
+  },
+  {
+   "ru": "они́",
+   "uz": "ular",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Они́ из Самарка́нда.",
+    "uz": "Ular Samarqanddan."
+   }
+  },
+  {
+   "ru": "врач",
+   "uz": "shifokor",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Она́ врач.",
+    "uz": "U shifokor."
+   }
+  },
+  {
+   "ru": "учи́тель",
+   "uz": "o'qituvchi",
+   "g": "-",
+   "form": "учи́тель{ница}",
+   "set": 2,
+   "ex": {
+    "ru": "Она́ учи́тельница.",
+    "uz": "U o'qituvchi."
+   }
+  },
+  {
+   "ru": "студе́нт",
+   "uz": "talaba",
+   "g": "-",
+   "form": "студе́нт{ка}",
+   "set": 2,
+   "ex": {
+    "ru": "Я студе́нтка. А ты?",
+    "uz": "Men talabaman. Sen-chi?"
+   }
+  },
+  {
+   "ru": "води́тель",
+   "uz": "haydovchi",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Он води́тель. Он из Ташке́нта.",
+    "uz": "U haydovchi. U Toshkentdan."
+   }
+  },
+  {
+   "ru": "анали́тик",
+   "uz": "analitik",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я анали́тик.",
+    "uz": "Men analitikman."
+   }
+  },
+  {
+   "ru": "программи́ст",
+   "uz": "dasturchi",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Его́ зову́т Са́ша, он программи́ст.",
+    "uz": "Uning ismi Sasha, u dasturchi."
+   }
+  },
+  {
+   "ru": "инжене́р",
+   "uz": "muhandis",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Его́ зову́т Тиму́р, он инжене́р.",
+    "uz": "Uning ismi Timur, u muhandis."
+   }
+  },
+  {
+   "ru": "бухга́лтер",
+   "uz": "buxgalter",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Её зову́т О́льга, она́ бухга́лтер.",
+    "uz": "Uning ismi Olga, u buxgalter."
+   }
+  },
+  {
+   "ru": "ме́неджер",
+   "uz": "menejer",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я ме́неджер. А вы?",
+    "uz": "Men menejerman. Siz-chi?"
+   }
+  },
+  {
+   "ru": "дире́ктор",
+   "uz": "direktor",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Она́ дире́ктор.",
+    "uz": "U direktor. (ayol)"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'z yoki gap",
+   "desc": "Kim haqida va kim bilan gaplashyapsiz? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Mijozning ismini so'rayapsiz: Как ___ зову́т?",
+     "opts": [
+      "тебя́",
+      "вас",
+      "вы"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Mijoz = вы, bu savolda вы o'rniga вас turadi."
+    },
+    {
+     "q": "“Men muhandisman” ruschada qanday bo'ladi?",
+     "opts": [
+      "Я есть инжене́р.",
+      "Меня́ инжене́р.",
+      "Я инжене́р."
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Я + kasb, orasiga hech narsa qo'shilmaydi."
+    },
+    {
+     "q": "Opangiz haqida gapiryapsiz: ___ врач.",
+     "opts": [
+      "Она́",
+      "Он",
+      "Они́"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Ayol = она́. Врач so'zi o'zgarmaydi."
+    },
+    {
+     "q": "Hamkasbingiz haqida gapiryapsiz: ___ зову́т Тиму́р.",
+     "opts": [
+      "Он",
+      "Её",
+      "Его́"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "“Uni Timur deb chaqirishadi”: erkak bo'lsa, его́."
+    },
+    {
+     "q": "Hamkasb: Меня́ зову́т О́льга. Siz: ___",
+     "opts": [
+      "О́чень прия́тно!",
+      "Не́ за что!",
+      "Норма́льно!"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "Ism aytilgach: О́чень прия́тно!"
+    },
+    {
+     "q": "Mijozning kasbini so'rayapsiz: ___",
+     "opts": [
+      "Кто вы?",
+      "Кем вы рабо́таете?",
+      "Отку́да вы?"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Кто вы? qo'pol, Отку́да вы? esa “qayerdansiz?” degani."
+    },
+    {
+     "q": "Hamkasb: Отку́да вы? Siz: Я из Ташке́нта. ___",
+     "opts": [
+      "А вас?",
+      "А у вас?",
+      "А вы?"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Savoldagi вы qaytariladi: А вы?"
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Как теб___ зову́т?",
+     "uz": "Isming nima?",
+     "a": "я",
+     "full": "Как тебя́ зову́т?",
+     "th": 0,
+     "why": "“Sen” bilan: тебя́."
+    },
+    {
+     "q": "Она́ студе́нт___.",
+     "uz": "U talaba. (ayol)",
+     "a": "ка",
+     "full": "Она́ студе́нтка.",
+     "th": 3,
+     "why": "Ayol bo'lsa: студе́нтка."
+    },
+    {
+     "q": "Она́ учи́тель___.",
+     "uz": "U o'qituvchi. (ayol)",
+     "a": "ница",
+     "full": "Она́ учи́тельница.",
+     "th": 3,
+     "why": "Ayol bo'lsa: учи́тельница."
+    },
+    {
+     "q": "Его́ зов___ Тиму́р.",
+     "uz": "Uning ismi Timur.",
+     "a": "ут",
+     "full": "Его́ зову́т Тиму́р.",
+     "th": 0,
+     "why": "Зову́т hamma uchun bir xil."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Ismim Rustam. Sizniki-chi?",
+     "a": "Меня́ зову́т Руста́м. А вас?",
+     "alt": [
+      "Зову́т меня́ Руста́м. А вас?"
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 0,
+     "why": "“Meni ... deb chaqirishadi”: меня́. Savol qaytarilganda А вас?"
+    },
+    {
+     "uz": "Kasbingiz nima?",
+     "a": "Кем вы рабо́таете?",
+     "alt": [
+      "Вы кем рабо́таете?",
+      "Кем рабо́таете вы?"
+     ],
+     "extra": [
+      "кто"
+     ],
+     "th": 4,
+     "why": "Tayyor savol: Кем вы рабо́таете?"
+    },
+    {
+     "uz": "Men dasturchiman. Sen-chi?",
+     "a": "Я программи́ст. А ты?",
+     "alt": [
+      "Программи́ст я. А ты?"
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 2,
+     "why": "Есть qo'shilmaydi: Я программи́ст."
+    },
+    {
+     "uz": "Uning ismi Timur. U muhandis.",
+     "a": "Его́ зову́т Тиму́р. Он инжене́р.",
+     "alt": [
+      "Зову́т его́ Тиму́р. Он инжене́р."
+     ],
+     "extra": [
+      "она́"
+     ],
+     "th": 0,
+     "why": "Ism bilan его́, kasb bilan он."
+    },
+    {
+     "uz": "Men ham tanishganimdan juda xursandman!",
+     "a": "Мне то́же о́чень прия́тно!",
+     "alt": [
+      "Мне о́чень прия́тно то́же!"
+     ],
+     "extra": [
+      "меня́"
+     ],
+     "th": 0,
+     "why": "Tayyor javob: Мне то́же о́чень прия́тно!"
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "До́брый день! Как вас зову́т?",
+     "uz": "Xayrli kun! Ismingiz nima?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Я из Ташке́нта. А вы?",
+     "uz": "Toshkentdanman. Siz-chi?",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Её зову́т О́льга. Она́ бухга́лтер.",
+     "uz": "Uning ismi Olga. U buxgalter.",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "О́чень прия́тно! Кем ты рабо́таешь?",
+     "uz": "Tanishganimdan xursandman! Kasbing nima?",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Ismim Rustam. Seniki-chi?",
+     "a": "Меня́ зову́т Руста́м. А тебя́?",
+     "alt": [
+      "Меня́ зову́т Руста́м. А как тебя́ зову́т?",
+      "Меня́ зову́т Руста́м. Как тебя́ зову́т?",
+      "Я Руста́м. А тебя́ как зову́т?",
+      "Меня́ зову́т Руста́м. А тебя́ как зову́т?",
+      "Я Руста́м. А как тебя́ зову́т?",
+      "Я Руста́м. Как тебя́ зову́т?",
+      "Я Руста́м. А ты?"
+     ],
+     "th": 0,
+     "why": "“Sen” bilan: А тебя́? “Siz” bo'lsa, А вас?"
+    },
+    {
+     "uz": "Kechirasiz, ismingiz nima?",
+     "a": "Извини́те, как вас зову́т?",
+     "alt": [
+      "Извини́те, а как вас зову́т?",
+      "Извини́те, вас как зову́т?",
+      "Извини́те, пожа́луйста, как вас зову́т?",
+      "Прости́те, как вас зову́т?"
+     ],
+     "th": 0,
+     "why": "Suhbatda shunday so'raladi. Как ва́ше и́мя? anketaga o'xshaydi."
+    },
+    {
+     "uz": "Kasbing nima? (do'stingizga)",
+     "a": "Кем ты рабо́таешь?",
+     "alt": [
+      "А кем ты рабо́таешь?",
+      "Ты кем рабо́таешь?",
+      "А ты кем рабо́таешь?",
+      "Кем рабо́таешь?",
+      "Кто ты по профе́ссии?",
+      "Ты кто по профе́ссии?"
+     ],
+     "th": 4,
+     "why": "“Sen” bilan: ты рабо́таешь, “siz” bilan: вы рабо́таете."
+    },
+    {
+     "uz": "U shifokor. (opangiz haqida)",
+     "a": "Она́ врач.",
+     "alt": [
+      "Она́ до́ктор.",
+      "Она́ рабо́тает врачо́м."
+     ],
+     "th": 3,
+     "why": "Она́ врач: kasb o'zgarmaydi, “-dir” ham kerak emas."
+    },
+    {
+     "uz": "Men menejerman. Men Toshkentdanman.",
+     "a": "Я ме́неджер. Я из Ташке́нта.",
+     "alt": [
+      "Я ме́неджер из Ташке́нта.",
+      "Я ме́неджер, и я из Ташке́нта.",
+      "Я из Ташке́нта. Я ме́неджер.",
+      "Я рабо́таю ме́неджером. Я из Ташке́нта."
+     ],
+     "th": 4,
+     "why": "Ikkalasida ham -man o'rniga faqat я turadi."
+    },
+    {
+     "uz": "Men o'qituvchiman. Siz-chi?",
+     "a": "Я учи́тель. А вы?",
+     "alt": [
+      "Я учи́тельница. А вы?",
+      "Я преподава́тель. А вы?",
+      "Я учи́тель. А кем вы рабо́таете?",
+      "Я учи́тельница. А кем вы рабо́таете?",
+      "Я рабо́таю учи́телем. А вы?",
+      "Я рабо́таю учи́тельницей. А вы?"
+     ],
+     "th": 3,
+     "why": "Ayol bo'lsangiz: Я учи́тельница. Kasbdan keyin savol: А вы?"
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Меня́ зову́т Руста́м.",
+     "uz": "Ismim Rustam.",
+     "add": "ismni ayting",
+     "alt": [
+      "Я Руста́м."
+     ]
+    },
+    {
+     "ru": "Меня́ зову́т Руста́м. Я анали́тик.",
+     "uz": "Ismim Rustam. Men analitikman.",
+     "add": "kasb nima?",
+     "alt": [
+      "Я Руста́м. Я анали́тик."
+     ]
+    },
+    {
+     "ru": "Меня́ зову́т Руста́м. Я анали́тик. Я из Ташке́нта.",
+     "uz": "Ismim Rustam. Men analitikman. Toshkentdanman.",
+     "add": "qayerdan?",
+     "alt": [
+      "Меня́ зову́т Руста́м. Я анали́тик из Ташке́нта.",
+      "Меня́ зову́т Руста́м. Я из Ташке́нта. Я анали́тик.",
+      "Я Руста́м. Я анали́тик. Я из Ташке́нта."
+     ]
+    },
+    {
+     "ru": "Меня́ зову́т Руста́м. Я анали́тик. Я из Ташке́нта. А вы?",
+     "uz": "Ismim Rustam. Men analitikman. Toshkentdanman. Siz-chi?",
+     "add": "savolni qaytaring (siz)",
+     "alt": [
+      "Меня́ зову́т Руста́м. Я анали́тик из Ташке́нта. А вы?",
+      "Меня́ зову́т Руста́м. Я из Ташке́нта. Я анали́тик. А вы?",
+      "Я Руста́м. Я анали́тик. Я из Ташке́нта. А вы?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "О́чень прия́тно!",
+     "uz": "Tanishganimdan xursandman!",
+     "add": "ism aytilgach",
+     "alt": []
+    },
+    {
+     "ru": "О́чень прия́тно, О́льга!",
+     "uz": "Tanishganimdan xursandman, Olga!",
+     "add": "ismini ham ayting",
+     "alt": [
+      "О́льга, о́чень прия́тно!"
+     ]
+    },
+    {
+     "ru": "Мне то́же о́чень прия́тно, О́льга!",
+     "uz": "Men ham juda xursandman, Olga!",
+     "add": "“men ham” (мне то́же)",
+     "alt": [
+      "О́льга, мне то́же о́чень прия́тно!",
+      "Мне о́чень прия́тно то́же, О́льга!"
+     ]
+    },
+    {
+     "ru": "Мне то́же о́чень прия́тно, О́льга! Кем вы рабо́таете?",
+     "uz": "Men ham juda xursandman, Olga! Kasbingiz nima?",
+     "add": "kasbini so'rang (siz)",
+     "alt": [
+      "О́льга, мне то́же о́чень прия́тно! Кем вы рабо́таете?",
+      "Мне то́же о́чень прия́тно, О́льга! А кем вы рабо́таете?",
+      "Мне то́же о́чень прия́тно! О́льга, а кем вы рабо́таете?",
+      "Мне то́же о́чень прия́тно, О́льга! Вы кем рабо́таете?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как вас зову́т?",
+   "uz": "Ismingiz nima? O'z ismingizni ayting.",
+   "frame": "Меня́ зову́т ___.",
+   "hints": [
+    "Руста́м",
+    "Мали́ка",
+    "Дилшо́д"
+   ],
+   "must": [
+    "зовут"
+   ]
+  },
+  {
+   "ask": "Кем вы рабо́таете?",
+   "uz": "Kasbingizni ayting va savolni qaytaring.",
+   "frame": "Я ___. А вы?",
+   "hints": [
+    "анали́тик",
+    "программи́ст",
+    "инжене́р",
+    "студе́нт",
+    "студе́нтка",
+    "учи́тельница"
+   ],
+   "must": [
+    "я",
+    "вы"
+   ]
+  },
+  {
+   "ask": "Отку́да вы?",
+   "uz": "Qayerdansiz?",
+   "frame": "Я из ___.",
+   "hints": [
+    "Ташке́нта",
+    "Самарка́нда",
+    "Бухары́",
+    "Ферганы́"
+   ],
+   "must": [
+    "из"
+   ]
+  },
+  {
+   "ask": "Кем она́ рабо́тает?",
+   "uz": "O'zingiz taniydigan bir ayol haqida ayting: kasbi nima?",
+   "frame": "Она́ ___.",
+   "hints": [
+    "врач",
+    "учи́тельница",
+    "студе́нтка",
+    "бухга́лтер"
+   ],
+   "must": [
+    "она"
+   ]
+  },
+  {
+   "ask": "О́чень прия́тно!",
+   "uz": "Yangi tanishingiz shunday dedi. Javob bering va kasbini so'rang.",
+   "frame": "___! Кем вы рабо́таете?",
+   "hints": [
+    "Мне то́же о́чень прия́тно",
+    "О́чень прия́тно"
+   ],
+   "must": [
+    "приятно",
+    "работаете"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisda hamkasbingiz Timur bilan gaplashyapsiz, u bilan “sen”dasiz. Xonaga yangi xodim, bir ayol kirdi.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "Тиму́р, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Как дела́?",
+     "botUz": "Salom! Ishlar qalay?",
+     "task": "Yaxshiligini ayting va savolni qaytaring (sen).",
+     "a": "Хорошо́, спаси́бо. А у тебя́?",
+     "alt": [
+      "Приве́т! Хорошо́, спаси́бо. А у тебя́?",
+      "Хорошо́, а у тебя́?",
+      "Норма́льно. А у тебя́?",
+      "Норма́льно, спаси́бо. А у тебя́?",
+      "Отли́чно! А у тебя́?",
+      "Отли́чно, спаси́бо. А у тебя́?",
+      "Всё хорошо́. А у тебя́?",
+      "Всё хорошо́, спаси́бо. А у тебя́?",
+      "Приве́т! Норма́льно. А у тебя́?",
+      "Хорошо́.",
+      "Норма́льно.",
+      "Отли́чно."
+     ],
+     "keys": [
+      "хорошо|нормально|отлично|тебя"
+     ]
+    },
+    {
+     "bot": "То́же ничего́. А вот и но́вая колле́га.",
+     "botUz": "Menda ham yomon emas. Mana, yangi hamkasb ham keldi.",
+     "task": "Uning ismini Timurdan so'rang.",
+     "a": "Как её зову́т?",
+     "alt": [
+      "А как её зову́т?",
+      "Извини́, как её зову́т?",
+      "Её как зову́т?",
+      "А её как зову́т?",
+      "Поня́тно. Как её зову́т?"
+     ],
+     "keys": [
+      "ее"
+     ]
+    },
+    {
+     "bot": "Её зову́т О́льга.",
+     "botUz": "Uning ismi Olga.",
+     "task": "Olganing kasbini so'rang.",
+     "a": "Кем она́ рабо́тает?",
+     "alt": [
+      "А кем она́ рабо́тает?",
+      "Она́ кем рабо́тает?",
+      "А она́ кем рабо́тает?",
+      "Поня́тно. А кем она́ рабо́тает?",
+      "Кто она́ по профе́ссии?",
+      "А кто она́ по профе́ссии?",
+      "Кем рабо́тает О́льга?",
+      "А кем рабо́тает О́льга?",
+      "Кто она́?",
+      "А кто она́?"
+     ],
+     "keys": [
+      "она|ольга"
+     ]
+    },
+    {
+     "bot": "Бухга́лтер. А твой друг Са́ша кем рабо́тает?",
+     "botUz": "Buxgalter. Do'sting Sashaning kasbi nima?",
+     "task": "Sasha dasturchi. Shuni ayting.",
+     "a": "Он программи́ст.",
+     "alt": [
+      "Программи́ст.",
+      "Са́ша программи́ст.",
+      "Са́ша? Он программи́ст.",
+      "Он рабо́тает программи́стом.",
+      "Программи́стом."
+     ],
+     "keys": []
+    },
+    {
+     "bot": "Здо́рово! А отку́да он?",
+     "botUz": "Zo'r! U qayerdan?",
+     "task": "Sasha Moskvadan. Shuni ayting.",
+     "a": "Он из Москвы́.",
+     "alt": [
+      "Из Москвы́.",
+      "Са́ша из Москвы́.",
+      "Он из Москвы́, а я из Ташке́нта."
+     ],
+     "keys": [
+      "москвы"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Извини́, у меня́ встре́ча!",
+     "botUz": "Tushunarli. Kechir, uchrashuvim bor!",
+     "task": "Do'stona xayrlashing.",
+     "a": "Пока́! До за́втра!",
+     "alt": [
+      "Пока́!",
+      "До за́втра!",
+      "Пока́, Тиму́р!",
+      "До встре́чи!",
+      "Пока́, до встре́чи!",
+      "Хорошо́, пока́!",
+      "Ничего́ стра́шного! Пока́!",
+      "Хоро́шего дня!",
+      "Пока́! Хоро́шего дня!"
+     ],
+     "keys": [
+      "пока|завтра|встречи|дня"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Endi Olga bilan o'zingiz tanishasiz. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi. O'z ismingiz, kasbingiz va shahringizni ayting.",
+   "bot": "О́льга, yangi hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! Как вас зову́т?",
+     "botUz": "Xayrli kun! Ismingiz nima?",
+     "task": "Ismingizni ayting va uning ismini so'rang.",
+     "a": "Меня́ зову́т Руста́м. А вас?",
+     "alt": [
+      "До́брый день! Меня́ зову́т Руста́м. А вас?",
+      "Здра́вствуйте! Меня́ зову́т Руста́м. А вас?",
+      "Меня́ зову́т Руста́м.",
+      "Я Руста́м. А вас?",
+      "Я Руста́м.",
+      "Меня́ зову́т Руста́м. А как вас зову́т?",
+      "До́брый день! Меня́ зову́т Руста́м. А как вас зову́т?",
+      "Руста́м. А вас?"
+     ],
+     "keys": [
+      "зовут|рустам"
+     ]
+    },
+    {
+     "bot": "А меня́ О́льга.",
+     "botUz": "Mening ismim Olga.",
+     "task": "Tanishganingizdan xursand ekaningizni ayting.",
+     "a": "О́чень прия́тно!",
+     "alt": [
+      "О́чень прия́тно, О́льга!",
+      "О́чень прия́тно познако́миться!",
+      "Прия́тно познако́миться!",
+      "О́льга, о́чень прия́тно!",
+      "О́чень рад!",
+      "О́чень ра́да!",
+      "Рад знако́мству!",
+      "Ра́да знако́мству!"
+     ],
+     "keys": [
+      "приятно|рад|рада"
+     ]
+    },
+    {
+     "bot": "Мне то́же! Кем вы рабо́таете?",
+     "botUz": "Men ham! Kasbingiz nima?",
+     "task": "Kasbingizni ayting va savolni qaytaring.",
+     "a": "Я программи́ст. А вы?",
+     "alt": [
+      "Я анали́тик. А вы?",
+      "Я программи́ст. А вы?",
+      "Я инжене́р. А вы?",
+      "Я ме́неджер. А вы?",
+      "Я бухга́лтер. А вы?",
+      "Я дире́ктор. А вы?",
+      "Я врач. А вы?",
+      "Я води́тель. А вы?",
+      "Я студе́нт. А вы?",
+      "Я студе́нтка. А вы?",
+      "Я учи́тель. А вы?",
+      "Я учи́тельница. А вы?",
+      "Анали́тик.",
+      "Программи́ст.",
+      "Инжене́р.",
+      "Ме́неджер.",
+      "Бухга́лтер.",
+      "Дире́ктор.",
+      "Врач.",
+      "Води́тель.",
+      "Студе́нт.",
+      "Студе́нтка.",
+      "Учи́тель.",
+      "Учи́тельница.",
+      "Я рабо́таю анали́тиком.",
+      "Я рабо́таю программи́стом.",
+      "Я рабо́таю инжене́ром.",
+      "Я рабо́таю ме́неджером.",
+      "Я рабо́таю бухга́лтером.",
+      "Я рабо́таю дире́ктором.",
+      "Я рабо́таю врачо́м.",
+      "Я рабо́таю води́телем.",
+      "Я рабо́таю учи́телем."
+     ],
+     "keys": [
+      "я|аналитик|программист|инженер|менеджер|бухгалтер|директор|врач|водитель|студент|учитель"
+     ]
+    },
+    {
+     "bot": "Я бухга́лтер. А отку́да вы?",
+     "botUz": "Men buxgalterman. Qayerdansiz?",
+     "task": "Qaysi shahar yoki viloyatdansiz? Ayting.",
+     "a": "Я из Ташке́нта.",
+     "alt": [
+      "Из Ташке́нта.",
+      "Я из Ташке́нта. А вы?",
+      "Я из Самарка́нда.",
+      "Я из Бухары́.",
+      "Я из Ферганы́.",
+      "Я из Андижа́на.",
+      "Я из Наманга́на.",
+      "Я из Навои́.",
+      "Я из Хивы́.",
+      "Я из Нуку́са.",
+      "Я из Карши́.",
+      "Я из Терме́за."
+     ],
+     "keys": [
+      "из"
+     ]
+    },
+    {
+     "bot": "А я из Самарка́нда. Ой, извини́те, телефо́н!",
+     "botUz": "Men esa Samarqanddanman. Voy, kechirasiz, telefon!",
+     "task": "Olgaga qo'ng'iroq bo'ldi. “Siz”da xayrlashing.",
+     "a": "До свида́ния, О́льга!",
+     "alt": [
+      "До свида́ния!",
+      "До свида́ния! Хоро́шего дня!",
+      "Хоро́шего дня!",
+      "До встре́чи!",
+      "До за́втра!",
+      "До за́втра, О́льга!",
+      "Ничего́ стра́шного! До свида́ния!",
+      "Всего́ до́брого!",
+      "Пожа́луйста! До свида́ния!"
+     ],
+     "keys": [
+      "свидания|дня|встречи|завтра|доброго"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi jamoada o'zingizni va bir hamkasbingizni tanishtiring. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va ismingizni ayting",
+   "Kasbingiz va qayerdanligingizni ayting",
+   "Hamkasbingiz haqida ayting: ismi va kasbi",
+   "Suhbatdoshning ismi va kasbini so'rang",
+   "Xursandligingizni bildiring va xayrlashing"
+  ],
+  "model": "До́брый день! Меня́ зову́т Руста́м. Я анали́тик. Я из Ташке́нта. Извини́те, я пло́хо говорю́ по-ру́сски. Его́ зову́т Тиму́р. Он инжене́р. А как вас зову́т? Кем вы рабо́таете? О́чень прия́тно! До встре́чи! Хоро́шего дня!",
+  "modelUz": "Xayrli kun! Ismim Rustam. Men analitikman. Toshkentdanman. Kechirasiz, ruscha yomon gapiraman. Uning ismi Timur. U muhandis. Sizning ismingiz nima? Kasbingiz nima? Tanishganimdan xursandman! Ko'rishguncha! Kuningiz yaxshi o'tsin!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Kasb oldiga есть qo'shmadingizmi? Я анали́тик.",
+   "Ism bilan меня́ va его́, kasb bilan я va он aytdingizmi?",
+   "“Siz” oxirigacha saqlandimi? Как вас зову́т? Кем вы рабо́таете?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Ismim Rustam” ruschada qanday bo'ladi?",
+   "opts": [
+    "Я зову́т Руста́м.",
+    "Меня́ зову́т Руста́м.",
+    "Мне зову́т Руста́м.",
+    "Я есть Руста́м."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "“Meni ... deb chaqirishadi”: Меня́ зову́т."
+  },
+  {
+   "q": "Direktorning ismini so'rayapsiz.",
+   "opts": [
+    "Как вы зову́т?",
+    "Как тебя́ зову́т?",
+    "Как у вас зову́т?",
+    "Как вас зову́т?"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Direktor = вы, bu savolda вас."
+  },
+  {
+   "q": "Tengdoshingiz bilan “sen”dasiz. Ismini so'rang.",
+   "opts": [
+    "Как тебя́ зову́т?",
+    "Как ты зову́т?",
+    "Как вас зову́т?",
+    "Как его́ зову́т?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "“Sen” bilan: тебя́."
+  },
+  {
+   "q": "Yangi xodim haqida gapiryapsiz: ___ зову́т О́льга.",
+   "opts": [
+    "Она́",
+    "Он",
+    "Её",
+    "Его́"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Ayolni ... deb chaqirishadi: её зову́т."
+  },
+  {
+   "q": "Его́ qanday o'qiladi?",
+   "opts": [
+    "yegó",
+    "yivó",
+    "igó",
+    "yigó"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "“г” bu so'zda “v” deb o'qiladi."
+  },
+  {
+   "q": "Suhbatdosh: Меня́ зову́т О́льга. Eng mos javob:",
+   "opts": [
+    "Не́ за что!",
+    "Ничего́ стра́шного!",
+    "О́чень прия́тно!",
+    "Споко́йной но́чи!"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "О́чень прия́тно! = tanishganimdan xursandman."
+  },
+  {
+   "q": "Akangiz haqida gapiryapsiz: ___ води́тель.",
+   "opts": [
+    "Она́",
+    "Мы",
+    "Они́",
+    "Он"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Bitta erkak = он."
+  },
+  {
+   "q": "Ikki do'stingizga birdan gapiryapsiz. Qaysi so'z kerak?",
+   "opts": [
+    "вы",
+    "ты",
+    "они́",
+    "мы"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Bir necha odamga, do'st bo'lsa ham, вы."
+  },
+  {
+   "q": "Ikki hamkasbingiz haqida gapiryapsiz: ___ из Самарка́нда.",
+   "opts": [
+    "Он",
+    "Она́",
+    "Мы",
+    "Они́"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ikki kishi haqida: они́ (ular)."
+  },
+  {
+   "q": "“Men analitikman” ruschada qanday bo'ladi?",
+   "opts": [
+    "Я есть анали́тик.",
+    "Меня́ анали́тик.",
+    "Я анали́тик.",
+    "Я зову́т анали́тик."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Я + kasb, boshqa hech narsa kerak emas."
+  },
+  {
+   "q": "“U dasturchi” (erkak) ruschada qanday bo'ladi?",
+   "opts": [
+    "Он программи́ст.",
+    "Он есть программи́ст.",
+    "Его́ программи́ст.",
+    "Он зову́т программи́ст."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Kasb bilan он, ism bilan его́ зову́т."
+  },
+  {
+   "q": "“Я есть инжене́р.” Bu gapda xato nima?",
+   "opts": [
+    "я o'rniga меня́ kerak",
+    "есть ortiqcha",
+    "инжене́р ga -ка kerak",
+    "oxirida зову́т kerak"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "“-man” tarjima qilinmaydi: Я инжене́р."
+  },
+  {
+   "q": "Singlingiz universitetda o'qiydi. U haqda nima deysiz?",
+   "opts": [
+    "Она́ студе́нтка.",
+    "Он студе́нтка.",
+    "Её студе́нтка.",
+    "Они́ студе́нтка."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Ayol: она́ va студе́нтка."
+  },
+  {
+   "q": "Qaysi kasbning -ница bilan ayol shakli bor?",
+   "opts": [
+    "врач",
+    "инжене́р",
+    "учи́тель",
+    "дире́ктор"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Учи́тель → учи́тельница. Qolgan uchtasi o'zgarmaydi."
+  },
+  {
+   "q": "“U shifokor” (ayol) ruschada qanday bo'ladi?",
+   "opts": [
+    "Она́ вра́чка.",
+    "Она́ вра́чница.",
+    "Её врач.",
+    "Она́ врач."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Врач ayol uchun ham o'zgarmaydi."
+  },
+  {
+   "q": "Mijozning kasbini muloyim so'rang.",
+   "opts": [
+    "Кто вы?",
+    "Кем вы рабо́таете?",
+    "Отку́да вы?",
+    "Кем ты рабо́таешь?"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Кто вы? qo'pol, ты esa mijozga to'g'ri kelmaydi."
+  },
+  {
+   "q": "Do'stingiz kasbingizni so'radi. Javob berib, savolni qaytaring: Я инжене́р. ___",
+   "opts": [
+    "А у тебя́?",
+    "А тебя́?",
+    "А ты?",
+    "А вы?"
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Savol Кем ты рабо́таешь? edi, demak А ты?"
+  },
+  {
+   "q": "Hamkasb ismini aytdi, lekin eshitmay qoldingiz.",
+   "opts": [
+    "Повтори́те, пожа́луйста.",
+    "Споко́йной но́чи.",
+    "Не́ за что.",
+    "Большо́е спаси́бо."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "1.1-dars: Повтори́те = takrorlang."
+  },
+  {
+   "q": "Olga so'radi: Как у вас дела́? Javob berib, savolni qaytaring.",
+   "opts": [
+    "Хорошо́, спаси́бо. А вас?",
+    "Хорошо́, спаси́бо. А вы?",
+    "Хорошо́, спаси́бо. А тебя́?",
+    "Хорошо́, спаси́бо. А у вас?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Savolda у вас bor edi, u qaytariladi: А у вас?"
+  },
+  {
+   "q": "Olga bilan “siz”da tanishdingiz. Endi xayrlashing.",
+   "opts": [
+    "Приве́т!",
+    "Пока́!",
+    "До свида́ния!",
+    "Здра́вствуйте!"
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "1.1-dars: “siz” bilan До свида́ния, “sen” bilan Пока́."
+  }
+ ]
+}

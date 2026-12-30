@@ -1088,7 +1088,7 @@
    "frame": "Э́то ___.",
    "hints": [
     "О́льга. Она́ бухга́лтер",
-    "Тиму́р. Он программи́ст",
+    "Тиму́р. Он инжене́р",
     "Са́ша. Он води́тель"
    ],
    "must": [
@@ -1276,17 +1276,17 @@
      ]
     },
     {
-     "bot": "Э́то Тиму́р. Он программи́ст.",
-     "botUz": "Bu Timur. U dasturchi.",
-     "task": "Sasha-chi? U ham dasturchimi? So'rang.",
-     "a": "А ты? Ты программи́ст?",
+     "bot": "Э́то Тиму́р. Он инжене́р.",
+     "botUz": "Bu Timur. U muhandis.",
+     "task": "Sasha-chi? U ham muhandismi? So'rang.",
+     "a": "А ты? Ты инжене́р?",
      "alt": [
-      "Ты программи́ст?",
-      "А ты программи́ст?",
-      "Ты то́же программи́ст?",
-      "А ты то́же программи́ст?",
+      "Ты инжене́р?",
+      "А ты инжене́р?",
+      "Ты то́же инжене́р?",
+      "А ты то́же инжене́р?",
       "А ты?",
-      "А ты? Ты то́же программи́ст?",
+      "А ты? Ты то́же инжене́р?",
       "А ты кто?",
       "А ты, Са́ша?"
      ],
@@ -1295,8 +1295,8 @@
      ]
     },
     {
-     "bot": "Нет, я не программи́ст. Я ме́неджер!",
-     "botUz": "Yo'q, men dasturchi emasman. Men menejerman!",
+     "bot": "Нет, я не инжене́р. Я программи́ст!",
+     "botUz": "Yo'q, men muhandis emasman. Men dasturchiman!",
      "task": "Tushunganingizni ayting va xayrlashing: ertaga ko'rishasiz.",
      "a": "Поня́тно! До за́втра!",
      "alt": [
@@ -1329,8 +1329,8 @@
    "Bitta narsa nima emasligini va aslida nima ekanini ayting",
    "Hamkasbingizdan savol so'rang: kasbi nima yoki nima ichadi"
   ],
-  "model": "До́брый день! Э́то о́фис. Вот стол, вот компью́тер. А э́то ключ, пожа́луйста. Э́то О́льга. Она́ [не] дире́ктор, она́ бухга́лтер. А э́то Тиму́р. Он программи́ст. Вот окно́. Э́то [не] банк, э́то магази́н. Банк там. А вы? Вы инжене́р и́ли ме́неджер? О́чень прия́тно! Чай и́ли ко́фе?",
-  "modelUz": "Xayrli kun! Bu ofis. Mana stol, mana kompyuter. Bu esa kalit, marhamat. Bu Olga. U direktor emas, u buxgalter. Bu esa Timur. U dasturchi. Mana deraza. Bu bank emas, bu do'kon. Bank u yerda. Siz-chi? Muhandismisiz yoki menejer? Tanishganimdan xursandman! Choymi yoki qahvami?",
+  "model": "До́брый день! Э́то о́фис. Вот стол, вот компью́тер. А э́то ключ, пожа́луйста. Э́то О́льга. Она́ [не] дире́ктор, она́ бухга́лтер. А э́то Тиму́р. Он инжене́р. Вот окно́. Э́то [не] банк, э́то магази́н. Банк там. А вы? Вы программи́ст и́ли ме́неджер? О́чень прия́тно! Чай и́ли ко́фе?",
+  "modelUz": "Xayrli kun! Bu ofis. Mana stol, mana kompyuter. Bu esa kalit, marhamat. Bu Olga. U direktor emas, u buxgalter. Bu esa Timur. U muhandis. Mana deraza. Bu bank emas, bu do'kon. Bank u yerda. Siz-chi? Dasturchimisiz yoki menejer? Tanishganimdan xursandman! Choymi yoki qahvami?",
   "rounds": [
    60,
    45,

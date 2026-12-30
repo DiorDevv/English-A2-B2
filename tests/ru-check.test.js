@@ -136,7 +136,7 @@ describe('check: to\'g\'ri javob rad etilmaydi', () => {
     it('faqat "Меня́ зову́т ..." kutilganda ham "Я Мали́ка" tushunarli, takror esa yo\'q', () => {
       const called = { a: 'Меня́ зову́т Али́.', alt: [], keys: ['меня', 'зовут'], bot: 'Здра́вствуйте! Я Ви́ктор. А как вас зову́т?' };
       for (const x of ['Я Малика', 'Привет, я Дильшод', 'Мурат', 'я али']) expect([x, R.heard(x, called).ok]).toEqual([x, true]);
-      for (const x of ['Я Виктор', 'Здравствуйте! Я Виктор', 'А как вас зовут', 'я врач']) expect([x, R.heard(x, called).ok]).toEqual([x, false]);
+      for (const x of ['Я Виктор', 'Здравствуйте! Я Виктор', 'А как вас зовут', 'я врач', 'я аналитик', 'я бухгалтер', 'я директор']) expect([x, R.heard(x, called).ok]).toEqual([x, false]);
       expect(R.check('Я Малика', called).ok).toBe(false); // yozma to'liq moslik emas, ekranda "Tushunarli" bo'lib chiqadi
     });
     it.each(['Здравствуйте! Я Игорь', 'Здравствуйте', 'А как вас зовут', 'Здравствуйте! Я Игорь. А как вас зовут?', 'я студент', 'я работаю', 'меня зовут', 'я здесь', 'Он Дильшод', 'я родился в Самарканде', 'я каждый день учу слова', 'Извините'])('rad: %s', x => {
