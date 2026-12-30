@@ -1,0 +1,1621 @@
+{
+ "id": "4.2",
+ "level": "4-bosqich",
+ "title": "Мо́жно? Ну́жно. Нельзя́",
+ "uz": "Mumkin, kerak, mumkin emas",
+ "minutes": 45,
+ "goals": [
+  "Kirish, o'tirish, so'rash uchun ruxsat so'raysiz",
+  "Nima qilish kerakligini aytasiz va so'raysiz",
+  "Nima mumkin emasligini aytasiz va muloyim rad etasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz ruxsat so'raysiz (“kirsam maylimi?”), nima qilishingiz kerakligini aytasiz va muloyim rad etasiz. Uchta so'z yetadi: мо́жно, ну́жно, нельзя́.",
+  "warm": [
+   {
+    "uz": "Men ruscha gapirishni xohlayman.",
+    "ru": "Я хочу́ говори́ть по-ру́сски."
+   },
+   {
+    "uz": "Hozir gapira olmayman.",
+    "ru": "Я сейча́с не могу́ говори́ть."
+   },
+   {
+    "uz": "Takrorlay olasizmi, iltimos?",
+    "ru": "Вы мо́жете повтори́ть, пожа́луйста?"
+   },
+   {
+    "uz": "Choy xohlaysizmi?",
+    "ru": "Хоти́те чай?"
+   },
+   {
+    "uz": "Ovqat pishirishni bilasanmi? (do'stingizga)",
+    "ru": "Ты уме́ешь гото́вить?"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Мо́жно: ruxsat so'rash",
+    "blocks": [
+     {
+      "p": "Мо́жно ham “mumkin”, ham “mumkinmi?” degani, farqi faqat ohangda. Undan keyin fe'l lug'atdagi shaklida turadi, xuddi хочу́ va могу́ dan keyingidek. Kim haqida gap ketayotgani aytilmaydi: “kirsam maylimi?” ham, “kirish mumkinmi?” ham Мо́жно войти́? Shuning uchun boshiga я qo'shmang."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Мо́жно войти́?",
+         "Kirsam maylimi?"
+        ],
+        [
+         "Мо́жно спроси́ть?",
+         "So'rasam maylimi?"
+        ],
+        [
+         "Здесь мо́жно сесть?",
+         "Bu yerga o'tirsam bo'ladimi?"
+        ],
+        [
+         "Мо́жно откры́ть окно́?",
+         "Derazani ochsam maylimi?"
+        ],
+        [
+         "Где мо́жно кури́ть?",
+         "Qayerda chekish mumkin?"
+        ],
+        [
+         "Мо́жно ключ?",
+         "Kalitni olsam bo'ladimi?"
+        ],
+        [
+         "Мо́жно ка́ртой?",
+         "Karta bilan to'lasam bo'ladimi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Войти́ -ти bilan tugasa ham, bu lug'atdagi shakl. Oxirgi ikki gapda fe'l yo'q, ular tayyor ibora. Narsani ko'rsatib turib, bitta Мо́жно? desangiz ham tushunishadi."
+     },
+     {
+      "p": "Ruxsat berish uchun shu so'zning o'zi yetadi: Мо́жно. Iliqroq javob: Да, коне́чно (“kanéshna”, albatta). Notanish odamga savolni Извини́те bilan boshlang: Извини́те, мо́жно спроси́ть?"
+     },
+     {
+      "daftar": "Мо́жно войти́? → Да, коне́чно."
+     }
+    ]
+   },
+   {
+    "title": "Нельзя́: mumkin emas",
+    "blocks": [
+     {
+      "p": "“Mumkin emas” ruschada bitta so'z: нельзя́. “Не мо́жно” deyilmaydi. Keyin yana lug'atdagi fe'l keladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Здесь нельзя́ кури́ть.",
+         "Bu yerda chekish mumkin emas."
+        ],
+        [
+         "В ба́нке нельзя́ фотографи́ровать.",
+         "Bankda suratga olish mumkin emas."
+        ],
+        [
+         "Сейча́с нельзя́ звони́ть.",
+         "Hozir qo'ng'iroq qilish mumkin emas."
+        ],
+        [
+         "Почему́ нельзя́?",
+         "Nega mumkin emas?"
+        ],
+        [
+         "К сожале́нию, нельзя́.",
+         "Afsuski, mumkin emas."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Quruq Нельзя́! buyruqdek qattiq eshitiladi. Mijoz yoki hamkasbga oldin К сожале́нию (afsuski) deng, keyin sababini ayting: К сожале́нию, нельзя́. Дире́ктор на встре́че."
+     },
+     {
+      "p": "Taqiqda sizga tanish oddiy fe'llarni oling: нельзя́ звони́ть, нельзя́ говори́ть. Bugungi позвони́ть, войти́, взять kabi so'zlarni hozircha faqat мо́жно va ну́жно bilan ishlating."
+     },
+     {
+      "daftar": "нельзя́ = mumkin emas | Muloyim: К сожале́нию, нельзя́."
+     }
+    ]
+   },
+   {
+    "title": "Ну́жно va на́до: kerak",
+    "blocks": [
+     {
+      "p": "Ikkalasi ham “kerak”, на́до og'zaki nutqda ko'proq. O'zbekchada “ishlash-im kerak” deysiz, ruschada o'sha -im o'rnida мне (menga) turadi: Мне ну́жно рабо́тать. Мне (menga), тебе́ (senga), вам (sizga) ni hozircha tayyor yodlang. Hamma uchun umumiy gap bo'lsa, ular kerak emas: Ну́жно мно́го чита́ть."
+     },
+     {
+      "table": {
+       "head": [
+        "Kimga",
+        "Misol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "menga",
+         "Мне ну́жно позвони́ть.",
+         "Qo'ng'iroq qilishim kerak."
+        ],
+        [
+         "menga",
+         "Мне ну́жно идти́.",
+         "Ketishim kerak."
+        ],
+        [
+         "senga",
+         "Тебе́ на́до отдыха́ть.",
+         "Dam olishing kerak."
+        ],
+        [
+         "sizga",
+         "Вам ну́жно рабо́тать за́втра?",
+         "Ertaga ishlashingiz kerakmi?"
+        ],
+        [
+         "savol",
+         "Что мне ну́жно де́лать?",
+         "Nima qilishim kerak?"
+        ],
+        [
+         "hammaga",
+         "Ну́жно мно́го чита́ть.",
+         "Ko'p o'qish kerak."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Не ну́жно “mumkin emas” emas, “shart emas” degani. Не ну́жно звони́ть: qo'ng'iroq qilmasa ham bo'ladi. Нельзя́ звони́ть: qo'ng'iroq qilish taqiqlangan. Sizga paket yoki yordam taklif qilishsa, muloyim javob: Спаси́бо, не на́до."
+     },
+     {
+      "daftar": "Мне ну́жно + fe'l: Мне ну́жно рабо́тать. | не ну́жно = shart emas"
+     }
+    ]
+   },
+   {
+    "title": "До́лжен, должна́: majburman",
+    "blocks": [
+     {
+      "p": "Bu so'z “kerak” dan kuchliroq: “bu mening vazifam, qilmasam bo'lmaydi”. Oldida мне emas, я turadi, so'zning o'zi esa odamga qarab o'zgaradi. Fe'l yana lug'atdagi shaklida."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "So'z",
+        "Misol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "я, ты, он (erkak)",
+         "до́лжен",
+         "Я до́лжен рабо́тать.",
+         "Ishlashim shart."
+        ],
+        [
+         "я, ты, она́ (ayol)",
+         "должн{а́}",
+         "О́льга должна́ писа́ть отчёт.",
+         "Olga hisobot yozishi shart."
+        ],
+        [
+         "мы, вы, они́",
+         "должн{ы́}",
+         "Мы должны́ говори́ть по-ру́сски.",
+         "Ruscha gapirishimiz shart."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Hamkasb yoki mijozga Вы должны́ desangiz, buyruqdek chiqadi. Yumshog'i: Вам ну́жно позвони́ть в банк. O'zingiz haqingizda esa bemalol ayting: Извини́те, я до́лжен рабо́тать. Kundalik gapda ikkilansangiz, мне ну́жно deng: u erkakka ham, ayolga ham bir xil. O'qilishi: “dólzhin”, “dalzhná”."
+     },
+     {
+      "daftar": "Я до́лжен (erkak), я должна́ (ayol), мы должны́ + fe'l"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Извини́те, О́льга, мо́жно войти́?",
+        "uz": "Kechirasiz, Olga, kirsam maylimi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, коне́чно!",
+        "uz": "Ha, albatta!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Что мне ну́жно де́лать сего́дня?",
+        "uz": "Bugun nima qilishim kerak?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Вам ну́жно позвони́ть в банк. Э́то сро́чно.",
+        "uz": "Bankka qo'ng'iroq qilishingiz kerak. Bu shoshilinch."
+       },
+       {
+        "who": "Siz",
+        "ru": "Хорошо́. Мо́жно закры́ть дверь?",
+        "uz": "Yaxshi. Eshikni yopsam maylimi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, пожа́луйста.",
+        "uz": "Ha, marhamat."
+       }
+      ],
+      "title": "Olganing xonasida"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Здра́вствуйте! Здесь мо́жно сесть?",
+        "uz": "Assalomu alaykum! Bu yerga o'tirsam bo'ladimi?"
+       },
+       {
+        "who": "Официа́нт",
+        "ru": "Да, пожа́луйста.",
+        "uz": "Ha, marhamat."
+       },
+       {
+        "who": "Siz",
+        "ru": "А кури́ть здесь мо́жно?",
+        "uz": "Bu yerda chekish mumkinmi?"
+       },
+       {
+        "who": "Официа́нт",
+        "ru": "К сожале́нию, здесь нельзя́. Мо́жно на у́лице.",
+        "uz": "Afsuski, bu yerda mumkin emas. Ko'chada mumkin."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно. Ко́фе, пожа́луйста. Мо́жно ка́ртой?",
+        "uz": "Tushunarli. Qahva bering, iltimos. Karta bilan to'lasam bo'ladimi?"
+       },
+       {
+        "who": "Официа́нт",
+        "ru": "Да, коне́чно.",
+        "uz": "Ha, albatta."
+       }
+      ],
+      "title": "Kafeda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Ты мо́жешь сейча́с говори́ть?",
+        "uz": "Salom! Hozir gaplasha olasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́, не могу́. Мне ну́жно рабо́тать.",
+        "uz": "Kechir, gaplasha olmayman. Ishlashim kerak."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Ты мно́го рабо́таешь! Тебе́ на́до отдыха́ть.",
+        "uz": "Ko'p ishlaysan! Dam olishing kerak."
+       },
+       {
+        "who": "Siz",
+        "ru": "Зна́ю, но э́то сро́чно.",
+        "uz": "Bilaman, lekin bu shoshilinch."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Поня́тно. А ве́чером мо́жно позвони́ть?",
+        "uz": "Tushunarli. Kechqurun qo'ng'iroq qilsam maylimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, коне́чно! Ве́чером я до́ма.",
+        "uz": "Ha, albatta! Kechqurun uydaman."
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я мо́жно войти́?",
+         "Мо́жно войти́?",
+         "“maylimi?” ning ichida “men” bor, я ortiqcha"
+        ],
+        [
+         "Здесь не мо́жно кури́ть.",
+         "Здесь нельзя́ кури́ть.",
+         "“mumkin emas” bitta so'z"
+        ],
+        [
+         "Я ну́жно рабо́тать.",
+         "Мне ну́жно рабо́тать.",
+         "kerak “menga”: мне"
+        ],
+        [
+         "Здесь мо́жно курю́?",
+         "Здесь мо́жно кури́ть?",
+         "мо́жно dan keyin lug'atdagi shakl"
+        ],
+        [
+         "Ayol: Я до́лжен рабо́тать.",
+         "Я должна́ рабо́тать.",
+         "ayol o'zi haqida должна́ deydi"
+        ],
+        [
+         "Мне до́лжен рабо́тать.",
+         "Я до́лжен рабо́тать.",
+         "мне faqat ну́жно va на́до bilan"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Mumkin va mumkin emas",
+  "Kerak va shart",
+  "Nimaga ruxsat so'raymiz"
+ ],
+ "words": [
+  {
+   "ru": "мо́жно",
+   "uz": "mumkin; maylimi?",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Здесь мо́жно рабо́тать.",
+    "uz": "Bu yerda ishlash mumkin."
+   }
+  },
+  {
+   "ru": "нельзя́",
+   "uz": "mumkin emas",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Здесь нельзя́ кури́ть.",
+    "uz": "Bu yerda chekish mumkin emas."
+   }
+  },
+  {
+   "ru": "коне́чно",
+   "uz": "albatta",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Да, коне́чно, мо́жно.",
+    "uz": "Ha, albatta, mumkin."
+   }
+  },
+  {
+   "ru": "к сожале́нию",
+   "uz": "afsuski",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "К сожале́нию, я не могу́.",
+    "uz": "Afsuski, ololmayman."
+   }
+  },
+  {
+   "ru": "мо́жно ка́ртой",
+   "uz": "karta bilan bo'ladimi?",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, мо́жно ка́ртой?",
+    "uz": "Kechirasiz, karta bilan to'lasam bo'ladimi?"
+   }
+  },
+  {
+   "ru": "ну́жно",
+   "uz": "kerak",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Что ну́жно де́лать?",
+    "uz": "Nima qilish kerak?"
+   }
+  },
+  {
+   "ru": "на́до",
+   "uz": "kerak (og'zaki)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мне на́до рабо́тать.",
+    "uz": "Ishlashim kerak."
+   }
+  },
+  {
+   "ru": "мне ну́жно идти́",
+   "uz": "ketishim kerak",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, мне ну́жно идти́.",
+    "uz": "Kechirasiz, ketishim kerak."
+   }
+  },
+  {
+   "ru": "вам ну́жно",
+   "uz": "sizga ... kerak",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Вам ну́жно отдыха́ть.",
+    "uz": "Dam olishingiz kerak."
+   }
+  },
+  {
+   "ru": "до́лжен",
+   "uz": "majbur, shart",
+   "g": "-",
+   "form": "она́ должн{а́}, мы должн{ы́}",
+   "set": 2,
+   "ex": {
+    "ru": "Тиму́р до́лжен рабо́тать.",
+    "uz": "Timur ishlashi shart."
+   }
+  },
+  {
+   "ru": "сро́чно",
+   "uz": "shoshilinch, zudlik bilan",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мне сро́чно ну́жно позвони́ть.",
+    "uz": "Zudlik bilan qo'ng'iroq qilishim kerak."
+   }
+  },
+  {
+   "ru": "войти́",
+   "uz": "kirmoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно войти́?",
+    "uz": "Kirsam maylimi?"
+   }
+  },
+  {
+   "ru": "сесть",
+   "uz": "o'tirmoq (joyga)",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно здесь сесть?",
+    "uz": "Shu yerga o'tirsam maylimi?"
+   }
+  },
+  {
+   "ru": "спроси́ть",
+   "uz": "so'ramoq (bir marta)",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, мо́жно спроси́ть?",
+    "uz": "Kechirasiz, so'rasam maylimi?"
+   }
+  },
+  {
+   "ru": "позвони́ть",
+   "uz": "qo'ng'iroq qilmoq (bir marta)",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мне ну́жно позвони́ть в банк.",
+    "uz": "Bankka qo'ng'iroq qilishim kerak."
+   }
+  },
+  {
+   "ru": "взять",
+   "uz": "olmoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно взять э́тот ключ?",
+    "uz": "Bu kalitni olsam maylimi?"
+   }
+  },
+  {
+   "ru": "откры́ть",
+   "uz": "ochmoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно откры́ть окно́?",
+    "uz": "Derazani ochsam maylimi?"
+   }
+  },
+  {
+   "ru": "закры́ть",
+   "uz": "yopmoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ну́жно закры́ть дверь.",
+    "uz": "Eshikni yopish kerak."
+   }
+  },
+  {
+   "ru": "фотографи́ровать",
+   "uz": "suratga olmoq",
+   "g": "v",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Здесь мо́жно фотографи́ровать?",
+    "uz": "Bu yerda suratga olish mumkinmi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Vaziyatga mos gap",
+   "desc": "Mumkin, kerak yoki mumkin emas? Vaziyatga qarab tanlang.",
+   "items": [
+    {
+     "q": "Olganing xonasi oldidasiz: ___",
+     "opts": [
+      "Я мо́жно войти́?",
+      "Мо́жно войти́?",
+      "Ну́жно войти́?"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Ruxsat so'rash: Мо́жно ...? Я qo'shilmaydi."
+    },
+    {
+     "q": "___ ну́жно рабо́тать.",
+     "opts": [
+      "Мне",
+      "Я",
+      "Меня́"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "“Ishlashim kerak” = menga kerak: Мне ну́жно."
+    },
+    {
+     "q": "Muzeyda taqiq bor: Здесь ___ фотографи́ровать.",
+     "opts": [
+      "не мо́жно",
+      "не ну́жно",
+      "нельзя́"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "Taqiq: нельзя́. Не ну́жно esa “shart emas”."
+    },
+    {
+     "q": "О́льга: Я ___ писа́ть отчёт.",
+     "opts": [
+      "до́лжен",
+      "должна́",
+      "должны́"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "Ayol o'zi haqida: я должна́."
+    },
+    {
+     "q": "Извини́те, здесь мо́жно ___?",
+     "opts": [
+      "курю́",
+      "ку́рите",
+      "кури́ть"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Мо́жно dan keyin lug'atdagi shakl: кури́ть."
+    },
+    {
+     "q": "Sotuvchi paket taklif qildi, sizga kerak emas: Спаси́бо, ___.",
+     "opts": [
+      "не на́до",
+      "нельзя́",
+      "на́до"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Не на́до = kerak emas."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Здесь нельзя́ кур___.",
+     "uz": "Bu yerda chekish mumkin emas.",
+     "a": "ить",
+     "full": "Здесь нельзя́ кури́ть.",
+     "th": 1,
+     "why": "Нельзя́ dan keyin lug'atdagi shakl: кури́ть."
+    },
+    {
+     "q": "Мы должн___ рабо́тать.",
+     "uz": "Biz ishlashimiz shart.",
+     "a": "ы",
+     "full": "Мы должны́ рабо́тать.",
+     "th": 3,
+     "why": "Мы, вы, они́ bilan должны́."
+    },
+    {
+     "q": "Тебе́ ну́жно отдыха́___.",
+     "uz": "Dam olishing kerak.",
+     "a": "ть",
+     "full": "Тебе́ ну́жно отдыха́ть.",
+     "th": 2,
+     "why": "Ну́жно dan keyin ham fe'l -ть bilan qoladi."
+    },
+    {
+     "q": "Я должн___ позвони́ть.",
+     "uz": "Qo'ng'iroq qilishim shart. (ayol gapiryapti)",
+     "a": "а",
+     "full": "Я должна́ позвони́ть.",
+     "th": 3,
+     "why": "Ayol: должна́. Erkak: до́лжен."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kechirasiz, derazani ochsam maylimi?",
+     "a": "Извини́те, мо́жно откры́ть окно́?",
+     "alt": [
+      "Извини́те, окно́ мо́жно откры́ть?"
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 0,
+     "why": "“Men” uchun so'z qo'shilmaydi: мо́жно откры́ть."
+    },
+    {
+     "uz": "Bugun ishlashim kerak.",
+     "a": "Мне сего́дня ну́жно рабо́тать.",
+     "alt": [
+      "Сего́дня мне ну́жно рабо́тать.",
+      "Мне ну́жно сего́дня рабо́тать.",
+      "Мне ну́жно рабо́тать сего́дня."
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 2,
+     "why": "Kerak “menga”: мне. Я ortiqcha."
+    },
+    {
+     "uz": "Bu yerda chekish mumkin emas.",
+     "a": "Здесь нельзя́ кури́ть.",
+     "alt": [
+      "Кури́ть здесь нельзя́.",
+      "Здесь кури́ть нельзя́.",
+      "Нельзя́ здесь кури́ть.",
+      "Нельзя́ кури́ть здесь."
+     ],
+     "extra": [
+      "не"
+     ],
+     "th": 1,
+     "why": "Нельзя́ ning o'zi “mumkin emas”, не qo'shilmaydi."
+    },
+    {
+     "uz": "Nima qilishim kerak?",
+     "a": "Что мне ну́жно де́лать?",
+     "alt": [
+      "Что ну́жно мне де́лать?"
+     ],
+     "extra": [
+      "де́лаю"
+     ],
+     "th": 2,
+     "why": "Savol so'zi boshida, keyin мне ну́жно va fe'l."
+    },
+    {
+     "uz": "Afsuski, hozir mumkin emas.",
+     "a": "К сожале́нию, сейча́с нельзя́.",
+     "alt": [
+      "Сейча́с, к сожале́нию, нельзя́.",
+      "Сейча́с нельзя́, к сожале́нию.",
+      "К сожале́нию, нельзя́ сейча́с."
+     ],
+     "extra": [
+      "мо́жно"
+     ],
+     "th": 1,
+     "why": "К сожале́нию rad javobini yumshatadi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Извини́те, мо́жно спроси́ть?",
+     "uz": "Kechirasiz, so'rasam maylimi?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Мне ну́жно позвони́ть в банк.",
+     "uz": "Bankka qo'ng'iroq qilishim kerak.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "К сожале́нию, здесь нельзя́ фотографи́ровать.",
+     "uz": "Afsuski, bu yerda suratga olish mumkin emas.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Да, коне́чно, мо́жно.",
+     "uz": "Ha, albatta, mumkin.",
+     "alt": [],
+     "th": 0
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Kirsam maylimi?",
+     "a": "Мо́жно войти́?",
+     "alt": [
+      "Извини́те, мо́жно войти́?",
+      "Мо́жно мне войти́?",
+      "Мне мо́жно войти́?",
+      "Я могу́ войти́?",
+      "Могу́ я войти́?",
+      "Могу́ войти́?",
+      "Мо́жно я войду́?",
+      "Мо́жно зайти́?",
+      "Разреши́те войти́?",
+      "Мо́жно?"
+     ],
+     "th": 0,
+     "why": "Eng qisqasi va tabiiysi: Мо́жно войти́?"
+    },
+    {
+     "uz": "Hozir ishlashim kerak.",
+     "a": "Мне сейча́с ну́жно рабо́тать.",
+     "alt": [
+      "Мне ну́жно сейча́с рабо́тать.",
+      "Сейча́с мне ну́жно рабо́тать.",
+      "Мне ну́жно рабо́тать сейча́с.",
+      "Мне сейча́с на́до рабо́тать.",
+      "Мне на́до сейча́с рабо́тать.",
+      "Сейча́с мне на́до рабо́тать.",
+      "Мне на́до рабо́тать сейча́с.",
+      "Я сейча́с до́лжен рабо́тать.",
+      "Я сейча́с должна́ рабо́тать.",
+      "Сейча́с я до́лжен рабо́тать.",
+      "Сейча́с я должна́ рабо́тать.",
+      "Я до́лжен сейча́с рабо́тать.",
+      "Я должна́ сейча́с рабо́тать."
+     ],
+     "th": 2,
+     "why": "“-im kerak” = мне ну́жно yoki мне на́до."
+    },
+    {
+     "uz": "Afsuski, bu yerda chekish mumkin emas.",
+     "a": "К сожале́нию, здесь нельзя́ кури́ть.",
+     "alt": [
+      "К сожале́нию, кури́ть здесь нельзя́.",
+      "Здесь, к сожале́нию, нельзя́ кури́ть.",
+      "Здесь нельзя́ кури́ть, к сожале́нию.",
+      "К сожале́нию, здесь кури́ть нельзя́.",
+      "К сожале́нию, тут нельзя́ кури́ть.",
+      "К сожале́нию, нельзя́ здесь кури́ть.",
+      "К сожале́нию, нельзя́ кури́ть здесь."
+     ],
+     "th": 1,
+     "why": "Rad javobi К сожале́нию bilan boshlansa, muloyim chiqadi."
+    },
+    {
+     "uz": "Ko'p ishlashim shart. (bu mening vazifam)",
+     "a": "Я до́лжен мно́го рабо́тать.",
+     "alt": [
+      "Я должна́ мно́го рабо́тать.",
+      "Я до́лжен рабо́тать мно́го.",
+      "Я должна́ рабо́тать мно́го.",
+      "Мне ну́жно мно́го рабо́тать.",
+      "Мне на́до мно́го рабо́тать."
+     ],
+     "th": 3,
+     "why": "Erkak до́лжен, ayol должна́ deydi."
+    },
+    {
+     "uz": "Karta bilan to'lasam bo'ladimi?",
+     "a": "Мо́жно ка́ртой?",
+     "alt": [
+      "Ка́ртой мо́жно?",
+      "Извини́те, мо́жно ка́ртой?",
+      "Здесь мо́жно ка́ртой?",
+      "Мо́жно плати́ть ка́ртой?",
+      "Мо́жно заплати́ть ка́ртой?",
+      "Мо́жно оплати́ть ка́ртой?",
+      "Мо́жно расплати́ться ка́ртой?",
+      "Здесь мо́жно плати́ть ка́ртой?",
+      "Я могу́ заплати́ть ка́ртой?"
+     ],
+     "th": 0,
+     "why": "Tayyor ibora, fe'l kerak emas: Мо́жно ка́ртой?"
+    },
+    {
+     "uz": "Rahmat, kerak emas.",
+     "a": "Спаси́бо, не на́до.",
+     "alt": [
+      "Спаси́бо, не ну́жно.",
+      "Не на́до, спаси́бо.",
+      "Не ну́жно, спаси́бо.",
+      "Нет, спаси́бо.",
+      "Нет, спаси́бо, не на́до.",
+      "Нет, спаси́бо, не ну́жно.",
+      "Спаси́бо, мне не на́до.",
+      "Спаси́бо, мне не ну́жно."
+     ],
+     "th": 2,
+     "why": "Yordam yoki narsadan muloyim voz kechish."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Мо́жно?",
+     "uz": "Mumkinmi?",
+     "add": "ruxsat so'rang, bitta so'z",
+     "alt": []
+    },
+    {
+     "ru": "Мо́жно спроси́ть?",
+     "uz": "So'rasam maylimi?",
+     "add": "nima qilish? (спроси́ть)",
+     "alt": []
+    },
+    {
+     "ru": "Извини́те, мо́жно спроси́ть?",
+     "uz": "Kechirasiz, so'rasam maylimi?",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Мо́жно спроси́ть, извини́те?"
+     ]
+    },
+    {
+     "ru": "Извини́те, мо́жно спроси́ть, где здесь банк?",
+     "uz": "Kechirasiz, so'rasam maylimi, bu yerda bank qayerda?",
+     "add": "nimani so'raysiz?",
+     "alt": [
+      "Извини́те, мо́жно спроси́ть, где банк?",
+      "Извини́те, мо́жно спроси́ть, где тут банк?",
+      "Извини́те, мо́жно спроси́ть? Где здесь банк?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мне ну́жно рабо́тать.",
+     "uz": "Ishlashim kerak.",
+     "add": "nima qilishingiz kerak?",
+     "alt": [
+      "Мне на́до рабо́тать."
+     ]
+    },
+    {
+     "ru": "Сего́дня мне ну́жно рабо́тать.",
+     "uz": "Bugun ishlashim kerak.",
+     "add": "qachon? (bugun)",
+     "alt": [
+      "Мне сего́дня ну́жно рабо́тать.",
+      "Мне ну́жно сего́дня рабо́тать.",
+      "Мне ну́жно рабо́тать сего́дня.",
+      "Сего́дня мне на́до рабо́тать.",
+      "Мне сего́дня на́до рабо́тать."
+     ]
+    },
+    {
+     "ru": "Сего́дня мне ну́жно мно́го рабо́тать.",
+     "uz": "Bugun ko'p ishlashim kerak.",
+     "add": "qancha? (ko'p)",
+     "alt": [
+      "Мне сего́дня ну́жно мно́го рабо́тать.",
+      "Мне ну́жно сего́дня мно́го рабо́тать.",
+      "Мне ну́жно мно́го рабо́тать сего́дня.",
+      "Сего́дня мне на́до мно́го рабо́тать.",
+      "Мне сего́дня на́до мно́го рабо́тать."
+     ]
+    },
+    {
+     "ru": "Извини́те, сего́дня мне ну́жно мно́го рабо́тать, я не могу́.",
+     "uz": "Kechirasiz, bugun ko'p ishlashim kerak, ilojim yo'q.",
+     "add": "uzr so'rab, taklifni rad eting",
+     "alt": [
+      "Извини́те, мне сего́дня ну́жно мно́го рабо́тать, я не могу́.",
+      "Извини́те, сего́дня мне ну́жно мно́го рабо́тать, не могу́.",
+      "Извини́те, я не могу́, сего́дня мне ну́жно мно́го рабо́тать.",
+      "Извини́те, сего́дня мне на́до мно́го рабо́тать, я не могу́.",
+      "Извини́те, не могу́, сего́дня мне ну́жно мно́го рабо́тать."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Нельзя́.",
+     "uz": "Mumkin emas.",
+     "add": "taqiqni ayting",
+     "alt": []
+    },
+    {
+     "ru": "Здесь нельзя́ кури́ть.",
+     "uz": "Bu yerda chekish mumkin emas.",
+     "add": "qayerda va nima?",
+     "alt": [
+      "Кури́ть здесь нельзя́.",
+      "Здесь кури́ть нельзя́.",
+      "Нельзя́ здесь кури́ть."
+     ]
+    },
+    {
+     "ru": "К сожале́нию, здесь нельзя́ кури́ть.",
+     "uz": "Afsuski, bu yerda chekish mumkin emas.",
+     "add": "yumshating (afsuski)",
+     "alt": [
+      "К сожале́нию, кури́ть здесь нельзя́.",
+      "К сожале́нию, здесь кури́ть нельзя́.",
+      "Здесь, к сожале́нию, нельзя́ кури́ть."
+     ]
+    },
+    {
+     "ru": "К сожале́нию, здесь нельзя́ кури́ть, но мо́жно на у́лице.",
+     "uz": "Afsuski, bu yerda chekish mumkin emas, lekin ko'chada mumkin.",
+     "add": "qayerda mumkin? (ko'chada)",
+     "alt": [
+      "К сожале́нию, здесь нельзя́ кури́ть, но на у́лице мо́жно.",
+      "К сожале́нию, кури́ть здесь нельзя́, но мо́жно на у́лице.",
+      "К сожале́нию, здесь кури́ть нельзя́, но мо́жно на у́лице.",
+      "К сожале́нию, здесь нельзя́ кури́ть, мо́жно на у́лице."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вам ну́жно де́лать за́втра?",
+   "uz": "Ertaga nima qilishingiz kerak? Bitta rost ishni ayting.",
+   "frame": "За́втра мне ну́жно ___.",
+   "hints": [
+    "рабо́тать",
+    "позвони́ть в банк",
+    "писа́ть отчёт",
+    "мно́го чита́ть"
+   ],
+   "must": [
+    "завтра"
+   ]
+  },
+  {
+   "ask": "Что нельзя́ де́лать у вас на рабо́те?",
+   "uz": "Ishxonangizda nima mumkin emas?",
+   "frame": "На рабо́те нельзя́ ___.",
+   "hints": [
+    "кури́ть",
+    "гро́мко говори́ть",
+    "фотографи́ровать"
+   ],
+   "must": [
+    "нельзя"
+   ]
+  },
+  {
+   "ask": "Что вы должны́ де́лать ка́ждый день?",
+   "uz": "Har kuni nima qilishingiz shart? Erkak до́лжен, ayol должна́ deydi.",
+   "frame": "Ка́ждый день я ___.",
+   "hints": [
+    "до́лжен рабо́тать",
+    "должна́ рабо́тать",
+    "до́лжен говори́ть по-ру́сски",
+    "должна́ говори́ть по-ру́сски"
+   ],
+   "must": [
+    "каждый"
+   ]
+  },
+  {
+   "ask": "Здра́вствуйте! Слу́шаю вас.",
+   "uz": "Siz bankdasiz, xodim sizga qarab turibdi. Biror narsaga ruxsat so'rang.",
+   "frame": "Здра́вствуйте! Мо́жно ___?",
+   "hints": [
+    "спроси́ть",
+    "здесь сесть",
+    "ка́ртой",
+    "откры́ть окно́"
+   ],
+   "must": [
+    "можно"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Hamkasbingiz Olganing xonasi oldidasiz, eshik ochiq. U bugungi ishlarni biladi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: yangi xodim.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! Слу́шаю вас.",
+     "botUz": "Xayrli kun! Eshitaman.",
+     "task": "Salom bering va kirishga ruxsat so'rang.",
+     "a": "До́брый день! Мо́жно войти́?",
+     "alt": [
+      "Здра́вствуйте! Мо́жно войти́?",
+      "Мо́жно войти́?",
+      "Мо́жно?",
+      "Извини́те, мо́жно войти́?",
+      "До́брый день, О́льга! Мо́жно войти́?",
+      "Здра́вствуйте, О́льга! Мо́жно войти́?",
+      "До́брый день! Мо́жно?",
+      "Здра́вствуйте! Мо́жно?",
+      "До́брый день! Я могу́ войти́?",
+      "Мо́жно к вам?"
+     ],
+     "keys": [
+      "можно|могу"
+     ]
+    },
+    {
+     "bot": "Да, коне́чно! Пожа́луйста.",
+     "botUz": "Ha, albatta! Marhamat.",
+     "task": "Bugun nima qilishingiz kerakligini so'rang.",
+     "a": "Что мне ну́жно де́лать сего́дня?",
+     "alt": [
+      "Что мне сего́дня ну́жно де́лать?",
+      "Что мне ну́жно де́лать?",
+      "Что ну́жно де́лать сего́дня?",
+      "Что ну́жно де́лать?",
+      "Что мне на́до де́лать сего́дня?",
+      "Что мне сего́дня на́до де́лать?",
+      "Что мне на́до де́лать?",
+      "Что мне де́лать сего́дня?",
+      "Что я до́лжен де́лать сего́дня?",
+      "Что я должна́ де́лать сего́дня?",
+      "Что мне ну́жно сде́лать сего́дня?",
+      "Спаси́бо! Что мне ну́жно де́лать сего́дня?"
+     ],
+     "keys": [
+      "делать"
+     ]
+    },
+    {
+     "bot": "Вам ну́жно позвони́ть в банк. Телефо́н здесь.",
+     "botUz": "Bankka qo'ng'iroq qilishingiz kerak. Telefon shu yerda.",
+     "task": "Hozir qo'ng'iroq qilsangiz bo'ladimi, so'rang.",
+     "a": "Мо́жно позвони́ть сейча́с?",
+     "alt": [
+      "Мо́жно сейча́с позвони́ть?",
+      "Сейча́с мо́жно позвони́ть?",
+      "Мо́жно сейча́с?",
+      "Сейча́с мо́жно?",
+      "Я могу́ позвони́ть сейча́с?",
+      "Я могу́ сейча́с позвони́ть?",
+      "Хорошо́. Мо́жно позвони́ть сейча́с?",
+      "Хорошо́. Мо́жно сейча́с позвони́ть?",
+      "Мне ну́жно позвони́ть сейча́с?",
+      "Сейча́с?"
+     ],
+     "keys": [
+      "сейчас"
+     ]
+    },
+    {
+     "bot": "Да, мо́жно. Э́то сро́чно.",
+     "botUz": "Ha, mumkin. Bu shoshilinch.",
+     "task": "Koridorda shovqin. Eshikni yopishga ruxsat so'rang.",
+     "a": "Мо́жно закры́ть дверь?",
+     "alt": [
+      "Извини́те, мо́жно закры́ть дверь?",
+      "Хорошо́. Мо́жно закры́ть дверь?",
+      "Поня́тно. Мо́жно закры́ть дверь?",
+      "Дверь мо́жно закры́ть?",
+      "Я могу́ закры́ть дверь?",
+      "А мо́жно закры́ть дверь?",
+      "Мо́жно я закро́ю дверь?"
+     ],
+     "keys": [
+      "закр"
+     ]
+    },
+    {
+     "bot": "Коне́чно! А ве́чером вы мо́жете рабо́тать?",
+     "botUz": "Albatta! Kechqurun ishlay olasizmi?",
+     "task": "Muloyim rad eting: afsuski, ilojingiz yo'q.",
+     "a": "К сожале́нию, не могу́.",
+     "alt": [
+      "К сожале́нию, ве́чером не могу́.",
+      "К сожале́нию, ве́чером я не могу́.",
+      "К сожале́нию, я не могу́.",
+      "К сожале́нию, сего́дня не могу́.",
+      "Извини́те, не могу́.",
+      "Извини́те, я не могу́.",
+      "Извини́те, ве́чером не могу́.",
+      "Нет, к сожале́нию, не могу́.",
+      "Нет, не могу́.",
+      "Не могу́.",
+      "К сожале́нию, нет.",
+      "Нет, извини́те.",
+      "К сожале́нию, не могу́ рабо́тать ве́чером."
+     ],
+     "keys": [
+      "не могу|нет"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Ofis eshigi oldida hamkasbingiz Timur bilan uchrashdingiz. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Timurning hamkasbi.",
+   "bot": "Тиму́р, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Здесь мо́жно кури́ть?",
+     "botUz": "Salom! Bu yerda chekish mumkinmi?",
+     "task": "Mumkin emasligini ayting.",
+     "a": "Нет, здесь нельзя́.",
+     "alt": [
+      "Нет, нельзя́.",
+      "Здесь нельзя́.",
+      "Нельзя́.",
+      "Здесь нельзя́ кури́ть.",
+      "Нет, здесь нельзя́ кури́ть.",
+      "К сожале́нию, нельзя́.",
+      "К сожале́нию, здесь нельзя́.",
+      "К сожале́нию, здесь нельзя́ кури́ть.",
+      "Приве́т! Здесь нельзя́.",
+      "Приве́т! Нет, здесь нельзя́.",
+      "Приве́т! К сожале́нию, здесь нельзя́.",
+      "Извини́, здесь нельзя́."
+     ],
+     "keys": [
+      "нельзя"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А где мо́жно?",
+     "botUz": "Tushunarli. Qayerda mumkin?",
+     "task": "Ko'chada mumkinligini ayting.",
+     "a": "Мо́жно на у́лице.",
+     "alt": [
+      "На у́лице.",
+      "На у́лице мо́жно.",
+      "Кури́ть мо́жно на у́лице.",
+      "Мо́жно кури́ть на у́лице.",
+      "На у́лице мо́жно кури́ть.",
+      "То́лько на у́лице.",
+      "Там, на у́лице."
+     ],
+     "keys": [
+      "улиц"
+     ]
+    },
+    {
+     "bot": "Хорошо́. Хо́чешь ве́чером смотре́ть фильм?",
+     "botUz": "Yaxshi. Kechqurun kino ko'rishni xohlaysanmi?",
+     "task": "Rad eting: ishlashingiz kerak.",
+     "a": "Извини́, мне ну́жно рабо́тать.",
+     "alt": [
+      "Мне ну́жно рабо́тать.",
+      "Не могу́, мне ну́жно рабо́тать.",
+      "Извини́, не могу́, мне ну́жно рабо́тать.",
+      "Извини́, не могу́. Мне на́до рабо́тать.",
+      "Нет, мне ну́жно рабо́тать.",
+      "Мне на́до рабо́тать.",
+      "Извини́, мне на́до рабо́тать.",
+      "К сожале́нию, мне ну́жно рабо́тать.",
+      "Извини́, ве́чером мне ну́жно рабо́тать.",
+      "Ве́чером мне ну́жно рабо́тать.",
+      "Я до́лжен рабо́тать.",
+      "Я должна́ рабо́тать.",
+      "Извини́, я до́лжен рабо́тать.",
+      "Извини́, я должна́ рабо́тать.",
+      "Хочу́, но мне ну́жно рабо́тать."
+     ],
+     "keys": [
+      "работ"
+     ]
+    },
+    {
+     "bot": "Ты мно́го рабо́таешь! Тебе́ на́до отдыха́ть.",
+     "botUz": "Ko'p ishlaysan! Dam olishing kerak.",
+     "task": "Bilishingizni, lekin bu shoshilinch ekanini ayting.",
+     "a": "Зна́ю, но э́то сро́чно.",
+     "alt": [
+      "Я зна́ю, но э́то сро́чно.",
+      "Э́то сро́чно.",
+      "Да, но э́то сро́чно.",
+      "Да, зна́ю, но э́то сро́чно.",
+      "Понима́ю, но э́то сро́чно.",
+      "Извини́, э́то сро́чно.",
+      "Извини́, но э́то сро́чно.",
+      "Сро́чно.",
+      "Зна́ю, но рабо́та сро́чная."
+     ],
+     "keys": [
+      "срочн"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А за́втра мо́жно позвони́ть?",
+     "botUz": "Yaxshi. Ertaga qo'ng'iroq qilsam maylimi?",
+     "task": "Albatta mumkin deng va xayrlashing.",
+     "a": "Да, коне́чно! До за́втра!",
+     "alt": [
+      "Коне́чно!",
+      "Да, коне́чно!",
+      "Мо́жно!",
+      "Да, мо́жно!",
+      "Коне́чно, мо́жно!",
+      "Да, коне́чно, мо́жно!",
+      "Коне́чно! До за́втра!",
+      "Да, мо́жно! До за́втра!",
+      "Коне́чно! Пока́!",
+      "Да, коне́чно! Пока́!",
+      "Да, мо́жно! Пока́!",
+      "Хорошо́! До за́втра!",
+      "Коне́чно, мо́жно! Пока́!"
+     ],
+     "keys": [
+      "конечно|можно|хорошо"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi hamkasbga ishxonangiz tartibini tushuntiring: nima mumkin, nima kerak, nima mumkin emas. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing, ismingiz va kasbingizni ayting",
+   "Har kuni nima qilishingiz shart ekanini ayting",
+   "Ishxonada nima mumkin, nima mumkin emasligini ayting",
+   "Yangi hamkasb nima qilishi kerakligini ayting",
+   "Uzr so'rab, ketishingiz kerakligini ayting"
+  ],
+  "model": "До́брый день! Меня́ зову́т Руста́м, я анали́тик. Ка́ждый день я до́лжен чита́ть докуме́нты и писа́ть отчёт. Здесь мо́жно обе́дать, но нельзя́ кури́ть. Кури́ть мо́жно на у́лице. Фотографи́ровать, к сожале́нию, то́же нельзя́. Вам ну́жно говори́ть по-ру́сски ка́ждый день. Вы не понима́ете? Мо́жно спроси́ть. Извини́те, мне ну́жно идти́. До свида́ния!",
+  "modelUz": "Xayrli kun! Ismim Rustam, men analitikman. Har kuni hujjat o'qishim va hisobot yozishim shart. Bu yerda tushlik qilish mumkin, lekin chekish mumkin emas. Ko'chada chekish mumkin. Suratga olish ham, afsuski, mumkin emas. Har kuni ruscha gapirishingiz kerak. Tushunmayapsizmi? So'rash mumkin. Kechirasiz, ketishim kerak. Xayr!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Мо́жно, ну́жно, нельзя́ dan keyin fe'l lug'atdagi shaklida qoldimi? Мо́жно обе́дать, нельзя́ кури́ть.",
+   "“Kerak” oldida мне dedingizmi, я emasmi?",
+   "O'zingizga mos shakl: erkak до́лжен, ayol должна́."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Мо́жно войти́? nima degani?",
+   "opts": [
+    "Kirishim kerakmi?",
+    "Kirsam maylimi?",
+    "Kirish shart emasmi?",
+    "Kim kirdi?"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Мо́жно ...? bilan ruxsat so'raladi."
+  },
+  {
+   "q": "Stol yonida bo'sh joy bor. O'tirishga ruxsat so'rang.",
+   "opts": [
+    "Здесь мо́жно сесть?",
+    "Я здесь мо́жно сесть?",
+    "Здесь не мо́жно сесть?",
+    "Мне до́лжен сесть?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Мо́жно + lug'atdagi fe'l, я siz."
+  },
+  {
+   "q": "Здесь мо́жно ___?",
+   "opts": [
+    "рабо́таю",
+    "рабо́таете",
+    "рабо́таем",
+    "рабо́тать"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Мо́жно dan keyin fe'l o'zgarmaydi: рабо́тать."
+  },
+  {
+   "q": "Do'konda karta bilan to'lamoqchisiz. Nima deysiz?",
+   "opts": [
+    "Нельзя́ ка́ртой?",
+    "Я до́лжен ка́ртой?",
+    "Мо́жно ка́ртой?",
+    "Не на́до ка́ртой?"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Tayyor ibora: Мо́жно ка́ртой?"
+  },
+  {
+   "q": "Hamkasb: Мо́жно спроси́ть? Siz rozisiz.",
+   "opts": [
+    "Да, коне́чно.",
+    "К сожале́нию, нельзя́.",
+    "Не на́до.",
+    "Не́ за что."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Rozilik: Да, коне́чно."
+  },
+  {
+   "q": "Коне́чно qanday o'qiladi?",
+   "opts": [
+    "kanéchna",
+    "konéchno",
+    "kanéshna",
+    "kónishna"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "“Ч” bu so'zda “sh” deb o'qiladi."
+  },
+  {
+   "q": "“Bu yerda chekish mumkin emas” qanday bo'ladi?",
+   "opts": [
+    "Здесь не мо́жно кури́ть.",
+    "Здесь не ну́жно кури́ть.",
+    "Здесь нет мо́жно кури́ть.",
+    "Здесь нельзя́ кури́ть."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "“Mumkin emas” = нельзя́."
+  },
+  {
+   "q": "Mijoz direktorga kirmoqchi, direktor esa uchrashuvda. Eng muloyim javob:",
+   "opts": [
+    "Нельзя́!",
+    "К сожале́нию, сейча́с нельзя́.",
+    "Спаси́бо, не на́до.",
+    "Вы до́лжен."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "К сожале́нию rad javobini yumshatadi."
+  },
+  {
+   "q": "“Hozir qo'ng'iroq qilish mumkin emas.” Сейча́с нельзя́ ___.",
+   "opts": [
+    "звони́ть",
+    "звоню́",
+    "звони́т",
+    "звони́те"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Нельзя́ dan keyin lug'atdagi shakl: звони́ть."
+  },
+  {
+   "q": "“Ishlashim kerak” qanday bo'ladi?",
+   "opts": [
+    "Я ну́жно рабо́тать.",
+    "Меня́ ну́жно рабо́тать.",
+    "Мне ну́жно рабо́таю.",
+    "Мне ну́жно рабо́тать."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Kerak “menga”: мне ну́жно + lug'atdagi fe'l."
+  },
+  {
+   "q": "Тебе́ на́до отдыха́ть. Bu nima degani?",
+   "opts": [
+    "Dam olishim kerak.",
+    "Dam olishing kerak.",
+    "Dam olsam maylimi?",
+    "Dam olish mumkin emas."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Тебе́ = senga, на́до = kerak."
+  },
+  {
+   "q": "Мне на́до позвони́ть. Shu ma'nodagi gap:",
+   "opts": [
+    "Мне мо́жно позвони́ть.",
+    "Мне нельзя́ звони́ть.",
+    "Мне ну́жно позвони́ть.",
+    "Мне не ну́жно звони́ть."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "На́до va ну́жно bir ma'noda."
+  },
+  {
+   "q": "Сего́дня не ну́жно звони́ть. Bu nima degani?",
+   "opts": [
+    "Bugun qo'ng'iroq qilish shart emas.",
+    "Bugun qo'ng'iroq qilsam maylimi?",
+    "Bugun qo'ng'iroq qilish kerak.",
+    "Bugun qo'ng'iroq qila olmayman."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Не ну́жно = shart emas."
+  },
+  {
+   "q": "“Nima qilishim kerak?” qanday bo'ladi?",
+   "opts": [
+    "Что я ну́жно де́лать?",
+    "Что мне ну́жно де́лаю?",
+    "Что мне нельзя́ де́лать?",
+    "Что мне ну́жно де́лать?"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Что + мне ну́жно + де́лать."
+  },
+  {
+   "q": "О́льга o'zi haqida aytyapti: Я ___ рабо́тать.",
+   "opts": [
+    "до́лжен",
+    "должна́",
+    "должны́",
+    "ну́жно"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Ayol o'zi haqida: должна́."
+  },
+  {
+   "q": "Мы ___ говори́ть по-ру́сски.",
+   "opts": [
+    "до́лжен",
+    "должна́",
+    "должны́",
+    "ну́жно"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Мы bilan должны́."
+  },
+  {
+   "q": "Hamkasbingizga ishni yumshoq aytmoqchisiz.",
+   "opts": [
+    "Вам ну́жно позвони́ть в банк.",
+    "Вы должны́ позвони́ть в банк!",
+    "Вы ну́жно позвони́ть в банк.",
+    "Вам должны́ позвони́ть в банк."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Вы должны́ buyruqdek eshitiladi, Вам ну́жно yumshoqroq."
+  },
+  {
+   "q": "Oldingi darsdan: Я хочу́ ___ ру́сский язы́к.",
+   "opts": [
+    "учу́",
+    "у́чит",
+    "у́чите",
+    "учи́ть"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Хочу́ dan keyin ham lug'atdagi shakl: учи́ть."
+  },
+  {
+   "q": "Oldingi darsdan: takrorlashni muloyim so'rang.",
+   "opts": [
+    "Вы могу́ повтори́ть?",
+    "Вы мо́жете повтори́ть?",
+    "Вы мо́жно повтори́ть?",
+    "Вы мо́жете повтори́те?"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Вы bilan мо́жете, keyin lug'atdagi fe'l."
+  },
+  {
+   "q": "Oldingi darsdan: “Ovqat qilishni bilaman” (qo'limdan keladi).",
+   "opts": [
+    "Я зна́ю гото́вить.",
+    "Я уме́ю гото́влю.",
+    "Я уме́ю гото́вить.",
+    "Я до́лжен гото́вить."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Qo'ldan keladigan ish: уме́ю + lug'atdagi fe'l."
+  }
+ ]
+}
