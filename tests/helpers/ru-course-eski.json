@@ -1,0 +1,791 @@
+{
+ "stages": [
+  {
+   "id": "A1",
+   "title": "Oddiy suhbat",
+   "count": 24,
+   "blocks": [
+    {
+     "title": "O'qish va tanishuv",
+     "ids": [
+      "0a",
+      "0b",
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Kundalik gap",
+     "ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "title": "Yo'l, reja, natija",
+     "ids": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "title": "Odamlar bilan",
+     "ids": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "id": "0a",
+     "title": "Алфави́т",
+     "topic": "Alifbo: harflar va tovushlar",
+     "uz": "Harflar va tovushlar",
+     "rule": "33 harf, o'zbekchada yo'q tovushlar",
+     "can": "Rus harflarini taniysiz va oddiy so'zlarni o'qiysiz",
+     "ready": true
+    },
+    {
+     "id": "0b",
+     "title": "Чита́ем слова́",
+     "topic": "O'qish qoidalari: urg'u, yumshoq undosh",
+     "uz": "So'zlarni o'qish va salomlashish",
+     "rule": "Urg'u, urg'usiz о, yumshoq undosh",
+     "can": "So'zni to'g'ri o'qiysiz va ruscha salomlashasiz",
+     "ready": true
+    },
+    {
+     "id": 1,
+     "title": "Э́то Али́",
+     "topic": "Bu kim? Men talabaman (“-man” yo'q)",
+     "uz": "Bu Ali. Men talabaman",
+     "rule": "“Bo'lmoq” fe'lisiz gap",
+     "can": "O'zingizni va boshqa odamni tanishtirasiz",
+     "ready": true
+    },
+    {
+     "id": 2,
+     "title": "Моя́ кни́га",
+     "topic": "So'zning rodi: mening, sening",
+     "uz": "Mening kitobim",
+     "rule": "Rod: мой, моя́, моё",
+     "can": "Narsani ko'rsatib, kimniki ekanini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 3,
+     "title": "Но́вые дома́",
+     "topic": "Sifat va ko'plik: yangi uylar",
+     "uz": "Yangi uylar",
+     "rule": "Sifat va ko'plik",
+     "can": "Odam va narsa qanday ekanini tasvirlaysiz",
+     "ready": true
+    },
+    {
+     "id": 4,
+     "title": "Я рабо́таю",
+     "topic": "Hozirgi zamon, 1-tur: ishlayman",
+     "uz": "Men ishlayman",
+     "rule": "Hozirgi zamon: -аю, -аешь",
+     "can": "Hozir va odatda nima qilishingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 5,
+     "title": "Я говорю́ по-ру́сски",
+     "topic": "Hozirgi zamon, 2-tur: gapiraman",
+     "uz": "Men ruscha gapiraman",
+     "rule": "Hozirgi zamon: -ю, -ишь",
+     "can": "Qaysi tilda gapirishingizni va nimani yaxshi ko'rishingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 6,
+     "title": "Я живу́ в Ташке́нте",
+     "topic": "-da: qayerda? (Toshkentda)",
+     "uz": "Qayerda? -da qo'shimchasi",
+     "rule": "в/на + -е, -и; жить",
+     "can": "Qayerda yashashingiz va ishlashingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 7,
+     "title": "Я чита́ю кни́гу",
+     "topic": "-ni: nimani? kimni? (kitobni)",
+     "uz": "Kitobni o'qiyapman: -ni qo'shimchasi",
+     "rule": "Tushum kelishigi",
+     "can": "Nima o'qishingiz, yeyishingiz va kimni ko'rishingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 8,
+     "title": "Я хочу́ купи́ть",
+     "topic": "-moqchiman, qila olaman, mumkinmi?",
+     "uz": "Sotib olmoqchiman",
+     "rule": "хочу́, могу́ + fe'l",
+     "can": "Xohishingizni aytasiz, ruxsat so'raysiz va buyurtma berasiz",
+     "ready": true
+    },
+    {
+     "id": 9,
+     "title": "У меня́ есть",
+     "topic": "Menda bor, menda yo'q",
+     "uz": "Menda bor, menda yo'q",
+     "rule": "у меня́ есть / нет",
+     "can": "Nimangiz bor va nimangiz yo'qligini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 10,
+     "title": "Два часа́, пять рубле́й",
+     "topic": "Sonlar: narx, soat, yosh",
+     "uz": "Son, narx va vaqt",
+     "rule": "Sondan keyingi shakl",
+     "can": "Narx, vaqt va yoshni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 11,
+     "title": "Вчера́ я рабо́тал",
+     "topic": "O'tgan zamon: qildim, qildi",
+     "uz": "Kecha ishladim",
+     "rule": "O'tgan zamon: -л, -ла, -ли",
+     "can": "Kecha nima bo'lganini aytib berasiz",
+     "ready": true
+    },
+    {
+     "id": 12,
+     "title": "Говори́м са́ми",
+     "topic": "Takror (1-11): gapirish sinovi",
+     "uz": "Gapirish sinovi",
+     "rule": "1-11-darslar birga",
+     "can": "Uchta hayotiy suhbatni o'zingiz olib borasiz",
+     "ready": true
+    },
+    {
+     "id": 13,
+     "title": "Я иду́ в банк",
+     "topic": "-ga, joyga: qayerga? (bankka)",
+     "uz": "Qayerga? -ga qo'shimchasi",
+     "rule": "в/на + tushum; иду́",
+     "can": "Qayerga ketayotganingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 14,
+     "title": "Я е́зжу на авто́бусе",
+     "topic": "Harakat fe'llari 1: piyoda va ulovda",
+     "uz": "Avtobusda qatnayman",
+     "rule": "идти́, ходи́ть, е́хать, е́здить",
+     "can": "Yo'lni va nimada borishingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 15,
+     "title": "Из Ташке́нта, кни́га бра́та",
+     "topic": "-dan va -ning: Toshkentdan, akamning",
+     "uz": "-dan va -ning qo'shimchalari",
+     "rule": "Qaratqich kelishigi",
+     "can": "Qayerdanligingizni va narsa kimniki ekanini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 16,
+     "title": "За́втра я бу́ду рабо́тать",
+     "topic": "Kelasi zamon 1: ishlayman, bo'laman",
+     "uz": "Ertaga ishlayman",
+     "rule": "Kelasi zamon: бу́ду + fe'l",
+     "can": "Ertangi rejangizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 17,
+     "title": "Де́лал и сде́лал",
+     "topic": "Jarayon yoki natija 1: o'qidim, bitirdim",
+     "uz": "Qilardim va qilib bo'ldim",
+     "rule": "Fe'lning ikki turi",
+     "can": "Ish tugadimi yoki shunchaki qilindimi, farqini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 18,
+     "title": "Я сде́лаю",
+     "topic": "Kelasi zamon 2: natija (qilib qo'yaman)",
+     "uz": "Qilib qo'yaman",
+     "rule": "Tugallangan kelasi zamon",
+     "can": "Va'da berasiz va uchrashuvga kelishasiz",
+     "ready": true
+    },
+    {
+     "id": 19,
+     "title": "Да́йте, скажи́те",
+     "topic": "Buyruq 1: bering, ayting, qilmang",
+     "uz": "Bering, ayting",
+     "rule": "Buyruq va iltimos",
+     "can": "Iltimos qilasiz va yo'l so'raysiz",
+     "ready": true
+    },
+    {
+     "id": 20,
+     "title": "Мне ну́жно, звоню́ бра́ту",
+     "topic": "-ga, odamga: akamga, menga kerak",
+     "uz": "Menga kerak, akamga qo'ng'iroq qilaman",
+     "rule": "Jo'nalish kelishigi",
+     "can": "Nima kerakligi va nima yoqishini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 21,
+     "title": "С дру́гом, врачо́м",
+     "topic": "Bilan: do'stim bilan; kim bo'lib ishlash",
+     "uz": "Do'stim bilan, shifokor bo'lib",
+     "rule": "Vosita kelishigi",
+     "can": "Kim bilan va kim bo'lib ishlashingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 22,
+     "title": "О рабо́те, потому́ что",
+     "topic": "Haqida; chunki, shuning uchun",
+     "uz": "Ish haqida, chunki",
+     "rule": "о + -е; sabab aytish",
+     "can": "Fikringizni va uning sababini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 23,
+     "title": "Что, кото́рый",
+     "topic": "Gap ulash 1: dedi, so'radi, -gan odam",
+     "uz": "Uzun gap tuzish",
+     "rule": "Ikki gapni bog'lash",
+     "can": "Eshitganingizni boshqaga yetkazasiz",
+     "ready": true
+    },
+    {
+     "id": 24,
+     "title": "Разгово́р",
+     "topic": "Takror (A1): yakuniy suhbat",
+     "uz": "Yakuniy suhbat",
+     "rule": "A1 ning hamma qoidalari",
+     "can": "To'rtta suhbatda qatnashasiz va o'zingiz haqingizda 2 daqiqa gapirasiz",
+     "ready": true
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Kundalik hayot",
+   "count": 24,
+   "lessons": [
+    {
+     "id": 25,
+     "title": "В моём но́вом до́ме",
+     "topic": "-da sifat bilan: yangi uyda",
+     "uz": "Yangi uyimda",
+     "rule": "\"-da\" sifat bilan: в но́вом, в но́вой",
+     "can": "Uyingiz qanaqa va nima qayerda ekanini batafsil aytasiz",
+     "ready": true
+    },
+    {
+     "id": 26,
+     "title": "Лу́чше и деше́вле",
+     "topic": "Solishtirish: yaxshiroq, eng yaxshi",
+     "uz": "Yaxshiroq va arzonroq",
+     "rule": "\"-roq\": -ее, чем, са́мый",
+     "can": "Ikki narsani solishtirib, tanlovingizni tushuntirasiz",
+     "ready": true
+    },
+    {
+     "id": 27,
+     "title": "У моего́ ста́ршего бра́та",
+     "topic": "-ning, -ni sifat bilan: katta akamning",
+     "uz": "Akamda, akamning",
+     "rule": "\"-ning\" sifat bilan: -ого, -ой",
+     "can": "Oilangiz va tanishingizni batafsil tasvirlaysiz",
+     "ready": true
+    },
+    {
+     "id": 28,
+     "title": "Пе́рвое ма́я",
+     "topic": "Tartib son, sana: birinchi may",
+     "uz": "Birinchi may",
+     "rule": "\"-nchi\" va sana: пе́рвого ма́я",
+     "can": "Sana, tug'ilgan kun, qavat va \"yarim\"li vaqtni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 29,
+     "title": "С мои́м дру́гом, моему́ дру́гу",
+     "topic": "Bilan va -ga sifat bilan: yangi do'stga",
+     "uz": "Do'stim bilan, do'stimga",
+     "rule": "\"bilan\" va \"-ga\" sifat bilan: -ым, -ому",
+     "can": "Odamlarni tanishtirasiz, kim bilan va kimga ekanini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 30,
+     "title": "Учу́сь, встреча́емся",
+     "topic": "-ся li fe'llar: o'qiyman, uchrashamiz",
+     "uz": "O'qiyman, uchrashamiz",
+     "rule": "Fe'l + -ся: учу́сь, встреча́емся",
+     "can": "Kun tartibingiz, qiziqishingiz va his-tuyg'ungizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 31,
+     "title": "Мно́го друзе́й",
+     "topic": "Ko'plikda -ning, -ni: ko'p do'stlar",
+     "uz": "Do'stlar ko'p",
+     "rule": "Ko'plikda \"-ning\" va son bilan: -ов, -ей",
+     "can": "Miqdorni aytasiz, bozorda bemalol gaplashasiz",
+     "ready": true
+    },
+    {
+     "id": 32,
+     "title": "Пришёл и ушёл",
+     "topic": "Harakat fe'llari 2: keldi, ketdi",
+     "uz": "Keldi va ketdi",
+     "rule": "Yo'l fe'llari: при-, у-",
+     "can": "Kim keldi, kim ketdi, aytasiz va kutib olasiz",
+     "ready": true
+    },
+    {
+     "id": 33,
+     "title": "Стои́т под столо́м",
+     "topic": "Joylashuv: turibdi; tagida, oldida",
+     "uz": "Stol tagida turibdi",
+     "rule": "стои́т, лежи́т, виси́т; под, над, за",
+     "can": "Narsa va joy qayerda ekanini aniq aytasiz",
+     "ready": true
+    },
+    {
+     "id": 34,
+     "title": "Вошёл, вы́шел, перешёл",
+     "topic": "Harakat fe'llari 3: kirdi, chiqdi, o'tdi",
+     "uz": "Kirdi, chiqdi, o'tdi",
+     "rule": "Yo'l fe'llari: в-, вы-, пере-, до-",
+     "can": "Yo'lni bosqichma-bosqich tushuntirasiz",
+     "ready": true
+    },
+    {
+     "id": 35,
+     "title": "Принёс и привёз",
+     "topic": "Harakat fe'llari 4: olib keldi, eltdi",
+     "uz": "Olib keldi",
+     "rule": "нести́, везти́, вести́",
+     "can": "Olib kelish, eltib berish haqida gaplashasiz",
+     "ready": true
+    },
+    {
+     "id": 36,
+     "title": "Говори́м са́ми: пое́здка и кварти́ра",
+     "topic": "Takror (25-35): safar va kvartira",
+     "uz": "Gapirish sinovi: safar va kvartira",
+     "rule": "25-35-darslar takrori",
+     "can": "Vokzal, mehmonxona va uy ijarasida gaplashasiz",
+     "ready": true
+    },
+    {
+     "id": 37,
+     "title": "В магази́нах, с друзья́ми",
+     "topic": "Ko'plikda -da, -ga, bilan: do'stlarga",
+     "uz": "Do'konlarda, do'stlar bilan",
+     "rule": "Ko'plikda \"-da\", \"-ga\", \"bilan\"",
+     "can": "Odatlar, an'analar va joylar haqida gapirasiz",
+     "ready": true
+    },
+    {
+     "id": 38,
+     "title": "На́чал де́лать, забы́л сде́лать",
+     "topic": "Jarayon yoki natija 2: ulgurdim, unutdim",
+     "uz": "Boshladim, unutdim",
+     "rule": "Ikkinchi fe'lni tanlash",
+     "can": "Nimani boshlaganingiz, ulgurmaganingiz va qilishingiz kerakligini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 39,
+     "title": "Положи́л на стол",
+     "topic": "Joylashtirish: qo'ydi, ildi, o'tirdi",
+     "uz": "Stolga qo'ydi",
+     "rule": "положи́ть, поста́вить, пове́сить",
+     "can": "Narsani qayerga qo'yishni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 40,
+     "title": "Закро́йте, не закрыва́йте",
+     "topic": "Buyruq 2: yoping, yopmang, u qilsin",
+     "uz": "Yoping, yopmang",
+     "rule": "Buyruqda fe'l tanlash",
+     "can": "Yo'riqnoma berasiz, ogohlantirasiz, mehmon taklif qilasiz",
+     "ready": true
+    },
+    {
+     "id": 41,
+     "title": "Я хочу́, что́бы ты…",
+     "topic": "Istak va maqsad: kelishingni xohlayman",
+     "uz": "Sen ...ishingni xohlayman",
+     "rule": "что́бы + -л",
+     "can": "Boshqadan nima istashingiz va maqsadingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 42,
+     "title": "Свой, себя́, друг дру́га",
+     "topic": "O'zining, o'zini, bir-birini",
+     "uz": "O'zining, o'zini, bir-birini",
+     "rule": "свой, себя́, сам",
+     "can": "Ahvolingizni aytasiz, kim kimniki ekanini chalkashtirmaysiz",
+     "ready": true
+    },
+    {
+     "id": 43,
+     "title": "Ничего́ не зна́ю",
+     "topic": "Ikki inkor: hech narsa, hech kim",
+     "uz": "Hech narsa bilmayman",
+     "rule": "Ikki inkor: ничего́ не",
+     "can": "\"Hech kim, hech narsa, hech qayer\"li gap tuzasiz",
+     "ready": true
+    },
+    {
+     "id": 44,
+     "title": "Кто́-то, что́-нибудь",
+     "topic": "Noaniqlik: kimdir, biror narsa, -mikan",
+     "uz": "Kimdir, biror narsa",
+     "rule": "-то va -нибудь; ли",
+     "can": "Noma'lum odam va narsa haqida gapirasiz, taxmin qilasiz",
+     "ready": true
+    },
+    {
+     "id": 45,
+     "title": "Друг, с кото́рым я рабо́таю",
+     "topic": "“-gan” davomi: birga ishlaydigan do'stim",
+     "uz": "Birga ishlaydigan do'stim",
+     "rule": "кото́рый turli shaklda",
+     "can": "Odam va narsani aniq tasvirlaysiz, ish suhbatidan o'tasiz",
+     "ready": true
+    },
+    {
+     "id": 46,
+     "title": "Пока́, по́сле того́ как, хотя́",
+     "topic": "Gap ulash 2: -ganda, -gandan keyin",
+     "uz": "-ayotganda, -gandan keyin, -sa ham",
+     "rule": "Voqeani bog'lash",
+     "can": "Voqeani boshidan oxirigacha aytib berasiz",
+     "ready": true
+    },
+    {
+     "id": 47,
+     "title": "Согла́сен, дово́лен, гото́в",
+     "topic": "Qisqa sifat: bandman; fikr va dalil",
+     "uz": "Roziman, mamnunman, tayyorman",
+     "rule": "Qisqa sifatlar va dalil",
+     "can": "Fikringizni himoya qilasiz, muammoni hal qilasiz",
+     "ready": true
+    },
+    {
+     "id": 48,
+     "title": "Разгово́р обо всём",
+     "topic": "Takror (A2): yakuniy suhbat",
+     "uz": "Hamma narsa haqida suhbat",
+     "rule": "A2 yakuni",
+     "can": "Ish, shifokor, xizmat va bayramda bemalol gaplashasiz",
+     "ready": true
+    }
+   ],
+   "blocks": [
+    {
+     "title": "Batafsil aytish",
+     "ids": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "title": "Yo'l va joy",
+     "ids": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "title": "Ishni aniq aytish",
+     "ids": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "title": "Voqea va fikr",
+     "ids": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "title": "Erkin gaplashish",
+   "count": 20,
+   "blocks": [
+    {
+     "title": "Shart, majburiyat, tanlov",
+     "ids": [
+      49,
+      50,
+      51,
+      52
+     ]
+    },
+    {
+     "title": "Sabab, vaqt, yo'l",
+     "ids": [
+      53,
+      54,
+      55,
+      56,
+      57
+     ]
+    },
+    {
+     "title": "Aniq va to'liq aytish",
+     "ids": [
+      58,
+      59,
+      60,
+      61,
+      62
+     ]
+    },
+    {
+     "title": "Yangilik, fikr, his",
+     "ids": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "id": 49,
+     "title": "Е́сли бы я знал",
+     "topic": "Agar bilganimda, kelgan bo'lardim",
+     "uz": "Agar bilganimda edi",
+     "rule": "е́сли бы + -л, … бы + -л",
+     "can": "Bo'lmagan ishni, afsus va orzuni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 50,
+     "title": "Мне пришло́сь, мне хо́чется",
+     "topic": "Majbur bo'ldim, ko'nglim tusayapti",
+     "uz": "Majbur bo'ldim, ko'nglim tusayapti",
+     "rule": "мне пришло́сь, хо́чется, везёт + -ть",
+     "can": "Nega majbur bo'lganingizni va ko'nglingiz nima xohlashini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 51,
+     "title": "Чем бо́льше, тем лу́чше",
+     "topic": "Qancha ko'p, shuncha yaxshi",
+     "uz": "Qancha ko'p bo'lsa, shuncha yaxshi",
+     "rule": "чем …, тем …; всё лу́чше",
+     "can": "Tanlovingizni solishtirib, batafsil tushuntirasiz",
+     "ready": true
+    },
+    {
+     "id": 52,
+     "title": "Дава́йте перенесём встре́чу",
+     "topic": "Telefonda: ko'chirish, bekor qilish",
+     "uz": "Keling, uchrashuvni ko'chiraylik",
+     "rule": "перенести́ на, отмени́ть, пло́хо слы́шно",
+     "can": "Telefonda uchrashuvni ko'chirasiz yoki bekor qilasiz",
+     "ready": true
+    },
+    {
+     "id": 53,
+     "title": "Из-за дождя́, благодаря́ дру́гу",
+     "topic": "Sabab: tufayli, sharofati bilan",
+     "uz": "Yomg'ir tufayli, do'stim sharofati bilan",
+     "rule": "из-за + -а, благодаря́ + -у, несмотря́ на",
+     "can": "Nega shunday bo'lganini bitta gapda tushuntirasiz",
+     "ready": true
+    },
+    {
+     "id": 54,
+     "title": "За неде́лю, на неде́лю",
+     "topic": "Muddat: bir haftada, bir haftaga",
+     "uz": "Bir haftada va bir haftaga",
+     "rule": "за, на, к, с … до, уже́ + muddat",
+     "can": "Ish qancha davom etgani va qachonga tayyor bo'lishini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 55,
+     "title": "У врача́ и в парикма́херской",
+     "topic": "Shifokor va sartaroshda",
+     "uz": "Shifokorda va sartaroshxonada",
+     "rule": "бо́льно + -ть; хочу́ постри́чься",
+     "can": "Qabulga yozilasiz, shikoyatingizni va qanday soch olishni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 56,
+     "title": "Говори́м са́ми: по́сле о́тпуска",
+     "topic": "Takror (49-55): sayohatdan keyin",
+     "uz": "Gapirish sinovi: ta'tildan keyin",
+     "rule": "49-55-darslar takrori",
+     "can": "Ta'til, telefon va shifokor suhbatini o'zingiz olib borasiz",
+     "ready": true
+    },
+    {
+     "id": 57,
+     "title": "Бежа́л, плыл, обошёл",
+     "topic": "Harakat fe'llari 5: yugurdi, suzdi",
+     "uz": "Yugurdi, suzdi, aylanib o'tdi",
+     "rule": "бежа́ть / бе́гать, плыть / пла́вать; об-, с-",
+     "can": "Safar va harakatni batafsil aytib berasiz",
+     "ready": true
+    },
+    {
+     "id": 58,
+     "title": "То есть, как бу́дто",
+     "topic": "Aniqlashtirish: ya'ni, go'yo, uchun",
+     "uz": "Ya'ni, go'yo",
+     "rule": "то есть, как бу́дто, для того́ что́бы",
+     "can": "Fikringizni boshqacha qilib tushuntirasiz va aniqlashtirib so'raysiz",
+     "ready": true
+    },
+    {
+     "id": 59,
+     "title": "С двумя́ друзья́ми, у всех",
+     "topic": "Sonlar shakli: ikkitadan; hamma, butun",
+     "uz": "Ikki do'stim bilan, hammada",
+     "rule": "двух, двум, двумя́; все, всех, всем",
+     "can": "Son va “hamma” bilan har qanday gapni tuzasiz",
+     "ready": true
+    },
+    {
+     "id": 60,
+     "title": "В ба́нке: креди́т и регистра́ция",
+     "topic": "Bank, kredit, ro'yxatdan o'tish",
+     "uz": "Bankda: kredit va ro'yxatdan o'tish",
+     "rule": "под проце́нт, на год, по па́спорту",
+     "can": "Bank va idorada shartlarni so'rab, hujjat topshirasiz",
+     "ready": true
+    },
+    {
+     "id": 61,
+     "title": "Всё сде́лано",
+     "topic": "Kim qilgani noma'lum: qilingan",
+     "uz": "Hammasi qilingan",
+     "rule": "сде́лан, постро́ен, откры́т; стро́ится",
+     "can": "Nima qilingan va nima qilinmaganini aytasiz",
+     "ready": true
+    },
+    {
+     "id": 62,
+     "title": "Спор на рабо́те",
+     "topic": "Ishda: kelishmovchilikni hal qilish",
+     "uz": "Ishdagi tortishuv",
+     "rule": "вме́сто того́ что́бы; дава́йте так",
+     "can": "Ishdagi nizoni xotirjam gapirib hal qilasiz",
+     "ready": true
+    },
+    {
+     "id": 63,
+     "title": "Чита́ем но́вости",
+     "topic": "Yangilik o'qiymiz: kitobiy shakllar",
+     "uz": "Yangiliklarni o'qiymiz",
+     "rule": "рабо́тающий, сде́ланный, чита́я = кото́рый, когда́",
+     "can": "Yangilikni o'qib tushunasiz va oddiy gap bilan aytib berasiz",
+     "ready": true
+    },
+    {
+     "id": 64,
+     "title": "Говоря́т, что…",
+     "topic": "Birovning gapini yetkazish",
+     "uz": "Aytishlaricha...",
+     "rule": "говоря́т, что; ли; что́бы; я́кобы",
+     "can": "Eshitgan gap, savol va iltimosni yetkazasiz",
+     "ready": true
+    },
+    {
+     "id": 65,
+     "title": "Дочита́л, переде́лал, заговори́л",
+     "topic": "Fe'l boshi: oxirigacha, qaytadan",
+     "uz": "Oxirigacha o'qidim, qaytadan qildim",
+     "rule": "до-, пере-, за-, по-",
+     "can": "Ishni oxirigacha, qaytadan yoki birdan qilganingizni aytasiz",
+     "ready": true
+    },
+    {
+     "id": 66,
+     "title": "Я счита́ю, что…",
+     "topic": "Bahs: fikr, dalil, murosa",
+     "uz": "Menimcha...",
+     "rule": "счита́ю, во-пе́рвых, допу́стим",
+     "can": "Bahsda dalil keltirasiz, e'tiroz bildirasiz va kelishasiz",
+     "ready": true
+    },
+    {
+     "id": 67,
+     "title": "Сочу́вствую! Поздравля́ю!",
+     "topic": "Hamdardlik, tabrik, uzoq hikoya",
+     "uz": "Hamdardman! Tabriklayman!",
+     "rule": "поздравля́ю с, жела́ю + -а, сочу́вствую + -у",
+     "can": "Qayg'u va quvonchda to'g'ri so'z aytasiz, uzoq hikoya qilasiz",
+     "ready": true
+    },
+    {
+     "id": 68,
+     "title": "Говори́м свобо́дно",
+     "topic": "Takror (B1): yakuniy suhbat",
+     "uz": "Erkin gaplashamiz",
+     "rule": "B1 yakuni",
+     "can": "Istalgan kundalik mavzuda tayyorgarliksiz gaplashasiz",
+     "ready": true
+    }
+   ]
+  }
+ ]
+}

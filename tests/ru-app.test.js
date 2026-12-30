@@ -6,18 +6,18 @@ import { loadApp, fakeServer, session, closeAll } from './helpers/load-app.js';
 /* Kurs tanlash (js/course.js), rus kursi manzillari, bosh sahifa va takrorlash (ru-app.js, ru-home.js).
    Dars ekranining o'zi bu yerda soxta: faqat mount/unmount chaqiruvlari yoziladi. */
 const lesson6 = JSON.parse(fs.readFileSync(new URL('../data/ru/lesson-6.json', import.meta.url)));
-/* Test kursi: tuzilishi haqiqiy course.json niki, tayyor darslarni test o'zi belgilaydi (odatda faqat 6). Shunda
-   saytda yangi dars ochilsa bu testlar o'zgarmaydi. ready=null: haqiqiy fayl o'z holicha */
+/* Test kursi: v36 dagi darajali kurs (A1, A2, B1), nusxasi helpers/ru-course-eski.json da; tayyor darslarni test o'zi belgilaydi
+   (odatda faqat 6). ready=null: saytdagi haqiqiy course.json o'z holicha */
 let ready;
 const readFile = fs.readFileSync.bind(fs);
-const realCourse = () => JSON.parse(readFile(new URL('../data/ru/course.json', import.meta.url), 'utf8'));
+const course = path => JSON.parse(readFile(new URL(path, import.meta.url), 'utf8')), oldCourse = () => course('./helpers/ru-course-eski.json'), realCourse = () => course('../data/ru/course.json');
 beforeEach(() => {
   ready = ['6'];
   vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
     if (!ready || !String(file).endsWith('data/ru/course.json')) return readFile(file, ...rest);
-    const course = realCourse();
-    course.stages.flatMap(x => x.lessons).forEach(l => { l.ready = ready.includes(String(l.id)); });
-    return JSON.stringify(course);
+    const c = oldCourse();
+    c.stages.flatMap(x => x.lessons).forEach(l => { l.ready = ready.includes(String(l.id)); });
+    return JSON.stringify(c);
   });
 });
 const ruServer = accounts => {
@@ -442,22 +442,20 @@ describe('A1 dan A2 ga', () => {
 });
 
 describe('haqiqiy course.json', () => {
-  it('yangi o\'quvchiga 0a, o\'tkazib yuborgach 1-dars; har tayyor dars ochiladi va savollari takrorlashda topiladi', async () => {
+  it('yangi o\'quvchiga 1.1-dars; har tayyor dars ochiladi va savollari takrorlashda topiladi', async () => {
     ready = null;
     const app = await loadApp({ page: 'ru.html', server: ruServer(), storage: session(1) });
     await app.advance(3000);
     const main = () => $(app, '.ruh-go .btn').getAttribute('href');
-    expect(main()).toBe('#dars-0a');
-    await click(app, '[data-ru-act=skip]');
-    expect(main()).toBe('#dars-1');
+    expect(main()).toBe('#dars-1.1');
     const open = realCourse().stages.flatMap(x => x.lessons).filter(l => l.ready);
     expect([...app.document.querySelectorAll('a.ruh-row')].map(a => a.getAttribute('href'))).toEqual(open.map(l => `#dars-${l.id}`));
     for (const { id } of open) {
       await go(app, `#dars-${id}`);
-      expect([hash(app), !!$(app, '.ru-lesson[data-step=kirish] .ru-next')], `${id}-dars`).toEqual([`#dars-${id}/kirish`, true]);
+      expect([hash(app), !!$(app, '.ru-lesson[data-step=nazariya] .ru-next')], `${id}-dars`).toEqual([`#dars-${id}/nazariya`, true]);
       const L = app.window.__l = JSON.parse(readFile(new URL(`../data/ru/lesson-${id}.json`, import.meta.url), 'utf8'));
       const keys = [...(L.drills || []).flatMap((d, g) => d.items.map((_, i) => `mashq.${g}.${i}`)), ...L.quiz.map((_, i) => `test.${i}`), ...L.words.map((_, i) => `sozlar.${i}`),
-        ...L.rules.flatMap((x, k) => [...(x.checks || []).map((_, i) => `qoida.${k}.${i}`), ...(x.say ? [`qoida.${k}.s`] : [])]), ...(L.chain || []).flatMap((c, z) => c.steps.map((_, i) => `zanjir.${z}.${i}`))];
+        ...(L.chain || []).flatMap((c, z) => c.steps.map((_, i) => `zanjir.${z}.${i}`))];
       const bad = keys.filter(k => {
         const x = app.run(`RuApp.findItem(__l,${JSON.stringify(k)})`);
         return !x || !(x.text || x.uz) || /[{}[\]]/.test([x.text, x.answer, x.uz, x.why, ...(x.opts || [])].join(' '));
@@ -468,9 +466,9 @@ describe('haqiqiy course.json', () => {
   });
 });
 
-/* kurs-yangi.json course.json o'rniga qo'yilganda: 8 bosqich, 39 dars, id "1.1" */
+/* Saytdagi kurs (course.json): 8 bosqich, 39 dars, id "1.1" */
 describe('yangi kurs', () => {
-  const course = open => { const c = JSON.parse(readFile(new URL('../data/ru/kurs-yangi.json', import.meta.url), 'utf8')); c.stages.flatMap(s => s.lessons).forEach(l => { l.ready = open.includes(l.id); }); return c; };
+  const course = open => { const c = JSON.parse(readFile(new URL('../data/ru/course.json', import.meta.url), 'utf8')); c.stages.flatMap(s => s.lessons).forEach(l => { l.ready = open.includes(l.id); }); return c; };
   const fresh = async (before = '', open = ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1']) => {
     ready = null;
     const s = ruServer(), plain = fs.readFileSync;

@@ -295,7 +295,7 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
         ...need(own, ['ask', 'uz', 'frame'], 'own'), ...need(turns, ['bot', 'botUz', 'task', 'a'], 'turns'), ...need(talks, ['scene', 'you', 'bot'], 'talk'),
         ...need(L.speech ? [L.speech] : [], ['task', 'model', 'modelUz'], 'speech'),
       ]).toEqual([]);
-      if (L.speech) expect(L.speech.rounds).toEqual(review ? [90, 75, 60] : [60, 45, 30]);
+      if (L.speech) expect(L.speech.rounds).toEqual(review || L.id === '8.5' ? [90, 75, 60] : [60, 45, 30]);
     });
 
     it('variantli savollar: a indeksi ichkarida, variantlar har xil, test qoidasi mavjud', () => {

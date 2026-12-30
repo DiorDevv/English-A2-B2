@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Rus tili darslari uchun tahririy hisobot (test emas: natija har doim 0, qarorni muharrir qiladi).
-   node scripts/ru-lint.mjs          — hamma dars
+   node scripts/ru-lint.mjs          — saytdagi kursning hamma darsi
    node scripts/ru-lint.mjs 3 0b     — faqat shu darslar (oldingi darslar baribir hisobga olinadi)
-   node scripts/ru-lint.mjs 1.1      — yangi kurs (kurs-yangi.json): faqat yangi darslar hisobga olinadi, eski kurs so'zlari emas
+   node scripts/ru-lint.mjs 1.1      — yangi kurs: faqat yangi darslar hisobga olinadi, eski kurs so'zlari emas
    a) ro'yxatda yo'q so'zlar  b) takror kiritilgan so'zlar  c) hali o'tilmagan grammatika
    d) har xil urg'u            e) to'g'ri javob o'rni taqsimoti */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +17,8 @@ const R = box.window.RuCheck;
 const setOf = s => new Set(s.trim().split(/\s+/));
 
 /* Dars tartibi course.json dan (hamma daraja ketma-ket). Unda hali yo'q darslar (yozilayotgan daraja) oxirida, raqami bo'yicha */
-const isNew = id => /^\d\.\d$/.test(id), args = process.argv.slice(2).map(String), NEW = args.some(isNew), COURSE = NEW ? 'kurs-yangi.json' : 'course.json';
+const isNew = id => /^\d\.\d$/.test(id), args = process.argv.slice(2).map(String), first = (() => { try { return JSON.parse(readFileSync(new URL('course.json', DIR), 'utf8')).stages[0].id; } catch { return ''; } })();
+const NEW = args.length ? args.some(isNew) : first === '1', COURSE = NEW && existsSync(new URL('kurs-yangi.json', DIR)) ? 'kurs-yangi.json' : 'course.json';
 const listed = (() => { try { return JSON.parse(readFileSync(new URL(COURSE, DIR), 'utf8')).stages.flatMap(s => s.lessons || []).map(l => String(l.id)); } catch (e) { console.log(`! ${COURSE} o'qilmadi: ${e.message}`); return NEW ? [] : ['0a', '0b']; } })();
 const order = [...listed, ...Array.from({ length: 99 }, (_, i) => NEW ? `${Math.floor(i / 9) + 1}.${i % 9 + 1}` : String(i + 1)).filter(id => !listed.includes(id))];
 const rank = id => order.indexOf(String(id));
