@@ -2,7 +2,7 @@
  "id": "2.4",
  "level": "2-bosqich",
  "title": "Мой рабо́чий день",
- "uz": "Yig'ish: mening ish kunim",
+ "uz": "Ish kunim",
  "minutes": 45,
  "goals": [
   "Ish kuningizni ertalabdan kechgacha bir daqiqa gapirib berasiz",
@@ -680,17 +680,6 @@
    "ex": {
     "ru": "Ве́чером я смотрю́ но́вости.",
     "uz": "Kechqurun yangiliklar ko'raman."
-   }
-  },
-  {
-   "ru": "иду́ домо́й",
-   "uz": "uyga ketyapman",
-   "g": "-",
-   "form": "вы идёте домо́й",
-   "set": 3,
-   "ex": {
-    "ru": "Я сейча́с иду́ домо́й.",
-    "uz": "Men hozir uyga ketyapman."
    }
   }
  ],

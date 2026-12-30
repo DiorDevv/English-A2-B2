@@ -1143,11 +1143,12 @@ function wrongPrep(r,h){
 }
 
 /* Suhbatdosh gapini takrorlash javob emas. Salom so'zlari hisobga olinmaydi: ikkala tomon ham salomlashadi */
-function isEcho(transcript,bot,score,own){
+function isEcho(transcript,bot,score,own,answers){
   const words=t=>spoken(t).list.map(x=>x.w).filter(w=>!GREETING.has(w)&&!FILLERS.test(w)),mine=words(transcript);
   if(!mine.length)return false;
   const said=mine.join(' '),parts=[bot,...String(bot).split(/[.!?…]+/)].map(words).filter(p=>p.length);
-  if(parts.some(p=>p.join(' ')===said)&&(own||score<1))return true;
+  /* Qisqa javob ("Есть.") savolning ichida ham bor: ball to'liq chiqsa ham, faqat aynan shunday javob bo'lsa o'tadi ("До за́втра!") */
+  if(parts.some(p=>p.join(' ')===said)&&(own||!answers.some(x=>words(x).join(' ')===said)))return true;
   if(score>=1||own)return false;
   if(mine.length>2&&` ${parts[0]?.join(' ')} `.includes(` ${said} `))return true;
   return parts.some(p=>{
@@ -1202,7 +1203,7 @@ function heard(transcript,{a,alt=[],keys=[],bot,son}={}){
     if(!best||pass&&!best.pass||pass===best.pass&&score>best.score)best={pass,score,missed,mine};
   });
   if(!best||!all.length)return{ok:false,score:0,missed:best?best.missed:[]};
-  const echo=bot&&isEcho(transcript,bot,best.score,said.own);
+  const echo=bot&&isEcho(transcript,bot,best.score,said.own,answers);
   return{ok:!echo&&best.pass&&(keys||[]).every(k=>keyHeard(k,best.mine)||keyHeard(k,all)),score:best.score,missed:best.missed};
 }
 

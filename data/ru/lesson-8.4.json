@@ -1277,7 +1277,6 @@
       "Помоги́ мне, пожа́луйста.",
       "Помоги́, пожа́луйста.",
       "Да, пожа́луйста.",
-      "Да, нужна́.",
       "Коне́чно!",
       "Да, коне́чно.",
       "Да, о́чень нужна́.",
@@ -1289,7 +1288,7 @@
       "Да, спаси́бо."
      ],
      "keys": [
-      "да|конечно|помоги|помочь|нужна|пожалуйста"
+      "пожалуйста|конечно|помоги|можешь|нужна помощь|очень нужна|да спасибо"
      ]
     },
     {
@@ -1533,9 +1532,9 @@
   "model": "До́брый день! Мо́жно войти́? У меня́ пробле́ма. Мой компью́тер слома́лся, и отчёт не открыва́ется. Мне нужна́ по́мощь. Тиму́р мо́жет помо́чь, но он сейча́с на совеща́нии. Вы мо́жете ему́ сказа́ть? И ещё у меня́ про́сьба. Мо́жно за́втра уйти́ пора́ньше? Моя́ дочь заболе́ла, нам ну́жно к врачу́. И мо́жно взять о́тпуск с понеде́льника? Я всё сде́лаю до пя́тницы. Заявле́ние напишу́ сего́дня. Большо́е спаси́бо за по́мощь!",
   "modelUz": "Xayrli kun! Kirsam maylimi? Menda muammo bor. Kompyuterim buzildi, hisobot ham ochilmayapti. Menga yordam kerak. Timur yordam bera oladi, lekin u hozir yig'ilishda. Unga aytib qo'ya olasizmi? Yana bir iltimosim bor. Ertaga ertaroq ketsam maylimi? Qizim kasal bo'lib qoldi, shifokorga borishimiz kerak. Dushanbadan ta'til olsam ham maylimi? Hammasini juma kunigacha qilib qo'yaman. Arizani bugun yozaman. Yordamingiz uchun katta rahmat!",
   "rounds": [
-   75,
    60,
-   45
+   45,
+   30
   ],
   "watch": [
    "Buzilgan narsaga mos shaklni oldingizmi? Компью́тер слома́лся, маши́на слома́лась.",

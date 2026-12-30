@@ -605,17 +605,6 @@
    }
   },
   {
-   "ru": "ру́чка",
-   "uz": "ruchka",
-   "g": "f",
-   "form": "ру́чк{и}",
-   "set": 2,
-   "ex": {
-    "ru": "Чьи э́то ру́чки?",
-    "uz": "Bular kimning ruchkalari?"
-   }
-  },
-  {
    "ru": "фотогра́фия",
    "uz": "surat, foto",
    "g": "f",
@@ -624,17 +613,6 @@
    "ex": {
     "ru": "Каки́е краси́вые фотогра́фии!",
     "uz": "Qanday chiroyli suratlar!"
-   }
-  },
-  {
-   "ru": "вопро́с",
-   "uz": "savol",
-   "g": "m",
-   "form": "вопро́с{ы}",
-   "set": 2,
-   "ex": {
-    "ru": "У вас есть вопро́сы?",
-    "uz": "Savollaringiz bormi?"
    }
   },
   {
@@ -657,17 +635,6 @@
    "ex": {
     "ru": "У нас больши́е о́кна.",
     "uz": "Derazalarimiz katta."
-   }
-  },
-  {
-   "ru": "де́ньги",
-   "uz": "pul",
-   "g": "-",
-   "form": "faqat ko'plik",
-   "set": 3,
-   "ex": {
-    "ru": "Где мо{и́} де́ньги?",
-    "uz": "Pulim qayerda?"
    }
   },
   {

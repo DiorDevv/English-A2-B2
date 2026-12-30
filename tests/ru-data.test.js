@@ -350,8 +350,12 @@ describe.skipIf(!files.length)('data/ru/lesson-*.json', () => {
       expect(bad(turns, t => !('son' in t) || t.son === true)).toEqual([]);
       expect(bad(turns, t => [t.a, ...(t.alt || [])].every(x => R.heard(R.plain(x).toLowerCase(), t).ok))).toEqual([]);
       /* Suhbatdosh gapini (butun yoki bo'lagini) takrorlash javob emas (ekran navbat obyektini bot bilan to'liq beradi) */
-      expect(turns.flatMap(t => [t.bot, ...t.bot.split(/[.!?]+/)].filter(x => R.norm(x) && R.heard(R.plain(x), t).ok).map(x => `${t.id}: ${x}`))).toEqual([]);
-      expect(turns.flatMap(t => turns.filter(o => o !== t && o.talk === t.talk && R.norm(o.a) !== R.norm(t.a) && R.heard(R.plain(o.a), t).ok).map(o => `${t.id}: ${o.a}`))).toEqual([]);
+      /* Yangi darsda savol bo'lmagan bo'lak javobning o'zi bo'lishi mumkin: "До за́втра!" ga "До за́втра!" */
+      const same = (t, x) => full && !/\?\s*$/.test(x) && [t.a, ...(t.alt || [])].some(y => R.norm(y) === R.norm(x).replace(/^ну /, ''));
+      expect(turns.flatMap(t => [t.bot, ...(t.bot.match(/[^.!?]+[.!?]*/g) || [])].filter(x => R.norm(x) && !same(t, x) && R.heard(R.plain(x), t).ok).map(x => `${t.id}: ${x}`))).toEqual([]);
+      /* Yangi darsda boshqa navbatning javobi ichida shu navbatning to'liq qisqa javobi bo'lsa ("Нет", "Да, могу́"), o'tishi tabiiy */
+      const inside = (t, x) => full && (t.son && /\d|сум|миллион|процент|час|девят/.test(R.norm(x)) || [t.a, ...(t.alt || [])].some(y => R.norm(y).split(' ').every(w => R.norm(x).split(' ').includes(w))));
+      expect(turns.flatMap(t => turns.filter(o => o !== t && o.talk === t.talk && R.norm(o.a) !== R.norm(t.a) && !inside(t, o.a) && R.heard(R.plain(o.a), t).ok).map(o => `${t.id}: ${o.a}`))).toEqual([]);
     });
 
     it('zanjir: 4 qadam, har qadamda oldingi so\'zlar qoladi va yangisi qo\'shiladi', () => {

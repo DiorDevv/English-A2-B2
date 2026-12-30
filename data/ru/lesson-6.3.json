@@ -78,7 +78,7 @@
     "title": "Kim qiladi: бу́дет yoki бу́дут",
     "blocks": [
      {
-      "p": "Odamga qarab faqat бу́ду o'zgaradi, ikkinchi fe'l joyida qoladi. Qo'shimchalar пишу́, пи́шешь, пи́шут dagi bilan bir xil, urg'u doim бу́ da. O'tgan zamondan farqi: bu yerda erkak va ayol shakli yo'q, он ham, она́ ham бу́дет."
+      "p": "Odamga qarab faqat бу́ду o'zgaradi, ikkinchi fe'l joyida qoladi. Qo'shimchalar пишу́, пи́шешь, пи́шут dagi bilan bir xil, urg'u doim birinchi bo'g'inda. O'tgan zamondan farqi: bu yerda erkak va ayol shakli yo'q, он ham, она́ ham бу́дет."
      },
      {
       "table": {
@@ -740,7 +740,7 @@
      "why": "“Bo'lmaydi” doim не бу́дет."
     },
     {
-     "q": "Do'stingizga choy taklif qiling.",
+     "q": "Do'stingizga choy taklif qilasiz. Qanday deysiz?",
      "opts": [
       "Бу́дешь чай?",
       "Бу́дет чай?",
@@ -1313,7 +1313,8 @@
       "Нет, я бу́ду до́ма.",
       "Нет, не бу́ду.",
       "Нет, я не бу́ду рабо́тать.",
-      "Нет, ве́чером я отдыха́ю."
+      "Нет, ве́чером я отдыха́ю.",
+      "Не бу́ду."
      ],
      "keys": [
       "отдых|дома|не буду"
