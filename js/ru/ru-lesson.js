@@ -968,5 +968,5 @@ function unmount(){
   document.removeEventListener('keydown',onKey);
   root.innerHTML='';root=L=step=offSpeech=null;
 }
-window.RuLesson={mount,unmount};
+window.RuLesson={mount,unmount,ui:{mk,mix,ru,uz,sayBtn,block}}; // ui: js/ru/ru-tools.js uchun, dars holatiga bog'liq emas
 })();

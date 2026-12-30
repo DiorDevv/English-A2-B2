@@ -1,15 +1,19 @@
 /* ── Rus tili kursi: manzil, yuklash, takrorlash ──
-   Yagona manba location.hash: #bosh (#darslar: o'sha sahifa, darslar ro'yxatida), #dars-1.1/<bosqich> (eski kursda #dars-6), #takror.
+   Yagona manba location.hash: #bosh (#darslar: o'sha sahifa, darslar ro'yxatida), #dars-1.1/<bosqich> (eski kursda #dars-6), #takror,
+   #grammatika, #lugat, #gapirish va #gapirish/3.1.0 (dars.suhbat): js/ru/ru-tools.js.
    Noto'g'ri manzil location.replace bilan almashtiriladi: tarixga yozilmaydi, orqaga tugmasi tuzoqqa tushmaydi. */
 const RuApp=(function(){
   const STEPS=['kirish','nazariya','qoida','sozlar','mashq','zanjir','ozim','suhbat','nutq','test','natija'];
+  const TOOLS=['gapirish','lugat','grammatika'];
   const LESSON_ID=/^dars-(0[ab]|[1-9]\.[1-9]|[1-9]\d?)(?:\/(.*))?$/;
 
   /* Sof: '#dars-6/mashq' → {view:'dars',id:'6',step:'mashq'}; step:null = qayerda to'xtagan bo'lsa o'sha joy */
   function parse(hash){
     const h=String(hash==null?'':hash).replace(/^#/,'');
     if(!h||h==='bosh')return{view:'bosh'};
-    if(h==='darslar'||h==='takror')return{view:h};
+    if(h==='darslar'||h==='takror'||TOOLS.includes(h))return{view:h};
+    const t=/^gapirish\/([1-9]\.[1-9]\.\d)$/.exec(h);
+    if(t)return{view:'gapirish',talk:t[1]};
     const m=LESSON_ID.exec(h);
     if(!m)return{view:'bosh',redirect:'#bosh'};
     if(m[2]===undefined)return{view:'dars',id:m[1],step:null};
@@ -69,7 +73,7 @@ const RuApp=(function(){
   function failed(){
     message('warn','Yuklab bo\'lmadi',navigator.onLine===false?'Internet yo\'q. Ulanib, qayta urinib ko\'ring. Javoblaringiz shu qurilmada saqlangan.':'Dars ma\'lumoti kelmadi. Internetni tekshirib, qayta urinib ko\'ring.','<button type="button" class="btn" data-ru-act="retry">Qayta urinish</button>');
   }
-  function close(){RuReview.leave();if(open){open=null;RuLesson.unmount()}}
+  function close(){RuReview.leave();RuTools.leave();if(open){open=null;RuLesson.unmount()}}
   function go(hash){if(location.hash===hash)route();else location.hash=hash}
 
   function markNav(view){
@@ -97,6 +101,11 @@ const RuApp=(function(){
       const course=await getCourse();
       if(!live())return;
       if(r.view==='dars')await showLesson(r,course,live);
+      else if(TOOLS.includes(r.view)){
+        close();setView(r.view);loading();
+        await RuTools.start(r,course,load,live);
+        if(live())arrive(r.talk?'.rt-none':'h1'); // suhbat fokusni o'zi qo'yadi
+      }
       else{close();setView(r.view==='takror'?'takror':'bosh');if(r.view==='takror')await RuReview.start(live);else showHome(course,r.view)}
     }catch(e){
       if(!live())return;

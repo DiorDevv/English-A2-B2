@@ -22,8 +22,8 @@ const PRECACHE=[
   '/css/review.css?v=38','/js/storage-migrate.js?v=38','/js/review-view.js?v=38',
   // Rus tili kursi. Dars mazmuni (data/ru/lesson-*.json) bu yerda yo'q: ochilgan dars pastdagi fetch orqali keshga tushadi
   '/ru.html','/css/ru.css?v=38','/css/fonts/ll-cyr.woff2','/js/course.js?v=38',
-  '/js/ru/ru-check.js?v=38','/js/ru/ru-speech.js?v=38','/js/ru/ru-state.js?v=38','/js/ru/ru-read.js?v=38','/js/ru/ru-lesson.js?v=38','/js/ru/ru-home.js?v=38','/js/ru/ru-app.js?v=38',
-  '/data/ru/course.json',
+  '/js/ru/ru-check.js?v=38','/js/ru/ru-speech.js?v=38','/js/ru/ru-state.js?v=38','/js/ru/ru-read.js?v=38','/js/ru/ru-lesson.js?v=38','/js/ru/ru-home.js?v=38','/js/ru/ru-tools.js?v=38','/js/ru/ru-app.js?v=38',
+  '/data/ru/course.json','/data/ru/grammatika.json','/data/ru/lugat.json','/data/ru/suhbatlar.json',
   '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'
 ];
 self.addEventListener('install',e=>{

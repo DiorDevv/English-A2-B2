@@ -12,3 +12,6 @@ Yig'ish darsida (1.5, 2.4 ...) yangi grammatika yo'q: nutq tuzilishi, namuna nut
 
 **Qolgani:** `words` 12-20 (2-3 to'plam) · `drills` 4-5 guruh, jami 20-28 · `chain` 2-3x4 · `own` 4-5 · `talk` 1-2 suhbat, 5-6 navbat · `speech` 1 · `quiz` aynan 20 (4 variant, izoh bilan, oxirgi 2-3 tasi oldingi darslardan), o'tish 17/20.
 `oq`: so'z noodatiy o'qilsa (его́ → yivó, что → shto) dastur o'zi chiqaradi; dastur xato qilgan joydagina qo'lda yoziladi.
+
+## Darsdan tashqari bo'limlar (`js/ru/ru-tools.js`)
+Grammatika (`data/ru/grammatika.json`, qo'lda yoziladi), Lug'at va Gapirish (`lugat.json`, `suhbatlar.json`, darslardan yig'iladi). Darsda so'z yoki suhbat o'zgarsa: `node scripts/ru-bolimlar.mjs`. Qoida jadvali o'zgarsa, grammatika.json ham tuzatiladi. Bu bo'limlar dars natijasiga yozmaydi.
