@@ -1,0 +1,1644 @@
+{
+ "id": "4.4",
+ "level": "4-bosqich",
+ "title": "Мне нра́вится, я люблю́",
+ "uz": "Yoqadi, yaxshi ko'raman",
+ "minutes": 45,
+ "goals": [
+  "Nima yoqishini va yoqmasligini aytasiz",
+  "Nima qilishni yaxshi ko'rishingizni aytasiz va so'raysiz",
+  "Fikringizning sababini aytasiz va ikki narsani solishtirasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida nima yoqishini, nima yoqmasligini va nimani ko'proq yaxshi ko'rishingizni sababi bilan aytasiz. Suhbatdoshdan ham xuddi shuni so'raysiz.",
+  "warm": [
+   {
+    "uz": "Men kitob o'qiyapman.",
+    "ru": "Я чита́ю кни́гу."
+   },
+   {
+    "uz": "Men akamni kutyapman.",
+    "ru": "Я жду бра́та."
+   },
+   {
+    "uz": "Meni tushunyapsizmi?",
+    "ru": "Вы меня́ понима́ете?"
+   },
+   {
+    "uz": "Men uni (erkak) bilaman.",
+    "ru": "Я его́ зна́ю."
+   },
+   {
+    "uz": "Men yangi mashina sotib olmoqchiman.",
+    "ru": "Я хочу́ купи́ть но́вую маши́ну."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Menga yoqadi: мне нра́вится",
+    "blocks": [
+     {
+      "p": "Bu gap o'zbekchadagidek tuziladi: “menga yoqadi” = мне нра́вится. Boshida я emas, “menga” turadi. Yoqqan narsa esa lug'atdagi shaklida qoladi, 4.3-darsdagi -у bu yerda kerak emas: Мне нра́вится му́зыка. Oxiridagi -тся “tsa” deb o'qiladi: “nrávitsa”."
+     },
+     {
+      "table": {
+       "head": [
+        "Kimga",
+        "Ruscha",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "menga",
+         "мне",
+         "Мне нра́вится наш о́фис."
+        ],
+        [
+         "senga",
+         "тебе́",
+         "Тебе́ нра́вится му́зыка?"
+        ],
+        [
+         "unga (erkak)",
+         "ему́",
+         "Ему́ нра́вится футбо́л."
+        ],
+        [
+         "unga (ayol)",
+         "ей",
+         "Ей нра́вится э́та су́мка."
+        ],
+        [
+         "bizga",
+         "нам",
+         "Нам нра́вится э́тот го́род."
+        ],
+        [
+         "sizga",
+         "вам",
+         "Вам нра́вится рабо́та?"
+        ],
+        [
+         "ularga",
+         "им",
+         "Им нра́вится наш дом."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Fikr so'rashning qisqa yo'li ham bor: Как вам о́фис? (Ofis sizga qalay?), do'stga Как тебе́ фильм? Javob ham qisqa bo'ladi: Да, о́чень yoki Не о́чень. Ism bilan aytish keyinroq o'tiladi, hozircha ему́ va ей yetadi."
+     },
+     {
+      "daftar": "мне, тебе́, ему́, ей, нам, вам, им + нра́вится + narsa (-у siz)"
+     }
+    ]
+   },
+   {
+    "title": "Bitta bo'lsa нра́вится, ko'p bo'lsa нра́вятся",
+    "blocks": [
+     {
+      "p": "Fe'l kimga yoqishiga emas, nima yoqishiga qaraydi. Narsa bitta bo'lsa нра́вится, ko'p bo'lsa нра́вятся. Ish-harakat yoqsa, fe'lning -ть shakli qo'yiladi va oldida doim нра́вится turadi."
+     },
+     {
+      "table": {
+       "head": [
+        "Nima yoqadi",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "bitta narsa",
+         "Мне нра́в{ится} э́та пе́сня.",
+         "Menga bu qo'shiq yoqadi."
+        ],
+        [
+         "ko'p narsa",
+         "Мне нра́в{ятся} э́ти пе́сни.",
+         "Menga bu qo'shiqlar yoqadi."
+        ],
+        [
+         "ish-harakat",
+         "Мне нра́в{ится} гото́вить.",
+         "Menga ovqat qilish yoqadi."
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "э́та пе́сня → нра́в{ится} | э́ти пе́сни → нра́в{ятся} | чита́ть → нра́в{ится}"
+     }
+    ]
+   },
+   {
+    "title": "Yaxshi ko'raman: я люблю́",
+    "blocks": [
+     {
+      "p": "Bu fe'lni 4.3-darsda ko'rgansiz, endi hamma shaklini olamiz. Gap я dan boshlanadi, narsa esa “-ni” shaklida, ya'ni 4.3-darsdagi -у bilan: Я люблю́ му́зык{у}. Faqat я bilan л qo'shiladi, гото́влю dagidek. Urg'u ham siljiydi: люблю́, lekin лю́бишь."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Fe'l",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "люб{лю́}",
+         "Я люблю́ плов."
+        ],
+        [
+         "ты",
+         "лю́б{ишь}",
+         "Ты лю́бишь чай?"
+        ],
+        [
+         "он, она́",
+         "лю́б{ит}",
+         "Она́ лю́бит му́зыку."
+        ],
+        [
+         "мы",
+         "лю́б{им}",
+         "Мы лю́бим наш го́род."
+        ],
+        [
+         "вы",
+         "лю́б{ите}",
+         "Что вы лю́бите?"
+        ],
+        [
+         "они́",
+         "лю́б{ят}",
+         "Они́ лю́бят футбо́л."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Mashg'ulot haqida gapirsangiz, -ть shaklini qo'shing: Я люблю́ гуля́ть. Odam haqida ham o'sha 4.3-darsdagi shakl keladi: Я люблю́ бра́та. Suhbat uchun tayyor savol: Что вы лю́бите де́лать ве́чером?"
+     },
+     {
+      "daftar": "я люблю́ + му́зык{у} | я люблю́ + чита́{ть}"
+     }
+    ]
+   },
+   {
+    "title": "Qaysi birini aytaman?",
+    "blocks": [
+     {
+      "p": "Hozir ko'rgan yoki yangi narsa haqida нра́вится deyiladi. Doim yaxshi ko'radigan narsangiz haqida люблю́ deysiz. Yangi ofisga birinchi kirganda Я люблю́ э́тот о́фис g'alati eshitiladi, chunki uni hali bilmaysiz. Mashg'ulot haqida ikkalasi ham bo'ladi."
+     },
+     {
+      "p": "Odam haqida ehtiyot bo'ling. Я тебя́ люблю́ kuchli gap, u oila va sevgi uchun. Ты мне нра́вишься (menga yoqasan) ham ko'pincha “ko'nglim bor” degan ma'noda tushuniladi. Hamkasbni maqtash uchun uning ishini ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Vaziyat",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "birinchi marta ko'rdingiz",
+         "Мне нра́вится э́тот го́род.",
+         "Menga bu shahar yoqyapti."
+        ],
+        [
+         "doim yaxshi ko'rasiz",
+         "Я люблю́ Ташке́нт.",
+         "Toshkentni yaxshi ko'raman."
+        ],
+        [
+         "yaqin odamga",
+         "Ма́ма, я тебя́ люблю́!",
+         "Oyi, sizni yaxshi ko'raman!"
+        ],
+        [
+         "hamkasbga maqtov",
+         "Мне нра́вится, как вы рабо́таете.",
+         "Ishlashingiz menga yoqadi."
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "yangi taassurot → нра́вится | doimiy → люблю́ | odamga люблю́ = sevaman"
+     }
+    ]
+   },
+   {
+    "title": "Yoqmaydi, ko'proq yoqadi, eng sevimli",
+    "blocks": [
+     {
+      "p": "Не fe'lning oldida turadi: мне не нра́вится. Bu keskin eshitilishi mumkin, shuning uchun mehmonda yoki ishda не о́чень нра́вится deng. “Menga ham” = мне то́же, “men ham yaxshi ko'raman” = я то́же люблю́."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Мне не о́чень нра́вится э́тот фильм.",
+         "Bu film menga unchalik yoqmayapti."
+        ],
+        [
+         "Мне совсе́м не нра́вится зима́.",
+         "Qish menga umuman yoqmaydi."
+        ],
+        [
+         "Я бо́льше люблю́ чай, чем ко́фе.",
+         "Choyni qahvadan ko'proq yaxshi ko'raman."
+        ],
+        [
+         "Бо́льше всего́ я люблю́ плов.",
+         "Eng yaxshi ko'rganim palov."
+        ],
+        [
+         "Э́то мой люби́м{ый} фильм.",
+         "Bu mening sevimli filmim."
+        ],
+        [
+         "Э́то моя́ люби́м{ая} пе́сня.",
+         "Bu mening sevimli qo'shig'im."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Solishtirganda чем “-dan” o'rnida turadi, undan keyin kamroq yoqqani keladi. Люби́мый esa мой, моя́ kabi narsaga qarab o'zgaradi. Sababini aytsangiz, suhbat davom etadi: Мне нра́вится о́фис, потому́ что он но́вый."
+     },
+     {
+      "daftar": "не о́чень нра́вится (yumshoq) | бо́льше люблю́ А, чем Б | потому́ что ..."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Вам нра́вится наш но́вый о́фис?",
+        "uz": "Yangi ofisimiz sizga yoqyaptimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, о́чень нра́вится. Он большо́й и краси́вый.",
+        "uz": "Ha, juda yoqyapti. U katta va chiroyli."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А мне не о́чень. Мне бо́льше нра́вится ста́рый.",
+        "uz": "Menga esa unchalik emas. Eskisi ko'proq yoqadi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Почему́?",
+        "uz": "Nega?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Потому́ что там больши́е о́кна. А как вам ко́фе?",
+        "uz": "Chunki u yerda derazalar katta. Qahva sizga qalay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ко́фе вку́сный! Я о́чень люблю́ ко́фе.",
+        "uz": "Qahva mazali! Men qahvani juda yaxshi ko'raman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Я то́же!",
+        "uz": "Men ham!"
+       }
+      ],
+      "title": "Yangi ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Что ты лю́бишь де́лать ве́чером?",
+        "uz": "Kechqurun nima qilishni yaxshi ko'rasan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я люблю́ чита́ть и слу́шать му́зыку. А ты?",
+        "uz": "Kitob o'qishni va musiqa tinglashni yaxshi ko'raman. Sen-chi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А я люблю́ гото́вить. Моя́ ма́ма о́чень лю́бит мой плов.",
+        "uz": "Men esa ovqat qilishni yaxshi ko'raman. Oyim palovimni juda yaxshi ko'radi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Я то́же люблю́ плов!",
+        "uz": "Men ham palovni yaxshi ko'raman!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Сего́дня я гото́влю. Хо́чешь плов?",
+        "uz": "Bugun ovqat qilyapman. Palov xohlaysanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Коне́чно, хочу́! Спаси́бо!",
+        "uz": "Albatta, xohlayman! Rahmat!"
+       }
+      ],
+      "title": "Do'st bilan, kechqurun haqida"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Как тебе́ фильм?",
+        "uz": "Film senga qalay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Мне не о́чень нра́вится. А тебе́?",
+        "uz": "Menga unchalik yoqmayapti. Senga-chi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "А мне нра́вится. Э́то мой люби́мый фильм.",
+        "uz": "Menga esa yoqadi. Bu mening sevimli filmim."
+       },
+       {
+        "who": "Siz",
+        "ru": "Му́зыка краси́вая. Но я бо́льше люблю́ футбо́л.",
+        "uz": "Musiqasi chiroyli. Lekin men futbolni ko'proq yaxshi ko'raman."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Поня́тно! Футбо́л за́втра.",
+        "uz": "Tushunarli! Futbol ertaga."
+       }
+      ],
+      "title": "Film ko'rayotganda"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Xatolarning ko'pi ikki qolip aralashganidan chiqadi: мне нра́вится va я люблю́."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я нра́вится ко́фе.",
+         "Мне нра́вится ко́фе.",
+         "“men yoqadi” emas, “menga yoqadi”"
+        ],
+        [
+         "Мне нра́вится маши́ну.",
+         "Мне нра́вится маши́на.",
+         "yoqqan narsa -у olmaydi"
+        ],
+        [
+         "Мне нра́вятся чита́ть.",
+         "Мне нра́вится чита́ть.",
+         "-ть oldida doim нра́вится"
+        ],
+        [
+         "Мне люблю́ му́зыку.",
+         "Я люблю́ му́зыку.",
+         "“menga” emas, “men yaxshi ko'raman”"
+        ],
+        [
+         "Я люблю́ му́зыка.",
+         "Я люблю́ му́зыку.",
+         "люблю́ dan keyin “-ni”, ya'ni -у"
+        ],
+        [
+         "Hamkasbga: Я вас люблю́!",
+         "Мне нра́вится, как вы рабо́таете.",
+         "люблю́ odamga aytilsa, “sevaman” degani"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Yoqadi va yoqmaydi",
+  "Yaxshi ko'raman",
+  "Nima haqida"
+ ],
+ "words": [
+  {
+   "ru": "нра́вится",
+   "uz": "yoqadi (bitta narsa)",
+   "g": "-",
+   "form": "мне нра́в{ится}",
+   "set": 1,
+   "ex": {
+    "ru": "Мне нра́вится наш го́род.",
+    "uz": "Menga shahrimiz yoqadi."
+   }
+  },
+  {
+   "ru": "нра́вятся",
+   "uz": "yoqadi (ko'p narsa)",
+   "g": "-",
+   "form": "мне нра́в{ятся}",
+   "set": 1,
+   "ex": {
+    "ru": "Мне нра́вятся э́ти пе́сни.",
+    "uz": "Menga bu qo'shiqlar yoqadi."
+   }
+  },
+  {
+   "ru": "совсе́м",
+   "uz": "umuman, butunlay",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мне совсе́м не нра́вится зима́.",
+    "uz": "Qish menga umuman yoqmaydi."
+   }
+  },
+  {
+   "ru": "не о́чень нра́вится",
+   "uz": "unchalik yoqmaydi",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мне не о́чень нра́вится э́тот фильм.",
+    "uz": "Bu film menga unchalik yoqmayapti."
+   }
+  },
+  {
+   "ru": "вку́сный",
+   "uz": "mazali",
+   "g": "-",
+   "form": "вку́сн{ая}, вку́сн{ые}",
+   "set": 1,
+   "ex": {
+    "ru": "Плов о́чень вку́сный.",
+    "uz": "Palov juda mazali."
+   }
+  },
+  {
+   "ru": "бо́льше",
+   "uz": "ko'proq",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я бо́льше люблю́ чай.",
+    "uz": "Choyni ko'proq yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "бо́льше всего́",
+   "uz": "eng ko'p, hammadan ko'proq",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Бо́льше всего́ я люблю́ плов.",
+    "uz": "Eng yaxshi ko'rganim palov."
+   }
+  },
+  {
+   "ru": "чем",
+   "uz": "-dan (solishtirganda)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я бо́льше люблю́ чай, чем ко́фе.",
+    "uz": "Choyni qahvadan ko'proq yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "люби́мый",
+   "uz": "sevimli",
+   "g": "-",
+   "form": "люби́м{ая}, люби́м{ые}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то моя́ люби́мая пе́сня.",
+    "uz": "Bu mening sevimli qo'shig'im."
+   }
+  },
+  {
+   "ru": "гуля́ть",
+   "uz": "sayr qilmoq",
+   "g": "v",
+   "form": "я гуля́{ю}, ты гуля́{ешь}, они́ гуля́{ют}",
+   "set": 2,
+   "ex": {
+    "ru": "Я люблю́ гуля́ть ве́чером.",
+    "uz": "Kechqurun sayr qilishni yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "танцева́ть",
+   "uz": "raqsga tushmoq",
+   "g": "v",
+   "form": "я танцу́{ю}, ты танцу́{ешь}, они́ танцу́{ют}",
+   "set": 2,
+   "ex": {
+    "ru": "Она́ лю́бит танцева́ть.",
+    "uz": "U raqsga tushishni yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "пе́сня",
+   "uz": "qo'shiq",
+   "g": "f",
+   "form": "я люблю́ пе́сн{ю}, э́ти пе́сн{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Чья э́то пе́сня?",
+    "uz": "Bu kimning qo'shig'i?"
+   }
+  },
+  {
+   "ru": "еда́",
+   "uz": "taom, ovqat",
+   "g": "f",
+   "form": "я люблю́ ед{у́}",
+   "set": 3,
+   "ex": {
+    "ru": "Еда́ здесь вку́сная.",
+    "uz": "Bu yerda taom mazali."
+   }
+  },
+  {
+   "ru": "плов",
+   "uz": "palov",
+   "g": "m",
+   "form": "мой плов",
+   "set": 3,
+   "ex": {
+    "ru": "Па́па гото́вит плов.",
+    "uz": "Dadam palov qilyapti."
+   }
+  },
+  {
+   "ru": "суп",
+   "uz": "sho'rva",
+   "g": "m",
+   "form": "мой суп",
+   "set": 3,
+   "ex": {
+    "ru": "Суп о́чень вку́сный.",
+    "uz": "Sho'rva juda mazali."
+   }
+  },
+  {
+   "ru": "сериа́л",
+   "uz": "serial",
+   "g": "m",
+   "form": "э́ти сериа́л{ы}",
+   "set": 3,
+   "ex": {
+    "ru": "Ма́ма лю́бит сериа́лы.",
+    "uz": "Oyim seriallarni yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "футбо́л",
+   "uz": "futbol",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Брат лю́бит футбо́л.",
+    "uz": "Akam futbolni yaxshi ko'radi."
+   }
+  },
+  {
+   "ru": "ле́то",
+   "uz": "yoz",
+   "g": "n",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я о́чень люблю́ ле́то.",
+    "uz": "Yozni juda yaxshi ko'raman."
+   }
+  },
+  {
+   "ru": "зима́",
+   "uz": "qish",
+   "g": "f",
+   "form": "я люблю́ зи́м{у}",
+   "set": 3,
+   "ex": {
+    "ru": "Вам нра́вится зима́?",
+    "uz": "Qish sizga yoqadimi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "Qaysi qolip: мне нра́вится yoki я люблю́?",
+   "items": [
+    {
+     "q": "___ нра́вится наш о́фис.",
+     "opts": [
+      "Я",
+      "Мне",
+      "Меня́"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "“Menga yoqadi”: Мне нра́вится."
+    },
+    {
+     "q": "Мне о́чень ___ э́ти пе́сни.",
+     "opts": [
+      "нра́вятся",
+      "нра́вится",
+      "люблю́"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Qo'shiqlar ko'p: нра́вятся."
+    },
+    {
+     "q": "Я люблю́ ___.",
+     "opts": [
+      "му́зыка",
+      "му́зыке",
+      "му́зыку"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Люблю́ dan keyin “-ni”: му́зыку."
+    },
+    {
+     "q": "Мне нра́вится э́та ___.",
+     "opts": [
+      "маши́на",
+      "маши́ну",
+      "маши́не"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "Yoqqan narsa lug'atdagidek qoladi: маши́на."
+    },
+    {
+     "q": "Hamkasbingizning ishini maqtayapsiz: ___",
+     "opts": [
+      "Я вас люблю́!",
+      "Вы лю́бите рабо́тать?",
+      "Мне нра́вится, как вы рабо́таете."
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Я вас люблю́ “sizni sevaman” bo'lib eshitiladi."
+    },
+    {
+     "q": "Film unchalik yoqmadi, yumshoq aytasiz: Мне ___ нра́вится.",
+     "opts": [
+      "о́чень",
+      "не о́чень",
+      "нет"
+     ],
+     "a": 1,
+     "th": 4,
+     "why": "Не о́чень нра́вится = unchalik yoqmayapti."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мне нра́в___ э́ти фи́льмы.",
+     "uz": "Menga bu filmlar yoqadi.",
+     "a": "ятся",
+     "full": "Мне нра́вятся э́ти фи́льмы.",
+     "th": 1,
+     "why": "Filmlar ko'p: нра́вятся."
+    },
+    {
+     "q": "Я о́чень люб___ плов.",
+     "uz": "Men palovni juda yaxshi ko'raman.",
+     "a": "лю",
+     "full": "Я о́чень люблю́ плов.",
+     "th": 2,
+     "why": "Я bilan л qo'shiladi: люблю́."
+    },
+    {
+     "q": "Вы лю́б___ чай и́ли ко́фе?",
+     "uz": "Choyni yaxshi ko'rasizmi yoki qahvani?",
+     "a": "ите",
+     "full": "Вы лю́бите чай и́ли ко́фе?",
+     "th": 2,
+     "why": "Вы лю́бите."
+    },
+    {
+     "q": "Мне нра́в___ гуля́ть.",
+     "uz": "Menga sayr qilish yoqadi.",
+     "a": "ится",
+     "full": "Мне нра́вится гуля́ть.",
+     "th": 1,
+     "why": "-ть shakli bilan doim нра́вится."
+    },
+    {
+     "q": "Э́то моя́ люби́м___ пе́сня.",
+     "uz": "Bu mening sevimli qo'shig'im.",
+     "a": "ая",
+     "full": "Э́то моя́ люби́мая пе́сня.",
+     "th": 4,
+     "why": "Моя́ пе́сня, demak люби́мая."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Menga bu shahar juda yoqadi.",
+     "a": "Мне о́чень нра́вится э́тот го́род.",
+     "alt": [
+      "Э́тот го́род мне о́чень нра́вится.",
+      "Мне э́тот го́род о́чень нра́вится."
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 0,
+     "why": "“Menga” = мне, я ortiqcha."
+    },
+    {
+     "uz": "Men kechqurun kitob o'qishni yaxshi ko'raman.",
+     "a": "Я люблю́ чита́ть ве́чером.",
+     "alt": [
+      "Я люблю́ ве́чером чита́ть.",
+      "Ве́чером я люблю́ чита́ть.",
+      "Я ве́чером люблю́ чита́ть."
+     ],
+     "extra": [
+      "мне"
+     ],
+     "th": 2,
+     "why": "“Men yaxshi ko'raman” = я люблю́, keyin -ть."
+    },
+    {
+     "uz": "Bu film menga unchalik yoqmayapti.",
+     "a": "Мне не о́чень нра́вится э́тот фильм.",
+     "alt": [
+      "Э́тот фильм мне не о́чень нра́вится.",
+      "Мне э́тот фильм не о́чень нра́вится."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 4,
+     "why": "“Unchalik emas” = не о́чень."
+    },
+    {
+     "uz": "Men choyni qahvadan ko'proq yaxshi ko'raman.",
+     "a": "Я бо́льше люблю́ чай, чем ко́фе.",
+     "alt": [
+      "Я люблю́ чай бо́льше, чем ко́фе.",
+      "Чай я люблю́ бо́льше, чем ко́фе.",
+      "Я чай люблю́ бо́льше, чем ко́фе.",
+      "Чай я бо́льше люблю́, чем ко́фе.",
+      "Я чай бо́льше люблю́, чем ко́фе.",
+      "Я люблю́ бо́льше чай, чем ко́фе."
+     ],
+     "extra": [
+      "мне"
+     ],
+     "th": 4,
+     "why": "Solishtirish: бо́льше ..., чем ..."
+    },
+    {
+     "uz": "Kechqurun nima qilishni yaxshi ko'rasiz?",
+     "a": "Что вы лю́бите де́лать ве́чером?",
+     "alt": [
+      "Что вы ве́чером лю́бите де́лать?",
+      "Ве́чером что вы лю́бите де́лать?",
+      "Что вы лю́бите ве́чером де́лать?",
+      "Что ве́чером вы лю́бите де́лать?"
+     ],
+     "extra": [
+      "вам"
+     ],
+     "th": 2,
+     "why": "Suhbat boshlash uchun tayyor savol. Вы лю́бите, вам emas."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Вам нра́вится наш го́род?",
+     "uz": "Shahrimiz sizga yoqadimi?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Мне не нра́вится э́та пого́да.",
+     "uz": "Menga bu ob-havo yoqmayapti.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Мы о́чень лю́бим ле́то.",
+     "uz": "Biz yozni juda yaxshi ko'ramiz.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Како́й твой люби́мый фильм?",
+     "uz": "Sevimli filming qaysi?",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu ofis sizga yoqadimi?",
+     "a": "Вам нра́вится э́тот о́фис?",
+     "alt": [
+      "Вам э́тот о́фис нра́вится?",
+      "Э́тот о́фис вам нра́вится?",
+      "Нра́вится вам э́тот о́фис?"
+     ],
+     "th": 0,
+     "why": "“Sizga” = вам."
+    },
+    {
+     "uz": "Men musiqani yaxshi ko'raman.",
+     "a": "Я люблю́ му́зыку.",
+     "alt": [
+      "Люблю́ му́зыку.",
+      "Я му́зыку люблю́.",
+      "Му́зыку я люблю́."
+     ],
+     "th": 2,
+     "why": "Я люблю́ + му́зыку."
+    },
+    {
+     "uz": "Menga bu qo'shiqlar yoqmaydi.",
+     "a": "Мне не нра́вятся э́ти пе́сни.",
+     "alt": [
+      "Э́ти пе́сни мне не нра́вятся.",
+      "Мне э́ти пе́сни не нра́вятся.",
+      "Не нра́вятся мне э́ти пе́сни."
+     ],
+     "th": 1,
+     "why": "Ko'p narsa: не нра́вятся."
+    },
+    {
+     "uz": "U (ayol) raqsga tushishni yaxshi ko'radi, menga esa o'qish (kitob) yoqadi.",
+     "a": "Она́ лю́бит танцева́ть, а мне нра́вится чита́ть.",
+     "alt": [
+      "Она́ лю́бит танцева́ть, а мне нра́вится чита́ть кни́ги.",
+      "Она́ лю́бит танцева́ть, а я люблю́ чита́ть.",
+      "Она́ лю́бит танцева́ть, а я люблю́ чита́ть кни́ги.",
+      "Ей нра́вится танцева́ть, а мне нра́вится чита́ть.",
+      "Ей нра́вится танцева́ть, а мне чита́ть.",
+      "Ей нра́вится танцева́ть, а я люблю́ чита́ть."
+     ],
+     "th": 2,
+     "why": "Она́ лю́бит, lekin мне нра́вится."
+    },
+    {
+     "uz": "Eng yaxshi ko'rganim palov.",
+     "a": "Бо́льше всего́ я люблю́ плов.",
+     "alt": [
+      "Я бо́льше всего́ люблю́ плов.",
+      "Я люблю́ плов бо́льше всего́.",
+      "Бо́льше всего́ люблю́ плов.",
+      "Плов я люблю́ бо́льше всего́.",
+      "Бо́льше всего́ мне нра́вится плов.",
+      "Мне бо́льше всего́ нра́вится плов.",
+      "Моя́ люби́мая еда́ плов."
+     ],
+     "th": 4,
+     "why": "“Eng ko'p, hammadan ko'proq” = бо́льше всего́."
+    },
+    {
+     "uz": "Menga ishim yoqadi, chunki u qiziqarli.",
+     "a": "Мне нра́вится моя́ рабо́та, потому́ что она́ интере́сная.",
+     "alt": [
+      "Моя́ рабо́та мне нра́вится, потому́ что она́ интере́сная.",
+      "Мне моя́ рабо́та нра́вится, потому́ что она́ интере́сная.",
+      "Мне нра́вится рабо́та, потому́ что она́ интере́сная.",
+      "Рабо́та мне нра́вится, потому́ что она́ интере́сная.",
+      "Я люблю́ мою́ рабо́ту, потому́ что она́ интере́сная.",
+      "Я люблю́ свою́ рабо́ту, потому́ что она́ интере́сная.",
+      "Мне нра́вится моя́ рабо́та, потому́ что э́то интере́сно."
+     ],
+     "th": 4,
+     "why": "Sabab потому́ что bilan. Рабо́та o'rnida она́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Мне нра́вится наш го́род.",
+     "uz": "Menga shahrimiz yoqadi.",
+     "add": "nima yoqadi?",
+     "alt": [
+      "Наш го́род мне нра́вится.",
+      "Мне наш го́род нра́вится."
+     ]
+    },
+    {
+     "ru": "Мне о́чень нра́вится наш го́род.",
+     "uz": "Menga shahrimiz juda yoqadi.",
+     "add": "juda (о́чень)",
+     "alt": [
+      "Наш го́род мне о́чень нра́вится.",
+      "Мне наш го́род о́чень нра́вится."
+     ]
+    },
+    {
+     "ru": "Мне о́чень нра́вится наш го́род, потому́ что он краси́вый.",
+     "uz": "Menga shahrimiz juda yoqadi, chunki u chiroyli.",
+     "add": "nega?",
+     "alt": [
+      "Наш го́род мне о́чень нра́вится, потому́ что он краси́вый.",
+      "Мне наш го́род о́чень нра́вится, потому́ что он краси́вый."
+     ]
+    },
+    {
+     "ru": "Мне о́чень нра́вится наш го́род, потому́ что он большо́й и краси́вый.",
+     "uz": "Menga shahrimiz juda yoqadi, chunki u katta va chiroyli.",
+     "add": "yana bitta sabab",
+     "alt": [
+      "Наш го́род мне о́чень нра́вится, потому́ что он большо́й и краси́вый.",
+      "Мне наш го́род о́чень нра́вится, потому́ что он большо́й и краси́вый.",
+      "Мне о́чень нра́вится наш го́род, потому́ что он краси́вый и большо́й.",
+      "Наш го́род мне о́чень нра́вится, потому́ что он краси́вый и большо́й."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я люблю́ гото́вить.",
+     "uz": "Men ovqat qilishni yaxshi ko'raman.",
+     "add": "mashg'ulotni ayting",
+     "alt": [
+      "Люблю́ гото́вить."
+     ]
+    },
+    {
+     "ru": "Я о́чень люблю́ гото́вить.",
+     "uz": "Men ovqat qilishni juda yaxshi ko'raman.",
+     "add": "juda (о́чень)",
+     "alt": [
+      "О́чень люблю́ гото́вить."
+     ]
+    },
+    {
+     "ru": "Я о́чень люблю́ гото́вить плов.",
+     "uz": "Men palov qilishni juda yaxshi ko'raman.",
+     "add": "qaysi taom?",
+     "alt": [
+      "О́чень люблю́ гото́вить плов."
+     ]
+    },
+    {
+     "ru": "Я о́чень люблю́ гото́вить плов, но сего́дня хочу́ отдыха́ть.",
+     "uz": "Men palov qilishni juda yaxshi ko'raman, lekin bugun dam olmoqchiman.",
+     "add": "lekin bugun-chi?",
+     "alt": [
+      "Я о́чень люблю́ гото́вить плов, но сего́дня я хочу́ отдыха́ть.",
+      "О́чень люблю́ гото́вить плов, но сего́дня хочу́ отдыха́ть.",
+      "Я о́чень люблю́ гото́вить плов, но хочу́ сего́дня отдыха́ть.",
+      "Я о́чень люблю́ гото́вить плов, но сего́дня хочу́ отдохну́ть."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что вы лю́бите де́лать ве́чером?",
+   "uz": "Kechqurun nima qilishni yaxshi ko'rasiz?",
+   "frame": "Ве́чером я люблю́ ___.",
+   "hints": [
+    "слу́шать му́зыку",
+    "чита́ть",
+    "гуля́ть",
+    "смотре́ть сериа́лы"
+   ],
+   "must": [
+    "люблю"
+   ]
+  },
+  {
+   "ask": "Вам нра́вится ва́ша рабо́та? Почему́?",
+   "uz": "Ishingiz sizga yoqadimi? Sababini ayting.",
+   "frame": "Мне нра́вится моя́ рабо́та, потому́ что ___.",
+   "hints": [
+    "она́ интере́сная",
+    "она́ лёгкая",
+    "там хоро́шие лю́ди"
+   ],
+   "must": [
+    "нравится"
+   ]
+  },
+  {
+   "ask": "Что вы бо́льше всего́ лю́бите?",
+   "uz": "Eng yaxshi ko'rgan taomingiz qaysi?",
+   "frame": "Бо́льше всего́ я люблю́ ___.",
+   "hints": [
+    "плов",
+    "шашлы́к",
+    "суп"
+   ],
+   "must": [
+    "люблю"
+   ]
+  },
+  {
+   "ask": "Вам нра́вится зима́?",
+   "uz": "Qish sizga yoqadimi? Rostini ayting.",
+   "frame": "Мне ___ зима́.",
+   "hints": [
+    "о́чень нра́вится",
+    "не о́чень нра́вится",
+    "совсе́м не нра́вится"
+   ],
+   "must": [
+    "нравится"
+   ]
+  },
+  {
+   "ask": "Что вам не нра́вится?",
+   "uz": "Sizga nima yoqmaydi?",
+   "frame": "Мне не нра́вится ___.",
+   "hints": [
+    "э́та пого́да",
+    "мно́го рабо́тать",
+    "э́тот фильм"
+   ],
+   "must": [
+    "не нравится"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Tushlik payti. Olga bilan ofis yaqinidagi kafedasiz. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: yangi xodim.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Как вам э́то кафе́?",
+     "botUz": "Bu kafe sizga qalay?",
+     "task": "Juda yoqayotganini va taom mazaliligini ayting.",
+     "a": "Мне о́чень нра́вится! Еда́ вку́сная.",
+     "alt": [
+      "О́чень нра́вится!",
+      "Мне о́чень нра́вится!",
+      "Мне нра́вится!",
+      "О́чень нра́вится! Еда́ вку́сная.",
+      "Мне нра́вится. Еда́ вку́сная.",
+      "Мне о́чень нра́вится! Здесь вку́сная еда́.",
+      "Еда́ о́чень вку́сная!",
+      "Еда́ вку́сная!",
+      "О́чень вку́сная еда́!",
+      "О́чень хорошо́!",
+      "Хорошо́, мне нра́вится."
+     ],
+     "keys": [
+      "нравится|еда|хорошо"
+     ]
+    },
+    {
+     "bot": "Я здесь люблю́ суп. А что вы лю́бите?",
+     "botUz": "Men bu yerda sho'rvani yaxshi ko'raman. Siz nimani yaxshi ko'rasiz?",
+     "task": "Palovni eng yaxshi ko'rishingizni ayting.",
+     "a": "Бо́льше всего́ я люблю́ плов.",
+     "alt": [
+      "Я бо́льше всего́ люблю́ плов.",
+      "Я люблю́ плов.",
+      "Плов.",
+      "Я о́чень люблю́ плов.",
+      "А я люблю́ плов.",
+      "А я бо́льше всего́ люблю́ плов.",
+      "Мне нра́вится плов.",
+      "Бо́льше всего́ плов.",
+      "Я люблю́ плов бо́льше всего́.",
+      "Мне бо́льше всего́ нра́вится плов."
+     ],
+     "keys": [
+      "плов"
+     ]
+    },
+    {
+     "bot": "Поня́тно! А ко́фе вы лю́бите?",
+     "botUz": "Tushunarli! Qahvani yaxshi ko'rasizmi?",
+     "task": "Choyni ko'proq yaxshi ko'rishingizni ayting.",
+     "a": "Я бо́льше люблю́ чай.",
+     "alt": [
+      "Не о́чень. Я бо́льше люблю́ чай.",
+      "Нет, я бо́льше люблю́ чай.",
+      "Да, но я бо́льше люблю́ чай.",
+      "Нет, я люблю́ чай.",
+      "Чай.",
+      "Чай, пожа́луйста.",
+      "Я люблю́ чай.",
+      "Мне бо́льше нра́вится чай.",
+      "Чай. Я бо́льше люблю́ чай.",
+      "Я бо́льше люблю́ чай, чем ко́фе.",
+      "Я люблю́ чай бо́льше, чем ко́фе.",
+      "Мне нра́вится чай.",
+      "Лу́чше чай."
+     ],
+     "keys": [
+      "чай"
+     ]
+    },
+    {
+     "bot": "Я то́же. А что вы лю́бите де́лать ве́чером?",
+     "botUz": "Men ham. Kechqurun nima qilishni yaxshi ko'rasiz?",
+     "task": "Kitob o'qishni va musiqa tinglashni yaxshi ko'rishingizni ayting.",
+     "a": "Я люблю́ чита́ть и слу́шать му́зыку.",
+     "alt": [
+      "Чита́ть и слу́шать му́зыку.",
+      "Я люблю́ чита́ть кни́ги и слу́шать му́зыку.",
+      "Ве́чером я люблю́ чита́ть и слу́шать му́зыку.",
+      "Я люблю́ слу́шать му́зыку и чита́ть.",
+      "Мне нра́вится чита́ть и слу́шать му́зыку.",
+      "Я люблю́ чита́ть.",
+      "Я люблю́ слу́шать му́зыку.",
+      "Чита́ть кни́ги.",
+      "Слу́шать му́зыку."
+     ],
+     "keys": [
+      "читать|слушать|музыку"
+     ]
+    },
+    {
+     "bot": "Интере́сно! А футбо́л вам нра́вится?",
+     "botUz": "Qiziq! Futbol-chi, sizga yoqadimi?",
+     "task": "Unchalik yoqmasligini ayting va savolni qaytaring.",
+     "a": "Не о́чень нра́вится. А вам?",
+     "alt": [
+      "Не о́чень. А вам?",
+      "Мне не о́чень нра́вится. А вам?",
+      "Нет, не о́чень. А вам?",
+      "Нет, не о́чень нра́вится. А вам?",
+      "Футбо́л мне не о́чень нра́вится. А вам?",
+      "Мне футбо́л не о́чень нра́вится. А вам?",
+      "Нет, не нра́вится. А вам?",
+      "Мне не нра́вится. А вам?",
+      "Не о́чень.",
+      "Не о́чень нра́вится."
+     ],
+     "keys": [
+      "не очень|не нравится"
+     ]
+    },
+    {
+     "bot": "А мой муж о́чень лю́бит футбо́л. Вот ваш плов, пожа́луйста!",
+     "botUz": "Erim esa futbolni juda yaxshi ko'radi. Mana palovingiz, marhamat!",
+     "task": "Rahmat ayting va palov mazali ekanini bildiring.",
+     "a": "Спаси́бо! О́чень вку́сно!",
+     "alt": [
+      "Спаси́бо!",
+      "Спаси́бо! О́чень вку́сный плов!",
+      "Большо́е спаси́бо!",
+      "Спаси́бо! Плов о́чень вку́сный!",
+      "Спаси́бо, плов вку́сный!",
+      "Спаси́бо! Вку́сный плов!",
+      "Спаси́бо! Мне о́чень нра́вится плов.",
+      "Большо́е спаси́бо! О́чень вку́сный плов!",
+      "Плов о́чень вку́сный!"
+     ],
+     "keys": [
+      "спасибо|плов"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha yangi mashinasini ko'rsatyapti, ichida musiqa yangrayapti. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Вот моя́ но́вая маши́на! Как тебе́?",
+     "botUz": "Mana yangi mashinam! Senga qalay?",
+     "task": "Mashina juda yoqqanini va chiroyliligini ayting.",
+     "a": "О́чень нра́вится! Краси́вая маши́на!",
+     "alt": [
+      "О́чень нра́вится!",
+      "Мне о́чень нра́вится!",
+      "Мне нра́вится!",
+      "Мне о́чень нра́вится твоя́ маши́на!",
+      "Мне о́чень нра́вится! О́чень краси́вая!",
+      "Мне о́чень нра́вится! Краси́вая маши́на!",
+      "Краси́вая маши́на!",
+      "О́чень краси́вая маши́на!",
+      "О́чень краси́вая!",
+      "Мне нра́вится твоя́ маши́на!",
+      "Отли́чная маши́на!"
+     ],
+     "keys": [
+      "нравится|красив|отличн"
+     ]
+    },
+    {
+     "bot": "Спаси́бо! А э́то моя́ люби́мая пе́сня. Нра́вится?",
+     "botUz": "Rahmat! Bu esa mening sevimli qo'shig'im. Yoqyaptimi?",
+     "task": "Yumshoq qilib, unchalik yoqmayotganini ayting.",
+     "a": "Извини́, не о́чень.",
+     "alt": [
+      "Не о́чень.",
+      "Не о́чень нра́вится.",
+      "Мне не о́чень нра́вится.",
+      "Извини́, мне не о́чень нра́вится.",
+      "Извини́, не о́чень нра́вится.",
+      "Нет, не о́чень.",
+      "Пе́сня мне не о́чень нра́вится.",
+      "Мне не о́чень нра́вится э́та пе́сня.",
+      "Э́та пе́сня мне не о́чень нра́вится.",
+      "Извини́, мне не нра́вится.",
+      "Мне не нра́вится.",
+      "Нет, не нра́вится."
+     ],
+     "keys": [
+      "не очень|не нравится"
+     ]
+    },
+    {
+     "bot": "Ничего́ стра́шного! А что ты лю́бишь слу́шать?",
+     "botUz": "Hechqisi yo'q! Sen nima tinglashni yaxshi ko'rasan?",
+     "task": "Eski qo'shiqlarni yaxshi ko'rishingizni ayting.",
+     "a": "Я люблю́ ста́рые пе́сни.",
+     "alt": [
+      "Ста́рые пе́сни.",
+      "Я бо́льше люблю́ ста́рые пе́сни.",
+      "Мне нра́вятся ста́рые пе́сни.",
+      "Мне бо́льше нра́вятся ста́рые пе́сни.",
+      "Я люблю́ слу́шать ста́рые пе́сни.",
+      "Я о́чень люблю́ ста́рые пе́сни.",
+      "Бо́льше всего́ я люблю́ ста́рые пе́сни.",
+      "Я люблю́ ста́рую му́зыку.",
+      "Ста́рую му́зыку."
+     ],
+     "keys": [
+      "старые|старую"
+     ]
+    },
+    {
+     "bot": "Я то́же их люблю́! А гуля́ть ты лю́бишь?",
+     "botUz": "Men ham ularni yaxshi ko'raman! Sayr qilishni-chi, yaxshi ko'rasanmi?",
+     "task": "Ha deng va kechqurun sayr qilishni yaxshi ko'rishingizni ayting.",
+     "a": "Да, я люблю́ гуля́ть ве́чером.",
+     "alt": [
+      "Да, люблю́.",
+      "Да, о́чень люблю́.",
+      "Да, о́чень.",
+      "Да, я о́чень люблю́ гуля́ть ве́чером.",
+      "Да, ве́чером я люблю́ гуля́ть.",
+      "Да, люблю́ гуля́ть ве́чером.",
+      "Да, я люблю́ гуля́ть.",
+      "Да, я о́чень люблю́ гуля́ть.",
+      "Я люблю́ гуля́ть ве́чером.",
+      "Да, мне нра́вится гуля́ть ве́чером.",
+      "Да, мне нра́вится гуля́ть."
+     ],
+     "keys": [
+      "да|гулять"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Я сего́дня свобо́ден. Хо́чешь гуля́ть вме́сте?",
+     "botUz": "Zo'r! Bugun bo'shman. Birga sayr qilishni xohlaysanmi?",
+     "task": "Xursand bo'lib rozi bo'ling.",
+     "a": "Коне́чно, хочу́!",
+     "alt": [
+      "Хочу́!",
+      "Да, хочу́!",
+      "Коне́чно!",
+      "Да, коне́чно!",
+      "С удово́льствием!",
+      "Хорошо́!",
+      "Да, хорошо́!",
+      "Хорошо́, дава́й!",
+      "Дава́й!",
+      "Да, дава́й!",
+      "Коне́чно, дава́й!",
+      "О́чень хочу́!"
+     ],
+     "keys": [
+      "хочу|конечно|удовольствием|хорошо|давай"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi tanishingizga o'zingiz haqingizda gapiring: nima yoqadi, nima yoqmaydi va nega. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingizni va qayerda yashashingizni ayting",
+   "Shahringiz yoki ishingiz yoqishini sababi bilan ayting",
+   "Kechqurun nima qilishni yaxshi ko'rishingizni ayting",
+   "Eng yaxshi ko'rgan taomingizni ayting",
+   "Nima unchalik yoqmasligini ayting va savolni qaytaring"
+  ],
+  "model": "Меня́ зову́т Руста́м. Я живу́ в Ташке́нте. Мне о́чень нра́вится мой го́род, потому́ что он большо́й и краси́вый. Рабо́та мне то́же нра́вится: она́ интере́сная. Ве́чером я люблю́ чита́ть и слу́шать му́зыку. Мне нра́вятся ста́рые пе́сни. Бо́льше всего́ я люблю́ плов. Мой брат лю́бит футбо́л, а мне футбо́л не о́чень нра́вится. Зима́ мне совсе́м не нра́вится, я бо́льше люблю́ ле́то. А что лю́бите вы?",
+  "modelUz": "Ismim Rustam. Toshkentda yashayman. Shahrim menga juda yoqadi, chunki u katta va chiroyli. Ishim ham yoqadi: u qiziqarli. Kechqurun kitob o'qishni va musiqa tinglashni yaxshi ko'raman. Menga eski qo'shiqlar yoqadi. Eng yaxshi ko'rganim palov. Akam futbolni yaxshi ko'radi, menga esa futbol unchalik yoqmaydi. Qish menga umuman yoqmaydi, yozni ko'proq yaxshi ko'raman. Siz-chi, nimani yaxshi ko'rasiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Нра́вится oldida мне, люблю́ oldida я aytdingizmi?",
+   "Люблю́ dan keyin му́зыку, нра́вится bilan му́зыка: aralashmadimi?",
+   "Kamida bitta sabab aytdingizmi? ..., потому́ что ..."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Menga bu shahar yoqadi” qanday bo'ladi?",
+   "opts": [
+    "Я нра́вится э́тот го́род.",
+    "Меня́ нра́вится э́тот го́род.",
+    "Мне нра́вится э́тот го́род.",
+    "Мне люблю́ э́тот го́род."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "“Menga” = мне."
+  },
+  {
+   "q": "Мне нра́вится э́та ___.",
+   "opts": [
+    "су́мка",
+    "су́мку",
+    "су́мке",
+    "су́мки"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Yoqqan narsa lug'atdagidek qoladi: су́мка."
+  },
+  {
+   "q": "Hamkasbingiz Olgadan so'rayapsiz: ___ нра́вится но́вый о́фис?",
+   "opts": [
+    "Вы",
+    "Вас",
+    "Ваш",
+    "Вам"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "“Sizga yoqadimi?” = Вам нра́вится?"
+  },
+  {
+   "q": "Тиму́р лю́бит чай, а ко́фе ___ не нра́вится.",
+   "opts": [
+    "он",
+    "ему́",
+    "его́",
+    "ей"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "“Unga” (erkak) = ему́."
+  },
+  {
+   "q": "Нра́вится qanday o'qiladi?",
+   "opts": [
+    "nravítsya",
+    "nravitsá",
+    "nrávitsa",
+    "nrávis"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "-тся “tsa” deb o'qiladi, urg'u boshida."
+  },
+  {
+   "q": "Как тебе́ фильм? Bu savol nimani bildiradi?",
+   "opts": [
+    "Film senga qalay?",
+    "Filmning nomi nima?",
+    "Film qayerda?",
+    "Film qachon?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Как тебе́ ...? fikr so'raydi."
+  },
+  {
+   "q": "Мне о́чень ___ твои́ пе́сни.",
+   "opts": [
+    "нра́вится",
+    "люблю́",
+    "лю́бят",
+    "нра́вятся"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Qo'shiqlar ko'p: нра́вятся."
+  },
+  {
+   "q": "Мне ___ гуля́ть у́тром.",
+   "opts": [
+    "нра́вятся",
+    "нра́вится",
+    "лю́бит",
+    "люблю́"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "-ть bilan doim нра́вится."
+  },
+  {
+   "q": "Qaysi gap to'g'ri?",
+   "opts": [
+    "Я люблю́ му́зыка.",
+    "Мне люблю́ му́зыку.",
+    "Я люблю́ му́зыку.",
+    "Я лю́бит му́зыку."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Я люблю́ + му́зыку."
+  },
+  {
+   "q": "Мой брат ___ футбо́л.",
+   "opts": [
+    "лю́бит",
+    "люблю́",
+    "лю́бят",
+    "нра́вится"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Он лю́бит."
+  },
+  {
+   "q": "Что ты ___ де́лать ве́чером?",
+   "opts": [
+    "лю́бите",
+    "люби́ть",
+    "нра́вится",
+    "лю́бишь"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Ты лю́бишь."
+  },
+  {
+   "q": "“Biz bu shaharni yaxshi ko'ramiz”:",
+   "opts": [
+    "Нам лю́бим э́тот го́род.",
+    "Мы лю́бим э́тот го́род.",
+    "Мы лю́бят э́тот го́род.",
+    "Мы нра́вимся э́тот го́род."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Мы лю́бим."
+  },
+  {
+   "q": "Hamkasbingizning ishi yaxshi. Unga nima deysiz?",
+   "opts": [
+    "Я вас люблю́!",
+    "Вы лю́бите меня́?",
+    "Мне нра́вится, как вы рабо́таете.",
+    "Мне не о́чень нра́вится."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Я вас люблю́ sevgi izhori bo'lib qoladi."
+  },
+  {
+   "q": "“Bu ob-havo menga yoqmayapti”:",
+   "opts": [
+    "Мне нра́вится не э́та пого́да.",
+    "Мне не нра́вится э́та пого́да.",
+    "Мне нет нра́вится э́та пого́да.",
+    "Я не нра́вится э́та пого́да."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Не fe'lning oldida turadi."
+  },
+  {
+   "q": "Taom unchalik yoqmadi, lekin mezbonni xafa qilmoqchi emassiz:",
+   "opts": [
+    "Совсе́м не нра́вится.",
+    "О́чень нра́вится.",
+    "Не люблю́!",
+    "Не о́чень нра́вится."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Не о́чень нра́вится yumshoq eshitiladi."
+  },
+  {
+   "q": "“Choyni qahvadan ko'proq yaxshi ko'raman”:",
+   "opts": [
+    "Я бо́льше люблю́ чай, чем ко́фе.",
+    "Я бо́льше люблю́ ко́фе, чем чай.",
+    "Я бо́льше люблю́ чай и ко́фе.",
+    "Я не люблю́ чай, а люблю́ ко́фе."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Ko'proq yoqqani oldin, чем dan keyin ikkinchisi."
+  },
+  {
+   "q": "Э́то моя́ ___ пе́сня.",
+   "opts": [
+    "люби́мый",
+    "люби́мая",
+    "люби́мое",
+    "люби́мые"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Моя́ пе́сня, demak люби́мая."
+  },
+  {
+   "q": "Oldingi darsdan: Я чита́ю ___.",
+   "opts": [
+    "кни́га",
+    "кни́ге",
+    "кни́гу",
+    "кни́гой"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "“Nimani?” savoliga -а o'rnida -у: кни́гу."
+  },
+  {
+   "q": "Oldingi darsdan: “Men akamni kutyapman”.",
+   "opts": [
+    "Я жду бра́та.",
+    "Я жду брат.",
+    "Я жду бра́ту.",
+    "Я жду бра́те."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Erkak odam “-ni” bilan -а oladi: бра́та."
+  },
+  {
+   "q": "Oldingi darsdan: Вы ___ понима́ете? (meni)",
+   "opts": [
+    "я",
+    "мне",
+    "мой",
+    "меня́"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "“Meni” = меня́, “menga” = мне."
+  }
+ ]
+}
