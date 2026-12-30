@@ -1,0 +1,1834 @@
+{
+ "id": "5.3",
+ "level": "5-bosqich",
+ "title": "Ско́лько сто́ит?",
+ "uz": "Narx: yuz, ming, million",
+ "minutes": 45,
+ "goals": [
+  "Narxni so'raysiz va javobni tushunasiz",
+  "100 dan milliongacha bo'lgan sonni pul nomi bilan aytasiz",
+  "Qimmat yoki arzonligini bildirasiz, chegirma so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz narxni so'raysiz, kassir aytgan katta sonni tushunasiz va o'zingiz ayta olasiz. Qimmat yoki arzonligini bildirasiz, chegirma bor-yo'qligini so'raysiz.",
+  "warm": [
+   {
+    "uz": "Vaqtim yo'q.",
+    "ru": "У меня́ нет вре́мени."
+   },
+   {
+    "uz": "Mening mashinam yo'q.",
+    "ru": "У меня́ нет маши́ны."
+   },
+   {
+    "uz": "Menda chipta yo'q.",
+    "ru": "У меня́ нет биле́та."
+   },
+   {
+    "uz": "Men Toshkentdanman.",
+    "ru": "Я из Ташке́нта."
+   },
+   {
+    "uz": "U (ayol) uyda yo'q.",
+    "ru": "Её нет до́ма."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Yuzlar: 100 dan 900 gacha",
+    "blocks": [
+     {
+      "p": "Yuzlar bitta so'z bo'lib yoziladi. 200, 300, 400 ning har birini alohida yodlang. 500 dan boshlab hammasi bir xil: son va сот, urg'u doim oxirida. O'rtadagi ь talaffuzda sezilmaydi: пятьсо́т “pitsót” deb o'qiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Son",
+        "Ruscha",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "100",
+         "сто",
+         "сто су́мов"
+        ],
+        [
+         "200",
+         "две́сти",
+         "две́сти рубле́й"
+        ],
+        [
+         "300",
+         "три́ста",
+         "три́ста до́лларов"
+        ],
+        [
+         "400",
+         "четы́реста",
+         "четы́реста су́мов"
+        ],
+        [
+         "500",
+         "пятьсо́т",
+         "пятьсо́т рубле́й"
+        ],
+        [
+         "600",
+         "шестьсо́т",
+         "шестьсо́т су́мов"
+        ],
+        [
+         "700",
+         "семьсо́т",
+         "семьсо́т до́лларов"
+        ],
+        [
+         "800",
+         "восемьсо́т",
+         "восемьсо́т су́мов"
+        ],
+        [
+         "900",
+         "девятьсо́т",
+         "девятьсо́т рубле́й"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Qolgani o'zbekchadek: sonlar yonma-yon aytiladi, orasiga и qo'yilmaydi. 125: сто два́дцать пять. 100 oldidan “bir” deyilmaydi, faqat сто. 50 va 500 ni urg'u va oxiri ajratadi: пятьдеся́т, lekin пятьсо́т."
+     },
+     {
+      "daftar": "сто, две́сти, три́ста, четы́реста | 5-9 + сот: пятьсо́т, шестьсо́т"
+     }
+    ]
+   },
+   {
+    "title": "Ming va million",
+    "blocks": [
+     {
+      "p": "Yoshni eslang: оди́н год, два го́да, пять лет. Ming va million ham shunday uch xil aytiladi, faqat oxirgi songa qarang. 11-19 doim uchinchi qatorda."
+     },
+     {
+      "table": {
+       "head": [
+        "Oxirgi son",
+        "Ming",
+        "Million"
+       ],
+       "rows": [
+        [
+         "1",
+         "одна́ ты́сяч{а}",
+         "оди́н миллио́н"
+        ],
+        [
+         "2, 3, 4",
+         "две ты́сяч{и}",
+         "два миллио́н{а}"
+        ],
+        [
+         "5-20, 30, 100",
+         "пять ты́сяч",
+         "пять миллио́н{ов}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ты́сяча “она́” so'zi, shuning uchun одна́ va две. Миллио́н esa “он”: оди́н, два. Bitta bo'lsa, sonning o'zi tushadi: ты́сяча, миллио́н. Katta son chapdan o'ngga o'qiladi: avval million, keyin ming."
+     },
+     {
+      "table": {
+       "head": [
+        "Raqam",
+        "Ruscha"
+       ],
+       "rows": [
+        [
+         "15 000",
+         "пятна́дцать ты́сяч"
+        ],
+        [
+         "42 000",
+         "со́рок две ты́сячи"
+        ],
+        [
+         "250 000",
+         "две́сти пятьдеся́т ты́сяч"
+        ],
+        [
+         "1 300 000",
+         "миллио́н три́ста ты́сяч"
+        ],
+        [
+         "5 000 000",
+         "пять миллио́нов"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "две ты́сяч{и}, пять ты́сяч | два миллио́н{а}, пять миллио́н{ов}"
+     }
+    ]
+   },
+   {
+    "title": "Pul: so'm, rubl, dollar",
+    "blocks": [
+     {
+      "p": "Pul nomi ham shu qoida bilan o'zgaradi. Uchalasi “он” so'zi, shuning uchun два."
+     },
+     {
+      "table": {
+       "head": [
+        "Oxirgi son",
+        "so'm",
+        "rubl",
+        "dollar"
+       ],
+       "rows": [
+        [
+         "1",
+         "оди́н сум",
+         "оди́н рубль",
+         "оди́н до́ллар"
+        ],
+        [
+         "2, 3, 4",
+         "два су́м{а}",
+         "два рубл{я́}",
+         "два до́ллар{а}"
+        ],
+        [
+         "5-20, 30, 100",
+         "пять су́м{ов}",
+         "пять рубл{е́й}",
+         "пять до́ллар{ов}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ming va milliondan keyin doim uchinchi qator: две ты́сячи су́мов, миллио́н рубле́й. O'zbekistonda narx katta, demak sizga deyarli har doim су́мов kerak."
+     },
+     {
+      "note": "Toshkentda ko'pchilik qisqa aytadi: пять ты́сяч сум. Eshitsangiz, hayron bo'lmang. Qaysi pul ekani aniq bo'lsa, су́мов butunlay tushib qoladi: пять ты́сяч."
+     },
+     {
+      "daftar": "2 су́м{а}, 5 су́м{ов} | ты́сяча, миллио́н + су́мов, рубле́й, до́лларов"
+     }
+    ]
+   },
+   {
+    "title": "Narxni so'rash",
+    "blocks": [
+     {
+      "p": "Bitta narsa haqida сто́ит, ko'p narsa haqida сто́ят. Faqat ko'plikda aytiladigan часы́, очки́ bilan ham сто́ят. Nomini bilmasangiz, qo'lingiz bilan ko'rsatib so'rang: Ско́лько э́то сто́ит?"
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Ско́лько э́то сто́ит?",
+         "Bu qancha turadi?"
+        ],
+        [
+         "Ско́лько сто́ит э́та ку́ртка?",
+         "Bu kurtka qancha turadi?"
+        ],
+        [
+         "Ско́лько сто́ят биле́ты?",
+         "Chiptalar qancha turadi?"
+        ],
+        [
+         "Ку́ртка сто́ит три́ста ты́сяч.",
+         "Kurtka uch yuz ming turadi."
+        ],
+        [
+         "Кака́я цена́?",
+         "Narxi qanday?"
+        ],
+        [
+         "Ско́лько с меня́?",
+         "Mendan qancha? (to'layotganda)"
+        ],
+        [
+         "С вас со́рок ты́сяч.",
+         "Sizdan qirq ming."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Oxirgi ikkitasini tayyor ibora qilib yodlang. Birinchisini siz, ikkinchisini kassir aytadi. Sonni ilg'amay qolsangiz: Извини́те, ско́лько? Повтори́те, пожа́луйста."
+     },
+     {
+      "daftar": "bitta: сто́{ит} | ko'p: сто́{ят} | to'lashda: Ско́лько с меня́?"
+     }
+    ]
+   },
+   {
+    "title": "Qimmatmi, arzonmi",
+    "blocks": [
+     {
+      "p": "Narsaning nomi aytilsa, sifat kerak: дорога́я ку́ртка. Faqat “bu qimmat” desangiz, so'z o'zgarmaydi: Э́то до́рого. Urg'u ham boshqa: дорого́й, lekin до́рого."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Э́то до́рого.",
+         "Bu qimmat."
+        ],
+        [
+         "Э́то недо́рого.",
+         "Bu qimmat emas."
+        ],
+        [
+         "Э́то дёшево.",
+         "Bu arzon."
+        ],
+        [
+         "Ку́ртка сто́ит до́рого.",
+         "Kurtka qimmat turadi."
+        ],
+        [
+         "Есть ски́дка?",
+         "Chegirma bormi?"
+        ],
+        [
+         "Ски́дка де́сять проце́нтов.",
+         "Chegirma o'n foiz."
+        ],
+        [
+         "Вот ва́ша сда́ча.",
+         "Mana qaytimingiz."
+        ],
+        [
+         "У меня́ нет сда́чи.",
+         "Menda qaytim yo'q."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Narx yoqsa, недо́рого deng. Дёшево ba'zan “sifati ham past” degandek eshitiladi, sovg'a yoki birovning narsasi haqida ishlatmang."
+     },
+     {
+      "daftar": "Э́то до́рого. | дорог{о́й} телефо́н, дорог{а́я} ку́ртка"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p, kam, bir nechta",
+    "blocks": [
+     {
+      "p": "Мно́го (ko'p), ма́ло (kam), не́сколько (bir nechta) dan keyin so'z o'zgaradi. Sanalmaydigan narsa нет bilan qanday bo'lsa, shunday: нет вре́мени, ма́ло вре́мени. Sanaladigani 5 bilan qanday bo'lsa, shunday: пять биле́тов, мно́го биле́тов."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "вре́мя",
+         "ма́ло вре́мен{и}",
+         "vaqt kam"
+        ],
+        [
+         "рабо́та",
+         "мно́го рабо́т{ы}",
+         "ish ko'p"
+        ],
+        [
+         "де́ньги",
+         "мно́го де́нег",
+         "pul ko'p"
+        ],
+        [
+         "биле́т",
+         "не́сколько биле́т{ов}",
+         "bir nechta chipta"
+        ],
+        [
+         "вопро́с",
+         "не́сколько вопро́с{ов}",
+         "bir nechta savol"
+        ],
+        [
+         "магази́н",
+         "мно́го магази́н{ов}",
+         "do'kon ko'p"
+        ],
+        [
+         "лю́ди",
+         "мно́го люд{е́й}",
+         "odam ko'p"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Лю́ди alohida: мно́го люде́й. Hozircha shu yettitasini tayyor yodlang, gapning ko'pi shularga tushadi. Не́сколько faqat sanaladigan narsa bilan keladi."
+     },
+     {
+      "daftar": "мно́го, ма́ло + де́нег, вре́мени, рабо́ты | не́сколько + биле́т{ов}, вопро́с{ов}"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "До́брый день! Ско́лько сто́ит э́та ку́ртка?",
+        "uz": "Xayrli kun! Bu kurtka qancha turadi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Четы́реста ты́сяч су́мов.",
+        "uz": "To'rt yuz ming so'm."
+       },
+       {
+        "who": "Siz",
+        "ru": "Э́то до́рого. Есть ски́дка?",
+        "uz": "Bu qimmat. Chegirma bormi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Да, сего́дня ски́дка де́сять проце́нтов.",
+        "uz": "Ha, bugun o'n foiz chegirma."
+       },
+       {
+        "who": "Siz",
+        "ru": "Хорошо́. Ско́лько с меня́?",
+        "uz": "Yaxshi. Mendan qancha?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "С вас три́ста шестьдеся́т ты́сяч.",
+        "uz": "Sizdan uch yuz oltmish ming."
+       },
+       {
+        "who": "Siz",
+        "ru": "Вот, пожа́луйста.",
+        "uz": "Mana, marhamat."
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Спаси́бо! Вот ва́ша сда́ча.",
+        "uz": "Rahmat! Mana qaytimingiz."
+       }
+      ],
+      "title": "Do'konda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Како́й краси́вый телефо́н! Он но́вый?",
+        "uz": "Qanday chiroyli telefon! Yangimi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, но́вый. Спаси́бо!",
+        "uz": "Ha, yangi. Rahmat!"
+       },
+       {
+        "who": "О́льга",
+        "ru": "А ско́лько он сто́ит?",
+        "uz": "U qancha turadi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Три миллио́на су́мов.",
+        "uz": "Uch million so'm."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Э́то недо́рого! Я то́же хочу́ купи́ть но́вый телефо́н.",
+        "uz": "Qimmat emas ekan! Men ham yangi telefon olmoqchiman."
+       },
+       {
+        "who": "Siz",
+        "ru": "В магази́не сейча́с есть ски́дка.",
+        "uz": "Do'konda hozir chegirma bor."
+       }
+      ],
+      "title": "Ofisda, Olga bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Ты зна́ешь, ско́лько сто́ят биле́ты?",
+        "uz": "Salom! Chiptalar qancha turishini bilasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да. Оди́н биле́т сто́ит две́сти ты́сяч.",
+        "uz": "Ha. Bitta chipta ikki yuz ming turadi."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "До́рого! У меня́ ма́ло де́нег.",
+        "uz": "Qimmat-ku! Pulim kam."
+       },
+       {
+        "who": "Siz",
+        "ru": "А ско́лько у тебя́ есть?",
+        "uz": "Senda qancha bor?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Сто пятьдеся́т ты́сяч.",
+        "uz": "Bir yuz ellik ming."
+       },
+       {
+        "who": "Siz",
+        "ru": "У меня́ есть пятьдеся́т ты́сяч. Вот, пожа́луйста!",
+        "uz": "Menda ellik ming bor. Mana, ol!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Спаси́бо! Ты хоро́ший друг!",
+        "uz": "Rahmat! Yaxshi do'stsan!"
+       }
+      ],
+      "title": "Sasha bilan, chipta haqida"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini uch marta ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "пять су́ма",
+         "пять су́мов",
+         "5 dan boshlab -ов, -а faqat 2, 3, 4 bilan"
+        ],
+        [
+         "два ты́сяч",
+         "две ты́сячи",
+         "ты́сяча “она́” so'zi: две; 2, 3, 4 bilan -и"
+        ],
+        [
+         "оди́н ты́сяча",
+         "ты́сяча yoki одна́ ты́сяча",
+         "“она́” so'zi bilan одна́, ko'pincha u ham tushadi"
+        ],
+        [
+         "Ско́лько сто́ит биле́ты?",
+         "Ско́лько сто́ят биле́ты?",
+         "chiptalar ko'p: сто́ят"
+        ],
+        [
+         "Э́то дорого́й.",
+         "Э́то до́рого.",
+         "narsa nomi yo'q, so'z o'zgarmaydi"
+        ],
+        [
+         "У меня́ мно́го де́ньги.",
+         "У меня́ мно́го де́нег.",
+         "мно́го va ма́ло dan keyin де́нег"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Katta sonlar",
+  "Pul va narx",
+  "Savdoda"
+ ],
+ "words": [
+  {
+   "ru": "две́сти",
+   "uz": "ikki yuz",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то сто́ит две́сти рубле́й.",
+    "uz": "Bu ikki yuz rubl turadi."
+   }
+  },
+  {
+   "ru": "три́ста",
+   "uz": "uch yuz",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У меня́ есть три́ста до́лларов.",
+    "uz": "Menda uch yuz dollar bor."
+   }
+  },
+  {
+   "ru": "пятьсо́т",
+   "uz": "besh yuz",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Ко́фе сто́ит пятьсо́т рубле́й.",
+    "uz": "Qahva besh yuz rubl turadi."
+   }
+  },
+  {
+   "ru": "ты́сяча",
+   "uz": "ming",
+   "g": "f",
+   "form": "две ты́сяч{и}, пять ты́сяч",
+   "set": 1,
+   "ex": {
+    "ru": "Биле́т сто́ит две ты́сячи су́мов.",
+    "uz": "Chipta ikki ming so'm turadi."
+   }
+  },
+  {
+   "ru": "миллио́н",
+   "uz": "million",
+   "g": "m",
+   "form": "два миллио́н{а}, пять миллио́н{ов}",
+   "set": 1,
+   "ex": {
+    "ru": "Телефо́н сто́ит два миллио́на.",
+    "uz": "Telefon ikki million turadi."
+   }
+  },
+  {
+   "ru": "сум",
+   "uz": "so'm",
+   "g": "m",
+   "form": "два су́м{а}, пять су́м{ов}",
+   "set": 2,
+   "ex": {
+    "ru": "С вас сто ты́сяч су́мов.",
+    "uz": "Sizdan yuz ming so'm."
+   }
+  },
+  {
+   "ru": "рубль",
+   "uz": "rubl",
+   "g": "m",
+   "form": "два рубл{я́}, пять рубл{е́й}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то сто́ит сто рубле́й.",
+    "uz": "Bu yuz rubl turadi."
+   }
+  },
+  {
+   "ru": "до́ллар",
+   "uz": "dollar",
+   "g": "m",
+   "form": "два до́ллар{а}, пять до́ллар{ов}",
+   "set": 2,
+   "ex": {
+    "ru": "У меня́ есть сто до́лларов.",
+    "uz": "Menda yuz dollar bor."
+   }
+  },
+  {
+   "ru": "цена́",
+   "uz": "narx",
+   "g": "f",
+   "form": "це́н{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то хоро́шая цена́.",
+    "uz": "Bu yaxshi narx."
+   }
+  },
+  {
+   "ru": "ски́дка",
+   "uz": "chegirma",
+   "g": "f",
+   "form": "нет ски́дк{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Сего́дня есть ски́дка?",
+    "uz": "Bugun chegirma bormi?"
+   }
+  },
+  {
+   "ru": "проце́нт",
+   "uz": "foiz",
+   "g": "m",
+   "form": "два проце́нт{а}, пять проце́нт{ов}",
+   "set": 2,
+   "ex": {
+    "ru": "Ски́дка два́дцать проце́нтов.",
+    "uz": "Chegirma yigirma foiz."
+   }
+  },
+  {
+   "ru": "сда́ча",
+   "uz": "qaytim",
+   "g": "f",
+   "form": "нет сда́ч{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Вот ва́ша сда́ча.",
+    "uz": "Mana qaytimingiz."
+   }
+  },
+  {
+   "ru": "сто́ить",
+   "uz": "turmoq (narxi)",
+   "g": "v",
+   "form": "сто́{ит}, сто́{ят}",
+   "set": 3,
+   "ex": {
+    "ru": "Ско́лько сто́ит э́та кни́га?",
+    "uz": "Bu kitob qancha turadi?"
+   }
+  },
+  {
+   "ru": "ско́лько с меня́",
+   "uz": "mendan qancha (to'lov)",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Спаси́бо! Ско́лько с меня́?",
+    "uz": "Rahmat! Mendan qancha?"
+   }
+  },
+  {
+   "ru": "до́рого",
+   "uz": "qimmat",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, э́то до́рого.",
+    "uz": "Kechirasiz, bu qimmat."
+   }
+  },
+  {
+   "ru": "недо́рого",
+   "uz": "qimmat emas",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Здесь всё недо́рого.",
+    "uz": "Bu yerda hammasi qimmat emas."
+   }
+  },
+  {
+   "ru": "ма́ло",
+   "uz": "kam",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ сего́дня ма́ло вре́мени.",
+    "uz": "Bugun vaqtim kam."
+   }
+  },
+  {
+   "ru": "не́сколько",
+   "uz": "bir nechta",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ не́сколько вопро́сов.",
+    "uz": "Menda bir nechta savol bor."
+   }
+  },
+  {
+   "ru": "ку́ртка",
+   "uz": "kurtka",
+   "g": "f",
+   "form": "ку́ртк{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то моя́ но́вая ку́ртка.",
+    "uz": "Bu mening yangi kurtkam."
+   }
+  },
+  {
+   "ru": "кроссо́вки",
+   "uz": "krossovka",
+   "g": "-",
+   "form": "faqat ko'plikda",
+   "set": 3,
+   "ex": {
+    "ru": "Ско́лько сто́ят э́ти кроссо́вки?",
+    "uz": "Bu krossovka qancha turadi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mos so'zni tanlang",
+   "desc": "Son va narsaga qarab tanlang.",
+   "items": [
+    {
+     "q": "500 = ___",
+     "opts": [
+      "пятьдеся́т",
+      "пятна́дцать",
+      "пятьсо́т"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Пятьдеся́т 50, пятна́дцать 15, пятьсо́т 500."
+    },
+    {
+     "q": "___ ты́сячи су́мов (2 000)",
+     "opts": [
+      "Два",
+      "Две",
+      "Оди́н"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "Ты́сяча “она́” so'zi: две ты́сячи."
+    },
+    {
+     "q": "Ско́лько ___ э́ти кроссо́вки?",
+     "opts": [
+      "сто́ят",
+      "сто́ит",
+      "сто́ить"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Кроссо́вки ko'plikda: сто́ят."
+    },
+    {
+     "q": "Извини́те, э́то о́чень ___.",
+     "opts": [
+      "дорого́й",
+      "дорога́я",
+      "до́рого"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Narsa nomi yo'q: Э́то до́рого."
+    },
+    {
+     "q": "Kassada to'layapsiz. Nima deb so'raysiz?",
+     "opts": [
+      "Ско́лько вам лет?",
+      "Ско́лько с меня́?",
+      "Ско́лько у меня́?"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "To'lovda: Ско́лько с меня́?"
+    },
+    {
+     "q": "У меня́ ___ де́нег. (pulim kam)",
+     "opts": [
+      "ма́ло",
+      "мно́го",
+      "не́сколько"
+     ],
+     "a": 0,
+     "th": 5,
+     "why": "Kam: ма́ло. Не́сколько pul bilan kelmaydi."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Две ты́сяч___ су́мов.",
+     "uz": "Ikki ming so'm.",
+     "a": "и",
+     "full": "Две ты́сячи су́мов.",
+     "th": 1,
+     "why": "2, 3, 4 bilan: ты́сячи."
+    },
+    {
+     "q": "С вас де́сять ты́сяч су́м___.",
+     "uz": "Sizdan o'n ming so'm.",
+     "a": "ов",
+     "full": "С вас де́сять ты́сяч су́мов.",
+     "th": 2,
+     "why": "Ты́сяч dan keyin doim су́мов."
+    },
+    {
+     "q": "Ско́лько сто́___ э́ти часы́?",
+     "uz": "Bu soat qancha turadi?",
+     "a": "ят",
+     "full": "Ско́лько сто́ят э́ти часы́?",
+     "th": 3,
+     "why": "Часы́ faqat ko'plikda: сто́ят."
+    },
+    {
+     "q": "Телефо́н сто́ит пять миллио́н___.",
+     "uz": "Telefon besh million turadi.",
+     "a": "ов",
+     "full": "Телефо́н сто́ит пять миллио́нов.",
+     "th": 1,
+     "why": "5 dan boshlab: миллио́нов."
+    },
+    {
+     "q": "Ко́фе сто́ит три до́ллар___.",
+     "uz": "Qahva uch dollar turadi.",
+     "a": "а",
+     "full": "Ко́фе сто́ит три до́ллара.",
+     "th": 2,
+     "why": "2, 3, 4 bilan: до́ллара."
+    },
+    {
+     "q": "У меня́ не́сколько вопро́с___.",
+     "uz": "Menda bir nechta savol bor.",
+     "a": "ов",
+     "full": "У меня́ не́сколько вопро́сов.",
+     "th": 5,
+     "why": "Не́сколько dan keyin: вопро́сов."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu kurtka qancha turadi?",
+     "a": "Ско́лько сто́ит э́та ку́ртка?",
+     "alt": [
+      "Ско́лько э́та ку́ртка сто́ит?",
+      "Э́та ку́ртка ско́лько сто́ит?"
+     ],
+     "extra": [
+      "сто́ят"
+     ],
+     "th": 3,
+     "why": "Kurtka bitta: сто́ит."
+    },
+    {
+     "uz": "Bu ikki yuz ming so'm turadi.",
+     "a": "Э́то сто́ит две́сти ты́сяч су́мов.",
+     "alt": [
+      "Сто́ит э́то две́сти ты́сяч су́мов."
+     ],
+     "extra": [
+      "ты́сячи"
+     ],
+     "th": 1,
+     "why": "200 dan keyin ты́сяч."
+    },
+    {
+     "uz": "Kechirasiz, bu juda qimmat.",
+     "a": "Извини́те, э́то о́чень до́рого.",
+     "alt": [
+      "Э́то о́чень до́рого, извини́те."
+     ],
+     "extra": [
+      "дорого́й"
+     ],
+     "th": 4,
+     "why": "Э́то bilan: до́рого."
+    },
+    {
+     "uz": "Bugun chegirma o'n foiz.",
+     "a": "Сего́дня ски́дка де́сять проце́нтов.",
+     "alt": [
+      "Ски́дка сего́дня де́сять проце́нтов.",
+      "Сего́дня де́сять проце́нтов ски́дка."
+     ],
+     "extra": [
+      "проце́нта"
+     ],
+     "th": 4,
+     "why": "10 bilan: проце́нтов."
+    },
+    {
+     "uz": "Bugun ishim ko'p.",
+     "a": "У меня́ сего́дня мно́го рабо́ты.",
+     "alt": [
+      "Сего́дня у меня́ мно́го рабо́ты.",
+      "У меня́ мно́го рабо́ты сего́дня.",
+      "Сего́дня мно́го рабо́ты у меня́.",
+      "Рабо́ты у меня́ сего́дня мно́го."
+     ],
+     "extra": [
+      "рабо́та"
+     ],
+     "th": 5,
+     "why": "Мно́го dan keyin: рабо́ты."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va yozing. Sonni raqam bilan yozsangiz ham bo'ladi.",
+   "items": [
+    {
+     "a": "С вас со́рок пять ты́сяч су́мов.",
+     "uz": "Sizdan qirq besh ming so'm.",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Ско́лько сто́ят биле́ты?",
+     "uz": "Chiptalar qancha turadi?",
+     "alt": [],
+     "th": 3
+    },
+    {
+     "a": "Ку́ртка сто́ит шестьсо́т ты́сяч.",
+     "uz": "Kurtka olti yuz ming turadi.",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Телефо́н сто́ит два миллио́на су́мов.",
+     "uz": "Telefon ikki million so'm turadi.",
+     "alt": [
+      "Телефо́н сто́ит 2 миллио́на су́мов.",
+      "Телефо́н сто́ит 2 000 000 су́мов."
+     ],
+     "th": 1
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu qancha turadi?",
+     "a": "Ско́лько э́то сто́ит?",
+     "alt": [
+      "Ско́лько сто́ит э́то?",
+      "Э́то ско́лько сто́ит?",
+      "Ско́лько сто́ит?"
+     ],
+     "th": 3,
+     "why": "Bitta narsa: сто́ит."
+    },
+    {
+     "uz": "Bu juda qimmat. Chegirma bormi?",
+     "a": "Э́то о́чень до́рого. Есть ски́дка?",
+     "alt": [
+      "Э́то о́чень до́рого. Ски́дка есть?",
+      "Э́то о́чень до́рого. А ски́дка есть?",
+      "Э́то о́чень до́рого. А есть ски́дка?",
+      "Э́то о́чень до́рого. У вас есть ски́дка?",
+      "О́чень до́рого. Есть ски́дка?",
+      "О́чень до́рого. Ски́дка есть?"
+     ],
+     "th": 4,
+     "why": "Э́то до́рого, keyin esa есть bilan savol."
+    },
+    {
+     "uz": "Chipta ellik ming so'm turadi.",
+     "a": "Биле́т сто́ит пятьдеся́т ты́сяч су́мов.",
+     "alt": [
+      "Биле́т сто́ит пятьдеся́т ты́сяч.",
+      "Оди́н биле́т сто́ит пятьдеся́т ты́сяч су́мов.",
+      "Биле́т сто́ит пятьдеся́т ты́сяч сум.",
+      "Оди́н биле́т сто́ит пятьдеся́т ты́сяч сум."
+     ],
+     "th": 2,
+     "why": "50 bilan ты́сяч, keyin су́мов."
+    },
+    {
+     "uz": "Chiptalar qancha turadi?",
+     "a": "Ско́лько сто́ят биле́ты?",
+     "alt": [
+      "Ско́лько биле́ты сто́ят?",
+      "Биле́ты ско́лько сто́ят?",
+      "А ско́лько сто́ят биле́ты?"
+     ],
+     "th": 3,
+     "why": "Chiptalar ko'p: сто́ят."
+    },
+    {
+     "uz": "Mendan qancha? (kassada)",
+     "a": "Ско́лько с меня́?",
+     "alt": [
+      "С меня́ ско́лько?",
+      "Ско́лько я до́лжен?",
+      "Ско́лько я должна́?"
+     ],
+     "th": 3,
+     "why": "To'lovda aytiladigan tayyor ibora."
+    },
+    {
+     "uz": "Mening pulim kam.",
+     "a": "У меня́ ма́ло де́нег.",
+     "alt": [
+      "У меня́ де́нег ма́ло.",
+      "Де́нег у меня́ ма́ло."
+     ],
+     "th": 5,
+     "why": "Ма́ло dan keyin: де́нег."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Ско́лько сто́ит?",
+     "uz": "Qancha turadi?",
+     "add": "narxni so'rang",
+     "alt": []
+    },
+    {
+     "ru": "Ско́лько сто́ит ку́ртка?",
+     "uz": "Kurtka qancha turadi?",
+     "add": "nima?",
+     "alt": [
+      "Ско́лько ку́ртка сто́ит?",
+      "Ку́ртка ско́лько сто́ит?"
+     ]
+    },
+    {
+     "ru": "Ско́лько сто́ит э́та ку́ртка?",
+     "uz": "Bu kurtka qancha turadi?",
+     "add": "qaysi biri?",
+     "alt": [
+      "Ско́лько э́та ку́ртка сто́ит?",
+      "Э́та ку́ртка ско́лько сто́ит?"
+     ]
+    },
+    {
+     "ru": "Скажи́те, пожа́луйста, ско́лько сто́ит э́та ку́ртка?",
+     "uz": "Ayting-chi, iltimos, bu kurtka qancha turadi?",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Скажи́те, ско́лько сто́ит э́та ку́ртка, пожа́луйста?",
+      "Пожа́луйста, скажи́те, ско́лько сто́ит э́та ку́ртка?",
+      "Скажи́те, пожа́луйста, ско́лько э́та ку́ртка сто́ит?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Сто ты́сяч.",
+     "uz": "Yuz ming.",
+     "add": "sonni ayting",
+     "alt": []
+    },
+    {
+     "ru": "Сто пятьдеся́т ты́сяч.",
+     "uz": "Bir yuz ellik ming.",
+     "add": "yana 50 ming",
+     "alt": []
+    },
+    {
+     "ru": "Сто пятьдеся́т ты́сяч су́мов.",
+     "uz": "Bir yuz ellik ming so'm.",
+     "add": "qaysi pul?",
+     "alt": [
+      "Сто пятьдеся́т ты́сяч сум."
+     ]
+    },
+    {
+     "ru": "Биле́т сто́ит сто пятьдеся́т ты́сяч су́мов.",
+     "uz": "Chipta bir yuz ellik ming so'm turadi.",
+     "add": "nima shuncha turadi?",
+     "alt": [
+      "Биле́т сто́ит сто пятьдеся́т ты́сяч сум."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "До́рого.",
+     "uz": "Qimmat.",
+     "add": "fikringizni ayting",
+     "alt": []
+    },
+    {
+     "ru": "Э́то о́чень до́рого.",
+     "uz": "Bu juda qimmat.",
+     "add": "bu, juda",
+     "alt": [
+      "О́чень до́рого."
+     ]
+    },
+    {
+     "ru": "Извини́те, э́то о́чень до́рого.",
+     "uz": "Kechirasiz, bu juda qimmat.",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Извини́те, о́чень до́рого.",
+      "Э́то о́чень до́рого, извини́те."
+     ]
+    },
+    {
+     "ru": "Извини́те, э́то о́чень до́рого. Есть ски́дка?",
+     "uz": "Kechirasiz, bu juda qimmat. Chegirma bormi?",
+     "add": "chegirma so'rang",
+     "alt": [
+      "Извини́те, э́то о́чень до́рого. Ски́дка есть?",
+      "Извини́те, э́то о́чень до́рого. А ски́дка есть?",
+      "Извини́те, э́то о́чень до́рого. А есть ски́дка?",
+      "Извини́те, э́то о́чень до́рого. У вас есть ски́дка?",
+      "Извини́те, о́чень до́рого. Есть ски́дка?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Ско́лько сто́ит ваш телефо́н?",
+   "uz": "Telefoningiz qancha turadi? Narxini o'zingiz ayting.",
+   "frame": "Мой телефо́н сто́ит ___.",
+   "hints": [
+    "три миллио́на су́мов",
+    "восемьсо́т ты́сяч су́мов",
+    "две́сти до́лларов"
+   ],
+   "must": [
+    "стоит"
+   ]
+  },
+  {
+   "ask": "Ско́лько сто́ит ко́фе в кафе́?",
+   "uz": "Shahringizda qahva qancha turadi?",
+   "frame": "Ко́фе сто́ит ___.",
+   "hints": [
+    "два́дцать ты́сяч су́мов",
+    "пятна́дцать ты́сяч су́мов",
+    "три́дцать две ты́сячи су́мов"
+   ],
+   "must": [
+    "стоит"
+   ]
+  },
+  {
+   "ask": "Кварти́ры в го́роде сто́ят до́рого?",
+   "uz": "Shahringizda kvartira qimmatmi?",
+   "frame": "Кварти́ры в го́роде сто́ят ___.",
+   "hints": [
+    "о́чень до́рого",
+    "до́рого",
+    "недо́рого"
+   ],
+   "must": [
+    "стоят"
+   ]
+  },
+  {
+   "ask": "У вас сего́дня мно́го рабо́ты?",
+   "uz": "Bugun ishingiz ko'pmi? Rostini ayting.",
+   "frame": "У меня́ сего́дня ___.",
+   "hints": [
+    "мно́го рабо́ты",
+    "ма́ло рабо́ты",
+    "ма́ло вре́мени"
+   ],
+   "must": [
+    "меня"
+   ]
+  },
+  {
+   "ask": "Э́та ку́ртка сто́ит миллио́н су́мов.",
+   "uz": "Sotuvchi narxni aytdi. Fikringizni ayting, xohlasangiz chegirma so'rang.",
+   "frame": "Э́то ___.",
+   "hints": [
+    "о́чень до́рого. Есть ски́дка?",
+    "до́рого, у меня́ ма́ло де́нег",
+    "недо́рого, спаси́бо"
+   ],
+   "must": [
+    "это"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Siz do'kondasiz. Bitta kurtka sizga yoqdi, lekin narxi yozilmagan. Sotuvchi bilan “siz”da gaplashasiz.",
+   "you": "Siz: xaridor.",
+   "bot": "Продаве́ц, sotuvchi",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Вам нра́вится э́та ку́ртка?",
+     "botUz": "Assalomu alaykum! Bu kurtka sizga yoqadimi?",
+     "task": "Yoqishini ayting va narxini so'rang.",
+     "a": "Да, о́чень нра́вится. Ско́лько она́ сто́ит?",
+     "alt": [
+      "Да, нра́вится. Ско́лько она́ сто́ит?",
+      "Да. Ско́лько она́ сто́ит?",
+      "Ско́лько она́ сто́ит?",
+      "А ско́лько она́ сто́ит?",
+      "Да, ско́лько сто́ит?",
+      "Да, нра́вится. Ско́лько э́то сто́ит?",
+      "Ско́лько э́то сто́ит?",
+      "Да, о́чень. Ско́лько сто́ит э́та ку́ртка?",
+      "Ско́лько сто́ит э́та ку́ртка?",
+      "Здра́вствуйте! Да, нра́вится. Ско́лько она́ сто́ит?",
+      "Здра́вствуйте! Ско́лько сто́ит э́та ку́ртка?",
+      "Да, нра́вится. Кака́я цена́?",
+      "Кака́я цена́?"
+     ],
+     "keys": [
+      "сколько|цена"
+     ]
+    },
+    {
+     "bot": "Шестьсо́т ты́сяч су́мов.",
+     "botUz": "Olti yuz ming so'm.",
+     "task": "Juda qimmatligini ayting va chegirma so'rang.",
+     "a": "Э́то о́чень до́рого. Есть ски́дка?",
+     "alt": [
+      "О́чень до́рого. Есть ски́дка?",
+      "До́рого. Есть ски́дка?",
+      "Э́то до́рого. Есть ски́дка?",
+      "Э́то о́чень до́рого. А ски́дка есть?",
+      "Э́то о́чень до́рого. У вас есть ски́дка?",
+      "Извини́те, э́то о́чень до́рого. Есть ски́дка?",
+      "Есть ски́дка?",
+      "У вас есть ски́дка?",
+      "А ски́дка есть?",
+      "Э́то о́чень до́рого.",
+      "О́чень до́рого!",
+      "Извини́те, э́то до́рого."
+     ],
+     "keys": [
+      "дорого|скидк"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А кака́я ва́ша цена́?",
+     "botUz": "Tushunarli. Sizning narxingiz qanday?",
+     "task": "Qancha bera olishingizni ayting: narxni o'zingiz tanlang.",
+     "a": "Пятьсо́т ты́сяч су́мов.",
+     "alt": [
+      "Пятьсо́т ты́сяч.",
+      "Моя́ цена́ пятьсо́т ты́сяч су́мов.",
+      "Моя́ цена́ пятьсо́т ты́сяч.",
+      "У меня́ есть пятьсо́т ты́сяч су́мов.",
+      "У меня́ есть пятьсо́т ты́сяч.",
+      "У меня́ пятьсо́т ты́сяч.",
+      "Дава́йте пятьсо́т ты́сяч.",
+      "Я могу́ дать пятьсо́т ты́сяч.",
+      "Пятьсо́т ты́сяч, пожа́луйста.",
+      "Мо́жно пятьсо́т ты́сяч?",
+      "Пятьсо́т ты́сяч, хорошо́?",
+      "Пятьсо́т ты́сяч сум.",
+      "Моя́ цена́ пятьсо́т ты́сяч сум.",
+      "У меня́ есть пятьсо́т ты́сяч сум."
+     ],
+     "keys": [],
+     "son": true
+    },
+    {
+     "bot": "Хорошо́! Для вас есть ски́дка.",
+     "botUz": "Yaxshi! Sizga chegirma bor.",
+     "task": "Rahmat ayting va qancha to'lashingizni so'rang.",
+     "a": "Спаси́бо! Ско́лько с меня́?",
+     "alt": [
+      "Ско́лько с меня́?",
+      "Большо́е спаси́бо! Ско́лько с меня́?",
+      "Отли́чно! Ско́лько с меня́?",
+      "Хорошо́. Ско́лько с меня́?",
+      "Хорошо́, спаси́бо! Ско́лько с меня́?",
+      "Спаси́бо! И ско́лько с меня́?",
+      "Спаси́бо! Ско́лько э́то сто́ит?",
+      "Спаси́бо! Ско́лько сто́ит ку́ртка?",
+      "Спаси́бо! Ско́лько я до́лжен?",
+      "Спаси́бо! Ско́лько я должна́?",
+      "Спаси́бо! Кака́я цена́?"
+     ],
+     "keys": [
+      "сколько|цена"
+     ]
+    },
+    {
+     "bot": "С вас пятьсо́т де́сять ты́сяч.",
+     "botUz": "Sizdan besh yuz o'n ming.",
+     "task": "Rozi bo'ling va pulni bering.",
+     "a": "Хорошо́. Вот, пожа́луйста.",
+     "alt": [
+      "Вот, пожа́луйста.",
+      "Пожа́луйста.",
+      "Хорошо́.",
+      "Хорошо́, вот де́ньги.",
+      "Вот де́ньги.",
+      "Вот де́ньги, пожа́луйста.",
+      "Да, хорошо́. Вот де́ньги.",
+      "Да, вот, пожа́луйста.",
+      "Спаси́бо! Вот де́ньги.",
+      "Мо́жно ка́ртой?",
+      "Хорошо́. Мо́жно ка́ртой?"
+     ],
+     "keys": [
+      "хорошо|пожалуйста|деньги|картой"
+     ]
+    },
+    {
+     "bot": "Спаси́бо! Хоро́шего дня!",
+     "botUz": "Rahmat! Kuningiz yaxshi o'tsin!",
+     "task": "Rahmat ayting va xayrlashing.",
+     "a": "Спаси́бо! До свида́ния!",
+     "alt": [
+      "До свида́ния!",
+      "И вам хоро́шего дня!",
+      "Спаси́бо, и вам!",
+      "Спаси́бо, и вам хоро́шего дня!",
+      "Большо́е спаси́бо! До свида́ния!",
+      "Вам то́же хоро́шего дня!",
+      "Спаси́бо, вам то́же!",
+      "Спаси́бо!",
+      "Большо́е спаси́бо!",
+      "Всего́ до́брого!"
+     ],
+     "keys": [
+      "спасибо|свидания|дня|доброго"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha mehmonga keldi va telefoningizni ko'rib qoldi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Како́й краси́вый телефо́н! Он но́вый?",
+     "botUz": "Qanday chiroyli telefon! Yangimi?",
+     "task": "Ha, yangi ekanini ayting.",
+     "a": "Да, но́вый.",
+     "alt": [
+      "Да, он но́вый.",
+      "Да, э́то но́вый телефо́н.",
+      "Да, телефо́н но́вый.",
+      "Да, спаси́бо, он но́вый.",
+      "Да, но́вый, спаси́бо!",
+      "Да!",
+      "Но́вый.",
+      "Да, совсе́м но́вый."
+     ],
+     "keys": [
+      "да|новый"
+     ]
+    },
+    {
+     "bot": "А ско́лько он сто́ит?",
+     "botUz": "U qancha turadi?",
+     "task": "Narxini ayting: istalgan narx bo'ladi.",
+     "a": "Он сто́ит три миллио́на су́мов.",
+     "alt": [
+      "Три миллио́на су́мов.",
+      "Три миллио́на.",
+      "Он сто́ит три миллио́на.",
+      "Телефо́н сто́ит три миллио́на су́мов.",
+      "Мой телефо́н сто́ит три миллио́на су́мов.",
+      "Э́то сто́ит три миллио́на су́мов.",
+      "Две́сти до́лларов.",
+      "Он сто́ит две́сти до́лларов.",
+      "Два́дцать ты́сяч рубле́й.",
+      "Он сто́ит два́дцать ты́сяч рубле́й.",
+      "Недо́рого, три миллио́на су́мов.",
+      "До́рого, три миллио́на су́мов.",
+      "Он сто́ит три миллио́на сум.",
+      "Три миллио́на сум.",
+      "Телефо́н сто́ит три миллио́на сум.",
+      "Мой телефо́н сто́ит три миллио́на сум.",
+      "Э́то сто́ит три миллио́на сум.",
+      "Недо́рого, три миллио́на сум.",
+      "До́рого, три миллио́на сум."
+     ],
+     "keys": [],
+     "son": true
+    },
+    {
+     "bot": "Поня́тно. Я то́же хочу́ но́вый телефо́н, но у меня́ ма́ло де́нег.",
+     "botUz": "Tushunarli. Men ham yangi telefon xohlayman, lekin pulim kam.",
+     "task": "Bugun do'konda yigirma foiz chegirma borligini ayting.",
+     "a": "Сего́дня в магази́не ски́дка два́дцать проце́нтов.",
+     "alt": [
+      "В магази́не сего́дня ски́дка два́дцать проце́нтов.",
+      "Сего́дня в магази́не есть ски́дка два́дцать проце́нтов.",
+      "В магази́не есть ски́дка два́дцать проце́нтов.",
+      "В магази́не ски́дка два́дцать проце́нтов.",
+      "Сего́дня ски́дка два́дцать проце́нтов.",
+      "Сего́дня есть ски́дка два́дцать проце́нтов.",
+      "Ски́дка два́дцать проце́нтов.",
+      "Есть ски́дка два́дцать проце́нтов.",
+      "Сего́дня в магази́не ски́дка.",
+      "В магази́не сего́дня есть ски́дка."
+     ],
+     "keys": [
+      "скидк"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А часы́ там до́рого сто́ят?",
+     "botUz": "Zo'r! Soatlar u yerda qimmatmi?",
+     "task": "Yo'q, qimmat emasligini ayting.",
+     "a": "Нет, они́ сто́ят недо́рого.",
+     "alt": [
+      "Нет, недо́рого.",
+      "Недо́рого.",
+      "Нет, часы́ сто́ят недо́рого.",
+      "Нет, там часы́ сто́ят недо́рого.",
+      "Нет, часы́ там недороги́е.",
+      "Нет, дёшево.",
+      "Нет, они́ дешёвые.",
+      "Нет, часы́ там дешёвые.",
+      "Нет, они́ сто́ят дёшево.",
+      "Нет, не до́рого.",
+      "Нет, не о́чень до́рого."
+     ],
+     "keys": [
+      "недорог|дешев|не"
+     ]
+    },
+    {
+     "bot": "А ско́лько они́ сто́ят?",
+     "botUz": "Ular qancha turadi?",
+     "task": "Soat narxini ayting: istalgan narx bo'ladi.",
+     "a": "Четы́реста ты́сяч су́мов.",
+     "alt": [
+      "Четы́реста ты́сяч.",
+      "Часы́ сто́ят четы́реста ты́сяч су́мов.",
+      "Они́ сто́ят четы́реста ты́сяч су́мов.",
+      "Они́ сто́ят четы́реста ты́сяч.",
+      "Пятьдеся́т до́лларов.",
+      "Они́ сто́ят пятьдеся́т до́лларов.",
+      "Я ду́маю, четы́реста ты́сяч су́мов.",
+      "Четы́реста ты́сяч сум.",
+      "Часы́ сто́ят четы́реста ты́сяч сум.",
+      "Они́ сто́ят четы́реста ты́сяч сум.",
+      "Я ду́маю, четы́реста ты́сяч сум."
+     ],
+     "keys": [],
+     "son": true
+    },
+    {
+     "bot": "Поня́тно. Спаси́бо! Пока́!",
+     "botUz": "Tushunarli. Rahmat! Xayr!",
+     "task": "Javob bering va do'stona xayrlashing.",
+     "a": "Не́ за что! Пока́!",
+     "alt": [
+      "Пожа́луйста! Пока́!",
+      "Пока́!",
+      "Не́ за что!",
+      "Пожа́луйста!",
+      "Пока́, Са́ша!",
+      "До за́втра!",
+      "До встре́чи!",
+      "Пока́, до встре́чи!",
+      "Пока́, до за́втра!",
+      "Не́ за что! До за́втра!"
+     ],
+     "keys": [
+      "пока|за что|пожалуйста|завтра|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Narxlar haqida gapiring: o'zingizdagi bitta narsa, shahringizdagi narx va nima sotib olmoqchi ekaningiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Bitta narsangizni ayting va narxini bildiring",
+   "Qimmatmi yoki yo'qmi, fikringizni ayting",
+   "Kafeda qahva qancha turishini ayting",
+   "Nima sotib olmoqchisiz va u qancha turadi",
+   "Pulingiz yetadimi, chegirma bormi"
+  ],
+  "model": "Э́то мой телефо́н. Он сто́ит три миллио́на су́мов. Э́то до́рого, но телефо́н о́чень хоро́ший. В кафе́ ко́фе сто́ит два́дцать пять ты́сяч. Я обы́чно пью ко́фе до́ма. Я хочу́ купи́ть кроссо́вки. Они́ сто́ят шестьсо́т ты́сяч су́мов. У меня́ сейча́с ма́ло де́нег. Но сего́дня в магази́не ски́дка два́дцать проце́нтов!",
+  "modelUz": "Bu mening telefonim. U uch million so'm turadi. Bu qimmat, lekin telefon juda yaxshi. Kafeda qahva yigirma besh ming turadi. Men odatda qahvani uyda ichaman. Men krossovka olmoqchiman. U olti yuz ming so'm turadi. Hozir pulim kam. Lekin bugun do'konda yigirma foiz chegirma!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Bitta narsa bilan сто́ит, ko'pi bilan сто́ят dedingizmi? Телефо́н сто́ит, кроссо́вки сто́ят.",
+   "Ты́сяч va миллио́на dan keyin су́мов keldimi, су́ма emasmi?",
+   "“Bu qimmat” deganda Э́то до́рого dedingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Uch yuz” qanday bo'ladi?",
+   "opts": [
+    "три́дцать",
+    "три́ста",
+    "трина́дцать",
+    "трисо́т"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "200, 300, 400 alohida yodlanadi: три́ста."
+  },
+  {
+   "q": "Kassir пятьсо́т dedi. Bu nechchi?",
+   "opts": [
+    "50",
+    "15",
+    "500",
+    "5000"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Сот yuzni bildiradi: пятьсо́т = 500."
+  },
+  {
+   "q": "125 qanday aytiladi?",
+   "opts": [
+    "сто два́дцать пять",
+    "сто и два́дцать пять",
+    "оди́н сто два́дцать пять",
+    "сто двена́дцать пять"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Sonlar yonma-yon aytiladi, и ham, оди́н ham kerak emas."
+  },
+  {
+   "q": "“Ikki ming” qanday bo'ladi?",
+   "opts": [
+    "два ты́сячи",
+    "два ты́сяч",
+    "две ты́сяч",
+    "две ты́сячи"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ты́сяча “она́” so'zi: две, 2 bilan esa ты́сячи."
+  },
+  {
+   "q": "С вас пять ___ су́мов.",
+   "opts": [
+    "ты́сяча",
+    "ты́сяч",
+    "ты́сячи",
+    "ты́сячу"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "5 dan boshlab: ты́сяч."
+  },
+  {
+   "q": "Телефо́н сто́ит три ___.",
+   "opts": [
+    "миллио́на",
+    "миллио́н",
+    "миллио́нов",
+    "миллио́ны"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "2, 3, 4 bilan: миллио́на."
+  },
+  {
+   "q": "Narx yorlig'ida 130 000 yozilgan. Qanday o'qiysiz?",
+   "opts": [
+    "сто трина́дцать ты́сяч",
+    "три́ста ты́сяч",
+    "сто три́дцать ты́сяч",
+    "сто три́дцать миллио́нов"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "100, 30 va ming: сто три́дцать ты́сяч."
+  },
+  {
+   "q": "Э́то сто́ит пять ___.",
+   "opts": [
+    "су́ма",
+    "су́мы",
+    "су́му",
+    "су́мов"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "5 dan boshlab -ов, су́ма faqat 2, 3, 4 bilan."
+  },
+  {
+   "q": "Ко́фе сто́ит два ___.",
+   "opts": [
+    "до́ллары",
+    "до́ллара",
+    "до́лларов",
+    "до́ллару"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "2, 3, 4 bilan: до́ллара."
+  },
+  {
+   "q": "Маши́на сто́ит сто миллио́нов ___.",
+   "opts": [
+    "су́мов",
+    "су́ма",
+    "су́мы",
+    "су́ме"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Million va mingdan keyin doim су́мов."
+  },
+  {
+   "q": "Ско́лько ___ биле́ты?",
+   "opts": [
+    "сто́ит",
+    "сто́ить",
+    "сто́ят",
+    "сто́ю"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Chiptalar ko'p: сто́ят."
+  },
+  {
+   "q": "Bitta kurtkaning narxini so'rayapsiz. Qaysi savol to'g'ri?",
+   "opts": [
+    "Ско́лько сто́ят э́та ку́ртка?",
+    "Како́й сто́ит э́та ку́ртка?",
+    "Кто сто́ит э́та ку́ртка?",
+    "Ско́лько сто́ит э́та ку́ртка?"
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "“Qancha” ско́лько, kurtka bitta: сто́ит."
+  },
+  {
+   "q": "Kafedan chiqyapsiz, to'lashingiz kerak. Nima deysiz?",
+   "opts": [
+    "Ско́лько с меня́?",
+    "Ско́лько мне лет?",
+    "Ско́лько я сто́ю?",
+    "Ско́лько у меня́?"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "To'lovda tayyor ibora: Ско́лько с меня́?"
+  },
+  {
+   "q": "Kassir aytdi: С вас се́мьдесят ты́сяч. Bu nima degani?",
+   "opts": [
+    "Sizga 70 ming qaytaraman",
+    "70 ming to'laysiz",
+    "Sizda 70 ming bor",
+    "70 ming chegirma bor"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "С вас ... to'lanadigan pulni bildiradi."
+  },
+  {
+   "q": "“Bu qimmat” qanday bo'ladi?",
+   "opts": [
+    "Э́то дорого́й.",
+    "Э́то дорога́я.",
+    "Э́то до́рого.",
+    "Э́то дороги́е."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Narsa nomi yo'q, so'z o'zgarmaydi: до́рого."
+  },
+  {
+   "q": "Narxni tushirishmasmikan? Nima deb so'raysiz?",
+   "opts": [
+    "Есть сда́ча?",
+    "Есть биле́т?",
+    "Есть вопро́с?",
+    "Есть ски́дка?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Ски́дка chegirma, сда́ча qaytim."
+  },
+  {
+   "q": "Сего́дня у меня́ ма́ло ___.",
+   "opts": [
+    "де́нег",
+    "де́ньги",
+    "де́ньгам",
+    "деньга́"
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "Мно́го va ма́ло dan keyin: де́нег."
+  },
+  {
+   "q": "Ishga avtobusda borasiz, mashina yo'q: У меня́ нет ___.",
+   "opts": [
+    "маши́на",
+    "маши́ну",
+    "маши́ны",
+    "маши́не"
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "5.2-darsdan: нет dan keyin маши́ны."
+  },
+  {
+   "q": "Отку́да вы? Я из ___.",
+   "opts": [
+    "Ташке́нт",
+    "Ташке́нта",
+    "Ташке́нте",
+    "Ташке́нту"
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "5.2-darsdan: из dan keyin -а: из Ташке́нта."
+  },
+  {
+   "q": "“U (erkak) uyda yo'q” qanday bo'ladi?",
+   "opts": [
+    "Он не до́ма нет.",
+    "Он нет до́ма.",
+    "У него́ нет до́ма.",
+    "Его́ нет до́ма."
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "5.2-darsdan: его́ нет до́ма. У него́ нет до́ма esa “uning uyi yo'q” degani."
+  }
+ ]
+}
