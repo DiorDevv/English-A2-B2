@@ -1,4 +1,4 @@
-const CACHE='eng-v37';
+const CACHE='eng-v38';
 /* Ochilgan darslar versiyadan qat'i nazar shu yerda: yangilanishda oflayn nusxasi yo'qolmaydi. Har dars bitta nusxa (kalit: ?siz manzil),
    tarmoqdan olinganda yangilanadi. O'chirilgan dars: 404 da yoki activate'da course.json bo'yicha tozalanadi */
 const DARS='eng-darslar';
@@ -8,21 +8,21 @@ const PRECACHE=[
   '/','/index.html','/login.html','/register.html','/offline.html',
   '/version.js','/manifest.json',
   '/icon-192.png',
-  '/css/tokens.css?v=37','/css/base.css?v=37','/css/components.css?v=37','/css/shell.css?v=37','/css/legacy.css?v=37','/css/lesson.css?v=37','/css/home.css?v=37','/css/auth.css?v=37','/css/exam.css?v=37','/css/settings.css?v=37','/css/speaking.css?v=37',
+  '/css/tokens.css?v=38','/css/base.css?v=38','/css/components.css?v=38','/css/shell.css?v=38','/css/legacy.css?v=38','/css/lesson.css?v=38','/css/home.css?v=38','/css/auth.css?v=38','/css/exam.css?v=38','/css/settings.css?v=38','/css/speaking.css?v=38',
   '/css/fonts/ll-sans.woff2','/css/fonts/ll-mark.woff2','/css/fonts/ll-ipa.woff2', // shrift manzilida ?v= yo'q: fayl o'zgarsa nomi o'zgaradi
-  '/js/config.js?v=37','/js/api.js?v=37','/js/icons.js?v=37','/js/ui.js?v=37',
-  '/js/achievements.js?v=37','/js/xp-system.js?v=37','/js/lessons-data.js?v=37',
-  '/js/lesson-content.js?v=37','/js/lesson-state.js?v=37','/js/lesson-player.js?v=37','/js/lesson-steps.js?v=37','/js/lesson-practice.js?v=37','/js/speaking-view.js?v=37',
-  '/js/state.js?v=37','/js/progress.js?v=37','/js/sync.js?v=37','/js/navigation.js?v=37',
-  '/js/sidebar.js?v=37','/js/reminders.js?v=37','/js/theme.js?v=37','/js/settings.js?v=37',
-  '/js/srs-flashcards.js?v=37','/js/drills.js?v=37','/js/grammar-checker.js?v=37',
-  '/js/writing.js?v=37','/js/goals.js?v=37','/js/ielts.js?v=37','/js/dashboard.js?v=37','/js/home.js?v=37','/js/month-view.js?v=37','/js/stats-view.js?v=37',
-  '/js/ai-tutor.js?v=37','/js/router.js?v=37','/js/daily-challenge.js?v=37',
-  '/js/certificate.js?v=37','/js/bottom-nav.js?v=37',
-  '/css/review.css?v=37','/js/storage-migrate.js?v=37','/js/review-view.js?v=37',
+  '/js/config.js?v=38','/js/api.js?v=38','/js/icons.js?v=38','/js/ui.js?v=38',
+  '/js/achievements.js?v=38','/js/xp-system.js?v=38','/js/lessons-data.js?v=38',
+  '/js/lesson-content.js?v=38','/js/lesson-state.js?v=38','/js/lesson-player.js?v=38','/js/lesson-steps.js?v=38','/js/lesson-practice.js?v=38','/js/speaking-view.js?v=38',
+  '/js/state.js?v=38','/js/progress.js?v=38','/js/sync.js?v=38','/js/navigation.js?v=38',
+  '/js/sidebar.js?v=38','/js/reminders.js?v=38','/js/theme.js?v=38','/js/settings.js?v=38',
+  '/js/srs-flashcards.js?v=38','/js/drills.js?v=38','/js/grammar-checker.js?v=38',
+  '/js/writing.js?v=38','/js/goals.js?v=38','/js/ielts.js?v=38','/js/dashboard.js?v=38','/js/home.js?v=38','/js/month-view.js?v=38','/js/stats-view.js?v=38',
+  '/js/ai-tutor.js?v=38','/js/router.js?v=38','/js/daily-challenge.js?v=38',
+  '/js/certificate.js?v=38','/js/bottom-nav.js?v=38',
+  '/css/review.css?v=38','/js/storage-migrate.js?v=38','/js/review-view.js?v=38',
   // Rus tili kursi. Dars mazmuni (data/ru/lesson-*.json) bu yerda yo'q: ochilgan dars pastdagi fetch orqali keshga tushadi
-  '/ru.html','/css/ru.css?v=37','/css/fonts/ll-cyr.woff2','/js/course.js?v=37',
-  '/js/ru/ru-check.js?v=37','/js/ru/ru-speech.js?v=37','/js/ru/ru-state.js?v=37','/js/ru/ru-read.js?v=37','/js/ru/ru-lesson.js?v=37','/js/ru/ru-home.js?v=37','/js/ru/ru-app.js?v=37',
+  '/ru.html','/css/ru.css?v=38','/css/fonts/ll-cyr.woff2','/js/course.js?v=38',
+  '/js/ru/ru-check.js?v=38','/js/ru/ru-speech.js?v=38','/js/ru/ru-state.js?v=38','/js/ru/ru-read.js?v=38','/js/ru/ru-lesson.js?v=38','/js/ru/ru-home.js?v=38','/js/ru/ru-app.js?v=38',
   '/data/ru/course.json',
   '/data/lessons-month-1.json','/data/lessons-month-2.json','/data/lessons-month-3.json','/data/lessons-month-4.json'
 ];
