@@ -1,0 +1,1834 @@
+{
+ "id": "5.4",
+ "level": "5-bosqich",
+ "title": "В магази́не, в кафе́, в такси́",
+ "uz": "Do'kon, kafe, taksi",
+ "minutes": 45,
+ "goals": [
+  "Do'kon va bozorda narsa so'raysiz, narxini bilasiz va savdolashasiz",
+  "Kafeda buyurtma berasiz va hisobni so'raysiz",
+  "Taksida manzilni aytasiz, narxni kelishasiz va to'laysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz do'kon, kafe va taksida suhbatni salomdan to'lovgacha o'zingiz olib borasiz.",
+  "warm": [
+   {
+    "uz": "Bu sumka qancha turadi?",
+    "ru": "Ско́лько сто́ит э́та су́мка?"
+   },
+   {
+    "uz": "Bu soat qancha turadi?",
+    "ru": "Ско́лько сто́ят э́ти часы́?"
+   },
+   {
+    "uz": "Yigirma besh ming so'm.",
+    "ru": "Два́дцать пять ты́сяч су́мов."
+   },
+   {
+    "uz": "Bu juda qimmat. Chegirma bormi?",
+    "ru": "Э́то о́чень до́рого. Есть ски́дка?"
+   },
+   {
+    "uz": "Mana qaytimingiz, uch ming so'm.",
+    "ru": "Вот ва́ша сда́ча, три ты́сячи су́мов."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Uch joyda bitta tartib",
+    "blocks": [
+     {
+      "p": "Bugun yangi qoida yo'q. Do'kon, kafe va taksida suhbat bir xil besh qadamdan iborat. Shu tartibni bilsangiz, bitta so'zni unutganda ham to'xtab qolmaysiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Qadam",
+        "Qolip",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "1. Salom",
+         "Здра́вствуйте!",
+         "kirishingiz bilan, har joyda"
+        ],
+        [
+         "2. Bormi?",
+         "У вас есть ...?",
+         "Sizda ... bormi?"
+        ],
+        [
+         "3. Qancha?",
+         "Ско́лько сто́ит ...?",
+         "... qancha turadi?"
+        ],
+        [
+         "4. Bering",
+         "Мне ..., пожа́луйста.",
+         "Menga ... bering, iltimos."
+        ],
+        [
+         "5. To'lov",
+         "Мо́жно ка́ртой?",
+         "Karta bilan mumkinmi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Bering” so'zini tarjima qilish shart emas: Мне чай, пожа́луйста ham qisqa, ham muloyim. Oxiri -а, -я bo'lgan so'z bu yerda ham -у, -ю oladi: Мне во́д{у}."
+     },
+     {
+      "daftar": "Здра́вствуйте! → Ско́лько сто́ит? → Мне ..., пожа́луйста → Мо́жно ка́ртой?"
+     }
+    ]
+   },
+   {
+    "title": "Do'kon va bozor",
+    "blocks": [
+     {
+      "p": "Sotuvchi Вам помо́чь? (yordam beraymi?) deb so'raydi. Hali tanlamagan bo'lsangiz, Я про́сто смотрю́ deysiz. Savdolashish bozorda o'rinli, katta do'konda esa faqat ски́дка so'raladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Я про́сто смотрю́.",
+         "Shunchaki ko'ryapman."
+        ],
+        [
+         "Мо́жно посмотре́ть су́мк{у}?",
+         "Sumkani ko'rsam bo'ladimi?"
+        ],
+        [
+         "Есть друго́й разме́р?",
+         "Boshqa o'lcham bormi?"
+        ],
+        [
+         "Я́блоки све́жие?",
+         "Olmalar yangi uzilganmi?"
+        ],
+        [
+         "Ско́лько сто́ит килогра́мм?",
+         "Kilosi qancha turadi?"
+        ],
+        [
+         "Э́то до́рого. Мо́жно деше́вле?",
+         "Bu qimmat. Arzonroq bo'ladimi?"
+        ],
+        [
+         "А за со́рок ты́сяч?",
+         "Qirq mingga-chi?"
+        ],
+        [
+         "Хорошо́, я возьму́.",
+         "Yaxshi, olaman."
+        ],
+        [
+         "Я ещё поду́маю, спаси́бо.",
+         "Yana o'ylab ko'raman, rahmat."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Oxirgi ikki gapni tayyor yodlang: biri “olaman”, ikkinchisi muloyim rad. Я возьму́ dan keyin ham -у: Я возьму́ су́мк{у}."
+     },
+     {
+      "daftar": "До́рого → Мо́жно деше́вле? → Я возьму́. | Я ещё поду́маю."
+     }
+    ]
+   },
+   {
+    "title": "Kafe",
+    "blocks": [
+     {
+      "p": "Ofitsiantni Извини́те! deb chaqirasiz. U qisqa savollar beradi: Что для вас? (sizga nima?), Здесь и́ли с собо́й? (shu yerdami yoki olib ketasizmi?), Что́-нибудь ещё? (yana biror narsa?). Boshqa narsa kerak bo'lmasa: Нет, э́то всё. Taom tugagan bo'lsa, К сожале́нию, су́па нет deydi: menyudagi boshqa narsani so'rayvering."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Мо́жно меню́, пожа́луйста?",
+         "Menyuni bersangiz."
+        ],
+        [
+         "Мне суп и сала́т, пожа́луйста.",
+         "Menga sho'rva va salat bering."
+        ],
+        [
+         "Чай без са́хар{а}, пожа́луйста.",
+         "Choy shakarsiz bo'lsin."
+        ],
+        [
+         "Ещё оди́н ко́фе, пожа́луйста.",
+         "Yana bitta qahva bering."
+        ],
+        [
+         "С собо́й, пожа́луйста.",
+         "Olib ketaman."
+        ],
+        [
+         "О́чень вку́сно, спаси́бо!",
+         "Juda mazali, rahmat!"
+        ],
+        [
+         "Мо́жно счёт, пожа́луйста?",
+         "Hisobni bersangiz."
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "Мо́жно меню́? → Мне ..., пожа́луйста → Мо́жно счёт?"
+     }
+    ]
+   },
+   {
+    "title": "Taksi",
+    "blocks": [
+     {
+      "p": "Haydovchi Куда́ вам? (qayerga?) deydi. Javob ham qisqa: Мне в аэропо́рт. Narxni yo'lga chiqishdan oldin so'rang. “-gacha” ruschada до, undan keyingi so'z без dan keyingidek o'zgaradi: до це́нтр{а}, до шко́л{ы}."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Вы свобо́дны?",
+         "Bo'shmisiz?"
+        ],
+        [
+         "Мне в центр, пожа́луйста.",
+         "Menga markazga, iltimos."
+        ],
+        [
+         "Ско́лько до аэропо́рт{а}?",
+         "Aeroportgacha qancha?"
+        ],
+        [
+         "Вот а́дрес.",
+         "Mana manzil."
+        ],
+        [
+         "Мо́жно быстре́е? У меня́ ма́ло вре́мени.",
+         "Tezroq bo'ladimi? Vaqtim kam."
+        ],
+        [
+         "Останови́те здесь, пожа́луйста.",
+         "Shu yerda to'xtating, iltimos."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Haydovchi topolmasa, telefon qiladi: Где вы? Yoningizdagi joyni ayting: Я о́коло ба́нк{а}, спра́ва апте́ка."
+     },
+     {
+      "daftar": "Мне в центр → Ско́лько э́то сто́ит? → Останови́те здесь"
+     }
+    ]
+   },
+   {
+    "title": "To'lash",
+    "blocks": [
+     {
+      "p": "Ка́ртой va нали́чными so'zlarining o'zida “bilan” bor, oldiga hech narsa qo'shilmaydi. Narxni eshitmay qolsangiz, Ско́лько, извини́те? deb qayta so'rang. Kassir ko'pincha “so'm” so'zini aytmaydi: С вас со́рок две ты́сячи."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Ско́лько с меня́?",
+         "Mendan qancha?"
+        ],
+        [
+         "С вас со́рок две ты́сячи.",
+         "Sizdan qirq ikki ming."
+        ],
+        [
+         "Ка́ртой и́ли нали́чными?",
+         "Karta bilanmi yoki naqd?"
+        ],
+        [
+         "Нали́чными. Вот пятьдеся́т.",
+         "Naqd. Mana ellik."
+        ],
+        [
+         "Вот ва́ша сда́ча.",
+         "Mana qaytimingiz."
+        ],
+        [
+         "Сда́чи не на́до.",
+         "Qaytimi kerak emas."
+        ],
+        [
+         "Паке́т ну́жен?",
+         "Paket kerakmi?"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "Ско́лько с меня́? → С вас ... → Ка́ртой. | Нали́чными."
+     }
+    ]
+   },
+   {
+    "title": "Bosqich qoidalari bir joyda",
+    "blocks": [
+     {
+      "p": "Raqamdan keyingi so'z uch xil bo'ladi. Oxirgi raqamga qarang: 21 xuddi 1 kabi, 42 xuddi 2 kabi. Faqat 11-14 doim 5 kabi."
+     },
+     {
+      "table": {
+       "head": [
+        "Raqam",
+        "Narx",
+        "Yosh",
+        "Miqdor"
+       ],
+       "rows": [
+        [
+         "1, 21",
+         "оди́н сум, одна́ ты́сяча",
+         "оди́н год",
+         "оди́н килогра́мм"
+        ],
+        [
+         "2, 3, 4",
+         "два су́м{а}, две ты́сяч{и}",
+         "два го́д{а}",
+         "два килогра́мм{а}"
+        ],
+        [
+         "5-20",
+         "пять су́м{ов}, пять ты́сяч",
+         "пять лет",
+         "пять килогра́мм{ов}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "“Yo'q”, “-siz”, “-dan”, “-gacha” dan keyin oxir bitta: undoshga -а qo'shiladi, -а esa -ы yoki -и ga almashadi."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Undosh bilan tugasa",
+        "-а bilan tugasa"
+       ],
+       "rows": [
+        [
+         "нет",
+         "нет биле́т{а}",
+         "нет су́мк{и}"
+        ],
+        [
+         "без",
+         "без са́хар{а}",
+         "без вод{ы́}"
+        ],
+        [
+         "из",
+         "из Ташке́нт{а}",
+         "из шко́л{ы}"
+        ],
+        [
+         "о́коло, до",
+         "о́коло ба́нк{а}",
+         "до апте́к{и}"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "1 сум, год | 2-4 су́ма, го́да | 5+ су́мов, лет | нет, без, из, до → -а, -ы"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Здра́вствуйте! Я́блоки све́жие?",
+        "uz": "Assalomu alaykum! Olmalar yangi uzilganmi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Коне́чно! Они́ из Самарка́нда.",
+        "uz": "Albatta! Ular Samarqanddan."
+       },
+       {
+        "who": "Siz",
+        "ru": "Ско́лько сто́ит килогра́мм?",
+        "uz": "Kilosi qancha turadi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Два́дцать пять ты́сяч.",
+        "uz": "Yigirma besh ming."
+       },
+       {
+        "who": "Siz",
+        "ru": "До́рого. А два килогра́мма за со́рок?",
+        "uz": "Qimmat. Ikki kilosi qirqqa-chi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Хорошо́. Паке́т ну́жен?",
+        "uz": "Yaxshi. Paket kerakmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, пожа́луйста. Вот пятьдеся́т ты́сяч.",
+        "uz": "Ha, iltimos. Mana ellik ming."
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Вот ва́ша сда́ча, де́сять ты́сяч. Спаси́бо!",
+        "uz": "Mana qaytimingiz, o'n ming. Rahmat!"
+       }
+      ],
+      "title": "Bozorda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Касси́р",
+        "ru": "До́брый день! Что для вас?",
+        "uz": "Xayrli kun! Sizga nima?"
+       },
+       {
+        "who": "Siz",
+        "ru": "До́брый день! Мне суп и сала́т, пожа́луйста.",
+        "uz": "Xayrli kun! Menga sho'rva va salat bering."
+       },
+       {
+        "who": "Касси́р",
+        "ru": "К сожале́нию, сала́та нет.",
+        "uz": "Afsuski, salat yo'q."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно. Мне суп и чай без са́хара.",
+        "uz": "Tushunarli. Menga sho'rva va shakarsiz choy."
+       },
+       {
+        "who": "Касси́р",
+        "ru": "Здесь и́ли с собо́й?",
+        "uz": "Shu yerdami yoki olib ketasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Здесь. Ско́лько с меня́?",
+        "uz": "Shu yerda. Mendan qancha?"
+       },
+       {
+        "who": "Касси́р",
+        "ru": "С вас пятьдеся́т две ты́сячи. Ка́ртой и́ли нали́чными?",
+        "uz": "Sizdan ellik ikki ming. Karta bilanmi yoki naqd?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ка́ртой, пожа́луйста.",
+        "uz": "Karta bilan, iltimos."
+       }
+      ],
+      "title": "Kafeda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Води́тель",
+        "ru": "Здра́вствуйте! Куда́ вам?",
+        "uz": "Assalomu alaykum! Qayerga?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Здра́вствуйте! Мне в аэропо́рт. Ско́лько э́то сто́ит?",
+        "uz": "Assalomu alaykum! Menga aeroportga. Qancha turadi?"
+       },
+       {
+        "who": "Води́тель",
+        "ru": "Се́мьдесят ты́сяч.",
+        "uz": "Yetmish ming."
+       },
+       {
+        "who": "Siz",
+        "ru": "Э́то до́рого. А за шестьдеся́т?",
+        "uz": "Bu qimmat. Oltmishga-chi?"
+       },
+       {
+        "who": "Води́тель",
+        "ru": "Хорошо́.",
+        "uz": "Yaxshi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Останови́те здесь, пожа́луйста. Мо́жно ка́ртой?",
+        "uz": "Shu yerda to'xtating, iltimos. Karta bilan mumkinmi?"
+       },
+       {
+        "who": "Води́тель",
+        "ru": "К сожале́нию, нельзя́.",
+        "uz": "Afsuski, mumkin emas."
+       },
+       {
+        "who": "Siz",
+        "ru": "Хорошо́, вот шестьдеся́т. Спаси́бо, до свида́ния!",
+        "uz": "Yaxshi, mana oltmish. Rahmat, xayr!"
+       }
+      ],
+      "title": "Taksida"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Har birining to'g'risini ovoz chiqarib uch marta ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Мо́жно с ка́ртой?",
+         "Мо́жно ка́ртой?",
+         "“bilan” so'zning o'zida bor"
+        ],
+        [
+         "Мне вода́, пожа́луйста.",
+         "Мне во́ду, пожа́луйста.",
+         "“suvni bering”: -а → -у"
+        ],
+        [
+         "Ско́лько сто́ит очки́?",
+         "Ско́лько сто́ят очки́?",
+         "ko'plik bilan сто́ят"
+        ],
+        [
+         "Ско́лько до аэропо́рт?",
+         "Ско́лько до аэропо́рта?",
+         "до dan keyin -а"
+        ],
+        [
+         "Я два́дцать пять лет.",
+         "Мне два́дцать пять лет.",
+         "yosh я bilan emas, мне bilan"
+        ],
+        [
+         "Haydovchiga: Останови́ здесь!",
+         "Останови́те здесь, пожа́луйста.",
+         "notanish odam bilan “siz”"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Do'kon va bozor",
+  "Kafe",
+  "Taksi va to'lov"
+ ],
+ "words": [
+  {
+   "ru": "я про́сто смотрю́",
+   "uz": "shunchaki ko'ryapman",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Спаси́бо, я про́сто смотрю́.",
+    "uz": "Rahmat, shunchaki ko'ryapman."
+   }
+  },
+  {
+   "ru": "разме́р",
+   "uz": "o'lcham, razmer",
+   "g": "m",
+   "form": "друго́й разме́р",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то мой разме́р.",
+    "uz": "Bu mening o'lchamim."
+   }
+  },
+  {
+   "ru": "я́блоки",
+   "uz": "olmalar",
+   "g": "pl",
+   "form": "килогра́мм я́блок",
+   "set": 1,
+   "ex": {
+    "ru": "Каки́е краси́вые я́блоки!",
+    "uz": "Qanday chiroyli olmalar!"
+   }
+  },
+  {
+   "ru": "све́жий",
+   "uz": "yangi, barra (ovqat)",
+   "g": "-",
+   "form": "све́ж{ая}, све́ж{ее}",
+   "set": 1,
+   "ex": {
+    "ru": "Сала́т све́жий?",
+    "uz": "Salat yangimi?"
+   }
+  },
+  {
+   "ru": "килогра́мм",
+   "uz": "kilogramm",
+   "g": "m",
+   "form": "два килогра́мм{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Ско́лько сто́ит килогра́мм?",
+    "uz": "Kilosi qancha turadi?"
+   }
+  },
+  {
+   "ru": "деше́вле",
+   "uz": "arzonroq",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мо́жно деше́вле?",
+    "uz": "Arzonroq bo'ladimi?"
+   }
+  },
+  {
+   "ru": "я возьму́",
+   "uz": "olaman",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я возьму́ э́ти часы́.",
+    "uz": "Bu soatni olaman."
+   }
+  },
+  {
+   "ru": "паке́т",
+   "uz": "paket, xaltacha",
+   "g": "m",
+   "form": "без паке́т{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Паке́т, пожа́луйста.",
+    "uz": "Paket bering, iltimos."
+   }
+  },
+  {
+   "ru": "меню́",
+   "uz": "menyu",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мо́жно меню́?",
+    "uz": "Menyuni bersangiz."
+   }
+  },
+  {
+   "ru": "официа́нт",
+   "uz": "ofitsiant",
+   "g": "m",
+   "form": "официа́нт{ка}",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, вы официа́нт?",
+    "uz": "Kechirasiz, siz ofitsiantmisiz?"
+   }
+  },
+  {
+   "ru": "сала́т",
+   "uz": "salat",
+   "g": "m",
+   "form": "два сала́т{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Я возьму́ сала́т.",
+    "uz": "Salat olaman."
+   }
+  },
+  {
+   "ru": "вку́сно",
+   "uz": "mazali",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Здесь о́чень вку́сно!",
+    "uz": "Bu yerda juda mazali!"
+   }
+  },
+  {
+   "ru": "с собо́й",
+   "uz": "olib ketish uchun",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мне ко́фе с собо́й.",
+    "uz": "Menga olib ketish uchun qahva."
+   }
+  },
+  {
+   "ru": "счёт",
+   "uz": "hisob (kafeda)",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мо́жно счёт, пожа́луйста?",
+    "uz": "Hisobni bersangiz."
+   }
+  },
+  {
+   "ru": "такси́",
+   "uz": "taksi",
+   "g": "n",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Где такси́?",
+    "uz": "Taksi qayerda?"
+   }
+  },
+  {
+   "ru": "а́дрес",
+   "uz": "manzil",
+   "g": "m",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Вот мой а́дрес.",
+    "uz": "Mana mening manzilim."
+   }
+  },
+  {
+   "ru": "быстре́е",
+   "uz": "tezroq",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно быстре́е?",
+    "uz": "Tezroq bo'ladimi?"
+   }
+  },
+  {
+   "ru": "останови́те",
+   "uz": "to'xtating",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Останови́те о́коло ба́нка.",
+    "uz": "Bank yonida to'xtating."
+   }
+  },
+  {
+   "ru": "сда́чи не на́до",
+   "uz": "qaytimi kerak emas",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Спаси́бо, сда́чи не на́до.",
+    "uz": "Rahmat, qaytimi kerak emas."
+   }
+  },
+  {
+   "ru": "нали́чными",
+   "uz": "naqd pul bilan",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Мо́жно нали́чными?",
+    "uz": "Naqd mumkinmi?"
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Vaziyatga mos gap",
+   "desc": "Qayerdasiz va nima kerak? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Sotuvchi: Вам помо́чь? Hali tanlamadingiz: Спаси́бо, ___.",
+     "opts": [
+      "я возьму́",
+      "я про́сто смотрю́",
+      "с собо́й"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "Я про́сто смотрю́ = shunchaki ko'ryapman."
+    },
+    {
+     "q": "Kafeda buyurtma: ___ суп, пожа́луйста.",
+     "opts": [
+      "Я",
+      "Меня́",
+      "Мне"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "“Menga ... bering” = Мне ..., пожа́луйста."
+    },
+    {
+     "q": "Taksida yetib keldingiz: ___ здесь, пожа́луйста.",
+     "opts": [
+      "Останови́те",
+      "Повтори́те",
+      "Извини́те"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Останови́те = to'xtating."
+    },
+    {
+     "q": "Naqd pulingiz yo'q: Мо́жно ___?",
+     "opts": [
+      "с ка́рта",
+      "нали́чными",
+      "ка́ртой"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Ка́ртой = karta bilan."
+    },
+    {
+     "q": "Olma qimmat ekan: До́рого. Мо́жно ___?",
+     "opts": [
+      "деше́вле",
+      "вку́сно",
+      "све́жий"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Деше́вле = arzonroq."
+    },
+    {
+     "q": "Qahvani ofisga olib ketasiz: Ко́фе ___, пожа́луйста.",
+     "opts": [
+      "здесь",
+      "с собо́й",
+      "сле́ва"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "С собо́й = olib ketish uchun."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мне во́д___, пожа́луйста.",
+     "uz": "Menga suv bering, iltimos.",
+     "a": "у",
+     "full": "Мне во́ду, пожа́луйста.",
+     "th": 0,
+     "why": "“Suvni”: вода́ → во́ду."
+    },
+    {
+     "q": "С вас со́рок две ты́сяч___.",
+     "uz": "Sizdan qirq ikki ming.",
+     "a": "и",
+     "full": "С вас со́рок две ты́сячи.",
+     "th": 5,
+     "why": "2, 3, 4 bilan ты́сячи."
+    },
+    {
+     "q": "Ско́лько до аэропо́рт___?",
+     "uz": "Aeroportgacha qancha?",
+     "a": "а",
+     "full": "Ско́лько до аэропо́рта?",
+     "th": 3,
+     "why": "До dan keyin -а."
+    },
+    {
+     "q": "Я о́коло апте́к___.",
+     "uz": "Men dorixona yonidaman.",
+     "a": "и",
+     "full": "Я о́коло апте́ки.",
+     "th": 5,
+     "why": "Апте́ка: к dan keyin -и."
+    },
+    {
+     "q": "Мне пять килогра́мм___, пожа́луйста.",
+     "uz": "Menga besh kilo bering, iltimos.",
+     "a": "ов",
+     "full": "Мне пять килогра́ммов, пожа́луйста.",
+     "th": 5,
+     "why": "5 dan boshlab -ов, xuddi су́мов kabi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kilosi qancha turadi?",
+     "a": "Ско́лько сто́ит килогра́мм?",
+     "alt": [
+      "Килогра́мм ско́лько сто́ит?"
+     ],
+     "extra": [
+      "сто́ят"
+     ],
+     "th": 1,
+     "why": "Килогра́мм bitta: сто́ит."
+    },
+    {
+     "uz": "Menga shakarsiz qahva bering, iltimos.",
+     "a": "Мне ко́фе без са́хара, пожа́луйста.",
+     "alt": [
+      "Мне, пожа́луйста, ко́фе без са́хара.",
+      "Пожа́луйста, мне ко́фе без са́хара."
+     ],
+     "extra": [
+      "нет"
+     ],
+     "th": 2,
+     "why": "“-siz” = без, keyin -а: са́хара."
+    },
+    {
+     "uz": "Shu yerda to'xtating, iltimos.",
+     "a": "Останови́те здесь, пожа́луйста.",
+     "alt": [
+      "Здесь останови́те, пожа́луйста.",
+      "Пожа́луйста, останови́те здесь.",
+      "Останови́те, пожа́луйста, здесь."
+     ],
+     "extra": [
+      "там"
+     ],
+     "th": 3,
+     "why": "Avval nima qilsin, keyin qayerda."
+    },
+    {
+     "uz": "Soatni ko'rsam bo'ladimi?",
+     "a": "Мо́жно посмотре́ть часы́?",
+     "alt": [
+      "Часы́ мо́жно посмотре́ть?",
+      "Мо́жно часы́ посмотре́ть?"
+     ],
+     "extra": [
+      "смотрю́"
+     ],
+     "th": 1,
+     "why": "Мо́жно dan keyin -ть: посмотре́ть."
+    },
+    {
+     "uz": "Bu qimmat. Arzonroq bo'ladimi?",
+     "a": "Э́то до́рого. Мо́жно деше́вле?",
+     "alt": [
+      "Мо́жно деше́вле? Э́то до́рого."
+     ],
+     "extra": [
+      "ско́лько"
+     ],
+     "th": 1,
+     "why": "Savdolashishning tayyor juftligi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Bularni sizga sotuvchi, ofitsiant yoki haydovchi aytadi.",
+   "items": [
+    {
+     "a": "Здесь и́ли с собо́й?",
+     "uz": "Shu yerdami yoki olib ketasizmi?",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "С вас три́дцать пять ты́сяч.",
+     "uz": "Sizdan o'ttiz besh ming.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Ка́ртой и́ли нали́чными?",
+     "uz": "Karta bilanmi yoki naqd?",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "К сожале́нию, су́па нет.",
+     "uz": "Afsuski, sho'rva yo'q.",
+     "alt": [],
+     "th": 5
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Yaxshi, olaman. Karta bilan mumkinmi?",
+     "a": "Хорошо́, я возьму́. Мо́жно ка́ртой?",
+     "alt": [
+      "Хорошо́, возьму́. Мо́жно ка́ртой?",
+      "Хорошо́, я беру́. Мо́жно ка́ртой?",
+      "Хорошо́, беру́. Мо́жно ка́ртой?",
+      "Хорошо́, я возьму́. Ка́ртой мо́жно?",
+      "Хорошо́, я возьму́. Мо́жно оплати́ть ка́ртой?",
+      "Хорошо́, я возьму́ э́то. Мо́жно ка́ртой?"
+     ],
+     "th": 4,
+     "why": "Я возьму́ tayyor ibora, ка́ртой esa “bilan”siz."
+    },
+    {
+     "uz": "Menga markazga. Qancha turadi? (haydovchiga)",
+     "a": "Мне в центр. Ско́лько э́то сто́ит?",
+     "alt": [
+      "Мне в центр. Ско́лько сто́ит?",
+      "Мне в центр, пожа́луйста. Ско́лько э́то сто́ит?",
+      "Мне в центр, пожа́луйста. Ско́лько сто́ит?",
+      "Мне в центр. Ско́лько с меня́?",
+      "Мне в центр. Ско́лько э́то бу́дет сто́ить?",
+      "Мне на́до в центр. Ско́лько э́то сто́ит?",
+      "Мне ну́жно в центр. Ско́лько э́то сто́ит?",
+      "В центр. Ско́лько э́то сто́ит?",
+      "В центр, пожа́луйста. Ско́лько э́то сто́ит?"
+     ],
+     "th": 3,
+     "why": "Fe'l kerak emas: Мне в центр."
+    },
+    {
+     "uz": "Menyuni bersangiz, iltimos.",
+     "a": "Мо́жно меню́, пожа́луйста?",
+     "alt": [
+      "Мо́жно меню́?",
+      "Меню́, пожа́луйста.",
+      "Мне меню́, пожа́луйста.",
+      "Да́йте меню́, пожа́луйста.",
+      "Да́йте, пожа́луйста, меню́.",
+      "Пожа́луйста, мо́жно меню́?",
+      "Мо́жно, пожа́луйста, меню́?",
+      "Извини́те, мо́жно меню́?"
+     ],
+     "th": 2,
+     "why": "Мо́жно + narsa = “bersangiz”."
+    },
+    {
+     "uz": "Kechirasiz, boshqa o'lcham bormi?",
+     "a": "Извини́те, есть друго́й разме́р?",
+     "alt": [
+      "Извини́те, у вас есть друго́й разме́р?",
+      "Извини́те, а друго́й разме́р есть?",
+      "Извини́те, друго́й разме́р есть?",
+      "Извини́те, а есть друго́й разме́р?",
+      "Извини́те, а у вас есть друго́й разме́р?",
+      "Извини́те, у вас друго́й разме́р есть?"
+     ],
+     "th": 1,
+     "why": "У вас есть ...? yoki qisqa: Есть ...?"
+    },
+    {
+     "uz": "Juda mazali, rahmat! Hisobni bersangiz.",
+     "a": "О́чень вку́сно, спаси́бо! Мо́жно счёт?",
+     "alt": [
+      "О́чень вку́сно, спаси́бо! Мо́жно счёт, пожа́луйста?",
+      "О́чень вку́сно, спаси́бо! Счёт, пожа́луйста.",
+      "Спаси́бо, о́чень вку́сно! Мо́жно счёт?",
+      "Спаси́бо, о́чень вку́сно! Мо́жно счёт, пожа́луйста?",
+      "Спаси́бо, о́чень вку́сно! Счёт, пожа́луйста.",
+      "Всё о́чень вку́сно, спаси́бо! Мо́жно счёт?",
+      "О́чень вку́сно, спаси́бо! Да́йте счёт, пожа́луйста."
+     ],
+     "th": 2,
+     "why": "Avval maqtov, keyin Мо́жно счёт?"
+    },
+    {
+     "uz": "Menga ikki kilo olma va paket bering, iltimos.",
+     "a": "Мне два килогра́мма я́блок и паке́т, пожа́луйста.",
+     "alt": [
+      "Мне, пожа́луйста, два килогра́мма я́блок и паке́т.",
+      "Мне два кило́ я́блок и паке́т, пожа́луйста.",
+      "Два килогра́мма я́блок и паке́т, пожа́луйста.",
+      "Два кило́ я́блок и паке́т, пожа́луйста.",
+      "Да́йте два килогра́мма я́блок и паке́т, пожа́луйста.",
+      "Да́йте, пожа́луйста, два килогра́мма я́блок и паке́т.",
+      "Да́йте мне, пожа́луйста, два килогра́мма я́блок и паке́т."
+     ],
+     "th": 5,
+     "why": "2 bilan килогра́мма, undan keyin я́блок."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Мне суп.",
+     "uz": "Menga sho'rva.",
+     "add": "ofitsiantga nima kerakligini ayting",
+     "alt": []
+    },
+    {
+     "ru": "Мне суп и сала́т.",
+     "uz": "Menga sho'rva va salat.",
+     "add": "salat ham kerak",
+     "alt": [
+      "Мне сала́т и суп."
+     ]
+    },
+    {
+     "ru": "Мне суп, сала́т и чай.",
+     "uz": "Menga sho'rva, salat va choy.",
+     "add": "choy ham qo'shing",
+     "alt": [
+      "Мне суп, сала́т, чай.",
+      "Мне сала́т, суп и чай."
+     ]
+    },
+    {
+     "ru": "Мне суп, сала́т и чай без са́хара, пожа́луйста.",
+     "uz": "Menga sho'rva, salat va shakarsiz choy bering, iltimos.",
+     "add": "choy shakarsiz bo'lsin, “iltimos” deng",
+     "alt": [
+      "Мне, пожа́луйста, суп, сала́т и чай без са́хара.",
+      "Мне сала́т, суп и чай без са́хара, пожа́луйста.",
+      "Мне суп, сала́т и чай, пожа́луйста, без са́хара."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то до́рого.",
+     "uz": "Bu qimmat.",
+     "add": "narxni eshitdingiz",
+     "alt": [
+      "До́рого."
+     ]
+    },
+    {
+     "ru": "Э́то до́рого. Мо́жно деше́вле?",
+     "uz": "Bu qimmat. Arzonroq bo'ladimi?",
+     "add": "arzonroq so'rang",
+     "alt": [
+      "До́рого. Мо́жно деше́вле?",
+      "Э́то до́рого. А мо́жно деше́вле?"
+     ]
+    },
+    {
+     "ru": "Э́то до́рого. Мо́жно деше́вле? А за со́рок ты́сяч?",
+     "uz": "Bu qimmat. Arzonroq bo'ladimi? Qirq mingga-chi?",
+     "add": "o'z narxingizni ayting: 40 ming",
+     "alt": [
+      "До́рого. Мо́жно деше́вле? А за со́рок ты́сяч?",
+      "Э́то до́рого. Мо́жно деше́вле? За со́рок ты́сяч?",
+      "Э́то до́рого. А мо́жно деше́вле? А за со́рок ты́сяч?",
+      "Э́то до́рого. Мо́жно деше́вле? А за со́рок?"
+     ]
+    },
+    {
+     "ru": "Э́то до́рого. Мо́жно деше́вле? А за со́рок ты́сяч? Хорошо́, я возьму́.",
+     "uz": "Bu qimmat. Arzonroq bo'ladimi? Qirq mingga-chi? Yaxshi, olaman.",
+     "add": "sotuvchi rozi, siz ham rozi bo'ling",
+     "alt": [
+      "До́рого. Мо́жно деше́вле? А за со́рок ты́сяч? Хорошо́, я возьму́.",
+      "Э́то до́рого. Мо́жно деше́вле? А за со́рок ты́сяч? Хорошо́, возьму́.",
+      "Э́то до́рого. Мо́жно деше́вле? За со́рок ты́сяч? Хорошо́, я возьму́.",
+      "Э́то до́рого. Мо́жно деше́вле? А за со́рок? Хорошо́, я возьму́.",
+      "Э́то до́рого. А мо́жно деше́вле? А за со́рок ты́сяч? Хорошо́, я возьму́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Здра́вствуйте!",
+     "uz": "Assalomu alaykum!",
+     "add": "taksiga o'tirdingiz",
+     "alt": [
+      "До́брый день!"
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! Мне в аэропо́рт.",
+     "uz": "Assalomu alaykum! Menga aeroportga.",
+     "add": "qayerga?",
+     "alt": [
+      "До́брый день! Мне в аэропо́рт.",
+      "Здра́вствуйте! Мне в аэропо́рт, пожа́луйста."
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! Мне в аэропо́рт. Ско́лько э́то сто́ит?",
+     "uz": "Assalomu alaykum! Menga aeroportga. Qancha turadi?",
+     "add": "narxini so'rang",
+     "alt": [
+      "Здра́вствуйте! Мне в аэропо́рт. Ско́лько сто́ит?",
+      "До́брый день! Мне в аэропо́рт. Ско́лько э́то сто́ит?",
+      "Здра́вствуйте! Мне в аэропо́рт, пожа́луйста. Ско́лько э́то сто́ит?"
+     ]
+    },
+    {
+     "ru": "Здра́вствуйте! Мне в аэропо́рт. Ско́лько э́то сто́ит? Мо́жно ка́ртой?",
+     "uz": "Assalomu alaykum! Menga aeroportga. Qancha turadi? Karta bilan mumkinmi?",
+     "add": "to'lovni so'rang: karta",
+     "alt": [
+      "Здра́вствуйте! Мне в аэропо́рт. Ско́лько сто́ит? Мо́жно ка́ртой?",
+      "До́брый день! Мне в аэропо́рт. Ско́лько э́то сто́ит? Мо́жно ка́ртой?",
+      "Здра́вствуйте! Мне в аэропо́рт, пожа́луйста. Ско́лько э́то сто́ит? Мо́жно ка́ртой?",
+      "Здра́вствуйте! Мне в аэропо́рт. Ско́лько э́то сто́ит? А мо́жно ка́ртой?"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Что для вас?",
+   "uz": "Kafedasiz. O'zingiz yoqtirgan narsani buyurtma qiling.",
+   "frame": "Мне ___, пожа́луйста.",
+   "hints": [
+    "суп и чай без са́хара",
+    "ко́фе и во́ду",
+    "сала́т и ко́фе с собо́й"
+   ],
+   "must": [
+    "мне"
+   ]
+  },
+  {
+   "ask": "Куда́ вам?",
+   "uz": "Taksidasiz. Qayerga kerakligini ayting va narxini so'rang.",
+   "frame": "Мне ___. Ско́лько э́то сто́ит?",
+   "hints": [
+    "в центр",
+    "в аэропо́рт",
+    "в банк",
+    "в парк"
+   ],
+   "must": [
+    "мне",
+    "сколько"
+   ]
+  },
+  {
+   "ask": "Вам помо́чь?",
+   "uz": "Do'kondasiz. O'zingizga kerakli narsa bormi, so'rang.",
+   "frame": "Да, у вас есть ___?",
+   "hints": [
+    "больши́е су́мки",
+    "друго́й разме́р",
+    "дешёвые часы́",
+    "но́вые кни́ги"
+   ],
+   "must": [
+    "есть"
+   ]
+  },
+  {
+   "ask": "Килогра́мм сто́ит три́дцать ты́сяч.",
+   "uz": "Bozordasiz. Qimmat deng va savdolashing.",
+   "frame": "Э́то до́рого. ___?",
+   "hints": [
+    "Мо́жно деше́вле",
+    "А за два́дцать пять",
+    "А ски́дка есть"
+   ],
+   "must": [
+    "дорого"
+   ]
+  },
+  {
+   "ask": "Где вы? Я вас не ви́жу.",
+   "uz": "Haydovchi sizni topolmayapti. Hozir yoningizda qaysi joy bor? Ayting.",
+   "frame": "Я о́коло ___.",
+   "hints": [
+    "ба́нка",
+    "шко́лы",
+    "апте́ки",
+    "магази́на"
+   ],
+   "must": [
+    "около"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Tushlik payti, kafeda o'tiribsiz. Ofitsiant yoningizga keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: mijoz.",
+   "bot": "Официа́нт, kafe xodimi",
+   "turns": [
+    {
+     "bot": "До́брый день! Вот ваш стол, пожа́луйста.",
+     "botUz": "Xayrli kun! Mana stolingiz, marhamat.",
+     "task": "Rahmat ayting va menyuni so'rang.",
+     "a": "Спаси́бо! Мо́жно меню́, пожа́луйста?",
+     "alt": [
+      "Мо́жно меню́?",
+      "Мо́жно меню́, пожа́луйста?",
+      "Меню́, пожа́луйста.",
+      "Спаси́бо! Мо́жно меню́?",
+      "Спаси́бо! Меню́, пожа́луйста.",
+      "До́брый день! Мо́жно меню́?",
+      "До́брый день! Спаси́бо! Мо́жно меню́?",
+      "До́брый день! Мо́жно меню́, пожа́луйста?",
+      "Спаси́бо! Да́йте меню́, пожа́луйста.",
+      "Спаси́бо! А мо́жно меню́?",
+      "У вас есть меню́?"
+     ],
+     "keys": [
+      "меню"
+     ]
+    },
+    {
+     "bot": "Вот меню́. Что для вас?",
+     "botUz": "Mana menyu. Sizga nima?",
+     "task": "Sho'rva va salat so'rang.",
+     "a": "Мне суп и сала́т, пожа́луйста.",
+     "alt": [
+      "Мне суп и сала́т.",
+      "Суп и сала́т, пожа́луйста.",
+      "Суп и сала́т.",
+      "Мо́жно суп и сала́т?",
+      "Мо́жно суп и сала́т, пожа́луйста?",
+      "Я возьму́ суп и сала́т.",
+      "Я хочу́ суп и сала́т.",
+      "Да́йте суп и сала́т, пожа́луйста.",
+      "Мне, пожа́луйста, суп и сала́т.",
+      "Спаси́бо! Мне суп и сала́т, пожа́луйста.",
+      "Я бу́ду суп и сала́т."
+     ],
+     "keys": [
+      "суп",
+      "салат"
+     ]
+    },
+    {
+     "bot": "К сожале́нию, сала́та сего́дня нет. А что вы хоти́те пить?",
+     "botUz": "Afsuski, bugun salat yo'q. Nima ichasiz?",
+     "task": "Shakarsiz choy so'rang.",
+     "a": "Чай без са́хара, пожа́луйста.",
+     "alt": [
+      "Чай без са́хара.",
+      "Мне чай без са́хара, пожа́луйста.",
+      "Мне чай без са́хара.",
+      "Мо́жно чай без са́хара?",
+      "Я хочу́ чай без са́хара.",
+      "Я возьму́ чай без са́хара.",
+      "Поня́тно. Чай без са́хара, пожа́луйста.",
+      "Хорошо́. Чай без са́хара, пожа́луйста.",
+      "Я пью чай без са́хара."
+     ],
+     "keys": [
+      "чай",
+      "без сахар"
+     ]
+    },
+    {
+     "bot": "Вот суп и чай. ... Ну как, вку́сно?",
+     "botUz": "Mana sho'rva va choy. ... Xo'sh, mazalimi?",
+     "task": "Juda mazali ekanini ayting va rahmat ayting.",
+     "a": "О́чень вку́сно, спаси́бо!",
+     "alt": [
+      "Да, о́чень вку́сно, спаси́бо!",
+      "Да, вку́сно, спаси́бо!",
+      "Вку́сно, спаси́бо!",
+      "Спаси́бо, о́чень вку́сно!",
+      "О́чень вку́сно!",
+      "Да, о́чень вку́сно!",
+      "Всё о́чень вку́сно, спаси́бо!",
+      "О́чень вку́сно! Большо́е спаси́бо!",
+      "О́чень хорошо́, спаси́бо!"
+     ],
+     "keys": [
+      "вкусно|хорошо"
+     ]
+    },
+    {
+     "bot": "Что́-нибудь ещё?",
+     "botUz": "Yana biror narsa kerakmi?",
+     "task": "Boshqa hech narsa kerak emas. Hisobni so'rang.",
+     "a": "Нет, э́то всё. Мо́жно счёт, пожа́луйста?",
+     "alt": [
+      "Нет, спаси́бо. Мо́жно счёт?",
+      "Нет, спаси́бо. Мо́жно счёт, пожа́луйста?",
+      "Нет, спаси́бо. Счёт, пожа́луйста.",
+      "Нет, э́то всё. Счёт, пожа́луйста.",
+      "Нет, э́то всё. Мо́жно счёт?",
+      "Мо́жно счёт?",
+      "Мо́жно счёт, пожа́луйста?",
+      "Счёт, пожа́луйста.",
+      "Э́то всё. Мо́жно счёт?",
+      "Нет, счёт, пожа́луйста.",
+      "Нет, э́то всё. Ско́лько с меня́?",
+      "Ско́лько с меня́?"
+     ],
+     "keys": [
+      "счет|сколько"
+     ]
+    },
+    {
+     "bot": "С вас со́рок две ты́сячи. Ка́ртой и́ли нали́чными?",
+     "botUz": "Sizdan qirq ikki ming. Karta bilanmi yoki naqd?",
+     "task": "Karta bilan to'laysiz.",
+     "a": "Ка́ртой, пожа́луйста.",
+     "alt": [
+      "Ка́ртой.",
+      "Мо́жно ка́ртой?",
+      "Ка́ртой, спаси́бо.",
+      "Хорошо́. Ка́ртой, пожа́луйста.",
+      "Вот ка́рта.",
+      "Вот моя́ ка́рта."
+     ],
+     "keys": [
+      "картой|карта"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Ko'chada taksi to'xtatdingiz. Aeroportga borasiz. Haydovchi bilan “siz”da gaplashasiz.",
+   "you": "Siz: yo'lovchi.",
+   "bot": "Води́тель, taksi haydovchisi",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Куда́ вам?",
+     "botUz": "Assalomu alaykum! Qayerga?",
+     "task": "Salomlashing va aeroportga kerakligini ayting.",
+     "a": "Здра́вствуйте! Мне в аэропо́рт.",
+     "alt": [
+      "Мне в аэропо́рт.",
+      "Мне в аэропо́рт, пожа́луйста.",
+      "В аэропо́рт.",
+      "В аэропо́рт, пожа́луйста.",
+      "Здра́вствуйте! В аэропо́рт, пожа́луйста.",
+      "Здра́вствуйте! Мне в аэропо́рт, пожа́луйста.",
+      "До́брый день! Мне в аэропо́рт.",
+      "Здра́вствуйте! Мне ну́жно в аэропо́рт.",
+      "Здра́вствуйте! Мне на́до в аэропо́рт.",
+      "Здра́вствуйте! До аэропо́рта, пожа́луйста."
+     ],
+     "keys": [
+      "аэропорт"
+     ]
+    },
+    {
+     "bot": "Хорошо́, мо́жно.",
+     "botUz": "Yaxshi, bo'ladi.",
+     "task": "Yo'lga chiqishdan oldin narxini so'rang.",
+     "a": "Ско́лько э́то сто́ит?",
+     "alt": [
+      "Ско́лько сто́ит?",
+      "А ско́лько э́то сто́ит?",
+      "А ско́лько сто́ит?",
+      "Ско́лько до аэропо́рта?",
+      "Ско́лько сто́ит до аэропо́рта?",
+      "Ско́лько с меня́?",
+      "Ско́лько?",
+      "Извини́те, ско́лько э́то сто́ит?",
+      "Спаси́бо! А ско́лько э́то сто́ит?",
+      "Ско́лько э́то бу́дет сто́ить?"
+     ],
+     "keys": [
+      "сколько"
+     ]
+    },
+    {
+     "bot": "Во́семьдесят ты́сяч.",
+     "botUz": "Sakson ming.",
+     "task": "Bu qimmat. Arzonroq bo'ladimi? So'rang.",
+     "a": "Э́то до́рого. Мо́жно деше́вле?",
+     "alt": [
+      "До́рого. Мо́жно деше́вле?",
+      "Мо́жно деше́вле?",
+      "А мо́жно деше́вле?",
+      "А деше́вле мо́жно?",
+      "О́чень до́рого. Мо́жно деше́вле?",
+      "Э́то о́чень до́рого. Мо́жно деше́вле?",
+      "Э́то до́рого. А мо́жно деше́вле?",
+      "Извини́те, э́то до́рого. Мо́жно деше́вле?",
+      "Э́то до́рого. Ски́дка есть?",
+      "Э́то до́рого.",
+      "До́рого."
+     ],
+     "keys": [
+      "дешевле|дорого|скидка"
+     ]
+    },
+    {
+     "bot": "Хорошо́, се́мьдесят.",
+     "botUz": "Yaxshi, yetmish.",
+     "task": "Rozi bo'ling va karta bilan mumkinmi, so'rang.",
+     "a": "Хорошо́. Мо́жно ка́ртой?",
+     "alt": [
+      "Мо́жно ка́ртой?",
+      "А мо́жно ка́ртой?",
+      "А ка́ртой мо́жно?",
+      "Ка́ртой мо́жно?",
+      "Хорошо́. А ка́ртой мо́жно?",
+      "Хорошо́, спаси́бо. Мо́жно ка́ртой?",
+      "Да, хорошо́. Мо́жно ка́ртой?",
+      "Спаси́бо. Мо́жно ка́ртой?",
+      "Поня́тно. Мо́жно ка́ртой?"
+     ],
+     "keys": [
+      "картой"
+     ]
+    },
+    {
+     "bot": "Да, мо́жно. ... Вот аэропо́рт!",
+     "botUz": "Ha, mumkin. ... Mana aeroport!",
+     "task": "Yetib keldingiz. Shu yerda to'xtatishni so'rang.",
+     "a": "Останови́те здесь, пожа́луйста.",
+     "alt": [
+      "Останови́те здесь.",
+      "Здесь, пожа́луйста.",
+      "Останови́те, пожа́луйста.",
+      "Вот здесь, пожа́луйста.",
+      "Останови́те вот здесь, пожа́луйста.",
+      "Останови́те, пожа́луйста, здесь.",
+      "Пожа́луйста, останови́те здесь.",
+      "Мо́жно здесь?",
+      "Хорошо́. Останови́те здесь, пожа́луйста."
+     ],
+     "keys": [
+      "остановите|здесь"
+     ]
+    },
+    {
+     "bot": "Пожа́луйста! Хоро́шего дня!",
+     "botUz": "Marhamat! Kuningiz yaxshi o'tsin!",
+     "task": "Rahmat ayting va xayrlashing.",
+     "a": "Спаси́бо! До свида́ния!",
+     "alt": [
+      "Спаси́бо!",
+      "До свида́ния!",
+      "Большо́е спаси́бо! До свида́ния!",
+      "Большо́е спаси́бо!",
+      "Спаси́бо, до свида́ния!",
+      "Спаси́бо! Вам то́же!",
+      "Спаси́бо, и вам!",
+      "Спаси́бо! Хоро́шего дня!",
+      "Спаси́бо! Всего́ до́брого!"
+     ],
+     "keys": [
+      "спасибо|свидания"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Bugun do'konga, keyin kafega kirasiz. Ikkala joyda faqat o'z gaplaringizni ketma-ket ayting. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Do'kon: salomlashing, narsa bormi, so'rang",
+   "Narxini so'rang, qimmat deng, savdolashing",
+   "Rozi bo'ling, karta bilan to'lang",
+   "Kafe: menyuni so'rang va buyurtma bering",
+   "Maqtang, hisobni so'rang, naqd to'lab xayrlashing"
+  ],
+  "model": "Здра́вствуйте! У вас есть су́мки? Мо́жно посмотре́ть? О́чень краси́вая су́мка! Ско́лько она́ сто́ит? Две́сти ты́сяч? Э́то до́рого. Мо́жно деше́вле? Хорошо́, я возьму́. Мо́жно ка́ртой? Спаси́бо, до свида́ния! До́брый день! Мо́жно меню́? Мне суп и чай [без] са́хар{а}, пожа́луйста. О́чень вку́сно! Мо́жно счёт? Со́рок пять ты́сяч? Вот пятьдеся́т. Сда́чи не на́до. Спаси́бо! Хоро́шего дня!",
+  "modelUz": "Assalomu alaykum! Sizda sumkalar bormi? Ko'rsam bo'ladimi? Juda chiroyli sumka! U qancha turadi? Ikki yuz mingmi? Bu qimmat. Arzonroq bo'ladimi? Yaxshi, olaman. Karta bilan mumkinmi? Rahmat, xayr! Xayrli kun! Menyuni bersangiz. Menga sho'rva va shakarsiz choy bering. Juda mazali! Hisobni bersangiz. Qirq besh mingmi? Mana ellik. Qaytimi kerak emas. Rahmat! Kuningiz yaxshi o'tsin!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Buyurtmani Мне ... bilan boshladingizmi? Я суп emas, Мне суп.",
+   "Ка́ртой oldiga с qo'shmadingizmi?",
+   "Narxda ты́сячи va ты́сяч aralashmadimi? Две ты́сячи, пять ты́сяч."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Yoshim 22 da.” Qaysi biri to'g'ri?",
+   "opts": [
+    "Я два́дцать два го́да.",
+    "Мне два́дцать два го́да.",
+    "Мне два́дцать два лет.",
+    "Меня́ два́дцать два го́да."
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "Yosh мне bilan, 2 dan keyin го́да."
+  },
+  {
+   "q": "Olganing yoshini so'rang.",
+   "opts": [
+    "Ско́лько вы лет?",
+    "Ско́лько вас лет?",
+    "Ско́лько вам год?",
+    "Ско́лько вам лет?"
+   ],
+   "a": 3,
+   "th": 7,
+   "why": "Yosh “sizga” bilan: Ско́лько вам лет?"
+  },
+  {
+   "q": "Taksining raqami 19. Qanday o'qiladi?",
+   "opts": [
+    "девятна́дцать",
+    "девяно́сто",
+    "двена́дцать",
+    "де́вять"
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "-на́дцать = 11-19: девятна́дцать."
+  },
+  {
+   "q": "Telefon raqamining oxirini eshitdingiz: со́рок пять, двена́дцать. Nima yozasiz?",
+   "opts": [
+    "54-12",
+    "45-20",
+    "45-12",
+    "14-12"
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "Со́рок пять = 45, двена́дцать = 12."
+  },
+  {
+   "q": "“Menda bitta sumka bor.” У меня́ ___ су́мка.",
+   "opts": [
+    "оди́н",
+    "одна́",
+    "одно́",
+    "одни́"
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "Су́мка: она́, demak одна́."
+  },
+  {
+   "q": "Poyezdga chiqyapsiz, lekin chiptangiz yo'q.",
+   "opts": [
+    "У меня́ нет биле́т.",
+    "У меня́ не биле́т.",
+    "У меня́ нет биле́ты.",
+    "У меня́ нет биле́та."
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "Нет dan keyin -а: биле́та."
+  },
+  {
+   "q": "Taksi kerak, chunki mashinangiz yo'q: У меня́ нет ___.",
+   "opts": [
+    "маши́ны",
+    "маши́на",
+    "маши́ну",
+    "маши́не"
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "-а → -ы: нет маши́ны."
+  },
+  {
+   "q": "Haydovchi so'radi: Отку́да вы? Siz samarqandliksiz.",
+   "opts": [
+    "Я в Самарка́нде.",
+    "Я из Самарка́нд.",
+    "Я из Самарка́нда.",
+    "Я из Самарка́нде."
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "“-dan” = из, keyin -а."
+  },
+  {
+   "q": "Choyga shakar solishmasin.",
+   "opts": [
+    "Чай нет са́хара.",
+    "Чай без са́хара.",
+    "Чай без са́хар.",
+    "Чай из са́хара."
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "“-siz” = без, keyin -а: са́хара."
+  },
+  {
+   "q": "Timurni so'rashdi, u uyda yo'q.",
+   "opts": [
+    "Его́ нет до́ма.",
+    "Он нет до́ма.",
+    "Его́ не до́ма.",
+    "Ему́ нет до́ма."
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "Odam yo'q bo'lsa: его́ нет, её нет, меня́ нет."
+  },
+  {
+   "q": "Ko'chada akangizning mashinasi turibdi. Э́то ___.",
+   "opts": [
+    "маши́на брат",
+    "брат маши́на",
+    "маши́ны брат",
+    "маши́на бра́та"
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "“-ning” = -а, egasi keyin turadi: маши́на бра́та."
+  },
+  {
+   "q": "Taksiga o'tirishdan oldin aeroportgacha narxni so'raysiz.",
+   "opts": [
+    "Ско́лько до аэропо́рт?",
+    "Ско́лько из аэропо́рт?",
+    "Ско́лько до аэропо́рта?",
+    "Ско́лько о́коло аэропо́рта?"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "“-gacha” = до, keyin -а."
+  },
+  {
+   "q": "Kassir: Здесь и́ли с собо́й? Qahvani ishga olib ketasiz.",
+   "opts": [
+    "С собо́й, пожа́луйста.",
+    "Здесь, пожа́луйста.",
+    "Нет, э́то всё.",
+    "Я про́сто смотрю́."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "С собо́й = olib ketish uchun."
+  },
+  {
+   "q": "Naqd pul yo'q. Karta bilan to'lash mumkinmi, so'rang.",
+   "opts": [
+    "Мо́жно с ка́ртой?",
+    "Мо́жно ка́рта?",
+    "Мо́жно без ка́рты?",
+    "Мо́жно ка́ртой?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Ка́ртой so'zining o'zida “bilan” bor."
+  },
+  {
+   "q": "Bozorda sumka yoqdi, narxi baland. Savdolashishni boshlang.",
+   "opts": [
+    "Я про́сто смотрю́.",
+    "Э́то до́рого. Мо́жно деше́вле?",
+    "Сда́чи не на́до.",
+    "Мо́жно счёт, пожа́луйста?"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "До́рого + Мо́жно деше́вле?"
+  },
+  {
+   "q": "Narx 25 000. Qanday aytiladi?",
+   "opts": [
+    "два́дцать пять ты́сячи",
+    "два́дцать пять ты́сяча",
+    "два́дцать пять ты́сяч",
+    "два́дцать пять ты́сячу"
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "5 dan keyin ты́сяч."
+  },
+  {
+   "q": "Ko'zoynakning narxini so'rang.",
+   "opts": [
+    "Ско́лько сто́ит очки́?",
+    "Ско́лько сто́ят очки́?",
+    "Ско́лько сто́ю очки́?",
+    "Ско́лько сто́ите очки́?"
+   ],
+   "a": 1,
+   "th": 7,
+   "why": "Очки́ ko'plik: сто́ят."
+  },
+  {
+   "q": "Narxda 350 yozilgan. Qanday o'qiladi?",
+   "opts": [
+    "три́ста пятьдеся́т",
+    "три́дцать пятьдеся́т",
+    "три́ста пятна́дцать",
+    "три сто пятьдеся́т"
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "300 = три́ста, 50 = пятьдеся́т."
+  },
+  {
+   "q": "Non 4 000 so'm: четы́ре ты́сячи ___.",
+   "opts": [
+    "су́му",
+    "су́ма",
+    "су́мы",
+    "су́мов"
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "Ты́сяча dan keyin doim су́мов."
+  },
+  {
+   "q": "50 000 berdingiz, narx 42 000. Sotuvchi: Вот ва́ша ___, во́семь ты́сяч.",
+   "opts": [
+    "ски́дка",
+    "ка́рта",
+    "сда́ча",
+    "су́мка"
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Сда́ча = qaytim, ски́дка = chegirma."
+  }
+ ]
+}
