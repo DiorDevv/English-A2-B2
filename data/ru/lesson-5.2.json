@@ -1,0 +1,1682 @@
+{
+ "id": "5.2",
+ "level": "5-bosqich",
+ "title": "Нет вре́мени. Я из Ташке́нта",
+ "uz": "Yo'q va -dan",
+ "minutes": 45,
+ "goals": [
+  "Nimangiz yo'qligini va kim joyida emasligini aytasiz",
+  "Qayerdan ekaningizni va qayerdan kelayotganingizni aytasiz",
+  "“Kimning”, “uchun”, “-siz”, “yonida” ni gapda ishlatasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz nima yo'qligini, kim joyida emasligini va qayerdan ekaningizni aytasiz: У меня́ нет маши́ны. Его́ нет. Я из Ташке́нта. Uchalasida ham bitta oxir ishlaydi.",
+  "warm": [
+   {
+    "uz": "Yoshingiz nechada?",
+    "ru": "Ско́лько вам лет?"
+   },
+   {
+    "uz": "Men yigirma besh yoshdaman.",
+    "ru": "Мне два́дцать пять лет."
+   },
+   {
+    "uz": "U yigirma bir yoshda. (erkak)",
+    "ru": "Ему́ два́дцать оди́н год."
+   },
+   {
+    "uz": "U uch yoshda. (qiz)",
+    "ru": "Ей три го́да."
+   },
+   {
+    "uz": "Telefon raqamingiz qanday?",
+    "ru": "Како́й у вас но́мер телефо́на?"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Menda yo'q: нет + -а/-ы",
+    "blocks": [
+     {
+      "p": "Bor desangiz, narsa o'zgarmaydi: У меня́ есть маши́на. Yo'q desangiz, есть o'rniga нет keladi va narsaning oxiri almashadi: У меня́ нет маши́ны. Нет вре́мени iborasini yodlagan edingiz, mana uning qoidasi. Oxirni so'zning oxirgi harfiga qarab tanlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Oxirgi harf",
+        "Bor",
+        "Yo'q"
+       ],
+       "rows": [
+        [
+         "undosh → -а",
+         "есть биле́т",
+         "нет биле́т{а}"
+        ],
+        [
+         "-о → -а",
+         "есть ме́сто",
+         "нет ме́ст{а}"
+        ],
+        [
+         "-а → -ы",
+         "есть маши́на",
+         "нет маши́н{ы}"
+        ],
+        [
+         "г, к, х, ж, ш, ч dan keyin -и",
+         "есть ру́чка",
+         "нет ру́чк{и}"
+        ],
+        [
+         "-й va -ь (он) → -я",
+         "есть чай, учи́тель",
+         "нет ча́{я}, учи́тел{я}"
+        ],
+        [
+         "-я va -ь (она́) → -и",
+         "есть тётя, дверь",
+         "нет тёт{и}, две́р{и}"
+        ],
+        [
+         "вре́мя (alohida)",
+         "есть вре́мя",
+         "нет вре́м{ени}"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Tayyor yodlang, ular ko'plik: нет де́нег, нет вопро́сов, нет дете́й (farzand yo'q). Ba'zi so'zda urg'u oxirga ko'chadi: стол, нет стола́; ключ, нет ключа́; врач, нет врача́."
+     },
+     {
+      "daftar": "он, оно́ → -а/-я: нет биле́т{а} | она́ → -ы/-и: нет маши́н{ы}, нет ру́чк{и}"
+     }
+    ]
+   },
+   {
+    "title": "U yo'q: его́ нет",
+    "blocks": [
+     {
+      "p": "Odam joyida bo'lmasa ham нет aytiladi va odamning oxiri xuddi shunday o'zgaradi: Тиму́ра нет. Он ham o'zgaradi: его́. Shuning uchun Он нет bo'lmaydi. Telefonda va ofisda eng ko'p kerak bo'ladigan gap shu."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "я",
+         "Меня́ нет до́ма.",
+         "Men uyda yo'qman."
+        ],
+        [
+         "вы",
+         "Вас нет в о́фисе.",
+         "Siz ofisda yo'qsiz."
+        ],
+        [
+         "он",
+         "Его́ сего́дня нет.",
+         "U bugun yo'q. (erkak)"
+        ],
+        [
+         "она́",
+         "Её нет до́ма.",
+         "U uyda yo'q. (ayol)"
+        ],
+        [
+         "они́",
+         "Их здесь нет.",
+         "Ular bu yerda yo'q."
+        ],
+        [
+         "ism",
+         "Тиму́р{а} нет. О́льг{и} нет.",
+         "Timur yo'q. Olga yo'q."
+        ],
+        [
+         "savol",
+         "Кого́ сего́дня нет?",
+         "Bugun kim yo'q?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Adashtirmang: Меня́ нет до́ма “men uyda yo'qman”, У меня́ нет до́ма esa “uyim yo'q”. Narsa haqida Чего́ нет? deb so'raladi (“chivó”). Он не до́ма ham to'g'ri: не bilan он o'zgarmaydi, нет bilan esa его́ bo'ladi."
+     },
+     {
+      "daftar": "Он до́ма. → Его́ нет до́ма. | Тиму́р здесь. → Тиму́р{а} нет."
+     }
+    ]
+   },
+   {
+    "title": "Qayerdan: из va с",
+    "blocks": [
+     {
+      "p": "O'zbekchadagi “-dan” ruschada ikki so'z: из va с. Tanlash oson: “qayerda?” ga в bilan aytsangiz, из, на bilan aytsangiz, с. So'z oxiri esa yana o'sha -а/-ы. Я из Ташке́нта ni 1-bosqichda tayyor yodlagansiz, endi istalgan joyni ayta olasiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Qayerda?",
+        "Qayerdan?",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "[в] Ташке́нте",
+         "[из] Ташке́нт{а}",
+         "Toshkentdan"
+        ],
+        [
+         "[в] Москве́",
+         "[из] Москв{ы́}",
+         "Moskvadan"
+        ],
+        [
+         "[в] шко́ле",
+         "[из] шко́л{ы}",
+         "maktabdan"
+        ],
+        [
+         "[в] Росси́и",
+         "[из] Росси́{и}",
+         "Rossiyadan"
+        ],
+        [
+         "[на] рабо́те",
+         "[с] рабо́т{ы}",
+         "ishdan"
+        ],
+        [
+         "[на] ры́нке",
+         "[с] ры́нк{а}",
+         "bozordan"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Я в Ташке́нте “hozir shu yerdaman”, Я из Ташке́нта “asli shu yerlikman”. Savoli: Отку́да вы? Harakat va qo'ng'iroqda ham shu: Я иду́ с рабо́ты. Я звоню́ из о́фиса. Odamdan bo'lsa, boshqa so'z keladi: пода́рок от бра́та (akamdan sovg'a)."
+     },
+     {
+      "daftar": "в → из: из шко́л{ы} | на → с: с рабо́т{ы}"
+     }
+    ]
+   },
+   {
+    "title": "Kimning: маши́на бра́та",
+    "blocks": [
+     {
+      "p": "Ruschada tartib teskari: avval narsa, keyin egasi. “-ning” o'rnida egasining oxiri o'zgaradi, narsaga esa hech narsa qo'shilmaydi. Но́мер телефо́на ham shunday tuzilgan."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "маши́на бра́т{а}",
+         "akamning mashinasi"
+        ],
+        [
+         "телефо́н О́льг{и}",
+         "Olganing telefoni"
+        ],
+        [
+         "ко́мната Са́ш{и}",
+         "Sashaning xonasi"
+        ],
+        [
+         "дире́ктор ба́нк{а}",
+         "bank direktori"
+        ],
+        [
+         "маши́на моего́ бра́та",
+         "mening akamning mashinasi (tayyor)"
+        ],
+        [
+         "и́мя мое́й сестры́",
+         "mening opamning ismi (tayyor)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Adashtirmang: маши́на бра́та “akamning mashinasi”, У бра́та есть маши́на esa “akamning mashinasi bor”. Ikkinchisi keyingi qismda."
+     },
+     {
+      "daftar": "narsa + egasi: телефо́н Тиму́р{а} = Timurning telefoni"
+     }
+    ]
+   },
+   {
+    "title": "Uchun, -siz, yonida: для, без, у, о́коло",
+    "blocks": [
+     {
+      "p": "Bu to'rt so'zdan keyin ham oxir o'sha. O'zbekchada “uchun”, “-siz”, “yonida” keyin keladi, ruschada oldin turadi. У odam bilan “huzurida” yoki “-da bor” degani: endi ism bilan ham ayta olasiz."
+     },
+     {
+      "table": {
+       "head": [
+        "So'z",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "для",
+         "пода́рок [для] ма́м{ы}, [для] вас",
+         "onam uchun, siz uchun sovg'a"
+        ],
+        [
+         "без",
+         "ко́фе [без] са́хар{а}",
+         "shakarsiz qahva"
+        ],
+        [
+         "о́коло",
+         "[о́коло] па́рк{а}",
+         "park yonida"
+        ],
+        [
+         "у",
+         "Я [у] врач{а́}.",
+         "Shifokor qabulidaman."
+        ],
+        [
+         "у ... есть",
+         "[У] О́льг{и} есть маши́на.",
+         "Olganing mashinasi bor."
+        ],
+        [
+         "у ... нет",
+         "[У] бра́т{а} нет маши́н{ы}.",
+         "Akamning mashinasi yo'q."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Кафе́, метро́, ко́фе hech qachon o'zgarmaydi: о́коло метро́."
+     },
+     {
+      "daftar": "для | без | у | о́коло + -а/-ы: без са́хар{а}, для ма́м{ы}"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Здра́вствуйте! Тиму́р здесь?",
+        "uz": "Assalomu alaykum! Timur shu yerdami?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, его́ нет. У него́ встре́ча.",
+        "uz": "Yo'q, u yo'q. Uchrashuvi bor."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А дире́ктор?",
+        "uz": "Direktor-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Дире́ктора сего́дня то́же нет.",
+        "uz": "Direktor ham bugun yo'q."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Поня́тно. А интерне́т у вас есть?",
+        "uz": "Tushunarli. Internetingiz-chi, bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, интерне́та то́же нет.",
+        "uz": "Yo'q, internet ham yo'q."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А как вы рабо́таете без интерне́та?",
+        "uz": "Internetsiz qanday ishlayapsiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Пло́хо!",
+        "uz": "Yomon!"
+       }
+      ],
+      "title": "Ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Сосе́д",
+        "ru": "До́брый день! Отку́да вы?",
+        "uz": "Xayrli kun! Qayerdansiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я из Ташке́нта. А вы?",
+        "uz": "Toshkentdanman. Siz-chi?"
+       },
+       {
+        "who": "Сосе́д",
+        "ru": "А я из Москвы́. Вы живёте в це́нтре?",
+        "uz": "Men Moskvadanman. Markazda yashaysizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, о́коло па́рка. А у вас есть де́ти?",
+        "uz": "Ha, park yonida. Farzandlaringiz bormi?"
+       },
+       {
+        "who": "Сосе́д",
+        "ru": "Да, дочь. Вот пода́рок для неё. А у вас?",
+        "uz": "Ha, qizim bor. Mana unga sovg'a. Sizda-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "У меня́ нет дете́й.",
+        "uz": "Farzandim yo'q."
+       }
+      ],
+      "title": "Poyezdda, yangi tanish bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Ты до́ма?",
+        "uz": "Salom! Uydamisan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, я у врача́.",
+        "uz": "Yo'q, shifokor qabulidaman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А ве́чером?",
+        "uz": "Kechqurun-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ве́чером у меня́ нет вре́мени, извини́.",
+        "uz": "Kechqurun vaqtim yo'q, kechir."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Ничего́ стра́шного. У тебя́ есть но́мер Тиму́ра?",
+        "uz": "Hechqisi yo'q. Timurning raqami senda bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, есть.",
+        "uz": "Ha, bor."
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Нет, из, с dan keyin so'z hech qachon lug'atdagi holida qolmaydi, faqat кафе́, метро́ kabilar bundan mustasno."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "У меня́ нет маши́на.",
+         "У меня́ нет маши́ны.",
+         "нет dan keyin -а → -ы"
+        ],
+        [
+         "У меня́ не есть биле́т.",
+         "У меня́ нет биле́та.",
+         "“yo'q” bitta so'z: нет, есть qo'shilmaydi"
+        ],
+        [
+         "Он нет до́ма.",
+         "Его́ нет до́ма.",
+         "нет bilan он emas, его́"
+        ],
+        [
+         "Я из Ташке́нт.",
+         "Я из Ташке́нта.",
+         "из dan keyin undoshga -а qo'shiladi"
+        ],
+        [
+         "Asli qayerdan: Я в Ташке́нте.",
+         "Я из Ташке́нта.",
+         "в = -da, из = -dan"
+        ],
+        [
+         "Я иду́ из рабо́ты.",
+         "Я иду́ с рабо́ты.",
+         "на рабо́те, demak с рабо́ты"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Nima yo'q",
+  "Qayerdan",
+  "Kichik so'zlar va sovg'a"
+ ],
+ "words": [
+  {
+   "ru": "интерне́т",
+   "uz": "internet",
+   "g": "m",
+   "form": "нет интерне́т{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Сего́дня нет интерне́та.",
+    "uz": "Bugun internet yo'q."
+   }
+  },
+  {
+   "ru": "свет",
+   "uz": "chiroq, elektr",
+   "g": "m",
+   "form": "нет све́т{а}",
+   "set": 1,
+   "ex": {
+    "ru": "До́ма нет све́та.",
+    "uz": "Uyda svet yo'q."
+   }
+  },
+  {
+   "ru": "о́пыт",
+   "uz": "tajriba",
+   "g": "m",
+   "form": "нет о́пыт{а}",
+   "set": 1,
+   "ex": {
+    "ru": "У него́ нет о́пыта.",
+    "uz": "Uning tajribasi yo'q."
+   }
+  },
+  {
+   "ru": "са́хар",
+   "uz": "shakar",
+   "g": "m",
+   "form": "нет са́хар{а}",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, са́хара нет.",
+    "uz": "Kechirasiz, shakar yo'q."
+   }
+  },
+  {
+   "ru": "молоко́",
+   "uz": "sut",
+   "g": "n",
+   "form": "нет молок{а́}",
+   "set": 1,
+   "ex": {
+    "ru": "У нас нет молока́.",
+    "uz": "Bizda sut yo'q."
+   }
+  },
+  {
+   "ru": "хлеб",
+   "uz": "non",
+   "g": "m",
+   "form": "нет хле́б{а}",
+   "set": 1,
+   "ex": {
+    "ru": "До́ма нет хле́ба.",
+    "uz": "Uyda non yo'q."
+   }
+  },
+  {
+   "ru": "из",
+   "uz": "-dan (ichidan, shahardan)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мы из Узбекиста́на.",
+    "uz": "Biz O'zbekistondanmiz."
+   }
+  },
+  {
+   "ru": "с",
+   "uz": "-dan (на bilan aytiladigan joydan)",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я звоню́ с рабо́ты.",
+    "uz": "Ishdan qo'ng'iroq qilyapman."
+   }
+  },
+  {
+   "ru": "дере́вня",
+   "uz": "qishloq",
+   "g": "f",
+   "form": "из дере́вн{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Мой де́душка из дере́вни.",
+    "uz": "Bobom qishloqdan."
+   }
+  },
+  {
+   "ru": "аэропо́рт",
+   "uz": "aeroport",
+   "g": "m",
+   "form": "из аэропо́рт{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Он звони́т из аэропо́рта.",
+    "uz": "U aeroportdan qo'ng'iroq qilyapti."
+   }
+  },
+  {
+   "ru": "центр",
+   "uz": "markaz",
+   "g": "m",
+   "form": "из це́нтр{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Я живу́ в це́нтре.",
+    "uz": "Markazda yashayman."
+   }
+  },
+  {
+   "ru": "Москва́",
+   "uz": "Moskva",
+   "g": "f",
+   "form": "из Москв{ы́}",
+   "set": 2,
+   "ex": {
+    "ru": "Наш клие́нт из Москвы́.",
+    "uz": "Mijozimiz Moskvadan."
+   }
+  },
+  {
+   "ru": "Самарка́нд",
+   "uz": "Samarqand",
+   "g": "m",
+   "form": "из Самарка́нд{а}",
+   "set": 2,
+   "ex": {
+    "ru": "Моя́ жена́ из Самарка́нда.",
+    "uz": "Xotinim Samarqanddan."
+   }
+  },
+  {
+   "ru": "для",
+   "uz": "uchun",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то письмо́ для дире́ктора.",
+    "uz": "Bu xat direktor uchun."
+   }
+  },
+  {
+   "ru": "без",
+   "uz": "-siz",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Я пью чай без са́хара.",
+    "uz": "Choyni shakarsiz ichaman."
+   }
+  },
+  {
+   "ru": "о́коло",
+   "uz": "yonida, yaqinida",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Апте́ка о́коло метро́.",
+    "uz": "Dorixona metro yonida."
+   }
+  },
+  {
+   "ru": "у",
+   "uz": "huzurida, yonida",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Ма́ма у врача́.",
+    "uz": "Onam shifokor qabulida."
+   }
+  },
+  {
+   "ru": "пода́рок",
+   "uz": "sovg'a",
+   "g": "m",
+   "form": "нет пода́рк{а}",
+   "set": 3,
+   "ex": {
+    "ru": "Э́то пода́рок для вас.",
+    "uz": "Bu siz uchun sovg'a."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "To'g'ri shaklni tanlang",
+   "desc": "So'zning oxiriga va oldidagi kichik so'zga qarang.",
+   "items": [
+    {
+     "q": "Mashinam yo'q: У меня́ нет ___.",
+     "opts": [
+      "маши́на",
+      "маши́ны",
+      "маши́ну"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Нет dan keyin -а → -ы: нет маши́ны."
+    },
+    {
+     "q": "Olga uyda yo'q: ___ нет до́ма.",
+     "opts": [
+      "Она́",
+      "Ей",
+      "Её"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "Нет bilan она́ emas, её."
+    },
+    {
+     "q": "Asli toshkentlikman: Я ___.",
+     "opts": [
+      "из Ташке́нта",
+      "в Ташке́нте",
+      "из Ташке́нт"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "“-dan” = из, undoshdan keyin -а: из Ташке́нта."
+    },
+    {
+     "q": "Ishdan qo'ng'iroq qilyapman: Я звоню́ ___.",
+     "opts": [
+      "из рабо́ты",
+      "на рабо́те",
+      "с рабо́ты"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "На рабо́те, demak “ishdan” = с рабо́ты."
+    },
+    {
+     "q": "Timurning telefoni: ___",
+     "opts": [
+      "Тиму́р телефо́н",
+      "телефо́н Тиму́ра",
+      "телефо́н Тиму́р"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "Avval narsa, keyin egasi: телефо́н Тиму́ра."
+    },
+    {
+     "q": "Shakarsiz qahva: ко́фе ___",
+     "opts": [
+      "без са́хара",
+      "без са́хар",
+      "нет са́хара"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "“-siz” = без, oxiri -а: без са́хара."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "У меня́ нет биле́т___.",
+     "uz": "Chiptam yo'q.",
+     "a": "а",
+     "full": "У меня́ нет биле́та.",
+     "th": 0,
+     "why": "Undoshdan keyin -а: нет биле́та."
+    },
+    {
+     "q": "Э́то пода́рок для ма́м___.",
+     "uz": "Bu onam uchun sovg'a.",
+     "a": "ы",
+     "full": "Э́то пода́рок для ма́мы.",
+     "th": 4,
+     "why": "Для dan keyin -а → -ы: для ма́мы."
+    },
+    {
+     "q": "Мой друг из дере́вн___.",
+     "uz": "Do'stim qishloqdan.",
+     "a": "и",
+     "full": "Мой друг из дере́вни.",
+     "th": 2,
+     "why": "-я → -и: из дере́вни."
+    },
+    {
+     "q": "Э́то ко́мната бра́т___.",
+     "uz": "Bu akamning xonasi.",
+     "a": "а",
+     "full": "Э́то ко́мната бра́та.",
+     "th": 3,
+     "why": "“-ning” = egasining oxiri: бра́та."
+    },
+    {
+     "q": "У О́льги нет ру́чк___.",
+     "uz": "Olganing ruchkasi yo'q.",
+     "a": "и",
+     "full": "У О́льги нет ру́чки.",
+     "th": 0,
+     "why": "К dan keyin ы yozilmaydi: ру́чки."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bugun vaqtim yo'q.",
+     "a": "У меня́ сего́дня нет вре́мени.",
+     "alt": [
+      "Сего́дня у меня́ нет вре́мени.",
+      "У меня́ нет вре́мени сего́дня.",
+      "У меня́ нет сего́дня вре́мени.",
+      "У меня́ сего́дня вре́мени нет.",
+      "Сего́дня у меня́ вре́мени нет."
+     ],
+     "extra": [
+      "вре́мя"
+     ],
+     "th": 0,
+     "why": "Нет bilan: вре́мени."
+    },
+    {
+     "uz": "Direktor ofisda yo'q.",
+     "a": "Дире́ктора нет в о́фисе.",
+     "alt": [
+      "В о́фисе нет дире́ктора.",
+      "Нет дире́ктора в о́фисе.",
+      "Дире́ктора в о́фисе нет.",
+      "В о́фисе дире́ктора нет."
+     ],
+     "extra": [
+      "дире́ктор"
+     ],
+     "th": 1,
+     "why": "Odam yo'q bo'lsa ham oxir o'zgaradi: дире́ктора."
+    },
+    {
+     "uz": "Men ishdan uyga ketyapman.",
+     "a": "Я иду́ с рабо́ты домо́й.",
+     "alt": [
+      "Я иду́ домо́й с рабо́ты.",
+      "С рабо́ты я иду́ домо́й.",
+      "Я с рабо́ты иду́ домо́й."
+     ],
+     "extra": [
+      "из"
+     ],
+     "th": 2,
+     "why": "На рабо́те → с рабо́ты."
+    },
+    {
+     "uz": "Bu Timurning telefon raqami.",
+     "a": "Э́то но́мер телефо́на Тиму́ра.",
+     "alt": [
+      "Э́то Тиму́ра но́мер телефо́на."
+     ],
+     "extra": [
+      "Тиму́р"
+     ],
+     "th": 3,
+     "why": "Egasi oxirida turadi: Тиму́ра."
+    },
+    {
+     "uz": "Olganing mashinasi bor.",
+     "a": "У О́льги есть маши́на.",
+     "alt": [
+      "Маши́на у О́льги есть.",
+      "Есть маши́на у О́льги.",
+      "Есть у О́льги маши́на.",
+      "У О́льги маши́на есть."
+     ],
+     "extra": [
+      "О́льга"
+     ],
+     "th": 4,
+     "why": "У dan keyin ism ham o'zgaradi: у О́льги."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Его́ сего́дня нет.",
+     "uz": "U bugun yo'q.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Мы из Узбекиста́на.",
+     "uz": "Biz O'zbekistondanmiz.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Ко́фе без са́хара, пожа́луйста.",
+     "uz": "Shakarsiz qahva, iltimos.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Я живу́ о́коло па́рка.",
+     "uz": "Men park yonida yashayman.",
+     "alt": [],
+     "th": 4
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Mashinam yo'q.",
+     "a": "У меня́ нет маши́ны.",
+     "alt": [
+      "У меня́ маши́ны нет.",
+      "Маши́ны у меня́ нет.",
+      "Маши́ны нет.",
+      "Нет у меня́ маши́ны."
+     ],
+     "th": 0,
+     "why": "Есть o'rniga нет, маши́на → маши́ны."
+    },
+    {
+     "uz": "Men Toshkentdanman.",
+     "a": "Я из Ташке́нта.",
+     "alt": [
+      "Из Ташке́нта.",
+      "Я сам из Ташке́нта.",
+      "Я сама́ из Ташке́нта.",
+      "Я ро́дом из Ташке́нта."
+     ],
+     "th": 2,
+     "why": "“-man” uchun alohida so'z yo'q: Я из Ташке́нта."
+    },
+    {
+     "uz": "Timur uyda yo'q.",
+     "a": "Тиму́ра нет до́ма.",
+     "alt": [
+      "Тиму́р не до́ма.",
+      "До́ма Тиму́ра нет.",
+      "Тиму́ра до́ма нет.",
+      "Нет Тиму́ра до́ма."
+     ],
+     "th": 1,
+     "why": "Тиму́р + нет → Тиму́ра нет. Тиму́р не до́ма ham deyiladi."
+    },
+    {
+     "uz": "Bu akamning mashinasi.",
+     "a": "Э́то маши́на бра́та.",
+     "alt": [
+      "Э́то маши́на моего́ бра́та.",
+      "Э́то маши́на моего́ ста́ршего бра́та.",
+      "Э́то маши́на ста́ршего бра́та.",
+      "Э́то бра́та маши́на.",
+      "Э́то моего́ бра́та маши́на."
+     ],
+     "th": 3,
+     "why": "Avval narsa, keyin egasi: маши́на бра́та."
+    },
+    {
+     "uz": "Shakarsiz choy, iltimos.",
+     "a": "Чай без са́хара, пожа́луйста.",
+     "alt": [
+      "Пожа́луйста, чай без са́хара.",
+      "Чай, пожа́луйста, без са́хара.",
+      "Мне чай без са́хара, пожа́луйста.",
+      "Мне, пожа́луйста, чай без са́хара.",
+      "Чай без са́хару, пожа́луйста."
+     ],
+     "th": 4,
+     "why": "“-siz” = без, so'zdan oldin turadi."
+    },
+    {
+     "uz": "Men shifokor qabulidaman.",
+     "a": "Я у врача́.",
+     "alt": [
+      "Я у до́ктора.",
+      "Я на приёме у врача́.",
+      "Я сейча́с у врача́."
+     ],
+     "th": 4,
+     "why": "Odamning huzurida = у: у врача́."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "У меня́ нет вре́мени.",
+     "uz": "Vaqtim yo'q.",
+     "add": "nima yo'q?",
+     "alt": [
+      "Нет вре́мени."
+     ]
+    },
+    {
+     "ru": "У меня́ сего́дня нет вре́мени.",
+     "uz": "Bugun vaqtim yo'q.",
+     "add": "qachon?",
+     "alt": [
+      "Сего́дня у меня́ нет вре́мени.",
+      "У меня́ нет вре́мени сего́дня."
+     ]
+    },
+    {
+     "ru": "Извини́те, у меня́ сего́дня нет вре́мени.",
+     "uz": "Kechirasiz, bugun vaqtim yo'q.",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Извини́те, сего́дня у меня́ нет вре́мени.",
+      "Извини́те, у меня́ нет вре́мени сего́дня."
+     ]
+    },
+    {
+     "ru": "Извини́те, у меня́ сего́дня нет вре́мени, я у врача́.",
+     "uz": "Kechirasiz, bugun vaqtim yo'q, shifokor qabulidaman.",
+     "add": "sababi: shifokor",
+     "alt": [
+      "Извини́те, сего́дня у меня́ нет вре́мени, я у врача́.",
+      "Извини́те, у меня́ нет вре́мени сего́дня, я у врача́."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я из Узбекиста́на.",
+     "uz": "Men O'zbekistondanman.",
+     "add": "qaysi mamlakatdan?",
+     "alt": [
+      "Из Узбекиста́на."
+     ]
+    },
+    {
+     "ru": "Я из Узбекиста́на, из Ташке́нта.",
+     "uz": "Men O'zbekistondan, Toshkentdanman.",
+     "add": "qaysi shahardan?",
+     "alt": [
+      "Я из Узбекиста́на, из го́рода Ташке́нта."
+     ]
+    },
+    {
+     "ru": "Я из Узбекиста́на, из Ташке́нта, а мой друг из Самарка́нда.",
+     "uz": "Men O'zbekistondan, Toshkentdanman, do'stim esa Samarqanddan.",
+     "add": "do'stingiz-chi: Samarqanddan",
+     "alt": [
+      "Я из Узбекиста́на, из Ташке́нта, мой друг из Самарка́нда.",
+      "Я из Узбекиста́на, из Ташке́нта, а друг из Самарка́нда."
+     ]
+    },
+    {
+     "ru": "Я из Узбекиста́на, из Ташке́нта, а мой друг из Самарка́нда. А вы отку́да?",
+     "uz": "Men O'zbekistondan, Toshkentdanman, do'stim esa Samarqanddan. Siz-chi, qayerdansiz?",
+     "add": "savolni qaytaring (siz)",
+     "alt": [
+      "Я из Узбекиста́на, из Ташке́нта, а мой друг из Самарка́нда. Отку́да вы?",
+      "Я из Узбекиста́на, из Ташке́нта, а мой друг из Самарка́нда. А отку́да вы?",
+      "Я из Узбекиста́на, из Ташке́нта, а друг из Самарка́нда. А вы отку́да?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Его́ нет.",
+     "uz": "U yo'q.",
+     "add": "erkak kishi joyida emas",
+     "alt": []
+    },
+    {
+     "ru": "Тиму́ра нет.",
+     "uz": "Timur yo'q.",
+     "add": "ismini ayting",
+     "alt": [
+      "Нет Тиму́ра."
+     ]
+    },
+    {
+     "ru": "Тиму́ра нет в о́фисе.",
+     "uz": "Timur ofisda yo'q.",
+     "add": "qayerda yo'q?",
+     "alt": [
+      "В о́фисе нет Тиму́ра.",
+      "Тиму́р не в о́фисе.",
+      "Тиму́ра в о́фисе нет."
+     ]
+    },
+    {
+     "ru": "Тиму́ра нет в о́фисе, у него́ встре́ча.",
+     "uz": "Timur ofisda yo'q, uchrashuvi bor.",
+     "add": "sababi: uchrashuv",
+     "alt": [
+      "Тиму́ра в о́фисе нет, у него́ встре́ча.",
+      "Тиму́р не в о́фисе, у него́ встре́ча.",
+      "В о́фисе нет Тиму́ра, у него́ встре́ча."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Отку́да вы?",
+   "uz": "Qayerdansiz? Shahringiz yoki qishlog'ingizni ayting.",
+   "frame": "Я ___.",
+   "hints": [
+    "из Ташке́нта",
+    "из Самарка́нда",
+    "из Узбекиста́на",
+    "из дере́вни"
+   ],
+   "must": [
+    "из"
+   ]
+  },
+  {
+   "ask": "У вас до́ма всё есть?",
+   "uz": "Uyingizda hamma narsa bormi? Nima yo'qligini ayting.",
+   "frame": "У меня́ до́ма нет ___.",
+   "hints": [
+    "са́хара",
+    "соба́ки",
+    "интерне́та",
+    "при́нтера"
+   ],
+   "must": [
+    "нет"
+   ]
+  },
+  {
+   "ask": "Вот ко́фе, пожа́луйста!",
+   "uz": "Sizga qahva berishdi. Qahvani nimasiz ichishingizni ayting.",
+   "frame": "Спаси́бо! Я пью ко́фе ___.",
+   "hints": [
+    "без са́хара",
+    "без молока́",
+    "без молока́ и са́хара"
+   ],
+   "must": [
+    "без"
+   ]
+  },
+  {
+   "ask": "Где вы живёте?",
+   "uz": "Uyingiz nimaning yonida?",
+   "frame": "Я живу́ о́коло ___.",
+   "hints": [
+    "па́рка",
+    "шко́лы",
+    "метро́",
+    "ры́нка"
+   ],
+   "must": [
+    "около"
+   ]
+  },
+  {
+   "ask": "Э́то ва́ша маши́на?",
+   "uz": "Mashina sizniki emas. Kimniki ekanini ayting.",
+   "frame": "Нет, э́то маши́на ___.",
+   "hints": [
+    "бра́та",
+    "дру́га",
+    "О́льги",
+    "дире́ктора"
+   ],
+   "must": [
+    "машина"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisdasiz. Olga Timurni qidirib keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Timurning hamkasbi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Здра́вствуйте! Тиму́р здесь?",
+     "botUz": "Assalomu alaykum! Timur shu yerdami?",
+     "task": "Salomlashing va uning bugun yo'qligini ayting.",
+     "a": "Здра́вствуйте! Его́ сего́дня нет.",
+     "alt": [
+      "Здра́вствуйте! Сего́дня его́ нет.",
+      "Здра́вствуйте! Нет, его́ сего́дня нет.",
+      "Здра́вствуйте! Его́ нет.",
+      "Здра́вствуйте! Тиму́ра сего́дня нет.",
+      "Здра́вствуйте! Тиму́ра нет.",
+      "До́брый день! Его́ сего́дня нет.",
+      "Его́ сего́дня нет.",
+      "Его́ нет.",
+      "Нет, его́ нет.",
+      "Тиму́ра нет.",
+      "Тиму́ра сего́дня нет.",
+      "Нет, он не здесь.",
+      "Его́ здесь нет."
+     ],
+     "keys": [
+      "нет|не"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А где он?",
+     "botUz": "Tushunarli. U qayerda?",
+     "task": "Shifokor qabulida ekanini ayting.",
+     "a": "Он у врача́.",
+     "alt": [
+      "У врача́.",
+      "Он сего́дня у врача́.",
+      "Он сейча́с у врача́.",
+      "Он у до́ктора.",
+      "Тиму́р у врача́.",
+      "Он в больни́це, у врача́.",
+      "Он в больни́це."
+     ],
+     "keys": [
+      "врач|доктор|больниц"
+     ]
+    },
+    {
+     "bot": "А но́мер телефо́на у вас есть?",
+     "botUz": "Telefon raqami sizda bormi?",
+     "task": "Uzr so'rab, Timurning raqami yo'qligini ayting.",
+     "a": "Извини́те, у меня́ нет но́мера Тиму́ра.",
+     "alt": [
+      "Извини́те, у меня́ нет но́мера.",
+      "У меня́ нет но́мера Тиму́ра.",
+      "У меня́ нет но́мера.",
+      "Извини́те, нет.",
+      "Нет, извини́те.",
+      "Нет, но́мера нет.",
+      "Извини́те, но́мера нет.",
+      "Извини́те, у меня́ нет его́ но́мера.",
+      "У меня́ нет его́ но́мера.",
+      "Извини́те, у меня́ нет но́мера телефо́на.",
+      "К сожале́нию, нет."
+     ],
+     "keys": [
+      "нет"
+     ]
+    },
+    {
+     "bot": "Ничего́ стра́шного. А у вас есть вре́мя? У меня́ вопро́с.",
+     "botUz": "Hechqisi yo'q. Sizning vaqtingiz bormi? Bir savolim bor.",
+     "task": "Uzr so'rab, hozir vaqtingiz yo'qligini ayting.",
+     "a": "Извини́те, сейча́с у меня́ нет вре́мени.",
+     "alt": [
+      "Извини́те, у меня́ сейча́с нет вре́мени.",
+      "Извини́те, у меня́ нет вре́мени.",
+      "Извини́те, сейча́с нет вре́мени.",
+      "Сейча́с у меня́ нет вре́мени.",
+      "У меня́ нет вре́мени.",
+      "Извини́те, нет вре́мени.",
+      "Извини́те, сейча́с нет.",
+      "Нет, извини́те.",
+      "Извини́те, я сейча́с за́нят.",
+      "Извини́те, я сейча́с занята́."
+     ],
+     "keys": [
+      "нет|занят"
+     ]
+    },
+    {
+     "bot": "Хорошо́, я понима́ю. Всего́ до́брого!",
+     "botUz": "Yaxshi, tushunaman. Omon bo'ling!",
+     "task": "Xayrlashing.",
+     "a": "До свида́ния! Хоро́шего дня!",
+     "alt": [
+      "До свида́ния!",
+      "До свида́ния, О́льга!",
+      "До за́втра!",
+      "Хоро́шего дня!",
+      "До встре́чи!",
+      "Всего́ до́брого! До свида́ния!",
+      "И вам всего́ до́брого!"
+     ],
+     "keys": [
+      "свидания|завтра|дня|встречи|доброго"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Moskva poyezdi Toshkentga yaqinlashyapti. Yoningizdagi yo'lovchi gap boshladi. “Siz”da gaplashasiz.",
+   "you": "Siz: toshkentlik yo'lovchi.",
+   "bot": "Сосе́д, yo'lovchi",
+   "turns": [
+    {
+     "bot": "До́брый день! Отку́да вы?",
+     "botUz": "Xayrli kun! Qayerdansiz?",
+     "task": "Salomlashing va Toshkentdan ekaningizni ayting.",
+     "a": "До́брый день! Я из Ташке́нта.",
+     "alt": [
+      "Здра́вствуйте! Я из Ташке́нта.",
+      "Я из Ташке́нта.",
+      "Из Ташке́нта.",
+      "До́брый день! Я из Узбекиста́на, из Ташке́нта.",
+      "Я из Узбекиста́на, из Ташке́нта.",
+      "Здра́вствуйте! Из Ташке́нта.",
+      "До́брый день! Из Ташке́нта."
+     ],
+     "keys": [
+      "ташкент"
+     ]
+    },
+    {
+     "bot": "О́чень прия́тно! А я из Москвы́. У вас есть де́ти?",
+     "botUz": "Tanishganimdan xursandman! Men Moskvadanman. Farzandlaringiz bormi?",
+     "task": "Farzandingiz yo'qligini ayting.",
+     "a": "Нет, у меня́ нет дете́й.",
+     "alt": [
+      "У меня́ нет дете́й.",
+      "Нет дете́й.",
+      "Нет.",
+      "Нет, дете́й нет.",
+      "Нет, у меня́ дете́й нет.",
+      "У меня́ дете́й нет."
+     ],
+     "keys": [
+      "нет"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Вот чай для вас. А са́хара нет!",
+     "botUz": "Tushunarli. Mana sizga choy. Shakar yo'q-da!",
+     "task": "Rahmat ayting va choyni shakarsiz ichishingizni ayting.",
+     "a": "Спаси́бо! Я пью чай без са́хара.",
+     "alt": [
+      "Большо́е спаси́бо! Я пью чай без са́хара.",
+      "Спаси́бо! Я пью без са́хара.",
+      "Я пью чай без са́хара.",
+      "Спаси́бо, я пью без са́хара.",
+      "Я пью без са́хара.",
+      "Без са́хара хорошо́, спаси́бо!",
+      "Спаси́бо! Я всегда́ пью чай без са́хара.",
+      "Ничего́ стра́шного, я пью чай без са́хара."
+     ],
+     "keys": [
+      "без"
+     ]
+    },
+    {
+     "bot": "Отли́чно! Како́й краси́вый телефо́н! Он ваш?",
+     "botUz": "Zo'r! Telefon chiroyli ekan! U siznikimi?",
+     "task": "Yo'q deng: bu akangizning telefoni.",
+     "a": "Нет, э́то телефо́н бра́та.",
+     "alt": [
+      "Нет, э́то телефо́н моего́ бра́та.",
+      "Э́то телефо́н бра́та.",
+      "Э́то телефо́н моего́ бра́та.",
+      "Нет, э́то телефо́н ста́ршего бра́та.",
+      "Телефо́н бра́та.",
+      "Нет, бра́та.",
+      "Нет, моего́ бра́та."
+     ],
+     "keys": [
+      "брата"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А где вы живёте в Ташке́нте?",
+     "botUz": "Tushunarli. Toshkentda qayerda yashaysiz?",
+     "task": "Park yonida yashashingizni ayting.",
+     "a": "Я живу́ о́коло па́рка.",
+     "alt": [
+      "О́коло па́рка.",
+      "Я живу́ в це́нтре, о́коло па́рка.",
+      "В це́нтре, о́коло па́рка.",
+      "Я живу́ у па́рка.",
+      "У па́рка.",
+      "Я живу́ ря́дом с па́рком.",
+      "Ря́дом с па́рком.",
+      "Мой дом о́коло па́рка."
+     ],
+     "keys": [
+      "парк"
+     ]
+    },
+    {
+     "bot": "Хоро́шее ме́сто! А вот и Ташке́нт. До свида́ния!",
+     "botUz": "Yaxshi joy! Mana Toshkent ham. Xayr!",
+     "task": "Xayrlashing va omonlik tilang.",
+     "a": "До свида́ния! Всего́ до́брого!",
+     "alt": [
+      "Всего́ до́брого!",
+      "Всего́ до́брого! До свида́ния!",
+      "До свида́ния! Хоро́шего дня!",
+      "Хоро́шего дня!",
+      "До свида́ния, хоро́шего дня!"
+     ],
+     "keys": [
+      "свидания|доброго|дня"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yangi tanishingizga o'zingiz haqingizda gapiring: qayerdansiz, nimangiz bor va nimangiz yo'q. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz, qayerdan ekaningiz va yoshingiz",
+   "Uyingiz nimaning yonida",
+   "Nimangiz bor va nimangiz yo'q",
+   "Oilangizdan kim qayerdan, hozir kim uyda yo'q",
+   "Nimaga vaqtingiz yetmaydi, choy yoki qahvani qanday ichasiz"
+  ],
+  "model": "Меня́ зову́т Руста́м. Я из Узбекиста́на, из Ташке́нта. Мне три́дцать лет. Я живу́ о́коло па́рка. У меня́ есть соба́ка, но нет маши́ны. А у бра́та есть маши́на. Моя́ жена́ из Самарка́нда. Сейча́с её нет до́ма, она́ на рабо́те. Я мно́го рабо́таю, у меня́ ча́сто нет вре́мени для семьи́. Ве́чером я отдыха́ю и пью чай без са́хара. А вы отку́да?",
+  "modelUz": "Ismim Rustam. O'zbekistondan, Toshkentdanman. O'ttiz yoshdaman. Park yonida yashayman. Itim bor, lekin mashinam yo'q. Akamning esa mashinasi bor. Xotinim Samarqanddan. Hozir u uyda yo'q, ishda. Ko'p ishlayman, ko'pincha oilam uchun vaqtim bo'lmaydi. Kechqurun dam olaman va shakarsiz choy ichaman. Siz-chi, qayerdansiz?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Нет dan keyin oxir o'zgardimi? нет маши́ны, нет вре́мени.",
+   "“U yo'q” deganda его́ нет, её нет dedingizmi, он нет emasmi?",
+   "“-dan” uchun из va с to'g'rimi? из Ташке́нта, с рабо́ты."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Mashinam yo'q”: У меня́ нет ___.",
+   "opts": [
+    "маши́на",
+    "маши́ну",
+    "маши́ны",
+    "маши́не"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Нет dan keyin -а → -ы."
+  },
+  {
+   "q": "“Internet yo'q”:",
+   "opts": [
+    "Нет интерне́т.",
+    "Нет интерне́та.",
+    "Не интерне́та.",
+    "Не есть интерне́т."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Нет + undoshga -а: интерне́та."
+  },
+  {
+   "q": "“Ruchkam yo'q”:",
+   "opts": [
+    "У меня́ нет ру́чки.",
+    "У меня́ нет ру́чкы.",
+    "У меня́ не есть ру́чка.",
+    "Я нет ру́чки."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "К dan keyin -и: ру́чки. “Yo'q” = нет, не есть emas."
+  },
+  {
+   "q": "“Vaqtim yo'q”:",
+   "opts": [
+    "У меня́ нет вре́мя.",
+    "У меня́ нет вре́мы.",
+    "У меня́ не вре́мени.",
+    "У меня́ нет вре́мени."
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Вре́мя alohida o'zgaradi: вре́мени."
+  },
+  {
+   "q": "“Sasha uyda yo'q”:",
+   "opts": [
+    "Са́ша нет до́ма.",
+    "Са́шу нет до́ма.",
+    "Са́ши нет до́ма.",
+    "Са́ша не есть до́ма."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Ш dan keyin -и: Са́ши нет."
+  },
+  {
+   "q": "“U bugun yo'q” (erkak):",
+   "opts": [
+    "Он сего́дня нет.",
+    "Его́ сего́дня нет.",
+    "Ему́ сего́дня нет.",
+    "Он сего́дня не есть."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Нет bilan он → его́."
+  },
+  {
+   "q": "“Men uyda yo'qman”:",
+   "opts": [
+    "Я нет до́ма.",
+    "Мне нет до́ма.",
+    "У меня́ нет до́ма.",
+    "Меня́ нет до́ма."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "У меня́ нет до́ма esa “uyim yo'q” degani."
+  },
+  {
+   "q": "“Men asli toshkentlikman”:",
+   "opts": [
+    "Я из Ташке́нта.",
+    "Я в Ташке́нте.",
+    "Я из Ташке́нт.",
+    "Я на Ташке́нте."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Из = -dan. Я в Ташке́нте “hozir Toshkentdaman” degani."
+  },
+  {
+   "q": "“U ishdan qo'ng'iroq qilyapti”: Он звони́т ___.",
+   "opts": [
+    "из рабо́ты",
+    "с рабо́ту",
+    "с рабо́ты",
+    "из рабо́та"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "На рабо́те → с рабо́ты."
+  },
+  {
+   "q": "“Maktabda” = в шко́ле. “Maktabdan”:",
+   "opts": [
+    "из шко́лы",
+    "с шко́лы",
+    "из шко́ле",
+    "из шко́ла"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "В → из, oxiri -ы."
+  },
+  {
+   "q": "“Bozorda” = на ры́нке. “Bozordan”:",
+   "opts": [
+    "из ры́нка",
+    "с ры́нка",
+    "с ры́нке",
+    "из ры́нок"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "На → с, oxiri -а: с ры́нка."
+  },
+  {
+   "q": "Suhbatdosh: Я из Самарка́нда. Siz nima deb so'ragansiz?",
+   "opts": [
+    "Где вы?",
+    "Кто вы?",
+    "Как вас зову́т?",
+    "Отку́да вы?"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Отку́да? = qayerdan? Javobi из bilan."
+  },
+  {
+   "q": "“Bu Olganing telefoni”:",
+   "opts": [
+    "Э́то О́льга телефо́н.",
+    "Э́то телефо́н О́льги.",
+    "Э́то телефо́н О́льга.",
+    "Э́то телефо́н О́льгу."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Avval narsa, keyin egasi: телефо́н О́льги."
+  },
+  {
+   "q": "“Akamning mashinasi bor”:",
+   "opts": [
+    "У бра́та есть маши́на.",
+    "Бра́та есть маши́на.",
+    "Брат есть маши́на.",
+    "У брат есть маши́на."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "У + бра́та + есть."
+  },
+  {
+   "q": "“Sutsiz choy”:",
+   "opts": [
+    "чай нет молока́",
+    "чай без молоко́",
+    "чай без молока́",
+    "чай не молоко́"
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "“-siz” = без, молоко́ → молока́."
+  },
+  {
+   "q": "“Bu siz uchun sovg'a”: Э́то пода́рок ___.",
+   "opts": [
+    "у вас",
+    "для вы",
+    "без вас",
+    "для вас"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "“Uchun” = для, вы → вас."
+  },
+  {
+   "q": "Я у врача́ nimani bildiradi?",
+   "opts": [
+    "Men shifokorman",
+    "Men shifokor qabulidaman",
+    "Shifokor yo'q",
+    "Men shifokorni bilaman"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "У + odam = uning huzurida."
+  },
+  {
+   "q": "Oldingi dars. “Necha yoshdasiz?”:",
+   "opts": [
+    "Ско́лько вам лет?",
+    "Ско́лько вы лет?",
+    "Ско́лько вас лет?",
+    "Как вам лет?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Yosh so'ralganda вам: Ско́лько вам лет?"
+  },
+  {
+   "q": "Oldingi dars. Мне два́дцать два ___.",
+   "opts": [
+    "год",
+    "лет",
+    "го́да",
+    "го́ды"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "2, 3, 4 bilan го́да, 22 da ham shunday."
+  },
+  {
+   "q": "Oldingi dars. 50 qanday aytiladi?",
+   "opts": [
+    "пятна́дцать",
+    "пять",
+    "два́дцать пять",
+    "пятьдеся́т"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Пятьдеся́т = 50, пятна́дцать = 15."
+  }
+ ]
+}
