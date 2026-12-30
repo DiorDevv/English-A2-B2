@@ -251,6 +251,12 @@ ol.ru-th-l{list-style:decimal}
 .ru-w-h .ru-oq{flex:0 0 100%;margin-top:-6px}
 .ru-toc .ru-oq-b{margin:14px 0 0 18px}
 .ru-oq-b+.ru-words{margin-top:10px}
+/* Jadvaldagi ruscha katak: bosilsa eshitiladi. Ko'rinishi matnligicha, bosish joyi ::after bilan kengaygan */
+.ru-tb-b{position:relative;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;text-align:left}
+.ru-tb-b::after{content:"";position:absolute;inset:-10px -6px -10px 0}
+.ru-tb-b>.ic{display:inline-block;width:14px;height:14px;margin-left:6px;color:var(--c-text-3);vertical-align:-1px}
+.ru-tb-b:hover>.ic,.ru-tb-b.is-on>.ic{color:var(--c-accent-text)}
+.ru-tb-b.is-on{background:none;color:var(--c-accent-text)}
 /* Oldingi darsdan */
 .ru-warm{padding-top:44px;font-size:19px}
 .ru-warm h2{font-size:clamp(25px,2.5vw,32px);line-height:1.2}

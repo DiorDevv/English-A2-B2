@@ -464,12 +464,12 @@ describe('nazariya', () => {
 
   it('misol ovoz bilan, belgisiz aytiladi', async () => {
     const app = await open('kirish', { voice: true }); app.window.__S = JSON.stringify(T); app.run(LAYOUT); put(app, 'nazariya');
-    $(app, '.ru-th-s .ru-say').click();
+    $(app, '.ru-ex .ru-say').click();
     expect(app.run('said.at(-1)')).toBe('Я в ба́нке.');
     const w = $$(app, 'button.ru-g-i')[1]; w.click();
     expect([app.run('said.at(-1)'), w.classList.contains('is-on'), w.textContent]).toEqual(['в ва́нной', true, 'в ва́ннойhammomda']);
     /* Xato namuna ustuni ajratilgan va hech qayerda ovozga berilmaydi */
-    expect([$$(app, '.ru-tb .is-bad').map(x => x.textContent), $$(app, '.ru-tb [data-act=say]').length]).toEqual([["Noto'g'ri", 'Я в рабо́те'], 0]);
+    expect([$$(app, '.ru-tb .is-bad').map(x => x.textContent), $$(app, '.ru-tb .is-bad button').length]).toEqual([["Noto'g'ri", 'Я в рабо́те'], 0]);
   });
 
   it("mundarija: bo'limga olib boradi, fokus sarlavhada; telefonda ochilib yopiladi, Esc tugmaga qaytaradi", async () => {
@@ -604,6 +604,18 @@ describe('yangi kurs darsi', () => {
     b.click(); $(app, '.ru-ex .ru-say').click(); app.run('__end({ok:true})');
     expect([app.run('said.at(-1)'), app.run('said.length'), now()]).toEqual(['Я в ба́нке.', 5, [false, false]]);
     b.click(); main(app); app.run('__end({ok:true})'); expect([step(app), app.run('said.length'), app.errors]).toEqual(['sozlar', 6, []]);
+  });
+  it("jadvalda ruscha katak bosib eshitiladi; xato namuna, oxir, bitta harf va o'zbekcha katak tugma emas; ovoz yo'q bo'lsa oddiy matn", async () => {
+    const rows = [['[в] ба́нк{е} · [на] рабо́т{е}', 'bankda', '-е'], ['но́вый / -ая', 'он (erkak)', 'я'], ['А вы? / А ты?', '-а, -я', 'undosh']], S = structuredClone(N);
+    S.theory.sections[0].blocks[1].table.rows = rows;
+    const show = async o => { const app = await make(o); app.window.__S = JSON.stringify(S); put(app, 'nazariya'); return app; };
+    const app = await show({ voice: true }), b = $$(app, '.ru-tb button');
+    expect(b.map(x => x.dataset.text)).toEqual(['в ба́нке. на рабо́те', 'но́вый', 'А вы? А ты?', 'Я в ба́нке']);
+    expect([b[0].textContent.replace('\u2060', ''), b.every(x => x.type === 'button' && x.querySelector('.ic')), b[3].closest('td').className]).toEqual(['в ба́нке · на рабо́те', true, 'is-good']);
+    b[0].click(); expect([app.run('said.at(-1)'), b[0].classList.contains('is-on')]).toEqual(['в ба́нке. на рабо́те', true]);
+    b[0].click(); expect([app.run('said.length'), b[0].classList.contains('is-on')]).toEqual([1, false]);
+    const mute = await show();
+    expect([$$(mute, '.ru-tb button').length, $(mute, '.ru-tb td').textContent, app.errors, mute.errors]).toEqual([0, 'в ба́нке · на рабо́те', [], []]);
   });
   it("o'qilishi: odatda o'chiq, yoqilsa misol, jadval, suhbat va so'z ostida; tanlov saqlanadi; RuRead yo'q bo'lsa tugma yo'q", async () => {
     let app = await make();

@@ -397,15 +397,22 @@ const goOn=()=>{const p=unitAt(after());return p===unitAt(step)?btn('Davom etish
 const examples=list=>`<ul class="ru-ex">${list.map(v=>`<li>${sayBtn(v.ru)}<div>${ru(v.ru)}${oq(v.ru,v.oq)}${uz(v.uz)}</div></li>`).join('')}</ul>`;
 /* Jadvalda faqat to'liq ruscha katak o'qiladi: "-а" kabi qo'shimcha va aralash matn emas */
 const oqCell=v=>/^\s*[-–]/.test(bare(v))?'':oq(v);
-/* bad: xato namunalar ustuni (faqat nazariyada) belgi va rang bilan ajraladi. Jadval ovozda aytilmaydi */
-const tableOf=(t,name,bad=-1)=>`<div class="table-wrap" tabindex="0" role="region" aria-label="${name}"><table class="table ru-tb${bad>=0?' is-err':''}">${t.head?`<thead><tr>${t.head.map((v,i)=>`<th scope="col"${i===bad?' class="is-bad"':''}>${i===bad?icon('x'):''}${mix(v)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i===bad?`<td class="is-bad">${icon('x')}${mix(v)}</td>`:bad>=0&&i===bad+1?`<td class="is-good">${icon('check')}${mix(v)}${onlyRu(bare(v))?oqCell(v):''}</td>`:onlyRu(bare(v))?`<td class="is-ru">${mix(v)}${oqCell(v)}</td>`:`<td>${mix(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/* bad: xato namunalar ustuni (faqat nazariyada) belgi va rang bilan ajraladi va hech qachon aytilmaydi. tap: ruscha katak bosiladi (nazariya) */
+/* Nazariya jadvalida ruscha katakning o'zi tugma: bosilsa eshitiladi. "·", "/" orasida pauza; oxirlar ("-а") va bitta harf aytilmaydi */
+const cellSay=v=>{const P=bare(v).split(/\s*[·/|→]\s*/).filter(x=>x&&!/^\s*[-–]/.test(x));return P.some(x=>(x.match(/[а-яё]/gi)||[]).length>1)?P.join('. ').replace(/([.!?…])\. /g,'$1 '):''};
+const cell=(v,tap)=>{
+  if(!onlyRu(bare(v)))return mix(v);
+  const t=tap&&RuSpeech.canSpeak()?cellSay(v):'';
+  return t?`<button type="button" class="ru-say ru-tb-b" data-act="say" data-text="${esc(t)}">${mix(v)}\u2060${icon('sound')}${oqCell(v)}</button>`:mix(v)+oqCell(v);
+};
+const tableOf=(t,name,bad=-1,tap=false)=>`<div class="table-wrap" tabindex="0" role="region" aria-label="${name}"><table class="table ru-tb${bad>=0?' is-err':''}">${t.head?`<thead><tr>${t.head.map((v,i)=>`<th scope="col"${i===bad?' class="is-bad"':''}>${i===bad?icon('x'):''}${mix(v)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(row=>`<tr>${row.map((v,i)=>i===bad?`<td class="is-bad">${icon('x')}${mix(v)}</td>`:bad>=0&&i===bad+1?`<td class="is-good">${icon('check')}${cell(v,tap)}</td>`:onlyRu(bare(v))?`<td class="is-ru">${cell(v,tap)}</td>`:`<td>${mix(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const noteOf=(ic,cls,head,t)=>`<div class="note ${cls}">${icon(ic)}<div><p><strong>${head}</strong> ${mixTh(t)}</p></div></div>`;
 /* "-da", "-е" qator oxirida chiziqchadan bo'linmaydi */
 const mixTh=s=>mix(String(s??'').replace(/(^|[\s(“"«/])-(?=[^\s-])/g,'$1-\u2060'));
 const BLOCKS={
   p:x=>`<p>${mixTh(x)}</p>`,
   list:(x,b)=>`<${b.num?'ol':'ul'} class="ru-th-l">${x.map(v=>`<li>${mixTh(v)}</li>`).join('')}</${b.num?'ol':'ul'}>`,
-  table:(x,b,s)=>tableOf(x,`Jadval: ${esc(plain(s.title))}`,(x.head||[]).findIndex(h=>/^(noto'g'ri|xato)/i.test(h))),
+  table:(x,b,s)=>tableOf(x,`Jadval: ${esc(plain(s.title))}`,(x.head||[]).findIndex(h=>/^(noto'g'ri|xato)/i.test(h)),true),
   ex:(x,b)=>(b.title?`<h3>${mix(b.title)}</h3>`:'')+examples(x),
   /* Ixcham lug'at: butun qator bosiladi va eshitiladi */
   groups:x=>{
