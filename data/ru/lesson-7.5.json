@@ -1,0 +1,1815 @@
+{
+ "id": "7.5",
+ "level": "7-bosqich",
+ "title": "Кому́? Мне и вам",
+ "uz": "Kimga: -ga",
+ "minutes": 45,
+ "goals": [
+  "Kimga qo'ng'iroq qilish, yozish va yordam berishni aytasiz",
+  "Yosh, ehtiyoj, sovuq va kayfiyat haqida мне bilan gapirasiz",
+  "Odamni uyingizga chaqirasiz va kimnikiga borishingizni aytasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida kimga qo'ng'iroq qilishingiz, yozishingiz va yordam berishingizni ayta olasiz. Shu paytgacha tayyor yodlagan “мне” li gaplaringizning umumiy qoidasini ham bilib olasiz.",
+  "warm": [
+   {
+    "uz": "Men do'stim bilan ishlayman.",
+    "ru": "Я рабо́таю с дру́гом."
+   },
+   {
+    "uz": "Opam bilan yashayman.",
+    "ru": "Я живу́ с сестро́й."
+   },
+   {
+    "uz": "Kim bilan ishlaysiz?",
+    "ru": "С кем вы рабо́таете?"
+   },
+   {
+    "uz": "Yur men bilan! (do'stga)",
+    "ru": "Пойдём со мной!"
+   },
+   {
+    "uz": "Sutli qahva, iltimos.",
+    "ru": "Ко́фе с молоко́м, пожа́луйста."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Menga, senga, sizga",
+    "blocks": [
+     {
+      "p": "O'zbekchada “meni” va “menga” boshqa-boshqa so'z, ruschada ham shunday. Меня́ ni bilasiz: О́льга меня́ зна́ет (Olga meni taniydi). “Menga” esa мне. Savoli: Кому́? (kimga?)"
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Kimni?",
+        "Kimga?",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "я",
+         "меня́",
+         "мне",
+         "Скажи́те {мне}, пожа́луйста."
+        ],
+        [
+         "ты",
+         "тебя́",
+         "тебе́",
+         "Я {тебе́} позвоню́."
+        ],
+        [
+         "он",
+         "его́",
+         "ему́",
+         "Напиши́ {ему́}."
+        ],
+        [
+         "она́",
+         "её",
+         "ей",
+         "Я пишу́ {ей} ка́ждый день."
+        ],
+        [
+         "мы",
+         "нас",
+         "нам",
+         "Помоги́те {нам}!"
+        ],
+        [
+         "вы",
+         "вас",
+         "вам",
+         "{Вам} помо́чь?"
+        ],
+        [
+         "они́",
+         "их",
+         "им",
+         "Я {им} всё сказа́л."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Вам помо́чь? (Yordam beraymi?) tayyor savol: do'konda va ishda har kuni eshitasiz, o'zingiz ham ayting. Do'stga: Тебе́ помо́чь?"
+     },
+     {
+      "daftar": "Кому́? → мне, тебе́, ему́, ей, нам, вам, им | вас = sizni, вам = sizga"
+     }
+    ]
+   },
+   {
+    "title": "Akamga, opamga: -у va -е",
+    "blocks": [
+     {
+      "p": "So'zning oxiriga qarang. Undosh bilan tugasa, -у qo'shiladi. -а yoki -я bilan tugasa, o'rniga -е keladi. Erkak yoki ayolligi emas, oxirgi harfi muhim: па́па ham па́пе, Са́ша ham Са́ше bo'ladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Kimga",
+        "Misol"
+       ],
+       "rows": [
+        [
+         "брат",
+         "бра́т{у}",
+         "Я звоню́ бра́ту."
+        ],
+        [
+         "дире́ктор",
+         "дире́ктор{у}",
+         "О́льга пи́шет дире́ктору."
+        ],
+        [
+         "учи́тель",
+         "учи́тел{ю}",
+         "Я позвони́л учи́телю."
+        ],
+        [
+         "ма́ма",
+         "ма́м{е}",
+         "Я помога́ю ма́ме."
+        ],
+        [
+         "сестра́",
+         "сестр{е́}",
+         "Напиши́ сестре́."
+        ],
+        [
+         "О́льга",
+         "О́льг{е}",
+         "Скажи́те О́льге."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Uch so'zni tayyor yodlang: роди́телям (ota-onamga), друзья́м (do'stlarimga), де́тям (bolalarga). “Mening” ko'pincha aytilmaydi: Я звоню́ бра́ту o'zi “akamga” degani."
+     },
+     {
+      "daftar": "брат → бра́т{у} | сестра́ → сестр{е́} | учи́тель → учи́тел{ю}"
+     }
+    ]
+   },
+   {
+    "title": "Qaysi ishlar “kimga” so'raydi",
+    "blocks": [
+     {
+      "p": "Bu yerda o'zbekcha “-ga” yordam beradi: akamga yozaman, onamga yordam beraman. Ruschada ham xuddi shu fe'llar кому́ so'raydi. Помога́ть bilan eng ko'p adashiladi: ма́му emas, ма́ме."
+     },
+     {
+      "table": {
+       "head": [
+        "Fe'l",
+        "Misol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "звони́ть",
+         "Я ча́сто звоню́ роди́телям.",
+         "Ota-onamga tez-tez qo'ng'iroq qilaman."
+        ],
+        [
+         "писа́ть",
+         "Кому́ вы пи́шете?",
+         "Kimga yozyapsiz?"
+        ],
+        [
+         "говори́ть, сказа́ть",
+         "Не говори́ ему́!",
+         "Unga aytma!"
+        ],
+        [
+         "помога́ть",
+         "Тиму́р помога́ет мне.",
+         "Timur menga yordam beradi."
+        ],
+        [
+         "расска́зывать",
+         "Я расска́зываю ма́ме всё.",
+         "Onamga hammasini aytib beraman."
+        ],
+        [
+         "показа́ть",
+         "Покажи́те мне план.",
+         "Menga rejani ko'rsating."
+        ],
+        [
+         "дать",
+         "Да́йте мне ру́чку, пожа́луйста.",
+         "Menga ruchka bering, iltimos."
+        ],
+        [
+         "подари́ть",
+         "Что ты пода́ришь дру́гу?",
+         "Do'stingga nima sovg'a qilasan?"
+        ]
+       ]
+      }
+     },
+     {
+      "daftar": "звоню́, пишу́, говорю́, помога́ю + кому́? | помога́ю ма́м{е}"
+     }
+    ]
+   },
+   {
+    "title": "Ikki xil -у: кни́гу va бра́ту",
+    "blocks": [
+     {
+      "p": "-у qo'shimchasi sizga tanish: чита́ю кни́гу. U yerda -у “nimani?” degani, chunki so'z -а bilan tugaydi. Бра́ту dagi -у esa “kimga?” degani, chunki брат undosh bilan tugaydi. So'zning asl shaklini eslasangiz, adashmaysiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Asli",
+        "Nimani? Kimni?",
+        "Kimga?"
+       ],
+       "rows": [
+        [
+         "кни́га",
+         "Я чита́ю кни́г{у}.",
+         "-"
+        ],
+        [
+         "сестра́",
+         "Я жду сестр{у́}.",
+         "Я звоню́ сестр{е́}."
+        ],
+        [
+         "брат",
+         "Я жду бра́т{а}.",
+         "Я звоню́ бра́т{у}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bitta gapda ikkalasi ham bo'lishi mumkin: Я подари́л сестре́ кни́гу (opamga kitob sovg'a qildim). Odatda avval kimga, keyin nimani."
+     },
+     {
+      "daftar": "сестра́: жду сестр{у́}, звоню́ сестр{е́} | брат: жду бра́т{а}, звоню́ бра́т{у}"
+     }
+    ]
+   },
+   {
+    "title": "Мне хо́лодно, мне ну́жно, мне 25 лет",
+    "blocks": [
+     {
+      "p": "Bu gaplarning ko'pini tayyor yodlagansiz. Qoidasi bitta: siz biror ish qilmayapsiz, holat sizga “kelgan”. Shuning uchun я emas, мне. Xuddi “menga sovuq”, “menga kerak” kabi."
+     },
+     {
+      "table": {
+       "head": [
+        "Nima haqida",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "yosh",
+         "{Мне} 25 лет.",
+         "25 yoshdaman."
+        ],
+        [
+         "kerak",
+         "{Мне} ну́жно позвони́ть.",
+         "Qo'ng'iroq qilishim kerak."
+        ],
+        [
+         "vaqt",
+         "{Мне} пора́.",
+         "Ketishim kerak."
+        ],
+        [
+         "yoqadi",
+         "{Мне} нра́вится э́тот го́род.",
+         "Menga bu shahar yoqadi."
+        ],
+        [
+         "sezgi",
+         "{Мне} хо́лодно. {Мне} жа́рко.",
+         "Sovqotyapman. Isib ketyapman."
+        ],
+        [
+         "kayfiyat",
+         "{Мне} ску́чно.",
+         "Zerikyapman."
+        ],
+        [
+         "qulaylik",
+         "{Вам} удо́бно в три?",
+         "Soat uchda sizga qulaymi?"
+        ],
+        [
+         "farqi yo'q",
+         "{Мне} всё равно́.",
+         "Menga baribir."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Boshqa odam haqida ham shunday: Бра́ту 30 лет. Ма́ме нра́вится чай. Kecha haqida бы́ло qo'shiladi: Мне бы́ло ску́чно. Я faqat o'zingiz qiladigan yoki xohlaydigan ishda: я рабо́таю, я хочу́, я люблю́."
+     },
+     {
+      "daftar": "мне + 25 лет, ну́жно, пора́, нра́вится, хо́лодно, ску́чно, удо́бно"
+     }
+    ]
+   },
+   {
+    "title": "Odamning oldiga: к",
+    "blocks": [
+     {
+      "p": "К врачу́ va к дру́гу ni 7.1-darsda yodlagansiz. Endi istalgan odamni qo'ya olasiz: к + kimga. К faqat borganda yoki kelganda kerak. Qo'ng'iroqda yo'l yurilmaydi, shuning uchun к ham yo'q: звоню́ бра́ту."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "За́втра я е́ду [к] ма́ме.",
+         "Ertaga onamnikiga boraman."
+        ],
+        [
+         "Мне ну́жно [к] дире́ктору.",
+         "Direktorning oldiga kirishim kerak."
+        ],
+        [
+         "Приходи́те [к] нам!",
+         "Biznikiga keling!"
+        ],
+        [
+         "Приходи́ [ко] мне!",
+         "Menikiga kel! (ты)"
+        ],
+        [
+         "Я иду́ [к] нему́.",
+         "Uning oldiga ketyapman. (erkak)"
+        ],
+        [
+         "Вчера́ мы бы́ли у О́льги.",
+         "Kecha Olganikida edik."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Oxirgi qatorga qarang: “-nikiga” к bilan, “-nikida” esa у bilan. К dan keyin ему́, ей, им oldiga н qo'shiladi: к нему́, к ней, к ним."
+     },
+     {
+      "daftar": "звоню́ бра́ту (к siz) | иду́ [к] бра́ту | [ко] мне, [к] вам, [к] нему́, [к] ней"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Вы позвони́ли клие́нту?",
+        "uz": "Mijozga qo'ng'iroq qildingizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ещё нет. Я позвоню́ ему́ че́рез час.",
+        "uz": "Hali yo'q. Unga bir soatdan keyin qo'ng'iroq qilaman."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Хорошо́. А кому́ вы сейча́с пи́шете?",
+        "uz": "Yaxshi. Hozir kimga yozyapsiz?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Дире́ктору. Мне ну́жно отпра́вить ему́ отчёт.",
+        "uz": "Direktorga. Unga hisobot jo'natishim kerak."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Вам помо́чь?",
+        "uz": "Yordam beraymi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, спаси́бо! Покажи́те мне, пожа́луйста, но́вый план.",
+        "uz": "Ha, rahmat! Menga yangi rejani ko'rsating, iltimos."
+       }
+      ],
+      "title": "Ofisda, Olga bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Что де́лаешь?",
+        "uz": "Salom! Nima qilyapsan?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Помога́ю ма́ме. Мы гото́вим плов.",
+        "uz": "Salom! Onamga yordam beryapman. Osh qilyapmiz."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А мне ску́чно.",
+        "uz": "Men esa zerikyapman."
+       },
+       {
+        "who": "Siz",
+        "ru": "Приходи́ к нам!",
+        "uz": "Biznikiga kel!"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "С удово́льствием! Во ско́лько?",
+        "uz": "Jonim bilan! Soat nechada?"
+       },
+       {
+        "who": "Siz",
+        "ru": "В семь. И позвони́ Тиму́ру, пожа́луйста.",
+        "uz": "Yettida. Timurga ham qo'ng'iroq qil, iltimos."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Хорошо́, я ему́ позвоню́.",
+        "uz": "Yaxshi, unga qo'ng'iroq qilaman."
+       }
+      ],
+      "title": "Telefonda, Sasha bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Каки́е краси́вые цветы́! Кому́?",
+        "uz": "Gullar chiroyli ekan! Kimga?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Сестре́. У неё сего́дня день рожде́ния.",
+        "uz": "Singlimga. Bugun tug'ilgan kuni."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Отли́чно! А ско́лько ей лет?",
+        "uz": "Zo'r! Necha yoshga to'ldi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ей два́дцать лет. Я сейча́с е́ду к ней.",
+        "uz": "Yigirmaga. Hozir uning oldiga ketyapman."
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Тебе́ не хо́лодно без ку́ртки?",
+        "uz": "Kurtkasiz sovqotmayapsanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Немно́го хо́лодно. Мне пора́, пока́!",
+        "uz": "Sal sovuq. Ketishim kerak, xayr!"
+       }
+      ],
+      "title": "Ko'chada, Timur bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini uch marta ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я звоню́ бра́та.",
+         "Я звоню́ бра́ту.",
+         "“akamni” emas, “akamga”"
+        ],
+        [
+         "Я помога́ю ма́му.",
+         "Я помога́ю ма́ме.",
+         "“onamga” yordam: -а o'rniga -е"
+        ],
+        [
+         "Я звоню́ к бра́ту.",
+         "Я звоню́ бра́ту.",
+         "к faqat borish va kelishda"
+        ],
+        [
+         "Скажи́те меня́, пожа́луйста.",
+         "Скажи́те мне, пожа́луйста.",
+         "меня́ = meni, мне = menga"
+        ],
+        [
+         "Я ну́жно идти́.",
+         "Мне ну́жно идти́.",
+         "kerak “menga”"
+        ],
+        [
+         "Я хо́лодно.",
+         "Мне хо́лодно.",
+         "sovuq “menga” seziladi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Menga, sizga, ularga",
+  "Kimga nima qilaman",
+  "Menga qanday"
+ ],
+ "words": [
+  {
+   "ru": "кому́",
+   "uz": "kimga",
+   "g": "-",
+   "form": "кто → кому́",
+   "set": 1,
+   "ex": {
+    "ru": "Кому́ вы звони́те?",
+    "uz": "Kimga qo'ng'iroq qilyapsiz?"
+   }
+  },
+  {
+   "ru": "мне",
+   "uz": "menga",
+   "g": "-",
+   "form": "я → мне",
+   "set": 1,
+   "ex": {
+    "ru": "Позвони́те мне за́втра.",
+    "uz": "Menga ertaga qo'ng'iroq qiling."
+   }
+  },
+  {
+   "ru": "тебе́",
+   "uz": "senga",
+   "g": "-",
+   "form": "ты → тебе́",
+   "set": 1,
+   "ex": {
+    "ru": "Я тебе́ напишу́.",
+    "uz": "Senga yozaman."
+   }
+  },
+  {
+   "ru": "ему́",
+   "uz": "unga (erkak)",
+   "g": "-",
+   "form": "он → ему́",
+   "set": 1,
+   "ex": {
+    "ru": "Скажи́ ему́, пожа́луйста.",
+    "uz": "Unga ayt, iltimos."
+   }
+  },
+  {
+   "ru": "ей",
+   "uz": "unga (ayol)",
+   "g": "-",
+   "form": "она́ → ей",
+   "set": 1,
+   "ex": {
+    "ru": "Я ей уже́ позвони́л.",
+    "uz": "Unga allaqachon qo'ng'iroq qildim."
+   }
+  },
+  {
+   "ru": "нам",
+   "uz": "bizga",
+   "g": "-",
+   "form": "мы → нам",
+   "set": 1,
+   "ex": {
+    "ru": "Нам ну́жно рабо́тать.",
+    "uz": "Ishlashimiz kerak."
+   }
+  },
+  {
+   "ru": "вам",
+   "uz": "sizga",
+   "g": "-",
+   "form": "вы → вам",
+   "set": 1,
+   "ex": {
+    "ru": "Вам помо́чь?",
+    "uz": "Yordam beraymi?"
+   }
+  },
+  {
+   "ru": "им",
+   "uz": "ularga",
+   "g": "-",
+   "form": "они́ → им",
+   "set": 1,
+   "ex": {
+    "ru": "Я им ча́сто пишу́.",
+    "uz": "Ularga tez-tez yozaman."
+   }
+  },
+  {
+   "ru": "помога́ть",
+   "uz": "yordam bermoq",
+   "g": "v",
+   "form": "я помога́{ю}, ты помога́{ешь} + кому́?",
+   "set": 2,
+   "ex": {
+    "ru": "Я помога́ю бра́ту.",
+    "uz": "Akamga yordam beryapman."
+   }
+  },
+  {
+   "ru": "расска́зывать",
+   "uz": "aytib bermoq",
+   "g": "v",
+   "form": "я расска́зыва{ю}, ты расска́зыва{ешь}",
+   "set": 2,
+   "ex": {
+    "ru": "Он расска́зывает нам но́вости.",
+    "uz": "U bizga yangiliklarni aytib beradi."
+   }
+  },
+  {
+   "ru": "подари́ть",
+   "uz": "sovg'a qilmoq",
+   "g": "v",
+   "form": "я подар{ю́}, ты пода́р{ишь}",
+   "set": 2,
+   "ex": {
+    "ru": "Я подарю́ ей кни́гу.",
+    "uz": "Unga kitob sovg'a qilaman."
+   }
+  },
+  {
+   "ru": "цветы́",
+   "uz": "gullar",
+   "g": "pl",
+   "form": "faqat ko'plikda yodlang",
+   "set": 2,
+   "ex": {
+    "ru": "Я купи́л ма́ме цветы́.",
+    "uz": "Onamga gul sotib oldim."
+   }
+  },
+  {
+   "ru": "сообще́ние",
+   "uz": "xabar, SMS",
+   "g": "n",
+   "form": "ko'plik: сообще́ни{я}",
+   "set": 2,
+   "ex": {
+    "ru": "Я пишу́ сестре́ сообще́ние.",
+    "uz": "Opamga xabar yozyapman."
+   }
+  },
+  {
+   "ru": "ко мне",
+   "uz": "menikiga, oldimga",
+   "g": "-",
+   "form": "к + мне → ко мне",
+   "set": 2,
+   "ex": {
+    "ru": "Приходи́ ко мне ве́чером!",
+    "uz": "Kechqurun menikiga kel!"
+   }
+  },
+  {
+   "ru": "к нам",
+   "uz": "biznikiga, oldimizga",
+   "g": "-",
+   "form": "к + нам",
+   "set": 2,
+   "ex": {
+    "ru": "Приходи́те к нам в суббо́ту!",
+    "uz": "Shanba kuni biznikiga keling!"
+   }
+  },
+  {
+   "ru": "хо́лодно",
+   "uz": "sovuq",
+   "g": "-",
+   "form": "мне хо́лодно",
+   "set": 3,
+   "ex": {
+    "ru": "Вам не хо́лодно?",
+    "uz": "Sovqotmayapsizmi?"
+   }
+  },
+  {
+   "ru": "жа́рко",
+   "uz": "issiq",
+   "g": "-",
+   "form": "мне жа́рко",
+   "set": 3,
+   "ex": {
+    "ru": "Мне жа́рко, откро́йте окно́.",
+    "uz": "Isib ketyapman, derazani oching."
+   }
+  },
+  {
+   "ru": "интере́сно",
+   "uz": "qiziq",
+   "g": "-",
+   "form": "мне интере́сно",
+   "set": 3,
+   "ex": {
+    "ru": "Мне о́чень интере́сно!",
+    "uz": "Menga juda qiziq!"
+   }
+  },
+  {
+   "ru": "удо́бно",
+   "uz": "qulay",
+   "g": "-",
+   "form": "мне удо́бно",
+   "set": 3,
+   "ex": {
+    "ru": "Мне удо́бно в пять часо́в.",
+    "uz": "Menga soat besh qulay."
+   }
+  },
+  {
+   "ru": "всё равно́",
+   "uz": "baribir, farqi yo'q",
+   "g": "-",
+   "form": "мне всё равно́",
+   "set": 3,
+   "ex": {
+    "ru": "Чай и́ли ко́фе? Мне всё равно́.",
+    "uz": "Choymi, qahvami? Menga baribir."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Kimga?",
+   "desc": "Bo'sh joyga mos javobni tanlang.",
+   "items": [
+    {
+     "q": "Я звоню́ ___ ка́ждый день.",
+     "opts": [
+      "бра́та",
+      "бра́ту",
+      "брат"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "Kimga? Брат → бра́ту."
+    },
+    {
+     "q": "Я помога́ю ___.",
+     "opts": [
+      "ма́му",
+      "ма́ма",
+      "ма́ме"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Помога́ю кому́? Ма́ма → ма́ме."
+    },
+    {
+     "q": "Скажи́те ___, пожа́луйста, где банк?",
+     "opts": [
+      "мне",
+      "меня́",
+      "я"
+     ],
+     "a": 0,
+     "th": 0,
+     "why": "“Menga ayting”: мне. Меня́ = meni."
+    },
+    {
+     "q": "___ хо́лодно. Мо́жно закры́ть окно́?",
+     "opts": [
+      "Я",
+      "Меня́",
+      "Мне"
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Sovuq “menga”: Мне хо́лодно."
+    },
+    {
+     "q": "Сейча́с я звоню́ ___.",
+     "opts": [
+      "к бра́ту",
+      "бра́ту",
+      "бра́та"
+     ],
+     "a": 1,
+     "th": 5,
+     "why": "Qo'ng'iroqda к kerak emas."
+    },
+    {
+     "q": "Я чита́ю ___.",
+     "opts": [
+      "кни́ге",
+      "кни́га",
+      "кни́гу"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Nimani? Кни́га → кни́гу."
+    },
+    {
+     "q": "За́втра я иду́ ___.",
+     "opts": [
+      "к врачу́",
+      "врачу́",
+      "врача́"
+     ],
+     "a": 0,
+     "th": 5,
+     "why": "Odamning oldiga borganda: к + kimga."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Qo'shimchani yozing.",
+   "items": [
+    {
+     "q": "Я пишу́ О́льг___.",
+     "uz": "Olgaga yozyapman.",
+     "a": "е",
+     "full": "Я пишу́ О́льге.",
+     "th": 1,
+     "why": "О́льга -а bilan tugaydi: О́льге."
+    },
+    {
+     "q": "О́льга звони́т дире́ктор___.",
+     "uz": "Olga direktorga qo'ng'iroq qilyapti.",
+     "a": "у",
+     "full": "О́льга звони́т дире́ктору.",
+     "th": 1,
+     "why": "Undoshdan keyin -у."
+    },
+    {
+     "q": "Мы помога́ем ба́бушк___.",
+     "uz": "Biz buvimizga yordam beramiz.",
+     "a": "е",
+     "full": "Мы помога́ем ба́бушке.",
+     "th": 2,
+     "why": "Помога́ть кому́? Ба́бушка → ба́бушке."
+    },
+    {
+     "q": "Я подари́л сестре́ кни́г___.",
+     "uz": "Opamga bitta kitob sovg'a qildim.",
+     "a": "у",
+     "full": "Я подари́л сестре́ кни́гу.",
+     "th": 3,
+     "why": "Kimga: сестре́. Nimani: кни́гу."
+    },
+    {
+     "q": "Я жду бра́т___.",
+     "uz": "Akamni kutyapman.",
+     "a": "а",
+     "full": "Я жду бра́та.",
+     "th": 3,
+     "why": "Bu yerda “kimni?”: бра́та. “Kimga” bo'lsa, бра́ту."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan bosing. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Akamga qo'ng'iroq qilyapman.",
+     "a": "Я звоню́ бра́ту.",
+     "alt": [
+      "Звоню́ бра́ту.",
+      "Я бра́ту звоню́.",
+      "Бра́ту звоню́."
+     ],
+     "extra": [
+      "к"
+     ],
+     "th": 5,
+     "why": "Звоню́ dan keyin к qo'yilmaydi."
+    },
+    {
+     "uz": "Menga yordam bering, iltimos.",
+     "a": "Помоги́те мне, пожа́луйста.",
+     "alt": [
+      "Пожа́луйста, помоги́те мне.",
+      "Помоги́те, пожа́луйста, мне.",
+      "Мне помоги́те, пожа́луйста."
+     ],
+     "extra": [
+      "меня́"
+     ],
+     "th": 2,
+     "why": "Помога́ть “kimga” so'raydi: мне."
+    },
+    {
+     "uz": "Ertaga shifokorga boraman.",
+     "a": "За́втра я иду́ к врачу́.",
+     "alt": [
+      "Я за́втра иду́ к врачу́.",
+      "Я иду́ за́втра к врачу́.",
+      "Я иду́ к врачу́ за́втра.",
+      "За́втра иду́ к врачу́.",
+      "Иду́ за́втра к врачу́.",
+      "К врачу́ я иду́ за́втра."
+     ],
+     "extra": [
+      "врача́"
+     ],
+     "th": 5,
+     "why": "К dan keyin “kimga” shakli: врачу́."
+    },
+    {
+     "uz": "Akam o'ttiz yoshda.",
+     "a": "Бра́ту три́дцать лет.",
+     "alt": [],
+     "extra": [
+      "брат"
+     ],
+     "th": 4,
+     "why": "Yosh kimga: Бра́ту 30 лет."
+    },
+    {
+     "uz": "Direktorga hisobotni ko'rsatishim kerak.",
+     "a": "Мне ну́жно показа́ть дире́ктору отчёт.",
+     "alt": [
+      "Мне ну́жно показа́ть отчёт дире́ктору.",
+      "Мне ну́жно дире́ктору показа́ть отчёт.",
+      "Мне дире́ктору ну́жно показа́ть отчёт.",
+      "Дире́ктору мне ну́жно показа́ть отчёт.",
+      "Ну́жно показа́ть дире́ктору отчёт.",
+      "Ну́жно показа́ть отчёт дире́ктору."
+     ],
+     "extra": [
+      "я"
+     ],
+     "th": 4,
+     "why": "Kerak “menga”: мне. Kimga ko'rsatish: дире́ктору."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "uz": "Kimga qo'ng'iroq qilyapsiz?",
+     "a": "Кому́ вы звони́те?",
+     "alt": [],
+     "th": 0,
+     "why": "Кому́? = kimga?"
+    },
+    {
+     "uz": "Soat uchda sizga qulaymi?",
+     "a": "Вам удо́бно в три часа́?",
+     "alt": [],
+     "th": 4,
+     "why": "Uchrashuv vaqtini shunday so'raydilar."
+    },
+    {
+     "uz": "Shanba kuni biznikiga keling!",
+     "a": "Приходи́те к нам в суббо́ту!",
+     "alt": [],
+     "th": 5,
+     "why": "К нам = biznikiga."
+    },
+    {
+     "uz": "U uyda zerikyapti. (erkak)",
+     "a": "Ему́ ску́чно до́ма.",
+     "alt": [],
+     "th": 4,
+     "why": "Он emas, ему́."
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Onamga yordam beryapman.",
+     "a": "Я помога́ю ма́ме.",
+     "alt": [
+      "Помога́ю ма́ме.",
+      "Я ма́ме помога́ю.",
+      "Я сейча́с помога́ю ма́ме.",
+      "Сейча́с я помога́ю ма́ме.",
+      "Я помога́ю мое́й ма́ме.",
+      "Я помога́ю свое́й ма́ме.",
+      "Помога́ю свое́й ма́ме."
+     ],
+     "th": 2,
+     "why": "Помога́ю кому́? Ма́ме."
+    },
+    {
+     "uz": "Sovqotyapman.",
+     "a": "Мне хо́лодно.",
+     "alt": [
+      "Мне сейча́с хо́лодно.",
+      "Сейча́с мне хо́лодно.",
+      "Я замерза́ю.",
+      "Я замёрз.",
+      "Я замёрзла."
+     ],
+     "th": 4,
+     "why": "Мне хо́лодно. Я замёрз (ayol: замёрзла) ham aytiladi."
+    },
+    {
+     "uz": "Yordam beraymi? (siz)",
+     "a": "Вам помо́чь?",
+     "alt": [
+      "Помо́чь вам?",
+      "Мо́жно вам помо́чь?",
+      "Вам ну́жно помо́чь?",
+      "Я могу́ вам помо́чь?",
+      "Могу́ я вам помо́чь?",
+      "Могу́ вам помо́чь?",
+      "Дава́йте я вам помогу́.",
+      "Вам ну́жна по́мощь?"
+     ],
+     "th": 0,
+     "why": "Eng qisqasi: Вам помо́чь?"
+    },
+    {
+     "uz": "Kimga yozyapsan?",
+     "a": "Кому́ ты пи́шешь?",
+     "alt": [
+      "Кому́ пи́шешь?",
+      "Ты кому́ пи́шешь?",
+      "Кому́ ты сейча́с пи́шешь?",
+      "А кому́ ты пи́шешь?"
+     ],
+     "th": 0,
+     "why": "Kimga? = Кому́?"
+    },
+    {
+     "uz": "Opamga gul sotib oldim.",
+     "a": "Я купи́л сестре́ цветы́.",
+     "alt": [
+      "Я купи́ла сестре́ цветы́.",
+      "Купи́л сестре́ цветы́.",
+      "Купи́ла сестре́ цветы́.",
+      "Я купи́л цветы́ сестре́.",
+      "Я купи́ла цветы́ сестре́.",
+      "Я сестре́ купи́л цветы́.",
+      "Я сестре́ купи́ла цветы́.",
+      "Сестре́ я купи́л цветы́.",
+      "Сестре́ я купи́ла цветы́.",
+      "Я купи́л цветы́ для сестры́.",
+      "Я купи́ла цветы́ для сестры́.",
+      "Я купи́л свое́й сестре́ цветы́.",
+      "Я купи́ла свое́й сестре́ цветы́.",
+      "Я купи́л мое́й сестре́ цветы́.",
+      "Я купи́ла мое́й сестре́ цветы́."
+     ],
+     "th": 3,
+     "why": "Ayol: купи́ла. Kimga: сестре́. Nimani: цветы́."
+    },
+    {
+     "uz": "Menga qo'ng'iroq qiling, iltimos.",
+     "a": "Позвони́те мне, пожа́луйста.",
+     "alt": [
+      "Пожа́луйста, позвони́те мне.",
+      "Позвони́те, пожа́луйста, мне.",
+      "Мне позвони́те, пожа́луйста.",
+      "Звони́те мне, пожа́луйста."
+     ],
+     "th": 0,
+     "why": "Menga = мне, к siz."
+    },
+    {
+     "uz": "Kechqurun do'stimnikiga boraman.",
+     "a": "Ве́чером я иду́ к дру́гу.",
+     "alt": [
+      "Я ве́чером иду́ к дру́гу.",
+      "Я иду́ ве́чером к дру́гу.",
+      "Я иду́ к дру́гу ве́чером.",
+      "Ве́чером иду́ к дру́гу.",
+      "Ве́чером я пойду́ к дру́гу.",
+      "Я ве́чером пойду́ к дру́гу.",
+      "Я пойду́ ве́чером к дру́гу.",
+      "Я пойду́ к дру́гу ве́чером.",
+      "Ве́чером пойду́ к дру́гу.",
+      "Ве́чером я е́ду к дру́гу.",
+      "Я ве́чером е́ду к дру́гу.",
+      "Ве́чером я пое́ду к дру́гу.",
+      "Я ве́чером пое́ду к дру́гу.",
+      "Ве́чером я иду́ к подру́ге.",
+      "Ве́чером я пойду́ к подру́ге."
+     ],
+     "th": 5,
+     "why": "Odamnikiga: к + kimga. Transportda: е́ду."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Я звоню́.",
+     "uz": "Qo'ng'iroq qilaman.",
+     "add": "nima qilasiz?",
+     "alt": [
+      "Звоню́."
+     ]
+    },
+    {
+     "ru": "Я звоню́ ма́ме.",
+     "uz": "Onamga qo'ng'iroq qilaman.",
+     "add": "kimga?",
+     "alt": [
+      "Звоню́ ма́ме.",
+      "Я ма́ме звоню́."
+     ]
+    },
+    {
+     "ru": "Я звоню́ ма́ме ка́ждый день.",
+     "uz": "Onamga har kuni qo'ng'iroq qilaman.",
+     "add": "qanchalik tez-tez?",
+     "alt": [
+      "Я ка́ждый день звоню́ ма́ме.",
+      "Ка́ждый день я звоню́ ма́ме.",
+      "Звоню́ ма́ме ка́ждый день."
+     ]
+    },
+    {
+     "ru": "Я звоню́ ма́ме ка́ждый день и расска́зываю ей всё.",
+     "uz": "Onamga har kuni qo'ng'iroq qilaman va unga hammasini aytib beraman.",
+     "add": "yana nima qilasiz? (unga)",
+     "alt": [
+      "Я ка́ждый день звоню́ ма́ме и расска́зываю ей всё.",
+      "Ка́ждый день я звоню́ ма́ме и расска́зываю ей всё.",
+      "Я звоню́ ма́ме ка́ждый день и всё ей расска́зываю.",
+      "Я ка́ждый день звоню́ ма́ме и всё ей расска́зываю.",
+      "Я звоню́ ма́ме ка́ждый день и ей всё расска́зываю."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Мне ну́жно идти́.",
+     "uz": "Borishim kerak.",
+     "add": "nima kerak?",
+     "alt": [
+      "Мне на́до идти́."
+     ]
+    },
+    {
+     "ru": "Мне ну́жно идти́ к врачу́.",
+     "uz": "Shifokorga borishim kerak.",
+     "add": "kimning oldiga?",
+     "alt": [
+      "Мне на́до идти́ к врачу́.",
+      "Мне ну́жно к врачу́.",
+      "Мне на́до к врачу́."
+     ]
+    },
+    {
+     "ru": "За́втра мне ну́жно идти́ к врачу́.",
+     "uz": "Ertaga shifokorga borishim kerak.",
+     "add": "qachon?",
+     "alt": [
+      "Мне за́втра ну́жно идти́ к врачу́.",
+      "Мне ну́жно за́втра идти́ к врачу́.",
+      "Мне ну́жно идти́ к врачу́ за́втра.",
+      "За́втра мне на́до идти́ к врачу́.",
+      "Мне за́втра на́до идти́ к врачу́.",
+      "За́втра мне ну́жно к врачу́.",
+      "За́втра мне на́до к врачу́."
+     ]
+    },
+    {
+     "ru": "За́втра мне ну́жно идти́ к врачу́, я напишу́ дире́ктору.",
+     "uz": "Ertaga shifokorga borishim kerak, direktorga yozib qo'yaman.",
+     "add": "kimga yozib qo'yasiz?",
+     "alt": [
+      "Мне за́втра ну́жно идти́ к врачу́, я напишу́ дире́ктору.",
+      "За́втра мне на́до идти́ к врачу́, я напишу́ дире́ктору.",
+      "За́втра мне ну́жно к врачу́, я напишу́ дире́ктору.",
+      "За́втра мне на́до к врачу́, я напишу́ дире́ктору.",
+      "За́втра мне ну́жно идти́ к врачу́, и я напишу́ дире́ктору."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Кому́ вы ча́сто звони́те?",
+   "uz": "Kimga tez-tez qo'ng'iroq qilasiz?",
+   "frame": "Я ча́сто звоню́ ___.",
+   "hints": [
+    "ма́ме",
+    "бра́ту",
+    "жене́",
+    "му́жу",
+    "сестре́ и дру́гу"
+   ],
+   "must": [
+    "звоню"
+   ]
+  },
+  {
+   "ask": "Ско́лько вам лет?",
+   "uz": "Yoshingiz nechada? O'z yoshingizni ayting.",
+   "frame": "Мне ___.",
+   "hints": [
+    "два́дцать пять лет",
+    "три́дцать два го́да",
+    "со́рок оди́н год"
+   ],
+   "must": [
+    "мне"
+   ]
+  },
+  {
+   "ask": "Вам сейча́с хо́лодно и́ли жа́рко?",
+   "uz": "Hozir sovqotyapsizmi yoki isib ketyapsizmi?",
+   "frame": "Мне сейча́с ___.",
+   "hints": [
+    "хо́лодно",
+    "жа́рко",
+    "хорошо́",
+    "немно́го хо́лодно"
+   ],
+   "must": [
+    "мне"
+   ]
+  },
+  {
+   "ask": "Что вам ну́жно сде́лать за́втра?",
+   "uz": "Ertaga nima qilishingiz kerak?",
+   "frame": "За́втра мне ну́жно ___.",
+   "hints": [
+    "позвони́ть дире́ктору",
+    "помо́чь ма́ме",
+    "идти́ к врачу́",
+    "написа́ть клие́нту"
+   ],
+   "must": [
+    "мне",
+    "нужно"
+   ]
+  },
+  {
+   "ask": "Что вы пода́рите дру́гу на день рожде́ния?",
+   "uz": "Do'stingizning tug'ilgan kuniga nima sovg'a qilasiz?",
+   "frame": "Я подарю́ ему́ ___.",
+   "hints": [
+    "кни́гу",
+    "хоро́шие часы́",
+    "но́вую су́мку",
+    "телефо́н"
+   ],
+   "must": [
+    "подарю"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofisdasiz, ish ko'p. Hamkasbingiz Olga yoningizga keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! Вам помо́чь?",
+     "botUz": "Xayrli kun! Yordam beraymi?",
+     "task": "Ha deng va hisobotni ko'rsatishini so'rang.",
+     "a": "Да, спаси́бо. Покажи́те мне отчёт, пожа́луйста.",
+     "alt": [
+      "Да, покажи́те мне отчёт.",
+      "Да, пожа́луйста. Покажи́те мне отчёт.",
+      "Да, покажи́те мне, пожа́луйста, отчёт.",
+      "Покажи́те мне отчёт, пожа́луйста.",
+      "Покажи́те, пожа́луйста, отчёт.",
+      "Да, покажи́те отчёт.",
+      "До́брый день! Да, покажи́те мне отчёт, пожа́луйста.",
+      "Да, мо́жно посмотре́ть отчёт?",
+      "Да, вы мо́жете показа́ть мне отчёт?",
+      "Да, да́йте мне отчёт, пожа́луйста.",
+      "Да, отчёт, пожа́луйста."
+     ],
+     "keys": [
+      "отчет"
+     ]
+    },
+    {
+     "bot": "Вот он. А кому́ вы пи́шете?",
+     "botUz": "Mana u. Kimga yozyapsiz?",
+     "task": "Direktorga yozayotganingizni ayting.",
+     "a": "Я пишу́ дире́ктору.",
+     "alt": [
+      "Дире́ктору.",
+      "Пишу́ дире́ктору.",
+      "Я сейча́с пишу́ дире́ктору.",
+      "Дире́ктору пишу́.",
+      "Я пишу́ дире́ктору письмо́.",
+      "Я пишу́ письмо́ дире́ктору.",
+      "Пишу́ письмо́ дире́ктору.",
+      "Я пишу́ дире́ктору сообще́ние.",
+      "На́шему дире́ктору."
+     ],
+     "keys": [
+      "директору"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А вам здесь не хо́лодно?",
+     "botUz": "Tushunarli. Bu yerda sovqotmayapsizmi?",
+     "task": "Sovqotayotganingizni ayting va derazani yopishini so'rang.",
+     "a": "Мне хо́лодно. Закро́йте, пожа́луйста, окно́.",
+     "alt": [
+      "Да, мне хо́лодно. Закро́йте, пожа́луйста, окно́.",
+      "Мне хо́лодно. Закро́йте окно́, пожа́луйста.",
+      "Да, хо́лодно. Закро́йте окно́, пожа́луйста.",
+      "Хо́лодно. Закро́йте окно́.",
+      "Мне хо́лодно. Мо́жно закры́ть окно́?",
+      "Да, хо́лодно. Мо́жно закры́ть окно́?",
+      "Немно́го хо́лодно. Закро́йте, пожа́луйста, окно́.",
+      "Закро́йте окно́, пожа́луйста.",
+      "Мо́жно закры́ть окно́?",
+      "Хо́лодно. Вы мо́жете закры́ть окно́?"
+     ],
+     "keys": [
+      "окно"
+     ]
+    },
+    {
+     "bot": "Коне́чно. Вы уже́ позвони́ли клие́нту?",
+     "botUz": "Albatta. Mijozga qo'ng'iroq qilib bo'ldingizmi?",
+     "task": "Hali yo'q deng, unga bir soatdan keyin qo'ng'iroq qilasiz.",
+     "a": "Ещё нет. Я позвоню́ ему́ че́рез час.",
+     "alt": [
+      "Нет, я позвоню́ ему́ че́рез час.",
+      "Ещё нет. Позвоню́ ему́ че́рез час.",
+      "Ещё нет. Я ему́ позвоню́ че́рез час.",
+      "Нет ещё. Я позвоню́ ему́ че́рез час.",
+      "Ещё нет. Че́рез час я ему́ позвоню́.",
+      "Нет, позвоню́ че́рез час.",
+      "Позвоню́ ему́ че́рез час.",
+      "Нет, че́рез час.",
+      "Ещё нет, че́рез час.",
+      "Че́рез час.",
+      "Ещё не позвони́л. Позвоню́ че́рез час.",
+      "Ещё не позвони́ла. Позвоню́ че́рез час."
+     ],
+     "keys": [
+      "час"
+     ]
+    },
+    {
+     "bot": "Хорошо́. За́втра встре́ча в де́сять. Вам удо́бно?",
+     "botUz": "Yaxshi. Ertaga uchrashuv soat o'nda. Sizga qulaymi?",
+     "task": "Ha, qulay deb javob bering.",
+     "a": "Да, мне удо́бно.",
+     "alt": [
+      "Да, удо́бно.",
+      "Удо́бно.",
+      "Мне удо́бно.",
+      "Да, мне удо́бно, спаси́бо.",
+      "Да, о́чень удо́бно.",
+      "Да, в де́сять мне удо́бно.",
+      "Да, мне удо́бно в де́сять.",
+      "Да, коне́чно.",
+      "Коне́чно.",
+      "Да, хорошо́.",
+      "Хорошо́.",
+      "Да."
+     ],
+     "keys": [
+      "удобно|да|конечно|хорошо"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Что де́лаешь?",
+     "botUz": "Salom! Nima qilyapsan?",
+     "task": "Salom bering va akangizga yordam berayotganingizni ayting.",
+     "a": "Приве́т! Я помога́ю бра́ту.",
+     "alt": [
+      "Приве́т! Помога́ю бра́ту.",
+      "Я помога́ю бра́ту.",
+      "Помога́ю бра́ту.",
+      "Бра́ту помога́ю.",
+      "Приве́т, Са́ша! Я помога́ю бра́ту.",
+      "Приве́т, Са́ша! Помога́ю бра́ту.",
+      "Приве́т! Я сейча́с помога́ю бра́ту.",
+      "Приве́т! Сейча́с помога́ю бра́ту.",
+      "Приве́т! Я до́ма, помога́ю бра́ту.",
+      "Приве́т! Я помога́ю своему́ бра́ту."
+     ],
+     "keys": [
+      "помога",
+      "брат"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А мне до́ма ску́чно.",
+     "botUz": "Tushunarli. Men esa uyda zerikyapman.",
+     "task": "Uni uyingizga chaqiring (biznikiga).",
+     "a": "Приходи́ к нам!",
+     "alt": [
+      "Тогда́ приходи́ к нам!",
+      "Приходи́ ко мне!",
+      "Тогда́ приходи́ ко мне!",
+      "Приезжа́й к нам!",
+      "Приезжа́й ко мне!",
+      "Приходи́ к нам в го́сти!",
+      "Приходи́!",
+      "Приходи́ к нам ве́чером!",
+      "Приходи́ к нам сего́дня!",
+      "Ты мо́жешь прийти́ к нам?",
+      "Приходи́ к нам, пожа́луйста!"
+     ],
+     "keys": [
+      "приход|приезж|прийти"
+     ]
+    },
+    {
+     "bot": "С удово́льствием! А во ско́лько?",
+     "botUz": "Jonim bilan! Soat nechada?",
+     "task": "Soat yettida deng.",
+     "a": "В семь.",
+     "alt": [
+      "В семь часо́в.",
+      "Приходи́ в семь.",
+      "Приходи́ в семь часо́в.",
+      "В семь ве́чера.",
+      "В семь часо́в ве́чера.",
+      "Мне удо́бно в семь.",
+      "Дава́й в семь.",
+      "В семь, хорошо́?"
+     ],
+     "keys": [
+      "семь"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А у меня́ вопро́с. Что подари́ть сестре́?",
+     "botUz": "Yaxshi. Menda bir savol bor. Singlimga nima sovg'a qilsam ekan?",
+     "task": "Unga nima yoqishini so'rang.",
+     "a": "А что ей нра́вится?",
+     "alt": [
+      "Что ей нра́вится?",
+      "А ей что нра́вится?",
+      "А что она́ лю́бит?",
+      "Что она́ лю́бит?",
+      "Что ей бо́льше нра́вится?",
+      "А что ей бо́льше всего́ нра́вится?",
+      "Что нра́вится сестре́?",
+      "А что лю́бит сестра́?"
+     ],
+     "keys": [
+      "нрав|любит"
+     ]
+    },
+    {
+     "bot": "Ей нра́вится чита́ть.",
+     "botUz": "Unga kitob o'qish yoqadi.",
+     "task": "Unga kitob sovg'a qilishni maslahat bering.",
+     "a": "Подари́ ей кни́гу.",
+     "alt": [
+      "Подари́ кни́гу.",
+      "Тогда́ подари́ ей кни́гу.",
+      "Подари́ ей хоро́шую кни́гу.",
+      "Подари́ ей интере́сную кни́гу.",
+      "Кни́гу!",
+      "Купи́ ей кни́гу.",
+      "Тогда́ кни́гу!",
+      "Мо́жно подари́ть ей кни́гу.",
+      "Мо́жно подари́ть кни́гу.",
+      "Ну́жно подари́ть кни́гу."
+     ],
+     "keys": [
+      "книг"
+     ]
+    },
+    {
+     "bot": "Хоро́шая иде́я! Спаси́бо!",
+     "botUz": "Yaxshi fikr! Rahmat!",
+     "task": "Javob bering va Timurga ham qo'ng'iroq qilishini so'rang.",
+     "a": "Не́ за что! Позвони́ Тиму́ру, пожа́луйста.",
+     "alt": [
+      "Пожа́луйста! Позвони́ Тиму́ру.",
+      "Не́ за что! И позвони́ Тиму́ру, пожа́луйста.",
+      "Позвони́ Тиму́ру, пожа́луйста.",
+      "Позвони́ Тиму́ру.",
+      "И позвони́ Тиму́ру.",
+      "Пожа́луйста! И Тиму́ру позвони́.",
+      "Не́ за что! Позвони́ и Тиму́ру.",
+      "Не́ за что! Ты мо́жешь позвони́ть Тиму́ру?",
+      "Позвони́ ещё Тиму́ру, пожа́луйста."
+     ],
+     "keys": [
+      "тимур",
+      "позвон"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Yaqinlaringiz va hamkasblaringiz haqida gapiring: kimga qo'ng'iroq qilasiz, kimga yordam berasiz, kimnikiga borasiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz va yoshingizni ayting",
+   "Kimga tez-tez qo'ng'iroq qilasiz va nima aytib berasiz?",
+   "Ishda kimga yordam berasiz, sizga kim yordam beradi?",
+   "Bugun nima qilishingiz kerak, kimnikiga borasiz?",
+   "Yaqin odamingizga nima yoqadi, unga nima sovg'a qilasiz?"
+  ],
+  "model": "Меня́ зову́т Руста́м, мне два́дцать пять лет. Я ка́ждый день звоню́ ма́ме и расска́зываю ей но́вости. Бра́ту я ча́сто пишу́ сообще́ния. На рабо́те я помога́ю О́льге, и она́ то́же мне помога́ет. Сего́дня мне ну́жно написа́ть дире́ктору. Ве́чером я иду́ к дру́гу, мы бу́дем смотре́ть футбо́л. За́втра у сестры́ день рожде́ния. Ей нра́вится чита́ть, и я подарю́ ей кни́гу и цветы́.",
+  "modelUz": "Ismim Rustam, yigirma besh yoshdaman. Har kuni onamga qo'ng'iroq qilaman va unga yangiliklarni aytib beraman. Akamga tez-tez xabar yozaman. Ishda Olgaga yordam beraman, u ham menga yordam beradi. Bugun direktorga yozishim kerak. Kechqurun do'stimnikiga boraman, futbol ko'ramiz. Ertaga opamning tug'ilgan kuni. Unga kitob o'qish yoqadi, men unga kitob va gul sovg'a qilaman.",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Yoshingizni мне bilan aytdingizmi? Я 25 лет emas, Мне 25 лет.",
+   "Звоню́ va помога́ю dan keyin -у yoki -е bo'ldimi? Бра́ту, ма́ме.",
+   "К faqat borishda ishlatildimi? Иду́ к дру́гу, lekin звоню́ дру́гу."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Я ча́сто звоню́ ___.",
+   "opts": [
+    "бра́та",
+    "бра́ту",
+    "брат",
+    "к бра́ту"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Kimga? Брат → бра́ту, к kerak emas."
+  },
+  {
+   "q": "Я помога́ю ___.",
+   "opts": [
+    "ма́ме",
+    "ма́му",
+    "ма́ма",
+    "ма́мы"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Помога́ть “kimga” so'raydi: ма́ме."
+  },
+  {
+   "q": "Скажи́те ___, пожа́луйста, где дире́ктор?",
+   "opts": [
+    "я",
+    "меня́",
+    "мной",
+    "мне"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Menga = мне."
+  },
+  {
+   "q": "“Sizga” qanday bo'ladi?",
+   "opts": [
+    "вас",
+    "ваш",
+    "вам",
+    "вы"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Вас = sizni, вам = sizga."
+  },
+  {
+   "q": "“Opamga yozyapman” qanday bo'ladi?",
+   "opts": [
+    "Я пишу́ сестру́.",
+    "Я пишу́ сестра́.",
+    "Я пишу́ сестре́.",
+    "Я пишу́ к сестре́."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Сестра́ → сестре́, к siz."
+  },
+  {
+   "q": "Sovqotyapsiz. Nima deysiz?",
+   "opts": [
+    "Мне хо́лодно.",
+    "Я хо́лодно.",
+    "Меня́ хо́лодно.",
+    "Мной хо́лодно."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Sovuq “menga”: Мне хо́лодно."
+  },
+  {
+   "q": "“Qo'ng'iroq qilishim kerak” qanday bo'ladi?",
+   "opts": [
+    "Я ну́жно позвони́ть.",
+    "Мне ну́жно позвони́ть.",
+    "Меня́ ну́жно позвони́ть.",
+    "Мне ну́жно позвоню́."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Kerak “menga”: мне ну́жно + -ть."
+  },
+  {
+   "q": "Qaysi gapda -у “kimga?” degani?",
+   "opts": [
+    "Я чита́ю кни́гу.",
+    "Я ви́жу маши́ну.",
+    "Я слу́шаю му́зыку.",
+    "Я пишу́ дру́гу."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Друг undosh bilan tugaydi: дру́гу = do'stimga."
+  },
+  {
+   "q": "“Opamga sumka sotib oldim” (erkak kishi):",
+   "opts": [
+    "Я купи́л сестру́ су́мке.",
+    "Я купи́л сестре́ су́мку.",
+    "Я купи́л сестра́ су́мку.",
+    "Я купи́л сестре́ су́мке."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Kimga: сестре́. Nimani: су́мку."
+  },
+  {
+   "q": "“Shifokorga boryapman” qanday bo'ladi?",
+   "opts": [
+    "Я иду́ врачу́.",
+    "Я иду́ в врача́.",
+    "Я иду́ к врачу́.",
+    "Я иду́ к врач."
+   ],
+   "a": 2,
+   "th": 5,
+   "why": "Odamning oldiga: к врачу́."
+  },
+  {
+   "q": "Qaysi gapda bo'sh joyga к kerak?",
+   "opts": [
+    "Я звоню́ ___ ма́ме.",
+    "Я пишу́ ___ ма́ме.",
+    "Я помога́ю ___ ма́ме.",
+    "Я е́ду ___ ма́ме."
+   ],
+   "a": 3,
+   "th": 5,
+   "why": "К faqat borish va kelishda: е́ду к ма́ме."
+  },
+  {
+   "q": "Do'stingizni uyingizga chaqiring.",
+   "opts": [
+    "Приходи́ ко мне!",
+    "Приходи́ мне!",
+    "Приходи́ к меня́!",
+    "Приходи́ у меня́!"
+   ],
+   "a": 0,
+   "th": 5,
+   "why": "К + мне = ко мне."
+  },
+  {
+   "q": "“Akam 30 yoshda” qanday bo'ladi?",
+   "opts": [
+    "Брат 30 лет.",
+    "Бра́та 30 лет.",
+    "Бра́ту 30 лет.",
+    "К бра́ту 30 лет."
+   ],
+   "a": 2,
+   "th": 4,
+   "why": "Yosh ham “kimga”: Бра́ту 30 лет."
+  },
+  {
+   "q": "Тиму́р мой друг. Я ча́сто звоню́ ___.",
+   "opts": [
+    "его́",
+    "ему́",
+    "ей",
+    "он"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Timur erkak, kimga: ему́."
+  },
+  {
+   "q": "О́льга рабо́тает здесь. Я помога́ю ___.",
+   "opts": [
+    "её",
+    "ему́",
+    "она́",
+    "ей"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Olga ayol, kimga: ей."
+  },
+  {
+   "q": "Кому́ вы звони́те? Javob bering:",
+   "opts": [
+    "Дире́ктора.",
+    "Дире́ктору.",
+    "Дире́ктор.",
+    "К дире́ктору."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Кому́? Дире́ктору."
+  },
+  {
+   "q": "Hamkasbingiz bitta o'zi og'ir stolni suryapti. Nima deysiz?",
+   "opts": [
+    "Вам помо́чь?",
+    "Вас помо́чь?",
+    "Вы помо́чь?",
+    "Ваш помо́чь?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Вам помо́чь? = Yordam beraymi?"
+  },
+  {
+   "q": "“Timur bilan ishlayman” (oldingi darsdan):",
+   "opts": [
+    "Я рабо́таю с Тиму́ром.",
+    "Я рабо́таю с Тиму́ру.",
+    "Я рабо́таю к Тиму́ру.",
+    "Я рабо́таю Тиму́р."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Kim bilan? С Тиму́ром. Kimga? Тиму́ру."
+  },
+  {
+   "q": "Notanish odamdan yordam so'rang (7.3-darsdan).",
+   "opts": [
+    "Помоги́ мне!",
+    "Помога́ю вам!",
+    "Мне помога́ть!",
+    "Помоги́те мне!"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Notanish odam = вы: Помоги́те. Kimga: мне."
+  },
+  {
+   "q": "“Maktabga ketyapman” (7.1-darsdan):",
+   "opts": [
+    "Я иду́ в шко́ле.",
+    "Я иду́ в шко́лу.",
+    "Я иду́ шко́ле.",
+    "Я иду́ шко́лу."
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "Joyga: в шко́лу. К esa odamga: к врачу́."
+  }
+ ]
+}

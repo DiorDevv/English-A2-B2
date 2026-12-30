@@ -1,0 +1,1759 @@
+{
+ "id": "8.1",
+ "level": "8-bosqich",
+ "title": "Алло́, я вас слу́шаю",
+ "uz": "Telefon",
+ "minutes": 45,
+ "goals": [
+  "Telefonda o'zingizni tanishtirasiz va kerakli odamni so'raysiz",
+  "Joyida yo'q odam uchun xabar olasiz va o'zingiz xabar qoldirasiz",
+  "Aloqa yomon yoki raqam xato bo'lsa, muloyim javob berasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz telefonda o'zingizni tanishtirasiz, kerakli odamni so'raysiz, xabar qoldirasiz va aloqa yomon bo'lsa ham suhbatni oxiriga yetkazasiz.",
+  "warm": [
+   {
+    "uz": "Men allaqachon yo'ldaman! (transportda)",
+    "ru": "Я уже́ е́ду!"
+   },
+   {
+    "uz": "Kechirasiz, markazga qanday borsa bo'ladi?",
+    "ru": "Извини́те, как дое́хать до це́нтра?"
+   },
+   {
+    "uz": "Men Timur bilan ofisga ketyapman. (transportda)",
+    "ru": "Я е́ду в о́фис с Тиму́ром."
+   },
+   {
+    "uz": "Kechirasiz, o'n daqiqaga kechikaman.",
+    "ru": "Извини́те, я опозда́ю на де́сять мину́т."
+   },
+   {
+    "uz": "Keling, metro yonida uchrashamiz.",
+    "ru": "Дава́йте встре́тимся о́коло метро́."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Алло́! O'zingizni tanishtirish",
+    "blocks": [
+     {
+      "p": "Telefonda yuzingiz ko'rinmaydi, shuning uchun avval salom, keyin ism aytiladi. Ism oldida я emas, э́то turadi: Э́то Руста́м. Suhbatdosh sizni ovozingizdan taniydi, xuddi rasmni ko'rsatib “bu Rustam” degandek."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Qachon"
+       ],
+       "rows": [
+        [
+         "Алло́!",
+         "Allo!",
+         "har qanday qo'ng'iroqda"
+        ],
+        [
+         "Да, я вас слу́шаю.",
+         "Ha, eshitaman.",
+         "ishda, notanish raqamga"
+        ],
+        [
+         "До́брый день! Э́то Руста́м.",
+         "Xayrli kun! Bu Rustam.",
+         "tanish odamga"
+        ],
+        [
+         "Э́то Руста́м из ба́нка.",
+         "Bu bankdan Rustam.",
+         "boshqa ishxonaga"
+        ],
+        [
+         "Извини́те, кто говори́т?",
+         "Kechirasiz, kim gapiryapti?",
+         "ismini aytmasa"
+        ],
+        [
+         "Предста́вьтесь, пожа́луйста.",
+         "O'zingizni tanishtiring, iltimos.",
+         "rasmiy"
+        ],
+        [
+         "Да, э́то я.",
+         "Ha, bu men.",
+         "aynan sizni so'rashsa"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Э́то кто? do'stlar orasida uchraydi, notanish odamga esa qo'pol eshitiladi. Yana bir muloyim savol bor: С кем я говорю́? (Kim bilan gaplashyapman?)"
+     },
+     {
+      "daftar": "Алло́! До́брый день! Э́то Руста́м. | Извини́те, кто говори́т?"
+     }
+    ]
+   },
+   {
+    "title": "Мо́жно О́льгу? Kerakli odamni so'rash",
+    "blocks": [
+     {
+      "p": "Go'shakni boshqa odam olsa, qisqa so'raysiz: Мо́жно О́льгу? Bu gapda “chaqirib bering” tushib qolgan, lekin “kimni?” shakli saqlanadi. Shuning uchun О́льга emas, О́льг{у}. Rasmiyroq gapda fe'l ham aytiladi: позови́те."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Qisqa",
+        "Rasmiyroq"
+       ],
+       "rows": [
+        [
+         "О́льга",
+         "Мо́жно О́льг{у}?",
+         "Позови́те, пожа́луйста, О́льг{у}."
+        ],
+        [
+         "Са́ша",
+         "Мо́жно Са́ш{у}?",
+         "Позови́те, пожа́луйста, Са́ш{у}."
+        ],
+        [
+         "Тиму́р",
+         "Мо́жно Тиму́р{а}?",
+         "Позови́те, пожа́луйста, Тиму́р{а}."
+        ],
+        [
+         "дире́ктор",
+         "Мо́жно дире́ктор{а}?",
+         "Позови́те, пожа́луйста, дире́ктор{а}."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Keyin sababini ayting. По по́воду “... bo'yicha” degani, undan keyingi so'z из dan keyingidek o'zgaradi. Ishxonada sizdan По како́му вопро́су? (Qaysi masala bo'yicha?) deb so'rashadi, javob ham shu."
+     },
+     {
+      "ex": [
+       {
+        "ru": "О́льга на ме́сте?",
+        "uz": "Olga joyidami?"
+       },
+       {
+        "ru": "Я звоню́ по по́воду встре́ч{и}.",
+        "uz": "Uchrashuv bo'yicha qo'ng'iroq qilyapman."
+       },
+       {
+        "ru": "Я звоню́ по по́воду отчёт{а}.",
+        "uz": "Hisobot bo'yicha qo'ng'iroq qilyapman."
+       }
+      ]
+     },
+     {
+      "daftar": "Мо́жно О́льг{у}? Мо́жно Тиму́р{а}? | Я звоню́ по по́воду встре́ч{и}."
+     }
+    ]
+   },
+   {
+    "title": "U hozir yo'q yoki band",
+    "blocks": [
+     {
+      "p": "“U yo'q” deganda он va она́ ishlamaydi: его́ нет, её нет, xuddi меня́ нет до́ма dagidek. “Band” esa odamga qarab o'zgaradi va ayolda urg'u oxiriga o'tadi: за́нят, занят{а́}."
+     },
+     {
+      "table": {
+       "head": [
+        "Erkak",
+        "Ayol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Его́ сейча́с нет.",
+         "Её сейча́с нет.",
+         "U hozir yo'q."
+        ],
+        [
+         "Он за́нят.",
+         "Она́ занят{а́}.",
+         "U band."
+        ],
+        [
+         "Он на встре́че.",
+         "Она́ на встре́че.",
+         "U uchrashuvda."
+        ],
+        [
+         "Он вы́шел.",
+         "Она́ вы́ш{ла}.",
+         "U chiqib ketdi."
+        ],
+        [
+         "Он бу́дет че́рез час.",
+         "Она́ бу́дет че́рез час.",
+         "U bir soatdan keyin keladi."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Odam joyida bo'lsa: Одну́ мину́ту, сейча́с позову́ (hozir chaqiraman). Yo'q bo'lsa, faqat “yo'q” deb to'xtamang, yordam taklif qiling: Что переда́ть? (Nima deb qo'yay?)"
+     },
+     {
+      "daftar": "его́ нет, её нет | он за́нят, она́ занят{а́} | Что переда́ть?"
+     }
+    ]
+   },
+   {
+    "title": "Xabar qoldirish, qayta qo'ng'iroq qilish",
+    "blocks": [
+     {
+      "p": "Переда́йте “aytib qo'ying” degani. Undan keyin qisqa to'xtab, xabarning o'zini ayting: Переда́йте, пожа́луйста: встре́ча за́втра. Перезвони́ть dagi пере- “qayta” ma'nosini beradi. Звони́ть ham, перезвони́ть ham o'zbekchadagidek “kimga?” so'raydi: мне, вам, ему́, ей."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Переда́йте ей, пожа́луйста: встре́ча за́втра.",
+         "Unga aytib qo'ying, iltimos: uchrashuv ertaga."
+        ],
+        [
+         "Переда́йте, пожа́луйста: звони́л Руста́м.",
+         "Aytib qo'ying, iltimos: Rustam qo'ng'iroq qildi."
+        ],
+        [
+         "Хорошо́, я переда́м.",
+         "Yaxshi, aytib qo'yaman."
+        ],
+        [
+         "Перезвони́те мне, пожа́луйста.",
+         "Menga qayta qo'ng'iroq qiling, iltimos."
+        ],
+        [
+         "Я перезвоню́ вам че́рез час.",
+         "Sizga bir soatdan keyin qayta qo'ng'iroq qilaman."
+        ],
+        [
+         "Когда́ вам перезвони́ть?",
+         "Sizga qachon qayta qo'ng'iroq qilay?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ayol kishi звони́ла deydi: звони́ла Мали́ка. Do'stga -те siz: перезвони́ мне, переда́й ему́."
+     },
+     {
+      "daftar": "Перезвони́те мне. → Я перезвоню́ вам. | Переда́йте, пожа́луйста: ..."
+     }
+    ]
+   },
+   {
+    "title": "Eshitilmayapti. Raqam xato",
+    "blocks": [
+     {
+      "p": "Telefonda ruschani tushunish qiyinroq. Ovoz yaxshi kelmasa, jim turmang, darrov ayting: Вас пло́хо слы́шно. Suhbatdosh balandroq va sekinroq takrorlaydi. Bu yerda ham “kimni?” shakli: вас, тебя́, меня́."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Вас пло́хо слы́шно.",
+         "Sizni yomon eshityapman."
+        ],
+        [
+         "Вы меня́ слы́шите?",
+         "Meni eshityapsizmi?"
+        ],
+        [
+         "Гро́мче, пожа́луйста.",
+         "Balandroq, iltimos."
+        ],
+        [
+         "Связь плоха́я, я перезвоню́.",
+         "Aloqa yomon, qayta qo'ng'iroq qilaman."
+        ],
+        [
+         "Вы оши́блись но́мером.",
+         "Raqamni adashibsiz."
+        ],
+        [
+         "Извини́те, я оши́бся но́мером.",
+         "Kechirasiz, raqamni adashibman. (ayol: оши́блась)"
+        ],
+        [
+         "Вам удо́бно говори́ть?",
+         "Hozir gaplasha olasizmi?"
+        ],
+        [
+         "Сейча́с неудо́бно.",
+         "Hozir noqulay."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Kun, soat va raqamni eshitgach, o'zingiz takrorlab tekshiring: Пя́тница, два часа́, пра́вильно? Shunda xato shu yerning o'zida chiqadi."
+     },
+     {
+      "daftar": "Вас пло́хо слы́шно. Гро́мче, пожа́луйста. | Вы оши́блись но́мером."
+     }
+    ]
+   },
+   {
+    "title": "Ovozli xabar: besh qadam",
+    "blocks": [
+     {
+      "p": "Ovozli xabarda sizdan qayta so'rab bo'lmaydi, shuning uchun kerakli hamma narsani tartib bilan ayting. Raqamni sekin, bo'lib-bo'lib aytasiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Qadam",
+        "Gap"
+       ],
+       "rows": [
+        [
+         "1. Salom va ism",
+         "Здра́вствуйте, О́льга! Э́то Руста́м."
+        ],
+        [
+         "2. Sabab",
+         "Я звоню́ по по́воду отчёта."
+        ],
+        [
+         "3. Iltimos",
+         "Перезвони́те мне, пожа́луйста, ве́чером."
+        ],
+        [
+         "4. Raqam",
+         "Мой но́мер: девяно́сто, сто два́дцать три, со́рок пять, шестьдеся́т семь."
+        ],
+        [
+         "5. Xayr",
+         "Спаси́бо, до свида́ния!"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Do'stga ikki gap yetadi: Са́ша, приве́т! Перезвони́ мне, пожа́луйста."
+     },
+     {
+      "daftar": "kim → nega → nima qilsin → raqam → xayr"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Колле́га",
+        "ru": "Алло́, я вас слу́шаю.",
+        "uz": "Allo, eshitaman."
+       },
+       {
+        "who": "Siz",
+        "ru": "До́брый день! Э́то Руста́м. Мо́жно О́льгу?",
+        "uz": "Xayrli kun! Bu Rustam. Olgani chaqirib bera olasizmi?"
+       },
+       {
+        "who": "Колле́га",
+        "ru": "Её сейча́с нет, она́ на встре́че. Что переда́ть?",
+        "uz": "U hozir yo'q, uchrashuvda. Nima deb qo'yay?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Переда́йте, пожа́луйста: презента́ция за́втра в де́сять.",
+        "uz": "Aytib qo'ying, iltimos: taqdimot ertaga o'nda."
+       },
+       {
+        "who": "Колле́га",
+        "ru": "Хорошо́, переда́м. О́льга вам перезвони́т.",
+        "uz": "Yaxshi, aytib qo'yaman. Olga sizga qayta qo'ng'iroq qiladi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Большо́е спаси́бо! До свида́ния!",
+        "uz": "Katta rahmat! Xayr!"
+       }
+      ],
+      "title": "Ishga qo'ng'iroq: Olga joyida yo'q"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Алло́!",
+        "uz": "Allo!"
+       },
+       {
+        "who": "Мужчи́на",
+        "ru": "Здра́вствуйте! Мо́жно А́нну?",
+        "uz": "Assalomu alaykum! Annani chaqirib bera olasizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́те, кто говори́т?",
+        "uz": "Kechirasiz, kim gapiryapti?"
+       },
+       {
+        "who": "Мужчи́на",
+        "ru": "Э́то Ви́ктор, её брат.",
+        "uz": "Bu Viktor, uning akasi."
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́те, вы оши́блись но́мером.",
+        "uz": "Kechirasiz, raqamni adashibsiz."
+       },
+       {
+        "who": "Мужчи́на",
+        "ru": "Ой, извини́те, пожа́луйста!",
+        "uz": "Voy, kechirasiz!"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ничего́ стра́шного. До свида́ния!",
+        "uz": "Hechqisi yo'q. Xayr!"
+       }
+      ],
+      "title": "Raqamni adashishdi"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! Тебе́ удо́бно говори́ть?",
+        "uz": "Salom! Hozir gaplasha olasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Приве́т! Да, но тебя́ пло́хо слы́шно.",
+        "uz": "Salom! Ha, lekin seni yomon eshityapman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А сейча́с? Ты меня́ слы́шишь?",
+        "uz": "Endi-chi? Meni eshityapsanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Нет, связь плоха́я. Я в авто́бусе.",
+        "uz": "Yo'q, aloqa yomon. Men avtobusdaman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Тогда́ перезвони́ мне ве́чером.",
+        "uz": "Unda menga kechqurun qayta qo'ng'iroq qil."
+       },
+       {
+        "who": "Siz",
+        "ru": "Хорошо́, перезвоню́. Пока́!",
+        "uz": "Yaxshi, qayta qo'ng'iroq qilaman. Xayr!"
+       }
+      ],
+      "title": "Aloqa yomon, Sasha bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "To'g'risini telefonda gaplashayotgandek ovoz chiqarib ayting."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Notanish odamga: Э́то кто?",
+         "Извини́те, кто говори́т?",
+         "Э́то кто? qo'pol eshitiladi, rasmiysi: Предста́вьтесь, пожа́луйста"
+        ],
+        [
+         "Алло́, я Руста́м.",
+         "Алло́, э́то Руста́м.",
+         "telefonda ism э́то bilan aytiladi"
+        ],
+        [
+         "Мо́жно О́льга?",
+         "Мо́жно О́льгу?",
+         "“kimni?”: -а o'rnida -у"
+        ],
+        [
+         "Я звоню́ вас.",
+         "Я звоню́ вам.",
+         "“kimga?”: sizga = вам"
+        ],
+        [
+         "Перезвони́те меня́.",
+         "Перезвони́те мне.",
+         "“kimga?”: menga = мне"
+        ],
+        [
+         "Он нет.",
+         "Его́ нет.",
+         "yo'q odam: его́ нет, её нет"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Go'shakni ko'targanda",
+  "Xabar va qayta qo'ng'iroq",
+  "Aloqa va xato raqam"
+ ],
+ "words": [
+  {
+   "ru": "алло́",
+   "uz": "allo",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Алло́! Кто говори́т?",
+    "uz": "Allo! Kim gapiryapti?"
+   }
+  },
+  {
+   "ru": "я вас слу́шаю",
+   "uz": "eshitaman (telefonda)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "До́брый день, я вас слу́шаю.",
+    "uz": "Xayrli kun, eshitaman."
+   }
+  },
+  {
+   "ru": "кто говори́т",
+   "uz": "kim gapiryapti",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Извини́те, кто говори́т?",
+    "uz": "Kechirasiz, kim gapiryapti?"
+   }
+  },
+  {
+   "ru": "предста́вьтесь",
+   "uz": "o'zingizni tanishtiring",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Предста́вьтесь, пожа́луйста.",
+    "uz": "O'zingizni tanishtiring, iltimos."
+   }
+  },
+  {
+   "ru": "позва́ть",
+   "uz": "chaqirmoq",
+   "g": "v",
+   "form": "я позов{у́}, позов{и́те}",
+   "set": 1,
+   "ex": {
+    "ru": "Позови́те, пожа́луйста, Тиму́ра.",
+    "uz": "Timurni chaqirib bering, iltimos."
+   }
+  },
+  {
+   "ru": "на ме́сте",
+   "uz": "joyida (ishxonada)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Дире́ктор на ме́сте?",
+    "uz": "Direktor joyidami?"
+   }
+  },
+  {
+   "ru": "по по́воду",
+   "uz": "... bo'yicha",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я звоню́ по по́воду рабо́ты.",
+    "uz": "Ish bo'yicha qo'ng'iroq qilyapman."
+   }
+  },
+  {
+   "ru": "звоно́к",
+   "uz": "qo'ng'iroq",
+   "g": "m",
+   "form": "ko'plik: звонк{и́}",
+   "set": 2,
+   "ex": {
+    "ru": "Спаси́бо за звоно́к!",
+    "uz": "Qo'ng'iroq uchun rahmat!"
+   }
+  },
+  {
+   "ru": "переда́ть",
+   "uz": "aytib qo'ymoq, yetkazmoq",
+   "g": "v",
+   "form": "я переда́{м}, переда́й{те}",
+   "set": 2,
+   "ex": {
+    "ru": "Что ему́ переда́ть?",
+    "uz": "Unga nima deb qo'yay?"
+   }
+  },
+  {
+   "ru": "перезвони́ть",
+   "uz": "qayta qo'ng'iroq qilmoq",
+   "g": "v",
+   "form": "я перезвон{ю́}, перезвон{и́те}",
+   "set": 2,
+   "ex": {
+    "ru": "Я перезвоню́ вам за́втра.",
+    "uz": "Sizga ertaga qayta qo'ng'iroq qilaman."
+   }
+  },
+  {
+   "ru": "голосово́е сообще́ние",
+   "uz": "ovozli xabar",
+   "g": "n",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я слу́шаю голосово́е сообще́ние.",
+    "uz": "Ovozli xabarni tinglayapman."
+   }
+  },
+  {
+   "ru": "оста́вить",
+   "uz": "qoldirmoq",
+   "g": "v",
+   "form": "я оста́вл{ю}, оста́вь{те}",
+   "set": 2,
+   "ex": {
+    "ru": "Мо́жно оста́вить сообще́ние?",
+    "uz": "Xabar qoldirsam bo'ladimi?"
+   }
+  },
+  {
+   "ru": "вы́йти",
+   "uz": "chiqmoq",
+   "g": "v",
+   "form": "он вы́шел, она́ вы́ш{ла}",
+   "set": 2,
+   "ex": {
+    "ru": "О́льга вы́шла, бу́дет че́рез час.",
+    "uz": "Olga chiqib ketdi, bir soatdan keyin keladi."
+   }
+  },
+  {
+   "ru": "связь",
+   "uz": "aloqa",
+   "g": "f",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Здесь плоха́я связь.",
+    "uz": "Bu yerda aloqa yomon."
+   }
+  },
+  {
+   "ru": "слы́шно",
+   "uz": "eshitilyapti",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Меня́ хорошо́ слы́шно?",
+    "uz": "Men yaxshi eshitilyapmanmi?"
+   }
+  },
+  {
+   "ru": "слы́шать",
+   "uz": "eshitmoq",
+   "g": "v",
+   "form": "я слы́ш{у}, вы слы́ш{ите}",
+   "set": 3,
+   "ex": {
+    "ru": "Да, я вас слы́шу.",
+    "uz": "Ha, sizni eshityapman."
+   }
+  },
+  {
+   "ru": "гро́мче",
+   "uz": "balandroq",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Говори́те гро́мче, пожа́луйста.",
+    "uz": "Balandroq gapiring, iltimos."
+   }
+  },
+  {
+   "ru": "вы оши́блись но́мером",
+   "uz": "raqamni adashibsiz",
+   "g": "-",
+   "form": "я оши́б{ся}, я оши́б{лась}",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, вы оши́блись но́мером.",
+    "uz": "Kechirasiz, raqamni adashibsiz."
+   }
+  },
+  {
+   "ru": "неудо́бно",
+   "uz": "noqulay",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́те, мне сейча́с неудо́бно говори́ть.",
+    "uz": "Kechirasiz, hozir gaplashishim noqulay."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Telefonda nima deysiz?",
+   "desc": "Vaziyatni o'qing va mos gapni tanlang.",
+   "items": [
+    {
+     "q": "Hamkasbingizga qo'ng'iroq qildingiz: Алло́! ___",
+     "opts": [
+      "Я Руста́м.",
+      "Э́то Руста́м.",
+      "Меня́ Руста́м."
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Telefonda ism э́то bilan aytiladi."
+    },
+    {
+     "q": "Olganing telefonini boshqa odam oldi: ___, пожа́луйста?",
+     "opts": [
+      "Мо́жно О́льгу",
+      "Мо́жно О́льга",
+      "Мо́жно О́льге"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "“Kimni?”: О́льгу."
+    },
+    {
+     "q": "Timurni so'rashdi, u joyida yo'q: ___",
+     "opts": [
+      "Он сейча́с нет.",
+      "Ему́ сейча́с нет.",
+      "Его́ сейча́с нет."
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Yo'q odam: его́ нет."
+    },
+    {
+     "q": "Aloqa yomon: Вас ___.",
+     "opts": [
+      "пло́хо слы́шно",
+      "оши́блись но́мером",
+      "на ме́сте"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "Пло́хо слы́шно = yomon eshitilyapti."
+    },
+    {
+     "q": "Qo'ng'iroq qilgan odam ismini aytmadi: Извини́те, ___",
+     "opts": [
+      "что переда́ть?",
+      "кто говори́т?",
+      "кто э́то зна́чит?"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Кто говори́т? = kim gapiryapti?"
+    },
+    {
+     "q": "Sizdan notanish odamni so'rashyapti: ___",
+     "opts": [
+      "Вы на ме́сте.",
+      "Вы вы́шли.",
+      "Вы оши́блись но́мером."
+     ],
+     "a": 2,
+     "th": 4,
+     "why": "Raqamni adashibsiz: Вы оши́блись но́мером."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мо́жно Са́ш___?",
+     "uz": "Sashani chaqirib bera olasizmi?",
+     "a": "у",
+     "full": "Мо́жно Са́шу?",
+     "th": 1,
+     "why": "“Kimni?”: Са́ша → Са́шу."
+    },
+    {
+     "q": "Позови́те, пожа́луйста, Тиму́р___.",
+     "uz": "Timurni chaqirib bering, iltimos.",
+     "a": "а",
+     "full": "Позови́те, пожа́луйста, Тиму́ра.",
+     "th": 1,
+     "why": "Erkak kishi, “kimni?”: Тиму́ра."
+    },
+    {
+     "q": "О́льга сейча́с занят___.",
+     "uz": "Olga hozir band.",
+     "a": "а́",
+     "full": "О́льга сейча́с занята́.",
+     "th": 2,
+     "why": "Ayol kishi: занята́, urg'u oxirida."
+    },
+    {
+     "q": "Перезвони́___ мне, пожа́луйста.",
+     "uz": "Menga qayta qo'ng'iroq qiling, iltimos. (вы)",
+     "a": "те",
+     "full": "Перезвони́те мне, пожа́луйста.",
+     "th": 3,
+     "why": "Вы bilan -те: перезвони́те."
+    },
+    {
+     "q": "Я звоню́ по по́воду встре́ч___.",
+     "uz": "Uchrashuv bo'yicha qo'ng'iroq qilyapman.",
+     "a": "и",
+     "full": "Я звоню́ по по́воду встре́чи.",
+     "th": 1,
+     "why": "По по́воду dan keyin встре́ча → встре́чи."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Sizga bir soatdan keyin qayta qo'ng'iroq qilaman.",
+     "a": "Я перезвоню́ вам че́рез час.",
+     "alt": [
+      "Я вам перезвоню́ че́рез час.",
+      "Че́рез час я вам перезвоню́.",
+      "Че́рез час я перезвоню́ вам.",
+      "Я че́рез час вам перезвоню́.",
+      "Я че́рез час перезвоню́ вам.",
+      "Перезвоню́ вам че́рез час.",
+      "Вам я перезвоню́ че́рез час."
+     ],
+     "extra": [
+      "вас"
+     ],
+     "th": 3,
+     "why": "“Kimga?”: вам."
+    },
+    {
+     "uz": "U (ayol) hozir yo'q.",
+     "a": "Её сейча́с нет.",
+     "alt": [
+      "Сейча́с её нет.",
+      "Её нет сейча́с."
+     ],
+     "extra": [
+      "она́"
+     ],
+     "th": 2,
+     "why": "Yo'q odam: её нет."
+    },
+    {
+     "uz": "Aytib qo'ying, iltimos: uchrashuv ertaga.",
+     "a": "Переда́йте, пожа́луйста: встре́ча за́втра.",
+     "alt": [
+      "Пожа́луйста, переда́йте: встре́ча за́втра.",
+      "Переда́йте, пожа́луйста: за́втра встре́ча.",
+      "Пожа́луйста, переда́йте: за́втра встре́ча."
+     ],
+     "extra": [
+      "слы́шно"
+     ],
+     "th": 3,
+     "why": "Avval переда́йте, keyin xabarning o'zi."
+    },
+    {
+     "uz": "Kechirasiz, raqamni adashibsiz.",
+     "a": "Извини́те, вы оши́блись но́мером.",
+     "alt": [
+      "Вы оши́блись но́мером, извини́те."
+     ],
+     "extra": [
+      "но́мер"
+     ],
+     "th": 4,
+     "why": "Tayyor gap: оши́блись но́мером."
+    },
+    {
+     "uz": "Hozir gaplasha olasizmi?",
+     "a": "Вам удо́бно говори́ть?",
+     "alt": [
+      "Удо́бно вам говори́ть?",
+      "Вам говори́ть удо́бно?"
+     ],
+     "extra": [
+      "вы"
+     ],
+     "th": 4,
+     "why": "“Sizga qulaymi?”: вам удо́бно."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Алло́, я вас слу́шаю.",
+     "uz": "Allo, eshitaman.",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Он вы́шел. Что переда́ть?",
+     "uz": "U chiqib ketdi. Nima deb qo'yay?",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Гро́мче, пожа́луйста, вас пло́хо слы́шно.",
+     "uz": "Balandroq, iltimos, sizni yomon eshityapman.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Перезвони́те мне за́втра у́тром.",
+     "uz": "Menga ertaga ertalab qayta qo'ng'iroq qiling.",
+     "alt": [],
+     "th": 3
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Xayrli kun! Bu Rustam. Olgani chaqirib bera olasizmi? (qisqa: mumkinmi)",
+     "a": "До́брый день! Э́то Руста́м. Мо́жно О́льгу?",
+     "alt": [
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу, пожа́луйста?",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу к телефо́ну?",
+      "До́брый день! Э́то Руста́м, мо́жно О́льгу?",
+      "До́брый день, э́то Руста́м. Позови́те, пожа́луйста, О́льгу.",
+      "До́брый день! Э́то Руста́м. Мо́жно позва́ть О́льгу?",
+      "До́брый день! Э́то Руста́м. Вы мо́жете позва́ть О́льгу?"
+     ],
+     "th": 1,
+     "why": "Ism э́то bilan, “kimni?”: О́льгу."
+    },
+    {
+     "uz": "Kechirasiz, kim gapiryapti?",
+     "a": "Извини́те, кто говори́т?",
+     "alt": [
+      "Извини́те, а кто говори́т?",
+      "Извини́те, с кем я говорю́?",
+      "Извини́те, а с кем я говорю́?",
+      "Извини́те, кто э́то говори́т?",
+      "Прости́те, кто говори́т?",
+      "Извини́те, кто звони́т?"
+     ],
+     "th": 0,
+     "why": "Notanish odamga Э́то кто? demang."
+    },
+    {
+     "uz": "Menga ertaga qayta qo'ng'iroq qiling, iltimos.",
+     "a": "Перезвони́те мне за́втра, пожа́луйста.",
+     "alt": [
+      "Перезвони́те мне, пожа́луйста, за́втра.",
+      "Перезвони́те, пожа́луйста, мне за́втра.",
+      "Перезвони́те, пожа́луйста, за́втра.",
+      "Пожа́луйста, перезвони́те мне за́втра.",
+      "За́втра перезвони́те мне, пожа́луйста.",
+      "Перезвони́те за́втра, пожа́луйста."
+     ],
+     "th": 3,
+     "why": "“Kimga?”: мне."
+    },
+    {
+     "uz": "U (erkak) hozir band. Nima deb qo'yay?",
+     "a": "Он сейча́с за́нят. Что переда́ть?",
+     "alt": [
+      "Сейча́с он за́нят. Что переда́ть?",
+      "Он за́нят. Что переда́ть?",
+      "Он сейча́с за́нят. Что ему́ переда́ть?",
+      "Он за́нят сейча́с. Что переда́ть?",
+      "Сейча́с он за́нят. Что ему́ переда́ть?"
+     ],
+     "th": 2,
+     "why": "Erkak kishi: за́нят, urg'u boshida."
+    },
+    {
+     "uz": "Sizni yomon eshityapman. Balandroq, iltimos.",
+     "a": "Вас пло́хо слы́шно. Гро́мче, пожа́луйста.",
+     "alt": [
+      "Я вас пло́хо слы́шу. Гро́мче, пожа́луйста.",
+      "Я пло́хо вас слы́шу. Гро́мче, пожа́луйста.",
+      "Пло́хо слы́шно. Гро́мче, пожа́луйста.",
+      "Вас пло́хо слы́шно. Говори́те гро́мче, пожа́луйста.",
+      "Вас пло́хо слы́шно. Говори́те, пожа́луйста, гро́мче.",
+      "Вас пло́хо слы́шно. Пожа́луйста, гро́мче.",
+      "Я вас пло́хо слы́шу. Говори́те гро́мче, пожа́луйста.",
+      "Пло́хо вас слы́шно. Гро́мче, пожа́луйста."
+     ],
+     "th": 4,
+     "why": "Я вас пло́хо слы́шу ham to'g'ri."
+    },
+    {
+     "uz": "Kechirasiz, men raqamni adashibman.",
+     "a": "Извини́те, я оши́бся но́мером.",
+     "alt": [
+      "Извини́те, я оши́блась но́мером.",
+      "Извини́те, оши́бся но́мером.",
+      "Извини́те, оши́блась но́мером.",
+      "Прости́те, я оши́бся но́мером.",
+      "Прости́те, я оши́блась но́мером.",
+      "Я оши́бся но́мером, извини́те.",
+      "Я оши́блась но́мером, извини́те."
+     ],
+     "th": 4,
+     "why": "Erkak kishi оши́бся, ayol kishi оши́блась deydi."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "До́брый день!",
+     "uz": "Xayrli kun!",
+     "add": "kunduzgi salom",
+     "alt": [
+      "Здра́вствуйте!"
+     ]
+    },
+    {
+     "ru": "До́брый день! Э́то Руста́м.",
+     "uz": "Xayrli kun! Bu Rustam.",
+     "add": "kim qo'ng'iroq qilyapti?",
+     "alt": [
+      "Здра́вствуйте! Э́то Руста́м."
+     ]
+    },
+    {
+     "ru": "До́брый день! Э́то Руста́м. Мо́жно О́льгу?",
+     "uz": "Xayrli kun! Bu Rustam. Olgani mumkinmi?",
+     "add": "Olgani so'rang",
+     "alt": [
+      "Здра́вствуйте! Э́то Руста́м. Мо́жно О́льгу?",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу, пожа́луйста?",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу к телефо́ну?",
+      "До́брый день! Э́то Руста́м. Позови́те, пожа́луйста, О́льгу."
+     ]
+    },
+    {
+     "ru": "До́брый день! Э́то Руста́м. Мо́жно О́льгу? Я по по́воду встре́чи.",
+     "uz": "Xayrli kun! Bu Rustam. Olgani mumkinmi? Men uchrashuv bo'yicha.",
+     "add": "qaysi masala bo'yicha?",
+     "alt": [
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу? Я звоню́ по по́воду встре́чи.",
+      "Здра́вствуйте! Э́то Руста́м. Мо́жно О́льгу? Я по по́воду встре́чи.",
+      "Здра́вствуйте! Э́то Руста́м. Мо́жно О́льгу? Я звоню́ по по́воду встре́чи.",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу? Э́то по по́воду встре́чи."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Её нет.",
+     "uz": "U yo'q.",
+     "add": "ayol kishi joyida yo'q",
+     "alt": []
+    },
+    {
+     "ru": "Её сейча́с нет.",
+     "uz": "U hozir yo'q.",
+     "add": "hozir",
+     "alt": [
+      "Сейча́с её нет.",
+      "Её нет сейча́с."
+     ]
+    },
+    {
+     "ru": "Её сейча́с нет, она́ на встре́че.",
+     "uz": "U hozir yo'q, uchrashuvda.",
+     "add": "u qayerda?",
+     "alt": [
+      "Сейча́с её нет, она́ на встре́че.",
+      "Её нет сейча́с, она́ на встре́че."
+     ]
+    },
+    {
+     "ru": "Её сейча́с нет, она́ на встре́че. Что ей переда́ть?",
+     "uz": "U hozir yo'q, uchrashuvda. Unga nima deb qo'yay?",
+     "add": "yordam taklif qiling",
+     "alt": [
+      "Её сейча́с нет, она́ на встре́че. Что переда́ть?",
+      "Сейча́с её нет, она́ на встре́че. Что ей переда́ть?",
+      "Сейча́с её нет, она́ на встре́че. Что переда́ть?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Перезвони́те мне.",
+     "uz": "Menga qayta qo'ng'iroq qiling.",
+     "add": "kimga?",
+     "alt": []
+    },
+    {
+     "ru": "Перезвони́те мне, пожа́луйста.",
+     "uz": "Menga qayta qo'ng'iroq qiling, iltimos.",
+     "add": "muloyim qiling",
+     "alt": [
+      "Пожа́луйста, перезвони́те мне.",
+      "Перезвони́те, пожа́луйста, мне."
+     ]
+    },
+    {
+     "ru": "Перезвони́те мне, пожа́луйста, че́рез час.",
+     "uz": "Menga bir soatdan keyin qayta qo'ng'iroq qiling, iltimos.",
+     "add": "qachon?",
+     "alt": [
+      "Перезвони́те мне че́рез час, пожа́луйста.",
+      "Пожа́луйста, перезвони́те мне че́рез час."
+     ]
+    },
+    {
+     "ru": "Перезвони́те мне, пожа́луйста, че́рез час, сейча́с мне неудо́бно говори́ть.",
+     "uz": "Menga bir soatdan keyin qayta qo'ng'iroq qiling, iltimos, hozir gaplashishim noqulay.",
+     "add": "sababi",
+     "alt": [
+      "Перезвони́те мне че́рез час, пожа́луйста, сейча́с мне неудо́бно говори́ть.",
+      "Перезвони́те мне, пожа́луйста, че́рез час, мне сейча́с неудо́бно говори́ть.",
+      "Перезвони́те мне, пожа́луйста, че́рез час, сейча́с неудо́бно говори́ть.",
+      "Перезвони́те мне че́рез час, пожа́луйста, мне сейча́с неудо́бно говори́ть.",
+      "Пожа́луйста, перезвони́те мне че́рез час, сейча́с мне неудо́бно говори́ть."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Извини́те, кто говори́т?",
+   "uz": "O'z ismingizni ayting, xohlasangiz ish joyingiz bilan.",
+   "frame": "До́брый день! Э́то ___.",
+   "hints": [
+    "Руста́м",
+    "Мали́ка",
+    "Руста́м из ба́нка"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "По како́му вопро́су вы звони́те?",
+   "uz": "Qaysi masala bo'yicha qo'ng'iroq qilyapsiz?",
+   "frame": "Я звоню́ по по́воду ___.",
+   "hints": [
+    "рабо́ты",
+    "встре́чи",
+    "отчёта",
+    "кварти́ры"
+   ],
+   "must": [
+    "поводу"
+   ]
+  },
+  {
+   "ask": "О́льги сейча́с нет. Что ей переда́ть?",
+   "uz": "Olga yo'q. Unga bitta xabar qoldiring.",
+   "frame": "Переда́йте, пожа́луйста: ___.",
+   "hints": [
+    "встре́ча за́втра",
+    "звони́л Руста́м",
+    "звони́ла Мали́ка",
+    "я перезвоню́ ве́чером"
+   ],
+   "must": [
+    "передайте"
+   ]
+  },
+  {
+   "ask": "Когда́ вам перезвони́ть?",
+   "uz": "Sizga qachon qayta qo'ng'iroq qilishsin?",
+   "frame": "Перезвони́те мне, пожа́луйста, ___.",
+   "hints": [
+    "че́рез час",
+    "за́втра у́тром",
+    "в два часа́",
+    "ве́чером"
+   ],
+   "must": [
+    "перезвоните",
+    "мне"
+   ]
+  },
+  {
+   "ask": "Алло́! Вам удо́бно говори́ть?",
+   "uz": "Hozir gaplasha olmaysiz. Sababini ayting.",
+   "frame": "Извини́те, ___. Я перезвоню́ по́зже.",
+   "hints": [
+    "я на встре́че",
+    "я сейча́с за́нят",
+    "я сейча́с занята́",
+    "сейча́с неудо́бно"
+   ],
+   "must": [
+    "перезвоню"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Siz Olganing ishxonasiga qo'ng'iroq qildingiz. Go'shakni uning hamkasbi oldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Rustam, Olganing tanishi.",
+   "bot": "Колле́га, Olganing hamkasbi",
+   "turns": [
+    {
+     "bot": "Алло́, я вас слу́шаю.",
+     "botUz": "Allo, eshitaman.",
+     "task": "Salom bering, ismingizni ayting va Olgani so'rang.",
+     "a": "До́брый день! Э́то Руста́м. Мо́жно О́льгу?",
+     "alt": [
+      "Здра́вствуйте! Э́то Руста́м. Мо́жно О́льгу?",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу, пожа́луйста?",
+      "До́брый день! Мо́жно О́льгу?",
+      "Здра́вствуйте! Мо́жно О́льгу?",
+      "Мо́жно О́льгу?",
+      "Мо́жно О́льгу, пожа́луйста?",
+      "Э́то Руста́м. Мо́жно О́льгу?",
+      "До́брый день! Э́то Руста́м. Мо́жно О́льгу к телефо́ну?",
+      "До́брый день! Э́то Руста́м. Позови́те, пожа́луйста, О́льгу.",
+      "Позови́те, пожа́луйста, О́льгу.",
+      "До́брый день! Э́то Руста́м. О́льга на ме́сте?",
+      "Здра́вствуйте! О́льга на ме́сте?",
+      "О́льга на ме́сте?"
+     ],
+     "keys": [
+      "ольгу|месте"
+     ]
+    },
+    {
+     "bot": "Её сейча́с нет, она́ на встре́че. Что переда́ть?",
+     "botUz": "U hozir yo'q, uchrashuvda. Nima deb qo'yay?",
+     "task": "Xabar qoldiring: taqdimot ertaga.",
+     "a": "Переда́йте, пожа́луйста: презента́ция за́втра.",
+     "alt": [
+      "Переда́йте ей, пожа́луйста: презента́ция за́втра.",
+      "Переда́йте: презента́ция за́втра.",
+      "Презента́ция за́втра.",
+      "За́втра презента́ция.",
+      "Переда́йте, пожа́луйста: за́втра презента́ция.",
+      "Переда́йте, пожа́луйста: за́втра бу́дет презента́ция.",
+      "Презента́ция бу́дет за́втра.",
+      "За́втра бу́дет презента́ция.",
+      "Переда́йте, пожа́луйста, что презента́ция за́втра.",
+      "Переда́йте ей, что презента́ция за́втра.",
+      "Скажи́те ей, пожа́луйста: презента́ция за́втра."
+     ],
+     "keys": [
+      "презентаци",
+      "завтра"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А во ско́лько?",
+     "botUz": "Tushunarli. Soat nechada?",
+     "task": "Soat o'nda ekanini ayting.",
+     "a": "В де́сять часо́в.",
+     "alt": [
+      "В де́сять.",
+      "В де́сять утра́.",
+      "В де́сять часо́в утра́.",
+      "За́втра в де́сять.",
+      "За́втра в де́сять часо́в.",
+      "Презента́ция в де́сять.",
+      "Презента́ция в де́сять часо́в.",
+      "Презента́ция бу́дет в де́сять часо́в.",
+      "За́втра у́тром, в де́сять.",
+      "У́тром, в де́сять часо́в."
+     ],
+     "keys": [
+      "десять"
+     ]
+    },
+    {
+     "bot": "Извини́те, вас пло́хо слы́шно.",
+     "botUz": "Kechirasiz, sizni yomon eshityapman.",
+     "task": "Aloqa yomonligini ayting va endi eshityaptimi, so'rang.",
+     "a": "Связь плоха́я. Вы меня́ слы́шите?",
+     "alt": [
+      "Да, связь плоха́я. Вы меня́ слы́шите?",
+      "Связь плоха́я. А сейча́с вы меня́ слы́шите?",
+      "Связь плоха́я. Сейча́с вы меня́ слы́шите?",
+      "Плоха́я связь. Вы меня́ слы́шите?",
+      "Здесь плоха́я связь. Вы меня́ слы́шите?",
+      "Извини́те, связь плоха́я. Вы меня́ слы́шите?",
+      "Вы меня́ слы́шите?",
+      "А сейча́с вы меня́ слы́шите?",
+      "Сейча́с слы́шно?",
+      "Связь плоха́я. А сейча́с слы́шно?",
+      "А сейча́с меня́ слы́шно?",
+      "А сейча́с хорошо́ слы́шно?",
+      "Связь плоха́я. Меня́ слы́шно?"
+     ],
+     "keys": [
+      "слыш"
+     ]
+    },
+    {
+     "bot": "Да, сейча́с хорошо́. Я всё переда́м.",
+     "botUz": "Ha, hozir yaxshi. Hammasini aytib qo'yaman.",
+     "task": "Rahmat ayting va xayrlashing.",
+     "a": "Большо́е спаси́бо! До свида́ния!",
+     "alt": [
+      "Спаси́бо! До свида́ния!",
+      "Спаси́бо большо́е! До свида́ния!",
+      "Спаси́бо, до свида́ния!",
+      "Большо́е спаси́бо!",
+      "Спаси́бо!",
+      "До свида́ния!",
+      "Спаси́бо! Хоро́шего дня!",
+      "Спаси́бо! Всего́ до́брого!",
+      "Хорошо́, спаси́бо! До свида́ния!",
+      "Спаси́бо за по́мощь! До свида́ния!"
+     ],
+     "keys": [
+      "спасибо|свидания"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Siz avtobusdasiz, aloqa yomon. Hamkasbingiz Timur qo'ng'iroq qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Timurning hamkasbi.",
+   "bot": "Тиму́р, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Э́то Тиму́р. Тебе́ удо́бно говори́ть?",
+     "botUz": "Salom! Bu Timur. Hozir gaplasha olasanmi?",
+     "task": "Ha deng, lekin uni yomon eshitayotganingizni ayting.",
+     "a": "Да, но тебя́ пло́хо слы́шно.",
+     "alt": [
+      "Приве́т! Да, но тебя́ пло́хо слы́шно.",
+      "Приве́т, Тиму́р! Да, но тебя́ пло́хо слы́шно.",
+      "Да, удо́бно, но тебя́ пло́хо слы́шно.",
+      "Да, но я тебя́ пло́хо слы́шу.",
+      "Да, но я пло́хо тебя́ слы́шу.",
+      "Приве́т! Да, но я тебя́ пло́хо слы́шу.",
+      "Да, но пло́хо слы́шно.",
+      "Тебя́ пло́хо слы́шно.",
+      "Я тебя́ пло́хо слы́шу.",
+      "Пло́хо слы́шно.",
+      "Да, но связь плоха́я.",
+      "Приве́т! Да, но связь плоха́я."
+     ],
+     "keys": [
+      "слыш|связь"
+     ]
+    },
+    {
+     "bot": "Стра́нно. А ты где?",
+     "botUz": "G'alati. Sen qayerdasan?",
+     "task": "Avtobusda ekaningizni ayting.",
+     "a": "Я в авто́бусе.",
+     "alt": [
+      "В авто́бусе.",
+      "Я сейча́с в авто́бусе.",
+      "Сейча́с я в авто́бусе.",
+      "Я е́ду в авто́бусе.",
+      "Я е́ду на авто́бусе.",
+      "Я в авто́бусе, е́ду домо́й.",
+      "Я в авто́бусе, е́ду на рабо́ту.",
+      "Я в авто́бусе, здесь плоха́я связь."
+     ],
+     "keys": [
+      "автобус"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Я звоню́ по по́воду отчёта. Э́то сро́чно!",
+     "botUz": "Tushunarli. Hisobot bo'yicha qo'ng'iroq qilyapman. Bu shoshilinch!",
+     "task": "Unga bir soatdan keyin qayta qo'ng'iroq qilishingizni ayting.",
+     "a": "Я перезвоню́ тебе́ че́рез час.",
+     "alt": [
+      "Я тебе́ перезвоню́ че́рез час.",
+      "Перезвоню́ че́рез час.",
+      "Я перезвоню́ че́рез час.",
+      "Перезвоню́ тебе́ че́рез час.",
+      "Че́рез час я тебе́ перезвоню́.",
+      "Че́рез час перезвоню́.",
+      "Хорошо́, я перезвоню́ че́рез час.",
+      "Хорошо́, я перезвоню́ тебе́ че́рез час.",
+      "Хорошо́, перезвоню́ че́рез час.",
+      "Поня́тно, перезвоню́ че́рез час.",
+      "Я позвоню́ тебе́ че́рез час.",
+      "Позвоню́ че́рез час."
+     ],
+     "keys": [
+      "перезвон|позвон",
+      "час"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А где О́льга? Она́ не отвеча́ет.",
+     "botUz": "Yaxshi. Olga qayerda? U javob bermayapti.",
+     "task": "Olga band, uchrashuvda ekanini ayting.",
+     "a": "Она́ занята́, она́ на встре́че.",
+     "alt": [
+      "Она́ занята́.",
+      "О́льга занята́.",
+      "Она́ сейча́с занята́.",
+      "Она́ на встре́че.",
+      "О́льга на встре́че.",
+      "Она́ занята́, на встре́че.",
+      "О́льга занята́, она́ на встре́че.",
+      "Она́ сейча́с на встре́че.",
+      "Она́ сейча́с занята́, она́ на встре́че.",
+      "На встре́че.",
+      "Она́ на встре́че, она́ занята́."
+     ],
+     "keys": [
+      "занята|встрече"
+     ]
+    },
+    {
+     "bot": "Поня́тно. Тогда́ жду!",
+     "botUz": "Tushunarli. Unda kutaman!",
+     "task": "Do'stona xayrlashing.",
+     "a": "Хорошо́, пока́!",
+     "alt": [
+      "Пока́!",
+      "Пока́, Тиму́р!",
+      "Хорошо́, пока́, Тиму́р!",
+      "Хорошо́, до встре́чи!",
+      "До встре́чи!",
+      "Дава́й, пока́!",
+      "Договори́лись, пока́!",
+      "Ла́дно, пока́!",
+      "До свя́зи!",
+      "Хорошо́, до свя́зи!",
+      "Пока́, до встре́чи!",
+      "Спаси́бо, пока́!"
+     ],
+     "keys": [
+      "пока|встречи|связи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Olga telefonni ko'tarmadi. Unga ovozli xabar qoldiring: uchrashuvni juma kuniga ko'chirmoqchisiz. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salom bering va ismingizni ayting",
+   "Nima bo'yicha qo'ng'iroq qilayotganingizni ayting",
+   "Ertaga nega bo'lmasligini ayting, juma kunini taklif qiling",
+   "Qachon qayta qo'ng'iroq qilishini va raqamingizni ayting",
+   "Rahmat ayting va xayrlashing"
+  ],
+  "model": "Здра́вствуйте, О́льга! Э́то Руста́м. Я звоню́ по по́воду встре́чи. За́втра я, к сожале́нию, не могу́: у меня́ презента́ция. Дава́йте встре́тимся в пя́тницу, в два часа́. Вам удо́бно? Перезвони́те мне, пожа́луйста, сего́дня ве́чером. Мой но́мер: девяно́сто, сто два́дцать три, со́рок пять, шестьдеся́т семь. Большо́е спаси́бо! До свида́ния!",
+  "modelUz": "Assalomu alaykum, Olga! Bu Rustam. Uchrashuv bo'yicha qo'ng'iroq qilyapman. Ertaga, afsuski, bo'lmaydi: taqdimotim bor. Keling, juma kuni soat ikkida uchrashamiz. Sizga qulaymi? Menga bugun kechqurun qayta qo'ng'iroq qiling, iltimos. Raqamim: to'qson, bir yuz yigirma uch, qirq besh, oltmish yetti. Katta rahmat! Xayr!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ismingizni э́то bilan aytdingizmi? Э́то Руста́м, Я Руста́м emas.",
+   "“Menga” va “sizga” joyidami? Перезвони́те мне. Вам удо́бно?",
+   "Raqamni sekin, bo'lib-bo'lib aytdingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Bankka qo'ng'iroq qildingiz. O'zingizni qanday tanishtirasiz?",
+   "opts": [
+    "Здра́вствуйте! Э́то Руста́м.",
+    "Здра́вствуйте! Я есть Руста́м.",
+    "Здра́вствуйте! Мой Руста́м.",
+    "Здра́вствуйте! Меня́ Руста́м."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Telefonda ism э́то bilan: Э́то Руста́м."
+  },
+  {
+   "q": "Ishda notanish raqam qo'ng'iroq qildi. Go'shakni olib nima deysiz?",
+   "opts": [
+    "Не́ за что!",
+    "Что э́то зна́чит?",
+    "Споко́йной но́чи!",
+    "Алло́, я вас слу́шаю."
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Я вас слу́шаю = eshitaman."
+  },
+  {
+   "q": "Notanish odam ismini aytmadi. Muloyim so'rang.",
+   "opts": [
+    "Э́то кто?",
+    "Извини́те, кто говори́т?",
+    "Ты кто?",
+    "Что говори́т?"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Э́то кто? va Ты кто? notanish odamga qo'pol."
+  },
+  {
+   "q": "Предста́вьтесь, пожа́луйста. Sizdan nima so'rashyapti?",
+   "opts": [
+    "balandroq gapirishni",
+    "kutib turishni",
+    "ismingizni aytishni",
+    "qayta qo'ng'iroq qilishni"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Предста́вьтесь = o'zingizni tanishtiring."
+  },
+  {
+   "q": "Telefonda Olgani so'rayapsiz.",
+   "opts": [
+    "Мо́жно О́льга?",
+    "Мо́жно О́льге?",
+    "Мо́жно О́льги?",
+    "Мо́жно О́льгу?"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "“Kimni?”: О́льга → О́льгу."
+  },
+  {
+   "q": "Позови́те, пожа́луйста, ___.",
+   "opts": [
+    "Тиму́р",
+    "Тиму́ра",
+    "Тиму́ру",
+    "Тиму́ром"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "“Kimni?”, erkak kishi: Тиму́ра."
+  },
+  {
+   "q": "Я звоню́ по по́воду ___.",
+   "opts": [
+    "отчёта",
+    "отчёт",
+    "отчёту",
+    "отчётом"
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "По по́воду dan keyin из dagidek: отчёта."
+  },
+  {
+   "q": "О́льга на ме́сте? degani nima?",
+   "opts": [
+    "Olga yaxshimi?",
+    "Olga qayerdan?",
+    "Olga joyidami?",
+    "Olga bandmi?"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "На ме́сте = joyida, ishxonada."
+  },
+  {
+   "q": "Timur ofisda yo'q. Qanday aytasiz?",
+   "opts": [
+    "Он сейча́с нет.",
+    "Ему́ сейча́с нет.",
+    "Он сейча́с не.",
+    "Его́ сейча́с нет."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Yo'q odam: его́ нет."
+  },
+  {
+   "q": "О́льга сейча́с ___.",
+   "opts": [
+    "за́нят",
+    "занята́",
+    "за́нято",
+    "за́няты"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Bitta ayol haqida: занята́."
+  },
+  {
+   "q": "Olga yo'q. Qo'ng'iroq qilgan odamga yordam taklif qiling.",
+   "opts": [
+    "Кто переда́ть?",
+    "Где переда́ть?",
+    "Что переда́ть?",
+    "Как переда́ть?"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Что переда́ть? = nima deb qo'yay?"
+  },
+  {
+   "q": "Перезвони́те ___, пожа́луйста.",
+   "opts": [
+    "мне",
+    "меня́",
+    "я",
+    "мной"
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "“Kimga?”: мне."
+  },
+  {
+   "q": "“Sizga ertaga qo'ng'iroq qilaman” qanday bo'ladi?",
+   "opts": [
+    "Я позвоню́ вас за́втра.",
+    "Я позвоню́ вы за́втра.",
+    "Я позвоню́ вам за́втра.",
+    "Я позвоню́ ваш за́втра."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "“Kimga?”: вам."
+  },
+  {
+   "q": "“Aytib qo'ying, iltimos: uchrashuv ertaga.”",
+   "opts": [
+    "Перезвони́те, пожа́луйста: встре́ча за́втра.",
+    "Переда́йте, пожа́луйста: встре́ча за́втра.",
+    "Предста́вьтесь, пожа́луйста: встре́ча за́втра.",
+    "Позови́те, пожа́луйста: встре́ча за́втра."
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Переда́йте = aytib qo'ying."
+  },
+  {
+   "q": "Suhbatdoshning ovozi zo'rg'a kelyapti. Nima deysiz?",
+   "opts": [
+    "Вас пло́хо слы́шно.",
+    "Вы оши́блись но́мером.",
+    "Вас нет на ме́сте.",
+    "Я вам переда́м."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Пло́хо слы́шно = yomon eshitilyapti."
+  },
+  {
+   "q": "Sizdan Annani so'rashyapti, siz esa uni tanimaysiz.",
+   "opts": [
+    "А́нна занята́.",
+    "Сейча́с позову́.",
+    "А́нна вы́шла.",
+    "Вы оши́блись но́мером."
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Raqam xato: Вы оши́блись но́мером."
+  },
+  {
+   "q": "Olgaga ovozli xabar qoldiryapsiz. Salomdan keyin nima aytasiz?",
+   "opts": [
+    "До свида́ния!",
+    "Э́то Руста́м.",
+    "Я вас слу́шаю.",
+    "Что переда́ть?"
+   ],
+   "a": 1,
+   "th": 5,
+   "why": "Birinchi qadam: salom va ism."
+  },
+  {
+   "q": "Taksidasiz. Hamkasbingiz qo'ng'iroq qilib, qayerdaligingizni so'radi. “Ofisga ketyapman”:",
+   "opts": [
+    "Я е́ду в о́фис.",
+    "Я е́ду в о́фисе.",
+    "Я иду́ в о́фисе.",
+    "Я е́ду о́фис."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Oldingi bosqichdan. “Qayerga?”: в о́фис, transportda е́ду."
+  },
+  {
+   "q": "“Men Timur bilan ketyapman” qanday bo'ladi?",
+   "opts": [
+    "Я е́ду с Тиму́р.",
+    "Я е́ду с Тиму́ра.",
+    "Я е́ду с Тиму́ром.",
+    "Я е́ду с Тиму́ру."
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Oldingi bosqichdan. “Kim bilan?”: с Тиму́ром."
+  },
+  {
+   "q": "Ko'chada yo'l so'rayapsiz: Извини́те, как дое́хать ___?",
+   "opts": [
+    "до це́нтр",
+    "в це́нтре",
+    "из це́нтра",
+    "до це́нтра"
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Oldingi bosqichdan. “-gacha”: до це́нтра."
+  }
+ ]
+}

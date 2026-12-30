@@ -1,0 +1,1754 @@
+{
+ "id": "8.3",
+ "level": "8-bosqich",
+ "title": "Когда́ бу́дет гото́во?",
+ "uz": "Vazifa va muddat",
+ "minutes": 45,
+ "goals": [
+  "Vazifa bitganini, bitmaganini yoki ulgurmaganingizni aytasiz",
+  "Muddatni so'raysiz va aytasiz: jumagacha, dushanbaga, bir soatdan keyin",
+  "Boshliqqa qisqa hisobot berasiz va yangi muddat kelishasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida “tayyormi?”, “qachon bo'ladi?”, “nima qoldi?” degan savollarga aniq javob berasiz, muddat kelishasiz va ulgurmasangiz, buni xotirjam aytasiz.",
+  "warm": [
+   {
+    "uz": "Menimcha, bu yaxshi fikr.",
+    "ru": "По-мо́ему, э́то хоро́шая иде́я."
+   },
+   {
+    "uz": "Hammasi yaxshi bo'ladi deb o'ylayman.",
+    "ru": "Я ду́маю, что всё бу́дет хорошо́."
+   },
+   {
+    "uz": "Kelolmayman, chunki yig'ilishim bor.",
+    "ru": "Я не могу́ прийти́, потому́ что у меня́ совеща́ние."
+   },
+   {
+    "uz": "U ertaga kelishini aytdi.",
+    "ru": "Он сказа́л, что придёт за́втра."
+   },
+   {
+    "uz": "Vaqt bo'lsa, qo'ng'iroq qilaman.",
+    "ru": "Е́сли бу́дет вре́мя, я позвоню́."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Tayyormi: гото́в, гото́ва, гото́во",
+    "blocks": [
+     {
+      "p": "Ish haqida eng ko'p beriladigan savol: Когда́ бу́дет гото́во? Гото́в so'zi мой, моя́, моё kabi narsaga moslashadi. Narsaning nomi aytilmasa, гото́во deysiz. Kelasi zamonda oldiga бу́дет, ko'plikda бу́дут qo'shiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Nima",
+        "Hozir",
+        "Keyin"
+       ],
+       "rows": [
+        [
+         "отчёт (он)",
+         "Отчёт гото́в.",
+         "Отчёт бу́дет гото́в за́втра."
+        ],
+        [
+         "табли́ца (она́)",
+         "Табли́ца гото́в{а}.",
+         "Табли́ца бу́дет гото́в{а} в сре́ду."
+        ],
+        [
+         "письмо́ (оно́)",
+         "Письмо́ гото́в{о}.",
+         "Письмо́ бу́дет гото́в{о} ве́чером."
+        ],
+        [
+         "докуме́нты (они́)",
+         "Докуме́нты гото́в{ы}.",
+         "Докуме́нты бу́дут гото́в{ы} за́втра."
+        ],
+        [
+         "nomi aytilmasa",
+         "Всё гото́в{о}.",
+         "Когда́ бу́дет гото́в{о}?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Odam haqida ham shu so'z: erkak Я гото́в, ayol Я гото́ва deydi. Bu “men tayyorman, boshlasak bo'ladi” degani. Вы bilan, bitta odam bo'lsa ham, -ы: Вы гото́вы?"
+     },
+     {
+      "daftar": "отчёт гото́в | табли́ца гото́в{а} | всё гото́в{о} | докуме́нты гото́в{ы}"
+     }
+    ]
+   },
+   {
+    "title": "Bitdi, hali yo'q, ulgurmadim",
+    "blocks": [
+     {
+      "p": "Уже́ va ещё не sizga 6.4-darsdan tanish. Ishda ularning yoniga почти́ (deyarli) va успе́ть (ulgurmoq) qo'shiladi. Я не успе́л “vaqtim yetmadi” degan oddiy, xafa qilmaydigan javob."
+     },
+     {
+      "table": {
+       "head": [
+        "Holat",
+        "Ruscha",
+        "O'zbekcha"
+       ],
+       "rows": [
+        [
+         "bitdi",
+         "Я уже́ отпра́вил отчёт.",
+         "Hisobotni yuborib bo'ldim."
+        ],
+        [
+         "oz qoldi",
+         "Почти́ гото́во.",
+         "Deyarli tayyor."
+        ],
+        [
+         "ish ketyapti",
+         "Я ещё де́лаю.",
+         "Hali qilyapman."
+        ],
+        [
+         "bitmadi",
+         "Ещё не гото́во. / Пока́ нет.",
+         "Hali tayyor emas. / Hozircha yo'q."
+        ],
+        [
+         "vaqt yetmadi",
+         "Я ещё не успе́л.",
+         "Hali ulgurmadim."
+        ],
+        [
+         "vaqt so'rash",
+         "Мне ну́жно ещё два дня.",
+         "Menga yana ikki kun kerak."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Ayol kishi: отпра́вила, успе́ла. Успе́ть dan keyin natija so'zi turadi: Я не успе́л прове́рить (tekshirishga ulgurmadim). Kelasi zamoni: успе́ю, не успе́ю."
+     },
+     {
+      "p": "Ещё ikki ma'noli: ещё не гото́во (hali tayyor emas), ещё два дня (yana ikki kun). Qo'shimcha vaqt so'raganda ikkinchisi kerak."
+     },
+     {
+      "p": "Уже́ не bilan ehtiyot bo'ling: u “endi ... emas” degani. Я уже́ не рабо́таю там = endi u yerda ishlamayman. “Hali qilmadim” esa faqat ещё не bilan."
+     },
+     {
+      "daftar": "уже́ сде́лал = bitdi | ещё не сде́лал = hali yo'q | не успе́л = ulgurmadim"
+     }
+    ]
+   },
+   {
+    "title": "Qachongacha: до va к",
+    "blocks": [
+     {
+      "p": "До “-gacha” degani: ish shu chegaradan oldin bitadi. К “-ga” degani: shu paytga kelib tayyor turadi. До dan keyin so'z нет маши́ны dagi kabi -а yoki -ы oladi, к dan keyin esa “kimga?” dagi kabi -у yoki -е."
+     },
+     {
+      "table": {
+       "head": [
+        "Qachon",
+        "до: ...gacha",
+        "к: ...ga tayyor"
+       ],
+       "rows": [
+        [
+         "понеде́льник",
+         "[до] понеде́льник{а}",
+         "[к] понеде́льник{у}"
+        ],
+        [
+         "вто́рник",
+         "[до] вто́рник{а}",
+         "[ко] вто́рник{у}"
+        ],
+        [
+         "среда́",
+         "[до] сред{ы́}",
+         "[к] сред{е́}"
+        ],
+        [
+         "четве́рг",
+         "[до] четверг{а́}",
+         "[к] четверг{у́}"
+        ],
+        [
+         "пя́тница",
+         "[до] пя́тниц{ы}",
+         "[к] пя́тниц{е}"
+        ],
+        [
+         "ве́чер",
+         "[до] ве́чер{а}",
+         "[к] ве́чер{у}"
+        ],
+        [
+         "пять часо́в",
+         "[до] пят{и́}",
+         "[к] пят{и́}"
+        ]
+       ]
+      }
+     },
+     {
+      "ex": [
+       {
+        "ru": "Како́й срок? До пя́тницы.",
+        "uz": "Muddati qanday? Jumagacha."
+       },
+       {
+        "ru": "Мне ну́жно всё зако́нчить до конца́ дня.",
+        "uz": "Hammasini kun oxirigacha tugatishim kerak."
+       },
+       {
+        "ru": "Отчёт бу́дет гото́в к понеде́льнику.",
+        "uz": "Hisobot dushanbaga tayyor bo'ladi."
+       }
+      ],
+      "title": "Ishda"
+     },
+     {
+      "p": "Muddatni o'zingiz so'rasangiz: Како́й срок? yoki Когда́ ну́жно сде́лать? Вто́рник oldida к emas, ко aytiladi, talaffuzi oson bo'lsin uchun."
+     },
+     {
+      "p": "До пя́тницы deganda juma kunining o'zi kiradimi, har kim har xil tushunadi. Muddat muhim bo'lsa, soatini ayting: в пя́тницу до пяти́."
+     },
+     {
+      "daftar": "до пя́тниц{ы} = jumagacha | к пя́тниц{е} = jumaga tayyor | в пя́тницу = juma kuni"
+     }
+    ]
+   },
+   {
+    "title": "Bir soatdan keyin yoki bir soatda: че́рез, за",
+    "blocks": [
+     {
+      "p": "Че́рез час “bir soatdan keyin”, ya'ni qachon? За час “bir soatda, bir soat ichida”, ya'ni ishga qancha vaqt ketadi? Ikkalasidan keyin ham so'z bir xil: час, два часа́, неде́лю, полчаса́."
+     },
+     {
+      "table": {
+       "head": [
+        "Savol",
+        "Ruscha",
+        "O'zbekcha"
+       ],
+       "rows": [
+        [
+         "qachon?",
+         "Я позвоню́ че́рез час.",
+         "Bir soatdan keyin qo'ng'iroq qilaman."
+        ],
+        [
+         "qachon?",
+         "Всё бу́дет гото́во че́рез два дня.",
+         "Hammasi ikki kundan keyin tayyor bo'ladi."
+        ],
+        [
+         "qancha vaqtda?",
+         "Я сде́лаю э́то за час.",
+         "Buni bir soatda qilib bo'laman."
+        ],
+        [
+         "qancha vaqtda?",
+         "Я всё прове́рил за два дня.",
+         "Hammasini ikki kunda tekshirib chiqdim."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "За bilan natija so'zi keladi: сде́лал за час. Че́рез dan keyin muddat uzunligi turadi, kun nomi emas. “Jumagacha” doim до пя́тницы."
+     },
+     {
+      "daftar": "че́рез час = bir soatdan keyin | за час = bir soatda"
+     }
+    ]
+   },
+   {
+    "title": "Qisqa hisobot",
+    "blocks": [
+     {
+      "p": "Boshliq Как дела́ с отчётом? (hisobot qalay?) deb so'rasa, uch narsani kutadi: nima bitdi, nima qoldi, qachon tayyor. Shu tartibda javob bering."
+     },
+     {
+      "table": {
+       "head": [
+        "Qadam",
+        "Ruscha",
+        "O'zbekcha"
+       ],
+       "rows": [
+        [
+         "nima bitdi",
+         "Я получи́л докуме́нты и всё прове́рил.",
+         "Hujjatlarni oldim va hammasini tekshirdim."
+        ],
+        [
+         "muammo",
+         "Там была́ оши́бка, я её испра́вил.",
+         "U yerda xato bor edi, uni tuzatdim."
+        ],
+        [
+         "nima qoldi",
+         "Табли́цу я на́чал, но ещё не зако́нчил.",
+         "Jadvalni boshladim, lekin hali tugatmadim."
+        ],
+        [
+         "qachon",
+         "Зако́нчу к среде́.",
+         "Chorshanbaga tugataman."
+        ],
+        [
+         "ulgurmasangiz",
+         "Не успе́ю, потому́ что мно́го рабо́ты. Мо́жно до пя́тницы?",
+         "Ulgurmayman, chunki ish ko'p. Jumagacha bo'ladimi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Quruq Не успе́ю deb to'xtamang: sababini va yangi muddatni ayting. Ayol kishi: получи́ла, прове́рила, испра́вила, начала́, зако́нчила."
+     },
+     {
+      "daftar": "Я уже́ ... | Ещё не ... | Бу́дет гото́во к ..."
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "p": "“Siz” gaplari erkak kishi nomidan. Ayol kishi -ла bilan aytadi."
+     },
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "До́брое у́тро! Вы уже́ отпра́вили отчёт?",
+        "uz": "Xayrli tong! Hisobotni yubordingizmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ещё нет, но он почти́ гото́в.",
+        "uz": "Hali yo'q, lekin deyarli tayyor."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А когда́ бу́дет гото́в?",
+        "uz": "Qachon tayyor bo'ladi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Че́рез час. Я ещё не всё прове́рил.",
+        "uz": "Bir soatdan keyin. Hali hammasini tekshirmadim."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Хорошо́. Дире́ктор ждёт отчёт до двух.",
+        "uz": "Yaxshi. Direktor hisobotni ikkigacha kutyapti."
+       },
+       {
+        "who": "Siz",
+        "ru": "Поня́тно. Успе́ю!",
+        "uz": "Tushunarli. Ulguraman!"
+       }
+      ],
+      "title": "Ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Тиму́р",
+        "ru": "Приве́т! Ты получи́л моё письмо́?",
+        "uz": "Salom! Xatimni oldingmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, получи́л у́тром. Како́й срок?",
+        "uz": "Ha, ertalab oldim. Muddati qanday?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "До пя́тницы. Успе́ешь?",
+        "uz": "Jumagacha. Ulgurasanmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Не успе́ю, у меня́ мно́го рабо́ты. Мо́жно к понеде́льнику?",
+        "uz": "Ulgurmayman, ishim ko'p. Dushanbaga bo'ladimi?"
+       },
+       {
+        "who": "Тиму́р",
+        "ru": "Хорошо́, дава́й к понеде́льнику.",
+        "uz": "Yaxshi, dushanbaga bo'la qolsin."
+       },
+       {
+        "who": "Siz",
+        "ru": "Договори́лись!",
+        "uz": "Kelishdik!"
+       }
+      ],
+      "title": "Hamkasb bilan"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Дире́ктор",
+        "ru": "До́брый день! Что уже́ гото́во?",
+        "uz": "Xayrli kun! Nimalar tayyor?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Я прове́рил докуме́нты и испра́вил оши́бки.",
+        "uz": "Hujjatlarni tekshirdim va xatolarni tuzatdim."
+       },
+       {
+        "who": "Дире́ктор",
+        "ru": "Так бы́стро?",
+        "uz": "Shunchalik tezmi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, я всё сде́лал за два дня.",
+        "uz": "Ha, hammasini ikki kunda qildim."
+       },
+       {
+        "who": "Дире́ктор",
+        "ru": "Отли́чно! А презента́ция?",
+        "uz": "Zo'r! Taqdimot-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Презента́ция ещё не гото́ва. Зако́нчу к среде́.",
+        "uz": "Taqdimot hali tayyor emas. Chorshanbaga tugataman."
+       }
+      ],
+      "title": "Direktor xonasida"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "до пя́тница",
+         "до пя́тницы",
+         "до dan keyin so'z oxiri o'zgaradi: -ы, -а"
+        ],
+        [
+         "“Jumagacha”: че́рез пя́тницу",
+         "до пя́тницы",
+         "че́рез kun nomi bilan emas, muddat bilan: че́рез два дня"
+        ],
+        [
+         "“Bir soatda qildim”: Я сде́лал че́рез час.",
+         "Я сде́лал за час.",
+         "че́рез час = bir soatdan keyin"
+        ],
+        [
+         "Я уже́ не сде́лал.",
+         "Я ещё не сде́лал.",
+         "“hali” = ещё, уже́ не esa “endi ... emas”"
+        ],
+        [
+         "Отчёт гото́ва.",
+         "Отчёт гото́в.",
+         "отчёт = он, shuning uchun -а yo'q"
+        ],
+        [
+         "Я гото́вый.",
+         "Я гото́в. / Я гото́ва.",
+         "“tayyorman” deganda qisqa shakl aytiladi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Muddat",
+  "Ish holati",
+  "Hisobot"
+ ],
+ "words": [
+  {
+   "ru": "срок",
+   "uz": "muddat",
+   "g": "m",
+   "form": "срок, сро́к{и}",
+   "set": 1,
+   "ex": {
+    "ru": "Како́й срок?",
+    "uz": "Muddati qanday?"
+   }
+  },
+  {
+   "ru": "до пя́тницы",
+   "uz": "jumagacha",
+   "g": "-",
+   "form": "пя́тниц{а} → [до] пя́тниц{ы}",
+   "set": 1,
+   "ex": {
+    "ru": "Я зако́нчу [до] пя́тниц{ы}.",
+    "uz": "Jumagacha tugataman."
+   }
+  },
+  {
+   "ru": "до конца́ дня",
+   "uz": "kun oxirigacha",
+   "g": "-",
+   "form": "коне́ц → [до] конц{а́}",
+   "set": 1,
+   "ex": {
+    "ru": "Я жду отве́т [до] конца́ дня.",
+    "uz": "Kun oxirigacha javob kutaman."
+   }
+  },
+  {
+   "ru": "к понеде́льнику",
+   "uz": "dushanbaga (tayyor)",
+   "g": "-",
+   "form": "понеде́льник → [к] понеде́льник{у}",
+   "set": 1,
+   "ex": {
+    "ru": "Всё бу́дет гото́во [к] понеде́льник{у}.",
+    "uz": "Hammasi dushanbaga tayyor bo'ladi."
+   }
+  },
+  {
+   "ru": "к ве́черу",
+   "uz": "kechga, kechga borib",
+   "g": "-",
+   "form": "ве́чер → [к] ве́чер{у}",
+   "set": 1,
+   "ex": {
+    "ru": "Я отпра́влю письмо́ [к] ве́чер{у}.",
+    "uz": "Xatni kechga yuboraman."
+   }
+  },
+  {
+   "ru": "за час",
+   "uz": "bir soatda, bir soat ichida",
+   "g": "-",
+   "form": "[за] час, [за] два часа́",
+   "set": 1,
+   "ex": {
+    "ru": "Мы всё сде́лали [за] час.",
+    "uz": "Hammasini bir soatda qildik."
+   }
+  },
+  {
+   "ru": "за два дня",
+   "uz": "ikki kunda, ikki kun ichida",
+   "g": "-",
+   "form": "[за] день, [за] два дня",
+   "set": 1,
+   "ex": {
+    "ru": "Он прочита́л кни́гу [за] два дня.",
+    "uz": "U kitobni ikki kunda o'qib bo'ldi."
+   }
+  },
+  {
+   "ru": "че́рез полчаса́",
+   "uz": "yarim soatdan keyin",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Я позвоню́ [че́рез] полчаса́.",
+    "uz": "Yarim soatdan keyin qo'ng'iroq qilaman."
+   }
+  },
+  {
+   "ru": "во́время",
+   "uz": "o'z vaqtida",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "Мы всё сде́лали во́время.",
+    "uz": "Hammasini o'z vaqtida qildik."
+   }
+  },
+  {
+   "ru": "гото́в",
+   "uz": "tayyor",
+   "g": "-",
+   "form": "гото́в, гото́в{а}, гото́в{о}, гото́в{ы}",
+   "set": 2,
+   "ex": {
+    "ru": "Обе́д гото́в!",
+    "uz": "Tushlik tayyor!"
+   }
+  },
+  {
+   "ru": "пока́ нет",
+   "uz": "hozircha yo'q",
+   "g": "-",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Отчёт гото́в? Пока́ нет.",
+    "uz": "Hisobot tayyormi? Hozircha yo'q."
+   }
+  },
+  {
+   "ru": "успе́ть",
+   "uz": "ulgurmoq",
+   "g": "v",
+   "form": "я успе́{ю}, ты успе́{ешь}, они́ успе́{ют}",
+   "set": 2,
+   "ex": {
+    "ru": "Вы успе́ете до ве́чера?",
+    "uz": "Kechgacha ulgurasizmi?"
+   }
+  },
+  {
+   "ru": "нача́ть",
+   "uz": "boshlamoq (bir marta)",
+   "g": "v",
+   "form": "на́чал, начал{а́}, на́чал{и}",
+   "set": 2,
+   "ex": {
+    "ru": "Мы уже́ на́чали рабо́тать.",
+    "uz": "Biz ishlashni boshladik."
+   }
+  },
+  {
+   "ru": "зако́нчить",
+   "uz": "tugatmoq",
+   "g": "v",
+   "form": "я зако́нч{у}, ты зако́нч{ишь}, они́ зако́нч{ат}",
+   "set": 2,
+   "ex": {
+    "ru": "Когда́ вы зако́нчите?",
+    "uz": "Qachon tugatasiz?"
+   }
+  },
+  {
+   "ru": "получи́ть",
+   "uz": "olmoq (xat, hujjat, pul)",
+   "g": "v",
+   "form": "я получ{у́}, ты полу́ч{ишь}, они́ полу́ч{ат}",
+   "set": 3,
+   "ex": {
+    "ru": "Вы получи́ли моё письмо́?",
+    "uz": "Xatimni oldingizmi?"
+   }
+  },
+  {
+   "ru": "прове́рить",
+   "uz": "tekshirib chiqmoq",
+   "g": "v",
+   "form": "я прове́р{ю}, ты прове́р{ишь}, они́ прове́р{ят}",
+   "set": 3,
+   "ex": {
+    "ru": "Прове́рьте, пожа́луйста, докуме́нты.",
+    "uz": "Hujjatlarni tekshirib ko'ring, iltimos."
+   }
+  },
+  {
+   "ru": "испра́вить",
+   "uz": "tuzatmoq (xatoni)",
+   "g": "v",
+   "form": "я испра́вл{ю}, ты испра́в{ишь}, они́ испра́в{ят}",
+   "set": 3,
+   "ex": {
+    "ru": "Я испра́влю всё за час.",
+    "uz": "Hammasini bir soatda tuzataman."
+   }
+  },
+  {
+   "ru": "оши́бка",
+   "uz": "xato",
+   "g": "f",
+   "form": "оши́бк{а}, оши́бк{и}",
+   "set": 3,
+   "ex": {
+    "ru": "Здесь есть оши́бка.",
+    "uz": "Bu yerda xato bor."
+   }
+  },
+  {
+   "ru": "табли́ца",
+   "uz": "jadval",
+   "g": "f",
+   "form": "табли́ц{а} → табли́ц{у}",
+   "set": 3,
+   "ex": {
+    "ru": "Табли́ца уже́ гото́ва.",
+    "uz": "Jadval allaqachon tayyor."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Vaziyatga mos so'z",
+   "desc": "Ish bitdimi, qachon bitadi? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "“Jumagacha qilish kerak”: Ну́жно сде́лать ___.",
+     "opts": [
+      "че́рез пя́тницу",
+      "до пя́тница",
+      "до пя́тницы"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "“-gacha” = до, пя́тница → до пя́тницы."
+    },
+    {
+     "q": "Hisobot hali bitmagan: Я ___ сде́лал отчёт.",
+     "opts": [
+      "уже́ не",
+      "ещё не",
+      "уже́"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "“Hali” = ещё не. Уже́ не = endi ... emas."
+    },
+    {
+     "q": "Hozir 18:00, siz 19:00 da qo'ng'iroq qilasiz: Я позвоню́ ___.",
+     "opts": [
+      "че́рез час",
+      "за час",
+      "час"
+     ],
+     "a": 0,
+     "th": 3,
+     "why": "Bir soatdan keyin = че́рез час."
+    },
+    {
+     "q": "Ishga bir soat ketdi: Я всё прове́рил ___.",
+     "opts": [
+      "че́рез час",
+      "за час",
+      "до ча́са"
+     ],
+     "a": 1,
+     "th": 3,
+     "why": "Qancha vaqtda? За час."
+    },
+    {
+     "q": "Презента́ция ещё не ___.",
+     "opts": [
+      "гото́в",
+      "гото́во",
+      "гото́ва"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "Презента́ция = она́, shuning uchun гото́ва."
+    },
+    {
+     "q": "Dushanba ertalab hujjatlar stolda turadi: Докуме́нты бу́дут гото́вы ___.",
+     "opts": [
+      "к понеде́льнику",
+      "за понеде́льник",
+      "че́рез понеде́льник"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Shu kunga kelib tayyor = к понеде́льнику."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "Мне ну́жно всё зако́нчить до пя́тниц___.",
+     "uz": "Hammasini jumagacha tugatishim kerak.",
+     "a": "ы",
+     "full": "Мне ну́жно всё зако́нчить до пя́тницы.",
+     "th": 2,
+     "why": "До dan keyin: пя́тница → пя́тницы."
+    },
+    {
+     "q": "Отчёт бу́дет гото́в к понеде́льник___.",
+     "uz": "Hisobot dushanbaga tayyor bo'ladi.",
+     "a": "у",
+     "full": "Отчёт бу́дет гото́в к понеде́льнику.",
+     "th": 2,
+     "why": "К dan keyin -у: к понеде́льнику."
+    },
+    {
+     "q": "Табли́ца уже́ гото́в___.",
+     "uz": "Jadval allaqachon tayyor.",
+     "a": "а",
+     "full": "Табли́ца уже́ гото́ва.",
+     "th": 0,
+     "why": "Табли́ца = она́: гото́ва."
+    },
+    {
+     "q": "Докуме́нты ещё не гото́в___.",
+     "uz": "Hujjatlar hali tayyor emas.",
+     "a": "ы",
+     "full": "Докуме́нты ещё не гото́вы.",
+     "th": 0,
+     "why": "Ko'plik: гото́вы."
+    },
+    {
+     "q": "Мы сде́лаем всё за неде́л___.",
+     "uz": "Hammasini bir haftada qilamiz.",
+     "a": "ю",
+     "full": "Мы сде́лаем всё за неде́лю.",
+     "th": 3,
+     "why": "За dan keyin неде́ля → неде́лю."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Hisobot hali tayyor emas.",
+     "a": "Отчёт ещё не гото́в.",
+     "alt": [
+      "Ещё не гото́в отчёт."
+     ],
+     "extra": [
+      "уже́"
+     ],
+     "th": 1,
+     "why": "“Hali ... emas” = ещё не."
+    },
+    {
+     "uz": "Xatni yarim soatdan keyin yuboraman.",
+     "a": "Я отпра́влю письмо́ че́рез полчаса́.",
+     "alt": [
+      "Че́рез полчаса́ я отпра́влю письмо́.",
+      "Письмо́ я отпра́влю че́рез полчаса́.",
+      "Я че́рез полчаса́ отпра́влю письмо́.",
+      "Отпра́влю письмо́ че́рез полчаса́."
+     ],
+     "extra": [
+      "за"
+     ],
+     "th": 3,
+     "why": "“... dan keyin” = че́рез."
+    },
+    {
+     "uz": "Hammasini ikki kunda tekshirdim.",
+     "a": "Я всё прове́рил за два дня.",
+     "alt": [
+      "Я прове́рил всё за два дня.",
+      "За два дня я всё прове́рил.",
+      "За два дня я прове́рил всё.",
+      "Всё прове́рил за два дня.",
+      "Я за два дня всё прове́рил.",
+      "Всё я прове́рил за два дня."
+     ],
+     "extra": [
+      "че́рез"
+     ],
+     "th": 3,
+     "why": "Qancha vaqtda? За два дня. Ayol kishi: прове́рила."
+    },
+    {
+     "uz": "Menga yana ikki kun kerak.",
+     "a": "Мне ну́жно ещё два дня.",
+     "alt": [
+      "Мне ещё ну́жно два дня.",
+      "Ещё два дня мне ну́жно.",
+      "Мне ну́жно два дня ещё."
+     ],
+     "extra": [
+      "уже́"
+     ],
+     "th": 1,
+     "why": "Bu yerda ещё = yana."
+    },
+    {
+     "uz": "Kechirasiz, jumagacha ulgurmayman.",
+     "a": "Извини́те, я не успе́ю до пя́тницы.",
+     "alt": [
+      "Извини́те, до пя́тницы я не успе́ю.",
+      "Извини́те, я до пя́тницы не успе́ю.",
+      "Я не успе́ю до пя́тницы, извини́те.",
+      "До пя́тницы я не успе́ю, извини́те.",
+      "Извини́те, не успе́ю до пя́тницы.",
+      "Извини́те, до пя́тницы не успе́ю."
+     ],
+     "extra": [
+      "пя́тницу"
+     ],
+     "th": 2,
+     "why": "До bilan пя́тницы. В пя́тницу esa “juma kuni”."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "Когда́ бу́дет гото́во?",
+     "uz": "Qachon tayyor bo'ladi?",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "Мы получи́ли ва́ше письмо́.",
+     "uz": "Xatingizni oldik.",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Дире́ктор ждёт отчёт до конца́ дня.",
+     "uz": "Direktor hisobotni kun oxirigacha kutyapti.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Почти́ гото́во, ну́жно ещё полчаса́.",
+     "uz": "Deyarli tayyor, yana yarim soat kerak.",
+     "alt": [],
+     "th": 1
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Qachon tayyor bo'ladi?",
+     "a": "Когда́ бу́дет гото́во?",
+     "alt": [
+      "Когда́ э́то бу́дет гото́во?",
+      "Когда́ всё бу́дет гото́во?",
+      "А когда́ бу́дет гото́во?",
+      "Когда́ бу́дет всё гото́во?"
+     ],
+     "th": 0,
+     "why": "Narsa nomi yo'q: гото́во."
+    },
+    {
+     "uz": "Men hali ulgurmadim.",
+     "a": "Я ещё не успе́л.",
+     "alt": [
+      "Ещё не успе́л.",
+      "Я пока́ не успе́л.",
+      "Пока́ не успе́л.",
+      "Я ещё не успе́ла.",
+      "Ещё не успе́ла.",
+      "Я пока́ не успе́ла.",
+      "Пока́ не успе́ла."
+     ],
+     "th": 1,
+     "why": "Ayol kishi: успе́ла."
+    },
+    {
+     "uz": "Hisobotni allaqachon yubordim.",
+     "a": "Я уже́ отпра́вил отчёт.",
+     "alt": [
+      "Уже́ отпра́вил отчёт.",
+      "Отчёт я уже́ отпра́вил.",
+      "Отчёт уже́ отпра́вил.",
+      "Я отчёт уже́ отпра́вил.",
+      "Я уже́ отпра́вил э́тот отчёт.",
+      "Я уже́ отпра́вила отчёт.",
+      "Уже́ отпра́вила отчёт.",
+      "Отчёт я уже́ отпра́вила.",
+      "Отчёт уже́ отпра́вила.",
+      "Я отчёт уже́ отпра́вила.",
+      "Я уже́ отпра́вила э́тот отчёт."
+     ],
+     "th": 1,
+     "why": "Ayol kishi: отпра́вила."
+    },
+    {
+     "uz": "Taqdimot chorshanbaga tayyor bo'ladi.",
+     "a": "Презента́ция бу́дет гото́ва к среде́.",
+     "alt": [
+      "К среде́ презента́ция бу́дет гото́ва.",
+      "Презента́ция к среде́ бу́дет гото́ва.",
+      "К среде́ бу́дет гото́ва презента́ция."
+     ],
+     "th": 2,
+     "why": "К bilan среда́ → к среде́, презента́ция bilan гото́ва."
+    },
+    {
+     "uz": "Buni bir soatda qilib bo'laman.",
+     "a": "Я сде́лаю э́то за час.",
+     "alt": [
+      "Я э́то сде́лаю за час.",
+      "Сде́лаю э́то за час.",
+      "Я сде́лаю за час.",
+      "Сде́лаю за час.",
+      "За час сде́лаю.",
+      "За час я э́то сде́лаю.",
+      "Я за час э́то сде́лаю.",
+      "Э́то я сде́лаю за час.",
+      "Я зако́нчу э́то за час."
+     ],
+     "th": 3,
+     "why": "Qancha vaqtda? За час."
+    },
+    {
+     "uz": "Xatoni tuzatdim.",
+     "a": "Я испра́вил оши́бку.",
+     "alt": [
+      "Испра́вил оши́бку.",
+      "Оши́бку я испра́вил.",
+      "Я уже́ испра́вил оши́бку.",
+      "Оши́бку испра́вил.",
+      "Я испра́вил э́ту оши́бку.",
+      "Я испра́вила оши́бку.",
+      "Испра́вила оши́бку.",
+      "Оши́бку я испра́вила.",
+      "Я уже́ испра́вила оши́бку.",
+      "Оши́бку испра́вила.",
+      "Я испра́вила э́ту оши́бку."
+     ],
+     "th": 4,
+     "why": "Оши́бка → оши́бку. Ayol kishi: испра́вила."
+    },
+    {
+     "uz": "Dushanbagacha bo'ladimi? (yangi muddat so'rang)",
+     "a": "Мо́жно до понеде́льника?",
+     "alt": [
+      "До понеде́льника мо́жно?",
+      "А мо́жно до понеде́льника?",
+      "А до понеде́льника мо́жно?",
+      "Мо́жно до понеде́льника, пожа́луйста?"
+     ],
+     "th": 4,
+     "why": "До bilan понеде́льника."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Отчёт ещё не гото́в.",
+     "uz": "Hisobot hali tayyor emas.",
+     "add": "holatni ayting",
+     "alt": []
+    },
+    {
+     "ru": "Отчёт ещё не гото́в, я не успе́л.",
+     "uz": "Hisobot hali tayyor emas, ulgurmadim.",
+     "add": "sababi: vaqt yetmadi",
+     "alt": [
+      "Отчёт ещё не гото́в, не успе́л.",
+      "Отчёт ещё не гото́в, я не успе́ла.",
+      "Отчёт ещё не гото́в, не успе́ла."
+     ]
+    },
+    {
+     "ru": "Отчёт ещё не гото́в, я не успе́л всё прове́рить.",
+     "uz": "Hisobot hali tayyor emas, hammasini tekshirishga ulgurmadim.",
+     "add": "nimaga ulgurmadingiz?",
+     "alt": [
+      "Отчёт ещё не гото́в, я не успе́л прове́рить всё.",
+      "Отчёт ещё не гото́в, не успе́л всё прове́рить.",
+      "Отчёт ещё не гото́в, я не успе́ла всё прове́рить.",
+      "Отчёт ещё не гото́в, я не успе́ла прове́рить всё.",
+      "Отчёт ещё не гото́в, не успе́ла всё прове́рить."
+     ]
+    },
+    {
+     "ru": "Отчёт ещё не гото́в, я не успе́л всё прове́рить. Отпра́влю к ве́черу.",
+     "uz": "Hisobot hali tayyor emas, hammasini tekshirishga ulgurmadim. Kechga yuboraman.",
+     "add": "qachon yuborasiz?",
+     "alt": [
+      "Отчёт ещё не гото́в, я не успе́л всё прове́рить. Я отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́л всё прове́рить. К ве́черу отпра́влю.",
+      "Отчёт ещё не гото́в, я не успе́л прове́рить всё. Отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, не успе́л всё прове́рить. Отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́л всё прове́рить. Отпра́влю его́ к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́ла всё прове́рить. Отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́ла всё прове́рить. Я отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́ла всё прове́рить. К ве́черу отпра́влю.",
+      "Отчёт ещё не гото́в, я не успе́ла прове́рить всё. Отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, не успе́ла всё прове́рить. Отпра́влю к ве́черу.",
+      "Отчёт ещё не гото́в, я не успе́ла всё прове́рить. Отпра́влю его́ к ве́черу."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я зако́нчу.",
+     "uz": "Tugataman.",
+     "add": "va'da bering",
+     "alt": [
+      "Зако́нчу."
+     ]
+    },
+    {
+     "ru": "Я зако́нчу презента́цию.",
+     "uz": "Taqdimotni tugataman.",
+     "add": "nimani?",
+     "alt": [
+      "Зако́нчу презента́цию."
+     ]
+    },
+    {
+     "ru": "Я зако́нчу презента́цию до пя́тницы.",
+     "uz": "Taqdimotni jumagacha tugataman.",
+     "add": "qachongacha?",
+     "alt": [
+      "Зако́нчу презента́цию до пя́тницы.",
+      "До пя́тницы я зако́нчу презента́цию.",
+      "Я до пя́тницы зако́нчу презента́цию."
+     ]
+    },
+    {
+     "ru": "Я ду́маю, что зако́нчу презента́цию до пя́тницы.",
+     "uz": "Taqdimotni jumagacha tugataman deb o'ylayman.",
+     "add": "“deb o'ylayman” qo'shing",
+     "alt": [
+      "Я ду́маю, что я зако́нчу презента́цию до пя́тницы.",
+      "Ду́маю, что зако́нчу презента́цию до пя́тницы.",
+      "Я ду́маю, что до пя́тницы зако́нчу презента́цию.",
+      "Ду́маю, зако́нчу презента́цию до пя́тницы.",
+      "Я ду́маю, зако́нчу презента́цию до пя́тницы."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Я получи́л докуме́нты.",
+     "uz": "Hujjatlarni oldim.",
+     "add": "nima keldi?",
+     "alt": [
+      "Докуме́нты я получи́л.",
+      "Я получи́ла докуме́нты.",
+      "Докуме́нты я получи́ла."
+     ]
+    },
+    {
+     "ru": "Я получи́л докуме́нты и всё прове́рил.",
+     "uz": "Hujjatlarni oldim va hammasini tekshirdim.",
+     "add": "keyin nima qildingiz?",
+     "alt": [
+      "Я получи́л докуме́нты и прове́рил всё.",
+      "Я получи́ла докуме́нты и всё прове́рила.",
+      "Я получи́ла докуме́нты и прове́рила всё."
+     ]
+    },
+    {
+     "ru": "Я получи́л докуме́нты и всё прове́рил за час.",
+     "uz": "Hujjatlarni oldim va hammasini bir soatda tekshirdim.",
+     "add": "qancha vaqtda?",
+     "alt": [
+      "Я получи́л докуме́нты и прове́рил всё за час.",
+      "Я получи́л докуме́нты и за час всё прове́рил.",
+      "Я получи́ла докуме́нты и всё прове́рила за час.",
+      "Я получи́ла докуме́нты и прове́рила всё за час.",
+      "Я получи́ла докуме́нты и за час всё прове́рила."
+     ]
+    },
+    {
+     "ru": "Я получи́л докуме́нты и всё прове́рил за час. Всё гото́во!",
+     "uz": "Hujjatlarni oldim va hammasini bir soatda tekshirdim. Hammasi tayyor!",
+     "add": "natijani ayting",
+     "alt": [
+      "Я получи́л докуме́нты и прове́рил всё за час. Всё гото́во!",
+      "Я получи́л докуме́нты и за час всё прове́рил. Всё гото́во!",
+      "Я получи́ла докуме́нты и всё прове́рила за час. Всё гото́во!",
+      "Я получи́ла докуме́нты и прове́рила всё за час. Всё гото́во!",
+      "Я получи́ла докуме́нты и за час всё прове́рила. Всё гото́во!"
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Вы уже́ зако́нчили рабо́ту?",
+   "uz": "Bugungi ishingizni tugatdingizmi? Rostini ayting.",
+   "frame": "Я ___.",
+   "hints": [
+    "уже́ всё зако́нчил",
+    "уже́ всё зако́нчила",
+    "ещё не зако́нчил",
+    "ещё не зако́нчила"
+   ],
+   "must": [
+    "закончил"
+   ]
+  },
+  {
+   "ask": "Когда́ бу́дет гото́во?",
+   "uz": "Mijoz buyurtmasi haqida so'rayapti. Muddatini o'zingiz ayting.",
+   "frame": "Всё бу́дет гото́во ___.",
+   "hints": [
+    "че́рез час",
+    "к понеде́льнику",
+    "к ве́черу",
+    "за́втра у́тром"
+   ],
+   "must": [
+    "готово"
+   ]
+  },
+  {
+   "ask": "Что вы сего́дня уже́ сде́лали?",
+   "uz": "Bugun qaysi ishni bitirdingiz? Bittasini ayting.",
+   "frame": "Сего́дня я уже́ ___.",
+   "hints": [
+    "отпра́вил письмо́",
+    "отпра́вила письмо́",
+    "прове́рил докуме́нты",
+    "прове́рила докуме́нты"
+   ],
+   "must": [
+    "уже"
+   ]
+  },
+  {
+   "ask": "Вы успе́ете до ве́чера?",
+   "uz": "Ulgurmaysiz. Uzr so'rang va yangi muddat taklif qiling.",
+   "frame": "Извини́те, не успе́ю. Мо́жно ___?",
+   "hints": [
+    "до за́втра",
+    "до среды́",
+    "к понеде́льнику",
+    "до пя́тницы"
+   ],
+   "must": [
+    "можно"
+   ]
+  },
+  {
+   "ask": "За ско́лько вы сде́лаете отчёт?",
+   "uz": "Hisobotga qancha vaqt ketadi? O'zingiz ayting.",
+   "frame": "Я сде́лаю отчёт ___.",
+   "hints": [
+    "за час",
+    "за два дня",
+    "за неде́лю",
+    "за полчаса́"
+   ],
+   "must": [
+    "сделаю"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofis, soat ikki. Hamkasbingiz Olga ishlar haqida so'rayapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! Вы получи́ли моё письмо́?",
+     "botUz": "Xayrli kun! Xatimni oldingizmi?",
+     "task": "Ha deng va xatni ertalab olganingizni ayting.",
+     "a": "Да, получи́л у́тром.",
+     "alt": [
+      "Да, получи́л.",
+      "Получи́л у́тром.",
+      "Да, я получи́л у́тром.",
+      "Да, у́тром получи́л.",
+      "Да, я получи́л письмо́ у́тром.",
+      "Да, у́тром.",
+      "До́брый день! Да, получи́л у́тром.",
+      "Да, получи́ла у́тром.",
+      "Да, получи́ла.",
+      "Получи́ла у́тром.",
+      "Да, я получи́ла у́тром.",
+      "Да, у́тром получи́ла.",
+      "Да, я получи́ла письмо́ у́тром.",
+      "До́брый день! Да, получи́ла у́тром."
+     ],
+     "keys": [
+      "получил|утром"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А табли́ца уже́ гото́ва?",
+     "botUz": "Zo'r! Jadval-chi, tayyormi?",
+     "task": "Hali tayyor emasligini ayting: ulgurmadingiz.",
+     "a": "Ещё не гото́ва, я не успе́л.",
+     "alt": [
+      "Ещё нет.",
+      "Пока́ нет.",
+      "Нет, ещё нет.",
+      "Ещё не гото́ва.",
+      "Нет, ещё не гото́ва.",
+      "Нет, я не успе́л.",
+      "Нет, я ещё не успе́л.",
+      "Ещё нет, не успе́л.",
+      "Извини́те, ещё не гото́ва.",
+      "Табли́ца ещё не гото́ва.",
+      "Ещё не гото́ва, я не успе́ла.",
+      "Нет, я не успе́ла.",
+      "Нет, я ещё не успе́ла.",
+      "Ещё нет, не успе́ла."
+     ],
+     "keys": [
+      "еще|пока|не успел"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А когда́ бу́дет гото́ва?",
+     "botUz": "Tushunarli. Qachon tayyor bo'ladi?",
+     "task": "Bir soatdan keyin tayyor bo'lishini ayting.",
+     "a": "Че́рез час.",
+     "alt": [
+      "Бу́дет гото́ва че́рез час.",
+      "Она́ бу́дет гото́ва че́рез час.",
+      "Табли́ца бу́дет гото́ва че́рез час.",
+      "Че́рез час бу́дет гото́ва.",
+      "Че́рез оди́н час.",
+      "Сде́лаю че́рез час.",
+      "Я ду́маю, че́рез час."
+     ],
+     "keys": [
+      "через"
+     ]
+    },
+    {
+     "bot": "Хорошо́. А отчёт вы успе́ете до пя́тницы?",
+     "botUz": "Yaxshi. Hisobotni-chi, jumagacha ulgurasizmi?",
+     "task": "Ulgurmasligingizni ayting va dushanbagacha muddat so'rang.",
+     "a": "Извини́те, не успе́ю. Мо́жно до понеде́льника?",
+     "alt": [
+      "Не успе́ю. Мо́жно до понеде́льника?",
+      "Нет, не успе́ю. Мо́жно до понеде́льника?",
+      "До пя́тницы не успе́ю. Мо́жно до понеде́льника?",
+      "К сожале́нию, не успе́ю. Мо́жно до понеде́льника?",
+      "Мо́жно до понеде́льника?",
+      "Не успе́ю. Мо́жно к понеде́льнику?",
+      "Извини́те, не успе́ю. Мо́жно к понеде́льнику?",
+      "Мо́жно к понеде́льнику?"
+     ],
+     "keys": [
+      "понедельник"
+     ]
+    },
+    {
+     "bot": "Мо́жно. Но дире́ктор ждёт!",
+     "botUz": "Bo'ladi. Lekin direktor kutyapti!",
+     "task": "Rahmat ayting va hisobot tayyor bo'lishini va'da qiling.",
+     "a": "Спаси́бо! Отчёт бу́дет гото́в.",
+     "alt": [
+      "Спаси́бо!",
+      "Большо́е спаси́бо!",
+      "Хорошо́, спаси́бо!",
+      "Отчёт бу́дет гото́в!",
+      "Бу́дет гото́в!",
+      "Хорошо́, бу́дет гото́в.",
+      "Спаси́бо! Всё бу́дет гото́во.",
+      "Спаси́бо! Я сде́лаю.",
+      "Спаси́бо! Сде́лаю во́время.",
+      "Спаси́бо! Я успе́ю.",
+      "Договори́лись! Спаси́бо!"
+     ],
+     "keys": [
+      "спасибо|готов|сделаю|успею|хорошо"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Siz va Timur bitta taqdimotni birga qilyapsiz. U telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Timurning hamkasbi.",
+   "bot": "Тиму́р, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! Как дела́ с презента́цией?",
+     "botUz": "Salom! Taqdimot qalay?",
+     "task": "Deyarli tayyor ekanini ayting.",
+     "a": "Приве́т! Почти́ гото́ва.",
+     "alt": [
+      "Почти́ гото́ва.",
+      "Почти́ гото́во.",
+      "Приве́т! Почти́ гото́во.",
+      "Презента́ция почти́ гото́ва.",
+      "Приве́т! Презента́ция почти́ гото́ва.",
+      "Она́ почти́ гото́ва.",
+      "Всё почти́ гото́во.",
+      "Хорошо́, почти́ гото́ва."
+     ],
+     "keys": [
+      "почти"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А оши́бки бы́ли?",
+     "botUz": "Zo'r! Xatolar bormidi?",
+     "task": "Ha deng va hammasini tuzatganingizni ayting.",
+     "a": "Да, но я всё испра́вил.",
+     "alt": [
+      "Да, я всё испра́вил.",
+      "Да, но я их испра́вил.",
+      "Да, но я уже́ всё испра́вил.",
+      "Бы́ли, но я всё испра́вил.",
+      "Да, бы́ли. Я всё испра́вил.",
+      "Я всё испра́вил.",
+      "Да, испра́вил.",
+      "Да, но я всё испра́вила.",
+      "Да, я всё испра́вила.",
+      "Да, но я их испра́вила.",
+      "Да, но я уже́ всё испра́вила.",
+      "Бы́ли, но я всё испра́вила.",
+      "Да, бы́ли. Я всё испра́вила.",
+      "Я всё испра́вила.",
+      "Да, испра́вила."
+     ],
+     "keys": [
+      "исправил"
+     ]
+    },
+    {
+     "bot": "Хорошо́! А табли́цу до́лго де́лать?",
+     "botUz": "Yaxshi! Jadvalni qilish uzoqmi?",
+     "task": "Yo'q deng, yarim soatda qilishingizni ayting.",
+     "a": "Нет, сде́лаю за полчаса́.",
+     "alt": [
+      "Нет, я сде́лаю за полчаса́.",
+      "Сде́лаю за полчаса́.",
+      "Нет, за полчаса́.",
+      "За полчаса́.",
+      "Нет, полчаса́.",
+      "За полчаса́ сде́лаю.",
+      "Я сде́лаю её за полчаса́.",
+      "Нет, я сде́лаю табли́цу за полчаса́.",
+      "Нет, за три́дцать мину́т."
+     ],
+     "keys": [
+      "полчаса|минут"
+     ]
+    },
+    {
+     "bot": "А како́й у нас срок?",
+     "botUz": "Muddatimiz qanday?",
+     "task": "Muddat chorshanbagacha ekanini ayting.",
+     "a": "До среды́.",
+     "alt": [
+      "Срок до среды́.",
+      "У нас срок до среды́.",
+      "Наш срок до среды́.",
+      "Ну́жно зако́нчить до среды́.",
+      "Ну́жно сде́лать до среды́.",
+      "До среды́, успе́ем.",
+      "К среде́."
+     ],
+     "keys": [
+      "среды|среде"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А когда́ ты всё отпра́вишь?",
+     "botUz": "Tushunarli. Hammasini qachon yuborasan?",
+     "task": "Kechgacha yuborishingizni ayting.",
+     "a": "Отпра́влю до ве́чера.",
+     "alt": [
+      "Я отпра́влю до ве́чера.",
+      "До ве́чера отпра́влю.",
+      "До ве́чера.",
+      "К ве́черу.",
+      "Отпра́влю к ве́черу.",
+      "Сего́дня до ве́чера.",
+      "Я всё отпра́влю до ве́чера.",
+      "Всё отпра́влю до ве́чера.",
+      "Сего́дня ве́чером.",
+      "Отпра́влю сего́дня ве́чером."
+     ],
+     "keys": [
+      "вечер|вечера|вечеру|вечером"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Haftalik ishingiz haqida boshliqqa qisqa hisobot bering: nima bitdi, nima qoldi, qachon tayyor bo'ladi. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing va nima bitganini ayting (уже́)",
+   "Xato bo'lgan bo'lsa, tuzatganingizni ayting",
+   "Nima hali tayyor emas va nega?",
+   "Yangi muddatni ayting (до, к, че́рез)",
+   "Rahmat aytib tugating"
+  ],
+  "model": "До́брый день! Я уже́ получи́л докуме́нты и всё прове́рил за два дня. В табли́це была́ оши́бка, я её испра́вил. Табли́ца гото́ва, я отпра́вил её вчера́. Презента́ция ещё не гото́ва. Я не успе́л, потому́ что бы́ло мно́го рабо́ты. Мне ну́жно ещё два дня. Я зако́нчу презента́цию до пя́тницы. Отчёт почти́ гото́в, отпра́влю его́ че́рез час. Е́сли бу́дут вопро́сы, позвони́те мне. Спаси́бо!",
+  "modelUz": "Xayrli kun! Hujjatlarni oldim va hammasini ikki kunda tekshirdim. Jadvalda xato bor edi, uni tuzatdim. Jadval tayyor, kecha yubordim. Taqdimot hali tayyor emas. Ulgurmadim, chunki ish ko'p edi. Menga yana ikki kun kerak. Taqdimotni jumagacha tugataman. Hisobot deyarli tayyor, bir soatdan keyin yuboraman. Savollar bo'lsa, menga qo'ng'iroq qiling. Rahmat!",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Ayol kishi hamma joyda -ла dedimi? получи́ла, прове́рила, испра́вила, отпра́вила, успе́ла.",
+   "Гото́в narsaga moslashdimi? отчёт гото́в, табли́ца гото́ва.",
+   "За два дня (ikki kunda) bilan че́рез два дня (ikki kundan keyin) aralashmadimi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Qachon tayyor bo'ladi?” qanday bo'ladi?",
+   "opts": [
+    "Когда́ бу́дет гото́во?",
+    "Когда́ бу́дет гото́вый?",
+    "Когда́ бу́ду гото́во?",
+    "Когда́ бы́ло гото́во?"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Narsa nomi aytilmasa: бу́дет гото́во."
+  },
+  {
+   "q": "Отчёт ещё не ___.",
+   "opts": [
+    "гото́ва",
+    "гото́во",
+    "гото́в",
+    "гото́вы"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Отчёт = он: гото́в."
+  },
+  {
+   "q": "Докуме́нты бу́дут ___ ве́чером.",
+   "opts": [
+    "гото́в",
+    "гото́ва",
+    "гото́во",
+    "гото́вы"
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Ko'plik: гото́вы."
+  },
+  {
+   "q": "Erkak kishi “Men tayyorman” deydi:",
+   "opts": [
+    "Я гото́вый.",
+    "Я гото́в.",
+    "Я гото́во.",
+    "Мне гото́в."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "“Tayyorman” = Я гото́в, ayol kishi: Я гото́ва."
+  },
+  {
+   "q": "Hisobot hali bitmagan. Nima deysiz?",
+   "opts": [
+    "Я уже́ не сде́лал.",
+    "Я уже́ сде́лал.",
+    "Я ещё не сде́лал.",
+    "Я ещё сде́лал."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "“Hali ... emas” = ещё не."
+  },
+  {
+   "q": "Ayol kishi “Ulgurmadim” deydi:",
+   "opts": [
+    "Я не успе́л.",
+    "Я не успе́ю.",
+    "Я не успе́ли.",
+    "Я не успе́ла."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ayol kishi, o'tgan zamon: успе́ла. Не успе́ю = ulgurmayman."
+  },
+  {
+   "q": "“Menga yana ikki kun kerak”: Мне ну́жно ___ два дня.",
+   "opts": [
+    "уже́",
+    "ещё",
+    "почти́",
+    "не"
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "“Yana” = ещё."
+  },
+  {
+   "q": "Почти́ гото́во. Bu nima degani?",
+   "opts": [
+    "Deyarli tayyor.",
+    "Allaqachon tayyor.",
+    "Hali boshlanmagan.",
+    "Ertaga tayyor bo'ladi."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Почти́ = deyarli."
+  },
+  {
+   "q": "Ну́жно всё зако́нчить до ___.",
+   "opts": [
+    "пя́тница",
+    "пя́тницу",
+    "пя́тнице",
+    "пя́тницы"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "До dan keyin: пя́тницы."
+  },
+  {
+   "q": "Табли́ца бу́дет гото́ва к ___.",
+   "opts": [
+    "понеде́льник",
+    "понеде́льника",
+    "понеде́льнику",
+    "понеде́льнике"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "К dan keyin -у: понеде́льнику."
+  },
+  {
+   "q": "“Muddat chorshanbagacha”:",
+   "opts": [
+    "Срок че́рез сре́ду.",
+    "Срок до среды́.",
+    "Срок за сре́ду.",
+    "Срок до среда́."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "“-gacha” = до, среда́ → до среды́."
+  },
+  {
+   "q": "Direktor: Я жду отчёт до конца́ дня. Hisobotni qachon yuborish kerak?",
+   "opts": [
+    "bugun, kun tugaguncha",
+    "ertaga ertalab",
+    "bir kundan keyin",
+    "hafta oxirida"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "До конца́ дня = kun oxirigacha."
+  },
+  {
+   "q": "Hozir 10:00, uchrashuv 12:00 da. Встре́ча ___.",
+   "opts": [
+    "за два часа́",
+    "в два часа́",
+    "че́рез два часа́",
+    "два часа́"
+   ],
+   "a": 2,
+   "th": 3,
+   "why": "Ikki soatdan keyin = че́рез два часа́. В два часа́ = soat ikkida."
+  },
+  {
+   "q": "Tekshirishga ikki soat ketdi. Qanday aytasiz?",
+   "opts": [
+    "Я всё прове́рил за два часа́.",
+    "Я всё прове́рил че́рез два часа́.",
+    "Я всё прове́рил в два часа́.",
+    "Я всё прове́рил до двух."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Qancha vaqtda? За два часа́."
+  },
+  {
+   "q": "“Xatoni tuzatdim”:",
+   "opts": [
+    "Я прове́рил оши́бку.",
+    "Я испра́вил оши́бку.",
+    "Я получи́л оши́бку.",
+    "Я отпра́вил оши́бку."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "Испра́вить = tuzatmoq, прове́рить = tekshirmoq."
+  },
+  {
+   "q": "О́льга: Вы успе́ете до среды́? Siz ulgurmaysiz va yangi muddat so'raysiz.",
+   "opts": [
+    "Да, успе́ю. До среды́!",
+    "Я уже́ успе́л. Спаси́бо!",
+    "Успе́ю. Мо́жно до среды́?",
+    "Не успе́ю. Мо́жно до пя́тницы?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Не успе́ю = ulgurmayman, Мо́жно до ...? = yangi muddat."
+  },
+  {
+   "q": "Тиму́р: Отчёт гото́в? “Hozircha yo'q” deysiz:",
+   "opts": [
+    "Пока́ нет.",
+    "Пока́!",
+    "Уже́ гото́в.",
+    "Почти́ гото́в."
+   ],
+   "a": 0,
+   "th": 1,
+   "why": "Пока́ нет = hozircha yo'q. Yolg'iz Пока́! = xayr."
+  },
+  {
+   "q": "Oldingi dars. “Kelmayman, chunki yig'ilishim bor”: Я не приду́, ___ у меня́ совеща́ние.",
+   "opts": [
+    "поэ́тому",
+    "потому́ что",
+    "е́сли",
+    "что"
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "“Chunki” = потому́ что."
+  },
+  {
+   "q": "Oldingi dars. “U ertaga kelishini aytdi”: Он сказа́л, ___ придёт за́втра.",
+   "opts": [
+    "потому́",
+    "е́сли",
+    "поэ́тому",
+    "что"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Birovning gapini yetkazganda: сказа́л, что ..."
+  },
+  {
+   "q": "Oldingi dars. “Vaqt bo'lsa, qo'ng'iroq qilaman”:",
+   "opts": [
+    "Е́сли бу́дет вре́мя, я позвоню́.",
+    "Е́сли бу́дет вре́мя, я позвони́л.",
+    "Что бу́дет вре́мя, я позвоню́.",
+    "Потому́ что вре́мя, я позвоню́."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Е́сли + kelasi zamon, ikkinchi qismda ham kelasi zamon."
+  }
+ ]
+}
