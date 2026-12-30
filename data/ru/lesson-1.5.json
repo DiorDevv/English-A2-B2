@@ -1,0 +1,1535 @@
+{
+ "id": "1.5",
+ "level": "1-bosqich",
+ "title": "Я и моя́ семья́",
+ "uz": "Yig'ish: o'zim va oilam, 1 daqiqalik nutq",
+ "minutes": 45,
+ "goals": [
+  "O'zingiz va oilangiz haqida bir daqiqa to'xtamay gapirasiz",
+  "Har bir odamni uch gap bilan tanishtirasiz: kim, ismi, kasbi",
+  "Suhbatdoshning oilasi haqida “siz” va “sen”da so'raysiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz oila suratini ko'rsatib, o'zingiz va yaqinlaringiz haqida bir daqiqa gapirasiz. Suhbatdoshning oilasi haqida ham so'ray olasiz.",
+  "warm": [
+   {
+    "uz": "Bu mening onam. U shifokor.",
+    "ru": "Э́то моя́ ма́ма. Она́ врач."
+   },
+   {
+    "uz": "Bu mening akam. Ismi Ali.",
+    "ru": "Э́то мой брат. Его́ зову́т Али́."
+   },
+   {
+    "uz": "Bu kimning sumkasi?",
+    "ru": "Чья э́то су́мка?"
+   },
+   {
+    "uz": "Bu meniki emas. Bu uning telefoni. (Olganiki)",
+    "ru": "Э́то не мой. Э́то её телефо́н."
+   },
+   {
+    "uz": "Kechirasiz, bu sizning joyingizmi?",
+    "ru": "Извини́те, э́то ва́ше ме́сто?"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Nutq to'rt blokdan quriladi",
+    "blocks": [
+     {
+      "p": "Bugun yangi qoida yo'q: oldingi to'rt darsdagi gaplarni bitta nutqqa yig'asiz. Bloklarni doim shu tartibda ayting, shunda “endi nima deyman?” deb to'xtab qolmaysiz."
+     },
+     {
+      "table": {
+       "head": [
+        "Blok",
+        "Nima aytasiz",
+        "Qolip"
+       ],
+       "rows": [
+        [
+         "1. Salom",
+         "kimga qarab tanlaysiz",
+         "Здра́вствуйте! yoki Приве́т!"
+        ],
+        [
+         "2. Men",
+         "ism, kasb, shahar",
+         "Меня́ зову́т ... Я ... Я из ..."
+        ],
+        [
+         "3. Oila",
+         "suratni ko'rsatasiz",
+         "Э́то мо{я́} семья́."
+        ],
+        [
+         "4. Har bir odam",
+         "kim, ismi, kasbi",
+         "Э́то мо{й} ... Его́ зову́т ... Он ..."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Gaplar qisqa bo'lsin: bitta uzun va chalkash gapdan ko'ra o'nta qisqa gap ravonroq eshitiladi. Bir daqiqaga uch-to'rt odam yetadi. Adashsangiz, boshidan boshlamang: o'sha gapni to'g'rilab, davom eting."
+     },
+     {
+      "daftar": "salom → men → Э́то моя́ семья́ → har bir odamga uch gap"
+     }
+    ]
+   },
+   {
+    "title": "Bir odam, uch gap",
+    "blocks": [
+     {
+      "p": "Har bir odam haqida uchta qisqa gap aytasiz. Erkak va ayolda uchala gapning boshi farq qiladi, shuning uchun ustunni yuqoridan pastga bitta zanjir qilib yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Gap",
+        "Erkak",
+        "Ayol"
+       ],
+       "rows": [
+        [
+         "Bu kim?",
+         "Э́то мо{й} па́па.",
+         "Э́то мо{я́} сестра́."
+        ],
+        [
+         "Ismi nima?",
+         "Его́ зову́т Ахма́д.",
+         "Её зову́т Мали́ка."
+        ],
+        [
+         "Kasbi nima?",
+         "Он инжене́р.",
+         "Она́ студе́нтка."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Keyingi odamga А э́то ... (“bu esa ...”) bilan o'tasiz: А э́то мой брат. Ismni birinchi gapga qo'shib yuborsangiz ham bo'ladi: Э́то мой брат Али́. Kasbini bilmasangiz yoki aytgingiz kelmasa, ismida to'xtab, keyingi odamga o'tavering."
+     },
+     {
+      "daftar": "Э́то мой ... Его́ зову́т ... Он ... | Э́то моя́ ... Её зову́т ... Она́ ..."
+     }
+    ]
+   },
+   {
+    "title": "Oila va kasblar",
+    "blocks": [
+     {
+      "p": "Oilaga to'rt so'z qo'shamiz: ба́бушка (buvi), де́душка (buva), тётя (xola, amma), дя́дя (amaki, tog'a). Де́душка va дя́дя xuddi па́па kabi: oxiri -а, -я, lekin odam erkak, demak мой де́душка, мой дя́дя."
+     },
+     {
+      "table": {
+       "head": [
+        "Erkak",
+        "Ayol",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "пенсионе́р",
+         "пенсионе́р{ка}",
+         "nafaqada"
+        ],
+        [
+         "шко́льник",
+         "шко́ль{ница}",
+         "maktab o'quvchisi"
+        ],
+        [
+         "продаве́ц",
+         "продав{щи́ца}",
+         "sotuvchi"
+        ],
+        [
+         "yo'q",
+         "домохозя́йка",
+         "uy bekasi"
+        ],
+        [
+         "yo'q",
+         "медсестра́",
+         "hamshira"
+        ],
+        [
+         "по́вар",
+         "по́вар",
+         "oshpaz"
+        ],
+        [
+         "строи́тель",
+         "строи́тель",
+         "quruvchi"
+        ],
+        [
+         "предпринима́тель",
+         "предпринима́тель",
+         "tadbirkor"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Qiz bola haqida Она́ шко́льник deyilmaydi, faqat шко́льница. Buvi haqida ham пенсионе́рка deng. По́вар, строи́тель va предпринима́тель esa врач kabi ayolga ham o'zgarmaydi: Моя́ тётя по́вар."
+     },
+     {
+      "daftar": "мой де́душка, моя́ ба́бушка | шко́льник → шко́ль{ница}, пенсионе́р → пенсионе́р{ка}"
+     }
+    ]
+   },
+   {
+    "title": "Namuna nutq",
+    "blocks": [
+     {
+      "p": "Avval tinglang, keyin har gapni ovoz chiqarib qaytaring. Uchinchi marta ism va kasblarni o'zingiznikiga almashtiring: sizning nutqingiz tayyor."
+     },
+     {
+      "ex": [
+       {
+        "ru": "Здра́вствуйте! Меня́ зову́т Руста́м.",
+        "uz": "Assalomu alaykum! Ismim Rustam."
+       },
+       {
+        "ru": "Я анали́тик.",
+        "uz": "Men analitikman."
+       },
+       {
+        "ru": "Э́то мо{я́} семья́.",
+        "uz": "Bu mening oilam."
+       },
+       {
+        "ru": "Э́то мо{й} па́па. Его́ зову́т Ахма́д.",
+        "uz": "Bu otam. Ismi Ahmad."
+       },
+       {
+        "ru": "Он инжене́р.",
+        "uz": "U muhandis."
+       },
+       {
+        "ru": "А э́то мо{я́} ма́ма. Её зову́т Нарги́за.",
+        "uz": "Bu esa onam. Ismi Nargiza."
+       },
+       {
+        "ru": "Она́ домохозя́йка.",
+        "uz": "U uy bekasi."
+       },
+       {
+        "ru": "А э́то мо{й} брат Ази́з. Он шко́льник.",
+        "uz": "Bu esa ukam Aziz. U maktab o'quvchisi."
+       }
+      ],
+      "title": "Oila surati bilan"
+     },
+     {
+      "daftar": "Tartib o'zgarmaydi, faqat ism va kasb almashadi"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatdoshning oilasi haqida so'rash",
+    "blocks": [
+     {
+      "p": "O'zingiz aytib bo'lgach, savol bering, shunda suhbat davom etadi. Suratdagi odamni ko'rsatib, avval kimligini, keyin ismi va kasbini so'raysiz. Hamkasb bilan ваш, ва́ша, do'st bilan твой, твоя́."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "Как семья́?",
+         "Oila yaxshimi? (tanish odamga)"
+        ],
+        [
+         "Кто э́то? Ваш сын?",
+         "Bu kim? O'g'lingizmi?"
+        ],
+        [
+         "Как его́ зову́т? Как её зову́т?",
+         "Uning ismi nima? (erkak, ayol)"
+        ],
+        [
+         "Он шко́льник?",
+         "U maktab o'quvchisimi?"
+        ],
+        [
+         "Кем рабо́тает ва́ша сестра́?",
+         "Opangizning kasbi nima?"
+        ],
+        [
+         "А ва́ша ма́ма?",
+         "Onangiz-chi?"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Bilmasangiz, taxmin qilib so'rayvering: Он шко́льник? Xato bo'lsa, suhbatdosh o'zi to'g'rilaydi: Нет, он студе́нт. Yangi tanishdan maosh yoki “nega turmush qurmagan?” deb so'ramang, ruslarga bu qo'pol tuyuladi."
+     },
+     {
+      "daftar": "Кто э́то? → Как его́ зову́т? → Кем он рабо́тает?"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "О́льга, извини́те, кто э́то? Ваш муж?",
+        "uz": "Olga, kechirasiz, bu kim? Eringizmi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, э́то мой муж. Его́ зову́т Серге́й.",
+        "uz": "Ha, bu erim. Ismi Sergey."
+       },
+       {
+        "who": "Siz",
+        "ru": "Кем он рабо́тает?",
+        "uz": "Kasbi nima?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Он строи́тель. А э́то на́ша дочь.",
+        "uz": "U quruvchi. Bu esa qizimiz."
+       },
+       {
+        "who": "Siz",
+        "ru": "Как её зову́т? Она́ шко́льница?",
+        "uz": "Uning ismi nima? Maktab o'quvchisimi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Да, шко́льница. Её зову́т Ка́тя.",
+        "uz": "Ha, maktab o'quvchisi. Ismi Katya."
+       },
+       {
+        "who": "Siz",
+        "ru": "А э́то ва́ша ма́ма?",
+        "uz": "Bu-chi, onangizmi?"
+       },
+       {
+        "who": "О́льга",
+        "ru": "Нет, э́то не ма́ма. Э́то моя́ тётя.",
+        "uz": "Yo'q, bu onam emas. Bu xolam."
+       }
+      ],
+      "title": "Hamkasbning oilaviy surati"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Са́ша, кто э́то? Твой брат?",
+        "uz": "Sasha, bu kim? Ukangmi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Да, брат. Его́ зову́т Макси́м.",
+        "uz": "Ha, ukam. Ismi Maksim."
+       },
+       {
+        "who": "Siz",
+        "ru": "Он шко́льник?",
+        "uz": "U maktab o'quvchisimi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Нет, он не шко́льник, он студе́нт. А э́то моя́ ба́бушка.",
+        "uz": "Yo'q, maktab o'quvchisi emas, talaba. Bu esa buvim."
+       },
+       {
+        "who": "Siz",
+        "ru": "Как её зову́т?",
+        "uz": "Uning ismi nima?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Её зову́т Ве́ра. Она́ пенсионе́рка. А твоя́ ба́бушка?",
+        "uz": "Ismi Vera. U nafaqada. Sening buving-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "То́же пенсионе́рка. Её зову́т Зухра́.",
+        "uz": "U ham nafaqada. Ismi Zuhra."
+       }
+      ],
+      "title": "Do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Bular 1-bosqichdagi eng ko'p olti xato. Nutqni telefonga yozib oling va shu jadval bilan tekshiring."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Мой па́па есть инжене́р.",
+         "Мой па́па инжене́р.",
+         "есть “bor” degani, bu yerda ortiqcha"
+        ],
+        [
+         "Он зову́т Ахма́д.",
+         "Его́ зову́т Ахма́д.",
+         "ism bilan его́, kasb bilan он"
+        ],
+        [
+         "Onangiz haqida: Его́ зову́т Нарги́за.",
+         "Её зову́т Нарги́за.",
+         "“uning” ikkita: erkak его́, ayol её"
+        ],
+        [
+         "Э́то мой ба́бушка.",
+         "Э́то моя́ ба́бушка.",
+         "ба́бушка: она́, demak моя́"
+        ],
+        [
+         "Она́ нет врач.",
+         "Она́ не врач.",
+         "“emas” = не, нет esa “yo'q”"
+        ],
+        [
+         "О́льга, э́то твой муж?",
+         "О́льга, э́то ваш муж?",
+         "Olga bilan “siz”dasiz, oxirigacha вы"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Oila",
+  "Kasb va mashg'ulot"
+ ],
+ "words": [
+  {
+   "ru": "ба́бушка",
+   "uz": "buvi",
+   "g": "f",
+   "form": "мо{я́} ба́бушка",
+   "set": 1,
+   "ex": {
+    "ru": "Э́то мо{я́} ба́бушка Зухра́.",
+    "uz": "Bu mening buvim Zuhra."
+   }
+  },
+  {
+   "ru": "де́душка",
+   "uz": "buva, bobo",
+   "g": "m",
+   "form": "мо{й} де́душка",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{й} де́душка из Самарка́нда.",
+    "uz": "Buvam Samarqanddan."
+   }
+  },
+  {
+   "ru": "тётя",
+   "uz": "xola, amma",
+   "g": "f",
+   "form": "мо{я́} тётя",
+   "set": 1,
+   "ex": {
+    "ru": "А э́то на́ш{а} тётя.",
+    "uz": "Bu esa bizning xolamiz."
+   }
+  },
+  {
+   "ru": "дя́дя",
+   "uz": "amaki, tog'a",
+   "g": "m",
+   "form": "мо{й} дя́дя",
+   "set": 1,
+   "ex": {
+    "ru": "Мо{й} дя́дя води́тель.",
+    "uz": "Amakim haydovchi."
+   }
+  },
+  {
+   "ru": "пенсионе́р",
+   "uz": "nafaqaxo'r, nafaqada",
+   "g": "m",
+   "form": "пенсионе́р{ка}",
+   "set": 2,
+   "ex": {
+    "ru": "Её де́душка пенсионе́р.",
+    "uz": "Uning buvasi nafaqada."
+   }
+  },
+  {
+   "ru": "шко́льник",
+   "uz": "maktab o'quvchisi",
+   "g": "m",
+   "form": "шко́ль{ница}",
+   "set": 2,
+   "ex": {
+    "ru": "На́ш{а} дочь шко́льница.",
+    "uz": "Qizimiz maktab o'quvchisi."
+   }
+  },
+  {
+   "ru": "домохозя́йка",
+   "uz": "uy bekasi",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Её ма́ма домохозя́йка.",
+    "uz": "Uning onasi uy bekasi."
+   }
+  },
+  {
+   "ru": "медсестра́",
+   "uz": "hamshira",
+   "g": "f",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Его́ жена́ медсестра́.",
+    "uz": "Uning xotini hamshira."
+   }
+  },
+  {
+   "ru": "продаве́ц",
+   "uz": "sotuvchi",
+   "g": "m",
+   "form": "продав{щи́ца}",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, вы продаве́ц?",
+    "uz": "Kechirasiz, siz sotuvchimisiz?"
+   }
+  },
+  {
+   "ru": "по́вар",
+   "uz": "oshpaz",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мо{й} брат по́вар.",
+    "uz": "Akam oshpaz."
+   }
+  },
+  {
+   "ru": "строи́тель",
+   "uz": "quruvchi",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Я строи́тель. А ты?",
+    "uz": "Men quruvchiman. Sen-chi?"
+   }
+  },
+  {
+   "ru": "предпринима́тель",
+   "uz": "tadbirkor",
+   "g": "m",
+   "form": "-",
+   "set": 2,
+   "ex": {
+    "ru": "Мо{й} друг предпринима́тель.",
+    "uz": "Do'stim tadbirkor."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Suratga qarab gapiring",
+   "desc": "Kim haqida va kim bilan gaplashyapsiz? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "Onangizni ko'rsatyapsiz: ___ зову́т Нарги́за.",
+     "opts": [
+      "Она́",
+      "Её",
+      "Его́"
+     ],
+     "a": 1,
+     "th": 1,
+     "why": "Ism bilan её, kasb bilan она́."
+    },
+    {
+     "q": "Buvangizni ko'rsatyapsiz: Э́то ___ де́душка.",
+     "opts": [
+      "моя́",
+      "моё",
+      "мой"
+     ],
+     "a": 2,
+     "th": 2,
+     "why": "Oxiri -а, lekin buva erkak: мой."
+    },
+    {
+     "q": "Olganing suratida bir bola: О́льга, э́то ___ сын?",
+     "opts": [
+      "ваш",
+      "твой",
+      "ва́ша"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "Olga bilan вы, сын esa erkak: ваш."
+    },
+    {
+     "q": "Otangizdan keyin onangizga o'tasiz: ___ моя́ ма́ма.",
+     "opts": [
+      "И́ли э́то",
+      "А кто",
+      "А э́то"
+     ],
+     "a": 2,
+     "th": 1,
+     "why": "“Bu esa” = А э́то."
+    },
+    {
+     "q": "Buvingiz nafaqada: Она́ ___.",
+     "opts": [
+      "шко́льница",
+      "пенсионе́рка",
+      "медсестра́"
+     ],
+     "a": 1,
+     "th": 2,
+     "why": "Nafaqadagi ayol: пенсионе́рка."
+    },
+    {
+     "q": "Kasb so'rayapsiz: ___ рабо́тает ваш муж?",
+     "opts": [
+      "Кем",
+      "Кто",
+      "Что"
+     ],
+     "a": 0,
+     "th": 4,
+     "why": "“Kim bo'lib ishlaydi?” = Кем рабо́тает?"
+    }
+   ]
+  },
+  {
+   "type": "change",
+   "title": "Gapni o'zgartiring",
+   "desc": "O'zbekchasiga qarab, gapni to'liq qayta ayting.",
+   "items": [
+    {
+     "q": "Он врач. → emas, muhandis",
+     "uz": "U shifokor emas. U muhandis.",
+     "a": "Он не врач. Он инжене́р.",
+     "alt": [
+      "Он не врач, а инжене́р.",
+      "Нет, он не врач. Он инжене́р.",
+      "Он инжене́р, а не врач."
+     ],
+     "th": 6,
+     "why": "“Emas” = не, врач dan oldin turadi."
+    },
+    {
+     "q": "Э́то твой сын? → Olgadan so'rang",
+     "uz": "Bu sizning o'g'lingizmi?",
+     "a": "Э́то ваш сын?",
+     "alt": [
+      "О́льга, э́то ваш сын?",
+      "А э́то ваш сын?"
+     ],
+     "th": 4,
+     "why": "Olga bilan вы: твой o'rniga ваш."
+    },
+    {
+     "q": "Он шко́льник. → qiz haqida",
+     "uz": "U maktab o'quvchisi.",
+     "a": "Она́ шко́льница.",
+     "alt": [
+      "Она́ у́чится в шко́ле."
+     ],
+     "th": 2,
+     "why": "Ikki so'z o'zgaradi: она́ va шко́льница."
+    },
+    {
+     "q": "Его́ зову́т Серге́й. Он строи́тель. → ikkita savol bering",
+     "uz": "Uning ismi nima? Kasbi nima?",
+     "a": "Как его́ зову́т? Кем он рабо́тает?",
+     "alt": [
+      "Как его́ зову́т? А кем он рабо́тает?",
+      "Как его́ зову́т? Он кем рабо́тает?",
+      "Как его́ зову́т и кем он рабо́тает?"
+     ],
+     "th": 4,
+     "why": "Ism bilan его́, kasb bilan он."
+    },
+    {
+     "q": "Моя́ ма́ма домохозя́йка. → do'stingizdan so'rang",
+     "uz": "Sening onang uy bekasimi?",
+     "a": "Твоя́ ма́ма домохозя́йка?",
+     "alt": [
+      "А твоя́ ма́ма домохозя́йка?",
+      "А твоя́ ма́ма то́же домохозя́йка?",
+      "Твоя́ ма́ма то́же домохозя́йка?"
+     ],
+     "th": 4,
+     "why": "“-mi” yo'q: ovoz домохозя́йка so'zida ko'tariladi."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Bu mening buvam. U nafaqada.",
+     "a": "Э́то мой де́душка. Он пенсионе́р.",
+     "alt": [],
+     "extra": [
+      "моя́"
+     ],
+     "th": 2,
+     "why": "Де́душка erkak: мой, он, пенсионе́р."
+    },
+    {
+     "uz": "Bu esa mening singlim. Ismi Malika.",
+     "a": "А э́то моя́ сестра́. Её зову́т Мали́ка.",
+     "alt": [
+      "А э́то моя́ сестра́. Зову́т её Мали́ка."
+     ],
+     "extra": [
+      "она́"
+     ],
+     "th": 1,
+     "why": "Ayol: моя́ сестра́, её зову́т."
+    },
+    {
+     "uz": "Eringizning kasbi nima?",
+     "a": "Кем рабо́тает ваш муж?",
+     "alt": [
+      "Ваш муж кем рабо́тает?",
+      "Кем ваш муж рабо́тает?"
+     ],
+     "extra": [
+      "кто"
+     ],
+     "th": 4,
+     "why": "Кем рабо́тает dan keyin kim haqidaligini aytasiz: ваш муж."
+    },
+    {
+     "uz": "Yo'q, bu mening akam emas. Bu mening amakim.",
+     "a": "Нет, э́то не мой брат. Э́то мой дя́дя.",
+     "alt": [
+      "Нет, э́то мой дя́дя. Э́то не мой брат."
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 6,
+     "why": "Avval нет, keyin не ..., keyin to'g'risi."
+    },
+    {
+     "uz": "Uning xotini hamshira. (Timurning xotini)",
+     "a": "Его́ жена́ медсестра́.",
+     "alt": [],
+     "extra": [
+      "её"
+     ],
+     "th": 6,
+     "why": "Egasi Timur, erkak: его́ жена́."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "А э́то на́ша ба́бушка.",
+     "uz": "Bu esa bizning buvimiz.",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "Его́ зову́т Ахма́д. Он предпринима́тель.",
+     "uz": "Uning ismi Ahmad. U tadbirkor.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Извини́те, э́то ва́ша дочь?",
+     "uz": "Kechirasiz, bu sizning qizingizmi?",
+     "alt": [],
+     "th": 4
+    },
+    {
+     "a": "Мой дя́дя по́вар, а моя́ тётя врач.",
+     "uz": "Amakim oshpaz, xolam esa shifokor.",
+     "alt": [],
+     "th": 2
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Bu mening otam. Ismi Ahmad. U quruvchi.",
+     "a": "Э́то мой па́па. Его́ зову́т Ахма́д. Он строи́тель.",
+     "alt": [
+      "Э́то мой оте́ц. Его́ зову́т Ахма́д. Он строи́тель.",
+      "Э́то мой па́па Ахма́д. Он строи́тель.",
+      "Э́то мой оте́ц Ахма́д. Он строи́тель."
+     ],
+     "th": 1,
+     "why": "Uch gapli zanjir: мой, его́, он."
+    },
+    {
+     "uz": "Onam shifokor emas. U o'qituvchi.",
+     "a": "Моя́ ма́ма не врач. Она́ учи́тельница.",
+     "alt": [
+      "Моя́ ма́ма не врач. Она́ учи́тель.",
+      "Моя́ ма́ма не врач, а учи́тельница.",
+      "Моя́ ма́ма не врач, а учи́тель.",
+      "Ма́ма не врач. Она́ учи́тельница."
+     ],
+     "th": 6,
+     "why": "Моя́ ма́ма, keyin не va kasb."
+    },
+    {
+     "uz": "Bu sizning oilangizmi? (Olgaga)",
+     "a": "Э́то ва́ша семья́?",
+     "alt": [
+      "О́льга, э́то ва́ша семья́?",
+      "А э́то ва́ша семья́?",
+      "Извини́те, э́то ва́ша семья́?"
+     ],
+     "th": 4,
+     "why": "Семья́: она́, “siz” bilan ва́ша."
+    },
+    {
+     "uz": "Singlim maktab o'quvchisi.",
+     "a": "Моя́ сестра́ шко́льница.",
+     "alt": [
+      "Моя́ мла́дшая сестра́ шко́льница.",
+      "Моя́ сестра́ у́чится в шко́ле.",
+      "Сестра́ шко́льница."
+     ],
+     "th": 2,
+     "why": "Qiz bola: шко́льница."
+    },
+    {
+     "uz": "Akang talabami yoki dasturchimi? (Sashaga)",
+     "a": "Твой брат студе́нт и́ли программи́ст?",
+     "alt": [
+      "Твой брат программи́ст и́ли студе́нт?",
+      "А твой брат студе́нт и́ли программи́ст?",
+      "Твой ста́рший брат студе́нт и́ли программи́ст?",
+      "Са́ша, твой брат студе́нт и́ли программи́ст?"
+     ],
+     "th": 4,
+     "why": "Sasha bilan ты: твой брат."
+    },
+    {
+     "uz": "Buvim Samarqanddan. U nafaqada.",
+     "a": "Моя́ ба́бушка из Самарка́нда. Она́ пенсионе́рка.",
+     "alt": [
+      "Моя́ ба́бушка из Самарка́нда. Она́ на пе́нсии.",
+      "Ба́бушка из Самарка́нда. Она́ пенсионе́рка."
+     ],
+     "th": 2,
+     "why": "Из Самарка́нда tayyor ibora, ayol: пенсионе́рка."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "Э́то мой па́па.",
+     "uz": "Bu mening otam.",
+     "add": "kimni ko'rsatyapsiz?",
+     "alt": [
+      "Э́то мой оте́ц."
+     ]
+    },
+    {
+     "ru": "Э́то мой па́па. Его́ зову́т Ахма́д.",
+     "uz": "Bu mening otam. Ismi Ahmad.",
+     "add": "ismi nima?",
+     "alt": [
+      "Э́то мой оте́ц. Его́ зову́т Ахма́д.",
+      "Э́то мой па́па Ахма́д."
+     ]
+    },
+    {
+     "ru": "Э́то мой па́па. Его́ зову́т Ахма́д. Он инжене́р.",
+     "uz": "Bu mening otam. Ismi Ahmad. U muhandis.",
+     "add": "kasbi nima?",
+     "alt": [
+      "Э́то мой оте́ц. Его́ зову́т Ахма́д. Он инжене́р.",
+      "Э́то мой па́па Ахма́д. Он инжене́р."
+     ]
+    },
+    {
+     "ru": "Э́то мой па́па. Его́ зову́т Ахма́д. Он инжене́р. А э́то моя́ ма́ма.",
+     "uz": "Bu mening otam. Ismi Ahmad. U muhandis. Bu esa onam.",
+     "add": "keyingi odamga o'ting: onangiz",
+     "alt": [
+      "Э́то мой оте́ц. Его́ зову́т Ахма́д. Он инжене́р. А э́то моя́ ма́ма.",
+      "Э́то мой па́па Ахма́д. Он инжене́р. А э́то моя́ ма́ма."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "О́льга, кто э́то?",
+     "uz": "Olga, bu kim?",
+     "add": "suratdagi bolani so'rang",
+     "alt": [
+      "О́льга, а кто э́то?",
+      "О́льга, э́то кто?"
+     ]
+    },
+    {
+     "ru": "О́льга, кто э́то? Ваш сын?",
+     "uz": "Olga, bu kim? O'g'lingizmi?",
+     "add": "taxmin qiling: o'g'lingizmi?",
+     "alt": [
+      "О́льга, а кто э́то? Ваш сын?",
+      "О́льга, э́то кто? Ваш сын?",
+      "О́льга, кто э́то? Э́то ваш сын?"
+     ]
+    },
+    {
+     "ru": "О́льга, кто э́то? Ваш сын? Как его́ зову́т?",
+     "uz": "Olga, bu kim? O'g'lingizmi? Ismi nima?",
+     "add": "ismini so'rang",
+     "alt": [
+      "О́льга, а кто э́то? Ваш сын? Как его́ зову́т?",
+      "О́льга, кто э́то? Э́то ваш сын? Как его́ зову́т?",
+      "О́льга, кто э́то? Ваш сын? А как его́ зову́т?"
+     ]
+    },
+    {
+     "ru": "О́льга, кто э́то? Ваш сын? Как его́ зову́т? Он шко́льник?",
+     "uz": "Olga, bu kim? O'g'lingizmi? Ismi nima? U maktab o'quvchisimi?",
+     "add": "maktabda o'qiydimi?",
+     "alt": [
+      "О́льга, а кто э́то? Ваш сын? Как его́ зову́т? Он шко́льник?",
+      "О́льга, кто э́то? Э́то ваш сын? Как его́ зову́т? Он шко́льник?",
+      "О́льга, кто э́то? Ваш сын? А как его́ зову́т? Он шко́льник?"
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Э́то моя́ тётя.",
+     "uz": "Bu mening xolam.",
+     "add": "xolangizni ko'rsating",
+     "alt": []
+    },
+    {
+     "ru": "Э́то моя́ тётя. Её зову́т Ло́ла.",
+     "uz": "Bu mening xolam. Ismi Lola.",
+     "add": "ismi nima?",
+     "alt": [
+      "Э́то моя́ тётя Ло́ла."
+     ]
+    },
+    {
+     "ru": "Э́то моя́ тётя. Её зову́т Ло́ла. Она́ не врач.",
+     "uz": "Bu mening xolam. Ismi Lola. U shifokor emas.",
+     "add": "shifokor emasligini ayting",
+     "alt": [
+      "Э́то моя́ тётя Ло́ла. Она́ не врач."
+     ]
+    },
+    {
+     "ru": "Э́то моя́ тётя. Её зову́т Ло́ла. Она́ не врач, она́ медсестра́.",
+     "uz": "Bu mening xolam. Ismi Lola. U shifokor emas, u hamshira.",
+     "add": "aslida kim?",
+     "alt": [
+      "Э́то моя́ тётя Ло́ла. Она́ не врач, она́ медсестра́.",
+      "Э́то моя́ тётя. Её зову́т Ло́ла. Она́ не врач, а медсестра́.",
+      "Э́то моя́ тётя Ло́ла. Она́ не врач, а медсестра́."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "Как вас зову́т? Кем вы рабо́таете?",
+   "uz": "Nutqning “men” bloki: ismingiz, kasbingiz, qayerdansiz.",
+   "frame": "Меня́ зову́т ___.",
+   "hints": [
+    "Руста́м. Я анали́тик. Я из Ташке́нта",
+    "Мали́ка. Я студе́нтка. Я из Самарка́нда",
+    "Дилшо́д. Я строи́тель. Я из Бухары́"
+   ],
+   "must": [
+    "зовут",
+    "я"
+   ]
+  },
+  {
+   "ask": "Кто э́то?",
+   "uz": "Oila suratini oching. Bitta odam haqida uch gap ayting: kim, ismi, kasbi.",
+   "frame": "Э́то ___.",
+   "hints": [
+    "мой па́па. Его́ зову́т Ахма́д. Он инжене́р",
+    "моя́ ма́ма. Её зову́т Нарги́за. Она́ домохозя́йка",
+    "мой сын. Его́ зову́т Али́. Он шко́льник"
+   ],
+   "must": [
+    "это",
+    "зовут"
+   ]
+  },
+  {
+   "ask": "А э́то кто?",
+   "uz": "Suratdagi keyingi odamga o'ting: kim va kasbi nima?",
+   "frame": "А э́то ___.",
+   "hints": [
+    "мой брат. Он води́тель",
+    "моя́ сестра́. Она́ медсестра́",
+    "моя́ ба́бушка. Она́ пенсионе́рка",
+    "мой де́душка. Он пенсионе́р"
+   ],
+   "must": [
+    "это"
+   ]
+  },
+  {
+   "ask": "Ва́ша ма́ма врач?",
+   "uz": "Onangiz shifokormi? Rostini ayting, to'liq javob bering.",
+   "frame": "___.",
+   "hints": [
+    "Нет, она́ не врач. Она́ домохозя́йка",
+    "Нет, она́ не врач. Она́ учи́тельница",
+    "Нет, она́ не врач. Она́ пенсионе́рка",
+    "Да, моя́ ма́ма врач"
+   ],
+   "must": [
+    "врач"
+   ]
+  },
+  {
+   "ask": "Вот э́то моя́ семья́.",
+   "uz": "Hamkasbingiz suratini ko'rsatdi. Bitta odam haqida ikkita savol bering.",
+   "frame": "___?",
+   "hints": [
+    "Кто э́то? Как его́ зову́т",
+    "Э́то ваш сын? Он шко́льник",
+    "Э́то ва́ша сестра́? Кем она́ рабо́тает"
+   ],
+   "must": [
+    "это"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Tushlik payti. Hamkasbingiz Olga telefonidagi oilaviy suratni ko'rsatyapti. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: Olganing hamkasbi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "Вот, э́то моя́ семья́.",
+     "botUz": "Mana, bu mening oilam.",
+     "task": "Suratda bir erkak turibdi. Bu uning erimi? So'rang.",
+     "a": "Э́то ваш муж?",
+     "alt": [
+      "А э́то ваш муж?",
+      "Ваш муж?",
+      "Кто э́то? Ваш муж?",
+      "А кто э́то? Ваш муж?",
+      "Кто э́то? Э́то ваш муж?",
+      "О́льга, э́то ваш муж?",
+      "Извини́те, э́то ваш муж?",
+      "Э́то муж?"
+     ],
+     "keys": [
+      "муж"
+     ]
+    },
+    {
+     "bot": "Да, э́то мой муж. Его́ зову́т Серге́й.",
+     "botUz": "Ha, bu erim. Ismi Sergey.",
+     "task": "Erining kasbini so'rang.",
+     "a": "Кем он рабо́тает?",
+     "alt": [
+      "А кем он рабо́тает?",
+      "Он кем рабо́тает?",
+      "Кем рабо́тает Серге́й?",
+      "А кем рабо́тает Серге́й?",
+      "Кем рабо́тает ваш муж?",
+      "А кем рабо́тает ваш муж?",
+      "Кем рабо́тает?",
+      "Кто он по профе́ссии?",
+      "А кто он по профе́ссии?",
+      "О́чень прия́тно! А кем он рабо́тает?"
+     ],
+     "keys": [
+      "кем|профессии"
+     ]
+    },
+    {
+     "bot": "Он строи́тель. А э́то на́ша дочь.",
+     "botUz": "U quruvchi. Bu esa qizimiz.",
+     "task": "Qizining ismini so'rang.",
+     "a": "Как её зову́т?",
+     "alt": [
+      "А как её зову́т?",
+      "Её как зову́т?",
+      "А её как зову́т?",
+      "Как зову́т дочь?",
+      "Как зову́т ва́шу дочь?",
+      "А как зову́т ва́шу дочь?",
+      "Поня́тно. А как её зову́т?"
+     ],
+     "keys": [
+      "зовут",
+      "ее|дочь"
+     ]
+    },
+    {
+     "bot": "Её зову́т Ка́тя.",
+     "botUz": "Uning ismi Katya.",
+     "task": "Katya maktab o'quvchisimi? So'rang.",
+     "a": "Она́ шко́льница?",
+     "alt": [
+      "А она́ шко́льница?",
+      "Ка́тя шко́льница?",
+      "Шко́льница?",
+      "А Ка́тя шко́льница?",
+      "Она́ у́чится в шко́ле?",
+      "Она́ шко́льница и́ли студе́нтка?"
+     ],
+     "keys": [
+      "школьница|школе"
+     ]
+    },
+    {
+     "bot": "Нет, она́ студе́нтка. А ва́ша сестра́? То́же студе́нтка?",
+     "botUz": "Yo'q, u talaba. Sizning singlingiz-chi? U ham talabami?",
+     "task": "Singlingiz talaba emas, u hamshira. To'liq javob bering.",
+     "a": "Нет, она́ не студе́нтка. Она́ медсестра́.",
+     "alt": [
+      "Нет, она́ медсестра́.",
+      "Она́ медсестра́.",
+      "Нет, медсестра́.",
+      "Медсестра́.",
+      "Нет, моя́ сестра́ не студе́нтка. Она́ медсестра́.",
+      "Нет, моя́ сестра́ медсестра́.",
+      "Моя́ сестра́ медсестра́.",
+      "Нет, она́ не студе́нтка, а медсестра́.",
+      "Нет, не студе́нтка. Она́ медсестра́."
+     ],
+     "keys": [
+      "медсестра"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Do'stingiz Sasha bilan kafeda oila suratlarini ko'ryapsiz. U bilan “sen”da gaplashasiz. Sizning suratingizda: otangiz Ahmad (muhandis), onangiz Nargiza (uy bekasi), ukangiz (maktab o'quvchisi).",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Вот моя́ семья́!",
+     "botUz": "Mana mening oilam!",
+     "task": "Suratda bir qiz turibdi. Bu uning singlisimi? So'rang.",
+     "a": "Э́то твоя́ сестра́?",
+     "alt": [
+      "А э́то твоя́ сестра́?",
+      "Твоя́ сестра́?",
+      "Кто э́то? Твоя́ сестра́?",
+      "А кто э́то? Твоя́ сестра́?",
+      "Кто э́то? Э́то твоя́ сестра́?",
+      "Са́ша, э́то твоя́ сестра́?",
+      "Э́то сестра́?"
+     ],
+     "keys": [
+      "сестра"
+     ]
+    },
+    {
+     "bot": "Да, сестра́. А э́то твоя́ семья́? Кто э́то?",
+     "botUz": "Ha, singlim. Bu esa sening oilangmi? Bu kim?",
+     "task": "Otangizni ko'rsating: kim va ismi nima?",
+     "a": "Э́то мой па́па. Его́ зову́т Ахма́д.",
+     "alt": [
+      "Э́то мой па́па Ахма́д.",
+      "Э́то мой па́па.",
+      "Мой па́па.",
+      "Э́то па́па.",
+      "Мой па́па Ахма́д.",
+      "Да, моя́. Э́то мой па́па. Его́ зову́т Ахма́д.",
+      "Э́то мой оте́ц. Его́ зову́т Ахма́д.",
+      "Э́то мой оте́ц.",
+      "Его́ зову́т Ахма́д."
+     ],
+     "keys": [
+      "папа|отец|ахмад"
+     ]
+    },
+    {
+     "bot": "Он врач?",
+     "botUz": "U shifokormi?",
+     "task": "Yo'q deng va aslida kim ekanini ayting.",
+     "a": "Нет, он не врач. Он инжене́р.",
+     "alt": [
+      "Нет, он инжене́р.",
+      "Он инжене́р.",
+      "Нет, инжене́р.",
+      "Инжене́р.",
+      "Нет, не врач. Он инжене́р.",
+      "Нет, он не врач, а инжене́р.",
+      "Он не врач. Он инжене́р.",
+      "Нет, мой па́па инжене́р."
+     ],
+     "keys": [
+      "инженер"
+     ]
+    },
+    {
+     "bot": "А э́то твоя́ ма́ма? Кем она́ рабо́тает?",
+     "botUz": "Bu-chi, onangmi? Kasbi nima?",
+     "task": "Ha deng va onangiz uy bekasi ekanini ayting.",
+     "a": "Да, э́то моя́ ма́ма. Она́ домохозя́йка.",
+     "alt": [
+      "Да, моя́ ма́ма. Она́ домохозя́йка.",
+      "Да, ма́ма. Она́ домохозя́йка.",
+      "Да. Она́ домохозя́йка.",
+      "Да, она́ домохозя́йка.",
+      "Она́ домохозя́йка.",
+      "Домохозя́йка.",
+      "Да, моя́ ма́ма домохозя́йка.",
+      "Моя́ ма́ма домохозя́йка.",
+      "Да, э́то моя́ ма́ма. Её зову́т Нарги́за. Она́ домохозя́йка.",
+      "Она́ не рабо́тает. Она́ домохозя́йка.",
+      "Она́ не рабо́тает."
+     ],
+     "keys": [
+      "домохозяйка|не работает"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А твой брат студе́нт?",
+     "botUz": "Tushunarli. Ukang talabami?",
+     "task": "Yo'q deng va aslida kim ekanini ayting.",
+     "a": "Нет, он не студе́нт. Он шко́льник.",
+     "alt": [
+      "Нет, он шко́льник.",
+      "Он шко́льник.",
+      "Нет, шко́льник.",
+      "Шко́льник.",
+      "Нет, не студе́нт. Он шко́льник.",
+      "Нет, он не студе́нт, а шко́льник.",
+      "Нет, мой брат шко́льник.",
+      "Мой брат шко́льник."
+     ],
+     "keys": [
+      "школьник"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "Oila suratini qo'lga oling. O'zingiz va oilangiz haqida bir daqiqa to'xtamay gapiring. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Salomlashing",
+   "O'zingiz: ism, kasb, qayerdan",
+   "Э́то моя́ семья́ deb suratni ko'rsating",
+   "Uch-to'rt odam, har biriga uch gap: kim, ismi, kasbi",
+   "Suhbatdoshning oilasi haqida bitta savol bering"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик. Я из Ташке́нта. Э́то мо{я́} семья́. Э́то мо{й} па́па. Его́ зову́т Ахма́д. Он инжене́р. А э́то мо{я́} ма́ма. Её зову́т Нарги́за. Она́ домохозя́йка. А э́то мо{й} брат Ази́з. Он [не] студе́нт, он шко́льник. А э́то мо{я́} ба́бушка. Её зову́т Зухра́. Она́ пенсионе́рка. А ва́ш{а} семья́? Кем рабо́тает ваш па́па?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam. Men analitikman. Toshkentdanman. Bu mening oilam. Bu otam. Ismi Ahmad. U muhandis. Bu esa onam. Ismi Nargiza. U uy bekasi. Bu esa ukam Aziz. U talaba emas, u maktab o'quvchisi. Bu esa buvim. Ismi Zuhra. U nafaqada. Sizning oilangiz-chi? Otangizning kasbi nima?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Erkak bilan мой, его́, он, ayol bilan моя́, её, она́ aralashib ketmadimi?",
+   "Kasb oldiga есть qo'shmadingizmi? Он инжене́р.",
+   "Keyingi odamga А э́то ... bilan o'tdingizmi yoki uzoq to'xtab qoldingizmi?"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Yig'ilishda, notanish odamlar oldida o'zingizni tanishtirasiz. Birinchi so'zingiz?",
+   "opts": [
+    "Приве́т!",
+    "Пока́!",
+    "Здра́вствуйте!",
+    "Споко́йной но́чи!"
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Notanish odamlar = вы: Здра́вствуйте!"
+  },
+  {
+   "q": "Sasha akasining ismini aytdi, eshitmay qoldingiz. U bilan “sen”dasiz.",
+   "opts": [
+    "Повтори́те, пожа́луйста.",
+    "Повтори́, пожа́луйста.",
+    "Извини́те, повтори́те.",
+    "Не́ за что, Са́ша."
+   ],
+   "a": 1,
+   "th": 6,
+   "why": "“Sen” bilan -те qo'shilmaydi: Повтори́."
+  },
+  {
+   "q": "Hamkasbingiz so'radi: Как семья́? Eng tabiiy javob:",
+   "opts": [
+    "Всё хорошо́, спаси́бо.",
+    "Я хорошо́, спаси́бо.",
+    "Не́ за что, спаси́бо.",
+    "О́чень прия́тно, семья́."
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Hol so'ralganda я kerak emas: Всё хорошо́."
+  },
+  {
+   "q": "“Men quruvchiman” qanday bo'ladi?",
+   "opts": [
+    "Я есть строи́тель.",
+    "Меня́ строи́тель.",
+    "Мой строи́тель.",
+    "Я строи́тель."
+   ],
+   "a": 3,
+   "th": 6,
+   "why": "Я + kasb, o'rtaga hech narsa qo'shilmaydi."
+  },
+  {
+   "q": "Qaysi gapda xato bor?",
+   "opts": [
+    "Её зову́т Ло́ла.",
+    "Его́ зову́т Али́.",
+    "Он зову́т Кари́м.",
+    "Меня́ зову́т Зухра́."
+   ],
+   "a": 2,
+   "th": 6,
+   "why": "“Uni ... deb chaqirishadi”: Его́ зову́т Кари́м."
+  },
+  {
+   "q": "Sashadan otasining kasbini so'rang.",
+   "opts": [
+    "Кем рабо́тает твой па́па?",
+    "Отку́да твой па́па?",
+    "Как зову́т твой па́па?",
+    "Кто рабо́тает твой па́па?"
+   ],
+   "a": 0,
+   "th": 4,
+   "why": "Tayyor savol: Кем рабо́тает ...?"
+  },
+  {
+   "q": "Ali va Lola haqida: “Ular Samarqanddan.”",
+   "opts": [
+    "Она́ из Самарка́нда.",
+    "Их из Самарка́нда.",
+    "Вы из Самарка́нда.",
+    "Они́ из Самарка́нда."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "Ikki kishi = “ular”: они́. Их esa “ularning” degani."
+  },
+  {
+   "q": "Opangiz restoranda taom pishiradi. U haqda nima deysiz?",
+   "opts": [
+    "Её по́вар.",
+    "Она́ по́вар.",
+    "Он по́вар.",
+    "Она́ есть по́вар."
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "Ayol = она́, по́вар o'zgarmaydi."
+  },
+  {
+   "q": "“Akam haydovchi emas, u oshpaz.”",
+   "opts": [
+    "Мой брат не води́тель, он по́вар.",
+    "Мой брат нет води́тель, он по́вар.",
+    "Мой брат води́тель не, он по́вар.",
+    "Нет мой брат води́тель, он по́вар."
+   ],
+   "a": 0,
+   "th": 6,
+   "why": "“Emas” = не, u води́тель dan oldin turadi."
+  },
+  {
+   "q": "Singlingizni ko'rsatib so'rashdi: Э́то ва́ша дочь? To'liq javob bering.",
+   "opts": [
+    "Да, э́то не дочь. Э́то моя́ сестра́.",
+    "Нет, э́то нет дочь. Э́то моя́ сестра́.",
+    "Нет, э́то не дочь. Э́то моя́ сестра́.",
+    "Нет, э́то дочь не. Э́то моя́ сестра́."
+   ],
+   "a": 2,
+   "th": 6,
+   "why": "Avval Нет, keyin не дочь, keyin to'g'risi."
+  },
+  {
+   "q": "Olgadan “Onangiz shifokormi?” deb so'rang.",
+   "opts": [
+    "Ва́ша ма́ма есть врач?",
+    "Кто ва́ша ма́ма врач?",
+    "Ва́ша ма́ма и́ли врач?",
+    "Ва́ша ма́ма врач?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "“-mi” yo'q, savolni ovoz bildiradi."
+  },
+  {
+   "q": "Ukangiz maktabda o'qiydi. Sizdan so'rashdi: Он студе́нт и́ли шко́льник?",
+   "opts": [
+    "Да, спаси́бо.",
+    "Он шко́льник.",
+    "Да, студе́нт.",
+    "Нет, и́ли студе́нт."
+   ],
+   "a": 1,
+   "th": 4,
+   "why": "И́ли bilan savolga да, нет emas, bittasi tanlanadi."
+  },
+  {
+   "q": "Otangiz haqida aytib bo'ldingiz. Endi onangizga o'ting.",
+   "opts": [
+    "И́ли моя́ ма́ма.",
+    "Что моя́ ма́ма.",
+    "А э́то моя́ ма́ма.",
+    "Нет, моя́ ма́ма."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Keyingi odamga А э́то ... bilan o'tiladi."
+  },
+  {
+   "q": "Qaysi juftlik to'g'ri?",
+   "opts": [
+    "моя́ де́душка",
+    "мой ба́бушка",
+    "моё тётя",
+    "мой дя́дя"
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Дя́дя -я bilan tugaydi, lekin erkak: мой."
+  },
+  {
+   "q": "Erkak kishi xotinini tanishtiryapti. Nima deydi?",
+   "opts": [
+    "Э́то мой жена́.",
+    "Э́то моя́ жена́.",
+    "Э́то моё жена́.",
+    "Э́то меня́ жена́."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Gapiruvchiga emas, жена́ so'ziga qaraladi: моя́."
+  },
+  {
+   "q": "Olganing eri haqida: ___ муж строи́тель.",
+   "opts": [
+    "Её",
+    "Его́",
+    "Она́",
+    "Их"
+   ],
+   "a": 0,
+   "th": 6,
+   "why": "Egasi ayol, demak её. Муж erkakligi muhim emas."
+  },
+  {
+   "q": "Bu Ali va Lolaning o'g'li: Э́то ___ сын.",
+   "opts": [
+    "они́",
+    "его́",
+    "их",
+    "наш"
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Egasi ikki kishi, “ularning” = их."
+  },
+  {
+   "q": "Olga oilaviy suratini ko'rsatdi: “Bu sizning oilangizmi?”",
+   "opts": [
+    "Э́то твоя́ семья́?",
+    "Э́то ваш семья́?",
+    "Э́то вы семья́?",
+    "Э́то ва́ша семья́?"
+   ],
+   "a": 3,
+   "th": 4,
+   "why": "Olga bilan вы, семья́ esa она́: ва́ша."
+  },
+  {
+   "q": "Buvingiz nafaqada. U haqda qanday aytasiz?",
+   "opts": [
+    "Она́ пенсионе́рка.",
+    "Он пенсионе́рка.",
+    "Её пенсионе́рка.",
+    "Она́ шко́льница."
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Ayol: она́ va пенсионе́рка."
+  },
+  {
+   "q": "Akangiz haqida uch gap. Qaysi biri xatosiz?",
+   "opts": [
+    "Э́то моя́ брат. Его́ зову́т Али́. Он врач.",
+    "Э́то мой брат. Его́ зову́т Али́. Он врач.",
+    "Э́то мой брат. Он зову́т Али́. Его́ врач.",
+    "Э́то мой брат. Её зову́т Али́. Она́ врач."
+   ],
+   "a": 1,
+   "th": 1,
+   "why": "Erkak zanjiri: мой, его́, он."
+  }
+ ]
+}
