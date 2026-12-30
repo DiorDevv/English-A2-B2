@@ -1,0 +1,1670 @@
+{
+ "id": "3.2",
+ "level": "3-bosqich",
+ "title": "У меня́ есть маши́на",
+ "uz": "Menda bor",
+ "minutes": 45,
+ "goals": [
+  "O'zingizda va boshqalarda nima borligini aytasiz",
+  "“Sizda bormi?” deb so'raysiz va bir so'z bilan javob berasiz",
+  "“Vaqtim yo'q”, “savolim yo'q” deya olasiz"
+ ],
+ "theory": {
+  "lead": "Dars oxirida siz mashinangiz, vaqtingiz yoki savolingiz borligini aytasiz, kerakli narsani hamkasb va sotuvchidan so'raysiz: У вас есть ...?",
+  "warm": [
+   {
+    "uz": "Men Toshkentda yashayman.",
+    "ru": "Я живу́ в Ташке́нте."
+   },
+   {
+    "uz": "Akam bankda ishlaydi.",
+    "ru": "Мой брат рабо́тает в ба́нке."
+   },
+   {
+    "uz": "Telefoningiz stol ustida.",
+    "ru": "Ваш телефо́н на столе́."
+   },
+   {
+    "uz": "Olga ofisda, Sasha esa uyda.",
+    "ru": "О́льга в о́фисе, а Са́ша до́ма."
+   },
+   {
+    "uz": "Hujjatlar qayerda? Sumkada.",
+    "ru": "Где докуме́нты? В су́мке."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Menda bor: У меня́ есть",
+    "blocks": [
+     {
+      "p": "O'zbekchada “mashinam bor” deysiz. Ruschada tartib boshqa: “menda bor mashina”. Avval kimda ekani (у меня́), keyin есть (bor), oxirida narsa. У вас va у тебя́ ni Как у вас дела́? savolidan bilasiz, qolganlari ham shunga o'xshaydi. Есть hamma uchun bitta shakl, u o'zgarmaydi."
+     },
+     {
+      "table": {
+       "head": [
+        "Kim",
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "я",
+         "[у] меня́ есть маши́на",
+         "mashinam bor"
+        ],
+        [
+         "ты",
+         "[у] тебя́ есть вре́мя",
+         "vaqting bor"
+        ],
+        [
+         "он",
+         "[у] него́ есть брат",
+         "uning akasi bor (erkak)"
+        ],
+        [
+         "она́",
+         "[у] неё есть соба́ка",
+         "uning iti bor (ayol)"
+        ],
+        [
+         "мы",
+         "[у] нас есть иде́я",
+         "bizda bir fikr bor"
+        ],
+        [
+         "вы",
+         "[у] вас есть биле́т",
+         "chiptangiz bor"
+        ],
+        [
+         "они́",
+         "[у] них есть де́ньги",
+         "ularning puli bor"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Его́, её, их so'zlari у dan keyin boshiga н oladi: у {н}его́, у {н}её, у {н}их. У него́ “u nivó”, есть “yest” deb o'qiladi. Adashtirmang: его́ маши́на “uning mashinasi”, у него́ есть маши́на esa “uning mashinasi bor”. Ism bilan aytmoqchi bo'lsangiz, hozircha gapni ikkiga bo'ling: Э́то О́льга. У неё есть маши́на."
+     },
+     {
+      "daftar": "у меня́ | у тебя́ | у {н}его́ | у {н}её | у нас | у вас | у {н}их + есть + narsa"
+     }
+    ]
+   },
+   {
+    "title": "Есть qachon kerak emas",
+    "blocks": [
+     {
+      "p": "Narsaning bor-yo'qligi muhim bo'lsa, есть aytiladi. Borligi shundoq ham ma'lum, gap uning qandayligi haqida bo'lsa, есть tushadi. Hozir bo'layotgan ishda ham shunday: o'zbekchada “uchrashuvim bor” deysiz, ruschada esa У меня́ встре́ча."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi",
+        "Nima muhim"
+       ],
+       "rows": [
+        [
+         "У меня́ есть маши́на.",
+         "Mashinam bor.",
+         "bor-yo'qligi"
+        ],
+        [
+         "У меня́ больша́я семья́.",
+         "Oilam katta.",
+         "qandayligi"
+        ],
+        [
+         "У меня́ сейча́с встре́ча.",
+         "Hozir uchrashuvim bor.",
+         "hozirgi ish"
+        ],
+        [
+         "У меня́ всё хорошо́.",
+         "Menda hammasi yaxshi.",
+         "ahvol"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Savol bilan ikkalasi ham to'g'ri: У меня́ есть вопро́с va У меня́ вопро́с. Больша́я семья́ ni hozircha tayyor ibora deb yodlang. Ikkilansangiz, o'zingizdan so'rang: gapim “bor” haqidami yoki “qanday” haqidami?"
+     },
+     {
+      "daftar": "bormi, yo'qmi → есть | qanday, hozir nima → есть siz: У меня́ встре́ча."
+     }
+    ]
+   },
+   {
+    "title": "Sizda bormi? So'rash va javob",
+    "blocks": [
+     {
+      "p": "Savolda so'zlar o'rni o'zgarmaydi, faqat есть da ovoz ko'tariladi. Do'konda “bormi?”, ishda “berib turing” deyish uchun ham shu savol yetadi. Javob bir so'z: Есть yoki Нет. Butun gapni qaytarsangiz, darslikdan o'qigandek eshitiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Savol",
+        "Ma'nosi",
+        "Javob"
+       ],
+       "rows": [
+        [
+         "У вас есть вре́мя?",
+         "Vaqtingiz bormi?",
+         "Да, есть."
+        ],
+        [
+         "У тебя́ есть заря́дка?",
+         "Zaryadkang bormi?",
+         "Есть. Вот, пожа́луйста."
+        ],
+        [
+         "У него́ есть маши́на?",
+         "Uning mashinasi bormi?",
+         "Нет."
+        ],
+        [
+         "У вас есть де́ти?",
+         "Farzandlaringiz bormi?",
+         "Да, сын и дочь."
+        ],
+        [
+         "У вас есть вопро́сы?",
+         "Savollaringiz bormi?",
+         "Нет, всё поня́тно."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Notanish odamdan so'rasangiz, boshiga Извини́те qo'shing: Извини́те, у вас есть ру́чка? Suhbat davomida у вас ni takrorlamasa ham bo'ladi. Unda narsa oldinga chiqadi: А ру́чка есть? (Ruchka-chi, bormi?)"
+     },
+     {
+      "daftar": "У вас есть вре́мя? → Да, есть. | Нет."
+     }
+    ]
+   },
+   {
+    "title": "Yo'q: uchta tayyor ibora",
+    "blocks": [
+     {
+      "p": "“Yo'q” deganda есть o'rnini нет egallaydi: ikkalasi yonma-yon turmaydi. Нет dan keyin narsaning oxiri ham o'zgaradi. Bu qoida 5.2-darsda, hozir esa har kuni kerak bo'ladigan uchtasini yodlang."
+     },
+     {
+      "table": {
+       "head": [
+        "Ruscha",
+        "Ma'nosi"
+       ],
+       "rows": [
+        [
+         "У меня́ нет вре́мени.",
+         "Vaqtim yo'q."
+        ],
+        [
+         "У нас нет де́нег.",
+         "Pulimiz yo'q."
+        ],
+        [
+         "У меня́ нет вопро́сов.",
+         "Savolim yo'q."
+        ],
+        [
+         "Извини́те, сейча́с нет вре́мени.",
+         "Kechirasiz, hozir vaqtim yo'q."
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Boshqa narsani so'rashsa, Нет yoki muloyimroq Извини́те, нет deng, shu yetadi. Vaqtingiz bo'lmasa, sababini qo'shing, rad javobi yumshoqroq chiqadi: Извини́те, сейча́с нет вре́мени, я рабо́таю."
+     },
+     {
+      "daftar": "нет вре́мени | нет де́нег | нет вопро́сов"
+     }
+    ]
+   },
+   {
+    "title": "Suhbatlar",
+    "blocks": [
+     {
+      "dialog": [
+       {
+        "who": "О́льга",
+        "ru": "Извини́те, у вас есть вре́мя?",
+        "uz": "Kechirasiz, vaqtingiz bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, есть.",
+        "uz": "Ha, bor."
+       },
+       {
+        "who": "О́льга",
+        "ru": "У меня́ вопро́с. Что э́то зна́чит?",
+        "uz": "Bir savolim bor. Bu nima degani?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́те, я не зна́ю. Тиму́р всё зна́ет.",
+        "uz": "Kechirasiz, bilmayman. Timur hammasini biladi."
+       },
+       {
+        "who": "О́льга",
+        "ru": "А он здесь?",
+        "uz": "U shu yerdami?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Да, но у него́ сейча́с встре́ча.",
+        "uz": "Ha, lekin hozir uchrashuvi bor."
+       },
+       {
+        "who": "О́льга",
+        "ru": "Поня́тно, спаси́бо!",
+        "uz": "Tushunarli, rahmat!"
+       }
+      ],
+      "title": "Ofisda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Siz",
+        "ru": "Здра́вствуйте! У вас есть заря́дка?",
+        "uz": "Assalomu alaykum! Sizda zaryadka bormi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Да, есть. Вот, пожа́луйста.",
+        "uz": "Ha, bor. Mana, marhamat."
+       },
+       {
+        "who": "Siz",
+        "ru": "А ру́чка есть?",
+        "uz": "Ruchka-chi, bormi?"
+       },
+       {
+        "who": "Продаве́ц",
+        "ru": "Есть. Вот здесь.",
+        "uz": "Bor. Mana bu yerda."
+       },
+       {
+        "who": "Siz",
+        "ru": "Отли́чно! Большо́е спаси́бо!",
+        "uz": "Zo'r! Katta rahmat!"
+       }
+      ],
+      "title": "Do'konda"
+     },
+     {
+      "dialog": [
+       {
+        "who": "Са́ша",
+        "ru": "Приве́т! У тебя́ сейча́с есть вре́мя?",
+        "uz": "Salom! Hozir vaqting bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Извини́, нет. Я рабо́таю.",
+        "uz": "Kechir, yo'q. Ishlayapman."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "А ве́чером?",
+        "uz": "Kechqurun-chi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Ве́чером есть. А что?",
+        "uz": "Kechqurun bor. Nima edi?"
+       },
+       {
+        "who": "Са́ша",
+        "ru": "У меня́ есть иде́я! У тебя́ есть маши́на?",
+        "uz": "Bir fikrim bor! Mashinang bormi?"
+       },
+       {
+        "who": "Siz",
+        "ru": "Есть.",
+        "uz": "Bor."
+       },
+       {
+        "who": "Са́ша",
+        "ru": "Отли́чно! До ве́чера!",
+        "uz": "Zo'r! Kechgacha!"
+       }
+      ],
+      "title": "Telefonda, do'st bilan"
+     }
+    ]
+   },
+   {
+    "title": "Ko'p uchraydigan xatolar",
+    "blocks": [
+     {
+      "p": "Eng ko'p xato gap boshida: у tushib qoladi yoki menda o'rniga men aytiladi."
+     },
+     {
+      "table": {
+       "head": [
+        "Noto'g'ri",
+        "To'g'ri",
+        "Sababi"
+       ],
+       "rows": [
+        [
+         "Я есть маши́на.",
+         "У меня́ есть маши́на.",
+         "“men mashinaman” bo'lib qoladi, “menda” = у меня́"
+        ],
+        [
+         "Меня́ есть брат.",
+         "У меня́ есть брат.",
+         "у tushib qolgan, usiz “menda” chiqmaydi"
+        ],
+        [
+         "У я есть вре́мя.",
+         "У меня́ есть вре́мя.",
+         "у dan keyin я emas, меня́"
+        ],
+        [
+         "У его́ есть маши́на.",
+         "У него́ есть маши́на.",
+         "у dan keyin н qo'shiladi: него́, неё, них"
+        ],
+        [
+         "Я име́ю маши́ну.",
+         "У меня́ есть маши́на.",
+         "kundalik gapda bunday deyilmaydi"
+        ],
+        [
+         "У вас есть вре́мя? Да, есть вре́мя у меня́.",
+         "Да, есть.",
+         "javobga есть ning o'zi yetadi"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sets": [
+  "Kimda bor",
+  "Ishda va yo'lda",
+  "Hayotda va “yo'q”"
+ ],
+ "words": [
+  {
+   "ru": "у меня́ есть",
+   "uz": "menda bor",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У меня́ есть брат.",
+    "uz": "Akam bor."
+   }
+  },
+  {
+   "ru": "у него́",
+   "uz": "unda (erkak)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У него́ есть компью́тер.",
+    "uz": "Uning kompyuteri bor."
+   }
+  },
+  {
+   "ru": "у неё",
+   "uz": "unda (ayol)",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У неё есть сын.",
+    "uz": "Uning o'g'li bor."
+   }
+  },
+  {
+   "ru": "у нас",
+   "uz": "bizda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У нас всё хорошо́.",
+    "uz": "Bizda hammasi yaxshi."
+   }
+  },
+  {
+   "ru": "у них",
+   "uz": "ularda",
+   "g": "-",
+   "form": "-",
+   "set": 1,
+   "ex": {
+    "ru": "У них есть маши́на.",
+    "uz": "Ularning mashinasi bor."
+   }
+  },
+  {
+   "ru": "вре́мя",
+   "uz": "vaqt",
+   "g": "n",
+   "form": "мо{ё} вре́мя",
+   "set": 2,
+   "ex": {
+    "ru": "У вас есть вре́мя?",
+    "uz": "Vaqtingiz bormi?"
+   }
+  },
+  {
+   "ru": "вопро́с",
+   "uz": "savol",
+   "g": "m",
+   "form": "мой вопро́с",
+   "set": 2,
+   "ex": {
+    "ru": "Извини́те, у меня́ есть вопро́с.",
+    "uz": "Kechirasiz, savolim bor."
+   }
+  },
+  {
+   "ru": "ру́чка",
+   "uz": "ruchka",
+   "g": "f",
+   "form": "мо{я́} ру́чка",
+   "set": 2,
+   "ex": {
+    "ru": "Э́то ва́ша ру́чка?",
+    "uz": "Bu sizning ruchkangizmi?"
+   }
+  },
+  {
+   "ru": "заря́дка",
+   "uz": "zaryadka (telefon uchun)",
+   "g": "f",
+   "form": "мо{я́} заря́дка",
+   "set": 2,
+   "ex": {
+    "ru": "Где моя́ заря́дка?",
+    "uz": "Zaryadkam qani?"
+   }
+  },
+  {
+   "ru": "про́пуск",
+   "uz": "propusk, kirish kartasi",
+   "g": "m",
+   "form": "мой про́пуск",
+   "set": 2,
+   "ex": {
+    "ru": "У вас есть про́пуск?",
+    "uz": "Propuskingiz bormi?"
+   }
+  },
+  {
+   "ru": "па́спорт",
+   "uz": "pasport",
+   "g": "m",
+   "form": "мой па́спорт",
+   "set": 2,
+   "ex": {
+    "ru": "Ваш па́спорт, пожа́луйста.",
+    "uz": "Pasportingizni bering, iltimos."
+   }
+  },
+  {
+   "ru": "биле́т",
+   "uz": "chipta",
+   "g": "m",
+   "form": "мой биле́т",
+   "set": 2,
+   "ex": {
+    "ru": "Вот мой биле́т.",
+    "uz": "Mana chiptam."
+   }
+  },
+  {
+   "ru": "де́ньги",
+   "uz": "pul",
+   "g": "pl",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Где де́ньги? В су́мке.",
+    "uz": "Pul qayerda? Sumkada."
+   }
+  },
+  {
+   "ru": "ка́рта",
+   "uz": "karta (bank kartasi)",
+   "g": "f",
+   "form": "мо{я́} ка́рта",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ есть ка́рта.",
+    "uz": "Kartam bor."
+   }
+  },
+  {
+   "ru": "иде́я",
+   "uz": "fikr, g'oya",
+   "g": "f",
+   "form": "мо{я́} иде́я",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ есть иде́я!",
+    "uz": "Bir fikrim bor!"
+   }
+  },
+  {
+   "ru": "соба́ка",
+   "uz": "it",
+   "g": "f",
+   "form": "мо{я́} соба́ка",
+   "set": 3,
+   "ex": {
+    "ru": "На́ша соба́ка до́ма.",
+    "uz": "Itimiz uyda."
+   }
+  },
+  {
+   "ru": "нет вре́мени",
+   "uz": "vaqt yo'q",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Извини́, сейча́с нет вре́мени.",
+    "uz": "Kechir, hozir vaqtim yo'q."
+   }
+  },
+  {
+   "ru": "нет де́нег",
+   "uz": "pul yo'q",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "У меня́ сейча́с нет де́нег.",
+    "uz": "Hozir pulim yo'q."
+   }
+  },
+  {
+   "ru": "нет вопро́сов",
+   "uz": "savol yo'q",
+   "g": "-",
+   "form": "-",
+   "set": 3,
+   "ex": {
+    "ru": "Спаси́бо, у меня́ нет вопро́сов.",
+    "uz": "Rahmat, savolim yo'q."
+   }
+  }
+ ],
+ "drills": [
+  {
+   "type": "choice",
+   "title": "Mosini tanlang",
+   "desc": "Kimda? Bormi yoki yo'qmi? Shunga qarab tanlang.",
+   "items": [
+    {
+     "q": "“Mashinam bor”: ___ маши́на.",
+     "opts": [
+      "Я есть",
+      "Меня́ есть",
+      "У меня́ есть"
+     ],
+     "a": 2,
+     "th": 0,
+     "why": "“Menda” = у меня́, keyin есть."
+    },
+    {
+     "q": "Э́то Тиму́р. ___ есть брат.",
+     "opts": [
+      "У его́",
+      "У него́",
+      "У он"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "У dan keyin н qo'shiladi: у него́."
+    },
+    {
+     "q": "Olga: У вас есть вре́мя? Siz: Да, ___.",
+     "opts": [
+      "есть",
+      "я есть",
+      "вас есть"
+     ],
+     "a": 0,
+     "th": 2,
+     "why": "Qisqa javob: Да, есть."
+    },
+    {
+     "q": "“Vaqtim yo'q”: У меня́ ___ вре́мени.",
+     "opts": [
+      "не",
+      "есть",
+      "нет"
+     ],
+     "a": 2,
+     "th": 3,
+     "why": "Есть o'rnida нет turadi: нет вре́мени."
+    },
+    {
+     "q": "“Oilam katta”: У меня́ ___.",
+     "opts": [
+      "больша́я семья́",
+      "есть семья́",
+      "есть больша́я"
+     ],
+     "a": 0,
+     "th": 1,
+     "why": "Gap oilaning qandayligi haqida, есть kerak emas."
+    },
+    {
+     "q": "Э́то О́льга и Са́ша. ___ есть иде́я.",
+     "opts": [
+      "У неё",
+      "У них",
+      "У их"
+     ],
+     "a": 1,
+     "th": 0,
+     "why": "Ikki kishi = они́, demak у них."
+    }
+   ]
+  },
+  {
+   "type": "ending",
+   "title": "Yetishmagan harflar",
+   "desc": "Bo'sh joyga faqat yetishmagan harflarni yozing.",
+   "items": [
+    {
+     "q": "У мен___ есть вопро́с.",
+     "uz": "Savolim bor.",
+     "a": "я",
+     "full": "У меня́ есть вопро́с.",
+     "th": 0,
+     "why": "“Menda” = у меня́."
+    },
+    {
+     "q": "Э́то Са́ша. У н___ есть заря́дка.",
+     "uz": "Bu Sasha. Uning (yigit) zaryadkasi bor.",
+     "a": "его",
+     "full": "Э́то Са́ша. У него́ есть заря́дка.",
+     "th": 0,
+     "why": "Он → у него́, “u nivó” deb o'qiladi."
+    },
+    {
+     "q": "Э́то О́льга. У н___ есть соба́ка.",
+     "uz": "Bu Olga. Uning iti bor.",
+     "a": "её",
+     "full": "Э́то О́льга. У неё есть соба́ка.",
+     "th": 0,
+     "why": "Она́ → у неё."
+    },
+    {
+     "q": "Извини́те, сейча́с нет вре́м___.",
+     "uz": "Kechirasiz, hozir vaqtim yo'q.",
+     "a": "ени",
+     "full": "Извини́те, сейча́с нет вре́мени.",
+     "th": 3,
+     "why": "Tayyor ibora: нет вре́мени."
+    },
+    {
+     "q": "У нас нет вопро́с___.",
+     "uz": "Savollarimiz yo'q.",
+     "a": "ов",
+     "full": "У нас нет вопро́сов.",
+     "th": 3,
+     "why": "Tayyor ibora: нет вопро́сов."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Gap tuzing",
+   "desc": "So'zlarni tartib bilan qo'ying. Bitta so'z ortiqcha.",
+   "items": [
+    {
+     "uz": "Kechirasiz, ruchkangiz bormi?",
+     "a": "Извини́те, у вас есть ру́чка?",
+     "alt": [
+      "Извини́те, есть у вас ру́чка?",
+      "Извини́те, ру́чка у вас есть?",
+      "Извини́те, у вас ру́чка есть?"
+     ],
+     "extra": [
+      "вы"
+     ],
+     "th": 2,
+     "why": "“Sizda” = у вас, вы emas."
+    },
+    {
+     "uz": "Uning iti bor. (erkak)",
+     "a": "У него́ есть соба́ка.",
+     "alt": [
+      "У него́ соба́ка есть.",
+      "Соба́ка у него́ есть.",
+      "Есть у него́ соба́ка."
+     ],
+     "extra": [
+      "его́"
+     ],
+     "th": 0,
+     "why": "У dan keyin него́, его́ emas."
+    },
+    {
+     "uz": "Hozir vaqtim yo'q.",
+     "a": "У меня́ сейча́с нет вре́мени.",
+     "alt": [
+      "Сейча́с у меня́ нет вре́мени.",
+      "У меня́ нет вре́мени сейча́с.",
+      "У меня́ нет сейча́с вре́мени.",
+      "Сейча́с нет у меня́ вре́мени.",
+      "Вре́мени у меня́ сейча́с нет.",
+      "Вре́мени сейча́с у меня́ нет."
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 3,
+     "why": "Нет va есть yonma-yon turmaydi."
+    },
+    {
+     "uz": "Kechqurun vaqtimiz bor.",
+     "a": "Ве́чером у нас есть вре́мя.",
+     "alt": [
+      "У нас ве́чером есть вре́мя.",
+      "У нас есть вре́мя ве́чером.",
+      "Ве́чером у нас вре́мя есть.",
+      "Ве́чером есть у нас вре́мя.",
+      "Вре́мя у нас есть ве́чером."
+     ],
+     "extra": [
+      "мы"
+     ],
+     "th": 0,
+     "why": "“Bizda” = у нас, мы emas."
+    },
+    {
+     "uz": "Uning hozir uchrashuvi bor. (ayol)",
+     "a": "У неё сейча́с встре́ча.",
+     "alt": [
+      "Сейча́с у неё встре́ча.",
+      "У неё встре́ча сейча́с."
+     ],
+     "extra": [
+      "есть"
+     ],
+     "th": 1,
+     "why": "Hozirgi ish haqida есть siz aytiladi."
+    }
+   ]
+  },
+  {
+   "type": "listen",
+   "title": "Eshiting va yozing",
+   "desc": "Gapni tinglang va eshitganingizni yozing.",
+   "items": [
+    {
+     "a": "У вас есть па́спорт?",
+     "uz": "Pasportingiz bormi?",
+     "alt": [],
+     "th": 2
+    },
+    {
+     "a": "У неё есть сын и дочь.",
+     "uz": "Uning o'g'li va qizi bor.",
+     "alt": [],
+     "th": 0
+    },
+    {
+     "a": "У него́ сейча́с встре́ча.",
+     "uz": "Uning hozir uchrashuvi bor.",
+     "alt": [],
+     "th": 1
+    },
+    {
+     "a": "Извини́те, у нас нет де́нег.",
+     "uz": "Kechirasiz, pulimiz yo'q.",
+     "alt": [],
+     "th": 3
+    }
+   ]
+  },
+  {
+   "type": "translate",
+   "title": "Ruscha ayting",
+   "desc": "Avval ovoz chiqarib ayting, keyin yozing.",
+   "items": [
+    {
+     "uz": "Vaqtingiz bormi? (hamkasbingizga, “siz”)",
+     "a": "У вас есть вре́мя?",
+     "alt": [
+      "У вас сейча́с есть вре́мя?",
+      "У вас есть сейча́с вре́мя?",
+      "Есть у вас вре́мя?",
+      "У вас вре́мя есть?",
+      "Вре́мя у вас есть?",
+      "Извини́те, у вас есть вре́мя?",
+      "Есть вре́мя?"
+     ],
+     "th": 2,
+     "why": "“Sizda” = у вас, есть da ovoz ko'tariladi."
+    },
+    {
+     "uz": "Mening mashinam bor.",
+     "a": "У меня́ есть маши́на.",
+     "alt": [
+      "У меня́ маши́на есть.",
+      "Маши́на у меня́ есть.",
+      "Есть у меня́ маши́на.",
+      "У меня́ есть своя́ маши́на."
+     ],
+     "th": 0,
+     "why": "“Menda bor mashina” tartibi: у меня́ + есть + narsa."
+    },
+    {
+     "uz": "Bu Timur. Uning akasi bor.",
+     "a": "Э́то Тиму́р. У него́ есть брат.",
+     "alt": [
+      "Э́то Тиму́р. У него́ есть ста́рший брат.",
+      "Э́то Тиму́р. У него́ брат есть.",
+      "Э́то Тиму́р, и у него́ есть брат."
+     ],
+     "th": 0,
+     "why": "Он → у него́."
+    },
+    {
+     "uz": "Hozir uchrashuvim bor.",
+     "a": "У меня́ сейча́с встре́ча.",
+     "alt": [
+      "Сейча́с у меня́ встре́ча.",
+      "У меня́ встре́ча сейча́с.",
+      "У меня́ сейча́с есть встре́ча.",
+      "Сейча́с у меня́ есть встре́ча.",
+      "Я сейча́с на встре́че.",
+      "Сейча́с я на встре́че."
+     ],
+     "th": 1,
+     "why": "Hozirgi ish haqida есть siz: У меня́ сейча́с встре́ча."
+    },
+    {
+     "uz": "Savolim yo'q, hammasi tushunarli.",
+     "a": "У меня́ нет вопро́сов, всё поня́тно.",
+     "alt": [
+      "Нет вопро́сов, всё поня́тно.",
+      "Вопро́сов нет, всё поня́тно.",
+      "У меня́ вопро́сов нет, всё поня́тно.",
+      "Вопро́сов у меня́ нет, всё поня́тно.",
+      "Всё поня́тно, у меня́ нет вопро́сов.",
+      "Всё поня́тно, вопро́сов нет."
+     ],
+     "th": 3,
+     "why": "Tayyor ibora: нет вопро́сов."
+    },
+    {
+     "uz": "Kechirasiz, zaryadkangiz bormi? (notanish odamga)",
+     "a": "Извини́те, у вас есть заря́дка?",
+     "alt": [
+      "Извини́те, у вас заря́дка есть?",
+      "Извини́те, есть у вас заря́дка?",
+      "Извини́те, заря́дка у вас есть?",
+      "Извини́те, у вас нет заря́дки?",
+      "Извини́те, у вас не́ту заря́дки?",
+      "Извини́те, у вас есть заря́дка для телефо́на?",
+      "Прости́те, у вас есть заря́дка?",
+      "Извини́те, пожа́луйста, у вас есть заря́дка?"
+     ],
+     "th": 2,
+     "why": "Notanish odam = вы: Извини́те, у вас."
+    },
+    {
+     "uz": "Ularning puli bor.",
+     "a": "У них есть де́ньги.",
+     "alt": [
+      "У них де́ньги есть.",
+      "Де́ньги у них есть.",
+      "Есть у них де́ньги."
+     ],
+     "th": 0,
+     "why": "Они́ → у них."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "steps": [
+    {
+     "ru": "У меня́ есть вопро́с.",
+     "uz": "Savolim bor.",
+     "add": "nima bor?",
+     "alt": [
+      "У меня́ вопро́с.",
+      "Есть вопро́с.",
+      "У меня́ вопро́с есть."
+     ]
+    },
+    {
+     "ru": "Извини́те, у меня́ есть вопро́с.",
+     "uz": "Kechirasiz, savolim bor.",
+     "add": "muloyim boshlang",
+     "alt": [
+      "Извини́те, у меня́ вопро́с.",
+      "Извини́те, есть вопро́с."
+     ]
+    },
+    {
+     "ru": "Извини́те, у вас есть вре́мя? У меня́ есть вопро́с.",
+     "uz": "Kechirasiz, vaqtingiz bormi? Savolim bor.",
+     "add": "avval vaqtini so'rang",
+     "alt": [
+      "Извини́те, у вас есть вре́мя? У меня́ вопро́с.",
+      "Извини́те, есть вре́мя? У меня́ есть вопро́с.",
+      "Извини́те, у вас вре́мя есть? У меня́ есть вопро́с."
+     ]
+    },
+    {
+     "ru": "О́льга, извини́те, у вас есть вре́мя? У меня́ есть вопро́с.",
+     "uz": "Olga, kechirasiz, vaqtingiz bormi? Savolim bor.",
+     "add": "kimga?",
+     "alt": [
+      "О́льга, извини́те, у вас есть вре́мя? У меня́ вопро́с.",
+      "Извини́те, О́льга, у вас есть вре́мя? У меня́ есть вопро́с.",
+      "Извини́те, О́льга, у вас есть вре́мя? У меня́ вопро́с.",
+      "О́льга, извини́те, есть вре́мя? У меня́ есть вопро́с."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "У меня́ есть брат.",
+     "uz": "Akam bor.",
+     "add": "oilangizda kim bor?",
+     "alt": [
+      "У меня́ есть ста́рший брат."
+     ]
+    },
+    {
+     "ru": "У меня́ есть брат и сестра́.",
+     "uz": "Akam va opam bor.",
+     "add": "yana kim?",
+     "alt": [
+      "У меня́ есть сестра́ и брат."
+     ]
+    },
+    {
+     "ru": "У меня́ есть брат и сестра́. Брат рабо́тает в ба́нке.",
+     "uz": "Akam va opam bor. Akam bankda ishlaydi.",
+     "add": "akangiz qayerda ishlaydi?",
+     "alt": [
+      "У меня́ есть брат и сестра́. Мой брат рабо́тает в ба́нке.",
+      "У меня́ есть сестра́ и брат. Брат рабо́тает в ба́нке."
+     ]
+    },
+    {
+     "ru": "У меня́ есть брат и сестра́. Брат рабо́тает в ба́нке, у него́ есть маши́на.",
+     "uz": "Akam va opam bor. Akam bankda ishlaydi, uning mashinasi bor.",
+     "add": "uning nimasi bor?",
+     "alt": [
+      "У меня́ есть брат и сестра́. Мой брат рабо́тает в ба́нке, у него́ есть маши́на.",
+      "У меня́ есть брат и сестра́. Брат рабо́тает в ба́нке, и у него́ есть маши́на.",
+      "У меня́ есть сестра́ и брат. Брат рабо́тает в ба́нке, у него́ есть маши́на."
+     ]
+    }
+   ]
+  },
+  {
+   "steps": [
+    {
+     "ru": "Нет вре́мени.",
+     "uz": "Vaqtim yo'q.",
+     "add": "vaqtingiz bormi?",
+     "alt": [
+      "У меня́ нет вре́мени.",
+      "Вре́мени нет."
+     ]
+    },
+    {
+     "ru": "Сейча́с нет вре́мени.",
+     "uz": "Hozir vaqtim yo'q.",
+     "add": "qachon?",
+     "alt": [
+      "Сейча́с у меня́ нет вре́мени.",
+      "У меня́ сейча́с нет вре́мени.",
+      "Сейча́с вре́мени нет."
+     ]
+    },
+    {
+     "ru": "Извини́те, сейча́с нет вре́мени.",
+     "uz": "Kechirasiz, hozir vaqtim yo'q.",
+     "add": "muloyim ayting",
+     "alt": [
+      "Извини́те, сейча́с у меня́ нет вре́мени.",
+      "Извини́те, у меня́ сейча́с нет вре́мени.",
+      "Извини́те, сейча́с вре́мени нет."
+     ]
+    },
+    {
+     "ru": "Извини́те, сейча́с нет вре́мени, у меня́ встре́ча.",
+     "uz": "Kechirasiz, hozir vaqtim yo'q, uchrashuvim bor.",
+     "add": "sababi nima?",
+     "alt": [
+      "Извини́те, сейча́с у меня́ нет вре́мени, у меня́ встре́ча.",
+      "Извини́те, у меня́ сейча́с нет вре́мени, у меня́ встре́ча.",
+      "Извини́те, сейча́с вре́мени нет, у меня́ встре́ча.",
+      "Извини́те, нет вре́мени, у меня́ сейча́с встре́ча."
+     ]
+    }
+   ]
+  }
+ ],
+ "own": [
+  {
+   "ask": "У вас есть брат и́ли сестра́?",
+   "uz": "Aka-uka yoki opa-singlingiz bormi? U nima qiladi? Bo'lmasa, do'stingizni ayting.",
+   "frame": "У меня́ есть ___.",
+   "hints": [
+    "брат, он инжене́р",
+    "сестра́, она́ рабо́тает в ба́нке",
+    "брат и сестра́",
+    "друг, он программи́ст"
+   ],
+   "must": [
+    "есть"
+   ]
+  },
+  {
+   "ask": "У вас сейча́с есть вре́мя?",
+   "uz": "Hozir vaqtingiz bormi? Rostini va sababini ayting.",
+   "frame": "Сейча́с ___.",
+   "hints": [
+    "вре́мя есть, я отдыха́ю",
+    "нет вре́мени, я рабо́таю",
+    "нет вре́мени, у меня́ встре́ча"
+   ],
+   "must": [
+    "сейчас"
+   ]
+  },
+  {
+   "ask": "Что у вас в су́мке?",
+   "uz": "Sumkangizda nima bor? Uch narsani ayting.",
+   "frame": "В су́мке у меня́ ___.",
+   "hints": [
+    "телефо́н, ключ и па́спорт",
+    "ру́чка, ка́рта и де́ньги",
+    "заря́дка, про́пуск и докуме́нты"
+   ],
+   "must": [
+    "сумке"
+   ]
+  },
+  {
+   "ask": "Кто ваш друг? Что у него́ есть?",
+   "uz": "Do'stingiz kim? Uning nimasi bor?",
+   "frame": "Мой друг ___.",
+   "hints": [
+    "инжене́р, у него́ есть маши́на",
+    "программи́ст, у него́ есть соба́ка",
+    "врач, у него́ больша́я семья́"
+   ],
+   "must": [
+    "друг"
+   ]
+  },
+  {
+   "ask": "Всё поня́тно? У вас есть вопро́сы?",
+   "uz": "Dars tushunarlimi, savolingiz bormi?",
+   "frame": "Спаси́бо, ___.",
+   "hints": [
+    "у меня́ нет вопро́сов",
+    "всё поня́тно",
+    "у меня́ есть вопро́с"
+   ],
+   "must": [
+    "спасибо"
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "scene": "Ofis. Hamkasbingiz Olga stolingiz yoniga keldi. U bilan “siz”da gaplashasiz.",
+   "you": "Siz: ofis xodimi.",
+   "bot": "О́льга, hamkasbingiz",
+   "turns": [
+    {
+     "bot": "До́брый день! У вас есть вре́мя?",
+     "botUz": "Xayrli kun! Vaqtingiz bormi?",
+     "task": "Vaqtingiz borligini qisqa ayting.",
+     "a": "Да, есть.",
+     "alt": [
+      "Есть.",
+      "Да.",
+      "Да, коне́чно.",
+      "Коне́чно.",
+      "Да, коне́чно, есть.",
+      "До́брый день! Да, есть.",
+      "До́брый день! Есть.",
+      "До́брый день! Да, коне́чно.",
+      "Да, вре́мя есть.",
+      "Вре́мя есть.",
+      "Да, есть вре́мя.",
+      "Да, у меня́ есть вре́мя.",
+      "У меня́ есть вре́мя.",
+      "Да, сейча́с есть."
+     ],
+     "keys": [
+      "да|есть|конечно"
+     ]
+    },
+    {
+     "bot": "У меня́ встре́ча, а ру́чка до́ма. У вас есть ру́чка?",
+     "botUz": "Uchrashuvim bor, ruchkam esa uyda. Ruchkangiz bormi?",
+     "task": "Ruchkangiz bor. Uni bering: “mana, marhamat”.",
+     "a": "Да, есть. Вот, пожа́луйста.",
+     "alt": [
+      "Есть. Вот, пожа́луйста.",
+      "Да, есть.",
+      "Есть.",
+      "Вот, пожа́луйста.",
+      "Пожа́луйста.",
+      "Да, вот, пожа́луйста.",
+      "Да, коне́чно. Вот, пожа́луйста.",
+      "Да, пожа́луйста.",
+      "Вот ру́чка, пожа́луйста.",
+      "Да, вот ру́чка.",
+      "Вот моя́ ру́чка.",
+      "Да, у меня́ есть ру́чка."
+     ],
+     "keys": [
+      "есть|пожалуйста|вот"
+     ]
+    },
+    {
+     "bot": "Спаси́бо! А где Тиму́р?",
+     "botUz": "Rahmat! Timur qayerda?",
+     "task": "Uning hozir uchrashuvi borligini ayting.",
+     "a": "У него́ сейча́с встре́ча.",
+     "alt": [
+      "У него́ встре́ча.",
+      "Сейча́с у него́ встре́ча.",
+      "Он на встре́че.",
+      "Он сейча́с на встре́че.",
+      "Сейча́с он на встре́че.",
+      "На встре́че.",
+      "Тиму́р на встре́че.",
+      "Тиму́р сейча́с на встре́че.",
+      "У Тиму́ра встре́ча.",
+      "У Тиму́ра сейча́с встре́ча.",
+      "Он здесь, у него́ встре́ча."
+     ],
+     "keys": [
+      "встреч"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А у вас есть вопро́сы?",
+     "botUz": "Tushunarli. Sizda savollar bormi?",
+     "task": "Savolingiz yo'q, hammasi tushunarli.",
+     "a": "Нет, всё поня́тно.",
+     "alt": [
+      "Нет.",
+      "Нет, спаси́бо.",
+      "Нет, спаси́бо, всё поня́тно.",
+      "Всё поня́тно.",
+      "Вопро́сов нет.",
+      "Нет вопро́сов.",
+      "У меня́ нет вопро́сов.",
+      "Нет, вопро́сов нет.",
+      "Нет, у меня́ нет вопро́сов.",
+      "У меня́ нет вопро́сов, всё поня́тно.",
+      "Нет вопро́сов, всё поня́тно."
+     ],
+     "keys": [
+      "нет|понятно"
+     ]
+    },
+    {
+     "bot": "Отли́чно! А у меня́ есть чай и ко́фе.",
+     "botUz": "Zo'r! Menda esa choy va qahva bor.",
+     "task": "Suv ham bormi, so'rang.",
+     "a": "А вода́ есть?",
+     "alt": [
+      "Вода́ есть?",
+      "Есть вода́?",
+      "А есть вода́?",
+      "У вас есть вода́?",
+      "А у вас есть вода́?",
+      "У вас вода́ есть?",
+      "А вода́ у вас есть?",
+      "А вода́?",
+      "Вода́ то́же есть?",
+      "А вода́ то́же есть?"
+     ],
+     "keys": [
+      "вода"
+     ]
+    },
+    {
+     "bot": "Есть! Вот, пожа́луйста.",
+     "botUz": "Bor! Mana, marhamat.",
+     "task": "Rahmat ayting.",
+     "a": "Большо́е спаси́бо!",
+     "alt": [
+      "Спаси́бо!",
+      "Спаси́бо большо́е!",
+      "Спаси́бо, О́льга!",
+      "Большо́е спаси́бо, О́льга!",
+      "О́льга, спаси́бо!",
+      "Отли́чно, спаси́бо!"
+     ],
+     "keys": [
+      "спасибо"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "Siz ishdasiz. Do'stingiz Sasha telefon qildi. U bilan “sen”da gaplashasiz.",
+   "you": "Siz: Sashaning do'sti.",
+   "bot": "Са́ша, do'stingiz",
+   "turns": [
+    {
+     "bot": "Приве́т! У тебя́ сейча́с есть вре́мя?",
+     "botUz": "Salom! Hozir vaqting bormi?",
+     "task": "Uzr so'rang va hozir vaqtingiz yo'qligini ayting.",
+     "a": "Извини́, сейча́с нет вре́мени.",
+     "alt": [
+      "Нет.",
+      "Извини́, нет.",
+      "Нет, извини́.",
+      "Нет вре́мени.",
+      "Извини́, нет вре́мени.",
+      "Сейча́с нет.",
+      "Извини́, сейча́с нет.",
+      "Сейча́с нет вре́мени.",
+      "У меня́ нет вре́мени.",
+      "У меня́ сейча́с нет вре́мени.",
+      "Извини́, у меня́ сейча́с нет вре́мени.",
+      "Приве́т! Извини́, сейча́с нет вре́мени.",
+      "Нет, я рабо́таю.",
+      "Извини́, я рабо́таю.",
+      "Нет, у меня́ встре́ча."
+     ],
+     "keys": [
+      "нет|работаю|встреч"
+     ]
+    },
+    {
+     "bot": "Поня́тно. А ве́чером?",
+     "botUz": "Tushunarli. Kechqurun-chi?",
+     "task": "Kechqurun vaqtingiz borligini ayting.",
+     "a": "Ве́чером есть.",
+     "alt": [
+      "Да, есть.",
+      "Есть.",
+      "Да.",
+      "Да, ве́чером есть.",
+      "Ве́чером вре́мя есть.",
+      "Ве́чером есть вре́мя.",
+      "Да, ве́чером есть вре́мя.",
+      "Ве́чером у меня́ есть вре́мя.",
+      "У меня́ ве́чером есть вре́мя.",
+      "Да, ве́чером у меня́ есть вре́мя.",
+      "Вре́мя есть.",
+      "Ве́чером да."
+     ],
+     "keys": [
+      "есть|да"
+     ]
+    },
+    {
+     "bot": "Отли́чно! У меня́ иде́я: ты, я, Тиму́р и кафе́!",
+     "botUz": "Zo'r! Bir fikrim bor: sen, men, Timur va kafe!",
+     "task": "So'rang: Timurning mashinasi bormi?",
+     "a": "А у него́ есть маши́на?",
+     "alt": [
+      "У него́ есть маши́на?",
+      "У Тиму́ра есть маши́на?",
+      "А у Тиму́ра есть маши́на?",
+      "А маши́на у него́ есть?",
+      "У него́ маши́на есть?",
+      "А у него́ маши́на есть?",
+      "Маши́на у него́ есть?",
+      "А маши́на есть?",
+      "Маши́на есть?",
+      "А Тиму́р на маши́не?"
+     ],
+     "keys": [
+      "машин"
+     ]
+    },
+    {
+     "bot": "Да, есть! А у тебя́ есть де́ньги?",
+     "botUz": "Ha, bor! Puling bormi?",
+     "task": "Kartangiz borligini ayting.",
+     "a": "Да, у меня́ есть ка́рта.",
+     "alt": [
+      "Да, есть.",
+      "Есть.",
+      "Да.",
+      "У меня́ есть ка́рта.",
+      "Есть ка́рта.",
+      "Ка́рта есть.",
+      "Да, ка́рта есть.",
+      "Да, есть ка́рта.",
+      "У меня́ ка́рта.",
+      "Да, у меня́ ка́рта.",
+      "У меня́ есть де́ньги.",
+      "Де́ньги есть.",
+      "Да, де́ньги есть."
+     ],
+     "keys": [
+      "да|есть|карта"
+     ]
+    },
+    {
+     "bot": "Хорошо́! До ве́чера!",
+     "botUz": "Yaxshi! Kechgacha!",
+     "task": "Do'stona xayrlashing.",
+     "a": "Пока́! До ве́чера!",
+     "alt": [
+      "Пока́!",
+      "До ве́чера!",
+      "Пока́, Са́ша!",
+      "До ве́чера, Са́ша!",
+      "Хорошо́, до ве́чера!",
+      "Хорошо́, пока́!",
+      "До встре́чи!",
+      "Пока́, до встре́чи!",
+      "До ве́чера, пока́!"
+     ],
+     "keys": [
+      "пока|вечера|встречи"
+     ]
+    }
+   ]
+  }
+ ],
+ "speech": {
+  "task": "O'zingiz haqingizda gapiring: oilangizda kim bor, sizda va yaqinlaringizda nima bor. Uch marta gapirasiz, har safar vaqt qisqaradi.",
+  "plan": [
+   "Ismingiz, kasbingiz, qayerda ishlaysiz",
+   "Oilangiz: qanday, kim bor",
+   "Yaqinlaringizdan ikkitasi: kim va nimasi bor (у него́, у неё)",
+   "Bugun: uchrashuv, vaqt bor yoki yo'q",
+   "Suhbatdoshga savol bering: У вас есть ...?"
+  ],
+  "model": "Здра́вствуйте! Меня́ зову́т Руста́м. Я анали́тик, рабо́таю [в] о́фис{е}. [У] меня́ больша́я семья́. [У] меня́ есть брат и сестра́. Мой брат инжене́р, [у] {н}его́ есть маши́на. Моя́ сестра́ врач, [у] {н}её есть сын и дочь. Сего́дня [у] меня́ встре́ча, и сейча́с нет вре́мени. Но ве́чером вре́мя есть. А [у] вас есть брат и́ли сестра́?",
+  "modelUz": "Assalomu alaykum! Ismim Rustam. Analitikman, ofisda ishlayman. Oilam katta. Akam va opam bor. Akam muhandis, uning mashinasi bor. Opam shifokor, uning o'g'li va qizi bor. Bugun uchrashuvim bor, hozir vaqtim yo'q. Lekin kechqurun vaqtim bor. Sizning aka-uka yoki opa-singlingiz bormi?",
+  "rounds": [
+   60,
+   45,
+   30
+  ],
+  "watch": [
+   "Har gapda у bormi? У меня́, у него́, у неё.",
+   "Он va она́ dan keyin н qo'shdingizmi? У него́, у неё, у его́ emas.",
+   "“Uchrashuvim bor” da есть ishlatmadingizmi? У меня́ встре́ча.",
+   "“Vaqtim yo'q” ni to'g'ri aytdingizmi? Нет вре́мени."
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“Mashinam bor” qanday bo'ladi?",
+   "opts": [
+    "Я есть маши́на.",
+    "Меня́ есть маши́на.",
+    "У меня́ есть маши́на.",
+    "У я есть маши́на."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "“Menda” = у меня́, keyin есть."
+  },
+  {
+   "q": "“Uning akasi bor” (erkak haqida):",
+   "opts": [
+    "У он есть брат.",
+    "У него́ есть брат.",
+    "У его́ есть брат.",
+    "Его́ есть брат."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "У dan keyin н qo'shiladi: у него́."
+  },
+  {
+   "q": "Э́то О́льга. ___ есть соба́ка.",
+   "opts": [
+    "У неё",
+    "У её",
+    "У него́",
+    "У она́"
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Она́ → у неё."
+  },
+  {
+   "q": "“Vaqtimiz bor” qanday bo'ladi?",
+   "opts": [
+    "Мы есть вре́мя.",
+    "У вас есть вре́мя.",
+    "Нас есть вре́мя.",
+    "У нас есть вре́мя."
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "“Bizda” = у нас. У вас esa “sizda”."
+  },
+  {
+   "q": "У них есть де́ньги. Bu nima degani?",
+   "opts": [
+    "Ularning puli bor.",
+    "Uning puli bor.",
+    "Pulimiz bor.",
+    "Ularning puli yo'q."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "У них = ularda, есть = bor."
+  },
+  {
+   "q": "У него́ qanday o'qiladi?",
+   "opts": [
+    "u nigó",
+    "u nivó",
+    "u yivó",
+    "u niyó"
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "“г” bu yerda “v” deb o'qiladi: u nivó."
+  },
+  {
+   "q": "“Oilam katta”:",
+   "opts": [
+    "Я больша́я семья́.",
+    "Меня́ больша́я семья́.",
+    "У я больша́я семья́.",
+    "У меня́ больша́я семья́."
+   ],
+   "a": 3,
+   "th": 1,
+   "why": "“Menda” = у меня́. Gap qandayligi haqida, есть kerak emas."
+  },
+  {
+   "q": "Telefonda: “Hozir uchrashuvim bor”.",
+   "opts": [
+    "Я сейча́с встре́ча.",
+    "Я есть встре́ча.",
+    "У меня́ сейча́с встре́ча.",
+    "Меня́ сейча́с встре́ча."
+   ],
+   "a": 2,
+   "th": 1,
+   "why": "Hozirgi ish haqida: У меня́ + встре́ча, есть siz."
+  },
+  {
+   "q": "Qaysi gap narsaning bor-yo'qligini so'raydi?",
+   "opts": [
+    "У вас есть биле́т?",
+    "Э́то ваш биле́т?",
+    "Где ваш биле́т?",
+    "Чей э́то биле́т?"
+   ],
+   "a": 0,
+   "th": 2,
+   "why": "Bormi? = есть? Qolganlari “siznikimi”, “qayerda”, “kimniki”."
+  },
+  {
+   "q": "Olga: У вас есть вре́мя? Eng tabiiy javob:",
+   "opts": [
+    "Да, есть вре́мя у меня́.",
+    "Да, я есть.",
+    "Да, у вас есть.",
+    "Да, есть."
+   ],
+   "a": 3,
+   "th": 2,
+   "why": "Javobga есть ning o'zi yetadi."
+  },
+  {
+   "q": "Do'stingiz Sashadan zaryadka so'rayapsiz.",
+   "opts": [
+    "Ты есть заря́дка?",
+    "У тебя́ есть заря́дка?",
+    "Тебя́ есть заря́дка?",
+    "У ты есть заря́дка?"
+   ],
+   "a": 1,
+   "th": 2,
+   "why": "“Senda” = у тебя́."
+  },
+  {
+   "q": "Notanish odamdan ruchka so'rayapsiz.",
+   "opts": [
+    "Извини́, у тебя́ есть ру́чка?",
+    "Извини́те, вы есть ру́чка?",
+    "Извини́те, у вас есть ру́чка?",
+    "Извини́те, вас есть ру́чка?"
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "Notanish odam = вы: Извини́те, у вас есть."
+  },
+  {
+   "q": "Sasha: У тебя́ есть маши́на? Mashinangiz yo'q. Qisqa javob:",
+   "opts": [
+    "Не есть.",
+    "Не.",
+    "Нет.",
+    "Я нет."
+   ],
+   "a": 2,
+   "th": 2,
+   "why": "“Yo'q” degan javob: Нет."
+  },
+  {
+   "q": "“Vaqtim yo'q” qanday bo'ladi?",
+   "opts": [
+    "У меня́ нет вре́мени.",
+    "У меня́ не вре́мя.",
+    "У меня́ не есть вре́мя.",
+    "Я нет вре́мени."
+   ],
+   "a": 0,
+   "th": 3,
+   "why": "Есть o'rnida нет, keyin вре́мени."
+  },
+  {
+   "q": "“Pulimiz yo'q”: У нас нет ___.",
+   "opts": [
+    "де́ньги",
+    "де́нег",
+    "де́ньга",
+    "де́ньгов"
+   ],
+   "a": 1,
+   "th": 3,
+   "why": "Tayyor ibora: нет де́нег."
+  },
+  {
+   "q": "Yig'ilish oxiri: У вас есть вопро́сы? Sizga hammasi tushunarli.",
+   "opts": [
+    "Да, есть.",
+    "У меня́ вопро́с.",
+    "Нет, есть вопро́сы.",
+    "Нет, всё поня́тно."
+   ],
+   "a": 3,
+   "th": 3,
+   "why": "Savol yo'q: Нет, всё поня́тно yoki У меня́ нет вопро́сов."
+  },
+  {
+   "q": "“Bu Timur. Uning mashinasi bor”:",
+   "opts": [
+    "Э́то Тиму́р. Его́ маши́на.",
+    "Э́то Тиму́р. У него́ есть маши́на.",
+    "Э́то Тиму́р. У его́ есть маши́на.",
+    "Э́то Тиму́р. Он есть маши́на."
+   ],
+   "a": 1,
+   "th": 0,
+   "why": "Его́ маши́на = uning mashinasi, у него́ есть маши́на = uning mashinasi bor."
+  },
+  {
+   "q": "Oldingi dars. “Men ofisdaman”:",
+   "opts": [
+    "Я в о́фисе.",
+    "Я в о́фис.",
+    "Я о́фисе.",
+    "Я на о́фис."
+   ],
+   "a": 0,
+   "th": 0,
+   "why": "Qayerda? → в + -е: в о́фисе."
+  },
+  {
+   "q": "Oldingi dars. “Kalit stol ustida”:",
+   "opts": [
+    "Ключ в столе́.",
+    "Ключ на стол.",
+    "Ключ столе́.",
+    "Ключ на столе́."
+   ],
+   "a": 3,
+   "th": 0,
+   "why": "Ustida = на, oxiri -е: на столе́."
+  },
+  {
+   "q": "Oldingi dars. “Toshkentda yashayman”:",
+   "opts": [
+    "Я живу́ Ташке́нт.",
+    "Я живу́ на Ташке́нте.",
+    "Я живу́ в Ташке́нте.",
+    "Я живу́ в Ташке́нт."
+   ],
+   "a": 2,
+   "th": 0,
+   "why": "Shahar ichida = в, oxiri -е: в Ташке́нте."
+  }
+ ]
+}
